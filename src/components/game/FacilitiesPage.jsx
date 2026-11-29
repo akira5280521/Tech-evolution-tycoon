@@ -26,6 +26,8 @@ import {
   benchJob,
   benchIncluded,
   benchTabSoon,
+  benchListOrder,
+  misfitLabel,
   roomJob,
   stageJobs,
 } from "@/lib/facilities";
@@ -60,6 +62,7 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
   const mats = partMaterials(part);
   const building = !part.starter && !!roomJob(state, facilityId);
   const affordable = open && !building && !lock && !part.soon && !fit.reason && !short.length && Number.isFinite(cost) && cash >= cost && owned < partMax(part, facilityId);
+  const misfit = facilityId === "bench" && !(owned > 0 && part.kind !== "stick") ? misfitLabel(part, fit.reason) : null;
   const installs = stageJobs(state).filter((j) => j.kind === "install" && j.facilityId === facilityId && j.partId === part.id);
   return (
     <div data-part={part.id} data-best-part={best ? "" : undefined} data-help-scope className={`border-2 ${best ? "border-[var(--game-accent)]" : "border-[var(--game-border)]"} bg-[var(--game-bg)] p-2`}>
@@ -101,8 +104,8 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
       ) : (
         <div className="mt-2">
           <GoldButton dataAttr={`buy-${part.id}`} disabled={!affordable} onClick={onBuy}>
-            <span className="font-pixel text-[0.55rem]">{lock ? lock : !open ? "LOCKED" : building ? "UNDER CONSTRUCTION" : facilityId === "bench" && owned > 0 && part.kind !== "stick" ? "ON THE BENCH" : `BUY ${money(cost)}`}</span>
-            {open && !lock && !(facilityId === "bench" && owned > 0 && part.kind !== "stick") && mats && (
+            <span className="font-pixel text-[0.55rem]">{lock ? lock : !open ? "LOCKED" : building ? "UNDER CONSTRUCTION" : facilityId === "bench" && owned > 0 && part.kind !== "stick" ? "ON THE BENCH" : misfit ? misfit : `BUY ${money(cost)}`}</span>
+            {open && !lock && !misfit && !(facilityId === "bench" && owned > 0 && part.kind !== "stick") && mats && (
               <span data-part-materials className={`block font-term text-base leading-5 ${short.length ? "text-[var(--game-danger)]" : ""}`}>
                 {short.length
                   ? `Needs ${short.map((x) => `${x.need} ${REFINED[x.key]?.short || x.key} (have ${x.have})`).join(", ")}`
@@ -163,21 +166,21 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
   const [showAll, setShowAll] = useState(false);
   let parts = PARTS.filter((part) => part.fits.includes(facility.id));
   // The bench has close to a hundred parts across 50 years: show one kind at a
-  // time, only what the company's year has reached, newest first, and the
-  // older ones on request.
+  // time, only what the company's year has reached: the newest few, listed
+  // fitting parts first and oldest to newest, and the older ones on request.
   let hiddenOld = 0;
   let hiddenLater = 0;
   let tabSoon = null;
   if (bench) {
     const year = playerYear(state);
     const kinds = BENCH_TABS.find(([id]) => id === benchTab)?.[2] || [benchTab];
-    const all = parts.filter((part) => kinds.includes(part.kind)).sort((a, b) => b.year - a.year || b.cost - a.cost);
+    const all = parts.filter((part) => kinds.includes(part.kind));
     const reached = all.filter((part) => part.year <= year);
     hiddenLater = all.length - reached.length;
     tabSoon = benchTabSoon(reached.length, hiddenLater);
-    const keep = reached.filter((part, i) => showAll || i < BENCH_SHOWN || (counts[part.id] || 0) > 0);
-    hiddenOld = reached.length - keep.length;
-    parts = keep;
+    const order = benchListOrder(reached, { counts, showAll, fits: (part) => (counts[part.id] || 0) > 0 || !fitPart(counts, "bench", part.id).reason });
+    hiddenOld = order.hiddenOld;
+    parts = order.parts;
   }
   // Before Mainframes, the server room only lists the starter machine.
   // Other locked plants show the need, not a wall of greyed parts.
@@ -250,7 +253,7 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
             {row.memSpeed ? ` · memory at ${row.memSpeed} MT/s (rated ${row.rated})` : ""}
             {row.overclock > 1 ? " · overclocked +10%" : ""}
             {row.board ? ` · Graphics: ${row.card?.name || (row.cpu?.igpu ? "on the CPU" : row.board.ownVideo ? "the computer's own" : "none")}` : ""}
-            {row.board && (!row.board.builtin || row.board.builtinWatts > 0) ? ` · Power: ${Math.round(row.draw)} W of ${row.supply || 0} W` : ""}
+            {row.board && (!row.board.builtin || row.board.builtinWatts > 0) ? ` · Power: ${Math.round(row.draw)} W of ${row.supply || 0} W` : row.board ? " · Power: the computer's own supply" : ""}
             {row.link ? ` · PCIe ${row.link}.0` : ""}
             {row.cpu && row.cpu.watts > 5 ? ` · Cooling: ${row.cooler ? `${row.cooler.name}, ${row.coolCap} W for ${Math.round(row.heat)} W` : "none"}` : ""}
             {row.board ? ` · Drive: ${row.drive ? `${row.drive.name}, ${row.driveText}, ${Number(row.driveMbs.toFixed(1))} MB/s` : "none"}` : ""}
@@ -397,7 +400,6 @@ const BENCH_TABS = [
   ["net", "NETWORK", ["net", "modem"]],
   ["cooler", "COOLING", ["cooler"]],
 ];
-const BENCH_SHOWN = 6;
 
 // After a prestige or fork the plants start empty; this buys last run's
 // layout back, cheapest parts first, as far as cash allows.

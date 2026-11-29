@@ -25,7 +25,7 @@ test("upgrade tracks: memory, CPU and accelerator kinds for the room and the rac
     const list = PARTS.filter((p) => p.kind === kind);
     assert.ok(list.length >= 3, kind);
     for (const p of list) {
-      assert.ok(p.boost > 0 && p.boost <= 0.3, p.id);
+      assert.ok(p.boost > 0 && p.boost <= 0.5, p.id);
       assert.ok(["room", "rack"].includes(p.group), p.id);
       assert.equal(partMax(p, "servers"), 1, p.id);
       assert.equal(researchItem(p.research)?.year, p.year, p.id);

@@ -74,7 +74,7 @@ uses.
 
 | Generation | Year | Parody | Maps to | Specs |
 | --- | --- | --- | --- | --- |
-| 2D display card | 1990 | Rasterline 4000 | Tseng Labs ET4000 | SVGA, ISA bus, up to 1024×768 |
+| 2D display card | 1990 | Tsang ET4000AX | Tseng Labs ET4000 | SVGA, ISA bus, up to 1024×768 |
 | 3D add-in | 1996 | Threefold Add-in | 3dfx Voodoo Graphics | 3D only, PCI, 4 MB. It sat beside a separate 2D card |
 | Geometry on the card | 1999 | Novidia 256 | Nvidia GeForce 256, October 1999 | Hardware transform and lighting. Already the Novidia 256 Museum card |
 | Programmable shaders | 2001 | Novidia 3 | Nvidia GeForce 3, February 2001 | Programmable vertex and pixel shaders |

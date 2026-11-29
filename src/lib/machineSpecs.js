@@ -74,6 +74,29 @@ export const MACHINE_SPECS = {
   systempro: { kw: 0.35, flops: 2e6, memBytes: 8e6, real: "Compaq SystemPro, two 486/33 (1989)" },
   bladecenter: { kw: 0.2, flops: 11e9, memBytes: 4e9, real: "IBM BladeCenter HS20 blade (2002)" },
   ocp1: { kw: 0.3, flops: 150e9, memBytes: 72e9, real: "Open Compute v1 dual Xeon 5600 (2011)" },
+  // Added from the second hardware audit (P1). Round figures from period
+  // sources; whole-system kW for the big machines.
+  pdp10: { kw: 8, flops: 350e3, memBytes: 1.2e6, real: "DEC PDP-10 KA10 (1967), 256K 36-bit words" },
+  tandem: { kw: 3, flops: 700e3, memBytes: 2e6, real: "Tandem NonStop I (1976), two to sixteen processors" },
+  microvax: { kw: 0.9, flops: 900e3, memBytes: 9e6, real: "DEC MicroVAX II (1985), 78032 chip, 0.9 VUPs" },
+  cm2: { kw: 28, flops: 2.5e9, memBytes: 512e6, real: "Thinking Machines CM-2 (1987), 65,536 processors" },
+  as400: { kw: 2.5, flops: 2e6, memBytes: 16e6, real: "IBM AS/400 B10 (1988)" },
+  asciRed: { kw: 850, flops: 1.34e12, memBytes: 594e9, real: "Intel ASCI Red (1996), 9,152 Pentium Pro" },
+  deepblue: { kw: 30, flops: 11.4e9, memBytes: 16e9, real: "IBM Deep Blue (1997), 30-node RS/6000 SP" },
+  z900: { kw: 15, flops: 10e9, memBytes: 64e9, real: "IBM zSeries 900 2064 (2000)" },
+  earthsim: { kw: 3200, flops: 40.96e12, memBytes: 10e12, real: "NEC Earth Simulator (2002), 640 SX-6 nodes" },
+  bgl: { kw: 1500, flops: 367e12, memBytes: 32e12, real: "IBM Blue Gene/L at LLNL (2004-2007), 65,536 nodes" },
+  roadrunner: { kw: 2350, flops: 1.38e15, memBytes: 104e12, real: "IBM Roadrunner (2008), Opteron and PowerXCell 8i" },
+  kcomputer: { kw: 12660, flops: 11.28e15, memBytes: 1.4e15, real: "Fujitsu K computer (2011)" },
+  xk7: { kw: 8200, flops: 27e15, memBytes: 710e12, real: "Cray XK7 Titan at ORNL (2012)" },
+  fugaku: { kw: 29900, flops: 537e15, memBytes: 5e15, real: "Fujitsu Fugaku (2020), 158,976 A64FX" },
+  beowulf: { kw: 1.6, flops: 1.6e9, memBytes: 256e6, real: "NASA Goddard Beowulf 'Wiglaf' (1994), 16 486DX4 PCs" },
+  dl380: { kw: 0.3, flops: 1.1e9, memBytes: 1e9, real: "Compaq ProLiant DL380 G1 (1998), two Pentium III" },
+  corkboard: { kw: 0.4, flops: 1.2e9, memBytes: 1e9, real: "Google 'corkboard' tray (1999), four Pentium II boards" },
+  rlx: { kw: 0.2, flops: 15e9, memBytes: 12e9, real: "RLX ServerBlade 324 (2001), 24 Transmeta Crusoe blades" },
+  t2000: { kw: 0.2, flops: 8e9, memBytes: 32e9, real: "Sun Fire T2000 (2005), UltraSPARC T1" },
+  pe2950: { kw: 0.35, flops: 48e9, memBytes: 16e9, real: "Dell PowerEdge 2950 (2006), two Xeon 5160" },
+  r710: { kw: 0.3, flops: 94e9, memBytes: 48e9, real: "Dell PowerEdge R710 (2009), two Xeon X5570" },
 };
 
 export function machineSpec(id) {

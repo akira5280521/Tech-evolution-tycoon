@@ -90,8 +90,8 @@ export const WINGS = [
 
 // The maker is the parody brand at the front of the name ("Corsar K70").
 // Generic names ("ATX mid-tower", "Tape drive") have none.
-const GENERIC = new Set(["AT", "ATX", "Airflow", "Baby", "Blu-ray", "Case", "Chilled-water", "Clip-on", "Fluorinert", "Freon", "HD", "Immersion", "Mesh", "Micro-ATX", "Mini-ITX", "Motor-generator", "Rack", "Room", "Slot", "Tape", "Tower"]);
-const TWO_WORD = ["Avenue Electronics", "Leer Siegel", "Processor Techne", "Sugar Micro", "Texan Instruments", "Alpha Novatek", "Be Calm", "Cooler Mister", "Danger Din", "Ess Three", "Lyan Lee", "Media Visia", "Quantum Graphics", "Radio Shed", "Silicon Pictures", "Thinking Engines", "Tortoise Beach", "US Robots", "Western Data"];
+const GENERIC = new Set(["AT", "ATX", "Airflow", "Baby", "Beowulf", "Blu-ray", "Case", "Chilled-water", "Clip-on", "Direct", "Fluorinert", "Free-air", "Freon", "HD", "Hot-aisle", "Immersion", "Mesh", "Micro-ATX", "Mini-ITX", "Motor-generator", "Rack", "Room", "Slot", "Standby", "Tape", "Tower"]);
+const TWO_WORD = ["Avenue Electronics", "Chips & Technix", "Command Data", "Mesa Design", "Plus Developmint", "Tensor Foundry", "Leer Siegel", "Processor Techne", "Sugar Micro", "Texan Instruments", "Alpha Novatek", "Be Calm", "Cooler Mister", "Danger Din", "Ess Three", "Lyan Lee", "Media Visia", "Spectral 3D", "Radio Shed", "Silicon Pictures", "Thinking Engines", "Tortoise Beach", "US Robots", "Western Data"];
 export function makerOf(item) {
   const name = String(item.name || "");
   const two = TWO_WORD.find((b) => name.startsWith(`${b} `));

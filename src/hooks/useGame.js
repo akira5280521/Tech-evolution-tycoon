@@ -63,7 +63,7 @@ import { blankTutorial, readTutorial, TUTORIAL_STEPS, FACILITY_TOURS, tutorialCl
 import { markReadySeen, readReadySeen, seedReadySeen } from "@/lib/ready";
 import { cashOutBubble, cleanBubble, tickBubble } from "@/lib/bubble";
 import { collectHistory, isHistoryCardId } from "@/lib/history";
-import { FACILITIES, PARTS, REBUILD_SECONDS, buyFieldEngineers as takeFieldEngineers, facilityReport, noteFacilityNews, purchasePart, readFacilities, readNews, migrateFacilities, rebuildPlants, settleClosedParts, grantStarter } from "@/lib/facilities";
+import { FACILITIES, PARTS, REBUILD_SECONDS, buyFieldEngineers as takeFieldEngineers, facilityReport, noteFacilityNews, purchasePart, readFacilities, grantMissingPsu, readNews, migrateFacilities, rebuildPlants, settleClosedParts, grantStarter } from "@/lib/facilities";
 import { OPENING, readStages } from "@/lib/stages";
 import { noteHubSeen } from "@/lib/hub";
 import { advanceResearch, buyAwayShift, buyQueueSlot, fillResearchGaps, grantOwnedResearch, noteCompanyYear, queueResearch, readResearchData, readTechDone, readTechJob, readTechQueue, rescuePunchCardSave, startResearch, unqueueResearch } from "@/lib/research";
@@ -184,6 +184,9 @@ function applySavedMeta(state, raw) {
   // (see migrateFacilities).
   const { facilities, refund } = migrateFacilities(m.facilities);
   state.facilities = facilities;
+  // Saves from before every build needed a supply get one free, once.
+  if (!m.psuRule) grantMissingPsu(state.facilities);
+  state.psuRule = true;
   if (refund > 0) state.cash = (state.cash || 0) + refund;
   state.news = readNews(m.news);
   // Older saves kept server output separately; it joins the one R&D pool.
@@ -299,6 +302,8 @@ function pack(s) {
     milestones: s.milestones || {},
     companyName: s.companyName || null,
     companyAsked: !!s.companyAsked,
+    // The free-supply repair for builds from before every PC needed one has run.
+    psuRule: true,
     computeRecords: s.computeRecords || [],
     calendar: s.calendar || null,
     historyBest: s.historyBest || {},

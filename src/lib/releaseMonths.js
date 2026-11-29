@@ -105,6 +105,18 @@ export const RELEASE_MONTH = {
   "case-nr200": 6, "case-lancool": 6, "case-north": 6, "case-y60": 6, "case-o11v": 6, "case-northxl": 6,
   // 0.0.31: the 1950s-70s machine room and the first home-computer cases
   "pwr-ups": 6, "pwr-switch": 6, "cool-crac": 6, "case-s100": 1, "case-plastic": 6, "net-imp": 10,
+  // Added from the 2026 hardware audit (Home PC parts).
+  "board-altair680": 11, "board-orchard1": 7, "board-pet": 10, "board-ti994": 10, "board-atari800": 11, "board-trs80m3": 7,
+  "board-vic20": 9, "board-c64": 8, "board-orchard2e": 1, "board-5160": 3, "board-deskpro86": 6, "board-mac128": 1,
+  "board-amiga1000": 7, "board-520st": 6, "board-ps2m30": 4, "board-deskpro386s": 7, "board-deskpro486": 11, "board-430nx": 3, "board-820": 11,
+  "cpu-6800": 6, "cpu-tms9900": 6, "cpu-68000": 9, "cpu-6510": 8, "cpu-v20": 11, "cpu-386sx": 6, "cpu-486sx": 4, "cpu-p54c": 3,
+  "mem-2102": 1, "mem-4096": 6, "mem-simm256": 6, "mem-rimm800": 11, "pwr-xt130": 3, "case-xt": 3,
+  "vid-vdm1": 12, "vid-dazzler": 1, "vid-videoterm": 3, "vid-colorplus": 6,
+  "mon-adm3a": 6, "mon-trsvd": 8, "mon-supermod": 4, "mon-mon3": 11, "mon-1701": 1, "mon-multisync": 6,
+  "snd-typetalk": 6, "snd-echo2": 2, "snd-mockingboard": 6, "snd-cms": 8, "snd-mt32": 6,
+  "add-88sio": 4, "add-trsei": 6, "add-langcard": 8, "add-softcard": 4, "add-sixpak": 11, "add-mpu401": 7, "add-aboveboard": 4, "add-aha1540": 6,
+  "med-datasette": 10, "med-ctr41": 8, "med-atari410": 11, "net-80103a": 6, "net-micromodem": 2, "net-localtalk": 1, "net-ne2000": 2,
+  "mod-cat": 6, "cache-ext80": 1, "cool-systemsaver": 6,
 };
 
 export const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

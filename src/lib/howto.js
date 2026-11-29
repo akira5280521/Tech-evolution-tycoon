@@ -48,6 +48,8 @@ export const HOWTO_GUIDES = [
       "ROOM STATUS under the bench shows the PC's speed, memory, CPU heat against the cooler, and power against the supply. A red bar says what to add.",
       "The first computers (Altair, Orchard II, Model I, Inland PC) came whole: their case and supply show greyed as INCLUDED WITH THIS BOARD. They still take the cards, displays, drives and modems they really could. The Inland PC has no video of its own and needs a display card; the others play on a TV until you add a display.",
       "A tab with nothing for your year yet says COMING SOON. A part that adds nothing says why.",
+      "Home computers from 1975 to 1989 are boards too: the PET, Atarri 800, Commodious 64, Orchard IIe, Macintosh, Amiga and more, each with the CPU it really used (6510, 68000, 8086, 386SX). Tape decks fit only the computers that took them: a Datasette only a Commodious, the 410 only an Atarri.",
+      "The Orchard II takes its own cards (Language Card, SoftCard, Mockingboard, Micromodem II); the Altair takes S-100 cards; the Model I its Expansion Interface. A MIDI synthesizer needs a MIDI card first.",
     ],
   },
   {

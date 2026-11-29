@@ -142,6 +142,26 @@ export const BENCH_BOARDS = [
   board("b-b650", "Alder B650 board", 2022, "am5", ["zen4", "zen5"], "ddr5", 4, 6400, ["oc"], "pcie", 4, "2022: AM5 with PCI Express 4.0 graphics."),
   board("b-a620", "Alder A620 board", 2023, "am5", ["zen4", "zen5"], "ddr5", 2, 6000, [], "pcie", 4, "2023: the cheapest AM5 board, no CPU overclocking."),
   board("b-z890", "Chipwright Z890 board", 2024, "lga1851", ["arl"], "ddr5", 4, 8000, ["oc"], "pcie", 5, "2024: LGA1851."),
+  // Added in 0.0.x from the hardware audit: the whole home computers of 1975-1987, and boards for orphan chips and memory.
+  board("b-altair680", "Mitts Altair 680 board", 1975, "6800", ["6800"], "dip", 2, 0, [], "none", 0, "1975: Mitts' second kit, built round the Motorala 6800 in a smaller box."),
+  board("b-orchard1", "Orchard I board", 1976, "6502", ["6502"], "dip", 2, 0, [], "none", 0, "1976: a bare, hand-built board: 4 KB to start, room for 8 KB, and a cassette card."),
+  board("b-pet", "Commodious PET 2001", 1977, "6502", ["6502"], "dip", 2, 0, [], "none", 0, "1977: keyboard, 9-inch screen and cassette deck in one steel case; 4 or 8 KB."),
+  board("b-ti994", "Texan Instruments TI-99/4 board", 1979, "tms9900", ["tms9900"], "dip", 1, 0, [], "none", 0, "1979: a 16-bit TMS9900 home computer with 16 KB, sold with a 13-inch color monitor."),
+  board("b-atari800", "Atarri 800", 1979, "6502", ["6502"], "dip", 3, 0, [], "none", 0, "1979: a 1.79 MHz 6502B, ANTIC and CTIA graphics, POKEY sound, three 16 KB memory slots."),
+  board("b-trs80m3", "Radio Shed Model III board", 1980, "z80", ["z80"], "dip", 3, 0, [], "none", 0, "1980: a 2 MHz Z80 with the 12-inch screen and keyboard in one case."),
+  board("b-vic20", "Commodious VIC-20", 1980, "6502", ["6502"], "dip", 1, 0, [], "none", 0, "1980: 5 KB and the VIC chip for color and sound; the first computer to sell a million."),
+  board("b-c64", "Commodious 64", 1982, "6510", ["6510"], "dip", 1, 0, [], "none", 0, "1982: 64 KB, VIC-II sprites and the SID sound chip; the best-selling single computer model."),
+  board("b-orchard2e", "Orchard IIe board", 1983, "6502", ["6502"], "dip", 1, 0, [], "apple", 0, "1983: 64 KB on the board, seven slots and an auxiliary slot for 80 columns."),
+  board("b-5160", "Inland PC/XT board", 1983, "8088", ["8088"], "dip", 4, 0, [], "isa8", 0, "1983: eight 8-bit slots, room for a hard disk, and a 130 W supply in an XT case."),
+  board("b-deskpro86", "Compass Deskpro board", 1984, "8086", ["8086"], "dip", 4, 0, [], "isa8", 0, "1984: an 8 MHz 8086 in Compass' own desktop, faster than the Inland XT."),
+  board("b-mac128", "Orchard Macintosh board", 1984, "68000", ["68000"], "dip", 2, 0, [], "none", 0, "1984: a 7.8 MHz 68000, 128 KB, a 9-inch 512 by 342 screen and a mouse; no slots."),
+  board("b-amiga1000", "Commodious Amiga 1000", 1985, "68000", ["68000"], "dip", 1, 0, [], "none", 0, "1985: a 7.16 MHz 68000 with the Agnus, Denise and Paula chips; 256 KB."),
+  board("b-520st", "Atarri 520ST", 1985, "68000", ["68000"], "dip", 2, 0, [], "none", 0, "1985: an 8 MHz 68000, 512 KB and MIDI ports built in, for less than a Mac."),
+  board("b-ps2m30", "Inland PS/2 Model 30 board", 1987, "8086", ["8086"], "dip", 4, 0, [], "isa8", 0, "1987: an 8 MHz 8086, MCGA graphics on the board and three 8-bit ISA slots."),
+  board("b-deskpro386s", "Compass Deskpro 386s board", 1988, "386sx", ["386sx"], "dip", 4, 0, [], "isa16", 0, "1988: the first 386SX PC, at 16 MHz, for less than a full 386."),
+  board("b-deskpro486", "Compass Deskpro 486/25 board", 1989, "486", ["486"], "simm30", 8, 0, [], "isa16", 0, "1989: the first 486 PC, at 25 MHz, with EISA slots and 30-pin SIMMs."),
+  board("b-430nx", "Chipwright 430NX board", 1994, "socket5", ["s7-single"], "simm72", 4, 0, [], "pci", 0, "1994: Socket 5 for the 3.3 V 586 75 to 100, PCI and 72-pin SIMMs."),
+  board("b-820", "Chipwright 820 board", 1999, "slot1", ["p3"], "rdram", 2, 800, [], "agp-1.5", 0, "1999: RDRAM on two RIMM slots and 4x AGP; dear memory that never caught on."),
 ];
 
 // Drive connections, for the drive stage: fastest IDE mode (MB/s, 0 for none;
@@ -161,6 +181,7 @@ const DRIVES = {
   "b-z390": [0, 3, 3], "b-b450": [0, 3, 3], "b-x470": [0, 3, 3], "b-x570": [0, 3, 4], "b-b550": [0, 3, 4],
   "b-z690": [0, 3, 4], "b-z690d4": [0, 3, 4], "b-b660": [0, 3, 4], "b-h610": [0, 3, 4], "b-z790": [0, 3, 4],
   "b-x670e": [0, 3, 5], "b-b650": [0, 3, 4], "b-a620": [0, 3, 4], "b-z890": [0, 3, 5],
+  "b-430nx": [16, 0, 0], "b-820": [66, 0, 0],
 };
 for (const b of BENCH_BOARDS) {
   const [ide, sata, m2] = DRIVES[b.id] || [0, 0, 0];
@@ -232,6 +253,15 @@ export const BENCH_CPUS = [
   cpu("c-14900k", "Chipwright i9-14900K", 2023, "cpu-14900k", "lga1700", "rpl-r", 36, 32768, { ddr4: 3200, ddr5: 5600 }, true, 5, "2023: 24 cores, up to 6 GHz."),
   cpu("c-9950x", "Alder 9950X", 2024, "cpu-9950x", "am5", "zen5", 38, 65536, { ddr5: 5600 }, true, 5, "2024: sixteen cores, wider cores than the 7950X."),
   cpu("c-285k", "Chipwright Ultra 9 285K", 2024, "cpu-285k", "lga1851", "arl", 37, 65536, { ddr5: 6400 }, true, 5, "2024: 24 cores and no second thread on any of them."),
+  cpu("c-6800", "Motorala 6800", 1974, "cpu-6800", "6800", "6800", 0.72, 0.016, null, false, 0, "1974: 8-bit, 1 MHz, in the Altair 680 and SWTPC 6800."),
+  cpu("c-tms9900", "Texan Instruments TMS9900", 1976, "cpu-tms9900", "tms9900", "tms9900", 0.85, 0.016, null, false, 0, "1976: one of the first one-chip 16-bit CPUs, 3 MHz."),
+  cpu("c-8086", "Chipwright 8086", 1978, "cpu-8086", "8086", "8086", 0.82, 0.064, null, false, 0, "1978: the full 16-bit bus the 8088 cut to eight; 5 to 10 MHz."),
+  cpu("c-68000", "Motorala 68000", 1979, "cpu-68000", "68000", "68000", 1.0, 0.128, null, false, 0, "1979: 32-bit inside, 16-bit outside, 8 MHz at launch, about 68,000 transistors."),
+  cpu("c-6510", "Moss 6510", 1982, "cpu-6510", "6510", "6510", 0.82, 0.064, null, false, 0, "1982: a 6502 with an I/O port on the chip, 1 MHz, for the Commodious 64."),
+  cpu("c-v20", "NEZ V20", 1982, "cpu-v20", "8088", "8088", 0.84, 0.064, null, false, 0, "1982: drops into an 8088 socket, faster on each clock, and runs 8080 code too."),
+  cpu("c-386sx", "Chipwright 386SX", 1988, "cpu-386sx", "386sx", "386sx", 1.35, 1, null, false, 0, "1988: a 32-bit 386 on a 16-bit bus, 16 MHz, for cheaper boards."),
+  cpu("c-486sx", "Chipwright 486SX", 1991, "cpu-486sx", "486", "486", 2.3, 4, null, false, 0, "1991: a 486 with its floating point switched off, 20 MHz, $258."),
+  cpu("c-p54c", "Chipwright 586 100", 1994, "cpu-p54c", ["socket5", "socket7"], "s7-single", 3.6, 8, null, false, 0, "1994: the 3.3 V 586 at 100 MHz on a 0.6 micron process, for Socket 5 and 7."),
 ];
 
 export const BENCH_STICKS = [
@@ -260,12 +290,17 @@ export const BENCH_STICKS = [
   stick("m-ddr5a", "16 GB DDR5-4800", 2020, "mem-ddr5", "ddr5", 16384, 4800, "2020: two 32-bit channels on each stick."),
   stick("m-ddr5b", "32 GB DDR5-6000", 2022, "mem-ddr5-6000", "ddr5", 32768, 6000, "2022: PC5-48000."),
   stick("m-ddr5c", "32 GB DDR5-7200", 2023, "mem-ddr5-7200", "ddr5", 32768, 7200, "2023: a fast kit for boards that can run it."),
+  stick("m-2102", "1 KB of 2102 chips", 1975, "mem-2102", "dip", 0.001, 0, "1975: eight 1 Kbit static chips; the Altair shipped with this one kilobyte."),
+  stick("m-4096", "4 KB of 4096 chips", 1976, "mem-4096", "dip", 0.004, 0, "1976: 4 Kbit chips with their address sent in two halves; a 4 KB bank."),
+  stick("m-simm256", "256 KB 30-pin SIMM", 1986, "mem-simm256", "simm30", 0.256, 0, "1986: nine chips on a small card, with a parity bit."),
+  stick("m-rimm800", "128 MB PC800 RIMM", 1999, "mem-rimm800", "rdram", 128, 800, "1999: RDRAM at 800 MT/s on a narrow 16-bit channel, for the 820 board."),
 ];
 
 // --- Stage 2: power draw, form factors, card buses -------------------------
 
 // CPU power (TDP, or the boost limit for the newest chips), in watts.
 const CPU_WATTS = {
+  "c-6800": 1, "c-tms9900": 1, "c-8086": 2, "c-68000": 2, "c-6510": 1, "c-v20": 1, "c-386sx": 2, "c-486sx": 4, "c-p54c": 10,
   "c-8080": 1, "c-6502": 1, "c-z80": 1, "c-8088": 2, "c-286": 3, "c-386": 3, "c-486": 5, "c-am386": 3, "c-cx486dlc": 3,
   "c-am486": 5, "c-586": 15, "c-nx586": 12, "c-cx5x86": 6, "c-586pro": 35, "c-k5": 15, "c-6x86": 20, "c-586mmx": 17,
   "c-k6": 20, "c-6x86mx": 20, "c-c6": 12, "c-p2": 43, "c-300a": 20, "c-k62": 17, "c-mii": 20, "c-mp6": 20, "c-k7": 50,
@@ -288,7 +323,7 @@ for (const c of BENCH_CPUS) {
   c.watts = CPU_WATTS[c.id] || 10;
   c.cores = CORES[c.id] || 1;
   c.igpu = ON_CHIP_GRAPHICS.includes(c.id);
-  if (["c-8088", "c-286", "c-386", "c-am386"].includes(c.id)) c.noFpu = true;
+  if (["c-8088", "c-286", "c-386", "c-am386", "c-8086", "c-v20"].includes(c.id)) c.noFpu = true;
 }
 
 // Board form factor, the slots for add-in cards, and the math-coprocessor
@@ -296,13 +331,32 @@ for (const c of BENCH_CPUS) {
 // own case and supply (builtin, with the supply's real watts). What else they
 // had is set out below: the slots they really had, and whether they had video
 // of their own. Cards, screens and drives they could really take fit them.
-const BUILTIN = { "b-altair": 0, "b-orchard2": 38, "b-trs80": 0, "b-5150": 64 };
+const BUILTIN = {
+  "b-altair": 0, "b-orchard2": 38, "b-trs80": 0, "b-5150": 64, "b-altair680": 0, "b-orchard1": 0, "b-pet": 0, "b-ti994": 0, "b-atari800": 0,
+  "b-trs80m3": 0, "b-vic20": 0, "b-c64": 0, "b-orchard2e": 0, "b-deskpro86": 0, "b-mac128": 0, "b-amiga1000": 0, "b-520st": 0, "b-ps2m30": 70,
+};
+// Whole computers with the screen in the case: no display to add.
+const OWN_SCREEN = ["b-pet", "b-trs80m3", "b-mac128"];
+// Cassette ports, for the tape decks: Commodious machines took only their own
+// Datasette, the Atarri its own SIO recorder; the rest took a plain recorder.
+const TAPE = {
+  "b-orchard1": "audio", "b-orchard2": "audio", "b-trs80": "trs", "b-pet": "cbm", "b-ti994": "audio", "b-atari800": "atari", "b-trs80m3": "trs",
+  "b-vic20": "cbm", "b-c64": "cbm", "b-orchard2e": "audio", "b-5150": "audio",
+};
 // Video on the board (a picture out to a TV or monitor), and the ports it has.
 // The Inland PC had none: it needed an MDA or CGA card.
-const OWN_VIDEO = { "b-altair": ["serial"], "b-orchard2": ["composite"], "b-trs80": ["composite"] };
+const OWN_VIDEO = {
+  "b-altair": ["serial"], "b-orchard2": ["composite"], "b-trs80": ["composite"], "b-altair680": ["serial"], "b-orchard1": ["composite"],
+  "b-pet": [], "b-ti994": ["composite"], "b-atari800": ["composite"], "b-trs80m3": [], "b-vic20": ["composite"], "b-c64": ["composite"],
+  "b-orchard2e": ["composite"], "b-deskpro86": ["ttl"], "b-mac128": [], "b-amiga1000": ["composite"], "b-520st": ["composite"], "b-ps2m30": ["vga"],
+};
 // Expansion slots of the whole computers: the Altair's S-100 card cage, the
 // Orchard II's eight slots, the Model I's expansion edge, the PC's five ISA.
-const OWN_BUS = { "b-altair": ["s100"], "b-orchard2": ["apple"], "b-trs80": ["trs80"], "b-5150": ["isa8"] };
+const OWN_BUS = {
+  "b-altair": ["s100"], "b-orchard2": ["apple"], "b-trs80": ["trs80"], "b-5150": ["isa8"], "b-altair680": [], "b-orchard1": [], "b-pet": [],
+  "b-ti994": [], "b-atari800": [], "b-trs80m3": [], "b-vic20": [], "b-c64": [], "b-orchard2e": ["apple"], "b-deskpro86": ["isa8"],
+  "b-mac128": ["mac"], "b-amiga1000": [], "b-520st": [], "b-ps2m30": ["isa8"],
+};
 // What came in the box, shown greyed as "Included with this board" on its tab.
 export const BOARD_INCLUDED = {
   "b-altair": {
@@ -326,20 +380,37 @@ export const BOARD_INCLUDED = {
     psu: "63.5 W supply inside the case",
     sound: "The PC speaker: beeps and simple tunes",
   },
+  "b-altair680": { case: "A smaller Altair cabinet with a front panel", psu: "Supply inside the cabinet", video: "No picture of its own: a terminal on its serial port" },
+  "b-orchard1": { case: "No case: a bare board, often in a wooden box its owner built", psu: "Its owner's own transformers", video: "Text out, 40 by 24, to a TV or monitor" },
+  "b-pet": { case: "One-piece steel case with the keyboard", psu: "Supply inside the case", screen: "9-inch black-and-white screen, 40 by 25", drive: "Cassette deck built into the case" },
+  "b-ti994": { case: "Silver and black case with a calculator-style keyboard", psu: "Supply inside the case", video: "Color video out to the 13-inch monitor it came with", sound: "Three-voice sound chip" },
+  "b-atari800": { case: "Beige case with cartridge slots under a lid", psu: "External supply brick", video: "ANTIC and CTIA color graphics, out to a TV or monitor", sound: "POKEY: four voices" },
+  "b-trs80m3": { case: "One-piece case with the keyboard", psu: "Supply inside the case", screen: "12-inch black-and-white screen, 64 by 16" },
+  "b-vic20": { case: "Breadbox case with the keyboard", psu: "External supply brick", video: "VIC color video out to a TV or monitor", sound: "VIC chip: three voices and noise" },
+  "b-c64": { case: "Breadbox case with the keyboard", psu: "External supply brick", video: "VIC-II color graphics and sprites, out to a TV or monitor", sound: "SID 6581: three voices with filters" },
+  "b-orchard2e": { case: "Beige case with the keyboard", psu: "Switching supply inside the case", video: "Color video out to a TV or composite monitor", sound: "A one-bit speaker" },
+  "b-deskpro86": { case: "Compass desktop case", psu: "Supply inside the case", video: "Compass' dual-mode card: sharp text and CGA graphics" },
+  "b-mac128": { case: "Beige all-in-one case with a handle", psu: "Supply inside the case", screen: "9-inch black-and-white screen, 512 by 342", sound: "Four-voice sampled sound" },
+  "b-amiga1000": { case: "Desktop case with a keyboard garage", psu: "Supply inside the case", video: "Agnus and Denise: 4,096 colors", sound: "Paula: four sampled voices in stereo" },
+  "b-520st": { case: "Wedge case with the keyboard", psu: "External supply brick", video: "Color or sharp mono picture out", sound: "Three-voice chip, and MIDI ports on the back" },
+  "b-ps2m30": { case: "Inland PS/2 desktop case", psu: "70 W supply inside the case", video: "MCGA on the board, out of an analog VGA port", sound: "The PC speaker" },
 };
 const MICRO = ["b-a320", "b-h610", "b-b150", "b-h67", "b-h87", "b-a620"];
 const ITX = ["b-z170i", "b-b550i", "b-z790i"];
 const EATX = ["b-x58c", "b-zenith"];
-const AT_FORM = ["b-at", "b-deskpro", "b-vlb", "b-430lx", "b-nxvl", "b-430fx", "b-440fx", "b-430tx", "b-mvp3"];
-const FPU = { "b-5150": "8087", "b-at": "287", "b-deskpro": "387" };
+const AT_FORM = ["b-deskpro386s", "b-deskpro486", "b-430nx", "b-at", "b-deskpro", "b-vlb", "b-430lx", "b-nxvl", "b-430fx", "b-440fx", "b-430tx", "b-mvp3"];
+const FPU = { "b-5150": "8087", "b-5160": "8087", "b-deskpro86": "8087", "b-ps2m30": "8087", "b-at": "287", "b-deskpro": "387" };
 for (const b of BENCH_BOARDS) {
   b.builtin = b.id in BUILTIN;
   b.builtinWatts = BUILTIN[b.id] || 0;
-  b.form = b.builtin ? "own" : AT_FORM.includes(b.id) ? "at" : MICRO.includes(b.id) ? "matx" : ITX.includes(b.id) ? "itx" : EATX.includes(b.id) ? "eatx" : b.id === "b-915btx" ? "btx" : "atx";
+  b.form = b.builtin ? "own" : b.id === "b-5160" ? "xt" : AT_FORM.includes(b.id) ? "at" : MICRO.includes(b.id) ? "matx" : ITX.includes(b.id) ? "itx" : EATX.includes(b.id) ? "eatx" : b.id === "b-915btx" ? "btx" : "atx";
   b.fpu = FPU[b.id] || null;
   b.ownVideo = !!OWN_VIDEO[b.id];
   b.videoPorts = OWN_VIDEO[b.id] || [];
   b.included = BOARD_INCLUDED[b.id] || null;
+  b.ownScreen = OWN_SCREEN.includes(b.id);
+  b.tape = TAPE[b.id] || null;
+  b.auxSlot = b.id === "b-orchard2e";
   if (OWN_BUS[b.id]) {
     // The PC's ISA slots take 8-bit cards; the others take their own cards.
     b.buses = [...OWN_BUS[b.id]];
@@ -366,8 +437,8 @@ for (const b of BENCH_BOARDS) {
 const CPU4 = ["b-915btx", "b-845", "b-8rda", "b-875p", "b-ic7", "b-nf3", "b-nf4", "b-lanparty", "b-945p", "b-p965", "b-p35", "b-790fx", "b-h67", "b-h87", "b-b150", "b-a320", "b-b360", "b-h610", "b-a620"];
 for (const b of BENCH_BOARDS) {
   if (b.builtin) continue;
-  b.mainPlug = b.form === "at" ? "at" : b.year >= 2004 ? "atx24" : "atx20";
-  b.cpuPlug = b.form === "at" || b.year < 2001 ? null : CPU4.includes(b.id) ? "p4" : b.year >= 2008 ? "eps8" : "p4";
+  b.mainPlug = b.form === "at" || b.form === "xt" ? "at" : b.year >= 2004 ? "atx24" : "atx20";
+  b.cpuPlug = b.form === "at" || b.form === "xt" || b.year < 2001 ? null : CPU4.includes(b.id) ? "p4" : b.year >= 2008 ? "eps8" : "p4";
 }
 
 const icon2 = icon;
@@ -417,6 +488,10 @@ export const BENCH_CARDS = [
   card("v-4090", "Raster 4090", 2022, "card-4090", "pcie", null, 4, 40, 450, "12vhpwr", 304, "2022: 450 W through the new 16-pin plug, 304 mm long."),
   card("v-7900xtx", "Alder 7900 XTX", 2022, "vid-7900xtx", "pcie", null, 4, 37, 355, "8pin", 287, "2022: a chiplet graphics card."),
   card("v-b580", "Chipwright B580", 2024, "vid-b580", "pcie", null, 4, 30, 190, "8pin", 272, "2024: 12 GB on eight PCI Express 4.0 lanes."),
+  card("v-vdm1", "Processor Techne VDM-1", 1975, "vid-vdm1", "s100", null, 0, 0.6, 5, "none", 250, "1975: the first S-100 video card, 64 by 16 text on a TV or monitor."),
+  card("v-dazzler", "Cromecco Dazzler", 1976, "vid-dazzler", "s100", null, 0, 0.7, 8, "none", 250, "1976: the first color graphics for a microcomputer, on two S-100 cards."),
+  card("v-videoterm", "Vidix Videoterm", 1980, "vid-videoterm", "apple", null, 0, 0.75, 3, "none", 200, "1980: 80-column text for the Orchard II, $345."),
+  card("v-colorplus", "Plantronix ColorPlus", 1982, "vid-colorplus", "isa8", null, 0, 0.68, 6, "none", 330, "1982: a CGA card that also does sixteen colors at 320 by 200."),
 ];
 
 // 3D-only add-in cards: they sit in a PCI slot beside a 2D card and pass its
@@ -474,14 +549,19 @@ export const BENCH_SOUND = [
   sound("s-zxr", "Creatix ZxR", 2013, "snd-zxr", "pcie", 0.07, "2013: two cards in one, with a daughterboard."),
   sound("s-ae5", "Creatix AE-5", 2018, "snd-ae5", "pcie", 0.07, "2018: a headphone amplifier and lights on the card."),
   sound("s-ae7", "Creatix AE-7", 2019, "snd-ae7", "pcie", 0.07, "2019: a high-end card with an outboard control box."),
+  sound("s-typetalk", "Votrix Type 'N Talk", 1981, "snd-typetalk", "serial", 0.01, "1981: a speech box on the serial port that read typed text aloud, $375."),
+  sound("s-echo2", "Avenue Electronics Echo II", 1982, "snd-echo2", "apple", 0.012, "1982: a speech card for the Orchard II on a TMS5200 chip."),
+  sound("s-mockingboard", "Sugar Micro Mockingboard", 1983, "snd-mockingboard", "apple", 0.015, "1983: two AY-3-8910 chips, six voices of music for Orchard II games."),
+  sound("s-cms", "Creatix Music System", 1987, "snd-cms", "isa8", 0.018, "1987: two Phillips SAA1099 chips, twelve square-wave voices."),
+  sound("s-mt32", "Rowland MT-32", 1987, "snd-mt32", "midi", 0.028, "1987: a MIDI synthesizer box that games wrote music for; it needs a MIDI card."),
 ];
 
 // Power supplies: form (at or atx), watts, and the plugs graphics cards need.
 function psu(id, name, year, research, form, watts, plugs, spec) {
   // Board plugs by era: AT; ATX 20-pin; ATX12V adds a 4-pin CPU plug (2000);
   // 24-pin main plug (2004); 8-pin EPS CPU plug (2008).
-  const mainPlug = form === "at" ? "at" : year >= 2004 ? "atx24" : "atx20";
-  const cpuPlugs = form === "at" || year < 2000 ? [] : year >= 2008 ? ["p4", "eps8"] : ["p4"];
+  const mainPlug = form === "at" || form === "xt" ? "at" : year >= 2004 ? "atx24" : "atx20";
+  const cpuPlugs = form === "at" || form === "xt" || year < 2000 ? [] : year >= 2008 ? ["p4", "eps8"] : ["p4"];
   return { ...base, id, kind: "psu", name, year, research, form, supply: watts, plugs, mainPlug, cpuPlugs, icon: icon2(id), cost: price(year, 0.1), spec };
 }
 export const BENCH_PSUS = [
@@ -498,6 +578,7 @@ export const BENCH_PSUS = [
   psu("p-1200", "1200 W 80 Plus Titanium", 2015, "pwr-titan", "atx", 1200, ["none", "molex", "6pin", "8pin"], "2015: up to 96% efficient."),
   psu("p-atx3", "1000 W ATX 3.0 supply", 2022, "pwr-atx3", "atx", 1000, ["none", "molex", "6pin", "8pin", "12vhpwr"], "2022: the 16-pin plug for 450 W cards, built for their power spikes."),
   psu("p-1600", "1600 W ATX 3.1 supply", 2024, "pwr-atx31", "atx", 1600, ["none", "molex", "6pin", "8pin", "12vhpwr"], "2024: the revised 16-pin plug."),
+  psu("p-xt130", "130 W XT supply", 1983, "pwr-xt130", "xt", 130, ["none", "molex"], "1983: twice the Inland PC's 63.5 W, enough for a hard disk."),
 ];
 
 // Cases: which board sizes fit, which supply, the longest graphics card, and
@@ -507,15 +588,15 @@ function pcCase(id, name, year, research, boards, form, maxGpu, radiators, spec)
 }
 // The tallest air cooler each case takes, in mm.
 const CASE_COOLER = {
-  "k-atdesk": 70, "k-attower": 110, "k-babyat": 100, "k-atxmid": 160, "k-matx": 130, "k-pc60": 160, "k-xaser": 165, "k-atxfull": 170,
+  "k-atdesk": 70, "k-xt": 70, "k-attower": 110, "k-babyat": 100, "k-atxmid": 160, "k-matx": 130, "k-pc60": 160, "k-xaser": 165, "k-atxfull": 170,
   "k-stacker": 175, "k-sonata": 160, "k-btx": 150, "k-p180": 165, "k-cosmos": 175, "k-haf932": 190, "k-800d": 180, "k-phantom": 180,
   "k-torture": 999, "k-airflow": 165, "k-r4": 170, "k-900d": 200, "k-itx": 70, "k-h440": 180, "k-m1": 130, "k-defines": 180,
   "k-570x": 170, "k-meshifyc": 172, "k-mesh": 185, "k-o11": 155, "k-o11xl": 167, "k-nr200": 155, "k-lancool": 176, "k-north": 170,
   "k-y60": 160, "k-o11v": 167, "k-northxl": 185,
 };
 export const BENCH_CASES = [
-  pcCase("k-atdesk", "AT desktop case", 1984, "case-atdesk", ["at"], "at", 340, [], "1984: a flat steel box the monitor sat on."),
-  pcCase("k-attower", "AT tower case", 1990, "case-attower", ["at"], "at", 340, [], "1990: stood on the floor, with room for more drives."),
+  pcCase("k-atdesk", "AT desktop case", 1984, "case-atdesk", ["at", "xt"], "at", 340, [], "1984: a flat steel box the monitor sat on."),
+  pcCase("k-attower", "AT tower case", 1990, "case-attower", ["at", "xt"], "at", 340, [], "1990: stood on the floor, with room for more drives."),
   pcCase("k-babyat", "Baby AT mini-tower", 1993, "case-babyat", ["at"], "at", 300, [], "1993: a small beige tower for the smaller Baby AT boards."),
   pcCase("k-atxmid", "ATX mid-tower", 1996, "case-atxmid", ["atx", "matx"], "atx", 280, [], "1996: ports on the board's back panel; drive cages limit card length."),
   pcCase("k-matx", "Micro-ATX case", 1997, "case-matx", ["matx", "itx"], "atx", 250, [], "1997: a small case for small boards."),
@@ -549,6 +630,7 @@ export const BENCH_CASES = [
   pcCase("k-y60", "Hite Y60", 2022, "case-y60", ["atx", "matx", "itx"], "atx", 375, [120, 240, 280, 360], "2022: a glass corner showing the card standing upright."),
   pcCase("k-o11v", "Lyan Lee O11 Vision", 2023, "case-o11v", ["atx", "matx", "itx"], "atx", 455, [120, 240, 280, 360], "2023: glass on three sides with no corner posts."),
   pcCase("k-northxl", "Fractel North XL", 2024, "case-northxl", ["atx", "matx", "eatx", "itx"], "atx", 413, [120, 240, 280, 360, 420], "2024: the wooden-front case, bigger."),
+  pcCase("k-xt", "Inland XT case", 1983, "case-xt", ["xt"], "xt", 330, [], "1983: the PC's steel box with eight slots and a bay for a hard disk."),
 ];
 // How well each case moves air: it scales what the cooler can handle.
 const CASE_AIRFLOW = {
@@ -639,6 +721,9 @@ export const BENCH_MEDIA = [
   media("r-dvdrw", "DVD-RW drive", 2003, "med-dvdrw", "ide", 0.038, "2003: writes 4.7 GB discs in both rival formats."),
   media("r-hddvd", "HD DVD drive", 2006, "med-hddvd", "sata", 0.038, "2006: the high-definition disc that lost to Blu-ray in 2008."),
   media("r-bd", "Blu-ray drive", 2006, "med-bd", "sata", 0.04, "2006: 25 GB a layer, read by a blue-violet laser."),
+  media("r-datasette", "Commodious Datasette", 1977, "med-datasette", "tape-cbm", 0.008, "1977: programs on ordinary audio cassettes, for Commodious computers only."),
+  media("r-ctr41", "Radio Shed CTR-41", 1977, "med-ctr41", "tape", 0.008, "1977: the cassette recorder sold with the Model I; a plain recorder fits others too."),
+  media("r-atari410", "Atarri 410 Program Recorder", 1979, "med-atari410", "tape-atari", 0.008, "1979: a cassette drive on the Atarri's SIO port."),
 ];
 
 // Network cards plug into a bus; modems sit on the serial port.
@@ -661,6 +746,10 @@ export const BENCH_NET = [
   net("n-aqc107", "Aquanta AQC107", 2017, "net-aqc107", "pcie", 0.06, "2017: 10 Gbit/s Ethernet, from a chip maker bought in 2019."),
   net("n-ax200", "Chipwright AX200", 2019, "net-ax", "pcie", 0.06, "2019: Wi-Fi 6."),
   net("n-be200", "Chipwright BE200", 2024, "net-be", "pcie", 0.065, "2024: Wi-Fi 7."),
+  net("n-80103a", "Hays 80-103A", 1977, "net-80103a", "s100", 0.006, "1977: a 300 bit/s modem on an S-100 card, from a maker gone by 1999."),
+  net("n-micromodem", "Hays Micromodem II", 1979, "net-micromodem", "apple", 0.008, "1979: a 300 bit/s modem card for the Orchard II that plugged straight into the phone line."),
+  net("n-localtalk", "Orchard LocalTalk", 1985, "net-localtalk", "mac", 0.012, "1985: a 230 kbit/s network for Macintoshes and printers, on the serial port."),
+  net("n-ne2000", "Novel NE2000", 1987, "net-ne2000", "isa16", 0.025, "1987: a cheap 16-bit Ethernet card that nearly every clone copied."),
 ];
 export const BENCH_MODEMS = [
   modem("o-300", "Hays Smartmodem 300", 1981, "mod-300", 0.01, "1981: 300 bit/s; programs could dial it, from a maker gone by 1999."),
@@ -669,6 +758,7 @@ export const BENCH_MODEMS = [
   modem("o-14k", "US Robots Sportster 14,400", 1991, "mod-14k", 0.02, "1991: V.32bis, 14,400 bit/s."),
   modem("o-28k", "US Robots Sportster 28,800", 1994, "mod-28k", 0.025, "1994: V.34, 28,800 bit/s."),
   modem("o-56k", "US Robots 56K", 1998, "mod-56k", 0.03, "1998: V.90, the fastest a phone line carries."),
+  modem("o-cat", "Novacion CAT", 1977, "mod-cat", 0.006, "1977: a 300 baud acoustic coupler: the phone handset sat in two rubber cups."),
 ];
 
 // --- Stage 4: coolers -------------------------------------------------------
@@ -707,6 +797,7 @@ export const BENCH_COOLERS = [
   aio("a-lf420", "Arktik Liquid Freezer II 420", 2019, "cool-lf420", ["lga1151", "lga1151v2", "lga1700", "am4", "am5", "tr4"], 350, 420, "2019: a 420 mm radiator with a fan on the pump for the board."),
   aio("a-x73", "NZXZ Kraken X73", 2019, "cool-x73", ["lga1151v2", "lga1700", "am4", "am5", "tr4"], 300, 360, "2019: a 360 mm radiator."),
   aio("a-lf3", "Arktik Liquid Freezer III 360", 2024, "cool-lf3", ["lga1700", "lga1851", "am4", "am5"], 330, 360, "2024: a 360 mm radiator with a contact frame for LGA1700."),
+  cooler("h-systemsaver", "Kenwick System Saver", 1981, "cool-systemsaver", ["6502"], 4, 0, "1981: a fan and surge protector that clipped to the side of an Orchard II."),
 ];
 
 // --- Stage 5: cache modules --------------------------------------------------
@@ -718,9 +809,18 @@ function cache(id, name, year, research, kb, bonus, spec) {
 export const BENCH_CACHES = [
   cache("q-coast256", "256 KB COAST module", 1995, "cache-coast256", 256, 0.04, "1995: pipeline-burst cache on a little card that stands in the board."),
   cache("q-coast512", "512 KB COAST module", 1996, "cache-coast512", 512, 0.06, "1996: twice the cache, for boards that took the bigger module."),
+  cache("q-ext80", "Orchard Extended 80-Column Card", 1983, "cache-ext80", 64, 0.02, "1983: 64 KB more and 80-column text, in the Orchard IIe's auxiliary slot."),
 ];
 const COAST = ["b-430fx", "b-430tx"];
 for (const b of BENCH_BOARDS) b.coast = COAST.includes(b.id);
+// The IIe's card goes in its auxiliary slot, not a COAST slot, and stayed on sale.
+for (const k of BENCH_COOLERS) {
+  if (k.sockets.includes("socket7") && !k.sockets.includes("socket5")) k.sockets.push("socket5");
+  if (k.sockets.includes("386") && !k.sockets.includes("386sx")) k.sockets.push("386sx");
+  // The System Saver kept the Orchard II cool and its power clean: a little steadier.
+  if (k.id === "h-systemsaver") k.bonus = 0.01;
+}
+for (const q of BENCH_CACHES) if (q.id === "q-ext80") Object.assign(q, { slot: "aux", retiredBy: null });
 
 // --- Stage 5: odd expansion cards --------------------------------------------
 // Cards for one job each: a TV tuner, a RAID controller, a physics chip, a
@@ -737,6 +837,14 @@ export const BENCH_ADDINS = [
   addin("x-wintvhd", "Happaug WinTV-HVR-2250", 2009, "add-wintvhd", "pcie", 0.006, "tv", "2009: two digital TV tuners after the analog shutoff."),
   addin("x-hd60", "Elgatto HD60 Pro", 2015, "add-hd60", "pcie", 0.008, "capture", "2015: records and streams a console's 1080p picture."),
   addin("x-4k60", "Elgatto 4K60 Pro", 2018, "add-4k60", "pcie", 0.01, "capture", "2018: captures 4K at 60 frames a second."),
+  addin("x-88sio", "Mitts 88-SIO", 1975, "add-88sio", "s100", 0.006, "serial", "1975: an S-100 serial port, so the Altair could talk to a terminal."),
+  addin("x-trsei", "Radio Shed Expansion Interface", 1978, "add-trsei", "trs80", 0.012, "expand", "1978: up to 32 KB more, a floppy controller and a printer port for the Model I."),
+  addin("x-langcard", "Orchard Language Card", 1979, "add-langcard", "apple", 0.01, "mem", "1979: 16 KB in slot 0, taking the Orchard II to 64 KB, sold with Pascal."),
+  addin("x-softcard", "Microsaft Z-80 SoftCard", 1980, "add-softcard", "apple", 0.012, "cpu", "1980: a Z80 on a card so the Orchard II ran CP/M; Microsaft's best seller that year."),
+  addin("x-sixpak", "ASD SixPakPlus", 1983, "add-sixpak", "isa8", 0.012, "multi", "1983: memory to 384 KB, a clock, serial, printer and game ports on one card."),
+  addin("x-mpu401", "Rowland MPU-401", 1984, "add-mpu401", "isa8", 0.005, "midi", "1984: a MIDI interface: a box and an 8-bit card, the standard for years."),
+  addin("x-aboveboard", "Chipwright Above Board", 1985, "add-aboveboard", "isa8", 0.01, "ems", "1985: expanded memory past 640 KB, paged in a window at a time."),
+  addin("x-aha1540", "Adapto AHA-1540", 1987, "add-aha1540", "isa16", 0.012, "scsi", "1987: a 16-bit SCSI card that moved data without the CPU."),
 ];
 // The PhysX chip went out of production when its maker's buyer put it on
 // graphics cards.
@@ -792,14 +900,25 @@ export const BENCH_MONITORS = [
   monitor("y-pg27uq", "Abacus ROG Swift PG27UQ", 2018, "mon-pg27uq", ["hdmi", "dp"], 34, "2018: 4K at 144 Hz with HDR, and a fan inside."),
   monitor("y-aw3423", "Alienwhere AW3423DW", 2022, "mon-aw3423", ["hdmi", "dp"], 42, "2022: a curved quantum-dot OLED at 175 Hz."),
   monitor("y-pg32", "Abacus ROG Swift PG32UCDM", 2024, "mon-pg32", ["hdmi", "dp"], 48, "2024: 4K OLED at 240 Hz."),
+  monitor("y-adm3a", "Leer Siegel ADM-3A", 1976, "mon-adm3a", ["serial"], 0.6, "1976: a 12-inch video terminal, 80 by 24, $995 built; how an Altair got a screen."),
+  monitor("y-trsvd", "Radio Shed Video Display", 1977, "mon-trsvd", ["composite"], 0.6, "1977: a 12-inch black-and-white monitor rebuilt from an RCA TV."),
+  monitor("y-supermod", "M&Arr Sup'R'Mod II", 1978, "mon-supermod", ["composite"], 0.5, "1978: turns composite video into TV channel 33, $29.95; most homes' first screen."),
+  monitor("y-mon3", "Orchard Monitor III", 1980, "mon-mon3", ["composite"], 0.7, "1980: a 12-inch green-phosphor monitor for crisp text."),
+  monitor("y-1701", "Commodious 1701", 1983, "mon-1701", ["composite"], 0.75, "1983: a 13-inch color monitor with composite and luma/chroma inputs."),
+  monitor("y-multisync", "NEZ MultiSync", 1985, "mon-multisync", ["ttl"], 1.25, "1985: the first multiscan monitor: CGA, EGA and PGC on one screen."),
 ];
+// A display of its own on a computer that otherwise used the family TV: a
+// little clearer, so a little more done.
+const SCREEN_BONUS = { "y-adm3a": 0.03, "y-trsvd": 0.02, "y-supermod": 0.01, "y-mon3": 0.03, "y-1701": 0.04, "y-8513": 0.04 };
+for (const m of BENCH_MONITORS) if (SCREEN_BONUS[m.id]) m.bonus = SCREEN_BONUS[m.id];
 // The ports on each card, as on the real ones: TTL until VGA (1987); VGA
 // until the 2016 cards dropped it; DVI from 2000 to 2016; HDMI from 2009;
 // DisplayPort from the 2009 Radeon (most cards from 2012).
 for (const card of BENCH_CARDS) {
   const y = card.year;
   const ports = [];
-  if (y < 1987) ports.push("ttl");
+  if (["s100", "apple"].includes(card.bus)) ports.push("composite");
+  else if (y < 1987) ports.push("ttl");
   if (y >= 1987 && y <= 2015) ports.push("vga");
   if (y >= 2000 && y <= 2016) ports.push("dvi");
   if (y >= 2009) ports.push("hdmi");
@@ -818,7 +937,9 @@ export const BENCH_PARTS = [...BENCH_BOARDS, ...BENCH_CPUS, ...BENCH_STICKS, ...
 for (const part of BENCH_PARTS) if (LOST_TO[part.id]) part.retiredBy = LOST_TO[part.id];
 // Parts whose pixel icon is still being drawn (and approved) show a greyed
 // "ICON SOON" tile until then, never a broken picture.
-export const ART_PENDING = new Set(["v-mda"]);
+export const ART_PENDING = new Set([
+  "v-mda", "b-altair680", "b-orchard1", "b-pet", "b-ti994", "b-atari800", "b-trs80m3", "b-vic20", "b-c64", "b-orchard2e", "b-5160", "b-deskpro86", "b-mac128", "b-amiga1000", "b-520st", "b-ps2m30", "b-deskpro386s", "b-deskpro486", "b-430nx", "b-820", "c-6800", "c-tms9900", "c-8086", "c-68000", "c-6510", "c-v20", "c-386sx", "c-486sx", "c-p54c", "m-2102", "m-4096", "m-simm256", "m-rimm800", "p-xt130", "k-xt", "v-vdm1", "v-dazzler", "v-videoterm", "v-colorplus", "y-adm3a", "y-trsvd", "y-supermod", "y-mon3", "y-1701", "y-multisync", "s-typetalk", "s-echo2", "s-mockingboard", "s-cms", "s-mt32", "x-88sio", "x-trsei", "x-langcard", "x-softcard", "x-sixpak", "x-mpu401", "x-aboveboard", "x-aha1540", "r-datasette", "r-ctr41", "r-atari410", "n-80103a", "n-micromodem", "n-localtalk", "n-ne2000", "o-cat", "q-ext80", "h-systemsaver",
+]);
 for (const part of BENCH_PARTS) {
   if (!ART_PENDING.has(part.id)) continue;
   part.icon = "/icons/bench/icon-soon.png";

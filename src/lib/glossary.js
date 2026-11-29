@@ -7,7 +7,7 @@ import { HUB_LABEL } from "./hub.js";
 export const GLOSSARY = {
   bench: {
     term: "PC BUILD BENCH",
-    text: "A plant in HQ from Home Computers: the lab builds one PC from real parts. The CPU must match the board's socket and chipset, memory its slots, cards its slots (S-100, Orchard II, ISA, PCI, AGP, PCI Express), and the supply its plugs. Whole computers keep their own case and supply. The PC makes R&D points.",
+    text: "A plant in HQ from Home Computers: the lab builds one PC from real parts. The CPU must match the board's socket and chipset, memory its slots, cards its slots (S-100, Orchard II, ISA, PCI, AGP, PCI Express), and the supply its plugs. Whole computers keep their own case and supply, and all-in-ones their screen. Tape decks need the right cassette port. The PC makes R&D points.",
   },
   bottleneck: {
     term: "BOTTLENECK",

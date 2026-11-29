@@ -53,7 +53,7 @@ test("TECH splits Home PC from the server room, labels where each card is used, 
   await expect(page.locator("[data-research-tab='servers']")).toBeVisible();
   await page.locator("[data-research-tab='servers']").click();
   await expect(page.locator("[data-server-tier]")).toHaveCount(3);
-  await expect(page.locator("[data-server-tier='super']")).toContainText("Maynard 11/20");
+  await expect(page.locator("[data-server-tier='super']")).toContainText("Command Data 6600");
   await expect(page.locator("[data-research-item='srv-7090'] [data-research-where]")).toHaveText("USED IN: SERVER ROOM");
   expectClean(seen);
 });

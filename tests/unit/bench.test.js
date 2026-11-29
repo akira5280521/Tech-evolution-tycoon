@@ -250,9 +250,10 @@ test("monitors: ports must match, and a monitor caps the graphics it shows", () 
   assert.match(fitPart(pc, "bench", "y-fw900").reason, /No VGA port/);
   assert.match(fitPart(pc, "bench", "y-3007").reason, /No DVI port/);
   assert.ok(!fitPart(pc, "bench", "y-pg32").reason);
-  // The 1981 card only drives the TTL monitors; built-in computers need none.
+  // The 1981 card only drives the TTL monitors; the Orchard II's own video
+  // is composite, so a TTL monitor doesn't plug into it.
   assert.ok(!fitPart({ "b-5150": 1, "c-8088": 1, "v-cga": 1 }, "bench", "y-5153").reason);
-  assert.match(fitPart({ "b-orchard2": 1 }, "bench", "y-5153").reason, /own screen/);
+  assert.match(fitPart({ "b-orchard2": 1 }, "bench", "y-5153").reason, /No TTL port on the Orchard II board's video/);
   // No monitor: a borrowed screen shows 90%; an old one caps a new card.
   const bare = benchStock(pc);
   const capped = benchStock({ ...pc, "y-p2715q": 1 });

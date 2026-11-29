@@ -3,7 +3,7 @@
 // is judged with the cheapest power, cooling, memory and disk it needs to run,
 // the same way the best-next-part suggestion judges it.
 
-import { PARTS, SHARE_CAP, facilityReport, fitPart, partMax, partPlantOpen, supportPlan } from "./facilities.js";
+import { PARTS, SHARE_CAP, benchStock, facilityReport, fitPart, memSize, partMax, partPlantOpen, supportPlan } from "./facilities.js";
 import { awayBankHours, serverOutput } from "./research.js";
 
 // The page asks for every row's value on every tick; the answer only moves
@@ -47,7 +47,7 @@ function computePartValue(state, facilityId, partId, businessPerSecond) {
       awayHours: Math.max(0, awayHours),
       cost: plan.cost,
       extras: plan.extras,
-      why: added > 0 || awayHours > 0 ? null : notNeeded(part, facilityId),
+      why: added > 0 || awayHours > 0 ? null : facilityId === "bench" ? benchNotNeeded(part, state) : notNeeded(part, facilityId),
     };
   }
   const before = facilityReport(state, businessPerSecond);
@@ -73,6 +73,40 @@ export function extrasText(extras) {
   const parts = [...counts].map(([name, n]) => (n > 1 ? `${n}x ${name}` : name));
   if (parts.length <= 1) return parts.join("");
   return `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}`;
+}
+
+// Why a bench part adds nothing, in words about this PC (GD-15 item 15c):
+// never a bare "Adds nothing".
+export function benchNotNeeded(part, state) {
+  const counts = state?.facilities?.bench || {};
+  const b = benchStock(counts, { oc: state?.benchOc !== false });
+  const on = (kind) => PARTS.find((p) => p.kind === kind && p.fits.includes("bench") && (counts[p.id] || 0) > 0) || null;
+  const cur = on(part.kind);
+  if (part.kind === "board") return "Adds nothing by itself: it's the CPU in it that counts.";
+  if (!b.board) return "Adds nothing until a board and CPU are on the bench.";
+  if (part.kind === "cpu") return `Adds nothing: it isn't faster than the ${b.cpu?.name || "CPU"} on the bench.`;
+  if (!b.cpu) return "Adds nothing until a CPU is on the bench.";
+  if (part.kind === "stick") return `Adds nothing now: the ${b.cpu.name} has the ${memSize(b.needMb)} it needs.`;
+  if (part.kind === "psu") return `Adds nothing now: the PC draws ${Math.round(b.draw)} W and its ${b.supply} W supply covers that.`;
+  if (part.kind === "cooler") {
+    return b.heat <= b.coolCap
+      ? `Adds nothing now: the ${b.cpu.name} makes ${Math.round(b.heat)} W and ${b.cooler ? `the ${b.cooler.name} moves ${b.coolCap} W` : "runs cool without a cooler"}.`
+      : `Adds nothing: it can't move the ${Math.round(b.heat)} W the ${b.cpu.name} makes any better.`;
+  }
+  if (part.kind === "video" || part.kind === "accel") {
+    if (b.bottleneck === "cpu" || b.gfx >= b.cpuPerf) return `Adds nothing now: the ${b.cpu.name} can't feed faster graphics; a faster CPU first.`;
+    return `Adds nothing: it isn't faster than the ${b.card?.name || "graphics"} on the bench.`;
+  }
+  if (part.kind === "monitor") {
+    if (b.ownScreen && !(part.bonus > 0)) return "Adds nothing: the computer already makes its picture on the TV.";
+    if (b.screenOn && !b.screenCapped) return `Adds nothing now: the ${b.monitor.name} already shows all the graphics.`;
+    return `Adds nothing: it shows no more than the ${b.monitor?.name || "screen"} on the bench.`;
+  }
+  if (part.kind === "fpu") return b.cpu.noFpu ? `Adds nothing: it doesn't fit the ${b.board.name}'s math socket.` : `Adds nothing: the ${b.cpu.name} has floating point built in.`;
+  if (part.kind === "drive") return `Adds nothing now: the ${b.drive?.name || "disk"} is already as fast as the ${b.cpu.name} needs.`;
+  if (part.kind === "case") return cur ? `Adds nothing over the ${cur.name}: the same airflow and the same fit.` : "Adds nothing: the board doesn't fit it.";
+  if (cur) return `Adds nothing over the ${cur.name} already on the bench.`;
+  return `Adds nothing to this PC: the ${b.board.name} can't use it.`;
 }
 
 function notNeeded(part, facilityId) {

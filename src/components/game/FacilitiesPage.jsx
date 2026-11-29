@@ -24,6 +24,8 @@ import {
   partMaterials,
   partShort,
   benchJob,
+  benchIncluded,
+  benchTabSoon,
   roomJob,
   stageJobs,
 } from "@/lib/facilities";
@@ -65,7 +67,7 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
       <div className="flex items-start justify-between gap-2">
         {part.icon && (
           // The art leaves a wide empty border; zoom in so the part fills the box.
-          <div className={`h-14 w-14 shrink-0 overflow-hidden border-2 border-[var(--game-border-strong)] bg-[var(--game-bg)] ${dim ? "opacity-60" : ""}`}>
+          <div data-icon-soon={part.iconSoon ? "" : undefined} className={`h-14 w-14 shrink-0 overflow-hidden border-2 border-[var(--game-border-strong)] bg-[var(--game-bg)] ${dim || part.iconSoon ? "opacity-60" : ""}`}>
             <img src={part.icon} alt="" className="pixel-art h-full w-full scale-[1.4] object-contain" />
           </div>
         )}
@@ -165,12 +167,14 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
   // older ones on request.
   let hiddenOld = 0;
   let hiddenLater = 0;
+  let tabSoon = null;
   if (bench) {
     const year = playerYear(state);
     const kinds = BENCH_TABS.find(([id]) => id === benchTab)?.[2] || [benchTab];
     const all = parts.filter((part) => kinds.includes(part.kind)).sort((a, b) => b.year - a.year || b.cost - a.cost);
     const reached = all.filter((part) => part.year <= year);
     hiddenLater = all.length - reached.length;
+    tabSoon = benchTabSoon(reached.length, hiddenLater);
     const keep = reached.filter((part, i) => showAll || i < BENCH_SHOWN || (counts[part.id] || 0) > 0);
     hiddenOld = reached.length - keep.length;
     parts = keep;
@@ -245,10 +249,11 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
             {row.board ? `, ${row.sticks} of ${row.board.slots} slots used` : ""}
             {row.memSpeed ? ` · memory at ${row.memSpeed} MT/s (rated ${row.rated})` : ""}
             {row.overclock > 1 ? " · overclocked +10%" : ""}
-            {row.board && !row.board.builtin ? ` · Graphics: ${row.card?.name || (row.cpu?.igpu ? "on the CPU" : "none")} · Power: ${Math.round(row.draw)} W of ${row.supply || 0} W` : ""}
+            {row.board ? ` · Graphics: ${row.card?.name || (row.cpu?.igpu ? "on the CPU" : row.board.ownVideo ? "the computer's own" : "none")}` : ""}
+            {row.board && (!row.board.builtin || row.board.builtinWatts > 0) ? ` · Power: ${Math.round(row.draw)} W of ${row.supply || 0} W` : ""}
             {row.link ? ` · PCIe ${row.link}.0` : ""}
             {row.cpu && row.cpu.watts > 5 ? ` · Cooling: ${row.cooler ? `${row.cooler.name}, ${row.coolCap} W for ${Math.round(row.heat)} W` : "none"}` : ""}
-            {row.board && !row.board.builtin ? ` · Drive: ${row.drive ? `${row.drive.name}, ${row.driveText}, ${Number(row.driveMbs.toFixed(1))} MB/s` : "none"}` : ""}
+            {row.board ? ` · Drive: ${row.drive ? `${row.drive.name}, ${row.driveText}, ${Number(row.driveMbs.toFixed(1))} MB/s` : "none"}` : ""}
           </p>
         )}
         {open && !research && !bench && row.gpus > 0 && (
@@ -325,6 +330,17 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
           </div>
         )}
         <div className="mt-2 space-y-2">
+          {open && bench && benchIncluded(row.board, benchTab) && (
+            <div data-bench-included aria-disabled="true" className="border-2 border-[var(--game-border)] bg-[var(--game-bg)] p-2 opacity-60">
+              <p className="font-pixel text-[0.5rem] leading-4 text-[var(--game-muted)]">INCLUDED WITH THIS BOARD</p>
+              <p className="break-words font-term text-base leading-5 text-[var(--game-muted)]">{benchIncluded(row.board, benchTab)}.</p>
+            </div>
+          )}
+          {open && bench && tabSoon && (
+            <p data-bench-soon aria-disabled="true" className="border-2 border-[var(--game-border)] p-2 font-pixel text-[0.5rem] leading-4 text-[var(--game-dim)] opacity-60">
+              {tabSoon}
+            </p>
+          )}
           {parts.map((part) => (
             <PartRow
               key={part.id}
@@ -350,7 +366,7 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
             </GoldButton>
           </div>
         )}
-        {open && bench && hiddenLater > 0 && (
+        {open && bench && hiddenLater > 0 && !tabSoon && (
           <p data-bench-later className="mt-2 break-words font-term text-base leading-5 text-[var(--game-muted)]">
             {hiddenLater} more come with later eras.
           </p>

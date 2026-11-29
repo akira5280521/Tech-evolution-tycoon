@@ -292,9 +292,41 @@ for (const c of BENCH_CPUS) {
 }
 
 // Board form factor, the slots for add-in cards, and the math-coprocessor
-// socket. The 1970s boards and the Inland PC came in their own case with
-// their own supply and video (builtin).
-const BUILTIN = { "b-altair": 0, "b-orchard2": 0, "b-trs80": 0, "b-5150": 64 };
+// socket. The 1970s boards and the Inland PC came as whole computers: their
+// own case and supply (builtin, with the supply's real watts). What else they
+// had is set out below: the slots they really had, and whether they had video
+// of their own. Cards, screens and drives they could really take fit them.
+const BUILTIN = { "b-altair": 0, "b-orchard2": 38, "b-trs80": 0, "b-5150": 64 };
+// Video on the board (a picture out to a TV or monitor), and the ports it has.
+// The Inland PC had none: it needed an MDA or CGA card.
+const OWN_VIDEO = { "b-altair": ["serial"], "b-orchard2": ["composite"], "b-trs80": ["composite"] };
+// Expansion slots of the whole computers: the Altair's S-100 card cage, the
+// Orchard II's eight slots, the Model I's expansion edge, the PC's five ISA.
+const OWN_BUS = { "b-altair": ["s100"], "b-orchard2": ["apple"], "b-trs80": ["trs80"], "b-5150": ["isa8"] };
+// What came in the box, shown greyed as "Included with this board" on its tab.
+export const BOARD_INCLUDED = {
+  "b-altair": {
+    case: "Blue-and-grey Altair cabinet with a front panel of switches and lights",
+    psu: "Linear supply inside the cabinet (+8 V and ±16 V, unregulated)",
+    video: "No picture of its own: the front-panel lights, or a terminal on a serial card",
+  },
+  "b-orchard2": {
+    case: "Beige moulded-plastic case with the keyboard built in",
+    psu: "38 W switching supply inside the case",
+    video: "Color video out, 280 by 192, to a TV or composite monitor",
+    sound: "A one-bit speaker that clicks out tunes",
+  },
+  "b-trs80": {
+    case: "Keyboard unit with the board inside",
+    psu: "External supply brick",
+    video: "64 by 16 text out to the Video Display (or a TV)",
+  },
+  "b-5150": {
+    case: "Inland PC steel desktop case",
+    psu: "63.5 W supply inside the case",
+    sound: "The PC speaker: beeps and simple tunes",
+  },
+};
 const MICRO = ["b-a320", "b-h610", "b-b150", "b-h67", "b-h87", "b-a620"];
 const ITX = ["b-z170i", "b-b550i", "b-z790i"];
 const EATX = ["b-x58c", "b-zenith"];
@@ -305,6 +337,15 @@ for (const b of BENCH_BOARDS) {
   b.builtinWatts = BUILTIN[b.id] || 0;
   b.form = b.builtin ? "own" : AT_FORM.includes(b.id) ? "at" : MICRO.includes(b.id) ? "matx" : ITX.includes(b.id) ? "itx" : EATX.includes(b.id) ? "eatx" : b.id === "b-915btx" ? "btx" : "atx";
   b.fpu = FPU[b.id] || null;
+  b.ownVideo = !!OWN_VIDEO[b.id];
+  b.videoPorts = OWN_VIDEO[b.id] || [];
+  b.included = BOARD_INCLUDED[b.id] || null;
+  if (OWN_BUS[b.id]) {
+    // The PC's ISA slots take 8-bit cards; the others take their own cards.
+    b.buses = [...OWN_BUS[b.id]];
+    b.onboardSound = 0;
+    continue;
+  }
   const buses = [];
   if (b.gpuSlot === "isa8") buses.push("isa8");
   if (["isa16", "vlb"].includes(b.gpuSlot) || (b.year <= 1999 && ["pci", "agp-3.3"].includes(b.gpuSlot))) buses.push("isa8", "isa16");
@@ -337,6 +378,7 @@ function card(id, name, year, research, bus, key, pcie, gfx, watts, plug, length
   return { ...base, id, kind: "video", name, year, research, bus, agpKey: key, pcie, gfx, watts, plug, length, icon: icon2(id), cost: price(year, 0.35), spec };
 }
 export const BENCH_CARDS = [
+  card("v-mda", "Inland Monochrome Display Adapter", 1981, "vid-mda", "isa8", null, 0, 0.55, 5, "none", 330, "1981: sharp 80-column text for the 5151 display, with a printer port; no graphics."),
   card("v-cga", "Inland CGA card", 1981, "vid-cga", "isa8", null, 0, 0.6, 5, "none", 300, "1981: four colors at 320 by 200, sixteen in text."),
   card("v-herc", "Herakles Graphics Card", 1982, "vid-herc", "isa8", null, 0, 0.65, 5, "none", 300, "1982: sharp 720 by 348 monochrome, from a maker long gone."),
   card("v-ega", "Inland EGA card", 1984, "vid-ega", "isa8", null, 0, 0.9, 8, "none", 300, "1984: sixteen colors at 640 by 350."),
@@ -735,7 +777,7 @@ function monitor(id, name, year, research, ports, cap, spec) {
   return { ...base, id, kind: "monitor", name, year, research, ports, cap, icon: icon2(id), cost: price(year, 0.12), spec };
 }
 export const BENCH_MONITORS = [
-  monitor("y-5151", "Inland 5151 display", 1981, "mon-5151", ["ttl"], 0.7, "1981: green text on black, 80 columns, no graphics with the plain card."),
+  monitor("y-5151", "Inland 5151 display", 1981, "mon-5151", ["ttl"], 0.7, "1981: green text on black, 80 columns, for the Monochrome Display Adapter."),
   monitor("y-5153", "Inland 5153 color display", 1983, "mon-5153", ["ttl"], 0.8, "1983: sixteen colors for CGA."),
   monitor("y-5154", "Inland 5154 enhanced display", 1984, "mon-5154", ["ttl"], 1.1, "1984: 640 by 350 for EGA."),
   monitor("y-8513", "Inland 8513 color display", 1987, "mon-8513", ["vga"], 1.6, "1987: the first VGA monitor, analog, 640 by 480."),
@@ -774,6 +816,14 @@ const LOST_TO = { "r-hddvd": "med-bd", "n-tokenring": "net-100", "b-915btx": "ca
 
 export const BENCH_PARTS = [...BENCH_BOARDS, ...BENCH_CPUS, ...BENCH_STICKS, ...BENCH_CACHES, ...BENCH_CARDS, ...BENCH_MONITORS, ...BENCH_BRIDGES, ...BENCH_ACCELS, ...BENCH_ADDINS, ...BENCH_SOUND, ...BENCH_PSUS, ...BENCH_CASES, ...BENCH_FPUS, ...BENCH_DRIVES, ...BENCH_MEDIA, ...BENCH_NET, ...BENCH_MODEMS, ...BENCH_COOLERS];
 for (const part of BENCH_PARTS) if (LOST_TO[part.id]) part.retiredBy = LOST_TO[part.id];
+// Parts whose pixel icon is still being drawn (and approved) show a greyed
+// "ICON SOON" tile until then, never a broken picture.
+export const ART_PENDING = new Set(["v-mda"]);
+for (const part of BENCH_PARTS) {
+  if (!ART_PENDING.has(part.id)) continue;
+  part.icon = "/icons/bench/icon-soon.png";
+  part.iconSoon = true;
+}
 
 // R&D a second for each point of CPU perf at full memory. Tuned in the
 // simulation so the bench adds about a tenth of what the research servers make.

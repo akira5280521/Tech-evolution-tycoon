@@ -46,6 +46,8 @@ export const HOWTO_GUIDES = [
       "The bench builds one PC at a time from parts that fit: a board, a CPU for that board's socket, and memory for its slots.",
       "The bench tells you if a part doesn't fit. The finished PC makes R&D points. TECH runs one project at a time.",
       "ROOM STATUS under the bench shows the PC's speed, memory, CPU heat against the cooler, and power against the supply. A red bar says what to add.",
+      "The first computers (Altair, Orchard II, Model I, Inland PC) came whole: their case and supply show greyed as INCLUDED WITH THIS BOARD. They still take the cards, displays, drives and modems they really could. The Inland PC has no video of its own and needs a display card; the others play on a TV until you add a display.",
+      "A tab with nothing for your year yet says COMING SOON. A part that adds nothing says why.",
     ],
   },
   {

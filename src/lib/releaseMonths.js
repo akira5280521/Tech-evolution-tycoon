@@ -22,7 +22,7 @@ export const RELEASE_MONTH = {
   "gpu-2d": 6, "gpu-3d": 10, "gpu-256": 10, "gpu-3": 2, "gpu-8800": 11, "gpu-100": 6, "gpu-2080": 9,
   "card-1080": 5, "card-p100": 6, "card-v100": 6, "card-3090": 9, "card-a100": 11, "card-3060": 2,
   "card-4090": 10, "card-h100": 9, "card-b200": 3,
-  "vid-cga": 8, "mon-5151": 8, "vid-herc": 6, "mon-5153": 3, "vid-ega": 10, "mon-5154": 10, "vid-vga": 4,
+  "vid-mda": 8, "vid-cga": 8, "mon-5151": 8, "vid-herc": 6, "mon-5153": 3, "vid-ega": 10, "mon-5154": 10, "vid-vga": 4,
   "mon-8513": 4, "vid-et4000": 6, "mon-ms3d": 6, "vid-928": 6, "vid-virge": 11, "mon-17sf": 6,
   "vid-verite": 6, "vid-pcx1": 6, "vid-riva128": 4, "vid-ragepro": 6, "vid-apocalypse": 6, "vid-tnt": 9,
   "vid-voodoo2": 2, "vid-obsidian": 6, "vid-voodoo3": 4, "vid-radeon": 7, "vid-voodoo5": 6, "mon-fw900": 6,

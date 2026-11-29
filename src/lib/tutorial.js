@@ -247,7 +247,7 @@ export const FACILITY_TOURS = [
     route: "/facilities/bench",
     steps: [
       { id: "bench-intro", title: "PC BUILD BENCH", text: "The lab builds one PC at a time. It needs a board, a CPU that fits that board's socket, and memory that fits its slots.", target: "[data-facility='bench']", manual: true },
-      { id: "bench-parts", title: "FIT THE PARTS", text: "Start with a board, then a CPU for its socket, then memory for its slots. The bench tells you if something doesn't fit. The PC makes R&D points.", target: "[data-facility='bench']", manual: true },
+      { id: "bench-parts", title: "FIT THE PARTS", text: "Start with a board, then a CPU for its socket, then memory for its slots. The bench tells you if something doesn't fit, and greys out what a whole computer already includes. The PC makes R&D points.", target: "[data-facility='bench']", manual: true },
       { id: "bench-status", title: "ROOM STATUS", text: "ROOM STATUS under the bench shows the PC's speed, memory, CPU heat and power against their limits. A red bar says what to add.", target: "[data-room-status='bench']", manual: true, button: "DONE" },
     ],
   },

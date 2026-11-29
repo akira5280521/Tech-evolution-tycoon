@@ -935,16 +935,12 @@ const LOST_TO = { "r-hddvd": "med-bd", "n-tokenring": "net-100", "b-915btx": "ca
 
 export const BENCH_PARTS = [...BENCH_BOARDS, ...BENCH_CPUS, ...BENCH_STICKS, ...BENCH_CACHES, ...BENCH_CARDS, ...BENCH_MONITORS, ...BENCH_BRIDGES, ...BENCH_ACCELS, ...BENCH_ADDINS, ...BENCH_SOUND, ...BENCH_PSUS, ...BENCH_CASES, ...BENCH_FPUS, ...BENCH_DRIVES, ...BENCH_MEDIA, ...BENCH_NET, ...BENCH_MODEMS, ...BENCH_COOLERS];
 for (const part of BENCH_PARTS) if (LOST_TO[part.id]) part.retiredBy = LOST_TO[part.id];
-// Parts whose pixel icon is still being drawn (and approved) show a greyed
-// "ICON SOON" tile until then, never a broken picture.
-export const ART_PENDING = new Set([
+// Parts added from the 2026 hardware audit. Their icons are first drafts
+// (placeholders until a reference-photo detail pass); any part still without
+// art can set iconSoon for the greyed "ICON SOON" tile instead.
+export const AUDIT_PARTS = new Set([
   "v-mda", "b-altair680", "b-orchard1", "b-pet", "b-ti994", "b-atari800", "b-trs80m3", "b-vic20", "b-c64", "b-orchard2e", "b-5160", "b-deskpro86", "b-mac128", "b-amiga1000", "b-520st", "b-ps2m30", "b-deskpro386s", "b-deskpro486", "b-430nx", "b-820", "c-6800", "c-tms9900", "c-8086", "c-68000", "c-6510", "c-v20", "c-386sx", "c-486sx", "c-p54c", "m-2102", "m-4096", "m-simm256", "m-rimm800", "p-xt130", "k-xt", "v-vdm1", "v-dazzler", "v-videoterm", "v-colorplus", "y-adm3a", "y-trsvd", "y-supermod", "y-mon3", "y-1701", "y-multisync", "s-typetalk", "s-echo2", "s-mockingboard", "s-cms", "s-mt32", "x-88sio", "x-trsei", "x-langcard", "x-softcard", "x-sixpak", "x-mpu401", "x-aboveboard", "x-aha1540", "r-datasette", "r-ctr41", "r-atari410", "n-80103a", "n-micromodem", "n-localtalk", "n-ne2000", "o-cat", "q-ext80", "h-systemsaver",
 ]);
-for (const part of BENCH_PARTS) {
-  if (!ART_PENDING.has(part.id)) continue;
-  part.icon = "/icons/bench/icon-soon.png";
-  part.iconSoon = true;
-}
 
 // R&D a second for each point of CPU perf at full memory. Tuned in the
 // simulation so the bench adds about a tenth of what the research servers make.

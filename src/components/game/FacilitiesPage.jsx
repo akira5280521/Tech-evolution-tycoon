@@ -297,7 +297,7 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
         )}
         {research && open && <h3 data-machines-head className="mt-3 font-status text-lg font-bold leading-6 text-[var(--game-fg)]">MACHINES</h3>}
         {research && open && (
-          <div data-server-tabs role="tablist" className="mt-2 grid scroll-mt-[var(--hud-h,0px)] grid-cols-3 gap-2">
+          <div data-server-tabs role="tablist" className="mt-2 grid scroll-mt-[var(--hud-h,0px)] grid-cols-4 gap-2">
             {SERVER_TABS.map((t) => (
               <button
                 key={t.id}
@@ -379,6 +379,7 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
 const SERVER_TABS = [
   { id: "machines", label: "SERVER MACHINES", short: "SERVERS", kinds: ["tabulator", "server"] },
   { id: "room", label: "ROOM EQUIPMENT", short: "ROOM", kinds: ["power", "cool", "disk", "link"] },
+  { id: "upgrades", label: "SERVER UPGRADES", short: "UPGRADES", kinds: ["smem", "scpu", "saccel"] },
   { id: "home", label: "HOME PC PARTS", short: "HOME PC", kinds: [] },
 ];
 

@@ -117,5 +117,9 @@ function notNeeded(part, facilityId) {
   if (part.kind === "stick") return "Adds nothing now: the CPU has the memory it needs.";
   if (part.kind === "board") return "Adds nothing by itself: it's the CPU in it that counts.";
   if (part.kind === "cpu") return "Adds nothing over the CPU on the bench now.";
+  if (["smem", "scpu", "saccel"].includes(part.kind)) {
+    return part.group === "room" ? "Adds nothing until a machine-room computer is running." : "Adds nothing until a rack server is running.";
+  }
+  if (part.kind === "link") return "Adds nothing now: the network already carries all the servers' work.";
   return "Adds nothing right now.";
 }

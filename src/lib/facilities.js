@@ -109,13 +109,13 @@ export const PARTS = [
   { id: "ddr4_32", kind: "ram", gen: "DDR4", name: "32 GB DDR4-2400", icon: "/icons/parts/ddr4_32.png", fits: ["cluster"], year: 2014, research: "mem-ddr4", cost: 600_000_000, coef: 1.4, gb: 32, spec: "32 GB DDR4-2400 registered server stick (RDIMM), PC4-19200." },
   { id: "ddr5_64", kind: "ram", gen: "DDR5", name: "64 GB DDR5-4800", icon: "/icons/parts/ddr5_64.png", fits: ["cluster"], year: 2022, research: "mem-ddr5-64", cost: 4_000_000_000, coef: 1.4, gb: 64, spec: "64 GB DDR5-4800 registered server stick (RDIMM), PC5-38400." },
   { id: "ddr5_128", kind: "ram", gen: "DDR5", name: "128 GB DDR5-6400", icon: "/icons/parts/ddr5_128.png", fits: ["cluster"], year: 2024, research: "mem-ddr5-128", cost: 20_000_000_000, coef: 1.4, gb: 128, spec: "128 GB DDR5-6400 registered server stick (RDIMM), PC5-51200." },
-  { id: "fans", kind: "cool", name: "Case fans", icon: "/icons/parts/fans.png", fits: ["mine", "cluster"], year: 1994, research: "cool-fan", cost: 200_000_000, coef: 1.35, cool: 250, spec: "Moves 250 W of heat." },
-  { id: "tower", kind: "cool", name: "Tower cooler", icon: "/icons/parts/tower.png", fits: ["mine", "cluster"], year: 2001, research: "cool-pipe", cost: 1_500_000_000, coef: 1.35, cool: 350, spec: "A dual-tower air cooler, 350 W." },
-  { id: "liquid", kind: "cool", name: "360 mm liquid", icon: "/icons/parts/liquid.png", fits: ["mine", "cluster"], year: 2008, research: "cool-liquid", cost: 6_000_000_000, coef: 1.35, cool: 700, spec: "A 360 mm liquid loop, 700 W." },
-  { id: "immersion", kind: "cool", name: "Immersion tank", icon: "/icons/parts/immersion.png", fits: ["mine", "cluster"], year: 2022, research: "cool-immersion", cost: 40_000_000_000, coef: 1.35, cool: 2000, spec: "The whole rack sits in a dielectric bath. 2,000 W." },
-  { id: "psu750", kind: "power", name: "750 W supply", icon: "/icons/parts/psu750.png", fits: ["mine", "cluster"], year: 2008, research: "pwr-gold", cost: 800_000_000, coef: 1.35, power: 750, spec: "750 W ATX supply, 80 Plus Gold." },
-  { id: "psu1200", kind: "power", name: "1200 W supply", icon: "/icons/parts/psu1200.png", fits: ["mine", "cluster"], year: 2009, research: "pwr-plat", cost: 3_500_000_000, coef: 1.35, power: 1200, spec: "1,200 W ATX supply, 80 Plus Platinum." },
-  { id: "psu1600", kind: "power", name: "1600 W supply", icon: "/icons/parts/psu1600.png", fits: ["mine", "cluster"], year: 2015, research: "pwr-titan", cost: 12_000_000_000, coef: 1.35, power: 1600, spec: "1,600 W, 80 Plus Titanium, for a rack of data-center cards." },
+  { id: "fans", group: "rack", kind: "cool", name: "Case fans", icon: "/icons/parts/fans.png", fits: ["mine", "cluster", "servers"], year: 1994, research: "cool-fan", cost: 200_000_000, coef: 1.35, cool: 250, spec: "Moves 250 W of heat." },
+  { id: "tower", group: "rack", kind: "cool", name: "Tower cooler", icon: "/icons/parts/tower.png", fits: ["mine", "cluster", "servers"], year: 2001, research: "cool-pipe", cost: 1_500_000_000, coef: 1.35, cool: 350, spec: "A dual-tower air cooler, 350 W." },
+  { id: "liquid", group: "rack", kind: "cool", name: "360 mm liquid", icon: "/icons/parts/liquid.png", fits: ["mine", "cluster", "servers"], year: 2008, research: "cool-liquid", cost: 6_000_000_000, coef: 1.35, cool: 700, spec: "A 360 mm liquid loop, 700 W." },
+  { id: "immersion", group: "rack", kind: "cool", name: "Immersion tank", icon: "/icons/parts/immersion.png", fits: ["mine", "cluster", "servers"], year: 2022, research: "cool-immersion", cost: 40_000_000_000, coef: 1.35, cool: 2000, spec: "The whole rack sits in a dielectric bath. 2,000 W." },
+  { id: "psu750", group: "rack", kind: "power", name: "750 W supply", icon: "/icons/parts/psu750.png", fits: ["mine", "cluster", "servers"], year: 2008, research: "pwr-gold", cost: 800_000_000, coef: 1.35, power: 750, spec: "750 W ATX supply, 80 Plus Gold." },
+  { id: "psu1200", group: "rack", kind: "power", name: "1200 W supply", icon: "/icons/parts/psu1200.png", fits: ["mine", "cluster", "servers"], year: 2009, research: "pwr-plat", cost: 3_500_000_000, coef: 1.35, power: 1200, spec: "1,200 W ATX supply, 80 Plus Platinum." },
+  { id: "psu1600", group: "rack", kind: "power", name: "1600 W supply", icon: "/icons/parts/psu1600.png", fits: ["mine", "cluster", "servers"], year: 2015, research: "pwr-titan", cost: 12_000_000_000, coef: 1.35, power: 1600, spec: "1,600 W, 80 Plus Titanium, for a rack of data-center cards." },
 
   // --- Research servers: the starter machine. Open from the first era (the
   // only server part that is), cheap, plugs into the wall (no generator or
@@ -165,7 +165,7 @@ export const PARTS = [
   // Low-power ARM servers: more work for each watt, less for each dollar.
   { id: "calx", kind: "server", group: "rack", name: "Calxedon EnergyCore box", icon: "/icons/parts/calx.png", fits: ["servers"], year: 2012, research: "srv-calx", cost: 2_000_000_000_000, coef: 5, watts: 100, work: 120, diskGb: 1000, spec: "2012: dozens of tiny ARM servers sharing one box, 100 W; the maker shut down in 2013." },
   { id: "altra", kind: "server", group: "rack", name: "Amperion Altra 1U", icon: "/icons/parts/altra.png", fits: ["servers"], year: 2020, research: "srv-altra", cost: 1_400_000_000_000_000, coef: 5, watts: 250, work: 600, diskGb: 2000, spec: "2020: 80 ARM cores in one socket, 250 W." },
-  { id: "psuAT", kind: "power", group: "rack", name: "200 W AT supply", icon: "/icons/parts/psuAT.png", fits: ["servers"], year: 1984, research: "pwr-at", cost: 400_000_000, coef: 2, power: 200, spec: "A 200 W AT supply with a big mains switch." },
+  { id: "psuAT", kind: "power", group: "rack", name: "192 W AT supply", icon: "/icons/parts/psuAT.png", fits: ["servers"], year: 1984, research: "pwr-at", cost: 400_000_000, coef: 2, power: 192, spec: "The PC/AT's 192 W supply with a big mains switch." },
   { id: "psu400", kind: "power", group: "rack", name: "400 W supply", icon: "/icons/parts/psu400.png", fits: ["servers"], year: 1995, research: "pwr-atx", cost: 2_000_000_000, coef: 2, power: 450, spec: "400 W ATX supply for a single rack." },
   { id: "labfan", kind: "cool", group: "rack", name: "Rack fan", icon: "/icons/parts/labfan.png", fits: ["servers"], year: 1989, research: "cool-labfan", cost: 300_000_000, coef: 2, cool: 300, spec: "A 120 mm fan. Moves about 300 W of heat out of a rack." },
 
@@ -195,6 +195,53 @@ export const PARTS = [
   { id: "pod", kind: "disk", name: "Backblayz Storage Pod", icon: "/icons/parts/pod.png", fits: ["servers"], year: 2009, research: "store-pod", cost: 50_000_000_000, coef: 2, gb: 67000, spec: "2009: 45 cheap disks in a red 4U box, 67 TB, its design given away free." },
   { id: "flasharray", kind: "disk", name: "Purely FlashArray//m", icon: "/icons/parts/flasharray.png", fits: ["servers"], year: 2015, research: "store-flasharray", cost: 500_000_000_000, coef: 2, gb: 120000, spec: "2015: all flash in 3U, orange front." },
   { id: "ssd2t", kind: "disk", name: "2 TB SSD", icon: "/icons/parts/ssd2t.png", fits: ["servers"], year: 2015, research: "store-ssd2t", cost: 100_000_000_000, coef: 2, gb: 2000, spec: "2015: 2 TB of NAND flash on SATA." },
+
+  // --- Added from the 2026 hardware audit -------------------------------------
+  // Machine room: the 1950s mainframes, the first minis, the Command Data
+  // supercomputers (Cray's designs before the Chippewa line) and the later
+  // Inland mainframes. One generator per watt unit and an air conditioner each.
+  { id: "ibm701", kind: "server", group: "room", name: "Inland 701", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1952, research: "srv-701", cost: 25_000, coef: 5, watts: 1, work: 2.5, diskGb: 0.001, spec: "1952: Inland's first scientific computer, with Williams-tube memory; 19 were built." },
+  { id: "ibm650", kind: "server", group: "room", name: "Inland 650", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1954, research: "srv-650", cost: 18_000, coef: 5, watts: 1, work: 2.2, diskGb: 0.001, spec: "1954: a magnetic drum computer, the first one made by the thousand (about 2,000)." },
+  { id: "ibm704", kind: "server", group: "room", name: "Inland 704", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1954, research: "srv-704", cost: 60_000, coef: 5, watts: 1, work: 3, diskGb: 0.001, spec: "1954: core memory and floating point in the hardware; FORTRAN was written for it." },
+  { id: "ibm1401", kind: "server", group: "room", name: "Inland 1401", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1959, research: "srv-1401", cost: 150_000, coef: 5, watts: 1, work: 3, diskGb: 0.005, spec: "1959: a transistor business computer; more than 12,000 were built." },
+  { id: "pdp1", kind: "server", group: "room", name: "Maynard PDP-1", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1959, research: "srv-pdp1", cost: 120_000, coef: 5, watts: 1, work: 3, diskGb: 0.001, spec: "1959: 18-bit, first shown in December; Spacewar! was written on one." },
+  { id: "cdc6600", kind: "server", group: "room", name: "Command Data 6600", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1964, research: "srv-6600", cost: 6_000_000, coef: 5, watts: 2, work: 9, diskGb: 0.00725, spec: "1964: the first successful supercomputer, about 3 MFLOPS, designed by Seymour Cray." },
+  { id: "pdp8", kind: "server", group: "room", name: "Maynard PDP-8", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1965, research: "srv-pdp8", cost: 1_200_000, coef: 5, watts: 1, work: 5, diskGb: 0.00725, spec: "1965: a 12-bit minicomputer for $18,500, the first under $20,000." },
+  { id: "cdc7600", kind: "server", group: "room", name: "Command Data 7600", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1969, research: "srv-7600", cost: 12_000_000, coef: 5, watts: 2, work: 14, diskGb: 0.1, spec: "1969: 36.4 MHz and pipelined, the fastest machine until the Chippewa 1." },
+  { id: "ibm3081", kind: "server", group: "room", name: "Inland 3081", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1980, research: "srv-3081", cost: 1_500_000_000, coef: 5, watts: 2, work: 40, diskGb: 2.52, spec: "1980: chips packed in water-cooled Thermal Conduction Modules." },
+  { id: "ibm3090", kind: "server", group: "room", name: "Inland 3090", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1985, research: "srv-3090", cost: 12_000_000_000, coef: 5, watts: 2, work: 90, diskGb: 2.52, spec: "1985: the high-end mainframe after the 3081, with optional vector units." },
+  { id: "z16", kind: "server", group: "room", name: "Inland z16", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 2022, research: "srv-z16", cost: 6_000_000_000_000_000, coef: 5, watts: 2, work: 10000, diskGb: 2000, spec: "2022: a mainframe whose Telum chips each carry an AI accelerator." },
+  // Racks.
+  { id: "systempro", kind: "server", group: "rack", name: "Compass SystemPro", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1989, research: "srv-systempro", cost: 5_000_000_000, coef: 5, watts: 350, work: 45, diskGb: 2.52, spec: "1989: the first true PC server: two 486 chips and a disk array." },
+  { id: "bladecenter", kind: "server", group: "rack", name: "Inland BladeCenter", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 2002, research: "srv-bladecenter", cost: 90_000_000_000, coef: 5, watts: 200, work: 80, diskGb: 9, spec: "2002: fourteen blades share one chassis' power and fans; one blade, 200 W." },
+  { id: "ocp1", kind: "server", group: "rack", name: "Open Compute 1.0 server", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 2011, research: "srv-ocp", cost: 700_000_000_000, coef: 5, watts: 300, work: 150, diskGb: 1000, spec: "2011: a bare, open server design given away free: no paint, no extras, 300 W." },
+  // Server upgrades (one of each kind for each room): memory, CPUs and
+  // accelerators. Each speeds up its room's machines; a better one replaces
+  // the old, sold back at half.
+  { id: "sm-core", kind: "smem", group: "room", boost: 0.05, name: "Core memory plane", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1953, research: "mem-core", cost: 30_000, coef: 1, spec: "1953: ferrite rings strung on wires; faster and surer than tubes and drums." },
+  { id: "sm-2361", kind: "smem", group: "room", boost: 0.08, name: "Inland 2361 core storage", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1965, research: "mem-2361", cost: 6_000_000, coef: 1, spec: "1965: a cabinet of 1 or 2 MB of core for the bigger 360s." },
+  { id: "sm-mos145", kind: "smem", group: "room", boost: 0.1, name: "Inland 370/145 MOS memory", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1970, research: "mem-dram", cost: 25_000_000, coef: 1, spec: "1970: Inland's first main memory on chips instead of cores, for the 370/145." },
+  { id: "sm-rdimm", kind: "smem", group: "rack", boost: 0.1, name: "128 MB PC100 RDIMM", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1998, research: "mem-rdimm", cost: 40_000_000_000, coef: 1, spec: "1998: registered SDRAM with error correction, so a server's memory can't silently go wrong." },
+  { id: "sm-fbdimm", kind: "smem", group: "rack", boost: 0.15, name: "1 GB DDR2 FB-DIMM", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 2006, research: "mem-fbdimm", cost: 400_000_000_000, coef: 1, spec: "2006: fully buffered DIMMs, so a server could hold far more sticks." },
+  { id: "sc-ppro", kind: "scpu", group: "rack", boost: 0.08, name: "Chipwright 586 Pro 200 (server)", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1995, research: "cpu-586pro", cost: 12_000_000_000, coef: 1, spec: "1995: up to four in one server, cache in the same package." },
+  { id: "sc-zeon400", kind: "scpu", group: "rack", boost: 0.12, name: "Chipwright Zeon 400", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1998, research: "cpu-zeon400", cost: 50_000_000_000, coef: 1, spec: "1998: the first Zeon, in Slot 2, with full-speed cache." },
+  { id: "sc-optimon", kind: "scpu", group: "rack", boost: 0.16, name: "Alder Optimon 244", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 2003, research: "cpu-alder64", cost: 150_000_000_000, coef: 1, spec: "2003: the first 64-bit x86 chip, with its memory controller on the chip." },
+  { id: "sc-x5570", kind: "scpu", group: "rack", boost: 0.2, name: "Chipwright Zeon X5570", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 2009, research: "cpu-zeon5570", cost: 1_500_000_000_000, coef: 1, spec: "2009: four cores, memory on the chip and QuickPath links between sockets." },
+  { id: "sc-epic7601", kind: "scpu", group: "rack", boost: 0.25, name: "Alder Epic 7601", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 2017, research: "cpu-alder32", cost: 200_000_000_000_000, coef: 1, spec: "2017: 32 cores and eight memory channels in one socket." },
+  { id: "sa-ap120b", kind: "saccel", group: "room", boost: 0.06, name: "Driftpoint AP-120B", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1976, research: "acc-ap120b", cost: 2_000_000_000, coef: 1, spec: "1976: an array processor beside a host computer, 12 MFLOPS for the price of a mini." },
+  { id: "sa-fps164", kind: "saccel", group: "room", boost: 0.1, name: "Driftpoint FPS-164", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1981, research: "acc-fps164", cost: 8_000_000_000, coef: 1, spec: "1981: 64-bit attached processor, a small supercomputer for the machine room." },
+  { id: "sa-csx600", kind: "saccel", group: "rack", boost: 0.12, name: "ClearSpead X620", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 2005, research: "acc-csx600", cost: 300_000_000_000, coef: 1, spec: "2005: 96 small processors on a chip, 25 GFLOPS from about 10 W." },
+  { id: "sa-c870", kind: "saccel", group: "rack", boost: 0.18, name: "Tensor C870", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 2007, research: "card-c870", cost: 900_000_000_000, coef: 1, spec: "2007: the first Tensor card for computing: 128 cores, 1.5 GB, 518 GFLOPS, 170 W." },
+  { id: "sa-m2050", kind: "saccel", group: "rack", boost: 0.24, name: "Tensor M2050", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 2010, research: "card-m2050", cost: 4_000_000_000_000, coef: 1, spec: "2010: a data-center card with error-corrected 3 GB memory." },
+  { id: "sa-k20x", kind: "saccel", group: "rack", boost: 0.3, name: "Tensor K20X", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 2012, research: "card-k20x", cost: 12_000_000_000_000, coef: 1, spec: "2012: the card in the Titan supercomputer, 1.3 TFLOPS double precision." },
+  // Storage, networks and rack cooling.
+  { id: "tape3480", kind: "disk", name: "Inland 3480 cartridge", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1984, research: "store-3480", cost: 30_000_000, coef: 2, gb: 0.2, spec: "1984: 200 MB on a small square cartridge in place of the open reel." },
+  { id: "disk3390", kind: "disk", name: "Inland 3390 disk", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1989, research: "store-3390", cost: 800_000_000, coef: 2, gb: 22.7, spec: "1989: up to 22.7 GB in a string of cabinets." },
+  { id: "lto1", kind: "disk", name: "Ultria LTO-1", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 2000, research: "store-lto1", cost: 4_000_000_000, coef: 2, gb: 100, spec: "2000: 100 GB on one open-standard tape cartridge." },
+  { id: "l-3705", kind: "link", group: "room", boost: 0.04, name: "Inland 3705", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1972, research: "net-3705", cost: 40_000_000, coef: 1, cap: 0, mbps: 0.056, spec: "1972: a front-end that links terminals and phone lines to the machine room; a little more done." },
+  { id: "l-thicknet", kind: "link", group: "rack", name: "Thicknet transceiver", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1980, research: "net-eth", cost: price(1980, 0.1), coef: 1, cap: 30, mbps: 10, spec: "1980: 10 Mbit/s Ethernet over thick yellow coax, up to 500 m." },
+  { id: "l-tokenring", kind: "link", group: "rack", name: "Inland Token Ring MAU", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 1985, research: "net-tokenring", cost: price(1985, 0.1), coef: 1, cap: 40, mbps: 4, spec: "1985: 4 Mbit/s, a token passed from machine to machine." },
+  { id: "rdhx", kind: "cool", group: "rack", name: "Inland Rear Door Heat eXchanger", icon: "/icons/bench/icon-soon.png", iconSoon: true, fits: ["servers"], year: 2005, research: "cool-rdhx", cost: 8_000_000_000, coef: 1.35, cool: 1200, spec: "2005: a chilled-water rack door that takes away up to 55% of the rack's heat." },
   ...BENCH_PARTS,
 ];
 
@@ -264,6 +311,7 @@ export function partMax(part, facilityId) {
   if (TWIN_ADDINS.includes(part?.id)) return 2;
   if (part?.kind === "video" && part.multi) return 2;
   if (part?.kind === "link") return 1;
+  if (SERVER_UPGRADE_KINDS.includes(part?.kind)) return 1;
   if (part?.kind === "board" || part?.kind === "cpu") return 1;
   if (part?.kind === "stick") return 8;
   return MAX_PART;
@@ -559,6 +607,9 @@ function stock(counts, facilityId) {
     else if (part.kind === "disk") storage += part.gb * n;
     else if (part.kind === "tabulator" || part.starter) tabulators += n;
     else if (part.kind === "link") linkCap = Math.max(linkCap, part.cap);
+    // Server upgrades (memory, CPU, accelerator, and the 3705 front-end)
+    // speed up their own room's machines.
+    if (part.boost && g) g.boost = (g.boost || 0) + part.boost;
   }
   let speed = watts <= 0 ? 0 : Math.min(1, Math.min(power, cool) / watts);
   let netFactor = 1;
@@ -591,8 +642,21 @@ function stock(counts, facilityId) {
     netFactor = 0.85 + 0.15 * Math.min(1, linkCap / work);
     speed *= netFactor;
   }
-  return { watts, power, cool, vram, ram, work, gpus, tabulators, speed, rawSpeed, storage, need, groups, linkCap, netFactor };
+  // The upgrades' lift on the whole room's output, weighted by the work each
+  // room is doing (1 with none).
+  let liftOn = 0;
+  let liftOff = 0;
+  for (const g of Object.values(groups)) {
+    const running = g.work * (g.speed ?? 0);
+    liftOff += running;
+    liftOn += running * (1 + (g.boost || 0));
+  }
+  const boost = liftOff > 0 ? liftOn / liftOff : 1;
+  return { watts, power, cool, vram, ram, work, gpus, tabulators, speed, rawSpeed, storage, need, groups, linkCap, netFactor, boost };
 }
+
+// Server upgrades: one of each kind in each room; a better one replaces it.
+export const SERVER_UPGRADE_KINDS = ["smem", "scpu", "saccel"];
 
 // What the plant is short of first: power or cooling (for the servers, per
 // kind of room), then memory, then disk. { kind, group } or null.
@@ -894,6 +958,19 @@ export function fitPart(counts, facilityId, partId) {
   if (!part) return { reason: "Unknown part." };
   if (facilityId === "bench") return fitBench(counts || {}, part);
   if (part.kind !== "ram" && owned >= partMax(part, facilityId)) return { reason: "At the most you can own." };
+  if (SERVER_UPGRADE_KINDS.includes(part.kind)) {
+    const next = { ...counts };
+    let refund = 0;
+    const notes = [];
+    for (const other of PARTS.filter((p) => p.kind === part.kind && p.group === part.group && p.id !== part.id && (counts?.[p.id] || 0) > 0)) {
+      if (other.boost >= part.boost) return { reason: `The ${other.name} already does as much.` };
+      refund += soldBack(other, counts[other.id], 0);
+      delete next[other.id];
+      notes.push(`replaces the ${other.name}`);
+    }
+    next[part.id] = 1;
+    return { counts: next, refund, note: notes.join("; ") || null };
+  }
   const next = { ...counts, [partId]: owned + 1 };
   const board = BOARDS[facilityId];
   if (part.kind !== "ram" || !board) return { counts: next, refund: 0, note: null };
@@ -1904,7 +1981,7 @@ export function rebuildPlants(state, limits = null) {
 // A little more for later parts. From 2018 the copper parts take oxygen-free
 // copper instead, and from 2020 the chip parts polysilicon (a quarter as much).
 export const PART_GROUPS = {
-  chips: { key: "wafers", refined: "polysilicon", from: 2020, kinds: ["gpu", "ram", "server", "board", "cpu", "stick", "cache", "video", "accel", "addin", "sound", "fpu", "net", "modem"] },
+  chips: { key: "wafers", refined: "polysilicon", from: 2020, kinds: ["gpu", "ram", "server", "smem", "scpu", "saccel", "board", "cpu", "stick", "cache", "video", "accel", "addin", "sound", "fpu", "net", "modem"] },
   glass: { key: "glass", kinds: ["disk", "monitor", "drive", "media"] },
   metal: { key: "copper", refined: "ofcopper", from: 2018, kinds: ["cool", "power", "link", "bridge", "psu", "case", "cooler"] },
   // The starter punch-card machine: an oak-and-iron cabinet, a little wood.

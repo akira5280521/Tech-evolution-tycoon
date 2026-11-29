@@ -58,6 +58,22 @@ export const MACHINE_SPECS = {
   rack4: { kw: 1, flops: 660e9, memBytes: 512e9, real: "4U quad 8-core Xeon E5 (2012)" },
   calx: { kw: 0.1, flops: 22e9, memBytes: 16e9, real: "Calxeda EnergyCore box (2012)" },
   altra: { kw: 0.25, flops: 3.8e12, memBytes: 512e9, real: "Ampere Altra 80-core 1U (2020)" },
+  // Added from the 2026 hardware audit. Room machines' kW are round figures
+  // from period sources (approximate where only the machine's total is known).
+  ibm701: { kw: 100, flops: 2.2e3, memBytes: 9.2e3, real: "IBM 701 (1952), 2,048 36-bit words" },
+  ibm650: { kw: 17, flops: 200, memBytes: 10e3, real: "IBM 650 (1954), 2,000-word drum" },
+  ibm704: { kw: 70, flops: 12e3, memBytes: 18e3, real: "IBM 704 (1954), 4,096 words of core" },
+  ibm1401: { kw: 13, flops: 4e3, memBytes: 4e3, real: "IBM 1401 (1959), 4,000 characters" },
+  pdp1: { kw: 1.5, flops: 100e3, memBytes: 9.2e3, real: "DEC PDP-1 (1959), 4,096 18-bit words" },
+  cdc6600: { kw: 150, flops: 3e6, memBytes: 983e3, real: "CDC 6600 (1964)" },
+  pdp8: { kw: 0.78, flops: 200e3, memBytes: 6.1e3, real: "DEC PDP-8 (1965), 4,096 12-bit words" },
+  cdc7600: { kw: 95, flops: 36e6, memBytes: 491e3, real: "CDC 7600 (1969), small core memory" },
+  ibm3081: { kw: 23, flops: 10e6, memBytes: 32e6, real: "IBM 3081 (1980)" },
+  ibm3090: { kw: 60, flops: 30e6, memBytes: 64e6, real: "IBM 3090-200 (1985)" },
+  z16: { kw: 30, flops: 192e12, memBytes: 40e12, real: "IBM z16, 32 Telum chips (2022)" },
+  systempro: { kw: 0.35, flops: 2e6, memBytes: 8e6, real: "Compaq SystemPro, two 486/33 (1989)" },
+  bladecenter: { kw: 0.2, flops: 11e9, memBytes: 4e9, real: "IBM BladeCenter HS20 blade (2002)" },
+  ocp1: { kw: 0.3, flops: 150e9, memBytes: 72e9, real: "Open Compute v1 dual Xeon 5600 (2011)" },
 };
 
 export function machineSpec(id) {

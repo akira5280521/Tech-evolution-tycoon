@@ -106,7 +106,7 @@ export const ERA_FACTS = {
   tablets: "Orchard's Slate (2010) was a 9.7-inch touchscreen with about ten hours on a charge, run by a phone-style chip.",
   vr: "Visor's Q2 (2020) is a headset that needs no PC or cable: 1832 by 1920 pixels for each eye, with cameras that track the room.",
   chatbots: "Parlance (2022) put a chat window on a large language model, and a million people signed up in five days.",
-  supercluster: "AI superclusters (2024) wire tens of thousands of Tensor cards into one network to train a single model.",
+  supercluster: "AI superclusters (2024) wire tens of thousands of Raster cards into one network to train a single model.",
 };
 
 // What each material is.
@@ -346,7 +346,7 @@ const ARM_NOTE = "ARM chips have no bench board yet (coming soon); the line lead
 export const RESEARCH_NOTES = {
   "mem-sdram": "The SDRAM standard itself: its parts come with the projects after it, DDR sticks and the server RDIMM.",
   "mem-ddr2": "The DDR2 standard itself: its server part is the FB-DIMM.",
-  "mem-ddr3": "The DDR3 standard itself: DDR3 sticks are coming soon.",
+  "mem-ddr3": "The DDR3 standard itself: its parts come with the projects after it, DDR3 sticks and the server DDR3 RDIMM.",
   "store-scsi": "The SCSI interface itself: the drives and arrays that use it are their own projects.",
   "store-sata": "The SATA interface itself: the drives that use it are their own projects.",
   "store-ssd": "Flash storage itself: the SSDs and flash arrays are their own projects.",

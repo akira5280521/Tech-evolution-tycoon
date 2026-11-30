@@ -92,11 +92,13 @@ test("each project says where it is used: Home PC (bench) or the server room", (
   assert.equal(researchSection(researchItem("store-tape"), "room"), true);
 });
 
-test("server tiers: the Chippewa 1 is a supercomputer, the 11/780 a mini, both after the 11/20 mini", () => {
+test("server tiers: the Chippewa 1 is a supercomputer after the 7600, the 11/780 a mini after the 11/20", () => {
   assert.equal(serverTier(researchItem("srv-mark1")), "mainframe");
   assert.equal(serverTier(researchItem("srv-1120")), "mini");
   assert.equal(serverTier(researchItem("srv-780")), "mini");
   assert.equal(serverTier(researchItem("srv-cray1")), "super");
-  assert.equal(researchItem("srv-cray1").prereq, "srv-1120");
+  assert.equal(researchItem("srv-cray1").prereq, "srv-7600");
+  assert.equal(serverTier(researchItem("srv-7600")), "super");
+  assert.equal(researchItem("srv-1120").prereq, "srv-pdp8");
   assert.equal(serverTier(researchItem("cpu-386")), null);
 });

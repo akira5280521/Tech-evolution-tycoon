@@ -167,7 +167,7 @@
     },
     {
       "id": "b-be6",
-      "name": "Abacus BE6 board",
+      "name": "Abyte BE6 board",
       "year": 1998,
       "socket": "slot1",
       "mem": "sdram",
@@ -189,7 +189,7 @@
     },
     {
       "id": "b-kt7",
-      "name": "Abacus KT7 board",
+      "name": "Abyte KT7 board",
       "year": 2000,
       "socket": "socketa",
       "mem": "sdram",
@@ -222,7 +222,7 @@
     },
     {
       "id": "b-8rda",
-      "name": "Epox 8RDA+ board",
+      "name": "Epoxy 8RDA+ board",
       "year": 2002,
       "socket": "socketa",
       "mem": "ddr",
@@ -244,7 +244,7 @@
     },
     {
       "id": "b-ic7",
-      "name": "Abacus IC7-MAX3 board",
+      "name": "Abyte IC7-MAX3 board",
       "year": 2003,
       "socket": "s478",
       "mem": "ddr",
@@ -1053,7 +1053,7 @@
     },
     {
       "id": "d-lps540",
-      "name": "Quanta ProDrive LPS 540",
+      "name": "Quantim ProDrive LPS 540",
       "year": 1994,
       "iface": "ide",
       "gb": 0.54,
@@ -1080,7 +1080,7 @@
     },
     {
       "id": "d-fireball",
-      "name": "Quanta Fireball Plus KA",
+      "name": "Quantim Fireball Plus KA",
       "year": 1999,
       "iface": "ide",
       "gb": 13.6,
@@ -1134,7 +1134,7 @@
     },
     {
       "id": "d-spinpoint",
-      "name": "Sunsung SpinPoint F1",
+      "name": "Samsong SpinPoint F1",
       "year": 2008,
       "iface": "sata",
       "gb": 1000,
@@ -1206,7 +1206,7 @@
     },
     {
       "id": "d-840pro",
-      "name": "Sunsung 840 Pro",
+      "name": "Samsong 840 Pro",
       "year": 2012,
       "iface": "sata",
       "gb": 256,
@@ -1215,7 +1215,7 @@
     },
     {
       "id": "d-850evo",
-      "name": "Sunsung 850 Evo",
+      "name": "Samsong 850 Evo",
       "year": 2014,
       "iface": "sata",
       "gb": 500,
@@ -1224,7 +1224,7 @@
     },
     {
       "id": "d-950pro",
-      "name": "Sunsung 950 Pro",
+      "name": "Samsong 950 Pro",
       "year": 2015,
       "iface": "nvme",
       "gb": 512,
@@ -1260,7 +1260,7 @@
     },
     {
       "id": "d-970evo",
-      "name": "Sunsung 970 Evo Plus",
+      "name": "Samsong 970 Evo Plus",
       "year": 2019,
       "iface": "nvme",
       "gb": 1000,
@@ -1269,7 +1269,7 @@
     },
     {
       "id": "d-980pro",
-      "name": "Sunsung 980 Pro",
+      "name": "Samsong 980 Pro",
       "year": 2020,
       "iface": "nvme",
       "gb": 1000,
@@ -1287,7 +1287,7 @@
     },
     {
       "id": "d-990pro",
-      "name": "Sunsung 990 Pro",
+      "name": "Samsong 990 Pro",
       "year": 2022,
       "iface": "nvme",
       "gb": 2000,

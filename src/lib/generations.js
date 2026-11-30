@@ -24,8 +24,8 @@ export const GENERATIONS = {
       card: { title: "ALDER 32", text: "On 20 June 2017 Alder Micro Devices shipped a server chip with up to 32 cores: four chips on one package, with DDR4 memory. The 2019 follow-on put the compute chips beside a separate I/O chip." } },
   ],
   gpu: [
-    { id: "gpu-2d", need: 1, year: "1990", name: "Rasterline 4000", tagline: "A 2D SVGA card on the ISA bus, up to 1024×768.",
-      card: { title: "RASTERLINE 4000", text: "Around 1990 the Rasterline 4000 was a fast 2D card: SVGA, an ISA bus, and modes up to 1024×768." } },
+    { id: "gpu-2d", need: 1, year: "1990", name: "Tsang ET4000AX", tagline: "A 2D SVGA card on the ISA bus, up to 1024×768.",
+      card: { title: "TSANG ET4000AX", text: "Around 1990 the Tsang ET4000AX was a fast 2D card: SVGA, an ISA bus, and modes up to 1024×768." } },
     { id: "gpu-3d", need: 25, year: "1996", name: "Threefold Add-in", tagline: "3D only, on PCI, with 4 MB. It sat beside a separate 2D card.",
       card: { title: "THREEFOLD ADD-IN", text: "In 1996 the Threefold Add-in did only 3D. It used a PCI slot and 4 MB, and the picture still came from a separate 2D card beside it." } },
     { id: "gpu-256", need: 50, year: "1999", name: "Raster 256", tagline: "Hardware transform and lighting. The card that was sold as a GPU.",

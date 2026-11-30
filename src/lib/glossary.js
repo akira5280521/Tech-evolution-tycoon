@@ -7,7 +7,7 @@ import { HUB_LABEL } from "./hub.js";
 export const GLOSSARY = {
   bench: {
     term: "PC BUILD BENCH",
-    text: "A plant in HQ from Home Computers: the lab builds one PC from real parts. The CPU must match the board's socket and chipset, memory its slots, cards its slots (ISA, PCI, AGP, PCI Express), and the supply its plugs. The PC makes R&D points.",
+    text: "A plant in HQ from Home Computers: the lab builds one PC from real parts. The CPU must match the board's socket and chipset, memory its slots, cards its slots (S-100, Orchard II, ISA, PCI, AGP, PCI Express), and the supply its plugs. Whole computers keep their own case and supply, and all-in-ones their screen. Tape decks and disk drives need the right port (a Commodious serial bus, an Atarri SIO port, USB). The PC makes R&D points.",
   },
   bottleneck: {
     term: "BOTTLENECK",
@@ -16,6 +16,10 @@ export const GLOSSARY = {
   network: {
     term: "NETWORK",
     text: "Racks of research servers, and the training cluster's cards, share their work over a network: a hub or switch, later InfiniBand or NVLink. Without one, or with one too slow for the work, the plant shows Network-limited.",
+  },
+  serverUpgrades: {
+    term: "SERVER UPGRADES",
+    text: "Memory, CPU and accelerator upgrades in RESEARCH SERVERS > SERVER UPGRADES. Each one lifts every machine-room computer or every rack server by a set percent; one of each kind per group, and a newer one replaces the old.",
   },
   materials: {
     term: "MATERIALS",

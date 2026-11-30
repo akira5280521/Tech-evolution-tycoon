@@ -113,8 +113,8 @@ test shipped in 0.0.13 (see Done).
     "Requires 1959" or "Research Inland 7090 on the Tech page".
   - Research servers open with Mainframes (1951), not Microprocessors:
     Irwell Mark 1 (1951), Inland 7090 (1959), Inland 360/50 (1965), Maynard
-    11/20 (1970), Maynard 11/780 (1977), Foundry Tower T4 (1989), Foundry 2U
-    (1999), Foundry Blade B2 (2006), Foundry Rack R1 and R4 (2012). New
+    11/20 (1970), Maynard 11/780 (1977), Rackhaus Tower T4 (1989), Rackhaus 2U
+    (1999), Rackhaus Blade B2 (2006), Rackhaus Rack R1 and R4 (2012). New
     SERVERS tab on TECH.
   - Machine-room computers each need a motor-generator set and a room air
     conditioner; rack servers draw watts from AT (1984) and ATX (1995)
@@ -123,7 +123,7 @@ test shipped in 0.0.13 (see Done).
     3330 pack (1970), 3380 disk (1980), 9 GB 10,000 rpm SCSI (1996), 1 TB
     (2007), 2 TB SSD (2015). Each machine needs the disk of its day for full
     speed; the away bank adds an hour per set of that disk.
-  - Mine and cluster start with 2016 hardware (Raster 1080, Tensor P100);
+  - Mine and cluster start with 2016 hardware (Raster 1080, Raster P100);
     the V100 (2017) comes with Quantum; the 3090 and A100 (2020), 3060 (2021),
     4090, H100, 64 GB DDR5 and immersion (2022), B200 and 128 GB DDR5 (2024)
     with the new eras. Cooling and power parts are opened by the Cooling and
@@ -192,9 +192,9 @@ test shipped in 0.0.13 (see Done).
     slowest of itself and the board's port; a slow disk, or none, costs up
     to 10% against the drive of the CPU's day. Defunct makers: Connor,
     Quanta, Maxtel, OXZ; also Seabird, Western Data, Inland, Hikari,
-    Sunsung, Critical.
-  - More drives: Rodima RO352 (first 3.5-inch disk), Quanta Fireball,
-    Fujitsa MPG, Sunsung SpinPoint, Sunsung 850 Evo, Critical MX500, Corsar
+    Samsong, Critical.
+  - More drives: Rodima RO352 (first 3.5-inch disk), Quantim Fireball,
+    Fujitsa MPG, Samsong SpinPoint, Samsong 850 Evo, Critical MX500, Corsar
     MP600, Western Data SN850, and the Chipwright Optane 900P on a PCIe card
     (runs at the slot's PCIe generation).
   - 16 floppy, optical and cartridge drives (Inland 8-inch, Sugart SA-400,
@@ -208,11 +208,11 @@ test shipped in 0.0.13 (see Done).
   - 27 sound cards, including Covax Speech Thing and Castle Sound Source on
     the printer port, Rowland LAPC-I, Media Visia Pro Audio Spectrum,
     Ensonix Soundscape, Tortoise Beach Tropez, Aurora Vortex and Diamant
-    MX300, Auzentek X-Meridian and Astra Xonar; boards have onboard sound
+    MX300, Auzentek X-Meridian and Abacus Xonar; boards have onboard sound
     from 1999 (AC'97) and 2004 (HD Audio), and a card beats it.
   - All eight 3D-only add-in cards (1996-1998: Orchis Righteous 3D, Diamant
     Monster 3D and Monster 3D II, VideoLogique Apocalypse 3D and 3Dx, Matrix
-    m3D, Creatix 3D Blaster V2, Quantum Graphics Obsidian2). Each needs a 2D
+    m3D, Creatix 3D Blaster V2, Spectral 3D Obsidian2). Each needs a 2D
     card beside it; two of the same Voodoo2 card can be linked (SLI). They
     go out of production once combined 2D/3D cards are researched (the
     Threefold 3000 for the Voodoo boards, the Raster 256 for PowerVR); one
@@ -275,7 +275,7 @@ test shipped in 0.0.13 (see Done).
 
 - **R&D pacing.** Eras make 0.001 R&D a second each (was 0.008); research
   servers are the main source (0.005 per unit of work; a starter rack makes
-  0.04 a second). Rack prices rise 5x per rack (Foundry R1 from $10M, R4
+  0.04 a second). Rack prices rise 5x per rack (Rackhaus R1 from $10M, R4
   from $400M), so the plant grows a rack or two per era instead of filling at
   once. Timeline prices double every 15 years of the project's year (4004 =
   67, 486 = 539, DDR = 768, 2017-19 projects about 3,400-4,200). Every other

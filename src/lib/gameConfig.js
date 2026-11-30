@@ -701,7 +701,7 @@ export const BUSINESSES = [
     id: "supercluster",
     name: "AI Superclusters",
     era: "2024",
-    tagline: "Tens of thousands of Tensor cards on one network, training one model.",
+    tagline: "Tens of thousands of Raster cards on one network, training one model.",
     icon: "/icons/eras/supercluster.png",
     baseCost: 1200000000000000000,
     revenue: 120000000000000,
@@ -852,10 +852,10 @@ export function eraEarnNeed(state, index) {
 export const ERA_RESEARCH = {
   gpu: { id: "gpu-3d", name: "Threefold Add-in" },
   rgb: { id: "store-ssd", name: "SSD" },
-  quantum: { id: "card-p100", name: "Tensor P100" },
+  quantum: { id: "card-p100", name: "Raster P100" },
   vr: { id: "net-ax", name: "Wi-Fi 6" },
-  chatbots: { id: "card-a100", name: "Tensor A100" },
-  supercluster: { id: "card-h100", name: "Tensor H100" },
+  chatbots: { id: "card-a100", name: "Raster A100" },
+  supercluster: { id: "card-h100", name: "Raster H100" },
 };
 
 // Opening an era the first time also takes a stock of materials, paid only

@@ -1965,6 +1965,7 @@ export function snapshotMeta(state, options = {}) {
     // The company's name, and whether the player was asked for one.
     companyName: state.companyName || null,
     companyAsked: !!state.companyAsked,
+    psuRule: true,
     // Compute records passed (kept forever).
     computeRecords: [...(state.computeRecords || [])],
     // Best "ahead of history" per era; the run calendar itself starts over.

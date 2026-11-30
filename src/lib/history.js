@@ -122,7 +122,7 @@ export const HISTORY_CARDS = [
   { id: "chatbots-2", era: "chatbots", need: 100, title: "NEXT WORD",
     text: "A language model writes by guessing the next piece of a word, over and over. It learned those guesses from a huge amount of text." },
   { id: "supercluster-1", era: "supercluster", need: 25, title: "ONE MODEL, MANY CARDS",
-    text: "By 2024 the largest training runs used tens of thousands of Tensor cards at once, linked by fast networks so they act like one machine." },
+    text: "By 2024 the largest training runs used tens of thousands of Raster cards at once, linked by fast networks so they act like one machine." },
   { id: "supercluster-2", era: "supercluster", need: 100, title: "POWER STATIONS",
     text: "A big AI cluster draws as much power as a small town. New data centers were planned next to power stations, and some next to nuclear plants." },
   { id: "relay-1", era: "relay", need: 25, title: "CROSSBAR WORKS MODEL 3",

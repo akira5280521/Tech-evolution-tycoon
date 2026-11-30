@@ -1,34 +1,23 @@
 // Compute power and Moore's Law.
 //
-// Compute power: every supercomputer cabinet and compute card in your plants
-// at its double-precision (FP64) peak, the measure the TOP500 list uses. As it
+// Compute power: every machine and compute card in your plants at its
+// double-precision (FP64) peak, the measure the TOP500 list uses. As it
 // grows it passes the real record holders, each worth a few era tokens.
 //
 // Moore's Law: real transistor counts for the PC chips in the game, against
 // the line that starts at the 4004 and doubles every two years.
 import { PARTS } from "./facilities.js";
+import { MACHINE_SPECS, machineSpec } from "./machineSpecs.js";
 
 const M = 1e6;
 const G = 1e9;
 const T = 1e12;
 const P = 1e15;
 
-// FP64 peak for one of each part. From each part's own spec line where it
-// gives one; the cabinets from their real systems' totals.
-export const PART_FLOPS = {
-  cray1: 160 * M, // 160 MFLOPS
-  xmp: 800 * M, // X-MP/48: four processors, 200 MFLOPS each
-  cray2: 1.9 * G, // four processors, 1.9 GFLOPS
-  ymp: 2.664 * G, // eight processors, 333 MFLOPS each
-  c90: 16 * G, // sixteen processors, 16 GFLOPS
-  cm5: 131 * G, // 1,024 nodes, 128 MFLOPS each with their vector units
-  t3d: 307 * G, // 2,048 Alpha chips at 150 MFLOPS
-  t90: 58 * G, // 32 vector processors, 58 GFLOPS
-  t3e: 1.2 * T, // 2,048 processors, 1.2 TFLOPS
-  xt3: 461 * G, // one cabinet: 96 Opteron sockets at 2.4 GHz, 4.8 GFLOPS each
-  xt5: 6.9 * T, // one cabinet: Jaguar's 1.38 PFLOPS over 200 cabinets
-  xc30: 99.5 * T, // one cabinet: 384 twelve-core 2.7 GHz chips, 259 GFLOPS each
-  crayex: 22.8 * P, // one cabinet: Frontier's 1.685 EFLOPS peak over 74 cabinets
+// FP64 peak for one of each part. Machines take theirs from machineSpecs.js
+// (one cabinet, the same unit as the power on their cards, with sources);
+// this table covers the compute cards, which have no spec bars.
+export const CARD_FLOPS = {
   raster1080: 0.277 * T,
   tensorP100: 5.3 * T,
   tensorV100: 7.8 * T,
@@ -39,6 +28,15 @@ export const PART_FLOPS = {
   tensorH100: 34 * T,
   tensorB200: 37 * T,
 };
+
+export function partFlops(id) {
+  return machineSpec(id)?.flops || CARD_FLOPS[id] || 0;
+}
+
+// Every part that counts toward compute power, with its FP64 peak.
+export const PART_FLOPS = Object.fromEntries(
+  [...Object.keys(MACHINE_SPECS), ...Object.keys(CARD_FLOPS)].map((id) => [id, partFlops(id)]).filter(([, n]) => n > 0),
+);
 
 export function computePower(state) {
   let total = 0;
@@ -61,12 +59,13 @@ export const COMPUTE_RECORDS = [
   { id: "earth-sim", name: "Earth Simulator", year: 2002, flops: 35.86 * T, text: "In 2002 Japan's Earth Simulator measured 35.86 TFLOPS, about five times the machine before it, to model the climate and earthquakes." },
   { id: "roadrunner", name: "Roadrunner", year: 2008, flops: 1.026 * P, text: "In 2008 Roadrunner at Los Alamos measured 1.026 PFLOPS, the first petaflop. It paired ordinary server chips with game-console chips." },
   { id: "summit", name: "Summit", year: 2018, flops: 122.3 * P, text: "In June 2018 Summit at Oak Ridge measured 122.3 PFLOPS, with six graphics cards beside every pair of server chips." },
+  { id: "frontier", name: "Frontier", year: 2022, flops: 1.102 * 1e18, text: "In May 2022 Frontier at Oak Ridge measured 1.102 EFLOPS, the first exaflop: 74 cabinets of server chips and graphics cards." },
 ];
 
 export const COMPUTE_RECORD_TOKENS = 10;
 
-// The next step past the records here: out of reach for one machine room.
-export const EXAFLOP_NOTE = "In May 2022 Frontier at Oak Ridge measured 1.102 EFLOPS, the first exaflop: 74 cabinets, more than any one company's machine room here.";
+// What came after the last record here.
+export const EXAFLOP_NOTE = "In November 2024 El Capitan at Livermore measured 1.742 EFLOPS, and the list keeps climbing.";
 
 // Records passed for the first time. They're kept forever, through prestige.
 export function noteComputeRecords(state) {

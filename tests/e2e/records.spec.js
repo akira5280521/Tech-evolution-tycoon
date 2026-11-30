@@ -10,7 +10,7 @@ test("compute records pay once and show in the RECORDS wing with the Moore's Law
     lastSeen: Date.now(),
     tokens: 0,
     computeRecords: [],
-    facilities: { ...(late.facilities || {}), servers: { ...(late.facilities?.servers || {}), t3e: 1 } },
+    facilities: { ...(late.facilities || {}), servers: { ...(late.facilities?.servers || {}), asciRed: 1 } },
   };
   const seen = await open(page, "/more#museum", save);
   // Three records pass at once on load, so the ASCI Red toast can be stacked

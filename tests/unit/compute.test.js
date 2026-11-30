@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { PARTS, MAX_PART } from "../../src/lib/facilities.js";
 import { exhibitStatus } from "../../src/lib/museum.js";
 import { badgeList, snapshotMeta } from "../../src/lib/empire.js";
+import { machineSpec } from "../../src/lib/machineSpecs.js";
 import {
   COMPUTE_RECORDS, COMPUTE_RECORD_TOKENS, MOORE_CHIPS, MOORE_START, PART_FLOPS, computePower, flopsLabel,
   mooreLine, moorePoints, noteComputeRecords, readComputeRecords,
@@ -15,9 +16,13 @@ test("every part with a compute figure is a real plant part, and specs that quot
     assert.ok(part, id);
     assert.ok(part.fits?.some((f) => f !== "bench"), `${id} sits in a plant`);
   }
-  // Supercomputer specs that give one total figure match it.
-  const one = { cray1: 160e6, cray2: 1.9e9, c90: 16e9, t90: 58e9, t3e: 1.2e12 };
+  // One figure per machine: the spec bars' (one cabinet, as their power is).
+  const one = { cray1: 160e6, cray2: 1.9e9, c90: 16e9, t90: 57.6e9, t3e: 38.4e9 };
   for (const [id, n] of Object.entries(one)) assert.equal(PART_FLOPS[id], n, id);
+  for (const id of Object.keys(PART_FLOPS)) {
+    const spec = machineSpec(id);
+    if (spec) assert.equal(PART_FLOPS[id], spec.flops, `${id} matches its spec bars`);
+  }
 });
 
 test("compute adds up every plant and ignores parts without a figure", () => {
@@ -33,9 +38,11 @@ test("records are in time order and get bigger; the last is reachable with one p
   }
   const best = Math.max(...Object.values(PART_FLOPS)) * MAX_PART;
   assert.ok(best >= COMPUTE_RECORDS.at(-1).flops);
-  // ...but not an exaflop, even with every plant full of everything.
-  const all = Object.values(PART_FLOPS).reduce((sum, n) => sum + n * MAX_PART, 0);
-  assert.ok(all < 1.102e18);
+  // Each record machine in the game passes its own record by itself.
+  const own = { "asci-red": "asciRed", "earth-sim": "earthsim", roadrunner: "roadrunner" };
+  for (const [rec, id] of Object.entries(own)) {
+    assert.ok(PART_FLOPS[id] >= COMPUTE_RECORDS.find((r) => r.id === rec).flops, `${id} passes ${rec}`);
+  }
 });
 
 test("passing records pays tokens once each and keeps them through prestige", () => {
@@ -44,7 +51,7 @@ test("passing records pays tokens once each and keeps them through prestige", ()
   assert.deepEqual(got.map((r) => r.id), ["chippewa1"]);
   assert.equal(s.tokens, 5 + COMPUTE_RECORD_TOKENS);
   assert.deepEqual(noteComputeRecords(s), []);
-  s.facilities = { servers: { t3e: 1 } };
+  s.facilities = { servers: { asciRed: 1 } };
   got = noteComputeRecords(s);
   assert.deepEqual(got.map((r) => r.id), ["gigaflop", "asci-red"]);
   assert.equal(s.tokens, 5 + 3 * COMPUTE_RECORD_TOKENS);

@@ -93,7 +93,7 @@ export const MACHINE_SPECS = {
   beowulf: { kw: 1.6, flops: 1.6e9, memBytes: 256e6, real: "Beowulf 'Wiglaf' (1994), 16 486DX4 PCs" },
   dl380: { kw: 0.3, flops: 1.1e9, memBytes: 1e9, real: "Compass ProLiant DL380 G1 (1998), two P3-class" },
   corkboard: { kw: 0.4, flops: 1.2e9, memBytes: 1e9, real: "Tensor Foundry 'corkboard' tray (1999), four P2-class boards" },
-  rlx: { kw: 0.2, flops: 15e9, memBytes: 12e9, real: "Relax Technologies ServerBlade 324 (2001), 24 Crusoe blades" },
+  rlx: { kw: 0.2, flops: 15e9, memBytes: 12e9, real: "Chillax Technologies ServerBlade 324 (2001), 24 Crusoe blades" },
   t2000: { kw: 0.2, flops: 8e9, memBytes: 32e9, real: "Sunrise Fire T2000 (2005), T1 chip" },
   pe2950: { kw: 0.35, flops: 48e9, memBytes: 16e9, real: "Dellwood PowerEdge 2950 (2006), two Zeon 5160" },
   r710: { kw: 0.3, flops: 94e9, memBytes: 48e9, real: "Dellwood PowerEdge R710 (2009), two Zeon X5570" },

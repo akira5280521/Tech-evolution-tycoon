@@ -34,7 +34,9 @@ export const HOWTO_GUIDES = [
       "Big things take a while and keep going while the app is closed. A new HQ room is built first, a few minutes at most. A new computer is delivered, installed and configured before it comes online: a couple of minutes for an early mainframe, up to an hour for the biggest supercomputers. Several can install at once, and nothing skips the wait. A repeat of something you did in an earlier run takes about half as long. The FIELD ENGINEERS perk in BOOST > UPGRADES (R&D points) halves install times.",
       "Tape drives and disks also need their TECH project before you can buy them. Machines make far more R&D points than the punch-card starter.",
       "ROOM STATUS, under the room, has a bar each for compute, storage, heat and power (and network once you have racks), with a white marker at the limit. Power and heat are the real machines' kilowatts: every watt a computer draws comes out as heat. A bar past its marker turns red, with a box saying what to add.",
+      "After the first mainframes come the PDP-10, NonStop, MicroVAX, AS/400 and zSeries for the machine room, the supercomputers from the CM-2 to Fugaku, and rack servers from a Beowulf of PCs to the PowerEdge R710. Generators, smart UPSes, hot-aisle, free-air and direct liquid cooling keep them running.",
       "Each machine card has spec bars from the real computer it is modeled on: SPEED, MEMORY, STORAGE, POWER and HEAT. They use a log scale so a 1951 machine and a 2021 one fit on the same bar. Its heat is its power draw and adds to the room's HEAT bar.",
+      "The SERVER UPGRADES tab holds memory, CPU and accelerator upgrades: core planes and the 2361 for the machine room, then RDIMMs, FB-DIMMs, Zeon, Optimon and Epic chips, Raster compute cards and later Instinct and Cerebrus accelerators for the racks. Each lifts every machine of its kind (room or rack) by the percent it shows. One of each kind per room or rack row; a newer one replaces the old.",
     ],
   },
   {
@@ -43,9 +45,17 @@ export const HOWTO_GUIDES = [
     facilityId: "bench",
     unlocks: "Home Computers",
     lines: [
-      "The bench builds one PC at a time from parts that fit: a board, a CPU for that board's socket, and memory for its slots.",
+      "The bench builds one PC at a time from parts that fit: a board, a CPU for that board's socket, memory for its slots, and a power supply. Every PC has one: a whole computer's own supply shows greyed on the POWER tab as INCLUDED WITH THIS BOARD; other boards need one that matches their form (XT, AT, ATX).",
       "The bench tells you if a part doesn't fit. The finished PC makes R&D points. TECH runs one project at a time.",
+      "Each tab lists the parts that fit first, oldest to newest and then cheapest, with the newest few shown and SHOW OLDER for the rest. A part that won't fit says DOESN'T FIT, or the socket it needs, instead of a price.",
       "ROOM STATUS under the bench shows the PC's speed, memory, CPU heat against the cooler, and power against the supply. A red bar says what to add.",
+      "The first computers (Altair, Orchard II, Model I, Inland PC) came whole: their case and supply show greyed as INCLUDED WITH THIS BOARD. They still take the cards, displays, drives and modems they really could. The Inland PC has no video of its own and needs a display card; the others play on a TV until you add a display.",
+      "A tab with nothing for your year yet says COMING SOON. A part that adds nothing says why.",
+      "Home computers from 1975 to 1989 are boards too: the PET, Atarri 800, Commodious 64, Orchard IIe, Macintosh, Amiga and more, each with the CPU it really used (6510, 68000, 8086, 386SX). Tape decks fit only the computers that took them: a Datasette only a Commodious, the 410 only an Atarri.",
+      "The Orchard II takes its own cards (Language Card, SoftCard, Mockingboard, Micromodem II); the Altair takes S-100 cards; the Model I its Expansion Interface. A MIDI synthesizer needs a MIDI card first.",
+      "More whole computers run to 1998: the Sinclare ZX80 and Spectrum, Broadcast Micro B, Commodious 128, Amiga 500 and 1200, Orchard IIGS, Mac Plus and Mac II, PS/2 Model 50, Archimedes and the iMac. The 1541 disk drive and the VICModem need a Commodious; the 810 drive needs an Atarri's SIO port; a USB key needs a USB port, from 1998 on.",
+      "Memory runs from 1972's 2102 and 2107 chips through the 4 Kbit TMS4030, 4096 and 4027 to 16 and 64 Kbit banks. The Altair and Imsy take S-100 memory cards (the 88-4MCD and 88-16MCS); the Orchard II's Language Card adds its last 16 KB.",
+      "The Amiga 1200 takes a 68020, 68030 or 68040 on a trapdoor card. The Mac II's NuBus slots and the PS/2's Micro Channel slots have no cards in the game yet, so those boards use their own video.",
     ],
   },
   {

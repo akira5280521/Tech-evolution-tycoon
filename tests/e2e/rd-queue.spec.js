@@ -53,7 +53,7 @@ test("TECH splits Home PC from the server room, labels where each card is used, 
   await expect(page.locator("[data-research-tab='servers']")).toBeVisible();
   await page.locator("[data-research-tab='servers']").click();
   await expect(page.locator("[data-server-tier]")).toHaveCount(3);
-  await expect(page.locator("[data-server-tier='super']")).toContainText("Maynard 11/20");
+  await expect(page.locator("[data-server-tier='super']")).toContainText("Command Data 6600");
   await expect(page.locator("[data-research-item='srv-7090'] [data-research-where]")).toHaveText("USED IN: SERVER ROOM");
   expectClean(seen);
 });
@@ -91,7 +91,7 @@ test("an old save (format 16) loads with an empty queue and no slots", async ({ 
 
 test("Research Servers: machines and room equipment tabs, Home PC points to the bench, and a power shortage jumps to the room tab", async ({ page }) => {
   const seen = await open(page, "/facilities/servers", rdSave(1977, { facilities: { servers: { mark1: 1 }, bench: {}, mine: {}, cluster: {} } }));
-  await expect(page.locator("[data-server-tab]")).toHaveText(["SERVER MACHINES", "ROOM EQUIPMENT", "HOME PC PARTS"]);
+  await expect(page.locator("[data-server-tab]")).toHaveText(["SERVER MACHINES", "ROOM EQUIPMENT", "SERVER UPGRADES", "HOME PC PARTS"]);
   await expect(page.locator("[data-part='mark1']")).toBeVisible();
   await expect(page.locator("[data-part='mgset']")).toHaveCount(0);
   const shortcut = page.locator("[data-limit-shortcut]");

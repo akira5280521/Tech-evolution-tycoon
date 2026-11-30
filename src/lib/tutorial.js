@@ -237,6 +237,7 @@ export const FACILITY_TOURS = [
     steps: [
       { id: "servers-room", title: "MACHINE ROOM", text: "Mainframes opened the rest of this room. Research a computer in R&D > TECH, then come back here to buy it. A new computer takes a few minutes to deliver and install before it comes online, even with the app closed.", target: "[data-facility='servers']", manual: true },
       { id: "servers-kit", title: "POWER AND COOLING", text: "Each machine-room computer needs its own motor-generator and air conditioner, and a tape or disk once you have researched one.", target: "[data-facility='servers']", manual: true },
+      { id: "servers-upgrades", title: "SERVER UPGRADES", text: "Later, the SERVER UPGRADES tab adds memory, CPUs and accelerators that make every room or rack machine a little faster. One of each kind; a newer one replaces the old.", target: "[data-facility='servers']", manual: true },
       { id: "servers-status", title: "ROOM STATUS", text: "Under the room, ROOM STATUS shows compute, storage, heat and power, each against a white limit marker. A bar past its marker turns red and says what to add.", target: "[data-room-status='servers']", manual: true, button: "DONE" },
     ],
   },
@@ -247,7 +248,7 @@ export const FACILITY_TOURS = [
     route: "/facilities/bench",
     steps: [
       { id: "bench-intro", title: "PC BUILD BENCH", text: "The lab builds one PC at a time. It needs a board, a CPU that fits that board's socket, and memory that fits its slots.", target: "[data-facility='bench']", manual: true },
-      { id: "bench-parts", title: "FIT THE PARTS", text: "Start with a board, then a CPU for its socket, then memory for its slots. The bench tells you if something doesn't fit. The PC makes R&D points.", target: "[data-facility='bench']", manual: true },
+      { id: "bench-parts", title: "FIT THE PARTS", text: "Start with a board, then a CPU for its socket, then memory for its slots. The bench tells you if something doesn't fit, and greys out what a whole computer already includes. The PC makes R&D points.", target: "[data-facility='bench']", manual: true },
       { id: "bench-status", title: "ROOM STATUS", text: "ROOM STATUS under the bench shows the PC's speed, memory, CPU heat and power against their limits. A red bar says what to add.", target: "[data-room-status='bench']", manual: true, button: "DONE" },
     ],
   },

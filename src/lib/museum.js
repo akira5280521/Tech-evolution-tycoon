@@ -51,6 +51,7 @@ export const WINGS = [
       { id: "rooms", name: "MACHINE ROOMS", match: (p) => (p.kind === "server" || p.kind === "tabulator") && p.group === "room" },
       { id: "racks", name: "RACK SERVERS", match: (p) => p.kind === "server" && p.group === "rack" },
       { id: "compute", name: "COMPUTE CARDS", match: (p) => p.kind === "gpu" },
+      { id: "upgrades", name: "SERVER UPGRADES", match: (p) => ["smem", "scpu", "saccel"].includes(p.kind) },
       { id: "store", name: "SERVER STORAGE", match: (p) => p.kind === "disk" },
       { id: "links", name: "NETWORKS", match: (p) => p.kind === "link" },
       { id: "plant", name: "POWER & COOLING", match: (p) => !!p.fits && !p.fits.includes("bench") && ["power", "cool", "ram"].includes(p.kind) },
@@ -89,8 +90,8 @@ export const WINGS = [
 
 // The maker is the parody brand at the front of the name ("Corsar K70").
 // Generic names ("ATX mid-tower", "Tape drive") have none.
-const GENERIC = new Set(["AT", "ATX", "Airflow", "Baby", "Blu-ray", "Case", "Chilled-water", "Clip-on", "Fluorinert", "Freon", "HD", "Immersion", "Mesh", "Micro-ATX", "Mini-ITX", "Motor-generator", "Rack", "Room", "Slot", "Tape", "Tower"]);
-const TWO_WORD = ["Alpha Novatek", "Be Calm", "Cooler Mister", "Danger Din", "Ess Three", "Lyan Lee", "Media Visia", "Quantum Graphics", "Radio Shed", "Silicon Pictures", "Thinking Engines", "Tortoise Beach", "US Robots", "Western Data"];
+const GENERIC = new Set(["AT", "ATX", "Airflow", "Baby", "Beowulf", "Blu-ray", "Case", "Chilled-water", "Clip-on", "Direct", "Fluorinert", "Free-air", "Freon", "HD", "Hot-aisle", "Immersion", "Mesh", "Micro-ATX", "Mini-ITX", "Motor-generator", "Rack", "Room", "Slot", "Standby", "Tape", "Tower"]);
+const TWO_WORD = ["Avenue Electronics", "Chips & Technix", "Command Data", "Mesa Design", "Plus Developmint", "Tensor Foundry", "Leer Siegel", "Processor Techne", "Sugar Micro", "Texan Instruments", "Alpha Novatek", "Be Calm", "Cooler Mister", "Danger Din", "Ess Three", "Lyan Lee", "Media Visia", "Spectral 3D", "Radio Shed", "Silicon Pictures", "Thinking Engines", "Tortoise Beach", "US Robots", "Western Data"];
 export function makerOf(item) {
   const name = String(item.name || "");
   const two = TWO_WORD.find((b) => name.startsWith(`${b} `));

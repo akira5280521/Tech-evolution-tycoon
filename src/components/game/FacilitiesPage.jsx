@@ -24,6 +24,10 @@ import {
   partMaterials,
   partShort,
   benchJob,
+  benchIncluded,
+  benchTabSoon,
+  benchListOrder,
+  misfitLabel,
   roomJob,
   stageJobs,
 } from "@/lib/facilities";
@@ -32,7 +36,7 @@ import { toast } from "sonner";
 import { playerYear, researchItem, serverOutput } from "@/lib/research";
 import { HUB_ROUTE } from "@/lib/hub";
 import { useGameState } from "./GameState";
-import ScreenShell, { Embedded, GoldButton, Panel, SubTabs } from "./chrome";
+import ScreenShell, { Embedded, GoldButton, Panel, SubTabs, TabLabel } from "./chrome";
 import RigsGarage from "./RigsGarage";
 import { HelpTip, ItemHelp } from "./HintSheet";
 import FacilityRoom from "./FacilityRoom";
@@ -58,6 +62,7 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
   const mats = partMaterials(part);
   const building = !part.starter && !!roomJob(state, facilityId);
   const affordable = open && !building && !lock && !part.soon && !fit.reason && !short.length && Number.isFinite(cost) && cash >= cost && owned < partMax(part, facilityId);
+  const misfit = facilityId === "bench" && !(owned > 0 && part.kind !== "stick") ? misfitLabel(part, fit.reason) : null;
   const installs = stageJobs(state).filter((j) => j.kind === "install" && j.facilityId === facilityId && j.partId === part.id);
   return (
     <div data-part={part.id} data-best-part={best ? "" : undefined} data-help-scope className={`border-2 ${best ? "border-[var(--game-accent)]" : "border-[var(--game-border)]"} bg-[var(--game-bg)] p-2`}>
@@ -65,7 +70,7 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
       <div className="flex items-start justify-between gap-2">
         {part.icon && (
           // The art leaves a wide empty border; zoom in so the part fills the box.
-          <div className={`h-14 w-14 shrink-0 overflow-hidden border-2 border-[var(--game-border-strong)] bg-[var(--game-bg)] ${dim ? "opacity-60" : ""}`}>
+          <div data-icon-soon={part.iconSoon ? "" : undefined} className={`h-14 w-14 shrink-0 overflow-hidden border-2 border-[var(--game-border-strong)] bg-[var(--game-bg)] ${dim || part.iconSoon ? "opacity-60" : ""}`}>
             <img src={part.icon} alt="" className="pixel-art h-full w-full scale-[1.4] object-contain" />
           </div>
         )}
@@ -99,8 +104,8 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
       ) : (
         <div className="mt-2">
           <GoldButton dataAttr={`buy-${part.id}`} disabled={!affordable} onClick={onBuy}>
-            <span className="font-pixel text-[0.55rem]">{lock ? lock : !open ? "LOCKED" : building ? "UNDER CONSTRUCTION" : facilityId === "bench" && owned > 0 && part.kind !== "stick" ? "ON THE BENCH" : `BUY ${money(cost)}`}</span>
-            {open && !lock && !(facilityId === "bench" && owned > 0 && part.kind !== "stick") && mats && (
+            <span className="font-pixel text-[0.55rem]">{lock ? lock : !open ? "LOCKED" : building ? "UNDER CONSTRUCTION" : facilityId === "bench" && owned > 0 && part.kind !== "stick" ? "ON THE BENCH" : misfit ? misfit : `BUY ${money(cost)}`}</span>
+            {open && !lock && !misfit && !(facilityId === "bench" && owned > 0 && part.kind !== "stick") && mats && (
               <span data-part-materials className={`block font-term text-base leading-5 ${short.length ? "text-[var(--game-danger)]" : ""}`}>
                 {short.length
                   ? `Needs ${short.map((x) => `${x.need} ${REFINED[x.key]?.short || x.key} (have ${x.have})`).join(", ")}`
@@ -161,19 +166,21 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
   const [showAll, setShowAll] = useState(false);
   let parts = PARTS.filter((part) => part.fits.includes(facility.id));
   // The bench has close to a hundred parts across 50 years: show one kind at a
-  // time, only what the company's year has reached, newest first, and the
-  // older ones on request.
+  // time, only what the company's year has reached: the newest few, listed
+  // fitting parts first and oldest to newest, and the older ones on request.
   let hiddenOld = 0;
   let hiddenLater = 0;
+  let tabSoon = null;
   if (bench) {
     const year = playerYear(state);
     const kinds = BENCH_TABS.find(([id]) => id === benchTab)?.[2] || [benchTab];
-    const all = parts.filter((part) => kinds.includes(part.kind)).sort((a, b) => b.year - a.year || b.cost - a.cost);
+    const all = parts.filter((part) => kinds.includes(part.kind));
     const reached = all.filter((part) => part.year <= year);
     hiddenLater = all.length - reached.length;
-    const keep = reached.filter((part, i) => showAll || i < BENCH_SHOWN || (counts[part.id] || 0) > 0);
-    hiddenOld = reached.length - keep.length;
-    parts = keep;
+    tabSoon = benchTabSoon(reached.length, hiddenLater);
+    const order = benchListOrder(reached, { counts, showAll, fits: (part) => (counts[part.id] || 0) > 0 || !fitPart(counts, "bench", part.id).reason });
+    hiddenOld = order.hiddenOld;
+    parts = order.parts;
   }
   // Before Mainframes, the server room only lists the starter machine.
   // Other locked plants show the need, not a wall of greyed parts.
@@ -245,10 +252,11 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
             {row.board ? `, ${row.sticks} of ${row.board.slots} slots used` : ""}
             {row.memSpeed ? ` · memory at ${row.memSpeed} MT/s (rated ${row.rated})` : ""}
             {row.overclock > 1 ? " · overclocked +10%" : ""}
-            {row.board && !row.board.builtin ? ` · Graphics: ${row.card?.name || (row.cpu?.igpu ? "on the CPU" : "none")} · Power: ${Math.round(row.draw)} W of ${row.supply || 0} W` : ""}
+            {row.board ? ` · Graphics: ${row.card?.name || (row.cpu?.igpu ? "on the CPU" : row.board.ownVideo ? "the computer's own" : "none")}` : ""}
+            {row.board && (!row.board.builtin || row.board.builtinWatts > 0) ? ` · Power: ${Math.round(row.draw)} W of ${row.supply || 0} W` : row.board ? " · Power: the computer's own supply" : ""}
             {row.link ? ` · PCIe ${row.link}.0` : ""}
             {row.cpu && row.cpu.watts > 5 ? ` · Cooling: ${row.cooler ? `${row.cooler.name}, ${row.coolCap} W for ${Math.round(row.heat)} W` : "none"}` : ""}
-            {row.board && !row.board.builtin ? ` · Drive: ${row.drive ? `${row.drive.name}, ${row.driveText}, ${Number(row.driveMbs.toFixed(1))} MB/s` : "none"}` : ""}
+            {row.board ? ` · Drive: ${row.drive ? `${row.drive.name}, ${row.driveText}, ${Number(row.driveMbs.toFixed(1))} MB/s` : "none"}` : ""}
           </p>
         )}
         {open && !research && !bench && row.gpus > 0 && (
@@ -292,7 +300,7 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
         )}
         {research && open && <h3 data-machines-head className="mt-3 font-status text-lg font-bold leading-6 text-[var(--game-fg)]">MACHINES</h3>}
         {research && open && (
-          <div data-server-tabs role="tablist" className="mt-2 grid scroll-mt-[var(--hud-h,0px)] grid-cols-3 gap-2">
+          <div data-server-tabs role="tablist" className="mt-2 grid scroll-mt-[var(--hud-h,0px)] grid-cols-4 gap-2">
             {SERVER_TABS.map((t) => (
               <button
                 key={t.id}
@@ -301,9 +309,9 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
                 aria-selected={serverTab === t.id}
                 data-server-tab={t.id}
                 onClick={() => setServerTab(t.id)}
-                className={`min-h-12 border-2 px-1 font-pixel text-[0.5rem] leading-4 ${serverTab === t.id ? "border-[var(--game-accent)] text-[var(--game-accent)]" : "border-[var(--game-border-strong)] text-[var(--game-muted)]"}`}
+                className={`min-h-12 min-w-0 border-2 px-1.5 font-pixel text-[0.5rem] leading-4 ${serverTab === t.id ? "border-[var(--game-accent)] text-[var(--game-accent)]" : "border-[var(--game-border-strong)] text-[var(--game-muted)]"}`}
               >
-                {t.label}
+                <TabLabel text={t.label} short={t.short} />
               </button>
             ))}
           </div>
@@ -325,6 +333,17 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
           </div>
         )}
         <div className="mt-2 space-y-2">
+          {open && bench && benchIncluded(row.board, benchTab) && (
+            <div data-bench-included aria-disabled="true" className="border-2 border-[var(--game-border)] bg-[var(--game-bg)] p-2 opacity-60">
+              <p className="font-pixel text-[0.5rem] leading-4 text-[var(--game-muted)]">INCLUDED WITH THIS BOARD</p>
+              <p className="break-words font-term text-base leading-5 text-[var(--game-muted)]">{benchIncluded(row.board, benchTab)}.</p>
+            </div>
+          )}
+          {open && bench && tabSoon && (
+            <p data-bench-soon aria-disabled="true" className="border-2 border-[var(--game-border)] p-2 font-pixel text-[0.5rem] leading-4 text-[var(--game-dim)] opacity-60">
+              {tabSoon}
+            </p>
+          )}
           {parts.map((part) => (
             <PartRow
               key={part.id}
@@ -350,7 +369,7 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
             </GoldButton>
           </div>
         )}
-        {open && bench && hiddenLater > 0 && (
+        {open && bench && hiddenLater > 0 && !tabSoon && (
           <p data-bench-later className="mt-2 break-words font-term text-base leading-5 text-[var(--game-muted)]">
             {hiddenLater} more come with later eras.
           </p>
@@ -361,9 +380,10 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
 }
 
 const SERVER_TABS = [
-  { id: "machines", label: "SERVER MACHINES", kinds: ["tabulator", "server"] },
-  { id: "room", label: "ROOM EQUIPMENT", kinds: ["power", "cool", "disk", "link"] },
-  { id: "home", label: "HOME PC PARTS", kinds: [] },
+  { id: "machines", label: "SERVER MACHINES", short: "SERVERS", kinds: ["tabulator", "server"] },
+  { id: "room", label: "ROOM EQUIPMENT", short: "ROOM", kinds: ["power", "cool", "disk", "link"] },
+  { id: "upgrades", label: "SERVER UPGRADES", short: "UPGRADES", kinds: ["smem", "scpu", "saccel"] },
+  { id: "home", label: "HOME PC PARTS", short: "HOME PC", kinds: [] },
 ];
 
 const BENCH_TABS = [
@@ -380,7 +400,6 @@ const BENCH_TABS = [
   ["net", "NETWORK", ["net", "modem"]],
   ["cooler", "COOLING", ["cooler"]],
 ];
-const BENCH_SHOWN = 6;
 
 // After a prestige or fork the plants start empty; this buys last run's
 // layout back, cheapest parts first, as far as cash allows.
@@ -440,7 +459,7 @@ export default function FacilitiesPage({ facilityId }) {
     <ScreenShell title={facility.name} subtitle={facility.blurb} backTo={HUB_ROUTE} crumbVia="HARDWARE">
       {facilityId === "bench" && (
         <SubTabs
-          tabs={[{ id: "build", label: "BUILD" }, { id: "saved", label: "SAVED BUILDS" }]}
+          tabs={[{ id: "build", label: "BUILD" }, { id: "saved", label: "SAVED BUILDS", short: "SAVED" }]}
           active={benchView}
           onPick={(id) => navigate({ to: "/facilities/$facilityId", params: { facilityId: "bench" }, hash: id === "saved" ? "saved" : "", replace: true })}
           name="bench"

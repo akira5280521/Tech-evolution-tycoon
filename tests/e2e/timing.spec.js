@@ -30,8 +30,17 @@ async function load(page, save, section) {
 // fastForward), so a busy machine can slow the test down but can't stretch or
 // shrink a game cycle. Install before the page loads, hold once it has.
 async function holdClock(page) {
-  const now = await page.evaluate(() => Date.now());
-  await page.clock.pauseAt(now + 1000);
+  // On a busy machine more than a second can pass between reading the clock
+  // and pausing it, and pausing in the past is an error: try further ahead.
+  for (const ahead of [1000, 5000, 20000]) {
+    const now = await page.evaluate(() => Date.now());
+    try {
+      await page.clock.pauseAt(now + ahead);
+      return;
+    } catch (e) {
+      if (!/to the past/.test(String(e?.message || e)) || ahead === 20000) throw e;
+    }
+  }
 }
 // Step the held clock until check() is true. False if it never gets there.
 async function stepUntil(page, check, { step = 20, max = 200 } = {}) {
@@ -58,7 +67,7 @@ async function tapRun(page, id, step = (ms) => page.waitForTimeout(ms)) {
 }
 
 test("Jacquard Loom: 1st, 2nd and 3rd manual runs each take the shown 2.6s, with a managed Timber Camp and its bin FULL", async ({ page }) => {
-  test.setTimeout(60000);
+  test.setTimeout(180_000);
   await load(page, build("loom", { extraRows: { timber: { owned: 30, manager: true, running: true } }, stock: 1e9 }), "tech");
   const row = page.locator("[data-row='loom']");
   await expect(row).toContainText("/ 2.6s cycle");
@@ -72,7 +81,7 @@ test("Jacquard Loom: 1st, 2nd and 3rd manual runs each take the shown 2.6s, with
 });
 
 test("a Loom short of paper still runs its full cycle and pays nothing once paper is gone", async ({ page }) => {
-  test.setTimeout(60000);
+  test.setTimeout(180_000);
   const save = build("loom");
   save.supply.paper = 1;
   await page.clock.install({ time: Date.now() });
@@ -102,7 +111,8 @@ test("a Loom short of paper still runs its full cycle and pays nothing once pape
 });
 
 test("every row (fake clock): manual runs take the shown cycle, and the label matches", async ({ page }) => {
-  test.setTimeout(240000);
+  // Every row in turn on a held clock: slow when the machine is busy.
+  test.setTimeout(600_000);
   await page.clock.install({ time: Date.now() });
   await load(page, build("timber", { all: true }), "tech");
   await holdClock(page);

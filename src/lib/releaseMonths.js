@@ -55,7 +55,7 @@ export const RELEASE_MONTH = {
   "ssd-t700": 6,
   // Cooling
   "cool-sink": 6, "cool-labfan": 6, "cool-fan": 6, "cool-pipe": 6, "cool-liquid": 6, "cool-immersion": 6,
-  "cool-clip": 6, "cool-586fan": 6, "cool-slot": 6, "cool-orb": 6, "cool-pal8045": 6, "cool-cnps7000": 6,
+  "cool-586fan": 6, "cool-slot": 6, "cool-orb": 6, "cool-pal8045": 6, "cool-cnps7000": 6,
   "cool-ninja": 6, "cool-212": 6, "cool-d14": 10, "cool-h50": 6, "cool-h100": 6, "cool-d15": 6,
   "cool-x61": 6, "cool-tr4": 8, "cool-wraith": 6, "cool-drp4": 6, "cool-h150": 6, "cool-lf420": 6,
   "cool-x73": 6, "cool-pa120": 6, "cool-d15g2": 6, "cool-lf3": 6,
@@ -117,6 +117,11 @@ export const RELEASE_MONTH = {
   "add-88sio": 4, "add-trsei": 6, "add-langcard": 8, "add-softcard": 4, "add-sixpak": 11, "add-mpu401": 7, "add-aboveboard": 4, "add-aha1540": 6,
   "med-datasette": 10, "med-ctr41": 8, "med-atari410": 11, "net-80103a": 6, "net-micromodem": 2, "net-localtalk": 1, "net-ne2000": 2,
   "mod-cat": 6, "cache-ext80": 1, "cool-systemsaver": 6,
+  // Added from the 2026 hardware audit (server room).
+  "srv-701": 4, "srv-650": 12, "srv-704": 5, "srv-1401": 10, "srv-pdp1": 12, "srv-6600": 9, "srv-pdp8": 3, "srv-7600": 6,
+  "srv-3081": 11, "srv-3090": 2, "srv-systempro": 11, "srv-bladecenter": 11, "srv-ocp": 4, "srv-z16": 4,
+  "mem-core": 8, "mem-2361": 4, "cpu-zeon400": 6, "cpu-zeon5570": 3, "acc-ap120b": 6, "acc-fps164": 6, "acc-csx600": 6,
+  "mem-rdimm": 6, "mem-fbdimm": 6, "net-3705": 3, "card-c870": 6, "card-m2050": 5, "card-k20x": 11, "store-3480": 3, "store-3390": 11, "store-lto1": 9, "cool-rdhx": 4,
 };
 
 export const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

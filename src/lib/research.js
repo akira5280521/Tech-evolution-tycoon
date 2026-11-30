@@ -122,7 +122,7 @@ export const RESEARCH = [
   item({ id: "store-nvme", tab: "storage", year: 2013, name: "NVMe", spec: "Flash on PCI Express, not a SATA bridge", rd: 40, durationMs: 70_000, prereq: "store-ssd" }),
 
   item({ id: "cool-crac", tab: "cooling", year: 1970, name: "Computer-room air unit", spec: "A floor-standing air conditioner built for machine rooms, cooling several computers", rd: 5, durationMs: 25_000, prereq: null }),
-  item({ id: "cool-sink", tab: "cooling", year: 1982, name: "Clip heatsink", spec: "Aluminium block clipped to a 286-class chip", rd: 8, durationMs: 20_000, prereq: null }),
+  item({ id: "cool-sink", tab: "cooling", year: 1989, name: "Clip-on heatsink", spec: "An aluminium block clipped to a 386 or 486 chip, no fan", rd: 8, durationMs: 20_000, prereq: null }),
   item({ id: "cool-labfan", tab: "cooling", year: 1989, name: "Rack fan", spec: "A 120 mm fan for a server rack, about 300 W of airflow.", rd: 10, durationMs: 25_000, prereq: "cool-sink" }),
   item({ id: "cool-fan", tab: "cooling", year: 1994, name: "Case fan", spec: "80 mm fan, a few watts of airflow", rd: 12, durationMs: 30_000, prereq: "cool-sink" }),
   item({ id: "cool-pipe", tab: "cooling", year: 2001, name: "Heatpipe tower", spec: "Heatpipes into a fin stack", rd: 20, durationMs: 45_000, prereq: "cool-fan" }),
@@ -157,12 +157,12 @@ export const RESEARCH = [
 
   // Research servers, from the machine room to the rack. The Irwell Mark 1
   // (1951) needs no research; each later machine does.
-  item({ id: "srv-mark1", tab: "servers", year: 1951, name: "Irwell Mark 1", spec: "A stored-program machine, 1951: about 3,500 valves, a 17-foot-long cabinet, your first research server.", rd: 3, fixedCost: 2, durationMs: 25_000, prereq: null }),
+  item({ id: "srv-mark1", tab: "servers", year: 1951, name: "Irwell Mark 1", spec: "A stored-program machine, 1951: about 4,000 valves, a 17-foot-long cabinet, your first research server.", rd: 3, fixedCost: 2, durationMs: 25_000, prereq: null }),
   item({ id: "srv-7090", tab: "servers", year: 1959, name: "Inland 7090", spec: "Transistors instead of valves, about six times the speed", rd: 4, durationMs: 25_000, prereq: "srv-mark1" }),
   item({ id: "srv-360", tab: "servers", year: 1965, name: "Inland 360/50", spec: "One family of compatible machines, from small to large", rd: 5, durationMs: 30_000, prereq: "srv-7090" }),
-  item({ id: "srv-1120", tab: "servers", year: 1970, name: "Maynard 11/20", spec: "A 16-bit minicomputer that fits in one cabinet", rd: 6, durationMs: 35_000, prereq: "srv-360" }),
+  item({ id: "srv-1120", tab: "servers", year: 1970, name: "Maynard 11/20", spec: "A 16-bit minicomputer that fits in one cabinet", rd: 6, durationMs: 35_000, prereq: "srv-pdp8" }),
   item({ id: "srv-780", tab: "servers", year: 1977, name: "Maynard 11/780", spec: "32-bit, the yardstick for '1 MIPS'", rd: 8, durationMs: 40_000, prereq: "srv-1120" }),
-  item({ id: "srv-cray1", tab: "servers", year: 1976, name: "Chippewa 1", spec: "A Freon-cooled supercomputer, 160 MFLOPS", rd: 10, durationMs: 45_000, prereq: "srv-1120" }),
+  item({ id: "srv-cray1", tab: "servers", year: 1976, name: "Chippewa 1", spec: "A Freon-cooled supercomputer, 160 MFLOPS", rd: 10, durationMs: 45_000, prereq: "srv-7600" }),
   item({ id: "srv-xmp", tab: "servers", year: 1982, name: "Chippewa X-MP/48", spec: "Up to four processors sharing one memory", rd: 12, durationMs: 50_000, prereq: "srv-cray1" }),
   item({ id: "srv-cray2", tab: "servers", year: 1985, name: "Chippewa 2", spec: "1.9 GFLOPS, boards bathed in Fluorinert", rd: 14, durationMs: 55_000, prereq: "srv-xmp" }),
   item({ id: "srv-ymp", tab: "servers", year: 1988, name: "Chippewa Y-MP", spec: "Eight processors, liquid-cooled", rd: 16, durationMs: 60_000, prereq: "srv-cray2" }),
@@ -188,6 +188,38 @@ export const RESEARCH = [
   item({ id: "arm-a9", tab: "cpu", year: 2010, name: "Arem Cortex-A9", spec: "Two cores at 1 GHz in the first big tablets", rd: 34, durationMs: 75_000, prereq: "arm-7tdmi" }),
   item({ id: "arm-a15", tab: "cpu", year: 2012, name: "Arem Cortex-A15", spec: "Out-of-order cores fast enough to think about servers", rd: 38, durationMs: 80_000, prereq: "arm-a9" }),
   item({ id: "arm-n1", tab: "cpu", year: 2019, name: "Arem Neoverse N1", spec: "An ARM core designed for data centres", rd: 46, durationMs: 95_000, prereq: "arm-a15" }),
+  // Added from the 2026 hardware audit: server machines, upgrades, storage and cooling.
+  item({ id: "srv-701", tab: "servers", year: 1952, name: "Inland 701", spec: "Inland's first scientific computer, Williams-tube memory", rd: 3, durationMs: 25_000, prereq: "srv-mark1" }),
+  item({ id: "srv-650", tab: "servers", year: 1954, name: "Inland 650", spec: "A drum computer built by the thousand", rd: 3, durationMs: 25_000, prereq: "srv-701" }),
+  item({ id: "srv-704", tab: "servers", year: 1954, name: "Inland 704", spec: "Core memory and floating point in hardware", rd: 3, durationMs: 25_000, prereq: "srv-701" }),
+  item({ id: "srv-1401", tab: "servers", year: 1959, name: "Inland 1401", spec: "A transistor computer for business, more than 12,000 built", rd: 4, durationMs: 25_000, prereq: "srv-650" }),
+  item({ id: "srv-pdp1", tab: "servers", year: 1959, name: "Maynard PDP-1", spec: "Maynard's first computer, 18-bit", rd: 4, durationMs: 25_000, prereq: "srv-704" }),
+  item({ id: "srv-6600", tab: "servers", year: 1964, name: "Command Data 6600", spec: "The first successful supercomputer, about 3 MFLOPS", rd: 5, durationMs: 30_000, prereq: "srv-7090" }),
+  item({ id: "srv-pdp8", tab: "servers", year: 1965, name: "Maynard PDP-8", spec: "A 12-bit minicomputer for $18,500", rd: 5, durationMs: 30_000, prereq: "srv-pdp1" }),
+  item({ id: "srv-7600", tab: "servers", year: 1969, name: "Command Data 7600", spec: "Pipelined, 36.4 MHz, the fastest of its day", rd: 6, durationMs: 35_000, prereq: "srv-6600" }),
+  item({ id: "srv-3081", tab: "servers", year: 1980, name: "Inland 3081", spec: "Water-cooled Thermal Conduction Modules", rd: 10, durationMs: 45_000, prereq: "srv-360" }),
+  item({ id: "srv-3090", tab: "servers", year: 1985, name: "Inland 3090", spec: "The 3081's successor, with vector units", rd: 14, durationMs: 55_000, prereq: "srv-3081" }),
+  item({ id: "srv-systempro", tab: "servers", year: 1989, name: "Compass SystemPro", spec: "Two 486 chips and a disk array: the first true PC server", rd: 18, durationMs: 50_000, prereq: "srv-tower" }),
+  item({ id: "srv-bladecenter", tab: "servers", year: 2002, name: "Inland BladeCenter", spec: "Fourteen blades sharing one chassis", rd: 28, durationMs: 65_000, prereq: "srv-2u" }),
+  item({ id: "srv-ocp", tab: "servers", year: 2011, name: "Open Compute 1.0 server", spec: "An open server design, given away free", rd: 36, durationMs: 80_000, prereq: "srv-blade" }),
+  item({ id: "srv-z16", tab: "servers", year: 2022, name: "Inland z16", spec: "A mainframe with an AI accelerator on every chip", rd: 50, durationMs: 100_000, prereq: "srv-3090" }),
+  item({ id: "mem-core", tab: "memory", year: 1953, name: "Core memory", spec: "Ferrite rings on wires: the machine room's memory for twenty years", rd: 3, durationMs: 25_000, prereq: "srv-mark1" }),
+  item({ id: "mem-2361", tab: "memory", year: 1965, name: "Inland 2361 core storage", spec: "A cabinet of 1 or 2 MB of core for the bigger 360s", rd: 5, durationMs: 30_000, prereq: "mem-core" }),
+  item({ id: "mem-rdimm", tab: "memory", year: 1998, name: "Registered ECC DIMM", spec: "A register and error correction on each server stick", rd: 26, durationMs: 60_000, prereq: "mem-sdram" }),
+  item({ id: "mem-fbdimm", tab: "memory", year: 2006, name: "FB-DIMM", spec: "Fully buffered DDR2 sticks, many to a channel", rd: 32, durationMs: 70_000, prereq: "mem-ddr2" }),
+  item({ id: "net-3705", tab: "network", year: 1972, name: "Inland 3705", spec: "A communications front-end for the machine room", rd: 7, durationMs: 35_000, prereq: "net-imp" }),
+  item({ id: "cpu-zeon400", tab: "cpu", year: 1998, name: "Chipwright Zeon 400", spec: "The first Zeon server chip, Slot 2", rd: 26, durationMs: 60_000, prereq: "cpu-586pro" }),
+  item({ id: "cpu-zeon5570", tab: "cpu", year: 2009, name: "Chipwright Zeon X5570", spec: "Four cores, memory controller and QuickPath on the chip", rd: 50, durationMs: 90_000, prereq: "cpu-zeon400" }),
+  item({ id: "acc-ap120b", tab: "gpu", year: 1976, name: "Driftpoint AP-120B", spec: "An array processor that sits beside a host computer", rd: 8, durationMs: 40_000, prereq: "srv-1120" }),
+  item({ id: "acc-fps164", tab: "gpu", year: 1981, name: "Driftpoint FPS-164", spec: "A 64-bit attached processor", rd: 10, durationMs: 45_000, prereq: "acc-ap120b" }),
+  item({ id: "acc-csx600", tab: "gpu", year: 2005, name: "ClearSpead X620", spec: "96 processors on one low-power chip", rd: 30, durationMs: 70_000, prereq: "acc-fps164" }),
+  item({ id: "card-c870", tab: "gpu", year: 2007, name: "Tensor C870", spec: "The first Tensor card for computing, 518 GFLOPS", rd: 34, durationMs: 75_000, prereq: "acc-csx600" }),
+  item({ id: "card-m2050", tab: "gpu", year: 2010, name: "Tensor M2050", spec: "A data-center card with error-corrected memory", rd: 38, durationMs: 80_000, prereq: "card-c870" }),
+  item({ id: "card-k20x", tab: "gpu", year: 2012, name: "Tensor K20X", spec: "The card in the Titan supercomputer", rd: 42, durationMs: 85_000, prereq: "card-m2050" }),
+  item({ id: "store-3480", tab: "storage", year: 1984, name: "Inland 3480 cartridge", spec: "200 MB on a small cartridge in place of the open reel", rd: 12, durationMs: 40_000, prereq: "store-tape" }),
+  item({ id: "store-3390", tab: "storage", year: 1989, name: "Inland 3390 disk", spec: "Up to 22.7 GB in a string of cabinets", rd: 16, durationMs: 45_000, prereq: "store-3380" }),
+  item({ id: "store-lto1", tab: "storage", year: 2000, name: "Ultria LTO-1", spec: "100 GB on an open-standard tape cartridge", rd: 24, durationMs: 55_000, prereq: "store-3480" }),
+  item({ id: "cool-rdhx", tab: "cooling", year: 2005, name: "Rear Door Heat eXchanger", spec: "A chilled-water rack door, up to 55% of the rack's heat", rd: 26, durationMs: 55_000, prereq: "cool-pipe" }),
   item({ id: "srv-calx", tab: "servers", year: 2012, name: "Calxedon EnergyCore box", spec: "Low-power ARM servers by the dozen in one box", rd: 38, durationMs: 80_000, prereq: "arm-a9" }),
   item({ id: "srv-altra", tab: "servers", year: 2020, name: "Amperion Altra 1U", spec: "80 ARM cores in one server socket", rd: 50, durationMs: 100_000, prereq: "arm-n1" }),
   item({ id: "case-s100", tab: "cases", year: 1975, name: "S-100 cabinet", spec: "A blue steel box with a card cage and a front panel of switches", rd: 4, durationMs: 25_000, prereq: null }),
@@ -203,7 +235,7 @@ function dateKey(id, year) {
   return (Number(year) || 0) * 12 + ((RELEASE_MONTH[id] || 6) - 1);
 }
 // The first part of a kind builds on a project from the main table.
-const CHAIN_START = { "board-altair": "case-s100", "case-atdesk": "case-plastic", "mod-300": "net-imp", "net-3c501": "net-eth", "drv-st506": "store-3380", "mem-4116": "mem-dram", "vid-cga": "cpu-8088", "vid-mda": "cpu-8088", "mon-5151": "cpu-8088", "snd-covox": "cpu-286", "cool-clip": "cool-sink", "pwr-at230": "pwr-at" };
+const CHAIN_START = { "board-altair": "case-s100", "case-atdesk": "case-plastic", "mod-300": "net-imp", "net-3c501": "net-eth", "drv-st506": "store-3380", "mem-4116": "mem-dram", "vid-cga": "cpu-8088", "vid-mda": "cpu-8088", "mon-5151": "cpu-8088", "snd-covox": "cpu-286", "pwr-at230": "pwr-at" };
 
 // Bench parts that need a project of their own get one: CPUs on the CPU tab
 // (each after the last chip of its maker), boards on BOARDS, sticks on MEMORY.
@@ -303,14 +335,14 @@ export function readTechJob(raw) {
 export function serverOutput(state) {
   // Machines still being installed don't run yet (T5 item 61).
   const counts = liveCounts({ ...state, facilities: readFacilities(state?.facilities) }, "servers");
-  const { work, speed, storage, need } = serverStock(counts);
+  const { work, speed, storage, need, boost } = serverStock(counts);
   // Each machine needs the disk of its day (part.diskGb) for full speed.
   const disk = need <= 0 ? 1 : storage >= need ? 1 : storage > 0 ? 0.5 : 0.25;
   // The PC build bench adds its own R&D.
   const bench = benchJob(state) ? 0 : benchStock(readFacilities(state?.facilities).bench, { oc: state?.benchOc !== false }).perSecond;
   // The starter machine adds a flat rate: no power, cooling or disk needed.
   const starter = starterRate(counts);
-  return { work, speed, storage, need, bench, starter, perSecond: work * speed * disk * RD_PER_WORK + bench + starter };
+  return { work, speed, storage, need, bench, starter, boost: boost || 1, perSecond: work * speed * (boost || 1) * disk * RD_PER_WORK + bench + starter };
 }
 
 // While you're away the servers can only bank what their disks can hold:
@@ -587,12 +619,12 @@ export function researchSection(entry, section) {
 export const SERVER_TIERS = [
   { id: "mainframe", label: "MAINFRAMES", note: "Valve and transistor machines that fill a room." },
   { id: "mini", label: "MINIS AND SERVERS", note: "Minicomputers, then rack and blade servers." },
-  { id: "super", label: "SUPERCOMPUTERS", note: "The supercomputer line branches off the Maynard 11/20 minicomputer." },
+  { id: "super", label: "SUPERCOMPUTERS", note: "Seymour Cray's line: the Command Data 6600 and 7600, then the Chippewa machines." },
 ];
 export function serverTier(entry) {
   if (!entry || entry.tab !== "servers") return null;
-  if (["srv-mark1", "srv-7090", "srv-360"].includes(entry.id)) return "mainframe";
-  if (/^Chippewa/.test(entry.name) || entry.id === "srv-cm5") return "super";
+  if (["srv-mark1", "srv-701", "srv-650", "srv-704", "srv-1401", "srv-7090", "srv-360", "srv-3081", "srv-3090", "srv-z16"].includes(entry.id)) return "mainframe";
+  if (/^(Chippewa|Command Data)/.test(entry.name) || entry.id === "srv-cm5") return "super";
   return "mini";
 }
 

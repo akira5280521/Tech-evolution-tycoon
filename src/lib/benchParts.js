@@ -522,7 +522,7 @@ function sound(id, name, year, research, bus, bonus, spec) {
   return { ...base, id, kind: "sound", name, year, research, bus, bonus, watts: 5, icon: icon2(id), cost: price(year, 0.08), spec };
 }
 export const BENCH_SOUND = [
-  sound("s-covox", "Covax Speech Thing", 1986, "snd-covox", "lpt", 0.015, "1986: a resistor ladder on the printer port that played digital sound."),
+  sound("s-covox", "Covax Speech Thing", 1987, "snd-covox", "lpt", 0.015, "1987: a resistor ladder on the printer port that played digital sound."),
   sound("s-adlib", "AdLab Music Card", 1987, "snd-adlib", "isa8", 0.02, "1987: FM music on an 8-bit card, from a maker gone by 1992."),
   sound("s-lapc", "Rowland LAPC-I", 1989, "snd-lapc", "isa8", 0.03, "1989: a studio synthesizer's sound on a card, for games that supported it."),
   sound("s-sb", "Creatix Blaster 1.0", 1989, "snd-sb", "isa8", 0.03, "1989: FM music plus digital sound effects."),
@@ -565,7 +565,7 @@ function psu(id, name, year, research, form, watts, plugs, spec) {
   return { ...base, id, kind: "psu", name, year, research, form, supply: watts, plugs, mainPlug, cpuPlugs, icon: icon2(id), cost: price(year, 0.1), spec };
 }
 export const BENCH_PSUS = [
-  psu("p-at150", "150 W AT supply", 1984, "pwr-at", "at", 150, ["none", "molex"], "1984: two 6-pin plugs to the board and a big mains switch."),
+  psu("p-at150", "192 W AT supply", 1984, "pwr-at", "at", 192, ["none", "molex"], "1984: the PC/AT's own 192 W supply, two 6-pin plugs to the board and a big mains switch."),
   psu("p-at230", "230 W AT supply", 1990, "pwr-at230", "at", 230, ["none", "molex"], "1990: enough for a 486 with a few drives."),
   psu("p-atx250", "250 W ATX supply", 1995, "pwr-atx", "atx", 250, ["none", "molex"], "1995: one 20-pin plug, and the PC can switch itself off."),
   psu("p-atx400", "400 W ATX supply", 2002, "pwr-atx400", "atx", 400, ["none", "molex"], "2002: adds the 4-pin 12 V plug Pentium 4-era boards need."),
@@ -596,7 +596,7 @@ const CASE_COOLER = {
 };
 export const BENCH_CASES = [
   pcCase("k-atdesk", "AT desktop case", 1984, "case-atdesk", ["at", "xt"], "at", 340, [], "1984: a flat steel box the monitor sat on."),
-  pcCase("k-attower", "AT tower case", 1990, "case-attower", ["at", "xt"], "at", 340, [], "1990: stood on the floor, with room for more drives."),
+  pcCase("k-attower", "AT tower case", 1988, "case-attower", ["at", "xt"], "at", 340, [], "1988: stood on the floor, with room for more drives."),
   pcCase("k-babyat", "Baby AT mini-tower", 1993, "case-babyat", ["at"], "at", 300, [], "1993: a small beige tower for the smaller Baby AT boards."),
   pcCase("k-atxmid", "ATX mid-tower", 1996, "case-atxmid", ["atx", "matx"], "atx", 280, [], "1996: ports on the board's back panel; drive cages limit card length."),
   pcCase("k-matx", "Micro-ATX case", 1997, "case-matx", ["matx", "itx"], "atx", 250, [], "1997: a small case for small boards."),
@@ -775,7 +775,7 @@ function aio(id, name, year, research, sockets, cap, radiator, spec) {
 const LGA_OLD = ["lga775", "lga1366", "lga1156", "lga1155", "lga1150"];
 const LGA_NEW = ["lga1151", "lga1151v2", "lga1700", "lga1851"];
 export const BENCH_COOLERS = [
-  cooler("h-clip", "Clip-on heatsink", 1989, "cool-clip", ["386", "486"], 10, 20, "1989: an aluminium block clipped to the chip, no fan."),
+  cooler("h-clip", "Clip-on heatsink", 1989, "cool-sink", ["386", "486"], 10, 20, "1989: an aluminium block clipped to the chip, no fan."),
   cooler("h-586fan", "586 heatsink and fan", 1993, "cool-586fan", ["486", "socket4", "nx586", "socket7", "socket8"], 35, 40, "1993: a small fan on a heatsink, which the 586 needed."),
   cooler("h-slot", "Slot cartridge cooler", 1997, "cool-slot", ["slot1", "slota"], 60, 40, "1997: a heatsink and fans bolted to the CPU cartridge."),
   cooler("h-orb", "Thermaltech Golden Orb", 1999, "cool-orb", ["socket7", "socketa"], 70, 45, "1999: a round gold heatsink with a fan sunk in the middle."),
@@ -935,16 +935,12 @@ const LOST_TO = { "r-hddvd": "med-bd", "n-tokenring": "net-100", "b-915btx": "ca
 
 export const BENCH_PARTS = [...BENCH_BOARDS, ...BENCH_CPUS, ...BENCH_STICKS, ...BENCH_CACHES, ...BENCH_CARDS, ...BENCH_MONITORS, ...BENCH_BRIDGES, ...BENCH_ACCELS, ...BENCH_ADDINS, ...BENCH_SOUND, ...BENCH_PSUS, ...BENCH_CASES, ...BENCH_FPUS, ...BENCH_DRIVES, ...BENCH_MEDIA, ...BENCH_NET, ...BENCH_MODEMS, ...BENCH_COOLERS];
 for (const part of BENCH_PARTS) if (LOST_TO[part.id]) part.retiredBy = LOST_TO[part.id];
-// Parts whose pixel icon is still being drawn (and approved) show a greyed
-// "ICON SOON" tile until then, never a broken picture.
-export const ART_PENDING = new Set([
+// Parts added from the 2026 hardware audit. Their icons are first drafts
+// (placeholders until a reference-photo detail pass); any part still without
+// art can set iconSoon for the greyed "ICON SOON" tile instead.
+export const AUDIT_PARTS = new Set([
   "v-mda", "b-altair680", "b-orchard1", "b-pet", "b-ti994", "b-atari800", "b-trs80m3", "b-vic20", "b-c64", "b-orchard2e", "b-5160", "b-deskpro86", "b-mac128", "b-amiga1000", "b-520st", "b-ps2m30", "b-deskpro386s", "b-deskpro486", "b-430nx", "b-820", "c-6800", "c-tms9900", "c-8086", "c-68000", "c-6510", "c-v20", "c-386sx", "c-486sx", "c-p54c", "m-2102", "m-4096", "m-simm256", "m-rimm800", "p-xt130", "k-xt", "v-vdm1", "v-dazzler", "v-videoterm", "v-colorplus", "y-adm3a", "y-trsvd", "y-supermod", "y-mon3", "y-1701", "y-multisync", "s-typetalk", "s-echo2", "s-mockingboard", "s-cms", "s-mt32", "x-88sio", "x-trsei", "x-langcard", "x-softcard", "x-sixpak", "x-mpu401", "x-aboveboard", "x-aha1540", "r-datasette", "r-ctr41", "r-atari410", "n-80103a", "n-micromodem", "n-localtalk", "n-ne2000", "o-cat", "q-ext80", "h-systemsaver",
 ]);
-for (const part of BENCH_PARTS) {
-  if (!ART_PENDING.has(part.id)) continue;
-  part.icon = "/icons/bench/icon-soon.png";
-  part.iconSoon = true;
-}
 
 // R&D a second for each point of CPU perf at full memory. Tuned in the
 // simulation so the bench adds about a tenth of what the research servers make.

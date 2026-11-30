@@ -2,8 +2,9 @@
 // no orphan chips or memory left without a board in their day.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { PARTS, benchStock, cpuFitsBoard, fitPart } from "../../src/lib/facilities.js";
-import { ART_PENDING } from "../../src/lib/benchParts.js";
+import { AUDIT_PARTS } from "../../src/lib/benchParts.js";
 import { researchItem } from "../../src/lib/research.js";
 
 const bench = PARTS.filter((p) => p.fits.includes("bench"));
@@ -22,7 +23,7 @@ test("the orphans are fixed: a 486 board in 1989, a 30-pin SIMM board by 1989, a
 });
 
 test("every new board has a CPU and memory that fit it", () => {
-  for (const b of bench.filter((x) => x.kind === "board" && ART_PENDING.has(x.id))) {
+  for (const b of bench.filter((x) => x.kind === "board" && AUDIT_PARTS.has(x.id))) {
     assert.ok(bench.some((c) => c.kind === "cpu" && !cpuFitsBoard(c, b)), `${b.id} CPU`);
     assert.ok(bench.some((m) => m.kind === "stick" && m.mem === b.mem && m.year <= Math.max(b.year, 1977)), `${b.id} memory`);
   }
@@ -79,8 +80,8 @@ test("the XT board takes the XT case and supply; AT supplies don't fit an XT cas
 });
 
 test("new parts cost what their neighbors of the same year cost", () => {
-  for (const p of bench.filter((x) => ART_PENDING.has(x.id))) {
-    const peers = bench.filter((q) => q.kind === p.kind && !ART_PENDING.has(q.id) && Math.abs(q.year - p.year) <= 3);
+  for (const p of bench.filter((x) => AUDIT_PARTS.has(x.id))) {
+    const peers = bench.filter((q) => q.kind === p.kind && !AUDIT_PARTS.has(q.id) && Math.abs(q.year - p.year) <= 3);
     if (!peers.length) continue;
     const near = peers.sort((a, b) => Math.abs(a.year - p.year) - Math.abs(b.year - p.year))[0];
     const ratio = p.cost / near.cost;
@@ -88,9 +89,11 @@ test("new parts cost what their neighbors of the same year cost", () => {
   }
 });
 
-test("new parts show a greyed ICON SOON tile until their art is approved", () => {
-  for (const id of ART_PENDING) {
-    assert.equal(part(id).icon, "/icons/bench/icon-soon.png", id);
-    assert.equal(part(id).iconSoon, true);
+test("new parts have their own drawn icon, not the ICON SOON tile", () => {
+  for (const p of PARTS.filter((x) => AUDIT_PARTS.has(x.id) || x.icon?.includes("icon-soon"))) {
+    const dir = p.fits.includes("bench") ? "bench" : "parts";
+    assert.equal(p.icon, `/icons/${dir}/${p.id}.png`, p.id);
+    assert.ok(!p.iconSoon, p.id);
+    assert.ok(existsSync(new URL(`../../public${p.icon}`, import.meta.url)), `${p.id} icon file`);
   }
 });

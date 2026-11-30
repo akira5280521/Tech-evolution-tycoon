@@ -340,6 +340,30 @@ function foremanInfo(state) {
 }
 
 // Research timeline projects.
+// Research that opens no part of its own (from the 2026 hardware audit): say
+// why, so the card never reads as a dead end.
+const ARM_NOTE = "ARM chips have no bench board yet (coming soon); the line leads to the Calxeda and Altra servers.";
+export const RESEARCH_NOTES = {
+  "mem-sdram": "The SDRAM standard itself: its parts come with the projects after it, DDR sticks and the server RDIMM.",
+  "mem-ddr2": "The DDR2 standard itself: its server part is the FB-DIMM.",
+  "mem-ddr3": "The DDR3 standard itself: DDR3 sticks are coming soon.",
+  "store-scsi": "The SCSI interface itself: the drives and arrays that use it are their own projects.",
+  "store-sata": "The SATA interface itself: the drives that use it are their own projects.",
+  "store-ssd": "Flash storage itself: the SSDs and flash arrays are their own projects.",
+  "store-nvme": "NVMe drives are coming soon.",
+  "pwr-switch": "Switch-mode supplies came built into the 1970s whole computers (their Included with this board rows); the first one to buy is the AT supply.",
+  "net-imp": "The ARPANET itself: its parts are thicknet Ethernet and the 3705 front-end.",
+  "net-wifi": "Wi-Fi cards for the bench are coming soon.",
+  "net-n": "Wi-Fi cards for the bench are coming soon.",
+  "arm-arm1": ARM_NOTE,
+  "arm-7tdmi": ARM_NOTE,
+  "arm-a9": ARM_NOTE,
+  "arm-a15": ARM_NOTE,
+  "arm-n1": ARM_NOTE,
+  "case-s100": "The Altair's own cabinet: it comes with the board, shown as Included with this board.",
+  "case-plastic": "The Orchard II's moulded case: it comes with the board, shown as Included with this board.",
+};
+
 function researchInfo(state, id) {
   const entry = researchItem(id);
   if (!entry) return null;
@@ -368,6 +392,7 @@ function researchInfo(state, id) {
   } else {
     effect = `It completes the ${tabName(entry.tab)} line so far.`;
   }
+  if (!opens.length && !(gen && gen.index > 0) && RESEARCH_NOTES[id]) effect = RESEARCH_NOTES[id];
   const done = (state?.techDone || []).includes(id);
   const lock = researchLock(state, entry);
   let status;

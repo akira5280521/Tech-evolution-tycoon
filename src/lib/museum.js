@@ -8,26 +8,26 @@ import { playerYear } from "./eraYear.js";
 // player's year reaches theirs. Company names are parody; model names,
 // years and details are real.
 export const PERIPHERALS = [
-  { id: "kb-asr33", kind: "keyboard", name: "Teletipe Model 33 ASR", year: 1963, spec: "1963: a printing terminal with a paper-tape punch; many early computers were run from one." },
+  { id: "kb-asr33", kind: "keyboard", name: "Teletypo Model 33 ASR", year: 1963, spec: "1963: a printing terminal with a paper-tape punch; many early computers were run from one." },
   { id: "kb-modelf", kind: "keyboard", name: "Inland Model F", year: 1981, spec: "1981: the PC's first keyboard, buckling springs under every key, 83 keys." },
   { id: "kb-modelm", kind: "keyboard", name: "Inland Model M", year: 1985, spec: "1985: the 101-key layout most keyboards still follow, built like a tank." },
   { id: "kb-extended", kind: "keyboard", name: "Orchard Extended Keyboard", year: 1987, spec: "1987: a heavy, loved keyboard on the Desktop Bus." },
-  { id: "kb-natural", kind: "keyboard", name: "Macrohard Natural Keyboard", year: 1994, spec: "1994: split down the middle and tilted to ease the wrists." },
-  { id: "kb-g15", kind: "keyboard", name: "Logitek G15", year: 2005, spec: "2005: a gaming keyboard with a small screen above the keys." },
-  { id: "kb-blackwidow", kind: "keyboard", name: "Razor BlackWidow", year: 2010, spec: "2010: brought clicky mechanical switches back to the shops." },
-  { id: "kb-k70", kind: "keyboard", name: "Corsar K70", year: 2013, spec: "2013: an aluminium plate with a light under every key." },
+  { id: "kb-natural", kind: "keyboard", name: "Microsquish Natural Keyboard", year: 1994, spec: "1994: split down the middle and tilted to ease the wrists." },
+  { id: "kb-g15", kind: "keyboard", name: "Logiclick G15", year: 2005, spec: "2005: a gaming keyboard with a small screen above the keys." },
+  { id: "kb-blackwidow", kind: "keyboard", name: "Lazer BlackWidow", year: 2010, spec: "2010: brought clicky mechanical switches back to the shops." },
+  { id: "kb-k70", kind: "keyboard", name: "Coresail K70", year: 2013, spec: "2013: an aluminium plate with a light under every key." },
   { id: "kb-magic", kind: "keyboard", name: "Orchard Magic Keyboard", year: 2015, spec: "2015: thin, wireless and charged over its cable." },
-  { id: "kb-60he", kind: "keyboard", name: "Wootin 60HE", year: 2022, spec: "2022: magnetic switches that sense how far each key is pressed." },
-  { id: "ms-wooden", kind: "mouse", name: "Stanfield wooden mouse", year: 1964, spec: "1964: a wooden box on two metal wheels, built for the first demo of a mouse." },
-  { id: "ms-alto", kind: "mouse", name: "Xerux Alto mouse", year: 1973, spec: "1973: three buttons, for the first computer with windows on its screen." },
+  { id: "kb-60he", kind: "keyboard", name: "Hooting 60HE", year: 2022, spec: "2022: magnetic switches that sense how far each key is pressed." },
+  { id: "ms-wooden", kind: "mouse", name: "Stanbridge wooden mouse", year: 1964, spec: "1964: a wooden box on two metal wheels, built for the first demo of a mouse." },
+  { id: "ms-alto", kind: "mouse", name: "Copyrox Alto mouse", year: 1973, spec: "1973: three buttons, for the first computer with windows on its screen." },
   { id: "ms-lisa", kind: "mouse", name: "Orchard Lisa mouse", year: 1983, spec: "1983: one button and a ball, for an office computer that cost $9,995." },
-  { id: "ms-green", kind: "mouse", name: "Macrohard Mouse", year: 1983, spec: "1983: two green buttons, sold on a card for the PC." },
-  { id: "ms-mouseman", kind: "mouse", name: "Logitek MouseMan", year: 1990, spec: "1990: shaped to the right hand, three buttons." },
-  { id: "ms-intellimouse", kind: "mouse", name: "Macrohard IntelliMouse", year: 1996, spec: "1996: put a scroll wheel between the buttons." },
-  { id: "ms-optical", kind: "mouse", name: "Macrohard IntelliMouse Optical", year: 1999, spec: "1999: a red light and a tiny camera instead of a ball to clean." },
-  { id: "ms-mx518", kind: "mouse", name: "Logitek MX518", year: 2005, spec: "2005: a gaming mouse with a button to change its speed." },
-  { id: "ms-deathadder", kind: "mouse", name: "Razor DeathAdder", year: 2006, spec: "2006: a shape so well liked it was sold for well over a decade." },
-  { id: "ms-superlight", kind: "mouse", name: "Logitek G Pro X Superlight", year: 2020, spec: "2020: wireless and only 63 grams." },
+  { id: "ms-green", kind: "mouse", name: "Microsquish Mouse", year: 1983, spec: "1983: two green buttons, sold on a card for the PC." },
+  { id: "ms-mouseman", kind: "mouse", name: "Logiclick MouseMan", year: 1990, spec: "1990: shaped to the right hand, three buttons." },
+  { id: "ms-intellimouse", kind: "mouse", name: "Microsquish IntelliMouse", year: 1996, spec: "1996: put a scroll wheel between the buttons." },
+  { id: "ms-optical", kind: "mouse", name: "Microsquish IntelliMouse Optical", year: 1999, spec: "1999: a red light and a tiny camera instead of a ball to clean." },
+  { id: "ms-mx518", kind: "mouse", name: "Logiclick MX518", year: 2005, spec: "2005: a gaming mouse with a button to change its speed." },
+  { id: "ms-deathadder", kind: "mouse", name: "Lazer DeathAdder", year: 2006, spec: "2006: a shape so well liked it was sold for well over a decade." },
+  { id: "ms-superlight", kind: "mouse", name: "Logiclick G Pro X Superlight", year: 2020, spec: "2020: wireless and only 63 grams." },
 ].map((p) => ({ ...p, icon: `/icons/museum/${p.id}.png`, museumOnly: true }));
 
 const benchKinds = (...kinds) => (p) => (p.fits || []).includes("bench") && kinds.includes(p.kind);
@@ -88,15 +88,18 @@ export const WINGS = [
   { id: "records", name: "RECORDS", rooms: [] },
 ];
 
-// The maker is the parody brand at the front of the name ("Corsar K70").
+// The maker is the parody brand at the front of the name ("Coresail K70").
 // Generic names ("ATX mid-tower", "Tape drive") have none.
 const GENERIC = new Set(["AT", "ATX", "Airflow", "Baby", "Beowulf", "Blu-ray", "Case", "Chilled-water", "Clip-on", "Direct", "Fluorinert", "Free-air", "Freon", "HD", "Hot-aisle", "Immersion", "Mesh", "Micro-ATX", "Mini-ITX", "Motor-generator", "Rack", "Room", "Slot", "Standby", "Tape", "Tower"]);
-const TWO_WORD = ["Avenue Electronics", "Chips & Technix", "Command Data", "Mesa Design", "Plus Developmint", "Tensor Foundry", "Leer Siegel", "Processor Techne", "Sugar Micro", "Texan Instruments", "Alpha Novatek", "Be Calm", "Cooler Mister", "Danger Din", "Ess Three", "Lyan Lee", "Media Visia", "Spectral 3D", "Radio Shed", "Silicon Pictures", "Thinking Engines", "Tortoise Beach", "US Robots", "Western Data"];
+const TWO_WORD = ["Avenue Electronics", "Chips & Dips", "Command Data", "Mesa Design", "Plus Developmint", "Tensor Foundry", "Leer Seagull", "Processed Technology", "Sugar Micro", "Taxes Instruments", "Beta Nova", "Be Calm", "Cooler Mister", "Danger Lair", "S-Cubed", "Lion Li", "Media Mirage", "Spectral 3D", "Radio Shed", "Silicon Pictures", "Thinking Engines", "Tortoise Beach", "Uncle Sam Robotics", "Eastern Digital", "Fracture Design", "Mighty Systems", "Frisco Systems", "Moth Tech", "Zeng Labs", "Pristine Storage", "Emcee Storage", "Rodeo Drives", "Pinky Promise", "OCD Storage", "El Perro", "Sasquatch Networks", "Ad Libitum", "Vast Research", "Relax Technologies", "APX Power", "Open Hardware Commons", "Comet Arcade"];
+// Makers whose one word starts with a digit or holds "&".
+const ODD_ONE_WORD = ["4Com", "R&M"];
 export function makerOf(item) {
   const name = String(item.name || "");
   const two = TWO_WORD.find((b) => name.startsWith(`${b} `));
   if (two) return two;
   const first = name.split(" ")[0];
+  if (ODD_ONE_WORD.includes(first)) return first;
   if (GENERIC.has(first) || !name.includes(" ")) return null;
   return /^[A-Z][a-z]/.test(first) || /^[A-Z]{2,}[a-z]*$/.test(first) ? first : null;
 }
@@ -223,7 +226,7 @@ export const ROOMS = WINGS.flatMap((w) => w.rooms.map((r) => ({ ...r, wing: w.id
 
 // Today in history: real launch days of pieces in the museum.
 export const LAUNCH_DAYS = [
-  { id: "ms-alto", date: "1973-03-01", text: "the first Xerux Alto worked, with its three-button mouse" },
+  { id: "ms-alto", date: "1973-03-01", text: "the first Copyrox Alto worked, with its three-button mouse" },
   { id: "b-orchard2", date: "1977-06-10", text: "the Orchard II began shipping" },
   { id: "b-5150", date: "1981-08-12", text: "the Inland PC was announced" },
   { id: "kb-modelf", date: "1981-08-12", text: "the Model F keyboard arrived with the Inland PC" },

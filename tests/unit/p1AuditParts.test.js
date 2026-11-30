@@ -27,7 +27,7 @@ test("every new board runs: a CPU that fits, memory for its slots, and a PC that
   }
 });
 
-test("Commodious, Atarri and USB ports: drives and modems fit only the machines that had them", () => {
+test("Commodious, Atomari and USB ports: drives and modems fit only the machines that had them", () => {
   assert.equal(fit({ "b-c64": 1 }, "r-1541").reason, undefined);
   assert.equal(fit({ "b-c128": 1 }, "r-1541").reason, undefined);
   assert.match(fit({ "b-5150": 1 }, "r-1541").reason, /serial bus/);
@@ -73,7 +73,7 @@ test("parody makers: one name per company, no two companies on one name", () => 
     assert.ok(!names.some((n) => n.startsWith(gone)), gone);
   }
   assert.ok(!names.some((n) => /^Tensor (?!Foundry)/.test(n)), "Raster, not Tensor, for the data-center cards");
-  assert.equal(makerOf(part("b-be6")), "Abyte");
+  assert.equal(makerOf(part("b-be6")), "Bitty");
   assert.equal(makerOf(part("tensorH100")), "Raster");
   assert.equal(makerOf(part("corkboard")), "Tensor Foundry");
   assert.equal(makerOf(part("towerT4")), "Rackhaus");

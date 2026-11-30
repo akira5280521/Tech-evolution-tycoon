@@ -143,14 +143,14 @@ test shipped in 0.0.13 (see Done).
   - A fourth plant from Home Computers (1977). One PC at a time; it makes
     R&D points. Parts open in their real year once researched (CPUs on the
     CPU tab, boards on a new BOARDS tab, sticks on MEMORY).
-  - 63 CPUs: Chipwright and Alder through 2024, plus Moss 6502, Zylar Z80
-    and the defunct makers Cyrus (486DLC, 5x86, 6x86, 6x86MX, MII), NextGen
-    Nx586, Centaurus C6 and Riser mP6.
+  - 63 CPUs: Chipwright and Alder through 2024, plus Moth Tech 6502, Zylar Z80
+    and the defunct makers Cyclix (486DLC, 5x86, 6x86, 6x86MX, MII), NexGenesis
+    Nx586, Minotaur C6 and Riser mP6.
   - 65 boards by chipset, each supporting only the CPU families it really
     did: e.g. 430FX single-voltage (no MMX-era chips), 440LX vs 440BX, Z170
     vs Z370, AM4's A320 to X570 and B550 (no Ryzen 1000/2000), the DDR4 and
     DDR5 Z690, the 4790K needing a 9-series board. Defunct makers: Abacus
-    (Abit), Epox, DFX (DFI), Compass (Compaq), Mitts (MITS).
+    (Abit), Epox, DFY (DFI), Compass (Compaq), Mighty Systems (MITS).
   - Memory by type and real speed: memory runs at the slowest of the
     sticks, the board's limit and, on boards that hold it, the CPU's rating.
     Slow memory costs up to about 10%, fast memory adds up to 3.75%; an unlocked
@@ -168,58 +168,58 @@ test shipped in 0.0.13 (see Done).
   of their own coolant: Freon, Fluorinert or chilled water.
 - **PC build bench, stage 2** (graphics, sound, power, cases, coprocessors):
   - 38 graphics cards from the 1981 CGA to the 2024 B580, plus two 3D-only
-    add-ins that need a 2D card beside them. Defunct makers: Herakles
-    (Hercules), Tsang (Tseng Labs), Ess Three (S3), Rendix (Rendition),
+    add-ins that need a 2D card beside them. Defunct makers: Herculean
+    (Hercules), Zeng Labs (Tseng Labs), S-Cubed (S3), Rendezvous (Rendition),
     Threefold (3dfx), Artix (ATI).
   - Slots: 8- and 16-bit ISA, VL-Bus, PCI, keyed AGP (3.3 V and 1.5 V slots;
     universal cards fit both), PCI Express by generation; a card runs at the
     slowest PCIe generation of card, slot and CPU, 3% less for each step.
   - The PC's speed is its CPU's, held back by weak graphics; a card faster
     than the CPU can feed is partly idle. The bench names the bottleneck.
-  - 12 sound cards (AdLab, Creatix, Gravitas, Ensonix, Aurora), 2-7% each.
+  - 12 sound cards (Ad Libitum, Creativox, Gravy, Unsoniq, Aurora), 2-7% each.
   - 10 power supplies with the board plugs of their day: AT; ATX 20-pin;
     4-pin CPU plug (2000); 24-pin (2004); 8-pin EPS (2008); and card plugs
     (drive power, 6-pin, 8-pin, 16-pin). The PC slows when it draws more
     than the supply gives.
   - 8 cases: board sizes they take, longest card, radiator mounts (for the
     AIO stage), +5% airflow.
-  - Math coprocessors: 8087, 287, 387 and Cyrus FasMath, +15% for a CPU
+  - Math coprocessors: 8087, 287, 387 and Cyclix FasMath, +15% for a CPU
     without floating point.
 - **PC build bench, stage 3** (drives, removable drives, network, modems):
   - 23 hard drives and SSDs: MFM (on an ISA controller card), IDE by mode
     (a paddle card before boards had IDE ports), SATA 1.5/3/6 Gbit/s and
     NVMe by PCIe generation (Z97's M.2 is PCIe 2.0 x2). A drive runs at the
     slowest of itself and the board's port; a slow disk, or none, costs up
-    to 10% against the drive of the CPU's day. Defunct makers: Connor,
-    Quanta, Maxtel, OXZ; also Seabird, Western Data, Inland, Hikari,
-    Samsong, Critical.
-  - More drives: Rodima RO352 (first 3.5-inch disk), Quantim Fireball,
-    Fujitsa MPG, Samsong SpinPoint, Samsong 850 Evo, Critical MX500, Corsar
-    MP600, Western Data SN850, and the Chipwright Optane 900P on a PCIe card
+    to 10% against the drive of the CPU's day. Defunct makers: Corner,
+    Quanta, Maxtorque, OCD Storage; also Seabird, Eastern Digital, Inland, Hikari,
+    Samsprung, Critical.
+  - More drives: Rodeo Drives RO352 (first 3.5-inch disk), Quantro Fireball,
+    Fujisan MPG, Samsprung SpinPoint, Samsprung 850 Evo, Critical MX500, Coresail
+    MP600, Eastern Digital SN850, and the Chipwright Optane 900P on a PCIe card
     (runs at the slot's PCIe generation).
-  - 16 floppy, optical and cartridge drives (Inland 8-inch, Sugart SA-400,
-    Orchard Disk II to Blu-ray, Ioma Zip and Jaz, SyQuist EZ135 on the
-    printer port, Imagin LS-120, CD-RW, DVD-RW, HD DVD), 12 network cards
-    (TriCom EtherLink 1982, Inland Token Ring, Lucid Orinoco and Linksis
-    Wi-Fi, Chipwright PRO/1000 to Wi-Fi 7, Bigfeet Killer NIC, Aquanta
-    10 GbE) and 6 modems (Hays 300 to US Robots 56K), each adding a little.
+  - 16 floppy, optical and cartridge drives (Inland 8-inch, Shoegart SA-400,
+    Orchard Disk II to Blu-ray, Ioalpha Zip and Jaz, SyQuery EZ135 on the
+    printer port, Imitation LS-120, CD-RW, DVD-RW, HD DVD), 12 network cards
+    (4Com EtherLink 1982, Inland Token Ring, Lucid Orinoco and Blinksys
+    Wi-Fi, Chipwright PRO/1000 to Wi-Fi 7, Sasquatch Networks Killer NIC, Aquarium
+    10 GbE) and 6 modems (Hayseed 300 to Uncle Sam Robotics 56K), each adding a little.
     Formats and networks that lost go out of production once the winner is
     researched: HD DVD after Blu-ray, Token Ring after Fast Ethernet.
-  - 27 sound cards, including Covax Speech Thing and Castle Sound Source on
-    the printer port, Rowland LAPC-I, Media Visia Pro Audio Spectrum,
-    Ensonix Soundscape, Tortoise Beach Tropez, Aurora Vortex and Diamant
-    MX300, Auzentek X-Meridian and Abacus Xonar; boards have onboard sound
+  - 27 sound cards, including Covoice Speech Thing and Castle Sound Source on
+    the printer port, Rolando LAPC-I, Media Mirage Pro Audio Spectrum,
+    Unsoniq Soundscape, Tortoise Beach Tropez, Aurora Vortex and Rhinestone
+    MX300, Aussietech X-Meridian and Abacus Xonar; boards have onboard sound
     from 1999 (AC'97) and 2004 (HD Audio), and a card beats it.
-  - All eight 3D-only add-in cards (1996-1998: Orchis Righteous 3D, Diamant
-    Monster 3D and Monster 3D II, VideoLogique Apocalypse 3D and 3Dx, Matrix
-    m3D, Creatix 3D Blaster V2, Spectral 3D Obsidian2). Each needs a 2D
+  - All eight 3D-only add-in cards (1996-1998: Orchestra Righteous 3D, Rhinestone
+    Monster 3D and Monster 3D II, VideoMagic Apocalypse 3D and 3Dx, Matrocks
+    m3D, Creativox 3D Blaster V2, Spectral 3D Obsidian2). Each needs a 2D
     card beside it; two of the same Voodoo2 card can be linked (SLI). They
     go out of production once combined 2D/3D cards are researched (the
     Threefold 3000 for the Voodoo boards, the Raster 256 for PowerVR); one
     already on the bench keeps working.
 - **RIGS networks and two Tech slots:**
-  - Racks of research servers need a network (SynOptix 10BASE-T hub 1990,
-    Sysco Catalyst 5000 and 6500, Sysco Nexus 5000, Melanox InfiniScale
+  - Racks of research servers need a network (SynapTix 10BASE-T hub 1990,
+    Frisco Systems Catalyst 5000 and 6500, Frisco Systems Nexus 5000, Melonox InfiniScale
     IV, Switch-IB and Quantum); without one each rack works alone at half
     speed, and one too slow for the racks' work shows Network-limited.
     The training cluster's cards need linking (InfiniBand, Raster NVLink
@@ -231,10 +231,10 @@ test shipped in 0.0.13 (see Done).
   - Research fixes: DDR2-533 and DDR3-1066 at launch, the Alder 1950X its
     own project, the 80 Plus Titanium date.
 - **PC build bench, stage 4** (coolers):
-  - 15 air coolers (clip-on heatsink 1989 to Noctuo NH-D15 G2 2024, incl.
-    Thermaltech Golden Orb, Alpha Novatek PAL8045, Zalmon CNPS7000, Scythie
+  - 15 air coolers (clip-on heatsink 1989 to Nocturne NH-D15 G2 2024, incl.
+    Thermalbake Golden Orb, Beta Nova PAL8045, Zillman CNPS7000, Sickle
     Ninja, Cooler Mister Hyper 212, Be Calm Dark Rock Pro 4, Thermalwrite
-    Peerless Assassin) and 7 AIOs (Corsar H50 2009 to Arktik Liquid
+    Peerless Assassin) and 7 AIOs (Coresail H50 2009 to Antarctic Liquid
     Freezer III), each with the sockets its mounting kits fit.
   - Air coolers must fit the case's height; an AIO's radiator (120 to 420
     mm) must match a mount in the case.
@@ -243,7 +243,7 @@ test shipped in 0.0.13 (see Done).
     the bench turns it on or off, and a cooler that can't take it keeps
     the CPU at stock speed.
 - **PC build bench, stage 5** (cases, monitors, odd cards):
-  - 35 era cases (AT desktop 1984 to Fractel North XL 2024), each with an
+  - 35 era cases (AT desktop 1984 to Fracture Design North XL 2024), each with an
     airflow rating that scales what the cooler can take. Mini-ITX and
     E-ATX boards, a BTX board and case (out of production once the 2008
     cases arrive), and SFX supplies: a small case takes only SFX, an ATX
@@ -261,8 +261,8 @@ test shipped in 0.0.13 (see Done).
     graphics early on, 50% by the end; twice the power; the monitor still
     caps what shows. The 2022 cards can't pair.
   - Research servers: the ARM line on the CPU tab (ARM1 1985 to Neoverse
-    N1), low-power ARM rack servers (Calxedon 2012, Amperion Altra 2020)
-    and storage arrays (EMZ Symmetrix 1990 to all-flash 2015).
+    N1), low-power ARM rack servers (Calcedonia 2012, Ohmpere Altra 2020)
+    and storage arrays (Emcee Storage Symmetrix 1990 to all-flash 2015).
 - **Hardware Museum** (MORE > MUSEUM): four wings (Computers & servers, PC
   parts, Peripherals, History cards), a room per kind with found/total
   counts, decade chips and a maker filter, an icon grid oldest first, and a

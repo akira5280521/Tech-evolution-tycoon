@@ -83,7 +83,7 @@ test("server cards show real-spec bars: speed, memory, storage, power and heat",
   await expect(card.locator("[data-spec-bar='speed'] [data-spec-value]")).toHaveText("133kFLOPS");
   await expect(card.locator("[data-spec-bar='memory'] [data-spec-value]")).toHaveText("256KB");
   await expect(card.locator("[data-spec-bar='power'] [data-spec-value]")).toHaveText("6.5kW");
-  await expect(card.locator("[data-spec-real]")).toContainText("IBM System/360 Model 50");
+  await expect(card.locator("[data-spec-real]")).toHaveText("Model: Inland 360 Model 50 (1965)");
   // Room equipment has no spec bars.
   await page.locator("[data-server-tab='room']").click();
   await expect(page.locator("[data-part='mgset'] [data-spec-bars]")).toHaveCount(0);

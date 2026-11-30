@@ -127,7 +127,7 @@ test("output and value come from the live bench functions, and do not add produc
   assert.equal(money(value).startsWith("$"), true);
   assert.match(formatRate(output), /^\+[\d.]+ R&D\/s$/);
   const slots = rigSlots(orchard);
-  assert.equal(slots.find((s) => s.slot === "CPU").name, "Moss 6502");
+  assert.equal(slots.find((s) => s.slot === "CPU").name, "Moth Tech 6502");
   assert.equal(slots.find((s) => s.slot === "GPU").name, "Built-in video");
   assert.ok(slots.find((s) => s.slot === "RAM").name.includes("KB") || slots.find((s) => s.slot === "RAM").name.includes("MB"));
   assert.equal(slots.some((s) => s.slot === "CASE"), false);

@@ -38,9 +38,9 @@ test("filters: decades and makers; makers only from found exhibits", () => {
   const all = { biz: everyEra, techDone: RESEARCH.map((r) => r.id), facilities: {} };
   const { decades, makers } = roomFilters(all, "cases");
   assert.ok(decades.includes(1980) && decades.includes(2020));
-  assert.ok(makers.includes("Fractel"));
-  const fractel = roomExhibits(all, "cases", { maker: "Fractel" });
-  assert.ok(fractel.length >= 4 && fractel.every((e) => e.item.name.startsWith("Fractel")));
+  assert.ok(makers.includes("Fracture Design"));
+  const fractel = roomExhibits(all, "cases", { maker: "Fracture Design" });
+  assert.ok(fractel.length >= 4 && fractel.every((e) => e.item.name.startsWith("Fracture Design")));
   assert.equal(makerOf({ name: "4 MB 30-pin SIMM" }), null);
 });
 

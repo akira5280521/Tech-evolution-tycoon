@@ -343,7 +343,7 @@ function foremanInfo(state) {
 // Research timeline projects.
 // Research that opens no part of its own (from the 2026 hardware audit): say
 // why, so the card never reads as a dead end.
-const ARM_NOTE = "ARM chips have no bench board yet (coming soon); the line leads to the Calxeda and Altra servers.";
+const ARM_NOTE = "ARM chips have no bench board yet (coming soon); the line leads to the Calcedonia and Ohmpere servers.";
 export const RESEARCH_NOTES = {
   "mem-sdram": "The SDRAM standard itself: its parts come with the projects after it, DDR sticks and the server RDIMM.",
   "mem-ddr2": "The DDR2 standard itself: its server part is the FB-DIMM.",

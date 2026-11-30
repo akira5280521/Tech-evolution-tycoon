@@ -903,7 +903,7 @@ def draw_addin(card):
         c.disc(x - 4, y + 16, 2, STEEL)
         c.disc(x - 4, y + 28, 3, OUTL)
         c.disc(x - 4, y + 28, 2, STEEL)
-    elif "hd60" in bid or "4k60" in bid or "capture" in name or "elgatto" in name:
+    elif "hd60" in bid or "4k60" in bid or "capture" in name or "el perro" in name:
         io_port(c, x - 7, y + 14, "hdmi")
         io_port(c, x - 7, y + 24, "hdmi")
     elif "raid" in name or "fasttrak" in name:

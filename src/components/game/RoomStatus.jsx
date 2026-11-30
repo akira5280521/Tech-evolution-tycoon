@@ -130,7 +130,7 @@ export function MachineSpecBars({ bars, real }) {
   if (!bars?.length) return null;
   return (
     <div data-spec-bars className="status-frame mt-2 px-2 py-1.5">
-      {real && <p data-spec-real className="mb-1 font-status text-xs leading-4 text-[#9690ac]">Real model: {real}</p>}
+      {real && <p data-spec-real className="mb-1 font-status text-xs leading-4 text-[#9690ac]">Model: {real}</p>}
       {bars.map((b) => (
         <div key={b.id} data-spec-bar={b.id} className="flex items-center gap-1.5 py-0.5">
           <StatIcon kind={SPEC_ICONS[b.id]} color={SPEC_TONES[b.id]} />

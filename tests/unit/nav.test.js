@@ -63,8 +63,8 @@ test("search: empty query matches all; empty haystack hides locked names", () =>
   assert.equal(matchesSearch("", ""), true);
   assert.equal(matchesSearch("model m", searchHaystack(["Inland Model M", "1985"])), true);
   assert.equal(matchesSearch("model m", revealedHaystack(false, "Inland Model M")), false);
-  assert.equal(matchesSearch("wootin", revealedHaystack(true, "Wootin 60HE")), true);
-  assert.equal(matchesSearch("wootin", revealedHaystack(false, "Wootin 60HE")), false);
+  assert.equal(matchesSearch("hooting", revealedHaystack(true, "Hooting 60HE")), true);
+  assert.equal(matchesSearch("hooting", revealedHaystack(false, "Hooting 60HE")), false);
 });
 
 test("collapse: only when managed, both upgrades bought, pref on, and not expanded", () => {

@@ -169,7 +169,7 @@ test shipped in 0.0.13 (see Done).
 - **PC build bench, stage 2** (graphics, sound, power, cases, coprocessors):
   - 38 graphics cards from the 1981 CGA to the 2024 B580, plus two 3D-only
     add-ins that need a 2D card beside them. Defunct makers: Herculean
-    (Hercules), Zeng Labs (Tseng Labs), S-Cubed (S3), Rendezvous (Rendition),
+    (Hercules), Zeng Labs (Tseng Labs), S-Squared (S3), Rendezvous (Rendition),
     Threefold (3dfx), Artix (ATI).
   - Slots: 8- and 16-bit ISA, VL-Bus, PCI, keyed AGP (3.3 V and 1.5 V slots;
     universal cards fit both), PCI Express by generation; a card runs at the
@@ -191,16 +191,16 @@ test shipped in 0.0.13 (see Done).
     NVMe by PCIe generation (Z97's M.2 is PCIe 2.0 x2). A drive runs at the
     slowest of itself and the board's port; a slow disk, or none, costs up
     to 10% against the drive of the CPU's day. Defunct makers: Corner,
-    Quanta, Maxtorque, OCD Storage; also Seabird, Eastern Digital, Inland, Hikari,
+    Quanta, Maxtorque, OCD Storage; also Seabird, Wayward Digital, Inland, Hikari,
     Samsprung, Critical.
-  - More drives: Rodeo Drives RO352 (first 3.5-inch disk), Quantro Fireball,
+  - More drives: Rodeo Drives RO352 (first 3.5-inch disk), Quantumble Fireball,
     Fujisan MPG, Samsprung SpinPoint, Samsprung 850 Evo, Critical MX500, Coresail
-    MP600, Eastern Digital SN850, and the Chipwright Optane 900P on a PCIe card
+    MP600, Wayward Digital SN850, and the Chipwright Optane 900P on a PCIe card
     (runs at the slot's PCIe generation).
   - 16 floppy, optical and cartridge drives (Inland 8-inch, Shoegart SA-400,
     Orchard Disk II to Blu-ray, Ioalpha Zip and Jaz, SyQuery EZ135 on the
     printer port, Imitation LS-120, CD-RW, DVD-RW, HD DVD), 12 network cards
-    (4Com EtherLink 1982, Inland Token Ring, Lucid Orinoco and Blinksys
+    (Tricycle Networks EtherLink 1982, Inland Token Ring, Lucid Orinoco and Blinksys
     Wi-Fi, Chipwright PRO/1000 to Wi-Fi 7, Sasquatch Networks Killer NIC, Aquarium
     10 GbE) and 6 modems (Hayseed 300 to Uncle Sam Robotics 56K), each adding a little.
     Formats and networks that lost go out of production once the winner is
@@ -218,7 +218,7 @@ test shipped in 0.0.13 (see Done).
     Threefold 3000 for the Voodoo boards, the Raster 256 for PowerVR); one
     already on the bench keeps working.
 - **RIGS networks and two Tech slots:**
-  - Racks of research servers need a network (SynapTix 10BASE-T hub 1990,
+  - Racks of research servers need a network (Myoptics 10BASE-T hub 1990,
     Frisco Systems Catalyst 5000 and 6500, Frisco Systems Nexus 5000, Melonox InfiniScale
     IV, Switch-IB and Quantum); without one each rack works alone at half
     speed, and one too slow for the racks' work shows Network-limited.

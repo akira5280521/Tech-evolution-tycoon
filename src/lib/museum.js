@@ -91,9 +91,9 @@ export const WINGS = [
 // The maker is the parody brand at the front of the name ("Coresail K70").
 // Generic names ("ATX mid-tower", "Tape drive") have none.
 const GENERIC = new Set(["AT", "ATX", "Airflow", "Baby", "Beowulf", "Blu-ray", "Case", "Chilled-water", "Clip-on", "Direct", "Fluorinert", "Free-air", "Freon", "HD", "Hot-aisle", "Immersion", "Mesh", "Micro-ATX", "Mini-ITX", "Motor-generator", "Rack", "Room", "Slot", "Standby", "Tape", "Tower"]);
-const TWO_WORD = ["Avenue Electronics", "Chips & Dips", "Command Data", "Mesa Design", "Plus Developmint", "Tensor Foundry", "Leer Seagull", "Processed Technology", "Sugar Micro", "Taxes Instruments", "Beta Nova", "Be Calm", "Cooler Mister", "Danger Lair", "S-Cubed", "Lion Li", "Media Mirage", "Spectral 3D", "Radio Shed", "Silicon Pictures", "Thinking Engines", "Tortoise Beach", "Uncle Sam Robotics", "Eastern Digital", "Fracture Design", "Mighty Systems", "Frisco Systems", "Moth Tech", "Zeng Labs", "Pristine Storage", "Emcee Storage", "Rodeo Drives", "Pinky Promise", "OCD Storage", "El Perro", "Sasquatch Networks", "Ad Libitum", "Vast Research", "Relax Technologies", "APX Power", "Open Hardware Commons", "Comet Arcade"];
-// Makers whose one word starts with a digit or holds "&".
-const ODD_ONE_WORD = ["4Com", "R&M"];
+const TWO_WORD = ["Avenue Electronics", "Chips & Dips", "Command Data", "Mesa Design", "Plus Developmint", "Tensor Foundry", "Leer Seagull", "Processed Technology", "Sugar Micro", "Taxes Instruments", "Beta Nova", "Be Calm", "Cooler Mister", "Danger Lair", "S-Squared", "Lion Li", "Media Mirage", "Spectral 3D", "Radio Shed", "Silicon Pictures", "Thinking Engines", "Tortoise Beach", "Uncle Sam Robotics", "Wayward Digital", "Fracture Design", "Mighty Systems", "Frisco Systems", "Moth Tech", "Zeng Labs", "Pristine Storage", "Emcee Storage", "Rodeo Drives", "Pinky Promise", "OCD Storage", "El Perro", "Sasquatch Networks", "Ad Libitum", "Aster Research", "Chillax Technologies", "Upsy Daisy", "Open Hardware Commons", "Comet Arcade", "Tricycle Networks", "Mod Squad", "Viable Chips"];
+// Makers whose one word starts with a digit or holds "&" (none at the moment).
+const ODD_ONE_WORD = [];
 export function makerOf(item) {
   const name = String(item.name || "");
   const two = TWO_WORD.find((b) => name.startsWith(`${b} `));

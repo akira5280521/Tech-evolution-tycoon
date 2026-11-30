@@ -145,7 +145,7 @@
     },
     {
       "id": "b-mvp3",
-      "name": "Viaduct MVP3 board",
+      "name": "Viable Chips MVP3 board",
       "year": 1998,
       "socket": "socket7",
       "mem": "sdram",
@@ -211,7 +211,7 @@
     },
     {
       "id": "b-kt266a",
-      "name": "Viaduct KT266A board",
+      "name": "Viable Chips KT266A board",
       "year": 2001,
       "socket": "socketa",
       "mem": "ddr",
@@ -1053,7 +1053,7 @@
     },
     {
       "id": "d-lps540",
-      "name": "Quantro ProDrive LPS 540",
+      "name": "Quantumble ProDrive LPS 540",
       "year": 1994,
       "iface": "ide",
       "gb": 0.54,
@@ -1062,7 +1062,7 @@
     },
     {
       "id": "d-caviar",
-      "name": "Eastern Digital Caviar 21600",
+      "name": "Wayward Digital Caviar 21600",
       "year": 1996,
       "iface": "ide",
       "gb": 1.6,
@@ -1080,7 +1080,7 @@
     },
     {
       "id": "d-fireball",
-      "name": "Quantro Fireball Plus KA",
+      "name": "Quantumble Fireball Plus KA",
       "year": 1999,
       "iface": "ide",
       "gb": 13.6,
@@ -1116,7 +1116,7 @@
     },
     {
       "id": "d-raptor",
-      "name": "Eastern Digital Raptor",
+      "name": "Wayward Digital Raptor",
       "year": 2003,
       "iface": "sata",
       "gb": 36,
@@ -1143,7 +1143,7 @@
     },
     {
       "id": "d-vraptor",
-      "name": "Eastern Digital VelociRaptor",
+      "name": "Wayward Digital VelociRaptor",
       "year": 2008,
       "iface": "sata",
       "gb": 300,
@@ -1278,7 +1278,7 @@
     },
     {
       "id": "d-sn850",
-      "name": "Eastern Digital Black SN850",
+      "name": "Wayward Digital Black SN850",
       "year": 2020,
       "iface": "nvme",
       "gb": 1000,
@@ -1445,7 +1445,7 @@
     },
     {
       "id": "x-raid5805",
-      "name": "Adaptix RAID 5805",
+      "name": "Adaptoid RAID 5805",
       "year": 2008,
       "spec": "2008: eight SATA disks on one card, with its own cache memory."
     },

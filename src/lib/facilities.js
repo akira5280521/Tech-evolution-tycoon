@@ -927,7 +927,8 @@ export function fitPart(counts, facilityId, partId) {
 // --- The PC build bench ----------------------------------------------------
 
 export const SOCKET_NAMES = {
-  8080: "8080", 6502: "6502", z80: "Z80", 8088: "8088", 286: "286", 386: "386", 486: "486",
+  8080: "8080", 6800: "6800", 6502: "6502", 6510: "6510", z80: "Z80", tms9900: "TMS9900", 8086: "8086", 8088: "8088", 68000: "68000",
+  286: "286", 386: "386", "386sx": "386SX", 486: "486", socket5: "Socket 5",
   socket4: "Socket 4", nx586: "Nx586", socket7: "Socket 7", socket8: "Socket 8", slot1: "Slot 1", slota: "Slot A",
   socketa: "Socket A", s478: "Socket 478", s939: "Socket 939", lga775: "LGA775", am2: "AM2+",
   lga1366: "LGA1366", lga1155: "LGA1155", am3: "AM3+", lga1150: "LGA1150", lga1151: "LGA1151",
@@ -935,7 +936,7 @@ export const SOCKET_NAMES = {
 };
 export const MEM_NAMES = {
   dip: "memory-chip", simm30: "30-pin SIMM", simm72: "72-pin SIMM", sdram: "SDRAM DIMM",
-  ddr: "DDR", ddr2: "DDR2", ddr3: "DDR3", ddr4: "DDR4", ddr5: "DDR5",
+  rdram: "RDRAM RIMM", ddr: "DDR", ddr2: "DDR2", ddr3: "DDR3", ddr4: "DDR4", ddr5: "DDR5",
 };
 
 // Whether a CPU works in a board: the socket, the chipset's CPU list, and,
@@ -1050,7 +1051,7 @@ function fitBench(counts, part) {
     return { counts: next, refund, note: notes.join("; ") || null };
   }
   if (part.kind === "cache") {
-    if (!boardNow?.coast) return { reason: "Needs a board with a COAST cache slot." };
+    if (part.slot === "aux" ? !boardNow?.auxSlot : !boardNow?.coast) return { reason: part.slot === "aux" ? "Needs the Orchard IIe's auxiliary slot." : "Needs a board with a COAST cache slot." };
     for (const x of benchHas(counts, "cache")) takeOut(x, `replaces the ${x.name}`);
     next[part.id] = 1;
     return { counts: next, refund, note: notes.join("; ") || null };
@@ -1082,6 +1083,7 @@ function fitBench(counts, part) {
     if (misfit) return { reason: misfit };
     if (part.kind === "video" && caseNow && part.length > caseNow.maxGpu) return { reason: `At ${part.length} mm it's too long for the ${caseNow.name} (${caseNow.maxGpu} mm).` };
     if (part.kind === "video" && psuNow && !psuNow.plugs.includes(part.plug)) return { reason: `Needs a supply with ${PLUG_NAMES[part.plug]}.` };
+    if (part.bus === "midi" && !benchHas(counts, "addin").some((x) => x.job === "midi")) return { reason: "Needs a MIDI card on the bench first (CARDS)." };
     for (const x of benchHas(counts, part.kind)) takeOut(x, `replaces the ${x.name}`);
     next[part.id] = 1;
     return { counts: next, refund, note: notes.join("; ") || null };
@@ -1136,14 +1138,14 @@ function fitBench(counts, part) {
 
 export const PORT_NAMES = { composite: "composite video", serial: "serial terminal", ttl: "TTL", vga: "VGA", dvi: "DVI", hdmi: "HDMI", dp: "DisplayPort" };
 const PLUG_NAMES = { none: "no plug", molex: "a drive power plug", "6pin": "a 6-pin PCIe plug", "8pin": "an 8-pin PCIe plug", "12vhpwr": "the 16-pin 12VHPWR plug" };
-export const FORM_NAMES = { at: "AT", atx: "ATX", matx: "micro-ATX", itx: "mini-ITX", eatx: "E-ATX", btx: "BTX", own: "built in" };
+export const FORM_NAMES = { xt: "XT", at: "AT", atx: "ATX", matx: "micro-ATX", itx: "mini-ITX", eatx: "E-ATX", btx: "BTX", own: "built in" };
 // An ATX case takes an ATX or (with a bracket) an SFX supply; a small case
 // only SFX; an AT case only AT.
-const SUPPLY_FITS = { at: ["at"], atx: ["atx", "sfx"], sfx: ["sfx"] };
+const SUPPLY_FITS = { xt: ["xt"], at: ["at"], atx: ["atx", "sfx"], sfx: ["sfx"] };
 function supplyFits(caseForm, psuForm) {
   return (SUPPLY_FITS[caseForm] || [caseForm]).includes(psuForm);
 }
-const BUS_NAMES = { lpt: "printer port", s100: "S-100", apple: "Orchard II", trs80: "Model I expansion", isa8: "8-bit ISA", isa16: "16-bit ISA", vlb: "VL-Bus", pci: "PCI", agp: "AGP", pcie: "PCI Express" };
+const BUS_NAMES = { lpt: "printer port", serial: "serial port", midi: "MIDI", mac: "Macintosh serial port", s100: "S-100", apple: "Orchard II", trs80: "Model I expansion", isa8: "8-bit ISA", isa16: "16-bit ISA", vlb: "VL-Bus", pci: "PCI", agp: "AGP", pcie: "PCI Express" };
 
 const MAIN_NAMES = { at: "AT power plugs", atx20: "a 20-pin ATX plug", atx24: "a 24-pin ATX plug" };
 const CPU_PLUG_NAMES = { p4: "a 4-pin 12 V CPU plug", eps8: "an 8-pin EPS CPU plug" };
@@ -1167,6 +1169,11 @@ function portMisfit(part, board) {
   if (part.kind === "net") return busMisfit(part, board);
   const iface = part.iface;
   if (iface === "floppy" || iface === "lpt") return null;
+  // Tape decks: Commodious and Atarri computers took only their own; a plain
+  // cassette recorder fits any computer with an audio cassette port.
+  if (iface === "tape-cbm") return board.tape === "cbm" ? null : "Needs a Commodious cassette port.";
+  if (iface === "tape-atari") return board.tape === "atari" ? null : "Needs an Atarri SIO port.";
+  if (iface === "tape") return board.tape === "audio" || board.tape === "trs" ? null : board.tape ? "This computer takes only its own maker's tape deck." : "This computer has no cassette port.";
   if (iface === "pcie") return busMisfit(part, board);
   if (iface === "mfm") return buses.includes("isa8") || buses.includes("isa16") ? null : "Needs an ISA slot for its controller card.";
   if (iface === "isa") return buses.includes("isa16") ? null : "Needs a 16-bit ISA slot.";
@@ -1216,6 +1223,10 @@ function driveExpected(year) {
 function busMisfit(part, board) {
   if (!board) return "Needs a board.";
   if (part.bus === "lpt") return board.builtin && !(board.buses || []).some((b) => b.startsWith("isa")) ? "This computer has no printer port." : null;
+  // A serial box (a speech synthesizer) fits any computer, as modems do.
+  if (part.bus === "serial") return null;
+  // A MIDI synthesizer box plugs into a MIDI card in an ISA slot.
+  if (part.bus === "midi") return (board.buses || []).some((b) => b.startsWith("isa")) ? null : "Needs an ISA slot for a MIDI card.";
   if (!(board.buses || []).length) return "This computer has no slot for it.";
   if (part.bus === "agp") {
     const slot = (board.buses || []).find((b) => b.startsWith("agp"));
@@ -1224,7 +1235,7 @@ function busMisfit(part, board) {
     return null;
   }
   if (part.bus === "isa8" && (board.buses || []).includes("isa16")) return null;
-  if (!(board.buses || []).includes(part.bus)) return `Needs a ${BUS_NAMES[part.bus]} slot.`;
+  if (!(board.buses || []).includes(part.bus)) return `Needs ${/^[8AEIOU]/i.test(BUS_NAMES[part.bus] || "") ? "an" : "a"} ${BUS_NAMES[part.bus]} slot.`;
   return null;
 }
 
@@ -1325,7 +1336,8 @@ export function benchStock(counts, opts = {}) {
   // 63.5 W famously ran short with a hard disk), otherwise enough.
   const supply = board?.builtin ? (board.builtinWatts > 0 ? board.builtinWatts : Math.max(draw, 1)) : psuNow && !psuMisfit(psuNow, board) ? psuNow.supply : 0;
   const power = !board ? 0 : supply <= 0 ? 0 : Math.min(1, supply / draw);
-  const soundBonus = 1 + Math.max(snd && board && !busMisfit(snd, board) ? snd.bonus : 0, board?.onboardSound || 0);
+  const sndOk = snd && board && !busMisfit(snd, board) && (snd.bus !== "midi" || benchHas(c, "addin").some((x) => x.job === "midi"));
+  const soundBonus = 1 + Math.max(sndOk ? snd.bonus : 0, board?.onboardSound || 0);
   // Storage: a slow disk, or none, holds the PC back a little; removable
   // drives, a network card and a modem each add a little.
   const [disk] = benchHas(c, "drive");
@@ -1339,7 +1351,8 @@ export function benchStock(counts, opts = {}) {
     * (nic && board && !portMisfit(nic, board) ? 1 + nic.bonus : 1)
     * (mdm ? 1 + mdm.bonus : 1)
     * (ownScreen && screenOn ? 1 + (screen.bonus || 0) : 1)
-    * benchHas(c, "cache").reduce((n, x) => n * (board?.coast ? 1 + x.bonus : 1), 1)
+    * benchHas(c, "cache").reduce((n, x) => n * ((x.slot === "aux" ? board?.auxSlot : board?.coast) ? 1 + x.bonus : 1), 1)
+    * (mounted?.bonus ? 1 + mounted.bonus : 1)
     * benchHas(c, "addin").reduce((n, x) => n * (board && !busMisfit(x, board) ? 1 + x.bonus : 1), 1);
   const caseBonus = caseNow && board && caseNow.boards.includes(board.form) ? 1.05 : 1;
   const perf = pcPerf * power * soundBonus * caseBonus * diskFactor * extras;

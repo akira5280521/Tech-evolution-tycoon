@@ -169,7 +169,7 @@ test shipped in 0.0.13 (see Done).
 - **PC build bench, stage 2** (graphics, sound, power, cases, coprocessors):
   - 38 graphics cards from the 1981 CGA to the 2024 B580, plus two 3D-only
     add-ins that need a 2D card beside them. Defunct makers: Herculean
-    (Hercules), Zeng Labs (Tseng Labs), S-Cubed (S3), Rendix (Rendition),
+    (Hercules), Zeng Labs (Tseng Labs), S-Cubed (S3), Rendezvous (Rendition),
     Threefold (3dfx), Artix (ATI).
   - Slots: 8- and 16-bit ISA, VL-Bus, PCI, keyed AGP (3.3 V and 1.5 V slots;
     universal cards fit both), PCI Express by generation; a card runs at the
@@ -202,11 +202,11 @@ test shipped in 0.0.13 (see Done).
     printer port, Imitation LS-120, CD-RW, DVD-RW, HD DVD), 12 network cards
     (4Com EtherLink 1982, Inland Token Ring, Lucid Orinoco and Blinksys
     Wi-Fi, Chipwright PRO/1000 to Wi-Fi 7, Sasquatch Networks Killer NIC, Aquarium
-    10 GbE) and 6 modems (Hayseed 300 to US Robots 56K), each adding a little.
+    10 GbE) and 6 modems (Hayseed 300 to Uncle Sam Robotics 56K), each adding a little.
     Formats and networks that lost go out of production once the winner is
     researched: HD DVD after Blu-ray, Token Ring after Fast Ethernet.
   - 27 sound cards, including Covoice Speech Thing and Castle Sound Source on
-    the printer port, Rolando LAPC-I, Media Visia Pro Audio Spectrum,
+    the printer port, Rolando LAPC-I, Media Mirage Pro Audio Spectrum,
     Unsoniq Soundscape, Tortoise Beach Tropez, Aurora Vortex and Rhinestone
     MX300, Aussietech X-Meridian and Abacus Xonar; boards have onboard sound
     from 1999 (AC'97) and 2004 (HD Audio), and a card beats it.
@@ -232,7 +232,7 @@ test shipped in 0.0.13 (see Done).
     own project, the 80 Plus Titanium date.
 - **PC build bench, stage 4** (coolers):
   - 15 air coolers (clip-on heatsink 1989 to Nocturne NH-D15 G2 2024, incl.
-    Thermalbake Golden Orb, Alpha Novatek PAL8045, Zillman CNPS7000, Sickle
+    Thermalbake Golden Orb, Beta Nova PAL8045, Zillman CNPS7000, Sickle
     Ninja, Cooler Mister Hyper 212, Be Calm Dark Rock Pro 4, Thermalwrite
     Peerless Assassin) and 7 AIOs (Coresail H50 2009 to Antarctic Liquid
     Freezer III), each with the sockets its mounting kits fit.

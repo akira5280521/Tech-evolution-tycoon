@@ -6,7 +6,7 @@
 // (which is also the heat the room must remove), compute in FLOPS. The
 // limits keep the game's own rules: a room with half the generators it needs
 // can supply half its machines' real draw.
-import { MINE_RAM_GB, PARTS, TIERS, benchJob, benchStock, liveCounts, plantShort, plantStock, readFacilities, stageJobs } from "./facilities.js";
+import { MINE_RAM_GB, PARTS, TIERS, benchJob, benchStock, liveCounts, memSize, plantShort, plantStock, readFacilities, stageJobs } from "./facilities.js";
 import { MACHINE_SPECS, fmtBytes, fmtFlops, fmtKw } from "./machineSpecs.js";
 
 const EPS = 1e-6;
@@ -159,7 +159,9 @@ function benchStatus(state, counts) {
   const b = benchStock(counts, { oc: state?.benchOc !== false });
   const bars = [];
   bars.push(bar("compute", "SPEED", "cpu", b.cpuPerf, b.cpu ? b.cpu.perf * (b.ocOn ? 1.1 : 1) : 0, b.cpu ? `${Math.round((b.cpuPerf / (b.cpu.perf || 1)) * 100)}% of the ${b.cpu.name}` : "No CPU", { tone: "blue" }));
-  const mem = bar("memory", "MEMORY", "ram", b.ramMb * 1e6, b.needMb * 1e6, `${fmtBytes(b.ramMb * 1e6)} / ${fmtBytes(b.needMb * 1e6)}`, { tone: "green" });
+  // Memory in the bench's own words (KB, MB), and no "0 B / 0 B" (it read
+  // like "08/08" in the status font) before there's a CPU to want any.
+  const mem = bar("memory", "MEMORY", "ram", b.ramMb * 1e6, b.needMb * 1e6, b.cpu ? `${memSize(b.ramMb)} / ${memSize(b.needMb)}` : `${memSize(b.ramMb)} · no CPU yet`, { tone: "green" });
   if (b.cpu && b.ramMb < b.needMb) {
     mem.bad = true;
     mem.alert = "Memory short: add memory sticks";
@@ -171,11 +173,11 @@ function benchStatus(state, counts) {
     heat.alert = "Cooling short: add a CPU cooler that fits";
   }
   bars.push(heat);
-  if (b.board && !b.board.builtin) {
+  if (b.board && (!b.board.builtin || b.board.builtinWatts > 0)) {
     const power = bar("power", "POWER", "bolt", b.draw, b.supply || 0, `${Math.round(b.draw)} / ${b.supply || 0} W`, { tone: "yellow" });
     if (b.draw > (b.supply || 0)) {
       power.bad = true;
-      power.alert = "Power short: add a bigger power supply";
+      power.alert = b.board.builtin ? "Power short: the built-in supply is too small" : "Power short: add a bigger power supply";
     }
     bars.push(power);
   }

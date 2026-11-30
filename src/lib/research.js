@@ -203,7 +203,7 @@ function dateKey(id, year) {
   return (Number(year) || 0) * 12 + ((RELEASE_MONTH[id] || 6) - 1);
 }
 // The first part of a kind builds on a project from the main table.
-const CHAIN_START = { "board-altair": "case-s100", "case-atdesk": "case-plastic", "mod-300": "net-imp", "net-3c501": "net-eth", "drv-st506": "store-3380", "mem-4116": "mem-dram", "vid-cga": "cpu-8088", "mon-5151": "cpu-8088", "snd-covox": "cpu-286", "cool-clip": "cool-sink", "pwr-at230": "pwr-at" };
+const CHAIN_START = { "board-altair": "case-s100", "case-atdesk": "case-plastic", "mod-300": "net-imp", "net-3c501": "net-eth", "drv-st506": "store-3380", "mem-4116": "mem-dram", "vid-cga": "cpu-8088", "vid-mda": "cpu-8088", "mon-5151": "cpu-8088", "snd-covox": "cpu-286", "cool-clip": "cool-sink", "pwr-at230": "pwr-at" };
 
 // Bench parts that need a project of their own get one: CPUs on the CPU tab
 // (each after the last chip of its maker), boards on BOARDS, sticks on MEMORY.

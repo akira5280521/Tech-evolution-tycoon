@@ -1067,11 +1067,11 @@ function fitBench(counts, part) {
   }
   if (part.kind === "monitor") {
     if (!boardNow) return { reason: "Needs a PC to plug into." };
-    if (boardNow.builtin && !cardNow) return { reason: "This computer has its own screen." };
+    if (boardNow.ownScreen && !cardNow) return { reason: "This computer has its screen built in." };
     const [chipNow] = benchHas(counts, "cpu");
-    const source = cardNow ? cardNow.ports : chipNow?.igpu ? boardNow.ports : null;
-    if (!source) return { reason: "Needs graphics to plug into." };
-    if (!part.ports.some((p) => source.includes(p))) return { reason: `No ${part.ports.map((p) => PORT_NAMES[p]).join(" or ")} port on the ${cardNow ? cardNow.name : "board"}.` };
+    const source = cardNow ? cardNow.ports : chipNow?.igpu ? boardNow.ports : boardNow.ownVideo ? boardNow.videoPorts : null;
+    if (!source) return { reason: boardNow.builtin ? `The ${boardNow.name} has no video of its own; it needs a display card first.` : "Needs graphics to plug into." };
+    if (!part.ports.some((p) => source.includes(p))) return { reason: `No ${part.ports.map((p) => PORT_NAMES[p]).join(" or ")} port on the ${cardNow ? cardNow.name : boardNow.ownVideo ? `${boardNow.name}'s video` : "board"}.` };
     for (const x of benchHas(counts, "monitor")) takeOut(x, `replaces the ${x.name}`);
     next[part.id] = 1;
     return { counts: next, refund, note: notes.join("; ") || null };
@@ -1134,7 +1134,7 @@ function fitBench(counts, part) {
   return { counts: { ...counts, [part.id]: (counts[part.id] || 0) + 1 }, refund: 0, note: null };
 }
 
-export const PORT_NAMES = { ttl: "TTL", vga: "VGA", dvi: "DVI", hdmi: "HDMI", dp: "DisplayPort" };
+export const PORT_NAMES = { composite: "composite video", serial: "serial terminal", ttl: "TTL", vga: "VGA", dvi: "DVI", hdmi: "HDMI", dp: "DisplayPort" };
 const PLUG_NAMES = { none: "no plug", molex: "a drive power plug", "6pin": "a 6-pin PCIe plug", "8pin": "an 8-pin PCIe plug", "12vhpwr": "the 16-pin 12VHPWR plug" };
 export const FORM_NAMES = { at: "AT", atx: "ATX", matx: "micro-ATX", itx: "mini-ITX", eatx: "E-ATX", btx: "BTX", own: "built in" };
 // An ATX case takes an ATX or (with a bracket) an SFX supply; a small case
@@ -1143,7 +1143,7 @@ const SUPPLY_FITS = { at: ["at"], atx: ["atx", "sfx"], sfx: ["sfx"] };
 function supplyFits(caseForm, psuForm) {
   return (SUPPLY_FITS[caseForm] || [caseForm]).includes(psuForm);
 }
-const BUS_NAMES = { lpt: "printer port", isa8: "8-bit ISA", isa16: "16-bit ISA", vlb: "VL-Bus", pci: "PCI", agp: "AGP", pcie: "PCI Express" };
+const BUS_NAMES = { lpt: "printer port", s100: "S-100", apple: "Orchard II", trs80: "Model I expansion", isa8: "8-bit ISA", isa16: "16-bit ISA", vlb: "VL-Bus", pci: "PCI", agp: "AGP", pcie: "PCI Express" };
 
 const MAIN_NAMES = { at: "AT power plugs", atx20: "a 20-pin ATX plug", atx24: "a 24-pin ATX plug" };
 const CPU_PLUG_NAMES = { p4: "a 4-pin 12 V CPU plug", eps8: "an 8-pin EPS CPU plug" };
@@ -1168,7 +1168,6 @@ function portMisfit(part, board) {
   const iface = part.iface;
   if (iface === "floppy" || iface === "lpt") return null;
   if (iface === "pcie") return busMisfit(part, board);
-  if (board.builtin) return "This computer has nowhere to connect it.";
   if (iface === "mfm") return buses.includes("isa8") || buses.includes("isa16") ? null : "Needs an ISA slot for its controller card.";
   if (iface === "isa") return buses.includes("isa16") ? null : "Needs a 16-bit ISA slot.";
   if (iface === "ide") return board.ide > 0 || buses.includes("isa16") ? null : "This board has no IDE port.";
@@ -1216,14 +1215,14 @@ function driveExpected(year) {
 // cards fit both.
 function busMisfit(part, board) {
   if (!board) return "Needs a board.";
-  if (board.builtin) return "This computer has no slot for it.";
+  if (part.bus === "lpt") return board.builtin && !(board.buses || []).some((b) => b.startsWith("isa")) ? "This computer has no printer port." : null;
+  if (!(board.buses || []).length) return "This computer has no slot for it.";
   if (part.bus === "agp") {
     const slot = (board.buses || []).find((b) => b.startsWith("agp"));
     if (!slot) return "Needs a board with an AGP slot.";
     if (part.agpKey !== "universal" && slot !== `agp-${part.agpKey}`) return `This ${part.agpKey} V AGP card is keyed for the other AGP slot.`;
     return null;
   }
-  if (part.bus === "lpt") return null;
   if (part.bus === "isa8" && (board.buses || []).includes("isa16")) return null;
   if (!(board.buses || []).includes(part.bus)) return `Needs a ${BUS_NAMES[part.bus]} slot.`;
   return null;
@@ -1299,16 +1298,18 @@ export function benchStock(counts, opts = {}) {
       }
       if (addIn && !busMisfit(addIn, board)) gfx += addIn.gfx * ((c[addIn.id] || 0) >= 2 ? 1.8 : 1);
     }
-  } else if (board?.builtin) gfx = cpuPerf;
+  } else if (board?.ownVideo) gfx = cpuPerf;
   else if (chip?.igpu) gfx = cpuPerf * 0.15;
   // The PC is as fast as its CPU, held back by weak graphics: a card faster
   // than the CPU can feed is partly idle.
   // A monitor shows only so much; with none of its own the PC uses an old
-  // borrowed screen (90%). Built-in computers have their own.
+  // borrowed screen (90%). A computer with its own video plugs into the
+  // family TV at no loss; a display of its own adds a little (its bonus).
   const [screen] = benchHas(c, "monitor");
-  const source = card && gfx > 0 ? card.ports : chip?.igpu ? board?.ports || [] : [];
+  const useCard = !!card && gfx > 0 && !!board && !busMisfit(card, board);
+  const source = useCard ? card.ports : chip?.igpu ? board?.ports || [] : board?.ownVideo ? board.videoPorts : [];
   const screenOn = !!screen && screen.ports.some((p) => source.includes(p));
-  const ownScreen = board?.builtin && !(card && source.length);
+  const ownScreen = !!board?.ownScreen || (!!board?.ownVideo && !useCard);
   const shownGfx = ownScreen || gfx <= 0 ? gfx : screenOn ? Math.min(gfx, screen.cap) : gfx * 0.9;
   const screenCapped = screenOn && gfx > screen.cap;
   gfx = shownGfx;
@@ -1320,7 +1321,9 @@ export function benchStock(counts, opts = {}) {
   const draw = 20 + (chip?.watts || 0) + (unplugged ? 0 : (card?.watts || 0) * (card && (c[card.id] || 0) >= 2 ? 2 : 1)) + (addIn?.watts || 0) + (snd?.watts || 0) + (fpuChip?.watts || 0)
     + benchHas(c, "drive").reduce((n, x) => n + x.watts, 0) + benchHas(c, "media").reduce((n, x) => n + x.watts, 0) + benchHas(c, "addin").reduce((n, x) => n + x.watts, 0)
     + (coolerNow?.watts || 0) + (chip && board?.oc && chip.unlocked && wantOc ? chip.watts * 0.35 : 0);
-  const supply = board?.builtin ? Math.max(draw, board.builtinWatts) : psuNow && !psuMisfit(psuNow, board) ? psuNow.supply : 0;
+  // A whole computer's own supply: the real watts where known (the Inland PC's
+  // 63.5 W famously ran short with a hard disk), otherwise enough.
+  const supply = board?.builtin ? (board.builtinWatts > 0 ? board.builtinWatts : Math.max(draw, 1)) : psuNow && !psuMisfit(psuNow, board) ? psuNow.supply : 0;
   const power = !board ? 0 : supply <= 0 ? 0 : Math.min(1, supply / draw);
   const soundBonus = 1 + Math.max(snd && board && !busMisfit(snd, board) ? snd.bonus : 0, board?.onboardSound || 0);
   // Storage: a slow disk, or none, holds the PC back a little; removable
@@ -1335,6 +1338,7 @@ export function benchStock(counts, opts = {}) {
   const extras = (removable && board && !portMisfit(removable, board) ? 1 + removable.bonus : 1)
     * (nic && board && !portMisfit(nic, board) ? 1 + nic.bonus : 1)
     * (mdm ? 1 + mdm.bonus : 1)
+    * (ownScreen && screenOn ? 1 + (screen.bonus || 0) : 1)
     * benchHas(c, "cache").reduce((n, x) => n * (board?.coast ? 1 + x.bonus : 1), 1)
     * benchHas(c, "addin").reduce((n, x) => n * (board && !busMisfit(x, board) ? 1 + x.bonus : 1), 1);
   const caseBonus = caseNow && board && caseNow.boards.includes(board.form) ? 1.05 : 1;
@@ -1501,7 +1505,11 @@ export function benchHint(state) {
   if (!b.board) return "Next: a motherboard, then a CPU for its socket and memory for its slots.";
   if (!b.cpu) return `Next: a CPU for the ${SOCKET_NAMES[b.board.socket]} socket.`;
   if (!b.board.builtin && !b.supply) return `Next: an ${b.board.form === "at" ? "AT" : "ATX"} power supply; the PC draws about ${Math.round(b.draw)} W.`;
-  if (b.power < 0.999) return `Next: a bigger supply; the PC draws ${Math.round(b.draw)} W from a ${b.supply} W supply.`;
+  if (b.power < 0.999) {
+    return b.board.builtin
+      ? `The ${b.board.name}'s own ${b.supply} W supply can't run ${Math.round(b.draw)} W of parts; take a card or disk out, or move to a board with a supply of its own.`
+      : `Next: a bigger supply; the PC draws ${Math.round(b.draw)} W from a ${b.supply} W supply.`;
+  }
   if (b.memory < 0.999) return `Next: more ${MEM_NAMES[b.board.mem]} memory; the ${b.cpu.name} wants ${memSize(b.needMb)}.`;
   if (b.unplugged) return `Next: a supply with the plug the ${b.card.name} needs.`;
   if (b.thermal < 0.999) return `Next: a cooler for ${SOCKET_NAMES[b.board.socket]} that moves ${Math.round(b.cpu.watts)} W; the CPU is slowing down from heat.`;
@@ -1511,9 +1519,26 @@ export function benchHint(state) {
   if (b.monitor && !b.screenOn && !b.ownScreen) return `Next: a monitor with a port the graphics has; the ${b.monitor.name} doesn't plug in.`;
   if (b.screenCapped) return `Next: a better monitor; the ${b.monitor.name} can't show all the ${b.card?.name || "graphics"} draws.`;
   if (!b.monitor && !b.ownScreen && b.gfx > 0) return "Next: a monitor of your own; a borrowed old screen shows 90% of the graphics.";
+  if (!b.card && !b.board.ownVideo && !b.cpu.igpu) return `Next: a display card; the ${b.board.name} has no video of its own.`;
   if (b.bottleneck === "graphics") return "Bottleneck: the graphics. A faster card lets the CPU do more.";
   if (b.bottleneck === "cpu") return "Bottleneck: the CPU. The card waits on it; a faster CPU uses more of it.";
   return "Next: newer parts as you reach their years and research them.";
+}
+
+// What came with a whole computer, for the bench tab that would otherwise
+// sell it: "Included with this board" rows, greyed (the Orchard II's own
+// supply on POWER, its video on GRAPHICS). null when the board has none.
+const INCLUDED_TAB = { video: "video", monitor: "screen", sound: "sound", psu: "psu", case: "case" };
+export function benchIncluded(board, tabId) {
+  const key = INCLUDED_TAB[tabId];
+  return (key && board?.included?.[key]) || null;
+}
+
+// A bench tab with nothing in it yet for the company's year (or nothing at
+// all) says COMING SOON, greyed, with how many parts later eras bring.
+export function benchTabSoon(reached, later) {
+  if (reached > 0) return null;
+  return later > 0 ? `COMING SOON: ${later} ${later === 1 ? "part comes" : "parts come"} with later eras.` : "COMING SOON";
 }
 
 export function memSize(mb) {
@@ -1590,6 +1615,17 @@ export function settleClosedParts(state) {
     if (!first) continue;
     facilities[facilityId][first.id] = 1;
     if (first.research) done.add(first.research);
+  }
+  // The Inland PC once made a picture with no card. A save with one on the
+  // bench and no display card gets the MDA card the real PC shipped with,
+  // already researched, so the bench doesn't go dark on loading.
+  {
+    const bench = facilities.bench || {};
+    const mda = byId["v-mda"];
+    if (mda && bench["b-5150"] > 0 && !PARTS.some((p) => p.kind === "video" && bench[p.id] > 0)) {
+      bench["v-mda"] = 1;
+      if (mda.research) done.add(mda.research);
+    }
   }
   state.facilities = facilities;
   state.techDone = [...done];

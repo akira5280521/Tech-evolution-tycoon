@@ -193,7 +193,7 @@ test("Museum search does not leak locked names", async ({ page }) => {
     const id = await locked.getAttribute("data-exhibit");
     // A name search for a locked id (not shown as a name) should not reveal it
     // if we search a distinctive future name.
-    await box.fill("Wootin 60HE");
+    await box.fill("Hooting 60HE");
     await expect(page.locator("[data-exhibit=kb-60he]")).toHaveCount(0);
     await page.locator("[data-search-clear=museum]").click();
     // empty query still lists locked exhibits

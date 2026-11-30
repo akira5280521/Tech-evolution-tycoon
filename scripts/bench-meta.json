@@ -2,7 +2,7 @@
   "boards": [
     {
       "id": "b-altair",
-      "name": "Mitts Altair 8800 board",
+      "name": "Mighty Systems Altair 8800 board",
       "year": 1975,
       "socket": "8080",
       "mem": "dip",
@@ -90,14 +90,14 @@
     },
     {
       "id": "b-nxvl",
-      "name": "NextGen NxVL board",
+      "name": "NexGenesis NxVL board",
       "year": 1994,
       "socket": "nx586",
       "mem": "simm72",
       "slots": 4,
       "gpuSlot": "vlb",
       "pcie": 0,
-      "spec": "1994: NextGen's own chipset, because the Nx586 fit no other board."
+      "spec": "1994: NexGenesis's own chipset, because the Nx586 fit no other board."
     },
     {
       "id": "b-430fx",
@@ -145,7 +145,7 @@
     },
     {
       "id": "b-mvp3",
-      "name": "Viatek MVP3 board",
+      "name": "Viaduct MVP3 board",
       "year": 1998,
       "socket": "socket7",
       "mem": "sdram",
@@ -167,7 +167,7 @@
     },
     {
       "id": "b-be6",
-      "name": "Abyte BE6 board",
+      "name": "Bitty BE6 board",
       "year": 1998,
       "socket": "slot1",
       "mem": "sdram",
@@ -189,7 +189,7 @@
     },
     {
       "id": "b-kt7",
-      "name": "Abyte KT7 board",
+      "name": "Bitty KT7 board",
       "year": 2000,
       "socket": "socketa",
       "mem": "sdram",
@@ -211,7 +211,7 @@
     },
     {
       "id": "b-kt266a",
-      "name": "Viatek KT266A board",
+      "name": "Viaduct KT266A board",
       "year": 2001,
       "socket": "socketa",
       "mem": "ddr",
@@ -244,7 +244,7 @@
     },
     {
       "id": "b-ic7",
-      "name": "Abyte IC7-MAX3 board",
+      "name": "Bitty IC7-MAX3 board",
       "year": 2003,
       "socket": "s478",
       "mem": "ddr",
@@ -277,7 +277,7 @@
     },
     {
       "id": "b-lanparty",
-      "name": "DFX LanParty nF4 board",
+      "name": "DFY LanParty nF4 board",
       "year": 2005,
       "socket": "s939",
       "mem": "ddr",
@@ -365,7 +365,7 @@
     },
     {
       "id": "b-x58c",
-      "name": "EVGO X58 Classified",
+      "name": "EVBA X58 Classified",
       "year": 2009,
       "socket": "lga1366",
       "mem": "ddr3",
@@ -898,7 +898,7 @@
     },
     {
       "id": "p-sfx450",
-      "name": "Silverstoner 450 W SFX supply",
+      "name": "SilverRock 450 W SFX supply",
       "year": 2013,
       "form": "sfx",
       "supply": 450,
@@ -917,7 +917,7 @@
     },
     {
       "id": "p-sf750",
-      "name": "Corsar SF750",
+      "name": "Coresail SF750",
       "year": 2019,
       "form": "sfx",
       "supply": 750,
@@ -936,7 +936,7 @@
     },
     {
       "id": "p-sf1000",
-      "name": "Corsar SF1000",
+      "name": "Coresail SF1000",
       "year": 2023,
       "form": "sfx",
       "supply": 1000,
@@ -1035,7 +1035,7 @@
     },
     {
       "id": "d-ro352",
-      "name": "Rodima RO352",
+      "name": "Rodeo Drives RO352",
       "year": 1983,
       "iface": "mfm",
       "gb": 0.01,
@@ -1044,7 +1044,7 @@
     },
     {
       "id": "d-cp3044",
-      "name": "Connor CP-3044",
+      "name": "Corner CP-3044",
       "year": 1989,
       "iface": "ide",
       "gb": 0.04,
@@ -1053,7 +1053,7 @@
     },
     {
       "id": "d-lps540",
-      "name": "Quantim ProDrive LPS 540",
+      "name": "Quantro ProDrive LPS 540",
       "year": 1994,
       "iface": "ide",
       "gb": 0.54,
@@ -1062,7 +1062,7 @@
     },
     {
       "id": "d-caviar",
-      "name": "Western Data Caviar 21600",
+      "name": "Eastern Digital Caviar 21600",
       "year": 1996,
       "iface": "ide",
       "gb": 1.6,
@@ -1080,7 +1080,7 @@
     },
     {
       "id": "d-fireball",
-      "name": "Quantim Fireball Plus KA",
+      "name": "Quantro Fireball Plus KA",
       "year": 1999,
       "iface": "ide",
       "gb": 13.6,
@@ -1098,7 +1098,7 @@
     },
     {
       "id": "d-mpg",
-      "name": "Fujitsa MPG3409AT",
+      "name": "Fujisan MPG3409AT",
       "year": 2000,
       "iface": "ide",
       "gb": 40.9,
@@ -1107,7 +1107,7 @@
     },
     {
       "id": "d-dm9",
-      "name": "Maxtel DiamondMax Plus 9",
+      "name": "Maxtorque DiamondMax Plus 9",
       "year": 2003,
       "iface": "ide",
       "gb": 200,
@@ -1116,7 +1116,7 @@
     },
     {
       "id": "d-raptor",
-      "name": "Western Data Raptor",
+      "name": "Eastern Digital Raptor",
       "year": 2003,
       "iface": "sata",
       "gb": 36,
@@ -1134,7 +1134,7 @@
     },
     {
       "id": "d-spinpoint",
-      "name": "Samsong SpinPoint F1",
+      "name": "Samsprung SpinPoint F1",
       "year": 2008,
       "iface": "sata",
       "gb": 1000,
@@ -1143,7 +1143,7 @@
     },
     {
       "id": "d-vraptor",
-      "name": "Western Data VelociRaptor",
+      "name": "Eastern Digital VelociRaptor",
       "year": 2008,
       "iface": "sata",
       "gb": 300,
@@ -1197,7 +1197,7 @@
     },
     {
       "id": "d-vertex",
-      "name": "OXZ Vertex",
+      "name": "OCD Storage Vertex",
       "year": 2009,
       "iface": "sata",
       "gb": 120,
@@ -1206,7 +1206,7 @@
     },
     {
       "id": "d-840pro",
-      "name": "Samsong 840 Pro",
+      "name": "Samsprung 840 Pro",
       "year": 2012,
       "iface": "sata",
       "gb": 256,
@@ -1215,7 +1215,7 @@
     },
     {
       "id": "d-850evo",
-      "name": "Samsong 850 Evo",
+      "name": "Samsprung 850 Evo",
       "year": 2014,
       "iface": "sata",
       "gb": 500,
@@ -1224,7 +1224,7 @@
     },
     {
       "id": "d-950pro",
-      "name": "Samsong 950 Pro",
+      "name": "Samsprung 950 Pro",
       "year": 2015,
       "iface": "nvme",
       "gb": 512,
@@ -1251,7 +1251,7 @@
     },
     {
       "id": "d-mp600",
-      "name": "Corsar MP600",
+      "name": "Coresail MP600",
       "year": 2019,
       "iface": "nvme",
       "gb": 1000,
@@ -1260,7 +1260,7 @@
     },
     {
       "id": "d-970evo",
-      "name": "Samsong 970 Evo Plus",
+      "name": "Samsprung 970 Evo Plus",
       "year": 2019,
       "iface": "nvme",
       "gb": 1000,
@@ -1269,7 +1269,7 @@
     },
     {
       "id": "d-980pro",
-      "name": "Samsong 980 Pro",
+      "name": "Samsprung 980 Pro",
       "year": 2020,
       "iface": "nvme",
       "gb": 1000,
@@ -1278,7 +1278,7 @@
     },
     {
       "id": "d-sn850",
-      "name": "Western Data Black SN850",
+      "name": "Eastern Digital Black SN850",
       "year": 2020,
       "iface": "nvme",
       "gb": 1000,
@@ -1287,7 +1287,7 @@
     },
     {
       "id": "d-990pro",
-      "name": "Samsong 990 Pro",
+      "name": "Samsprung 990 Pro",
       "year": 2022,
       "iface": "nvme",
       "gb": 2000,
@@ -1314,7 +1314,7 @@
     },
     {
       "id": "r-sa400",
-      "name": "Sugart SA-400",
+      "name": "Shoegart SA-400",
       "year": 1976,
       "iface": "floppy",
       "spec": "1976: the first 5.25-inch floppy drive, from a maker long gone."
@@ -1342,35 +1342,35 @@
     },
     {
       "id": "r-cd2x",
-      "name": "Creatix CD-ROM 2x",
+      "name": "Creativox CD-ROM 2x",
       "year": 1993,
       "iface": "isa",
       "spec": "1993: 650 MB discs, wired to a sound card."
     },
     {
       "id": "r-zip",
-      "name": "Ioma Zip 100",
+      "name": "Ioalpha Zip 100",
       "year": 1995,
       "iface": "ide",
       "spec": "1995: 100 MB cartridges, from a maker long gone."
     },
     {
       "id": "r-ez135",
-      "name": "SyQuist EZ135",
+      "name": "SyQuery EZ135",
       "year": 1995,
       "iface": "lpt",
       "spec": "1995: 135 MB cartridges on the printer port, from a maker bankrupt in 1998."
     },
     {
       "id": "r-jaz",
-      "name": "Ioma Jaz",
+      "name": "Ioalpha Jaz",
       "year": 1996,
       "iface": "ide",
       "spec": "1996: 1 GB removable hard-disk cartridges."
     },
     {
       "id": "r-ls120",
-      "name": "Imagin LS-120",
+      "name": "Imitation LS-120",
       "year": 1997,
       "iface": "ide",
       "spec": "1997: 120 MB disks that also read 1.44 MB floppies."
@@ -1421,49 +1421,49 @@
   "addins": [
     {
       "id": "x-wintv",
-      "name": "Happaug WinTV",
+      "name": "Hoppage WinTV",
       "year": 1993,
       "spec": "1993: TV in a window on the desktop, from an analog tuner."
     },
     {
       "id": "x-wintvpci",
-      "name": "Happaug WinTV PCI",
+      "name": "Hoppage WinTV PCI",
       "year": 1997,
       "spec": "1997: the TV card moved to PCI and could record to disk."
     },
     {
       "id": "x-fasttrak",
-      "name": "Promys FastTrak66",
+      "name": "Pinky Promise FastTrak66",
       "year": 1999,
       "spec": "1999: two IDE disks as one, striped for speed or mirrored for safety."
     },
     {
       "id": "x-physx",
-      "name": "Agea PhysX P1",
+      "name": "Ageless PhysX P1",
       "year": 2006,
       "spec": "2006: a chip just for game physics; Raster bought the maker in 2008 and moved it onto graphics cards."
     },
     {
       "id": "x-raid5805",
-      "name": "Adapto RAID 5805",
+      "name": "Adaptix RAID 5805",
       "year": 2008,
       "spec": "2008: eight SATA disks on one card, with its own cache memory."
     },
     {
       "id": "x-wintvhd",
-      "name": "Happaug WinTV-HVR-2250",
+      "name": "Hoppage WinTV-HVR-2250",
       "year": 2009,
       "spec": "2009: two digital TV tuners after the analog shutoff."
     },
     {
       "id": "x-hd60",
-      "name": "Elgatto HD60 Pro",
+      "name": "El Perro HD60 Pro",
       "year": 2015,
       "spec": "2015: records and streams a console's 1080p picture."
     },
     {
       "id": "x-4k60",
-      "name": "Elgatto 4K60 Pro",
+      "name": "El Perro 4K60 Pro",
       "year": 2018,
       "spec": "2018: captures 4K at 60 frames a second."
     }

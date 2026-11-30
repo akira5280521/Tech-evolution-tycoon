@@ -1,0 +1,44 @@
+// Maker names are parodies: no real company names on parts or machine spec
+// lines, and none of the old near-copy spellings left anywhere players read.
+// Product lines and model numbers (Amiga 500, PowerEdge 2950) may stay.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+
+const MODULES = ["benchParts", "facilities", "research", "museum", "machineSpecs", "generations", "howto", "glossary", "itemInfo"];
+
+const REAL_COMPANIES = [
+  "IBM", "Cray", "DEC", "Intel", "AMD", "NVIDIA", "Nvidia", "Compaq", "Dell", "SGI", "Silicon Graphics", "Fujitsu", "NEC", "Google",
+  "Motorola", "Samsung", "Corsair", "Cisco", "Microsoft", "Atari", "Sony", "Apple", "Commodore", "Seagate", "Western Digital",
+  "Logitech", "Razer", "Creative Labs", "Calxeda", "Hewlett", "HPE", "Sun Microsystems", "Tandem", "NetApp", "Cerebras",
+  "Mellanox", "Texas Instruments", "Zilog", "Cyrix", "Ampere", "Thinking Machines", "Control Data", "CDC", "Ferranti",
+];
+// Earlier parody spellings, too close to the real names (renamed Nov 2026).
+const OLD_NEAR_COPIES = ["Creatix", "Corsar", "Motorala", "Samsong", "NEZ", "Mitts", "Cyrus", "Atarri", "Macrohard", "Lyan Lee", "Hays", "Fujitsa", "Fractel", "Western Data", "Tsang", "Rowland", "Noctuo", "NZXZ", "Logitek", "Arem", "Akorn", "Abyte", "TriCom", "Texan Instruments", "Sinclare", "Moss", "Melanox", "Happaug", "Diamant", "Ensonix", "Amstrid", "VideoLogique", "Viatek", "Thermaltech", "Sonee", "Razor", "Quantim", "Purely", "NextGen", "Matrix", "Ioma", "Ess Three", "Elgatto", "EMZ", "Backblayz", "Arktik", "Antek", "Adapto", "Zalmon", "Xerux", "Wootin", "Votrix", "Vidix", "Teletipe", "SynOptix", "SyQuist", "Sugart", "Stanfield", "Silverstoner", "Scythie", "Rodima", "Promys", "Plantronix", "Osbourne", "Orchis", "OXZ", "Novel", "Novacion", "M&Arr", "Maxtel", "Linksis", "Leer Siegel", "Imsy", "Imagin", "Hite", "Herakles", "Gravitas", "Gatewey", "EVGO", "DFX", "Cromecco", "Covax", "Connor", "Centaurus", "Bigfeet", "Auzentek", "Asetech", "Aquanta", "Alienwhere", "Agea", "AdLab", "ASD", "Calxedon", "Amperion", "Sysco", "Kalpanna", "Cerebrus", "Tandum", "Fusionio", "NetApt", "ClearSpead", "RLZ", "APZ", "StorageTec", "Caterpiller", "Open Compute"];
+
+const words = (list) => new RegExp(`(?<![A-Za-z0-9])(${list.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![A-Za-z0-9])`);
+const REAL = words(REAL_COMPANIES);
+const OLD = words(OLD_NEAR_COPIES);
+
+async function strings() {
+  const out = [];
+  const seen = new Set();
+  const walk = (v, path, key) => {
+    if (v == null) return;
+    if (typeof v === "string") return out.push({ path, key, text: v });
+    if (typeof v !== "object" || seen.has(v)) return;
+    seen.add(v);
+    for (const [k, x] of Object.entries(v)) if (typeof x !== "function") walk(x, `${path}.${k}`, k);
+  };
+  for (const m of MODULES) walk(await import(`../../src/lib/${m}.js`), m, "");
+  return out;
+}
+
+test("part names and machine spec lines name no real company", async () => {
+  const bad = (await strings()).filter((s) => (s.key === "name" || s.key === "real") && REAL.test(s.text));
+  assert.deepEqual(bad.map((s) => `${s.path}: ${s.text}`), []);
+});
+
+test("none of the old near-copy maker names is left", async () => {
+  const bad = (await strings()).filter((s) => OLD.test(s.text));
+  assert.deepEqual(bad.map((s) => `${s.path}: ${s.text}`), []);
+});

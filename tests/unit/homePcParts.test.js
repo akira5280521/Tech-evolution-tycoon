@@ -29,7 +29,7 @@ test("every new board has a CPU and memory that fit it", () => {
   }
 });
 
-test("all-in-ones have their screen built in; the C64 and Atarri use a TV or a monitor", () => {
+test("all-in-ones have their screen built in; the C64 and Atomari use a TV or a monitor", () => {
   assert.match(fit({ "b-pet": 1, "c-6502": 1 }, "y-mon3").reason, /screen built in/);
   assert.match(fit({ "b-mac128": 1, "c-68000": 1 }, "y-mon3").reason, /screen built in/);
   assert.equal(fit({ "b-c64": 1, "c-6510": 1 }, "y-1701").reason, undefined);

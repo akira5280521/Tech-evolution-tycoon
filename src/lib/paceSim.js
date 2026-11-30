@@ -10,6 +10,7 @@ import {
   OFFLINE_RATE,
   costOf,
   ERA_RESEARCH,
+  REFINED,
   eraCanOpen,
   eraNeeds,
   eraOpen,
@@ -27,7 +28,9 @@ import {
   finishTimedWork,
   incomePerSecond,
   managerPrice,
+  refineAmount,
   replayAway,
+  startRefine,
   supplyFull,
   upgradeOffer,
   upgradesOf,
@@ -203,6 +206,16 @@ function buyMax(state, index, now) {
 // gate still in progress, or its earnings gate is within 50% of this run).
 // Otherwise a doubling point can sit just before a late-era gate and the
 // bot never opens that era.
+// A refined material the next era needs (polysilicon for Microprocessors,
+// say): refine it from the raw one, as a player taps REFINE.
+function tryRefine(state, front, now) {
+  for (const n of eraNeeds(state, front)) {
+    if (n.kind !== "material" || n.met || !REFINED[n.key]) continue;
+    if (refineAmount(state, n.key) > 0 && startRefine(state, n.key, now)) return true;
+  }
+  return false;
+}
+
 function shouldDelayPrestige(state) {
   const front = frontierEra(state);
   if (!(front > 0)) return false;
@@ -248,6 +261,7 @@ export function act(state, now) {
   const front = frontierEra(state);
   if (front > 0) {
     if (eraCanOpen(state, front) && openEra(state, front, now)) return true;
+    if (tryRefine(state, front, now)) acted = true;
     const prev = front - 1;
     const have = state.biz[prev]?.owned || 0;
     if (have < ERA_GATE && eraOpen(state, prev) && buyMax(state, prev, now)) return true;

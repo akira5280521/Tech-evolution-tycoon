@@ -726,6 +726,26 @@ export function supplyCap(state, key, level = storageLevel(state, key)) {
 export function supplyFull(state, key) {
   return (state?.supply?.[key] || 0) >= supplyCap(state, key);
 }
+// What the screen shows as FULL. Supply that sits at the cap ticks a hair
+// under it and back as rows draw and refill, so a plain "at the cap" test
+// blinks FULL on and off and the layout jumps. The display turns FULL on at
+// 99% of the cap and off again only below 98%. Display only: the real cap,
+// what is lost past it, and the pace sim all keep using supplyFull.
+export const FULL_SHOWN_ON = 0.99;
+export const FULL_SHOWN_OFF = 0.98;
+const fullShown = new Map();
+export function supplyFullShown(state, key) {
+  const have = state?.supply?.[key] || 0;
+  const cap = supplyCap(state, key);
+  const ratio = cap > 0 ? have / cap : have >= cap ? 1 : 0;
+  const now = fullShown.get(key) ? ratio >= FULL_SHOWN_OFF : ratio >= FULL_SHOWN_ON;
+  fullShown.set(key, now);
+  return now;
+}
+// Tests (and a fresh game) start with nothing shown FULL.
+export function resetFullShown() {
+  fullShown.clear();
+}
 // The next bigger bins cost ten times the row that makes the material, and
 // six times more each step.
 export function storageCost(state, key) {

@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
-import { STORAGE_BASE, buyStorage, creditBatch, creditCycles, snapshotMeta, storageCost, supplyCap, supplyFull } from "../../src/lib/empire.js";
+import { STORAGE_BASE, buyStorage, creditBatch, creditCycles, snapshotMeta, storageCost, supplyCap, supplyFull, supplyFullShown, resetFullShown } from "../../src/lib/empire.js";
 import { migrateSave } from "../../src/lib/gameSave.js";
 
 const sandRow = BUSINESSES.findIndex((b) => b.makes?.sand);
@@ -72,4 +72,21 @@ test("the bins always hold enough for each material the next era needs", () => {
   const fresh = state(0);
   assert.ok(supplyCap(fresh, "glass") >= ERA_MATERIAL.mainframes[1].amount);
   assert.ok(supplyCap(fresh, "polysilicon") >= ERA_MATERIAL.cpu[1].amount);
+});
+
+test("FULL on screen comes on at 99% of the cap and goes off only below 98%", () => {
+  resetFullShown();
+  const cap = supplyCap(state(0), "sand");
+  const at = (pct) => supplyFullShown(state(cap * pct), "sand");
+  assert.equal(at(0.985), false, "not yet FULL just under 99%");
+  assert.equal(at(0.99), true, "FULL from 99%");
+  assert.equal(at(0.985), true, "stays FULL while it ticks a hair down");
+  assert.equal(at(0.98), true, "still FULL at 98%");
+  assert.equal(at(0.979), false, "clears below 98%");
+  assert.equal(at(0.985), false, "and stays clear until 99% again");
+  assert.equal(at(1), true);
+  // The real cap and the logic that uses it are unchanged.
+  assert.equal(supplyFull(state(cap * 0.995), "sand"), false);
+  assert.equal(supplyFull(state(cap), "sand"), true);
+  resetFullShown();
 });

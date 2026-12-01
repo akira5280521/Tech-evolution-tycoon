@@ -38,6 +38,16 @@ test("all-in-ones have their screen built in; the C64 and Atomari use a TV or a 
   assert.ok(tv.ownScreen && own.perf > tv.perf, "a display of its own adds a little");
 });
 
+test("a Model I takes a floppy drive only through its Expansion Interface", () => {
+  assert.match(fit({ "b-trs80": 1 }, "r-sa400").reason, /Expansion Interface/);
+  assert.equal(fit({ "b-trs80": 1, "x-trsei": 1 }, "r-sa400").reason, undefined);
+  // Other early boards keep taking a floppy as before.
+  assert.equal(fit({ "b-orchard2": 1 }, "r-sa400").reason, undefined);
+  assert.equal(fit({ "b-altair": 1 }, "r-sa400").reason, undefined);
+  // The Expansion Interface itself goes straight onto a bare Model I.
+  assert.equal(fit({ "b-trs80": 1 }, "x-trsei").reason, undefined);
+});
+
 test("tape decks fit only the computers that took them", () => {
   assert.equal(fit({ "b-c64": 1 }, "r-datasette").reason, undefined);
   assert.match(fit({ "b-trs80": 1 }, "r-datasette").reason, /Commodious/);

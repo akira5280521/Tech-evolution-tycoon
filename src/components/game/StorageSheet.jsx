@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { commas } from "@/lib/fullNumber";
 import { useArm } from "./useArm";
-import { MARKET_LOT, STORAGE_STEP, SWAP_FEE, materialPrice, refineAmount, refiningOpen, storageCost, storageLevel, supplyCap, swapQuote } from "@/lib/empire";
-import { REFINED, REFINE_MS, REFINE_RATIO, SUPPLY_KEYS, fmt, money } from "@/lib/gameConfig";
+import { MARKET_LOT, STORAGE_STEP, SWAP_FEE, materialPrice, refineAmount, refiningOpen, storageCost, storageLevel, supplyCap, supplyFullShown, swapQuote } from "@/lib/empire";
+import { REFINED, REFINE_MS, REFINE_RATIO, SUPPLY_KEYS, fmt, money, unitPrice } from "@/lib/gameConfig";
 
 // Whole numbers up to a million read best with commas: "840 / 1,000".
 export function amount(n) {
@@ -20,7 +20,7 @@ function refinedOf(key) {
 export default function StorageSheet({ state, materialKey, onUpgrade, onRefine, onSell, onSwap, shown = SUPPLY_KEYS, onClose }) {
   const have = state.supply?.[materialKey] || 0;
   const cap = supplyCap(state, materialKey);
-  const full = have >= cap;
+  const full = supplyFullShown(state, materialKey);
   const level = storageLevel(state, materialKey);
   const cost = storageCost(state, materialKey);
   const nextCap = supplyCap(state, materialKey, level + 1);
@@ -36,7 +36,8 @@ export default function StorageSheet({ state, materialKey, onUpgrade, onRefine, 
       <div className="hint-sheet-body">
       <div className="flex items-baseline gap-2">
         <h2 className="font-pixel text-[0.6rem] uppercase text-[var(--game-accent)]">{REFINED[materialKey]?.short || materialKey} storage</h2>
-        {full && <span data-full className="border-2 border-[var(--game-danger)] px-1 font-pixel text-[0.45rem] text-[var(--game-danger)]">FULL</span>}
+        {/* Always laid out, hidden when not FULL, so the heading keeps its height. */}
+        <span data-full={full ? "" : undefined} aria-hidden={!full} className={`border-2 border-[var(--game-danger)] px-1 font-pixel text-[0.45rem] text-[var(--game-danger)] ${full ? "" : "invisible"}`}>FULL</span>
       </div>
       <p data-storage-count className="mt-1 font-term text-xl leading-6 text-[var(--game-fg)]">
         {amount(have)} / {amount(cap)}
@@ -44,11 +45,17 @@ export default function StorageSheet({ state, materialKey, onUpgrade, onRefine, 
       <div className="mt-1 h-3 border-2 border-[var(--game-border)] bg-black">
         <div className={`h-full ${full ? "bg-[var(--game-danger)]" : "bg-[var(--game-accent)]"}`} style={{ width: `${pct}%` }} />
       </div>
-      <p className="mt-2 break-words font-term text-lg leading-6 text-[var(--game-muted)]">
-        {full
-          ? "The bins are full: new output is lost until rows use some. What's stored is never thrown away."
-          : "New output past the cap is lost. Bigger bins keep more for the rows that need it, and stay through prestige."}
-      </p>
+      {/* Both blurbs sit in one grid cell and the hidden one keeps its room,
+          so the sheet keeps the height of the longer one when FULL comes and
+          goes and nothing below it jumps. */}
+      <div data-storage-blurb className="mt-2 grid break-words font-term text-lg leading-6 text-[var(--game-muted)]">
+        <p aria-hidden={!full} className={`col-start-1 row-start-1 ${full ? "" : "invisible"}`}>
+          {"The bins are full: output past the cap is lost until rows use some. What's stored is never thrown away."}
+        </p>
+        <p aria-hidden={full} className={`col-start-1 row-start-1 ${full ? "invisible" : ""}`}>
+          {"New output past the cap is lost. Bigger bins keep more for the rows that need it, and stay through prestige."}
+        </p>
+      </div>
       {refiningOpen(state) && refinedOf(materialKey) && <RefinePanel state={state} grade={refinedOf(materialKey)} onRefine={onRefine} />}
       <MarketPanel state={state} materialKey={materialKey} shown={shown} onSell={onSell} onSwap={onSwap} />
       </div>
@@ -88,7 +95,7 @@ function RefinePanel({ state, grade, onRefine }) {
         Refinery: {REFINE_RATIO} {spec.from} make 1 {spec.name}. Late research needs it.
       </p>
       {job ? (
-        <p data-refine-running className="font-term text-lg leading-6 text-[var(--game-accent)]">
+        <p data-refine-running className="font-term text-lg leading-6 text-[var(--game-accent)] tabular-nums">
           Refining {job.amount} {REFINED[job.id]?.short || job.id}: {left}s left
         </p>
       ) : (
@@ -120,8 +127,8 @@ function MarketPanel({ state, materialKey, shown, onSell, onSwap }) {
   const name = (k) => REFINED[k]?.short || k;
   return (
     <div data-market={materialKey} className="mt-2 border-2 border-[var(--game-border)] p-2">
-      <p className="font-term text-lg leading-6 text-[var(--game-fg)]">
-        Market: {money(price)} each today. Prices drift slowly.
+      <p data-market-price className="font-term text-lg leading-6 text-[var(--game-fg)]">
+        Market: {unitPrice(price, MARKET_LOT)} each today. Prices drift slowly.
       </p>
       <button
         type="button"

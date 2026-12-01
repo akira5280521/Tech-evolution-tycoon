@@ -1,5 +1,5 @@
-import { readPrefs, writePrefs } from "@/lib/gamePrefs";
-import { NOTE_IDS, notifyPlan } from "@/lib/notifyPlan";
+import { readPrefs, writePrefs } from "./gamePrefs.js";
+import { NOTE_IDS, notifyPlan } from "./notifyPlan.js";
 
 // One local notification for the moment away-time stops paying. Off unless
 // the player turns it on. Permission is requested only from that switch.
@@ -20,11 +20,32 @@ export function notifyFailReason() {
   return lastReason;
 }
 
+// Capacitor plugin objects are Proxies that forward every property, including
+// `then`, to the native side. Returning one from an async function makes the
+// await call LocalNotifications.then(), which rejects ("not implemented"), so
+// permission and scheduling never ran. Hand back a plain { notes } box instead,
+// and load the plugin once. The loader itself must return the box too, for the
+// same reason.
+let loadNotes = async () => {
+  const mod = await import("@capacitor/local-notifications");
+  return { notes: mod.LocalNotifications };
+};
+let cached = null;
+
+// Tests swap in a fake loader that resolves to { notes } (and reset the cache).
+export function setNotesLoaderForTest(loader) {
+  loadNotes = loader;
+  cached = null;
+}
+
 async function plugin() {
   if (!native()) return null;
+  if (cached) return cached;
   try {
-    const { LocalNotifications } = await import("@capacitor/local-notifications");
-    return LocalNotifications;
+    const box = await loadNotes();
+    if (!box?.notes) return null;
+    cached = { notes: box.notes };
+    return cached;
   } catch (e) {
     lastReason = `plugin: ${e?.message || e}`;
     return null;
@@ -49,9 +70,10 @@ async function ensureChannel(notes) {
 // "granted" the app may post. "denied" Android will not show the prompt again
 // (or the player just said no). "unavailable" this build has no notifier.
 export async function requestNotifyPermission() {
-  const notes = await plugin();
-  if (!notes) return native() ? "unavailable" : "granted";
   try {
+    const box = await plugin();
+    if (!box) return native() ? "unavailable" : "granted";
+    const { notes } = box;
     const current = await notes.checkPermissions();
     if (current?.display === "granted") {
       await ensureChannel(notes);
@@ -72,9 +94,10 @@ export async function requestNotifyPermission() {
 }
 
 export async function notificationPermission() {
-  const notes = await plugin();
-  if (!notes) return native() ? "unavailable" : "granted";
   try {
+    const box = await plugin();
+    if (!box) return native() ? "unavailable" : "granted";
+    const { notes } = box;
     const current = await notes.checkPermissions();
     return current?.display === "granted" ? "granted" : "denied";
   } catch {
@@ -95,9 +118,10 @@ export async function openNotificationSettings() {
 }
 
 export async function cancelCapNotification() {
-  const notes = await plugin();
-  if (!notes) return;
   try {
+    const box = await plugin();
+    if (!box) return;
+    const { notes } = box;
     await notes.cancel({ notifications: ALL_IDS.map((id) => ({ id })) });
   } catch {
     /* nothing scheduled */
@@ -112,9 +136,10 @@ export async function scheduleCapNotification(state) {
     await cancelCapNotification();
     return;
   }
-  const notes = await plugin();
-  if (!notes) return;
   try {
+    const box = await plugin();
+    if (!box) return;
+    const { notes } = box;
     const perm = await notes.checkPermissions();
     if (perm.display !== "granted") return;
     await ensureChannel(notes);

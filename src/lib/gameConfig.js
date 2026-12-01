@@ -1084,21 +1084,51 @@ export function setNumberFormat(style) {
   numberFormat = style === "scientific" || style === "words" ? style : "short";
 }
 
+// Round first, then pick the unit: 999,999,900 is "1.00B", never "1000.00M".
+function wordsNumber(scaled) {
+  const text = scaled.toFixed(scaled >= 100 ? 0 : 1);
+  // 99.96 rounds to "100.0"; three-digit numbers show no decimal.
+  return Number(text) >= 100 ? Number(text).toFixed(0) : text;
+}
+
 export function fmt(n) {
   if (Number.isNaN(n)) return "—";
   if (!isFinite(n)) return "∞";
   if (n < 0) return "-" + fmt(-n);
-  if (n < 1000) return Number.isInteger(n) ? String(n) : n.toFixed(2);
-  const tier = Math.floor(Math.log10(n) / 3);
+  if (n < 1000) {
+    if (Number.isInteger(n)) return String(n);
+    const text = n.toFixed(2);
+    if (Number(text) < 1000) return text;
+  }
   if (numberFormat === "scientific") return n.toExponential(1).replace("e+", "e");
+  // n here is at least 999.995, which rounds to a thousand.
+  let tier = Math.max(1, Math.floor(Math.log10(n) / 3));
   if (numberFormat === "words") {
+    let text = wordsNumber(n / 1000 ** tier);
+    if (Number(text) >= 1000) {
+      tier += 1;
+      text = wordsNumber(n / 1000 ** tier);
+    }
     if (!Number.isFinite(tier) || tier >= NAMES.length || !NAMES[tier]) return n.toExponential(1).replace("e+", "e");
-    const scaled = n / 1000 ** tier;
-    const digits = scaled >= 100 ? 0 : 1;
-    return `${scaled.toFixed(digits)} ${NAMES[tier]}`;
+    return `${text} ${NAMES[tier]}`;
+  }
+  let text = (n / 1000 ** tier).toFixed(2);
+  if (Number(text) >= 1000) {
+    tier += 1;
+    text = (n / 1000 ** tier).toFixed(2);
   }
   if (tier >= UNITS.length || !Number.isFinite(tier)) return n.toExponential(2).replace("e+", "e");
-  return (n / 1000 ** tier).toFixed(2) + UNITS[tier];
+  return text + UNITS[tier];
+}
+
+// A market unit price, with enough decimals that "each" times a lot reads the
+// same as that lot's SELL total: under $10 a lot of 100 is under $1,000 and
+// SELL shows cents, so the unit price shows 4 decimals ($0.5158, $0.0205).
+// Bigger prices make SELL short (K, M), and two decimals already agree.
+export function unitPrice(price, lot = 100) {
+  if (!(price > 0) || price * lot >= 1000) return money(price);
+  const decimals = 2 + Math.round(Math.log10(lot));
+  return "$" + price.toFixed(decimals);
 }
 
 export function money(n) {

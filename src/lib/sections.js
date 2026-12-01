@@ -2,7 +2,7 @@
 // raw materials and refiners) and TECH (every other era row). Display only;
 // no game math lives here.
 import { BUSINESSES, REFINED, SUPPLY_KEYS, blockedByGlass, eraOpen } from "./gameConfig.js";
-import { refiningOpen, shortageOn, supplyFull } from "./empire.js";
+import { refiningOpen, shortageOn, supplyFullShown } from "./empire.js";
 
 export const SECTIONS = [
   { id: "tech", label: "TECH" },
@@ -70,7 +70,7 @@ export function supplyAlerts(state, now = Date.now()) {
     if (REFINED[key]) {
       if (!refiningOpen(state) || !((supply[key] || 0) > 0)) continue;
       if (short === key) out.push({ key, kind: "shortage" });
-      else if (supplyFull(state, key)) out.push({ key, kind: "full" });
+      else if (supplyFullShown(state, key)) out.push({ key, kind: "full" });
       continue;
     }
     const maker = makerOf(key);
@@ -81,7 +81,7 @@ export function supplyAlerts(state, now = Date.now()) {
     }
     const needed = BUSINESSES.some((cfg, i) => cfg.uses?.[key] && (state?.biz?.[i]?.owned || 0) > 0);
     if (needed && !((supply[key] || 0) > 0)) out.push({ key, kind: "empty" });
-    else if (supplyFull(state, key)) out.push({ key, kind: "full" });
+    else if (supplyFullShown(state, key)) out.push({ key, kind: "full" });
   }
   return out;
 }

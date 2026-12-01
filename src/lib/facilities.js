@@ -1228,6 +1228,11 @@ function fitBench(counts, part) {
   }
   if (["drive", "media", "net", "modem"].includes(part.kind)) {
     if (!boardNow) return { reason: "Needs a board to connect to." };
+    // The Model I had no disk controller of its own: a floppy drive hung off
+    // the Expansion Interface (1978), which held the controller.
+    if (boardNow.id === "b-trs80" && part.kind === "media" && part.iface === "floppy" && !(counts["x-trsei"] > 0)) {
+      return { reason: "Needs the Radio Shed Expansion Interface: the Model I's floppy controller lives in it." };
+    }
     const misfit = portMisfit(part, boardNow);
     if (misfit) return { reason: misfit };
     for (const x of benchHas(counts, part.kind)) takeOut(x, `replaces the ${x.name}`);

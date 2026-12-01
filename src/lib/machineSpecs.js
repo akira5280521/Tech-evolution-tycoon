@@ -111,21 +111,38 @@ const SI = [
   [1e3, "k"],
 ];
 
+// Round first, then pick the unit, so a value that rounds up to 1000 moves
+// to the next unit: 999.96 kW reads "1 MW", not "1000 kW". steps run largest
+// first as [size, label]; below the smallest step, base(v) is the text.
+function ladder(v, steps, show, base) {
+  for (let i = 0; i < steps.length; i++) {
+    const [size, label] = steps[i];
+    if (v >= size) {
+      const n = show(v / size);
+      if (n >= 1000 && i > 0) return `${show(v / steps[i - 1][0])} ${steps[i - 1][1]}`;
+      return `${n} ${label}`;
+    }
+  }
+  const text = base(v);
+  if (text.n >= 1000 && steps.length) return `${show(v / steps[steps.length - 1][0])} ${steps[steps.length - 1][1]}`;
+  return text.text;
+}
+const prec = (digits) => (x) => Number(x.toPrecision(digits));
+
 function si(n, unit, digits = 3) {
   const v = Number(n) || 0;
-  for (const [f, p] of SI) if (v >= f) return `${Number((v / f).toPrecision(digits))} ${p}${unit}`;
-  return `${Number(v.toPrecision(digits))} ${unit}`;
+  const show = prec(digits);
+  return ladder(v, SI.map(([f, p]) => [f, `${p}${unit}`]), show, (x) => ({ n: show(x), text: `${show(x)} ${unit}` }));
 }
 
 export const fmtFlops = (n) => si(n, "FLOPS");
-export const fmtKw = (kw) => (kw >= 1000 ? `${Number((kw / 1000).toPrecision(3))} MW` : kw >= 1 ? `${Number(kw.toPrecision(3))} kW` : `${Math.round(kw * 1000)} W`);
+export function fmtKw(kw) {
+  const v = Number(kw) || 0;
+  return ladder(v, [[1000, "MW"], [1, "kW"]], prec(3), (x) => ({ n: Math.round(x * 1000), text: `${Math.round(x * 1000)} W` }));
+}
 export function fmtBytes(b) {
   const v = Number(b) || 0;
-  if (v >= 1e12) return `${Number((v / 1e12).toPrecision(3))} TB`;
-  if (v >= 1e9) return `${Number((v / 1e9).toPrecision(3))} GB`;
-  if (v >= 1e6) return `${Number((v / 1e6).toPrecision(3))} MB`;
-  if (v >= 1e3) return `${Number((v / 1e3).toPrecision(3))} KB`;
-  return `${Math.round(v)} B`;
+  return ladder(v, [[1e12, "TB"], [1e9, "GB"], [1e6, "MB"], [1e3, "KB"]], prec(3), (x) => ({ n: Math.round(x), text: `${Math.round(x)} B` }));
 }
 
 // Per-machine spec bars (T5 item 54), on a log scale so a 1951 Mark 1 and

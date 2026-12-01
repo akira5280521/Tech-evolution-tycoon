@@ -95,14 +95,21 @@ const UNITS = [
   [M, "MFLOPS"],
   [1e3, "KFLOPS"],
 ];
+function flopsNumber(v) {
+  return v >= 100 ? String(Math.round(v)) : v >= 10 ? v.toFixed(1).replace(/\.0$/, "") : v.toFixed(2).replace(/\.?0+$/, "");
+}
+// Round first, then pick the unit: 999.7 PFLOPS reads "1 EFLOPS", not "1000 PFLOPS".
 export function flopsLabel(n) {
   if (!(n > 0)) return "0 FLOPS";
-  for (const [size, unit] of UNITS) {
+  for (let i = 0; i < UNITS.length; i++) {
+    const [size, unit] = UNITS[i];
     if (n >= size) {
-      const v = n / size;
-      return `${v >= 100 ? Math.round(v) : v >= 10 ? v.toFixed(1).replace(/\.0$/, "") : v.toFixed(2).replace(/\.?0+$/, "")} ${unit}`;
+      const text = flopsNumber(n / size);
+      if (Number(text) >= 1000 && i > 0) return `${flopsNumber(n / UNITS[i - 1][0])} ${UNITS[i - 1][1]}`;
+      return `${text} ${unit}`;
     }
   }
+  if (Math.round(n) >= 1000) return `1 ${UNITS[UNITS.length - 1][1]}`;
   return `${Math.round(n)} FLOPS`;
 }
 

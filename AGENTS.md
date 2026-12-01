@@ -140,3 +140,7 @@ const { messages, sendMessage, isLoading } = useChat({
 - `/api/apps/**`, `/api/app-logs/**` and `/ws-user-apps/**` belong to the Base44 platform API — never define routes under them.
 - Prefer the Base44 CLI (`base44 dev`, `base44 deploy`, `base44 secrets set`) over adding npm scripts for Base44 tasks.
 - Run `npm run lint` before finishing code changes. Write JavaScript/JSX only — no `.ts`/`.tsx` files and no type annotations (the generated `src/routeTree.gen.ts` is the sole exception and is never hand-edited).
+
+## Game Rules
+
+This repo is a game, Tech Evolution Tycoon. Read [`docs/game-rules.md`](docs/game-rules.md) before changing it: parody names, old-save safety, UI limits, the pacing check, tests and art style.

@@ -6,7 +6,8 @@ with its steel guide fingers on the right, a brass plate, gold pinstripe.
 Wider than tall (about 60 x 52 in), 32-bit console palette.
 
 Writes public/rooms/servers/sprites/tab601.png (68x63), tab601-strip.png
-(24 frames, a relay lamp ticks) and public/icons/parts/tab601.png (1024x1024).
+(24 frames, a relay lamp ticks) and public/icons/parts/tab601.png (86x86, the
+sprite on the icon ground at its drawn size; the game draws icons pixelated).
 Run: python3 scripts/art/tab601.py
 """
 from PIL import Image, ImageDraw
@@ -192,9 +193,8 @@ def main():
     for i in range(24):
         strip.paste(frame(lamp=(i // 3) % 2 == 1), (i * W, 0))
     strip.save("public/rooms/servers/sprites/tab601-strip.png")
-    icon = Image.new("RGBA", (1024, 1024), (18, 17, 24, 255))
-    big = base.resize((W * 12, H * 12), Image.NEAREST)
-    icon.alpha_composite(big, ((1024 - W * 12) // 2, (1024 - H * 12) // 2 + 20))
+    icon = Image.new("RGBA", (86, 86), (18, 17, 24, 255))
+    icon.alpha_composite(base, ((86 - W) // 2, (86 - H) // 2 + 2))
     icon.save("public/icons/parts/tab601.png")
 
 

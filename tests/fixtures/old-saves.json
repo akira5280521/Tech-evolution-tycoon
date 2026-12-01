@@ -3443,7 +3443,7 @@
    "hq": []
   },
   "benchOc": true,
-  "restartSeen": false,
+  "restartSeen": true,
   "tutorial": {
    "seen": [],
    "done": true,
@@ -3528,7 +3528,7 @@
    }
   },
   "companyName": null,
-  "companyAsked": false,
+  "companyAsked": true,
   "computeRecords": [],
   "calendar": {
    "timber": null,
@@ -4196,7 +4196,7 @@
    "hq": []
   },
   "benchOc": true,
-  "restartSeen": false,
+  "restartSeen": true,
   "tutorial": {
    "seen": [],
    "done": true,
@@ -4428,7 +4428,7 @@
    }
   },
   "companyName": null,
-  "companyAsked": false,
+  "companyAsked": true,
   "computeRecords": [],
   "calendar": {
    "timber": null,
@@ -4991,7 +4991,7 @@
    "hq": []
   },
   "benchOc": true,
-  "restartSeen": false,
+  "restartSeen": true,
   "tutorial": {
    "seen": [],
    "done": false,
@@ -5031,7 +5031,7 @@
    }
   },
   "companyName": null,
-  "companyAsked": false,
+  "companyAsked": true,
   "computeRecords": [],
   "calendar": {
    "timber": null

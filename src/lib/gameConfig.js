@@ -1121,6 +1121,16 @@ export function fmt(n) {
   return text + UNITS[tier];
 }
 
+// A market unit price, with enough decimals that "each" times a lot reads the
+// same as that lot's SELL total: under $10 a lot of 100 is under $1,000 and
+// SELL shows cents, so the unit price shows 4 decimals ($0.5158, $0.0205).
+// Bigger prices make SELL short (K, M), and two decimals already agree.
+export function unitPrice(price, lot = 100) {
+  if (!(price > 0) || price * lot >= 1000) return money(price);
+  const decimals = 2 + Math.round(Math.log10(lot));
+  return "$" + price.toFixed(decimals);
+}
+
 export function money(n) {
   return "$" + fmt(n);
 }

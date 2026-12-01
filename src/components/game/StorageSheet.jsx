@@ -2,18 +2,12 @@ import { useState } from "react";
 import { commas } from "@/lib/fullNumber";
 import { useArm } from "./useArm";
 import { MARKET_LOT, STORAGE_STEP, SWAP_FEE, materialPrice, refineAmount, refiningOpen, storageCost, storageLevel, supplyCap, supplyFullShown, swapQuote } from "@/lib/empire";
-import { REFINED, REFINE_MS, REFINE_RATIO, SUPPLY_KEYS, fmt, money } from "@/lib/gameConfig";
+import { REFINED, REFINE_MS, REFINE_RATIO, SUPPLY_KEYS, fmt, money, unitPrice } from "@/lib/gameConfig";
 
 // Whole numbers up to a million read best with commas: "840 / 1,000".
 export function amount(n) {
   const v = Math.floor(n || 0);
   return v < 1e6 ? commas(v) : fmt(v);
-}
-
-// A market unit price: under $1 it shows three decimals ($0.506), so it
-// agrees with the SELL total for a lot instead of reading a rounded $0.51.
-export function unitPrice(price) {
-  return price > 0 && price < 1 ? `$${price.toFixed(3)}` : money(price);
 }
 
 // One material's bins: how full they are and the next bigger size.
@@ -101,7 +95,7 @@ function RefinePanel({ state, grade, onRefine }) {
         Refinery: {REFINE_RATIO} {spec.from} make 1 {spec.name}. Late research needs it.
       </p>
       {job ? (
-        <p data-refine-running className="font-term text-lg leading-6 text-[var(--game-accent)]">
+        <p data-refine-running className="font-term text-lg leading-6 text-[var(--game-accent)] tabular-nums">
           Refining {job.amount} {REFINED[job.id]?.short || job.id}: {left}s left
         </p>
       ) : (
@@ -134,7 +128,7 @@ function MarketPanel({ state, materialKey, shown, onSell, onSwap }) {
   return (
     <div data-market={materialKey} className="mt-2 border-2 border-[var(--game-border)] p-2">
       <p data-market-price className="font-term text-lg leading-6 text-[var(--game-fg)]">
-        Market: {unitPrice(price)} each today. Prices drift slowly.
+        Market: {unitPrice(price, MARKET_LOT)} each today. Prices drift slowly.
       </p>
       <button
         type="button"

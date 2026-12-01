@@ -107,7 +107,7 @@ test("the materials panel keeps its size when bins fill up (one fixed slot per m
   expectClean(seen);
 });
 
-test("the material sheet keeps one height when FULL comes and goes, and a price under $1 shows three decimals", async ({ page }) => {
+test("the material sheet keeps one height when FULL comes and goes, and a price under $10 shows four decimals", async ({ page }) => {
   const base = SAVES.mid;
   const biz = base.biz.map((row) => ({ ...row, manager: false, running: false }));
   const sheetAt = async (pg, sand) => {
@@ -132,5 +132,5 @@ test("the material sheet keeps one height when FULL comes and goes, and a price 
   expect(high.sheet).toBe(low.sheet);
   const m = low.price.match(/Market: \$([\d.]+[A-Za-z]*) each/);
   expect(m, low.price).toBeTruthy();
-  if (Number(m[1]) < 1) expect(m[1]).toMatch(/^0\.\d{3}$/);
+  if (Number(m[1]) < 10) expect(m[1]).toMatch(/^\d\.\d{4}$/);
 });

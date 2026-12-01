@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { resetFullShown } from "@/lib/empire";
+import { resetShortHold } from "@/lib/shortHold";
 import { toast } from "sonner";
 import { applyBriefing } from "@/lib/briefing";
 import {
@@ -97,6 +99,15 @@ const RENDER_MS = 250;
 // number about once a second. Payouts and finished projects still paint immediately.
 const DISPLAY_MS = 1000;
 // 24 hours / 720 = 2 minute slices at the cap; shorter absences slice finer.
+
+
+// The FULL badge and the short-of warning remember what they showed, so they
+// don't blink. A new run, a loaded save or a challenge starts that memory over,
+// or a row could show the last run's warning for a few seconds.
+function resetDisplayHolds() {
+  resetFullShown();
+  resetShortHold();
+}
 
 function num(n, fallback = 0) {
   return typeof n === "number" && Number.isFinite(n) && n >= 0 ? n : fallback;
@@ -560,6 +571,7 @@ export function useGame() {
 
   useEffect(() => {
     const { state } = loadSave();
+    resetDisplayHolds();
     stateRef.current = state;
     setBuyModeState(normalizeBuyMode(state.buyMode));
     restoredRef.current = true;
@@ -1068,6 +1080,7 @@ export function useGame() {
     next.runStartedAt = startedAt;
     next.challenge = { id, startedAt, earnings: 0, goal: scaledChallengeGoal(spec, next) };
     next.dilemma = null;
+    resetDisplayHolds();
     stateRef.current = next;
     saveNow();
     bump();
@@ -1272,6 +1285,7 @@ export function useGame() {
     const applied = applyPrestige(s, now);
     if (!applied) return;
     const { next, firstTime } = applied;
+    resetDisplayHolds();
     stateRef.current = next;
     saveNow();
     bump();
@@ -1292,6 +1306,7 @@ export function useGame() {
     if (!window.confirm(`Fork the timeline?\n\nThis spends ${bill} investors and starts your run over (cash, businesses, managers, upgrades and facility parts).\nYou get: income x${singularityMult((s.singularities || 0) + 1).toFixed(1)} forever (now x${singularityMult(s.singularities || 0).toFixed(1)}) and another research slot.\nYou keep: your other investors, research, tokens and badges.`)) return;
     const applied = applyFork(s, Date.now());
     if (!applied) return;
+    resetDisplayHolds();
     stateRef.current = applied.next;
     saveNow();
     bump();
@@ -1302,6 +1317,7 @@ export function useGame() {
     clearSaveData();
     const next = freshState();
     applyBriefing(next);
+    resetDisplayHolds();
     stateRef.current = next;
     bump();
   }, [bump]);
@@ -1321,6 +1337,7 @@ export function useGame() {
       if (!data || typeof data !== "object") return false;
       writeSaveData(data, { backup: "force" });
       const { state } = loadSave();
+      resetDisplayHolds();
       stateRef.current = state;
       saveNow();
       bump();

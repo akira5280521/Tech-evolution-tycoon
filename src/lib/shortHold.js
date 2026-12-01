@@ -33,7 +33,9 @@ export function heldShort(id, shortNow, fed, cycleMs, now = Date.now()) {
     // While the warning is up, keep every material it has named, so its
     // "Needs ..." buttons don't come and go one at a time.
     h.list = h.shown && h.list.length ? [...new Set([...h.list, ...shortNow])] : shortNow;
-    h.fed = h.shown ? Math.min(h.fed, fed) : fed;
+    // The percentage follows the live supply while short, so it climbs as a
+    // shortage eases; a moment fully fed (not short) leaves the last value.
+    h.fed = fed;
   }
   if (!h.shown && !isShort) h.list = [];
   return h.shown ? { list: h.list, fed: h.fed } : { list: [], fed };

@@ -816,7 +816,7 @@ function media(id, name, year, research, iface, bonus, spec) {
 }
 export const BENCH_MEDIA = [
   media("r-8inch", "Inland 8-inch floppy drive", 1971, "store-floppy", "floppy", 0.015, "1971: about 80 KB on a floppy disk eight inches across."),
-  media("r-sa400", "Shoegart SA-400", 1976, "med-sa400", "floppy", 0.018, "1976: the first 5.25-inch floppy drive, from a maker long gone."),
+  media("r-sa400", "Shoegart SA-400", 1976, "med-sa400", "floppy", 0.018, "1976: the first 5.25-inch floppy drive, from a maker long gone. The Model I ran it from its Expansion Interface."),
   media("r-disk2", "Orchard Disk II", 1978, "med-disk2", "floppy", 0.02, "1978: a 5.25-inch floppy drive, 140 KB a disk."),
   media("r-360k", "5.25-inch 360 KB drive", 1982, "med-360k", "floppy", 0.02, "1982: double-sided disks for the Inland PC."),
   media("r-144", "3.5-inch 1.44 MB drive", 1987, "med-144", "floppy", 0.025, "1987: a disk in a hard shell with a metal shutter."),
@@ -955,7 +955,7 @@ export const BENCH_ADDINS = [
   addin("x-hd60", "El Perro HD60 Pro", 2015, "add-hd60", "pcie", 0.008, "capture", "2015: records and streams a console's 1080p picture."),
   addin("x-4k60", "El Perro 4K60 Pro", 2018, "add-4k60", "pcie", 0.01, "capture", "2018: captures 4K at 60 frames a second."),
   addin("x-88sio", "Mighty Systems 88-SIO", 1975, "add-88sio", "s100", 0.006, "serial", "1975: an S-100 serial port, so the Altair could talk to a terminal."),
-  addin("x-trsei", "Radio Shed Expansion Interface", 1978, "add-trsei", "trs80", 0.012, "expand", "1978: up to 32 KB more, a floppy controller and a printer port for the Model I."),
+  addin("x-trsei", "Radio Shed Expansion Interface", 1978, "add-trsei", "trs80", 0.012, "expand", "1978: up to 32 KB more, a floppy controller and a printer port for the Model I. A Model I needs one before it can take a floppy drive."),
   Object.assign(addin("x-langcard", "Orchard Language Card", 1979, "add-langcard", "apple", 0.01, "mem", "1979: 16 KB in slot 0, taking the Orchard II to 64 KB, sold with Pascal."), { researchTab: "memory" }),
   addin("x-softcard", "Microsquish Z-80 SoftCard", 1980, "add-softcard", "apple", 0.012, "cpu", "1980: a Z80 on a card so the Orchard II ran CP/M; Microsquish's best seller that year."),
   addin("x-sixpak", "Aster Research SixPakPlus", 1983, "add-sixpak", "isa8", 0.012, "multi", "1983: memory to 384 KB, a clock, serial, printer and game ports on one card."),

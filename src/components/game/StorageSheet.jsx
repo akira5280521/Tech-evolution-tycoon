@@ -55,7 +55,7 @@ export default function StorageSheet({ state, materialKey, onUpgrade, onRefine, 
           goes and nothing below it jumps. */}
       <div data-storage-blurb className="mt-2 grid break-words font-term text-lg leading-6 text-[var(--game-muted)]">
         <p aria-hidden={!full} className={`col-start-1 row-start-1 ${full ? "" : "invisible"}`}>
-          {"The bins are full: new output is lost until rows use some. What's stored is never thrown away."}
+          {"The bins are full: output past the cap is lost until rows use some. What's stored is never thrown away."}
         </p>
         <p aria-hidden={full} className={`col-start-1 row-start-1 ${full ? "invisible" : ""}`}>
           {"New output past the cap is lost. Bigger bins keep more for the rows that need it, and stay through prestige."}

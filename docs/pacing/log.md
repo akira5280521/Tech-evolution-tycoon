@@ -56,3 +56,12 @@ Times are America/Chicago (CT).
   - Active: first prestige 6h 7m (was 22h 39m in the T4/T5 runs; 6h 28m on Nov 24 before the set-up bar); Mainframes 47m; Quantum 3d 4h; fork still not reached in 21 days.
   - Casual: first prestige 1d 11h (was 2d 13h); Quantum 8d 18h; fork not reached.
 - Those are in line with the Option B expectations above (Quantum about 3d 1h nonstop, 7d 7h casual) plus the T4/T5 content. No retune.
+
+## 2026-12-01, CT — casual pace kept
+
+- Andrew decided on Dec 1, 2026 to keep the current casual pace: about **10d 22h to Quantum Servers** for the casual profile (45-minute sessions, 8 hours away). It was 8d 18h in the Nov 26 T5 run (`t5-final-2026-11-26.md`); the content added since then made it slower, and that is now the intended pace. No retune.
+- Rerun on `fix/dec1-batch` (from main 7ebcfd4, 0.0.32; sim wall time 350s), saved as `docs/pacing/casual-kept-2026-12-01.md`:
+  - Nonstop: first prestige 6h 5m, Quantum 3d 4h (unchanged), first fork 6d 10h.
+  - Casual: first prestige 1d 11h, Quantum 10d 22h, fork not reached in the 21-day cap.
+- The Dec 1 fixes in that branch (notifications, the Model I floppy needing the Expansion Interface, FULL shown at 99% / cleared below 98%, number rollover, market decimals) don't touch the pace: the sim still uses the real storage cap (`supplyFull`), not the display buffer.
+- Treat 3d 4h nonstop and 10d 22h casual as the baseline for later pacing checks.

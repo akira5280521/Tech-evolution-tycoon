@@ -59,7 +59,7 @@ Times are America/Chicago (CT).
 
 ## 2026-12-01, CT — casual pace kept
 
-- Andrew decided on Dec 1, 2026 to keep the current casual pace: about **10d 22h to Quantum Servers** for the casual profile (45-minute sessions, 8 hours away). It was 8d 18h in the Nov 26 T5 run (`t5-final-2026-11-26.md`); the content added since then made it slower, and that is now the intended pace. No retune.
+- Andrew decided on Dec 1, 2026 to keep the current casual pace: about **10d 22h to Quantum Servers** for the casual profile (45-minute sessions, 8 hours away). It was 8d 18h in the Nov 26 T5 run (`t5-final-2026-11-26.md`); changes merged since then moved it to 10d 22h, and that is now the intended pace. No retune.
 - Rerun on `fix/dec1-batch` (from main 7ebcfd4, 0.0.32; sim wall time 350s), saved as `docs/pacing/casual-kept-2026-12-01.md`:
   - Nonstop: first prestige 6h 5m, Quantum 3d 4h (unchanged), first fork 6d 10h.
   - Casual: first prestige 1d 11h, Quantum 10d 22h, fork not reached in the 21-day cap.

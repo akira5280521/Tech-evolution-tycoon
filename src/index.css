@@ -326,7 +326,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .news-ticker-track { animation: none; }
+  .news-ticker-track { animation: none; display: none; }
   .cycle-fill,
   .cycle-shimmer { animation: none; }
 }

@@ -10,6 +10,12 @@ export function amount(n) {
   return v < 1e6 ? commas(v) : fmt(v);
 }
 
+// A market unit price: under $1 it shows three decimals ($0.506), so it
+// agrees with the SELL total for a lot instead of reading a rounded $0.51.
+export function unitPrice(price) {
+  return price > 0 && price < 1 ? `$${price.toFixed(3)}` : money(price);
+}
+
 // One material's bins: how full they are and the next bigger size.
 // The refined grade made from a raw material, if any.
 function refinedOf(key) {
@@ -126,8 +132,8 @@ function MarketPanel({ state, materialKey, shown, onSell, onSwap }) {
   const name = (k) => REFINED[k]?.short || k;
   return (
     <div data-market={materialKey} className="mt-2 border-2 border-[var(--game-border)] p-2">
-      <p className="font-term text-lg leading-6 text-[var(--game-fg)]">
-        Market: {money(price)} each today. Prices drift slowly.
+      <p data-market-price className="font-term text-lg leading-6 text-[var(--game-fg)]">
+        Market: {unitPrice(price)} each today. Prices drift slowly.
       </p>
       <button
         type="button"

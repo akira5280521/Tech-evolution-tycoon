@@ -106,3 +106,31 @@ test("the materials panel keeps its size when bins fill up (one fixed slot per m
   expect([b.w, b.h]).toEqual([a.w, a.h]);
   expectClean(seen);
 });
+
+test("the material sheet keeps one height when FULL comes and goes, and a price under $1 shows three decimals", async ({ page }) => {
+  const base = SAVES.mid;
+  const biz = base.biz.map((row) => ({ ...row, manager: false, running: false }));
+  const sheetAt = async (pg, sand) => {
+    const seen = await open(pg, "/", { ...base, biz, lastSeen: Date.now(), supply: { ...(base.supply || {}), sand } });
+    await tipsOff(pg);
+    await pg.locator("[data-material='sand']").click();
+    const sheet = pg.locator("[data-storage-sheet='sand']");
+    await expect(sheet).toBeVisible();
+    const blurb = await sheet.locator("[data-storage-blurb]").boundingBox();
+    const box = await sheet.boundingBox();
+    const full = await sheet.locator("[data-full]").count();
+    const price = await sheet.locator("[data-market-price]").textContent();
+    expectClean(seen);
+    return { blurb: Math.round(blurb.height), sheet: Math.round(box.height), full, price };
+  };
+  const low = await sheetAt(page, 0);
+  const page2 = await page.context().newPage();
+  const high = await sheetAt(page2, 1e15);
+  expect(low.full).toBe(0);
+  expect(high.full).toBe(1);
+  expect(high.blurb).toBe(low.blurb);
+  expect(high.sheet).toBe(low.sheet);
+  const m = low.price.match(/Market: \$([\d.]+[A-Za-z]*) each/);
+  expect(m, low.price).toBeTruthy();
+  if (Number(m[1]) < 1) expect(m[1]).toMatch(/^0\.\d{3}$/);
+});

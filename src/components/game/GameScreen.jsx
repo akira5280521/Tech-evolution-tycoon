@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { fullNumber } from "@/lib/fullNumber";
 import { Loader2 } from "lucide-react";
 import { BUSINESSES, ERA_GATE, REFINED, SUPPLY_KEYS, blockedByGlass, eraOpen, frontierEra, isManaged, money, pluralName } from "@/lib/gameConfig";
-import { activeChallengeGoal, incomePerSecond, refiningOpen, shortageOn, supplyCap, supplyFull } from "@/lib/empire";
+import { activeChallengeGoal, incomePerSecond, refiningOpen, shortageOn, supplyCap, supplyFullShown } from "@/lib/empire";
 import StorageSheet, { amount } from "./StorageSheet";
 import { PREFS_EVENT, readPrefs, writePrefs } from "@/lib/gamePrefs";
 import { SECTIONS, makerOf, rowSection, sectionOfId, sectionOfTarget, shownSection, supplyAlerts, pendingRowId, focusRowLater } from "@/lib/sections";
@@ -233,7 +233,7 @@ export default function GameScreen() {
               </span>
               <span data-supply-grid className="mt-1 grid grid-cols-3 gap-1">
               {SUPPLY_KEYS.filter((key) => supplyShown(state, key)).map((key) => {
-                const full = supplyFull(state, key);
+                const full = supplyFullShown(state, key);
                 const short = shortageOn(state, Date.now()) === key;
                 return (
                   <button

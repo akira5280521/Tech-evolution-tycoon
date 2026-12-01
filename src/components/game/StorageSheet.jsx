@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { commas } from "@/lib/fullNumber";
 import { useArm } from "./useArm";
-import { MARKET_LOT, STORAGE_STEP, SWAP_FEE, materialPrice, refineAmount, refiningOpen, storageCost, storageLevel, supplyCap, swapQuote } from "@/lib/empire";
+import { MARKET_LOT, STORAGE_STEP, SWAP_FEE, materialPrice, refineAmount, refiningOpen, storageCost, storageLevel, supplyCap, supplyFullShown, swapQuote } from "@/lib/empire";
 import { REFINED, REFINE_MS, REFINE_RATIO, SUPPLY_KEYS, fmt, money } from "@/lib/gameConfig";
 
 // Whole numbers up to a million read best with commas: "840 / 1,000".
@@ -20,7 +20,7 @@ function refinedOf(key) {
 export default function StorageSheet({ state, materialKey, onUpgrade, onRefine, onSell, onSwap, shown = SUPPLY_KEYS, onClose }) {
   const have = state.supply?.[materialKey] || 0;
   const cap = supplyCap(state, materialKey);
-  const full = have >= cap;
+  const full = supplyFullShown(state, materialKey);
   const level = storageLevel(state, materialKey);
   const cost = storageCost(state, materialKey);
   const nextCap = supplyCap(state, materialKey, level + 1);
@@ -44,11 +44,17 @@ export default function StorageSheet({ state, materialKey, onUpgrade, onRefine, 
       <div className="mt-1 h-3 border-2 border-[var(--game-border)] bg-black">
         <div className={`h-full ${full ? "bg-[var(--game-danger)]" : "bg-[var(--game-accent)]"}`} style={{ width: `${pct}%` }} />
       </div>
-      <p className="mt-2 break-words font-term text-lg leading-6 text-[var(--game-muted)]">
-        {full
-          ? "The bins are full: new output is lost until rows use some. What's stored is never thrown away."
-          : "New output past the cap is lost. Bigger bins keep more for the rows that need it, and stay through prestige."}
-      </p>
+      {/* Both blurbs sit in one grid cell and the hidden one keeps its room,
+          so the sheet keeps the height of the longer one when FULL comes and
+          goes and nothing below it jumps. */}
+      <div data-storage-blurb className="mt-2 grid break-words font-term text-lg leading-6 text-[var(--game-muted)]">
+        <p aria-hidden={!full} className={`col-start-1 row-start-1 ${full ? "" : "invisible"}`}>
+          {"The bins are full: new output is lost until rows use some. What's stored is never thrown away."}
+        </p>
+        <p aria-hidden={full} className={`col-start-1 row-start-1 ${full ? "invisible" : ""}`}>
+          {"New output past the cap is lost. Bigger bins keep more for the rows that need it, and stay through prestige."}
+        </p>
+      </div>
       {refiningOpen(state) && refinedOf(materialKey) && <RefinePanel state={state} grade={refinedOf(materialKey)} onRefine={onRefine} />}
       <MarketPanel state={state} materialKey={materialKey} shown={shown} onSell={onSell} onSwap={onSwap} />
       </div>

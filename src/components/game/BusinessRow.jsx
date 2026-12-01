@@ -16,7 +16,7 @@ import {
   nextMilestone,
 } from "@/lib/gameConfig";
 import { ANNIVERSARY_MULT, anniversaryMult } from "@/lib/anniversaries";
-import { effectiveCycleMs, empireFactors, makesOf, managerPrice, recallMult, runYield, supplyCap, supplyFactor, supplyFull, upgradesOf } from "@/lib/empire";
+import { effectiveCycleMs, empireFactors, makesOf, managerPrice, recallMult, runYield, supplyCap, supplyFactor, supplyFullShown, upgradesOf } from "@/lib/empire";
 import { amount } from "./StorageSheet";
 import { generationAt, generationPayMult } from "@/lib/generations";
 import IconTile from "./IconTile";
@@ -245,7 +245,7 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
           // bigger yield, or the manager switch never changes the card's height.
           <div data-supply-bins className="font-term text-base leading-5 text-[var(--game-muted)] tabular-nums">
             {Object.keys(cfg.makes).map((key) => {
-              const full = supplyFull(state, key);
+              const full = supplyFullShown(state, key);
               const made = (runYield(state, cfg, st.owned) || {})[key] || 0;
               return (
                 <Fragment key={key}>

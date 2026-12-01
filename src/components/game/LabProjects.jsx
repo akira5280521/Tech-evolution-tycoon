@@ -77,7 +77,7 @@ export default function LabProjects({ state, onRun, bare = false }) {
             {st && (
               <p
                 data-lab-status
-                className={`mt-2 font-pixel text-[0.55rem] leading-5 ${
+                className={`mt-2 font-pixel text-[0.55rem] leading-5 tabular-nums ${
                   st.tone === "good" ? "text-[var(--game-success)]" : st.tone === "wait" ? "text-[var(--game-accent)]" : "text-[var(--game-muted)]"
                 }`}
               >

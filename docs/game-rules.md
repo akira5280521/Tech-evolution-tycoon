@@ -29,6 +29,10 @@ of `AGENTS.md`. When a change would break one, stop and ask the owner.
 - The bottom bar stays at 6 buttons. No new top-bar buttons.
 - Anything unfinished is greyed out and labelled "Coming soon".
 - Taps stay smooth: animate with `el.animate`, not a state change per tap.
+- Nothing jumps while the game runs: lines that come and go keep their room,
+  ticking numbers use tabular figures, and indicators that would blink each
+  cycle (FULL, short of) follow a held level. `tests/e2e/layout-jumps.spec.js`
+  checks the main screens.
 
 ## Saves
 
@@ -38,6 +42,8 @@ of `AGENTS.md`. When a change would break one, stop and ask the owner.
   in `src/lib/empire.js` only if it should survive prestige.
 - Never rename part, era or research ids: they are save keys. Change display
   names only.
+- Each shipped version adds real saves from its own build to
+  `tests/fixtures/old-saves.json`.
 
 ## Balance
 
@@ -60,7 +66,8 @@ of `AGENTS.md`. When a change would break one, stop and ask the owner.
 - 32-bit console pixel art in the spirit of Final Fantasy and Symphony of the
   Night: hand-placed pixels, hue-shifted ramps, dark tinted outlines, one
   top-left light. Style only: never copy or trace sprites from any game.
-- No real logos or wordmarks; the real object's period look.
+- No real logos, wordmarks or emblems; the real object's period look and
+  true proportions. Sprites drawn from a real product name the exact model.
 - Save at the drawn size, never enlarged (`save_small` in
   `scripts/art/shrink_icons.py`). New icons on a 32 x 32 grid. Details in
   `docs/art/pc-build-sprites.md`.

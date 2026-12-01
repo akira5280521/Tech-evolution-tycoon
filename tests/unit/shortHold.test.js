@@ -52,3 +52,12 @@ test("while shown, the list keeps every material it has named", () => {
   heldShort("radios", ["glass", "filament"], 0, 3000, 0);
   assert.deepEqual(heldShort("radios", ["filament"], 0, 3000, 250).list, ["glass", "filament"]);
 });
+
+test("while shown, the percentage climbs as a shortage eases", () => {
+  resetShortHold();
+  heldShort("relay", ["copper"], 0, 2600, 0);
+  assert.equal(heldShort("relay", ["copper"], 0.2, 2600, 250).fed, 0.2);
+  assert.equal(heldShort("relay", ["copper"], 0.6, 2600, 500).fed, 0.6);
+  // A moment fully fed keeps the last short value, not 100%.
+  assert.equal(heldShort("relay", [], 1, 2600, 750).fed, 0.6);
+});

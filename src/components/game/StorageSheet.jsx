@@ -42,7 +42,8 @@ export default function StorageSheet({ state, materialKey, onUpgrade, onRefine, 
       <div className="hint-sheet-body">
       <div className="flex items-baseline gap-2">
         <h2 className="font-pixel text-[0.6rem] uppercase text-[var(--game-accent)]">{REFINED[materialKey]?.short || materialKey} storage</h2>
-        {full && <span data-full className="border-2 border-[var(--game-danger)] px-1 font-pixel text-[0.45rem] text-[var(--game-danger)]">FULL</span>}
+        {/* Always laid out, hidden when not FULL, so the heading keeps its height. */}
+        <span data-full={full ? "" : undefined} aria-hidden={!full} className={`border-2 border-[var(--game-danger)] px-1 font-pixel text-[0.45rem] text-[var(--game-danger)] ${full ? "" : "invisible"}`}>FULL</span>
       </div>
       <p data-storage-count className="mt-1 font-term text-xl leading-6 text-[var(--game-fg)]">
         {amount(have)} / {amount(cap)}

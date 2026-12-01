@@ -3,8 +3,9 @@
 Icons for the 30 research tech tree nodes (layer 2, still in review; not used
 in the game yet). Numbers match the node list.
 
-- `public/icons/tech/NN-name.png`: game style, drawn at 128x128 and scaled
-  to 1024 with nearest-neighbour, like the era icons.
+- `public/icons/tech/NN-name.png`: game style, drawn at 128x128 and saved at
+  that size (the game draws icons pixelated; `scripts/art/shrink_icons.py`
+  makes any exact enlargement smaller still).
 - `public/icons/tech/placeholder/NN-name.svg`: the first 32x32 drafts, kept
   as placeholders.
 

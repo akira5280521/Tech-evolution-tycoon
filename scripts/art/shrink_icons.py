@@ -37,6 +37,19 @@ def native_size(im):
     return None
 
 
+def save_small(im, path, **kw):
+    """Save pixel art at the smallest size it is an exact enlargement of.
+
+    Art scripts call this instead of saving an enlarged copy: the game draws
+    icons and sprites with image-rendering: pixelated, so the small file looks
+    the same at a fraction of the memory.
+    """
+    small = native_size(im.convert("RGBA")) if im.mode != "RGBA" else native_size(im)
+    out = small.convert(im.mode) if small is not None else im
+    out.save(path, "PNG", **kw)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folders", nargs="*", default=["public/icons"])

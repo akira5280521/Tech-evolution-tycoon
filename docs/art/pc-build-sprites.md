@@ -11,9 +11,15 @@ plus the desk scene, item 18). Designs are in [`docs/ideas.md`](../ideas.md).
 - **Real look for the period.** Shapes, colors, connectors and sizes match
   what the real part looked like in its year, so the picture teaches the
   history.
-- **One style.** Same as the era icons in `public/icons/`: chunky pixel art
-  on a 128 x 128 grid, scaled up 8x with nearest-neighbour to 1024 x 1024,
-  dark outline, background `#0D0E20` for icons.
+- **One style.** 32-bit console pixel art (Final Fantasy, Symphony of the
+  Night): hand-placed pixels, hue-shifted colour ramps, a dark tinted outline,
+  one top-left light. New icons are drawn on a 32 x 32 grid (older ones are
+  16 x 16), background `#0D0E20`.
+- **Saved at the drawn size, never enlarged.** The game draws icons and
+  sprites with `image-rendering: pixelated`, so a 32 x 32 file looks as sharp
+  as a 1024 x 1024 one and uses a thousandth of the memory. Art scripts save
+  through `save_small` in `scripts/art/shrink_icons.py`; a content test fails
+  on any icon over 128 px.
 - **Layers have no background** (transparent PNG) and share one grid, so
   they stack into the PC picture without moving.
 - **Recolor, don't redraw.** Colorways (board colors, heat spreaders, LED

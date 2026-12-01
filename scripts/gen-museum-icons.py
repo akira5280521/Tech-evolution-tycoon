@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """32-bit FF/SotN-style museum/bench part icons.
 
-Draw at 128x128 (chunky pixels, dark outline, flat straight-on), then scale
-8x nearest-neighbour to 1024x1024 RGB on the game's dark #0D0E20 ground.
+Draw at 128x128 (chunky pixels, dark outline, flat straight-on) on the game's
+dark #0D0E20 ground, and save at the drawn size (or smaller where the drawing
+is an exact enlargement): the game draws icons pixelated, so no enlarged copy.
 No real brand marks. Layouts follow the part's era: AT vs ATX slot/socket
 arrangements, PSU fan grilles and cables, drives by form, expansion cards
 with a back bracket.
@@ -14,6 +15,9 @@ import sys
 from pathlib import Path
 
 from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "art"))
+from shrink_icons import save_small  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 META = json.loads((Path(__file__).parent / "bench-meta.json").read_text())
@@ -122,7 +126,7 @@ class C:
 
     def save(self, path: Path):
         path.parent.mkdir(parents=True, exist_ok=True)
-        self.im.resize((self.n * 8, self.n * 8), Image.Resampling.NEAREST).save(path, "PNG")
+        save_small(self.im, path)
         return self.im
 
 

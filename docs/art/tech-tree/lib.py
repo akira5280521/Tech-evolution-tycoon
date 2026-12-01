@@ -55,4 +55,4 @@ def glow(d,cx,cy,r,c):
     for i in range(4,0,-1):
         rr=r*i/4; d.ellipse((cx-rr,cy-rr,cx+rr,cy+rr),fill=mix(BG,c,0.18*(5-i)))
 def save(im,name,out="."):
-    outline(im); im.resize((1024,1024),Image.NEAREST).save(f"{out}/{name}.png",optimize=True)
+    outline(im); im.save(f"{out}/{name}.png",optimize=True)  # drawn size: the game draws icons pixelated

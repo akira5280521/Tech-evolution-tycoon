@@ -16,6 +16,7 @@ import {
   nextMilestone,
 } from "@/lib/gameConfig";
 import { ANNIVERSARY_MULT, anniversaryMult } from "@/lib/anniversaries";
+import { heldShort } from "@/lib/shortHold";
 import { effectiveCycleMs, empireFactors, makesOf, managerPrice, recallMult, runYield, supplyCap, supplyFactor, supplyFullShown, upgradesOf } from "@/lib/empire";
 import { amount } from "./StorageSheet";
 import { generationAt, generationPayMult } from "@/lib/generations";
@@ -138,9 +139,11 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
   const party = anniversaryMult(cfg.id, Date.now()) > 1;
   const perCycle = cfg.revenue * generationPayMult(cfg.id, st.owned, state?.techDone) * rev * st.owned * mult * empireFactors(state, Date.now()).total * fed * (party ? ANNIVERSARY_MULT : 1) * (recalled ? 0.5 : 1);
   // The materials this row is short of right now, for the warning line.
-  const shortOf = st.owned > 0 && fed < 1 && cfg.uses
+  const shortLive = st.owned > 0 && fed < 1 && cfg.uses
     ? Object.entries(cfg.uses).filter(([key, need]) => (state.supply?.[key] || 0) < need * st.owned).map(([key]) => key)
     : [];
+  // Held a little past each delivery so the warning doesn't blink every cycle.
+  const { list: shortOf, fed: shortFed } = heldShort(cfg.id, shortLive, fed, cycle);
   const commissioning = (st.commissionUntil || 0) > Date.now();
   const hireNeed = managerNeed(index);
   const hireLocked = st.owned < hireNeed;
@@ -274,7 +277,7 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
         )}
         {shortOf.length > 0 && (
           <p data-short className="font-term text-base leading-5 text-[var(--game-danger)]">
-            {fed <= 0 ? `Out of ${shortOf.join(" and ")}: making nothing` : `Short of ${shortOf.join(" and ")}: running at ${Math.round(fed * 100)}%`}
+            {shortFed <= 0 ? `Out of ${shortOf.join(" and ")}: making nothing` : `Short of ${shortOf.join(" and ")}: running at ${Math.round(shortFed * 100)}%`}
           </p>
         )}
         {onNeed && shortOf.length > 0 && (
@@ -292,7 +295,10 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
             ))}
           </div>
         )}
-        <div className="flex flex-wrap justify-between gap-x-3 font-term text-base leading-5 text-[var(--game-muted)]">
+        {/* Always two lines on a phone: the pay figure changes width as it
+            ticks (or drops to $0 while short), and side by side the milestone
+            text would hop between one line and two. */}
+        <div data-row-stats className="flex flex-col font-term text-base leading-5 text-[var(--game-muted)] tabular-nums sm:flex-row sm:flex-wrap sm:justify-between sm:gap-x-3">
           <span>
             {money(perCycle)} / {cycleSeconds}s cycle
           </span>
@@ -329,8 +335,12 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
         >
           <span className="font-pixel text-sm uppercase leading-5">Buy ×{count}</span>
           <span data-exact={fullMoney(cost)} className="mt-1 block font-term text-lg leading-5">{money(cost)}</span>
-          {!canBuy && Number.isFinite(cost) && (
-            <span data-need className="block font-term text-sm leading-4">need {money(cost - cash)} more</span>
+          {/* The "need more" line keeps its room when affordable, so the
+              button (and the row) keeps one height as cash comes and goes. */}
+          {Number.isFinite(cost) && (
+            <span data-need={canBuy ? undefined : ""} aria-hidden={canBuy} className={`block truncate whitespace-nowrap font-term text-sm leading-4 ${canBuy ? "invisible" : ""}`}>
+              {canBuy ? "\u00a0" : `${money(cost - cash)} to go`}
+            </span>
           )}
         </button>
 
@@ -371,8 +381,11 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
             <span className="block break-words text-sm leading-4">
               {hireLocked ? `Own ${hireNeed} to unlock · you have ${st.owned}` : hireCostLine}
             </span>
-            {!hireLocked && !affordable && (
-              <span data-hire-need className="block break-words font-term text-sm leading-4">need {money(hirePrice - cash)} more cash</span>
+            {/* Room kept for "need more cash" while it is affordable too. */}
+            {!hireLocked && (
+              <span data-hire-need={affordable ? undefined : ""} aria-hidden={affordable} className={`block truncate whitespace-nowrap font-term text-sm leading-4 ${affordable ? "invisible" : ""}`}>
+                {affordable ? "\u00a0" : `${money(hirePrice - cash)} to go`}
+              </span>
             )}
           </button>
         )}

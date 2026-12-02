@@ -28,6 +28,9 @@ jobs:
       - run: npm ci
       - name: Lint
         run: npm run lint
+      # The icon-size tests (shrinkIcons.test.js) run Python with Pillow.
+      - name: Install Pillow for the icon tests
+        run: python3 -m pip install --user pillow
       - name: Logic tests
         run: npm test
       - name: Build the Android web bundle

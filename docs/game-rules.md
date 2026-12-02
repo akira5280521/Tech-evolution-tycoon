@@ -72,6 +72,18 @@ of `AGENTS.md`. When a change would break one, stop and ask the owner.
   `scripts/art/shrink_icons.py`). New icons on a 32 x 32 grid. Details in
   `docs/art/pc-build-sprites.md`.
 
+### Dec 1, 2026 — icon resize
+
+- Never use an RGBA `ImageChops.difference().getbbox()` as a pixel-exact
+  check: it only sees alpha, so opaque icons always pass. Compare the full
+  RGBA bytes (`native_size()` in `scripts/art/shrink_icons.py`).
+- Keep icons at their native drawn size. Most are 128×128; `c-286` is 64×64;
+  ten files that are not an exact enlargement stay 1024×1024. Never
+  batch-shrink below native.
+- After any batch resize, spot-check icons at phone size against the
+  originals, and keep the `filament.png` 128 canary in
+  `tests/unit/shrinkIcons.test.js`.
+
 ## Release notes
 
 - Plain player-facing lines in `docs/releases/v0.0.N.md`. The Play Console

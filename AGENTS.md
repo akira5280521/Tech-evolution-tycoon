@@ -144,3 +144,7 @@ const { messages, sendMessage, isLoading } = useChat({
 ## Game Rules
 
 This repo is a game, Tech Evolution Tycoon. Read [`docs/game-rules.md`](docs/game-rules.md) before changing it: parody names, old-save safety, UI limits, the pacing check, tests and art style.
+
+### Dec 1, 2026 — icon resize
+
+Never use an RGBA `ImageChops.difference().getbbox()` as a pixel-exact check: it only sees alpha, so opaque icons always pass. Compare the full RGBA bytes. Keep icons at their native drawn size (most are 128, `c-286` is 64, and the 10 non-exact ones stay 1024). Never batch-shrink below native. After any batch resize, spot-check icons at phone size against the originals, and keep the `filament.png` 128 canary test.

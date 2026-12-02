@@ -16,10 +16,12 @@ plus the desk scene, item 18). Designs are in [`docs/ideas.md`](../ideas.md).
   one top-left light. New icons are drawn on a 32 x 32 grid (older ones are
   16 x 16), background `#0D0E20`.
 - **Saved at the drawn size, never enlarged.** The game draws icons and
-  sprites with `image-rendering: pixelated`, so a 32 x 32 file looks as sharp
-  as a 1024 x 1024 one and uses a thousandth of the memory. Art scripts save
-  through `save_small` in `scripts/art/shrink_icons.py`; a content test fails
-  on any icon over 128 px.
+  sprites with `image-rendering: pixelated`, so a small file looks as sharp
+  as a 1024 x 1024 one and uses far less memory. Art scripts save through
+  `save_small` in `scripts/art/shrink_icons.py`. Keep icons at native size
+  (most are 128×128; see the Dec 1, 2026 lesson in `docs/game-rules.md`).
+  Never use an RGBA `ImageChops.difference().getbbox()` as a pixel-exact
+  check, and never batch-shrink below native.
 - **Layers have no background** (transparent PNG) and share one grid, so
   they stack into the PC picture without moving.
 - **Recolor, don't redraw.** Colorways (board colors, heat spreaders, LED

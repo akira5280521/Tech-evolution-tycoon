@@ -2,9 +2,7 @@
 // the game shows is in public/.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { existsSync, readFileSync } from "node:fs";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
 import { RESEARCH, researchCost } from "../../src/lib/research.js";
 import { FACILITIES, PARTS } from "../../src/lib/facilities.js";
@@ -107,22 +105,7 @@ test("Android version matches the web version", () => {
   assert.ok(gradle.includes(`versionCode ${code}`), "build.gradle versionCode");
 });
 
-test("icons are saved at the size they were drawn (small), not enlarged", () => {
-  // A phone unpacks every picture at full size: a 1024x1024 icon is 4 MB in
-  // memory however small it's shown. The game draws /icons/ pixelated, so a
-  // small file looks the same. Run: python3 scripts/art/shrink_icons.py
-  const big = [];
-  const walk = (dir) => {
-    for (const e of readdirSync(dir, { withFileTypes: true })) {
-      const p = join(dir, e.name);
-      if (e.isDirectory()) walk(p);
-      else if (e.name.endsWith(".png")) {
-        const buf = readFileSync(p);
-        const w = buf.readUInt32BE(16);
-        if (w > 128) big.push(`${p.split("/public")[1]} is ${w} px`);
-      }
-    }
-  };
-  walk(fileURLToPath(publicFile("/icons")));
-  assert.deepEqual(big, [], "run python3 scripts/art/shrink_icons.py");
-});
+// Icon native-size checks live in shrinkIcons.test.js: Filament Forge must
+// stay 128px, and an exact nearest-neighbour enlargement must not be stored
+// oversized. A picture that is not an exact enlargement is left as-is
+// (a few 1024px files), because shrinking those would lose pixels.

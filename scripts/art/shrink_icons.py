@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Shrink pixel-art icons back to the size they were drawn at.
 
-The icons are drawn as small pixel art (most at 32x32) and saved enlarged to
-1024x1024 with hard pixel edges. A phone unpacks every picture it shows at
-full size, so a 1024x1024 icon takes 4 MB of memory however small it's drawn
-on screen; the servers page alone needed about 276 MB. The game draws every
-/icons/ picture with image-rendering: pixelated, so the small file looks
-exactly the same.
+The icons are drawn as small pixel art (most at 128x128, some at 16/32/64)
+and were often saved enlarged to 1024x1024 with hard pixel edges. A phone
+unpacks every picture it shows at full size, so a 1024x1024 icon takes 4 MB
+of memory however small it's drawn on screen. The game draws every /icons/
+picture with image-rendering: pixelated, so the small file looks the same.
 
 For each PNG under the given folders (default: public/icons), this finds the
 smallest size it is an exact nearest-neighbour enlargement of (16, 32, 64 or
@@ -20,19 +19,33 @@ import argparse
 import os
 import sys
 
-from PIL import Image, ImageChops
+from PIL import Image
 
 SIZES = (16, 32, 64, 128)
 
 
+def _same_rgba(a, b):
+    """True if a and b have the same RGB and alpha bytes.
+
+    Do not use Image.getbbox() on an RGBA ImageChops.difference: that
+    bounding box looks at the alpha channel only, so two fully opaque
+    pictures with different colors look identical (PR #160 shrank 128-native
+    icons to 16px).
+    """
+    a = a.convert("RGBA")
+    b = b.convert("RGBA")
+    return a.size == b.size and a.tobytes() == b.tobytes()
+
+
 def native_size(im):
     w, h = im.size
+    rgba = im.convert("RGBA")
     for n in SIZES:
         if w % n or h % n or w // n != h // n or w <= n:
             continue
         k = w // n
-        small = im.resize((n, h // k), Image.NEAREST)
-        if ImageChops.difference(im, small.resize((w, h), Image.NEAREST)).getbbox() is None:
+        small = rgba.resize((n, h // k), Image.NEAREST)
+        if _same_rgba(rgba, small.resize((w, h), Image.NEAREST)):
             return small
     return None
 
@@ -42,9 +55,10 @@ def save_small(im, path, **kw):
 
     Art scripts call this instead of saving an enlarged copy: the game draws
     icons and sprites with image-rendering: pixelated, so the small file looks
-    the same at a fraction of the memory.
+    the same at a fraction of the memory. Uses native_size(), so the
+    exactness check includes RGB and alpha (not alpha-only).
     """
-    small = native_size(im.convert("RGBA")) if im.mode != "RGBA" else native_size(im)
+    small = native_size(im)
     out = small.convert(im.mode) if small is not None else im
     out.save(path, "PNG", **kw)
     return out
@@ -64,7 +78,7 @@ def main():
                 path = os.path.join(d, f)
                 im = Image.open(path)
                 mode = im.mode
-                small = native_size(im.convert("RGBA"))
+                small = native_size(im)
                 if small is None:
                     kept += 1
                     continue

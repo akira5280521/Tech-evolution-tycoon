@@ -60,7 +60,7 @@ import {
   upgradesOf,
 } from "./empire.js";
 import { GENERATIONS, GENERATION_BONUS, generationAt, generationIndex, generationPayMult } from "./generations.js";
-import { RESEARCH, RESEARCH_TABS, awayBankCap, awayBankHours, playerYear, researchCost, researchItem, researchLock, researchSpeed, researchUnlocks, serverOutput } from "./research.js";
+import { RESEARCH, RESEARCH_TABS, awayBankCap, awayBankHours, playerYear, researchCost, researchItem, researchLock, researchPrereqs, researchSpeed, researchUnlocks, serverOutput } from "./research.js";
 import { FACILITIES, MEM_NAMES, PARTS, SHARE_CAP, SOCKET_NAMES, diskSize, facilityReport, facilityUnlocked, partPlantOpen, FORM_NAMES, memSize, partCost, partLock, PORT_NAMES } from "./facilities.js";
 import { HUB_LABEL } from "./hub.js";
 
@@ -371,7 +371,7 @@ function researchInfo(state, id) {
   const title = entry.name.toUpperCase();
   const what = `${entry.year}: ${entry.spec}.`;
   if (entry.soon) return { title, text: `${what} ${SOON_TEXT}` };
-  const following = RESEARCH.find((other) => other.prereq === id && !other.soon);
+  const following = RESEARCH.find((other) => researchPrereqs(other).includes(id) && !other.soon);
   let gen = null;
   let row = null;
   for (const [rowId, list] of Object.entries(GENERATIONS)) {

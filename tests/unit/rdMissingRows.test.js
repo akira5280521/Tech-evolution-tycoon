@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { PARTS, partLock, partOpen, purchasePart } from "../../src/lib/facilities.js";
-import { RESEARCH, fillResearchGaps, inheritKitResearch, readTechDone, researchCost, researchItem, researchSection, researchUnlocks, rescuePunchCardSave } from "../../src/lib/research.js";
+import { RESEARCH, canStartResearch, fillResearchGaps, inheritKitResearch, readTechDone, researchCost, researchItem, researchLock, researchPrereqs, researchSection, researchUnlocks, rescuePunchCardSave } from "../../src/lib/research.js";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
 
 const byPart = (id) => PARTS.find((p) => p.id === id);
@@ -92,4 +92,47 @@ test("rescuing a late punch-card save also researches the Mark 1 kit", () => {
   s.facilities = { servers: { tab601: 6 }, bench: {}, mine: {}, cluster: {} };
   assert.ok(rescuePunchCardSave(s));
   assert.ok(s.techDone.includes("pwr-mgset") && s.techDone.includes("cool-roomac"));
+});
+
+const CHIPPEWA = [
+  { id: "srv-cray1", cooling: "cool-freon", previous: "srv-7600", era: "supercomputers" },
+  { id: "srv-cray2", cooling: "cool-fluorinert", previous: "srv-xmp", era: "workstations" },
+  { id: "srv-ymp", cooling: "cool-chiller", previous: "srv-cray2", era: "laptops" },
+];
+
+test("each Chippewa machine requires its matching cooling, after that cooling's date, and the previous computer", () => {
+  for (const row of CHIPPEWA) {
+    const entry = researchItem(row.id);
+    const cooling = researchItem(row.cooling);
+    const previous = researchItem(row.previous);
+    const prereqs = researchPrereqs(entry);
+    assert.ok(prereqs.includes(row.cooling), `${row.id} needs ${row.cooling}`);
+    assert.ok(prereqs.includes(row.previous), `${row.id} still needs ${row.previous}`);
+    const eKey = entry.year * 12 + entry.month - 1;
+    const cKey = cooling.year * 12 + cooling.month - 1;
+    assert.ok(cKey <= eKey, `${row.cooling} (${cooling.year}-${cooling.month}) is after ${row.id} (${entry.year}-${entry.month})`);
+    const pKey = previous.year * 12 + previous.month - 1;
+    assert.ok(pKey <= eKey, `${row.previous} is after ${row.id}`);
+  }
+});
+
+test("a Chippewa machine stays locked until its cooling is done, even if the previous computer is done", () => {
+  for (const row of CHIPPEWA) {
+    const s = at(BUSINESSES.at(-1).id, [row.previous]);
+    assert.match(researchLock(s, researchItem(row.id)), /first/);
+    assert.equal(canStartResearch(s, row.id), false);
+    const ready = at(BUSINESSES.at(-1).id, [row.previous, row.cooling]);
+    ready.data = 1e9;
+    assert.equal(researchLock(ready, researchItem(row.id)), null);
+  }
+});
+
+test("a save that already finished a Chippewa machine is granted its cooling", () => {
+  for (const row of CHIPPEWA) {
+    const s = at(BUSINESSES.at(-1).id, [row.id]);
+    assert.equal(inheritKitResearch(s), true);
+    assert.ok(s.techDone.includes(row.cooling), row.cooling);
+    fillResearchGaps(s);
+    assert.ok(s.techDone.includes(row.previous), row.previous);
+  }
 });

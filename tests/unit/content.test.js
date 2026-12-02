@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
-import { RESEARCH, researchCost } from "../../src/lib/research.js";
+import { RESEARCH, researchCost, researchPrereqs } from "../../src/lib/research.js";
 import { FACILITIES, PARTS } from "../../src/lib/facilities.js";
 import { HUB_ITEMS } from "../../src/lib/hub.js";
 import { GENERATIONS } from "../../src/lib/generations.js";
@@ -30,11 +30,19 @@ test("ids are unique", () => {
 test("every research prerequisite exists and the chains have no loops", () => {
   const byId = Object.fromEntries(RESEARCH.map((r) => [r.id, r]));
   for (const r of RESEARCH) {
-    if (r.prereq) assert.ok(byId[r.prereq], `${r.id} needs missing ${r.prereq}`);
+    for (const pid of researchPrereqs(r)) {
+      assert.ok(byId[pid], `${r.id} needs missing ${pid}`);
+    }
     const seen = new Set();
-    for (let at = r; at?.prereq; at = byId[at.prereq]) {
-      assert.ok(!seen.has(at.id), `loop at ${r.id}`);
+    const stack = [r];
+    while (stack.length) {
+      const at = stack.pop();
+      if (!at || seen.has(at.id)) continue;
       seen.add(at.id);
+      for (const pid of researchPrereqs(at)) {
+        assert.ok(pid !== r.id, `loop at ${r.id}`);
+        stack.push(byId[pid]);
+      }
     }
   }
 });

@@ -464,6 +464,13 @@ function loadSave() {
       inheritKitResearch(state);
       fillResearchGaps(state);
     }
+    if (prior < 19) {
+      // Chippewa 1, Chippewa 2 and the Y-MP now require their cooling first.
+      // A save that already researched the computer keeps it, and is granted
+      // the matching cooling so the machine still runs.
+      inheritKitResearch(state);
+      fillResearchGaps(state);
+    }
     noteCompanyYear(state);
     collectBadges(state);
     if (state.goalsDone == null || prior < 9) {

@@ -63,6 +63,14 @@ function item(row) {
   return row;
 }
 
+// A project may name one prerequisite or a list (a Chippewa machine needs
+// both the previous computer and its matching cooling).
+export function researchPrereqs(entry) {
+  const raw = entry?.prereq;
+  if (!raw) return [];
+  return (Array.isArray(raw) ? raw : [raw]).filter((id) => typeof id === "string" && id);
+}
+
 export const RESEARCH = [
   item({ id: "cpu-4bit", tab: "cpu", year: 1971, name: "Chipwright 4004", spec: "4-bit, 740 kHz, about 2,300 transistors", rd: 8, durationMs: 20_000, prereq: null }),
   item({ id: "cpu-8080", tab: "cpu", year: 1974, name: "Chipwright 8080", spec: "8-bit, 2 MHz, 40-pin package", rd: 12, durationMs: 30_000, prereq: "cpu-4bit" }),
@@ -172,10 +180,10 @@ export const RESEARCH = [
   item({ id: "srv-360", tab: "servers", year: 1965, name: "Inland 360/50", spec: "One family of compatible machines, from small to large", rd: 5, durationMs: 30_000, prereq: "srv-7090" }),
   item({ id: "srv-1120", tab: "servers", year: 1970, name: "Maynard 11/20", spec: "A 16-bit minicomputer that fits in one cabinet", rd: 6, durationMs: 35_000, prereq: "srv-pdp8" }),
   item({ id: "srv-780", tab: "servers", year: 1977, name: "Maynard 11/780", spec: "32-bit, the yardstick for '1 MIPS'", rd: 8, durationMs: 40_000, prereq: "srv-1120" }),
-  item({ id: "srv-cray1", tab: "servers", year: 1976, name: "Chippewa 1", spec: "A Freon-cooled supercomputer, 160 MFLOPS", rd: 10, durationMs: 45_000, prereq: "srv-7600" }),
+  item({ id: "srv-cray1", tab: "servers", year: 1976, name: "Chippewa 1", spec: "A Freon-cooled supercomputer, 160 MFLOPS", rd: 10, durationMs: 45_000, prereq: ["srv-7600", "cool-freon"] }),
   item({ id: "srv-xmp", tab: "servers", year: 1982, name: "Chippewa X-MP/48", spec: "Up to four processors sharing one memory", rd: 12, durationMs: 50_000, prereq: "srv-cray1" }),
-  item({ id: "srv-cray2", tab: "servers", year: 1985, name: "Chippewa 2", spec: "1.9 GFLOPS, boards bathed in Fluorinert", rd: 14, durationMs: 55_000, prereq: "srv-xmp" }),
-  item({ id: "srv-ymp", tab: "servers", year: 1988, name: "Chippewa Y-MP", spec: "Eight processors, liquid-cooled", rd: 16, durationMs: 60_000, prereq: "srv-cray2" }),
+  item({ id: "srv-cray2", tab: "servers", year: 1985, name: "Chippewa 2", spec: "1.9 GFLOPS, boards bathed in Fluorinert", rd: 14, durationMs: 55_000, prereq: ["srv-xmp", "cool-fluorinert"] }),
+  item({ id: "srv-ymp", tab: "servers", year: 1988, name: "Chippewa Y-MP", spec: "Eight processors, liquid-cooled", rd: 16, durationMs: 60_000, prereq: ["srv-cray2", "cool-chiller"] }),
   item({ id: "srv-c90", tab: "servers", year: 1991, name: "Chippewa C90", spec: "Sixteen processors, 16 GFLOPS", rd: 18, durationMs: 65_000, prereq: "srv-ymp" }),
   item({ id: "srv-t3d", tab: "servers", year: 1993, name: "Chippewa T3D", spec: "Thousands of small processors in one machine", rd: 20, durationMs: 70_000, prereq: "srv-c90" }),
   item({ id: "srv-t90", tab: "servers", year: 1995, name: "Chippewa T90", spec: "32 vector processors, 58 GFLOPS", rd: 22, durationMs: 75_000, prereq: "srv-t3d" }),
@@ -481,8 +489,9 @@ export function researchLock(state, entry, now = Date.now()) {
   const year = playerYear(state);
   if (year < entry.year) return `Requires ${entry.year}`;
   if (year === entry.year && (entry.month || 1) > 1 && inGameMonth(state, now).month < entry.month) return `Opens in ${monthName(entry.month)} ${entry.year}`;
-  if (entry.prereq && !(state?.techDone || []).includes(entry.prereq)) {
-    const prior = byId[entry.prereq];
+  const missing = researchPrereqs(entry).find((id) => !(state?.techDone || []).includes(id));
+  if (missing) {
+    const prior = byId[missing];
     return prior ? `Research ${prior.name} first` : "Locked";
   }
   return null;
@@ -610,7 +619,11 @@ export function queueBlock(state, id) {
   if (queue.length >= queueSlots(state)) return queueSlots(state) ? "Queue full" : "No queue slot yet";
   const ahead = new Set([...techJobs(state).map((job) => job.id), ...queue]);
   const lock = researchLock(state, entry);
-  if (lock && !(entry.prereq && ahead.has(entry.prereq) && lock.startsWith("Research "))) return lock;
+  if (lock) {
+    const missing = researchPrereqs(entry).filter((id) => !(state?.techDone || []).includes(id));
+    const waitingOnQueue = missing.length > 0 && missing.every((id) => ahead.has(id)) && lock.startsWith("Research ");
+    if (!waitingOnQueue) return lock;
+  }
   return null;
 }
 
@@ -629,7 +642,17 @@ export function unqueueResearch(state, id) {
   if (!queue.includes(id)) return { ok: false };
   // Anything queued behind it that needed it goes too.
   const drop = new Set([id]);
-  for (const qid of queue) if (byId[qid]?.prereq && drop.has(byId[qid].prereq)) drop.add(qid);
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const qid of queue) {
+      if (drop.has(qid)) continue;
+      if (researchPrereqs(byId[qid]).some((pid) => drop.has(pid))) {
+        drop.add(qid);
+        changed = true;
+      }
+    }
+  }
   state.techQueue = queue.filter((qid) => !drop.has(qid));
   return { ok: true };
 }
@@ -822,11 +845,14 @@ export function fillResearchGaps(state) {
   while (changed) {
     changed = false;
     for (const entry of RESEARCH) {
-      if (entry.soon || !done.has(entry.id) || !entry.prereq || done.has(entry.prereq)) continue;
+      if (entry.soon || !done.has(entry.id)) continue;
       // Only back-fill a missing prerequisite when a later generation the
       // player already earned implies they passed that year.
-      done.add(entry.prereq);
-      changed = true;
+      for (const pid of researchPrereqs(entry)) {
+        if (done.has(pid)) continue;
+        done.add(pid);
+        changed = true;
+      }
     }
   }
   state.techDone = [...done];

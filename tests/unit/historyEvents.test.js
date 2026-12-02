@@ -14,10 +14,10 @@ function own(state, id, n = 1) {
   return i;
 }
 
-test("SAVE_VERSION is 18 (kit research from 18, research queue from 17, contracts and story events from 15)", () => {
-  assert.equal(SAVE_VERSION, 18);
+test("SAVE_VERSION is 19 (Chippewa cooling prereqs from 19, kit research from 18, research queue from 17)", () => {
+  assert.equal(SAVE_VERSION, 19);
   const out = migrateSave({ version: 14, cash: 10, biz: [{ id: "timber", owned: 1 }] });
-  assert.equal(out.version, 18);
+  assert.equal(out.version, 19);
 });
 
 test("the census office is offered after Punch Cards, and only one contract runs at a time", () => {

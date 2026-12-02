@@ -2,7 +2,7 @@
 // one project at a time (#59), the first research server (#58).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { RESEARCH, MONTH_MS, canStartResearch, inGameMonth, noteCompanyYear, playerYear, researchCost, researchItem, researchLock, researchRows, rescuePunchCardSave, startResearch } from "../../src/lib/research.js";
+import { RESEARCH, MONTH_MS, canStartResearch, inGameMonth, noteCompanyYear, playerYear, researchCost, researchItem, researchLock, researchPrereqs, researchRows, rescuePunchCardSave, startResearch } from "../../src/lib/research.js";
 import { RELEASE_MONTH } from "../../src/lib/releaseMonths.js";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
 import { techRevealed } from "../../src/lib/techFog.js";
@@ -20,14 +20,21 @@ test("every project has a real release month", () => {
 
 test("every prerequisite exists, came out no later, and no chain loops", () => {
   for (const e of RESEARCH) {
-    if (!e.prereq) continue;
-    const p = byId[e.prereq];
-    assert.ok(p, `${e.id} needs missing ${e.prereq}`);
-    assert.ok(key(p) <= key(e), `${e.id} (${e.year}-${e.month}) needs later ${p.id} (${p.year}-${p.month})`);
+    for (const pid of researchPrereqs(e)) {
+      const p = byId[pid];
+      assert.ok(p, `${e.id} needs missing ${pid}`);
+      assert.ok(key(p) <= key(e), `${e.id} (${e.year}-${e.month}) needs later ${p.id} (${p.year}-${p.month})`);
+    }
     const seen = new Set();
-    for (let x = e; x?.prereq; x = byId[x.prereq]) {
-      assert.ok(!seen.has(x.id), `loop at ${e.id}`);
+    const stack = [e];
+    while (stack.length) {
+      const x = stack.pop();
+      if (!x || seen.has(x.id)) continue;
       seen.add(x.id);
+      for (const pid of researchPrereqs(x)) {
+        assert.ok(pid !== e.id, `loop at ${e.id}`);
+        stack.push(byId[pid]);
+      }
     }
   }
 });

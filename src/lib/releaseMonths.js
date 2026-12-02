@@ -104,7 +104,7 @@ export const RELEASE_MONTH = {
   "case-defines": 6, "case-570x": 6, "case-meshifyc": 6, "case-mesh": 6, "case-o11": 6, "case-o11xl": 6,
   "case-nr200": 6, "case-lancool": 6, "case-north": 6, "case-y60": 6, "case-o11v": 6, "case-northxl": 6,
   // 0.0.31: the 1950s-70s machine room and the first home-computer cases
-  "pwr-ups": 6, "pwr-switch": 6, "cool-crac": 6, "case-s100": 1, "case-plastic": 6, "net-imp": 10,
+  "pwr-mgset": 2, "pwr-ups": 6, "pwr-switch": 6, "cool-roomac": 2, "cool-crac": 6, "cool-freon": 3, "cool-fluorinert": 5, "cool-chiller": 2, "case-s100": 1, "case-plastic": 6, "net-imp": 10,
   // Added from the 2026 hardware audit (Home PC parts).
   "board-altair680": 11, "board-orchard1": 7, "board-pet": 10, "board-ti994": 10, "board-atari800": 11, "board-trs80m3": 7,
   "board-vic20": 9, "board-c64": 8, "board-orchard2e": 1, "board-5160": 3, "board-deskpro86": 6, "board-mac128": 1,

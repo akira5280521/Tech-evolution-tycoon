@@ -89,7 +89,7 @@ capture("servers room, every stage, and a live server change", async ({ browser 
   const page = await browser.newPage();
   await page.setViewportSize(view);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await open(page, "/facilities/servers", save(1977, { tab601: 1 }, {}, ["srv-mark1", "srv-7090", "srv-360", "srv-1120", "srv-780"]), {});
+  await open(page, "/facilities/servers", save(1977, { tab601: 1 }, {}, ["srv-mark1", "pwr-mgset", "cool-roomac", "srv-7090", "srv-360", "srv-1120", "srv-780"]), {});
   await tipsOff(page);
   const room = page.locator("[data-facility-room='servers']");
   const base = () => room.locator("img").first().getAttribute("src");

@@ -151,7 +151,7 @@ const outsideBanner = (page, id) => page.evaluate((facility) => {
 
 test("buying a machine changes the room art at once, with no reopen (items 2 and 49)", async ({ page }) => {
   const { save, opts } = serversSave({ tab601: 1 }, 1977);
-  save.techDone = ["srv-mark1", "srv-7090", "srv-360"];
+  save.techDone = ["srv-mark1", "pwr-mgset", "cool-roomac", "srv-7090", "srv-360"];
   const seen = await open(page, "/facilities/servers", save, opts);
   await tipsOff(page);
   const room = page.locator("[data-facility-room='servers']");

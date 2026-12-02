@@ -121,7 +121,11 @@ export const RESEARCH = [
   item({ id: "store-ssd2t", tab: "storage", year: 2015, name: "2 TB SSD", spec: "2 TB of NAND flash on SATA", rd: 36, durationMs: 65_000, prereq: "store-ssd" }),
   item({ id: "store-nvme", tab: "storage", year: 2013, name: "NVMe", spec: "Flash on PCI Express, not a SATA bridge", rd: 40, durationMs: 70_000, prereq: "store-ssd" }),
 
-  item({ id: "cool-crac", tab: "cooling", year: 1970, name: "Computer-room air unit", spec: "A floor-standing air conditioner built for machine rooms, cooling several computers", rd: 5, durationMs: 25_000, prereq: null }),
+  item({ id: "cool-roomac", tab: "cooling", year: 1951, name: "Room air conditioner", spec: "A recirculating air system with an external cooling unit, enough for one machine-room computer", rd: 3, fixedCost: 2, durationMs: 25_000, prereq: null }),
+  item({ id: "cool-crac", tab: "cooling", year: 1970, name: "Computer-room air unit", spec: "A floor-standing air conditioner built for machine rooms, cooling several computers", rd: 5, durationMs: 25_000, prereq: "cool-roomac" }),
+  item({ id: "cool-freon", tab: "cooling", year: 1976, name: "Freon cooling unit", spec: "Liquid Freon through steel pipes in the frame, chilled below the machine", rd: 8, durationMs: 40_000, prereq: "cool-crac" }),
+  item({ id: "cool-fluorinert", tab: "cooling", year: 1985, name: "Fluorinert exchanger", spec: "Pumps the inert liquid through the boards and chills it outside the box", rd: 12, durationMs: 45_000, prereq: "cool-freon" }),
+  item({ id: "cool-chiller", tab: "cooling", year: 1988, name: "Chilled-water loop", spec: "Chilled water from the building plant, piped to the cabinets", rd: 14, durationMs: 50_000, prereq: "cool-fluorinert" }),
   item({ id: "cool-sink", tab: "cooling", year: 1989, name: "Clip-on heatsink", spec: "An aluminium block clipped to a 386 or 486 chip, no fan", rd: 8, durationMs: 20_000, prereq: null }),
   item({ id: "cool-labfan", tab: "cooling", year: 1989, name: "Rack fan", spec: "A 120 mm fan for a server rack, about 300 W of airflow.", rd: 10, durationMs: 25_000, prereq: "cool-sink" }),
   item({ id: "cool-fan", tab: "cooling", year: 1994, name: "Case fan", spec: "80 mm fan, a few watts of airflow", rd: 12, durationMs: 30_000, prereq: "cool-sink" }),
@@ -129,7 +133,8 @@ export const RESEARCH = [
   item({ id: "cool-liquid", tab: "cooling", year: 2008, name: "360 mm loop", spec: "External radiator, about 700 W of heat", rd: 28, durationMs: 60_000, prereq: "cool-pipe" }),
   item({ id: "cool-immersion", tab: "cooling", year: 2022, name: "Immersion bath", spec: "The rack sits in a dielectric bath", rd: 64, durationMs: 100_000, prereq: "cool-liquid" }),
 
-  item({ id: "pwr-ups", tab: "power", year: 1967, name: "Battery UPS", spec: "Rectifier, batteries and inverter: the machine room rides through a power cut", rd: 4, durationMs: 25_000, prereq: null }),
+  item({ id: "pwr-mgset", tab: "power", year: 1951, name: "Motor-generator set", spec: "A motor turning a generator: steady power for one machine-room computer", rd: 3, fixedCost: 2, durationMs: 25_000, prereq: null }),
+  item({ id: "pwr-ups", tab: "power", year: 1967, name: "Battery UPS", spec: "Rectifier, batteries and inverter: the machine room rides through a power cut", rd: 4, durationMs: 25_000, prereq: "pwr-mgset" }),
   item({ id: "pwr-switch", tab: "power", year: 1977, name: "Switch-mode supply", spec: "A small switching supply that runs cool, as in the first home computers", rd: 5, durationMs: 25_000, prereq: "pwr-ups" }),
   // The supplies that came inside the first home computers: shown on the
   // bench as INCLUDED WITH THIS BOARD.
@@ -360,6 +365,31 @@ export function readTechDone(raw) {
     if (typeof id === "string" && byId[id] && !out.includes(id)) out.push(id);
   }
   return out.slice(0, RESEARCH.length);
+}
+
+// Server-room cooling and power that used to unlock with a computer project
+// (Mark 1, Chippewa 1, Chippewa 2, Y-MP). Used once when loading a save from
+// before these rows had projects of their own, so those parts stay buyable.
+const KIT_FROM_SERVER = {
+  "srv-mark1": ["pwr-mgset", "cool-roomac"],
+  "srv-cray1": ["cool-freon"],
+  "srv-cray2": ["cool-fluorinert"],
+  "srv-ymp": ["cool-chiller"],
+};
+export function inheritKitResearch(state) {
+  const done = new Set(readTechDone(state?.techDone));
+  let added = false;
+  for (const [from, ids] of Object.entries(KIT_FROM_SERVER)) {
+    if (!done.has(from)) continue;
+    for (const id of ids) {
+      if (byId[id] && !done.has(id)) {
+        done.add(id);
+        added = true;
+      }
+    }
+  }
+  if (added) state.techDone = [...done];
+  return added;
 }
 
 // Saves from before the merge kept server output in its own field. It's
@@ -814,6 +844,8 @@ export function rescuePunchCardSave(state) {
   const done = new Set(readTechDone(state.techDone));
   done.add(FIRST_RESEARCH_ID);
   done.add("srv-mark1");
+  done.add("pwr-mgset");
+  done.add("cool-roomac");
   state.techDone = [...done];
   facilities.servers = { ...servers, mark1: 1, mgset: Math.max(1, Number(servers.mgset) || 0), roomac: Math.max(1, Number(servers.roomac) || 0) };
   state.facilities = facilities;

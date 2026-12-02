@@ -68,7 +68,7 @@ import { collectHistory, isHistoryCardId } from "@/lib/history";
 import { FACILITIES, PARTS, REBUILD_SECONDS, buyFieldEngineers as takeFieldEngineers, facilityReport, noteFacilityNews, purchasePart, readFacilities, grantMissingPsu, readNews, migrateFacilities, rebuildPlants, settleClosedParts, grantStarter } from "@/lib/facilities";
 import { OPENING, readStages } from "@/lib/stages";
 import { noteHubSeen } from "@/lib/hub";
-import { advanceResearch, buyAwayShift, buyQueueSlot, fillResearchGaps, grantOwnedResearch, noteCompanyYear, queueResearch, readResearchData, readTechDone, readTechJob, readTechQueue, rescuePunchCardSave, startResearch, unqueueResearch } from "@/lib/research";
+import { advanceResearch, buyAwayShift, buyQueueSlot, fillResearchGaps, grantOwnedResearch, inheritKitResearch, noteCompanyYear, queueResearch, readResearchData, readTechDone, readTechJob, readTechQueue, rescuePunchCardSave, startResearch, unqueueResearch } from "@/lib/research";
 import { readGoalsDone, settleGoals } from "@/lib/goals";
 import { applyOrientation } from "@/lib/orientation";
 import { notesUnseen } from "@/lib/releaseNotes";
@@ -455,6 +455,14 @@ function loadSave() {
       // no queue slots; the slots are earned in LAB PROJECTS.
       state.techQueue = [];
       state.lab = { ...(state.lab || {}), queueSlots: 0 };
+    }
+    if (prior < 18) {
+      // Room air conditioner, motor-generator, Freon, Fluorinert and the
+      // chilled-water loop used to unlock with a server project. Keep those
+      // parts open on older saves, and fill any new prerequisite behind a
+      // project they already finished.
+      inheritKitResearch(state);
+      fillResearchGaps(state);
     }
     noteCompanyYear(state);
     collectBadges(state);

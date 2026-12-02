@@ -46,7 +46,9 @@ test("the 1970s company sees power, cooling, case and network projects it can st
     const open = researchRows(tab).filter((e) => techRevealed(s, e) && e.year <= 1977);
     assert.ok(open.length > 0, `${tab} has a 1970s project`);
   }
-  assert.equal(researchLock(s, researchItem("pwr-ups")), null);
+  assert.equal(researchLock(s, researchItem("pwr-mgset")), null);
+  assert.equal(researchLock(s, researchItem("cool-roomac")), null);
+  assert.match(researchLock(s, researchItem("pwr-ups")), /Motor-generator/);
   assert.equal(researchLock(s, researchItem("case-s100")), null);
   assert.match(researchLock(s, researchItem("board-altair")), /S-100 cabinet/);
 });
@@ -77,10 +79,14 @@ test("only one project at a time", () => {
 
 test("the first research server is cheap, and a late save stuck on punch cards gets one", () => {
   assert.ok(researchCost(researchItem("srv-mark1")) <= 2);
+  assert.ok(researchCost(researchItem("pwr-mgset")) <= 2);
+  assert.ok(researchCost(researchItem("cool-roomac")) <= 2);
   const s = at("minis");
   s.facilities = { servers: { tab601: 6 } };
   assert.ok(rescuePunchCardSave(s));
   assert.ok(s.techDone.includes("srv-mark1"));
+  assert.ok(s.techDone.includes("pwr-mgset"));
+  assert.ok(s.techDone.includes("cool-roomac"));
   assert.equal(s.facilities.servers.mark1, 1);
   assert.equal(s.facilities.servers.mgset, 1);
   assert.equal(s.facilities.servers.roomac, 1);

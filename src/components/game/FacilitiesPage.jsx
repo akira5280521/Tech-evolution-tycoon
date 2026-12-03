@@ -19,6 +19,7 @@ import {
   partLock,
   partMax,
   partMaxed,
+  isRoomCool,
   REBUILD_SECONDS,
   rebuildCost,
   rebuildReady,
@@ -62,11 +63,14 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
   const short = partShort(state, part);
   const mats = partMaterials(part);
   const building = !part.starter && !!roomJob(state, facilityId);
-  // At its cap (60 room units, one switch, 8 sticks...): MAXED, no price
+  // At its cap (room units: 60, or more for cooling as the machines grow, one switch, 8 sticks...): MAXED, no price
   // (GD-15 item 11; tester Dec 3). Bench boards and CPUs say ON THE BENCH.
   const onBench = facilityId === "bench" && owned > 0 && part.kind !== "stick";
-  const maxed = !onBench && partMaxed(part, owned, facilityId);
-  const affordable = open && !building && !lock && !part.soon && !maxed && !fit.reason && !short.length && Number.isFinite(cost) && cash >= cost && owned < partMax(part, facilityId);
+  const plantCounts = state.facilities?.[facilityId] || {};
+  // Room cooling has a live cap that grows with the machines installed.
+  const cap = partMax(part, facilityId, plantCounts);
+  const maxed = !onBench && partMaxed(part, owned, facilityId, plantCounts);
+  const affordable = open && !building && !lock && !part.soon && !maxed && !fit.reason && !short.length && Number.isFinite(cost) && cash >= cost && owned < cap;
   const misfit = facilityId === "bench" && !(owned > 0 && part.kind !== "stick") ? misfitLabel(part, fit.reason) : null;
   const installs = stageJobs(state).filter((j) => j.kind === "install" && j.facilityId === facilityId && j.partId === part.id);
   return (
@@ -111,7 +115,8 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
         <p className="mt-2 font-pixel text-[0.5rem] leading-4 text-[var(--game-muted)] opacity-60">COMING SOON</p>
       ) : maxed && open && !lock ? (
         <p data-part-maxed className="mt-2 flex min-h-12 items-center justify-center border-2 border-[var(--game-success)] px-3 font-pixel text-[0.55rem] text-[var(--game-success)]">
-          MAXED · {owned} OF {partMax(part, facilityId)}
+          MAXED · {owned} OF {cap}
+          {isRoomCool(part) && <span data-maxed-note className="block font-term text-base leading-5 normal-case">The limit grows with the machines that need this cooling.</span>}
         </p>
       ) : (
         <div className="mt-2">

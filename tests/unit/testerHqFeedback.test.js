@@ -15,7 +15,7 @@ test("every capped part reads MAXED exactly when fitPart refuses it for the cap"
       const max = partMax(p, facilityId);
       if (!Number.isFinite(max)) continue;
       assert.equal(partMaxed(p, max - 1, facilityId), false, `${facilityId} ${p.id} below the cap`);
-      const atCap = fitPart({ [p.id]: max }, facilityId, p.id).reason === "At the most you can own.";
+      const atCap = fitPart({ [p.id]: max }, facilityId, p.id).reason?.startsWith("At the most you can own") || false;
       assert.equal(partMaxed(p, max, facilityId), atCap, `${facilityId} ${p.id} at the cap`);
     }
   }

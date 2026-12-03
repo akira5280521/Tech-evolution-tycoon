@@ -30,7 +30,7 @@ function computePartValue(state, facilityId, partId, businessPerSecond) {
   const part = PARTS.find((p) => p.id === partId);
   if (!part || part.soon || !part.fits.includes(facilityId) || !partPlantOpen(state, facilityId, part)) return null;
   const owned = state?.facilities?.[facilityId]?.[partId] || 0;
-  if (owned >= partMax(part, facilityId)) return { maxed: true };
+  if (owned >= partMax(part, facilityId, state?.facilities?.[facilityId] || {})) return { maxed: true };
   const fit = fitPart(state?.facilities?.[facilityId] || {}, facilityId, partId);
   if (fit.reason) return { added: 0, why: fit.reason };
   if (facilityId !== "servers" && facilityReport(state, businessPerSecond).share >= SHARE_CAP - 1e-12) {

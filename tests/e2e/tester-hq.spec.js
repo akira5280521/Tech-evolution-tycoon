@@ -36,14 +36,38 @@ test("the demand marker moves with the machines while the supply fill stays", as
   await ctx.close();
 });
 
-test("a chilled-water room past what 60 loops can cool: bar and alert agree, and the alert says the loops are maxed", async ({ page }) => {
+test("a chilled-water room past 60 loops: bar and alert agree, and the cap has grown so more can be bought", async ({ page }) => {
   const seen = await open(page, "/facilities/servers", late({ crayex: 13, chiller: 60, generator: 60, r710: 2, dlc: 10, smartups: 4, hdd1t: 1 }));
   const heat = page.locator("[data-room-status='servers'] [data-status-bar='heat']");
   await expect(heat).toHaveAttribute("data-bad", "");
   expect(await fill(page, "heat")).toBeLessThan(await mark(page, "heat"));
   await expect(heat.locator("[data-status-alert]")).toContainText("Chilled-water cooling short in the machine room");
-  await expect(heat.locator("[data-status-alert]")).toContainText("60 Chilled-water loops is the most you can own");
+  await expect(heat.locator("[data-status-alert]")).not.toContainText("most you can own");
+  // 13 Chippewa EX need 65 loops, so the 60-loop floor has moved up: BUY, not MAXED.
+  await page.locator("[data-server-tab='room']").click();
+  const loop = page.locator("[data-part='chiller']");
+  await expect(loop.locator("[data-action='buy-chiller']")).toBeVisible();
+  await expect(loop.locator("[data-part-maxed]")).toHaveCount(0);
+  await expect(page.locator("[data-part='cdu'] [data-action='buy-cdu']")).toContainText("BUY");
   expectClean(seen);
+});
+
+test("loops at the live cap read MAXED with that number; a full room is cooled with no cap in the way", async ({ page, browser }) => {
+  const seen = await open(page, "/facilities/servers", late({ crayex: 13, chiller: 65, generator: 60, r710: 2, dlc: 10, smartups: 4, hdd1t: 1 }));
+  await page.locator("[data-server-tab='room']").click();
+  const loop = page.locator("[data-part='chiller']");
+  await expect(loop.locator("[data-part-maxed]")).toContainText("MAXED · 65 OF 65");
+  await expect(loop.locator("[data-maxed-note]")).toContainText("grows with the machines");
+  await expect(loop.locator("[data-action='buy-chiller']")).toHaveCount(0);
+  await expect(page.locator("[data-room-status='servers'] [data-status-bar='heat']")).not.toHaveAttribute("data-bad", "");
+  // 24 EX need 120 loops; 24 coolant units (5 loops each) carry them too.
+  const ctx = await browser.newContext();
+  const full = await ctx.newPage();
+  const seen2 = await open(full, "/facilities/servers", late({ crayex: 24, cdu: 24, generator: 60, r710: 2, dlc: 10, smartups: 4, hdd1t: 1 }));
+  await expect(full.locator("[data-room-status='servers'] [data-status-bar='heat']")).not.toHaveAttribute("data-bad", "");
+  expectClean(seen);
+  expectClean(seen2);
+  await ctx.close();
 });
 
 test("room equipment at its cap reads MAXED with no price", async ({ page }) => {
@@ -51,7 +75,7 @@ test("room equipment at its cap reads MAXED with no price", async ({ page }) => 
   await page.locator("[data-server-tab='room']").click();
   for (const id of ["chiller", "mgset"]) {
     const card = page.locator(`[data-part='${id}']`);
-    await expect(card.locator("[data-part-maxed]")).toHaveText("MAXED · 60 OF 60");
+    await expect(card.locator("[data-part-maxed]")).toContainText("MAXED · 60 OF 60");
     await expect(card.locator("[data-part-maxed-badge]")).toBeVisible();
     await expect(card.locator(`[data-action='buy-${id}']`)).toHaveCount(0);
     await expect(card).not.toContainText("BUY $");

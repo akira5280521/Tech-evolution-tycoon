@@ -104,7 +104,7 @@ test("X-MP/48 draws more room power than the Cray-1 and Cray-2 (345 kW real)", (
 // only cools its own machines. The 60 Chilled-water loops were also at their
 // cap, so nothing could be bought.
 test("a short coolant shows on the bar, not hidden by spare cooling of another kind", () => {
-  // 13 Chippewa EX need 65 units of chilled water; 60 loops (the cap) give 60.
+  // 13 Chippewa EX need 65 units of chilled water; 60 loops give 60.
   // The air-cooled rack has far more cooling than it needs.
   const s = roomStatus({ facilities: { servers: { crayex: 13, chiller: 60, generator: 60, r710: 2, dlc: 10, smartups: 4 } } }, "servers");
   const heat = byId(s, "heat");
@@ -112,7 +112,9 @@ test("a short coolant shows on the bar, not hidden by spare cooling of another k
   assert.ok(heat.made < heat.need, `cooling that reaches machines ${heat.made} < heat ${heat.need}`);
   assert.ok(heat.fill < heat.mark, "the fill ends left of the marker, matching the alert");
   assert.match(heat.alert, /^Chilled-water cooling short in the machine room/);
-  assert.match(heat.alert, /60 Chilled-water loops is the most you can own$/, "says the loops are maxed instead of asking for more");
+  // The loop cap grows with the room (65 here), so more can be bought: the alert asks for it.
+  assert.match(heat.alert, /: add (a|an|more) /, "asks for more cooling, not a cap");
+  assert.doesNotMatch(heat.alert, /most you can own/);
   // With every coolant covered the bar shows full capacity, spare included.
   const ok = roomStatus({ facilities: { servers: { crayex: 10, chiller: 60, generator: 60, r710: 2, dlc: 10, smartups: 4 } } }, "servers");
   const okHeat = byId(ok, "heat");

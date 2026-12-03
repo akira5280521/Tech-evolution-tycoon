@@ -289,6 +289,7 @@ export const RESEARCH = [
   item({ id: "pwr-smartups", tab: "power", year: 1990, name: "Upsy Daisy Smart-UPS 1400", spec: "Battery backup on a rack shelf", rd: 10, durationMs: 35_000, prereq: "pwr-ups" }),
   item({ id: "cool-hotaisle", tab: "cooling", year: 2004, name: "Hot-aisle containment", spec: "Doors and a roof over the hot aisle", rd: 22, durationMs: 50_000, prereq: "cool-crac" }),
   item({ id: "cool-freeair", tab: "cooling", year: 2011, name: "Free-air evaporative cooling", spec: "Outside air and a fine mist instead of chillers", rd: 30, durationMs: 60_000, prereq: "cool-hotaisle" }),
+  item({ id: "cool-cdu", tab: "cooling", year: 2015, name: "Coolant distribution unit", spec: "A liquid-to-liquid heat exchanger rated for 650 kW, five chilled-water loops in one cabinet", rd: 36, durationMs: 70_000, prereq: "cool-chiller" }),
   item({ id: "cool-dlc", tab: "cooling", year: 2018, name: "Direct liquid cooling", spec: "Cold plates on every chip, fed from the end of the row", rd: 40, durationMs: 75_000, prereq: "cool-liquid" }),
 ];
 

@@ -42,17 +42,17 @@ function belowInstalled(b) {
 }
 
 // When nothing more can be bought for a shortfall (every matching part is
-// at its cap, like 60 Chilled-water loops), say so instead of "add more".
+// at its cap, a cap that only ever applies to power now), say so instead of "add more".
 function cappedOut(counts, kind, group, coolant) {
   const parts = PARTS.filter((p) => p.kind === kind && p.fits.includes("servers") && p.group === group && (kind !== "cool" || (p.coolant || "air") === coolant));
   if (!parts.length) return null;
-  if (!parts.every((p) => (counts[p.id] || 0) >= partMax(p, "servers"))) return null;
+  if (!parts.every((p) => (counts[p.id] || 0) >= partMax(p, "servers", counts))) return null;
   return parts.map((p) => `${counts[p.id] || 0} ${p.name}${(counts[p.id] || 0) === 1 ? "" : "s"}`).join(", ");
 }
 
 function addText(name, fallback, capped) {
   if (name) return `add ${/^[AEIOU]/i.test(name) ? "an " : "a "}${name}`;
-  if (capped) return `${capped} is the most you can own`;
+  if (capped) return `${capped} is the most you can own right now`;
   return `add ${fallback}`;
 }
 

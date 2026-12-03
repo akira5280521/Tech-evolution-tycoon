@@ -19,7 +19,7 @@ import {
   partLock,
   partMax,
   partMaxed,
-  isRoomCool,
+  isRoomSupply,
   REBUILD_SECONDS,
   rebuildCost,
   rebuildReady,
@@ -116,7 +116,7 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
       ) : maxed && open && !lock ? (
         <p data-part-maxed className="mt-2 flex min-h-12 items-center justify-center border-2 border-[var(--game-success)] px-3 font-pixel text-[0.55rem] text-[var(--game-success)]">
           MAXED · {owned} OF {cap}
-          {isRoomCool(part) && <span data-maxed-note className="block font-term text-base leading-5 normal-case">The limit grows with the machines that need this cooling.</span>}
+          {isRoomSupply(part) && <span data-maxed-note className="block font-term text-base leading-5 normal-case">The limit grows with the machines that need this {part.kind === "cool" ? "cooling" : "power"}.</span>}
         </p>
       ) : (
         <div className="mt-2">

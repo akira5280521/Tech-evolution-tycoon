@@ -70,6 +70,32 @@ test("loops at the live cap read MAXED with that number; a full room is cooled w
   await ctx.close();
 });
 
+test("a machine room past 60 motor-generator sets: the cap has grown so more can be bought", async ({ page, browser }) => {
+  const seen = await open(page, "/facilities/servers", late({ crayex: 13, chiller: 65, mgset: 60 }));
+  const power = page.locator("[data-room-status='servers'] [data-status-bar='power']");
+  await expect(power).toHaveAttribute("data-bad", "");
+  expect(await fill(page, "power")).toBeLessThan(await mark(page, "power"));
+  await expect(power.locator("[data-status-alert]")).toContainText("Power short in the machine room");
+  await expect(power.locator("[data-status-alert]")).not.toContainText("most you can own");
+  await page.locator("[data-server-tab='room']").click();
+  const set = page.locator("[data-part='mgset']");
+  await expect(set.locator("[data-action='buy-mgset']")).toBeVisible();
+  await expect(set.locator("[data-part-maxed]")).toHaveCount(0);
+  // At the live cap of 65, MAXED names that number.
+  const ctx = await browser.newContext();
+  const full = await ctx.newPage();
+  const seen2 = await open(full, "/facilities/servers", late({ crayex: 13, chiller: 65, mgset: 65 }));
+  await full.locator("[data-server-tab='room']").click();
+  const maxed = full.locator("[data-part='mgset']");
+  await expect(maxed.locator("[data-part-maxed]")).toContainText("MAXED · 65 OF 65");
+  await expect(maxed.locator("[data-maxed-note]")).toContainText("grows with the machines that need this power");
+  await expect(maxed.locator("[data-action='buy-mgset']")).toHaveCount(0);
+  await expect(full.locator("[data-room-status='servers'] [data-status-bar='power']")).not.toHaveAttribute("data-bad", "");
+  expectClean(seen);
+  expectClean(seen2);
+  await ctx.close();
+});
+
 test("room equipment at its cap reads MAXED with no price", async ({ page }) => {
   const seen = await open(page, "/facilities/servers", late({ crayex: 2, chiller: 60, mgset: 60, generator: 2 }));
   await page.locator("[data-server-tab='room']").click();

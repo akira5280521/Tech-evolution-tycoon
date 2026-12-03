@@ -42,7 +42,7 @@ function belowInstalled(b) {
 }
 
 // When nothing more can be bought for a shortfall (every matching part is
-// at its cap, a cap that only ever applies to power now), say so instead of "add more".
+// at its live cap), say so instead of "add more". With a live cap that covers the room, this should not fire for cooling or power.
 function cappedOut(counts, kind, group, coolant) {
   const parts = PARTS.filter((p) => p.kind === kind && p.fits.includes("servers") && p.group === group && (kind !== "cool" || (p.coolant || "air") === coolant));
   if (!parts.length) return null;

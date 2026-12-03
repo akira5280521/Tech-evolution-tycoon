@@ -349,6 +349,14 @@ export function blankFacilities() {
 // refund what's over a board's slots.)
 // The most of one part a plant can hold: a memory stick is limited by the
 // board's slots (32 on a server board), anything else by MAX_PART.
+// At the cap: the same rule fitPart uses (memory in a server or card plant
+// goes by the board, so it never reads MAXED there; bench sticks stop at 8).
+export function partMaxed(part, owned, facilityId) {
+  if (!part) return false;
+  if (part.kind === "ram" && facilityId !== "bench") return false;
+  return (owned || 0) >= partMax(part, facilityId);
+}
+
 export function partMax(part, facilityId) {
   if (part?.starter) return part.max || 1;
   if (part?.kind === "ram") return facilityId === "mine" ? 2 : 32;

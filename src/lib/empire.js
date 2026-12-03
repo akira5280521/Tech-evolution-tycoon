@@ -830,6 +830,26 @@ export function swapQuote(state, from, to, amount, now = Date.now()) {
   const get = Math.min(room, Math.floor(give * rate));
   return { give: get > 0 ? Math.min(give, Math.ceil(get / rate)) : 0, get };
 }
+// What the SWAP button shows, from one place so the label and enabled state
+// can't disagree (tester video, Dec 3, 2026: the button flickered between
+// "SWAP 9 FOR 206 WOOD" and "NOT ENOUGH TO SWAP" every half second while
+// the wood bins sat at the cap and rows took wood out and put it back).
+// Target bins that are full use the same 99% on / 98% off hold as the FULL
+// badge, so the state only changes when the bins really fill or empty.
+// { status: "ok" | "none" | "small" | "full", give, get }
+export function swapOffer(state, from, to, amount, now = Date.now()) {
+  if (from === to || !SUPPLY_KEYS.includes(from) || !SUPPLY_KEYS.includes(to)) return { status: "none", give: 0, get: 0 };
+  const give = Math.min(Math.floor(state?.supply?.[from] || 0), Math.floor(amount));
+  if (!(give > 0)) return { status: "none", give: 0, get: 0 };
+  const rate = (materialPrice(from, now) / Math.max(1e-12, materialPrice(to, now))) * (1 - SWAP_FEE);
+  if (Math.floor(give * rate) < 1) return { status: "small", give: 0, get: 0 };
+  if (supplyFullShown(state, to)) return { status: "full", give: 0, get: 0 };
+  const q = swapQuote(state, from, to, amount, now);
+  // Under the 98-99% hold there is room unless the bins are tiny; show the
+  // whole lot's worth then, and swapMaterial takes only what fits.
+  if (!(q.get > 0)) return { status: "ok", give, get: Math.floor(give * rate) };
+  return { status: "ok", give: q.give, get: q.get };
+}
 export function swapMaterial(state, from, to, amount, now = Date.now()) {
   const q = swapQuote(state, from, to, amount, now);
   if (!(q.get > 0)) return false;

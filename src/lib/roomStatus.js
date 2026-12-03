@@ -6,20 +6,54 @@
 // (which is also the heat the room must remove), compute in FLOPS. The
 // limits keep the game's own rules: a room with half the generators it needs
 // can supply half its machines' real draw.
-import { MINE_RAM_GB, PARTS, TIERS, benchJob, benchStock, liveCounts, memSize, plantShort, plantStock, readFacilities, stageJobs } from "./facilities.js";
+import { MINE_RAM_GB, PARTS, TIERS, partMax, benchJob, benchStock, liveCounts, memSize, plantShort, plantStock, readFacilities, stageJobs } from "./facilities.js";
 import { MACHINE_SPECS, fmtBytes, fmtFlops, fmtKw } from "./machineSpecs.js";
 
 const EPS = 1e-6;
 const COOLANT = { air: "air", freon: "Freon", fluorinert: "Fluorinert", water: "chilled-water" };
 const GROUP = { room: "machine room", rack: "racks" };
 
-function bar(id, label, icon, value, limit, text, extra = {}) {
-  const v = Math.max(0, Number(value) || 0);
-  const l = Math.max(0, Number(limit) || 0);
-  // The bar runs to a little past the larger of the two, so the limit
-  // marker and an over-limit fill both stay on screen.
-  const top = Math.max(v, l) * 1.15 || 1;
-  return { id, label, icon, value: v, limit: l, text, fill: v / top, mark: l / top, bad: false, alert: null, ...extra };
+// Each bar (Andrew, Dec 3, 2026): the FILL is what the room produces or has
+// (compute running, storage, cooling, power supplied, network carried) and
+// the white MARKER sits at what the room needs (installed compute, data,
+// heat, draw, traffic), so the marker moves as the need moves. The scale
+// runs a little past the larger of the two, so the marker stays on screen
+// when the need is past what's made. A bar is short (red) exactly when the
+// fill ends left of the marker. The text reads "made / needed".
+function bar(id, label, icon, made, need, text, extra = {}) {
+  const m = Math.max(0, Number(made) || 0);
+  const n = Math.max(0, Number(need) || 0);
+  const top = Math.max(m, n) * 1.15 || 1;
+  return { id, label, icon, made: m, need: n, text, fill: m / top, mark: n / top, bad: false, alert: null, ...extra };
+}
+
+function short(b, alert) {
+  b.bad = true;
+  b.alert = alert;
+  return b;
+}
+
+// Compute running below what's installed is red too (the fill stops short
+// of its marker); the bar that causes it (power, heat, network) carries the
+// alert, so this one has none.
+function belowInstalled(b) {
+  if (b.need > 0 && b.made < b.need * 0.999) b.bad = true;
+  return b;
+}
+
+// When nothing more can be bought for a shortfall (every matching part is
+// at its cap, like 60 Chilled-water loops), say so instead of "add more".
+function cappedOut(counts, kind, group, coolant) {
+  const parts = PARTS.filter((p) => p.kind === kind && p.fits.includes("servers") && p.group === group && (kind !== "cool" || (p.coolant || "air") === coolant));
+  if (!parts.length) return null;
+  if (!parts.every((p) => (counts[p.id] || 0) >= partMax(p, "servers"))) return null;
+  return parts.map((p) => `${counts[p.id] || 0} ${p.name}${(counts[p.id] || 0) === 1 ? "" : "s"}`).join(", ");
+}
+
+function addText(name, fallback, capped) {
+  if (name) return `add ${/^[AEIOU]/i.test(name) ? "an " : "a "}${name}`;
+  if (capped) return `${capped} is the most you can own`;
+  return `add ${fallback}`;
 }
 
 function partName(short, kind) {
@@ -32,7 +66,7 @@ function alertText(what, name, fallback) {
 
 function serverStatus(state, counts) {
   const s = plantStock(counts, "servers");
-  const short = plantShort(state, "servers");
+  const shortPart = plantShort(state, "servers");
   // Real kW and FLOPS per group, from the machines installed.
   const real = { room: { kw: 0, by: {} }, rack: { kw: 0, by: {} } };
   let flops = 0;
@@ -60,56 +94,72 @@ function serverStatus(state, counts) {
   }
   // Supply and cooling in real kW: the game's ratio of what's installed to
   // what's needed, applied to the real draw.
+  //
+  // Power is shared only inside a room (machine room, racks) and each coolant
+  // cools only its own machines (facilities.js stock()), so spare air
+  // cooling in the racks can't cool a chilled-water machine. The bar used to
+  // add every coolant's capacity together (Dec 2022 tester save: 15.3 MW of
+  // cooling for 6.12 MW of heat) while the alert looked at chilled water
+  // alone. Now, while any room or coolant is short, the fill counts only the
+  // supply or cooling that reaches machines, so it ends left of the marker
+  // and agrees with the alert; with nothing short it shows the full capacity.
   let draw = 0;
-  let supply = 0;
+  let supplyAll = 0;
+  let supplyUsable = 0;
   let heat = 0;
-  let cooling = 0;
+  let coolAll = 0;
+  let coolUsable = 0;
   let powerShort = null;
   let coolShort = null;
   for (const [id, g] of Object.entries(s.groups)) {
     const r = real[id];
     if (g.watts <= 0) continue;
     draw += r.kw;
-    supply += r.kw * (g.power / g.watts);
-    if (g.power + EPS < g.watts && !powerShort) powerShort = id;
+    const made = r.kw * (g.power / g.watts);
+    supplyAll += made;
+    supplyUsable += Math.min(made, r.kw);
+    if (g.power + EPS < g.watts && !powerShort) powerShort = { group: id, made, need: r.kw };
     for (const [coolant, c] of Object.entries(g.by)) {
       if (c.watts <= 0) continue;
       const kw = r.by[coolant] || 0;
+      const cooled = kw * (c.cool / c.watts);
       heat += kw;
-      cooling += kw * (c.cool / c.watts);
-      if (c.cool + EPS < c.watts && !coolShort) coolShort = { group: id, coolant };
+      coolAll += cooled;
+      coolUsable += Math.min(cooled, kw);
+      if (c.cool + EPS < c.watts && !coolShort) coolShort = { group: id, coolant, made: cooled, need: kw };
     }
   }
+  const supply = powerShort ? supplyUsable : supplyAll;
+  const cooling = coolShort ? coolUsable : coolAll;
   const bars = [];
-  const compute = bar("compute", "COMPUTE", "cpu", running, flops, `${fmtFlops(running)} / ${fmtFlops(flops)}`, { tone: "blue" });
+  // Compute: running FLOPS against what the installed machines could run.
+  const compute = belowInstalled(bar("compute", "COMPUTE", "cpu", running, flops, `${fmtFlops(running)} / ${fmtFlops(flops)}`, { tone: "blue" }));
   bars.push(compute);
-  const storage = bar("storage", "STORAGE", "disk", s.need * 1e9, s.storage * 1e9, `${fmtBytes(s.need * 1e9)} / ${fmtBytes(s.storage * 1e9)}`, { tone: "green" });
-  if (s.need > 0 && s.storage < s.need) {
-    storage.bad = true;
-    storage.alert = alertText("Storage", partName(short, "disk"), "a disk");
-  }
+  const storage = bar("storage", "STORAGE", "disk", s.storage * 1e9, s.need * 1e9, `${fmtBytes(s.storage * 1e9)} / ${fmtBytes(s.need * 1e9)}`, { tone: "green" });
+  if (s.need > 0 && s.storage < s.need) short(storage, alertText("Storage", partName(shortPart, "disk"), "a disk"));
   bars.push(storage);
-  const heatBar = bar("heat", "HEAT", "heat", heat, cooling, `${fmtKw(heat)} / ${fmtKw(cooling)}`, { tone: "orange" });
+  // Heat: cooling is what's made, the machines' heat is what's needed.
+  const heatBar = bar("heat", "HEAT", "heat", cooling, heat, `${fmtKw(cooling)} / ${fmtKw(heat)}`, { tone: "orange" });
   if (coolShort) {
-    heatBar.bad = true;
-    const name = partName(short, "cool");
-    heatBar.alert = alertText("Cooling", name, `${COOLANT[coolShort.coolant] || coolShort.coolant} cooling for the ${GROUP[coolShort.group]}`);
+    const what = `${COOLANT[coolShort.coolant] || coolShort.coolant} cooling`;
+    const name = partName(shortPart, "cool");
+    // Name the real shortfall: which coolant, which room, and by how much.
+    const capped = name ? null : cappedOut(counts, "cool", coolShort.group, coolShort.coolant);
+    short(heatBar, `${what[0].toUpperCase()}${what.slice(1)} short in the ${GROUP[coolShort.group]} (${fmtKw(coolShort.made)} for ${fmtKw(coolShort.need)} of heat): ${addText(name, `more ${what}`, capped)}`);
   }
   bars.push(heatBar);
-  const power = bar("power", "POWER", "bolt", draw, supply, `${fmtKw(draw)} / ${fmtKw(supply)}`, { tone: "yellow" });
+  const power = bar("power", "POWER", "bolt", supply, draw, `${fmtKw(supply)} / ${fmtKw(draw)}`, { tone: "yellow" });
   if (powerShort) {
-    power.bad = true;
-    power.alert = alertText("Power", partName(short, "power"), `power for the ${GROUP[powerShort]}`);
+    const name = partName(shortPart, "power");
+    const capped = name ? null : cappedOut(counts, "power", powerShort.group);
+    short(power, `Power short in the ${GROUP[powerShort.group]} (${fmtKw(powerShort.made)} for ${fmtKw(powerShort.need)}): ${addText(name, "more power", capped)}`);
   }
   bars.push(power);
   const rackWork = s.groups.rack.work;
   if (rackWork > 0) {
     const carried = Math.min(s.linkCap, rackWork);
-    const net = bar("network", "NETWORK", "link", rackWork, carried, `${Math.round((carried / rackWork) * 100)}% of rack traffic`, { tone: "blue" });
-    if (s.netFactor < 0.999) {
-      net.bad = true;
-      net.alert = alertText("Network", partName(short, "link"), "a network switch");
-    }
+    const net = bar("network", "NETWORK", "link", s.linkCap, rackWork, `${Math.round((carried / rackWork) * 100)}% of rack traffic`, { tone: "blue" });
+    if (s.netFactor < 0.999) short(net, alertText("Network", partName(shortPart, "link"), "a network switch"));
     bars.push(net);
   }
   return { online, memBytes, bars };
@@ -117,39 +167,27 @@ function serverStatus(state, counts) {
 
 function cardPlantStatus(state, counts, facilityId) {
   const s = plantStock(counts, facilityId);
-  const short = plantShort(state, facilityId);
+  const shortPart = plantShort(state, facilityId);
   const mine = facilityId === "mine";
   const bars = [];
   const runningWork = s.work * s.speed;
-  bars.push(bar(mine ? "hash" : "compute", mine ? "HASH" : "COMPUTE", "cpu", runningWork, s.work, mine ? `${Math.round(runningWork)} / ${s.work} MH/s` : `${Math.round(runningWork)} / ${s.work} TFLOPS`, { tone: "blue" }));
-  const heat = bar("heat", "HEAT", "heat", s.watts, s.cool, `${fmtKw(s.watts / 1000)} / ${fmtKw(s.cool / 1000)}`, { tone: "orange" });
-  if (s.watts > 0 && s.cool < s.watts) {
-    heat.bad = true;
-    heat.alert = alertText("Cooling", partName(short, "cool"), "a cooler");
-  }
-  const power = bar("power", "POWER", "bolt", s.watts, s.power, `${fmtKw(s.watts / 1000)} / ${fmtKw(s.power / 1000)}`, { tone: "yellow" });
-  if (s.watts > 0 && s.power < s.watts) {
-    power.bad = true;
-    power.alert = alertText("Power", partName(short, "power"), "a power supply");
-  }
+  bars.push(belowInstalled(bar(mine ? "hash" : "compute", mine ? "HASH" : "COMPUTE", "cpu", runningWork, s.work, mine ? `${Math.round(runningWork)} / ${s.work} MH/s` : `${Math.round(runningWork)} / ${s.work} TFLOPS`, { tone: "blue" })));
+  const heat = bar("heat", "HEAT", "heat", s.cool, s.watts, `${fmtKw(s.cool / 1000)} / ${fmtKw(s.watts / 1000)}`, { tone: "orange" });
+  if (s.watts > 0 && s.cool < s.watts) short(heat, alertText("Cooling", partName(shortPart, "cool"), "a cooler"));
+  const power = bar("power", "POWER", "bolt", s.power, s.watts, `${fmtKw(s.power / 1000)} / ${fmtKw(s.watts / 1000)}`, { tone: "yellow" });
+  if (s.watts > 0 && s.power < s.watts) short(power, alertText("Power", partName(shortPart, "power"), "a power supply"));
   bars.push(power, heat);
   // Memory: the mine needs 16 GB; the cluster wants the RAM of the next
   // model its cards could train.
   const fit = TIERS.find((t) => s.vram >= t.vram && s.ram >= t.ram);
   const want = mine ? MINE_RAM_GB : Math.max(32, (TIERS.slice().reverse().find((t) => s.vram >= t.vram && s.ram < t.ram) || fit || TIERS[TIERS.length - 1]).ram);
   const mem = bar("memory", "MEMORY", "ram", s.ram, want, `${s.ram} / ${want} GB`, { tone: "green" });
-  if (s.gpus > 0 && (mine ? s.ram < MINE_RAM_GB : !fit)) {
-    mem.bad = true;
-    mem.alert = alertText("Memory", partName(short, "ram"), "more RAM");
-  }
+  if (s.gpus > 0 && (mine ? s.ram < MINE_RAM_GB : !fit)) short(mem, alertText("Memory", partName(shortPart, "ram"), "more RAM"));
   bars.push(mem);
   if (!mine && s.gpus > 1) {
     const carried = Math.min(s.linkCap, s.work);
-    const net = bar("network", "NETWORK", "link", s.work, carried, `${Math.round((carried / s.work) * 100)}% of card traffic`, { tone: "blue" });
-    if (s.netFactor < 0.999) {
-      net.bad = true;
-      net.alert = alertText("Network", partName(short, "link"), "a card link");
-    }
+    const net = bar("network", "NETWORK", "link", s.linkCap, s.work, `${Math.round((carried / s.work) * 100)}% of card traffic`, { tone: "blue" });
+    if (s.netFactor < 0.999) short(net, alertText("Network", partName(shortPart, "link"), "a card link"));
     bars.push(net);
   }
   return { online: s.gpus, bars };
@@ -158,7 +196,7 @@ function cardPlantStatus(state, counts, facilityId) {
 function benchStatus(state, counts) {
   const b = benchStock(counts, { oc: state?.benchOc !== false });
   const bars = [];
-  bars.push(bar("compute", "SPEED", "cpu", b.cpuPerf, b.cpu ? b.cpu.perf * (b.ocOn ? 1.1 : 1) : 0, b.cpu ? `${Math.round((b.cpuPerf / (b.cpu.perf || 1)) * 100)}% of the ${b.cpu.name}` : "No CPU", { tone: "blue" }));
+  bars.push(belowInstalled(bar("compute", "SPEED", "cpu", b.cpuPerf, b.cpu ? b.cpu.perf * (b.ocOn ? 1.1 : 1) : 0, b.cpu ? `${Math.round((b.cpuPerf / (b.cpu.perf || 1)) * 100)}% of the ${b.cpu.name}` : "No CPU", { tone: "blue" })));
   // Memory in the bench's own words (KB, MB), and no "0 B / 0 B" (it read
   // like "08/08" in the status font) before there's a CPU to want any.
   const mem = bar("memory", "MEMORY", "ram", b.ramMb * 1e6, b.needMb * 1e6, b.cpu ? `${memSize(b.ramMb)} / ${memSize(b.needMb)}` : `${memSize(b.ramMb)} · no CPU yet`, { tone: "green" });
@@ -167,14 +205,14 @@ function benchStatus(state, counts) {
     mem.alert = "Memory short: add memory sticks";
   }
   bars.push(mem);
-  const heat = bar("heat", "HEAT", "heat", b.heat, b.coolCap, `${Math.round(b.heat)} / ${Math.round(b.coolCap)} W`, { tone: "orange" });
+  const heat = bar("heat", "HEAT", "heat", b.coolCap, b.heat, `${Math.round(b.coolCap)} / ${Math.round(b.heat)} W`, { tone: "orange" });
   if (b.cpu && b.heat > 5 && b.coolCap < b.heat) {
     heat.bad = true;
     heat.alert = "Cooling short: add a CPU cooler that fits";
   }
   bars.push(heat);
   if (b.board && (!b.board.builtin || b.board.builtinWatts > 0)) {
-    const power = bar("power", "POWER", "bolt", b.draw, b.supply || 0, `${Math.round(b.draw)} / ${b.supply || 0} W`, { tone: "yellow" });
+    const power = bar("power", "POWER", "bolt", b.supply || 0, b.draw, `${b.supply || 0} / ${Math.round(b.draw)} W`, { tone: "yellow" });
     if (b.draw > (b.supply || 0)) {
       power.bad = true;
       power.alert = b.board.builtin ? "Power short: the built-in supply is too small" : "Power short: add a bigger power supply";
@@ -184,7 +222,7 @@ function benchStatus(state, counts) {
   return { online: b.cpu ? 1 : 0, bars };
 }
 
-// { online, bars: [{ id, label, icon, value, limit, text, fill, mark, bad, alert, tone }] }
+// { online, bars: [{ id, label, icon, made, need, text, fill, mark, bad, alert, tone }] }
 export function roomStatus(state, facilityId) {
   // Machines still coming online don't count yet (T5 item 61).
   const counts = liveCounts({ ...state, facilities: readFacilities(state?.facilities) }, facilityId);

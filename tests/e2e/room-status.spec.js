@@ -22,10 +22,12 @@ test("server room status: real kW and FLOPS, red Heat and Power bars with alerts
   await expect(panel.locator("[data-status-bar]")).toHaveCount(4);
   await expect(panel.locator("[data-status-bar='compute']")).toContainText("COMPUTE");
   await expect(panel.locator("[data-status-bar='compute'] [data-status-value]")).toContainText("/ 320 MFLOPS");
-  await expect(panel.locator("[data-status-bar='heat'] [data-status-value]")).toContainText("230 kW /");
+  // Figures read made / needed: cooling / heat, supply / draw.
+  await expect(panel.locator("[data-status-bar='heat'] [data-status-value]")).toContainText("/ 230 kW");
   await expect(panel.locator("[data-status-bar='heat']")).toHaveAttribute("data-bad", "");
-  await expect(panel.locator("[data-status-bar='heat'] [data-status-alert]")).toContainText("Cooling short: add");
-  await expect(panel.locator("[data-status-bar='power'] [data-status-alert]")).toContainText("Power short: add");
+  await expect(panel.locator("[data-status-bar='heat'] [data-status-alert]")).toContainText("Freon cooling short in the machine room");
+  await expect(panel.locator("[data-status-bar='power'] [data-status-alert]")).toContainText("Power short in the machine room");
+  await expect(panel.locator("[data-status-legend]")).toContainText("▲ = needed");
   await expect(panel.locator("[data-status-bar='storage']")).not.toHaveAttribute("data-bad", "");
   await expect(panel.locator("[data-status-mark]")).toHaveCount(4);
   await expect(panel.locator("[data-status-summary]")).toContainText("3 online");

@@ -96,7 +96,7 @@ test("Research Servers: machines and room equipment tabs, Home PC points to the 
   await expect(page.locator("[data-part='mgset']")).toHaveCount(0);
   const shortcut = page.locator("[data-limit-shortcut]");
   await expect(shortcut).toContainText("ADD ROOM EQUIPMENT");
-  await expect(page.locator("[data-status-bar='power'] [data-status-alert]")).toContainText("Power short: add");
+  await expect(page.locator("[data-status-bar='power'] [data-status-alert]")).toContainText("Power short in the machine room");
   await shortcut.click();
   await expect(page.locator("[data-server-tab='room']")).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("[data-part='mgset']")).toBeVisible();

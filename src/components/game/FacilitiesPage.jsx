@@ -18,6 +18,7 @@ import {
   partCost,
   partLock,
   partMax,
+  partMaxed,
   REBUILD_SECONDS,
   rebuildCost,
   rebuildReady,
@@ -61,7 +62,11 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
   const short = partShort(state, part);
   const mats = partMaterials(part);
   const building = !part.starter && !!roomJob(state, facilityId);
-  const affordable = open && !building && !lock && !part.soon && !fit.reason && !short.length && Number.isFinite(cost) && cash >= cost && owned < partMax(part, facilityId);
+  // At its cap (60 room units, one switch, 8 sticks...): MAXED, no price
+  // (GD-15 item 11; tester Dec 3). Bench boards and CPUs say ON THE BENCH.
+  const onBench = facilityId === "bench" && owned > 0 && part.kind !== "stick";
+  const maxed = !onBench && partMaxed(part, owned, facilityId);
+  const affordable = open && !building && !lock && !part.soon && !maxed && !fit.reason && !short.length && Number.isFinite(cost) && cash >= cost && owned < partMax(part, facilityId);
   const misfit = facilityId === "bench" && !(owned > 0 && part.kind !== "stick") ? misfitLabel(part, fit.reason) : null;
   const installs = stageJobs(state).filter((j) => j.kind === "install" && j.facilityId === facilityId && j.partId === part.id);
   return (
@@ -83,7 +88,10 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
             <PartValue state={state} facilityId={facilityId} part={part} business={business} />
           )}
         </div>
-        <span className="shrink-0 font-term text-base leading-5 text-[var(--game-accent)]">×{owned}</span>
+        <span className="flex shrink-0 flex-col items-end">
+          <span className="font-term text-base leading-5 text-[var(--game-accent)]">×{owned}</span>
+          {maxed && <span data-part-maxed-badge className="border-2 border-[var(--game-success)] px-1 font-pixel text-[0.45rem] leading-3 text-[var(--game-success)]">MAX</span>}
+        </span>
         <ItemHelp kind="part" id={`${facilityId}:${part.id}`} state={state} name={part.name} className="-mr-1 -mt-2.5" />
       </div>
       {facilityId === "servers" && part.kind === "server" && (
@@ -101,6 +109,10 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
       )}
       {part.soon ? (
         <p className="mt-2 font-pixel text-[0.5rem] leading-4 text-[var(--game-muted)] opacity-60">COMING SOON</p>
+      ) : maxed && open && !lock ? (
+        <p data-part-maxed className="mt-2 flex min-h-12 items-center justify-center border-2 border-[var(--game-success)] px-3 font-pixel text-[0.55rem] text-[var(--game-success)]">
+          MAXED · {owned} OF {partMax(part, facilityId)}
+        </p>
       ) : (
         <div className="mt-2">
           <GoldButton dataAttr={`buy-${part.id}`} disabled={!affordable} onClick={onBuy}>

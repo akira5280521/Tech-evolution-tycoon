@@ -25,12 +25,26 @@ test("a full 1977 board's memory alert says swap, in chips, and never 'sticks'",
   expectClean(seen);
 });
 
-test("a board too small for its CPU names the limit, not an upgrade", async ({ page }) => {
+test("the Deskpro 386's old chip banks are told which real memory board to buy, not that it's stuck", async ({ page }) => {
   const seen = await open(page, "/facilities/bench", at("laptops", { "b-deskpro": 1, "c-386": 1, "m-41256": 4 }));
   const alert = page.locator("[data-room-status='bench'] [data-status-bar='memory'] [data-status-alert]");
-  await expect(alert).toContainText("Memory limited: the Compass Deskpro 386 board holds 1 MB at most");
+  await expect(alert).toContainText("Memory short: all 4 slots are full; swap the 256 KB of 41256 chips for a Compass 2 MB 32-bit memory board");
+  await expect(alert).not.toContainText("Memory limited");
   expectClean(seen);
 });
+
+for (const [name, era, bench] of [
+  ["Deskpro 386", "laptops", { "b-deskpro": 1, "c-386": 1, "m-cpq2": 1 }],
+  ["Archimedes A310", "laptops", { "b-a310": 1, "c-arm2": 1, "m-a310-1": 1 }],
+  ["Amiga 1200", "multimedia", { "b-a1200": 1, "c-68030": 1, "m-a1200-chip": 1, "m-a1200-fast4": 1 }],
+]) {
+  test(`the ${name} reaches its CPU's memory: no memory alert`, async ({ page }) => {
+    const seen = await open(page, "/facilities/bench", at(era, bench));
+    await expect(page.locator("[data-room-status='bench'] [data-status-bar='memory']")).toBeVisible();
+    await expect(page.locator("[data-room-status='bench'] [data-status-bar='memory'] [data-status-alert]")).toHaveCount(0);
+    expectClean(seen);
+  });
+}
 
 test("the Z80 and 8080 cards name the board that fits", async ({ page }) => {
   const seen = await open(page, "/facilities/bench", at("homepc"));
@@ -71,4 +85,26 @@ test("a permanent perk shows the year's price and is locked until you have it", 
   await expect(scale).toBeDisabled();
   await expect(page.locator("text=690 R&D").first()).toBeVisible();
   expectClean(seen);
+});
+
+test("a perk you can't afford says why", async ({ page }) => {
+  const poor = await open(page, "/research#specialty", at("homepc", {}, { data: 600 }));
+  await tipsOff(page);
+  await expect(page.locator("[data-action='scale']")).toBeDisabled();
+  await expect(page.locator("[data-specialty-why='scale']")).toHaveText("Needs 690 R&D points; you have 600.");
+  expectClean(poor);
+});
+
+test("starting a perk spends its points at once", async ({ page }) => {
+  const rich = await open(page, "/research#specialty", at("homepc", {}, { data: 700 }));
+  await tipsOff(page);
+  await expect(page.locator("[data-specialty-why='scale']")).toHaveCount(0);
+  await page.locator("[data-action='scale']").click();
+  await expect(page.locator("[data-progress-bar='specialty']")).toBeVisible();
+  await expect(page.locator("[data-specialty-why='signal']")).toContainText("busy");
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("pc-tycoon-save-v1")));
+  expect(saved.researchJob.paid).toBe(true);
+  expect(saved.researchJob.cost).toBe(690);
+  expect(saved.data).toBeLessThan(100);
+  expectClean(rich);
 });

@@ -1326,10 +1326,13 @@ function copyTimedJob(job) {
   return clean ? { ...clean } : null;
 }
 
+// The perk's R&D points leave when the research STARTS (Andrew, Dec 3, 2026),
+// at the year's price, which the job keeps (cost) and marks paid.
 export function beginResearch(state, id, now) {
-  if (timedJob(state.researchJob)) return false;
-  if (!canCommit(state, id)) return false;
-  state.researchJob = { id, startedAt: now, readyAt: now + RESEARCH_MS, cost: specialtyCost(state) };
+  if (specialtyBlock(state, id)) return false;
+  const cost = specialtyCost(state);
+  state.data -= cost;
+  state.researchJob = { id, startedAt: now, readyAt: now + RESEARCH_MS, cost, paid: true };
   state.modStamp = (state.modStamp || 0) + 1;
   return true;
 }
@@ -1374,7 +1377,10 @@ export function finishTimedWork(state, now) {
   state.researchJob = research;
   if (research && jobDone(research, now)) {
     state.researchJob = null;
-    if (commitSpecialty(state, research.id, Number.isFinite(research.cost) && research.cost > 0 ? research.cost : SPECIALTY_COST)) notes.push({ type: "research", id: research.id });
+    // Already paid at the start. A job saved before that rule (no `paid`)
+    // was started at the old price and is never charged again.
+    if (grantSpecialty(state, research.id)) notes.push({ type: "research", id: research.id });
+    else if (research.paid && Number.isFinite(research.cost) && research.cost > 0) state.data = (state.data || 0) + research.cost;
   }
   const refine = timedJob(state.refineJob);
   state.refineJob = refine;
@@ -1488,25 +1494,39 @@ export function buyShopItem(state, id, now = Date.now()) {
   return { ok: true, cost: quote.cost, detail: "The next manager is free." };
 }
 
+// Why a perk can't start right now, in the player's words; null when it can.
+export function specialtyBlock(state, id) {
+  const spec = SPECIALTIES.find((entry) => entry.id === id);
+  if (!spec) return "That perk doesn't exist.";
+  if (timedJob(state.researchJob)) return "The lab is busy with another perk.";
+  if ((state.specialties || []).includes(id)) return `${spec.name} is already yours.`;
+  const slots = specialtySlots(state);
+  if ((state.specialties || []).length >= slots) return `All ${slots} perk ${slots === 1 ? "slot is" : "slots are"} taken.`;
+  const cost = specialtyCost(state);
+  const have = Math.floor(state.data || 0);
+  if (have < cost) return `Needs ${cost.toLocaleString("en-US")} R&D points; you have ${have.toLocaleString("en-US")}.`;
+  return null;
+}
+
 export function canCommit(state, id) {
-  if (timedJob(state.researchJob)) return false;
+  return !specialtyBlock(state, id);
+}
+
+function grantSpecialty(state, id) {
   if (!SPECIALTIES.some((entry) => entry.id === id)) return false;
   if ((state.specialties || []).includes(id)) return false;
   if ((state.specialties || []).length >= specialtySlots(state)) return false;
-  if ((state.data || 0) < specialtyCost(state)) return false;
+  state.specialties = [...(state.specialties || []), id];
+  state.modStamp = (state.modStamp || 0) + 1;
   return true;
 }
 
-// cost: the price locked when the research began (a job from before the
-// year-based price has none and keeps the old 10).
+// Takes a perk at once for `cost` (the year's price by default). The lab's
+// research doesn't use it: beginResearch pays when it starts.
 export function commitSpecialty(state, id, cost = specialtyCost(state)) {
-  if (!SPECIALTIES.some((entry) => entry.id === id)) return false;
-  if ((state.specialties || []).includes(id)) return false;
-  if ((state.specialties || []).length >= specialtySlots(state)) return false;
   if ((state.data || 0) < cost) return false;
+  if (!grantSpecialty(state, id)) return false;
   state.data -= cost;
-  state.specialties = [...(state.specialties || []), id];
-  state.modStamp = (state.modStamp || 0) + 1;
   return true;
 }
 

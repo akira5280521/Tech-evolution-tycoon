@@ -5,11 +5,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
-import { PARTS, benchHint, benchMemoryFix, benchStock, cpuBoardNote, cpuFitsBoard } from "../../src/lib/facilities.js";
+import { PARTS, benchHint, benchMemoryFix, benchStock, cpuBoardNote, cpuFitsBoard, fitPart } from "../../src/lib/facilities.js";
 import { RESEARCH, researchItem } from "../../src/lib/research.js";
 import { roomStatus } from "../../src/lib/roomStatus.js";
+import { SAVE_VERSION, migrateSave } from "../../src/lib/gameSave.js";
 import { HQ_FLOOR_ART, hqFloorArt } from "../../src/lib/hqArt.js";
-import { SPECIALTIES, SPECIALTY_COST, beginResearch, blankMeta, canCommit, commitSpecialty, finishTimedWork, specialtyCost } from "../../src/lib/empire.js";
+import { SPECIALTIES, SPECIALTY_COST, beginResearch, blankMeta, canCommit, commitSpecialty, finishTimedWork, specialtyBlock, specialtyCost } from "../../src/lib/empire.js";
 
 const upTo = (id, done = RESEARCH.map((e) => e.id), bench = {}) => ({
   biz: BUSINESSES.map((b, i) => ({ id: b.id, owned: i <= BUSINESSES.findIndex((x) => x.id === id) ? 1 : 0 })),
@@ -37,48 +38,72 @@ test("a full 1977 board never asks to 'add memory sticks': it says swap, in chip
   assert.equal(memAlert(upTo("homepc", undefined, { "b-orchard2": 1, "c-6502": 1, "m-4116": 1 })), null);
 });
 
-test("memory advice is never impossible: following it always closes the gap, or the board is named as the limit", () => {
+test("every board and CPU that fit together can reach the CPU's memory, and the advice says how", () => {
   const boards = PARTS.filter((p) => p.kind === "board" && p.fits.includes("bench"));
   const chips = PARTS.filter((p) => p.kind === "cpu" && p.fits.includes("bench"));
   const sticks = PARTS.filter((p) => p.kind === "stick" && p.fits.includes("bench"));
-  let hard = 0;
   let checked = 0;
   for (const board of boards) {
     for (const chip of chips) {
       if (cpuFitsBoard(chip, board)) continue;
-      const mine = sticks.filter((m) => m.mem === board.mem);
-      if (!mine.length) continue;
+      const mine = sticks.filter((m) => m.mem === board.mem && (!m.only || m.only.includes(board.id)));
+      assert.ok(mine.length, `${board.id} has memory`);
       // Every slot full of the smallest memory: the worst start.
       const small = mine.slice().sort((a, b) => a.mb - b.mb)[0];
-      const counts = { [board.id]: 1, [chip.id]: 1, [small.id]: board.slots };
-      const s = upTo("supercluster", undefined, counts);
-      const b = benchStock(counts);
+      let counts = { [board.id]: 1, [chip.id]: 1, [small.id]: Math.min(board.slots, small.maxOwn || board.slots) };
+      const s = () => upTo("supercluster", undefined, counts);
+      let b = benchStock(counts);
       if (b.ramMb >= b.needMb) continue;
       checked++;
-      const fix = benchMemoryFix(s, counts, b);
-      assert.ok(fix, `${board.id}+${chip.id} has no advice`);
-      const top = Math.max(...mine.map((m) => m.mb));
-      if (board.slots * top < chip.ramMb - 1e-9) {
-        hard++;
-        assert.equal(fix.hard, true, `${board.id}+${chip.id}`);
-        assert.match(fix.alert, /^Memory limited: .* holds .* at most/);
-        assert.doesNotMatch(fix.alert, /swap|add /);
-      } else {
-        assert.equal(fix.hard, false, `${board.id}+${chip.id}`);
+      // Follow the advice (buying the biggest memory that fits) until the CPU has its memory.
+      for (let i = 0; i < board.slots + 3 && b.ramMb < b.needMb - 1e-9; i++) {
+        const fix = benchMemoryFix(s(), counts, b);
+        assert.ok(fix, `${board.id}+${chip.id} has no advice`);
+        assert.equal(fix.hard, false, `${board.id}+${chip.id} is stuck: ${fix.alert}`);
         assert.match(fix.alert, /^Memory short: (all \d+ slots are full; swap|add)/);
-        // Do what it says: the biggest bank in every slot reaches the CPU's need.
-        assert.ok(board.slots * top >= chip.ramMb - 1e-9);
+        const step = mine.map((m) => ({ m, fit: fitPart(counts, "bench", m.id) })).filter((x) => !x.fit.reason && benchStock(x.fit.counts).ramMb > b.ramMb + 1e-9)
+          .sort((x, y) => benchStock(y.fit.counts).ramMb - benchStock(x.fit.counts).ramMb)[0];
+        assert.ok(step, `${board.id}+${chip.id}: no part can be added`);
+        counts = step.fit.counts;
+        b = benchStock(counts);
       }
+      assert.ok(b.ramMb >= b.needMb - 1e-9, `${board.id}+${chip.id}: ${b.ramMb} MB of ${b.needMb} MB`);
     }
   }
-  assert.ok(checked > 50 && hard >= 3, `${checked} checked, ${hard} hard`);
+  assert.ok(checked > 50, `${checked} checked`);
 });
 
-test("a board that can't hold what the CPU wants says so", () => {
-  const counts = { "b-deskpro": 1, "c-386": 1, "m-41256": 4 };
-  const s = upTo("laptops", undefined, counts);
-  const alert = memAlert(s);
-  assert.match(alert, /^Memory limited: the Compass Deskpro 386 board holds 1 MB at most and the Chipwright 386 wants 2 MB/);
+test("the Deskpro 386, the A310 and the A1200 hold what their CPUs want, with their real limits", () => {
+  const cap = (id) => part(id).memCap;
+  assert.equal(cap("b-deskpro"), 10); // 2 MB system board + 8 MB 32-bit expansion board
+  assert.equal(cap("b-a310"), 4); // the third-party upgrades' limit
+  assert.equal(cap("b-a1200"), 10); // 2 MB Chip RAM + 8 MB of 24-bit Fast RAM
+  const fill = (counts, ids) => ids.reduce((c, id) => fitPart(c, "bench", id).counts || c, counts);
+  const check = (boardId, chipId, ids, mb) => {
+    const counts = fill({ [boardId]: 1, [chipId]: 1 }, ids);
+    assert.ok(benchStock(counts).ramMb >= mb - 1e-9, `${boardId}+${chipId}`);
+    assert.equal(benchStock(counts).memory, 1, `${boardId}+${chipId} has all its memory`);
+  };
+  check("b-deskpro", "c-386", ["m-cpq2"], 2);
+  check("b-deskpro", "c-386", ["m-cpq2", "m-cpq8"], 10);
+  check("b-a310", "c-arm2", ["m-a310-1"], 1);
+  check("b-a1200", "c-68020", ["m-a1200-chip"], 1);
+  check("b-a1200", "c-68030", ["m-a1200-chip", "m-a1200-fast4"], 4);
+  check("b-a1200", "c-68040", ["m-a1200-chip", "m-a1200-fast8"], 8);
+  // Past the real limit, the bench refuses.
+  const full = fill({ "b-deskpro": 1, "c-386": 1 }, ["m-cpq2", "m-cpq8"]);
+  assert.match(fitPart(full, "bench", "m-cpq4").reason, /10 MB at most|takes one|slots are full/);
+  const a1200 = fill({ "b-a1200": 1, "c-68020": 1 }, ["m-a1200-chip", "m-a1200-fast8"]);
+  assert.match(fitPart(a1200, "bench", "m-a1200-fast4").reason, /10 MB at most|slots are full/);
+  // The A310's 4 MB board replaces the stock 1 MB; an A310 can't take more than 4 MB.
+  const up = fitPart(fill({ "b-a310": 1, "c-arm2": 1 }, ["m-a310-1"]), "bench", "m-a310-4");
+  assert.ok(!up.reason && benchStock(up.counts).ramMb === 4);
+  // Their memory fits no other board.
+  assert.match(fitPart({ "b-5150": 1, "c-8088": 1 }, "bench", "m-cpq8").reason, /only/);
+  assert.match(fitPart({ "b-a1200": 1, "c-68020": 1 }, "bench", "m-a310-4").reason, /only/);
+  // The advice for the Deskpro's old 256 KB banks now says what to buy, not that it's stuck.
+  const stale = { "b-deskpro": 1, "c-386": 1, "m-41256": 4 };
+  assert.match(memAlert(upTo("laptops", undefined, stale)), /^Memory short: all 4 slots are full; swap the 256 KB of 41256 chips for a Compass 2 MB 32-bit memory board/);
 });
 
 test("research chains by maker line: no CGA after the Videoterm, the IMSANE after the Altair 8800", () => {
@@ -143,15 +168,28 @@ function perkState(era, data) {
   return { ...blankMeta(), ...upTo(era), data, specialties: [], singularities: 0, researchJob: null };
 }
 
-test("a perk needs the year's price in R&D points, and keeps the price it started at", () => {
+test("a perk's R&D points leave when the research starts, at the year's price, and finishing charges nothing more", () => {
   const s = perkState("homepc", 689);
   assert.equal(canCommit(s, "scale"), false);
+  assert.match(specialtyBlock(s, "scale"), /^Needs 690 R&D points; you have 689\.$/);
+  assert.equal(beginResearch(s, "scale", 1.8e12), false, "can't start without the points");
+  assert.equal(s.researchJob, null);
+  assert.equal(s.data, 689, "nothing was spent");
   s.data = 700;
   assert.equal(canCommit(s, "scale"), true);
+  assert.equal(specialtyBlock(s, "scale"), null);
   const now = 1.8e12;
   assert.equal(beginResearch(s, "scale", now), true);
+  // Spent at the start, with the price and the paid mark kept on the job.
+  assert.equal(s.data, 10);
   assert.equal(s.researchJob.cost, 690);
-  // A new era opens while it researches: the price started at holds.
+  assert.equal(s.researchJob.paid, true);
+  assert.deepEqual(s.specialties, []);
+  // While it runs, nothing else can start and no second charge appears.
+  assert.match(specialtyBlock(s, "signal"), /busy/);
+  assert.equal(beginResearch(s, "signal", now + 1000), false);
+  assert.equal(s.data, 10);
+  // A new era opens while it researches: the price paid holds, and finishing charges nothing.
   s.biz = upTo("supercluster").biz;
   assert.ok(specialtyCost(s) > 690);
   finishTimedWork(s, s.researchJob.readyAt + 1);
@@ -159,15 +197,45 @@ test("a perk needs the year's price in R&D points, and keeps the price it starte
   assert.equal(s.data, 10);
 });
 
-test("a perk job from before the year-based price still costs the old 10", () => {
+test("a save with a perk job already running (from the old charge-at-finish rule) finishes free, never charged again", () => {
+  // No `paid` mark: started under the old rule, at the old price of 10.
   const s = perkState("supercluster", 12);
   s.researchJob = { id: "signal", startedAt: 1.8e12, readyAt: 1.8e12 + 20000 };
+  assert.match(specialtyBlock(s, "scale"), /busy/);
   finishTimedWork(s, 1.8e12 + 30000);
   assert.deepEqual(s.specialties, ["signal"]);
-  assert.equal(s.data, 2);
+  assert.equal(s.data, 12, "no charge at the new price, none at the old either");
+  // Same for a job that carries a price but no paid mark (the build between).
+  const mid = perkState("supercluster", 50);
+  mid.researchJob = { id: "scale", startedAt: 1.8e12, readyAt: 1.8e12 + 20000, cost: 6100 };
+  finishTimedWork(mid, 1.8e12 + 30000);
+  assert.deepEqual(mid.specialties, ["scale"]);
+  assert.equal(mid.data, 50);
+  // The reason also says when the points are short.
   const poor = perkState("supercluster", 12);
   assert.equal(canCommit(poor, "scale"), false);
+  assert.match(specialtyBlock(poor, "scale"), /^Needs 6,100 R&D points; you have 12\.$/);
   assert.equal(commitSpecialty(poor, "scale"), false);
   assert.equal(poor.data, 12);
   assert.ok(SPECIALTIES.every((p) => p.cost === SPECIALTY_COST));
+});
+
+test("a paid perk job that can't be granted at the end gives its points back", () => {
+  const s = perkState("homepc", 700);
+  assert.equal(beginResearch(s, "scale", 1.8e12), true);
+  s.specialties = ["scale"]; // somehow already owned
+  finishTimedWork(s, s.researchJob.readyAt + 1);
+  assert.equal(s.data, 700);
+  assert.deepEqual(s.specialties, ["scale"]);
+});
+
+test("the research job, with its paid mark, survives a save and load", () => {
+  const job = { id: "scale", startedAt: 1.8e12, readyAt: 1.8e12 + 20000, cost: 690, paid: true };
+  const loaded = migrateSave({ version: SAVE_VERSION, researchJob: job });
+  assert.deepEqual(loaded.researchJob, job);
+  const s = perkState("homepc", 10);
+  s.researchJob = loaded.researchJob;
+  finishTimedWork(s, job.readyAt + 1);
+  assert.deepEqual(s.specialties, ["scale"]);
+  assert.equal(s.data, 10, "a reloaded paid job isn't charged again");
 });

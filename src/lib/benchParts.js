@@ -94,6 +94,7 @@ export const BENCH_BOARDS = [
   board("b-8rda", "Epoxy 8RDA+ board", 2002, "socketa", ["tbird", "xp"], "ddr", 3, 400, ["oc"], "agp-1.5", 0, "2002: nForce2, dual-channel DDR for Socket A."),
   board("b-875p", "Chipwright 875P board", 2003, "s478", ["p4-400", "p4-800"], "ddr", 4, 400, [], "agp-1.5", 0, "2003: an 800 MHz bus, dual-channel DDR-400 and AGP 8x."),
   board("b-ic7", "Bitty IC7-MAX3 board", 2003, "s478", ["p4-400", "p4-800"], "ddr", 4, 400, ["oc"], "agp-1.5", 0, "2003: an 875P board built for overclocking."),
+  board("b-k8t800", "Viable Chips K8T800 board", 2003, "s754", ["k8"], "ddr", 3, 400, [], "agp-1.5", 0, "2003: Socket 754 for the first 64-bit chips, one channel of DDR-400 and AGP 8x."),
   board("b-nf3", "Raster nForce3 Ultra board", 2004, "s939", ["k8", "k8x2"], "ddr", 4, 400, ["oc"], "agp-1.5", 0, "2004: Socket 939 with an AGP slot."),
   board("b-nf4", "Raster nForce4 board", 2004, "s939", ["k8", "k8x2"], "ddr", 4, 400, ["oc"], "pcie", 1, "2004: Socket 939 with PCI Express graphics."),
   board("b-lanparty", "DFY LanParty nF4 board", 2005, "s939", ["k8", "k8x2"], "ddr", 4, 500, ["oc"], "pcie", 1, "2005: a glowing nForce4 board for overclockers."),
@@ -257,7 +258,7 @@ export const BENCH_CPUS = [
   cpu("c-xp", "Alder 1800+", 2001, "cpu-xp", "socketa", "xp", 6.8, 256, null, false, 0, "2001: 1.53 GHz on a 133 MHz bus, rated against a 1.8 GHz rival."),
   cpu("c-p4", "Chipwright P4 3.0C", 2003, "cpu-p4", "s478", "p4-800", 7.3, 512, null, false, 0, "2003: 3 GHz, an 800 MHz bus and two threads on one core."),
   cpu("c-p4560", "Chipwright P4 560", 2004, "cpu-p4560", "lga775", "p4-775", 7.9, 1024, null, false, 0, "2004: 3.6 GHz on the new LGA775 socket, pins in the board instead of the chip."),
-  cpu("c-a64", "Alder 64", 2003, "cpu-alder64", "s939", "k8", 7.6, 512, { ddr: 400 }, false, 0, "2003: the first 64-bit PC chip, memory controller on the chip."),
+  cpu("c-a64", "Alder 64", 2003, "cpu-alder64", ["s754", "s939"], "k8", 7.6, 512, { ddr: 400 }, false, 0, "2003: the first 64-bit PC chip, memory controller on the chip. It launched on Socket 754; Socket 939 followed in 2004."),
   cpu("c-x2", "Alder X2 4800+", 2005, "cpu-x2", "s939", "k8x2", 9.2, 1024, { ddr: 400 }, false, 0, "2005: two cores, 2.4 GHz."),
   cpu("c-dual", "Chipwright Dual", 2005, "cpu-dual", "lga775", "pd", 8.8, 1024, null, false, 0, "2005: two cores in one package, 2.8 GHz."),
   cpu("c-e6600", "Chipwright E6600", 2006, "cpu-e6600", "lga775", "c2", 10.5, 1024, null, false, 0, "2006: two cores, 2.4 GHz, far more done per clock."),
@@ -759,7 +760,7 @@ function fpu(id, name, year, research, socket, spec) {
 }
 export const BENCH_FPUS = [
   fpu("f-8087", "Chipwright 8087", 1980, "fpu-8087", "8087", "1980: floating-point math for the 8088 and 8086, about 50 kFLOPS."),
-  fpu("f-287", "Chipwright 287", 1984, "fpu-287", "287", "1984: the math partner for the 286."),
+  fpu("f-287", "Chipwright 287", 1982, "fpu-287", "287", "1982: the math partner for the 286."),
   fpu("f-387", "Chipwright 387", 1987, "fpu-387", "387", "1987: the math partner for the 386."),
   fpu("f-fasmath", "Cyclix FasMath 83D87", 1989, "fpu-fasmath", "387", "1989: a faster 387 from Cyclix's first product line."),
 ];
@@ -896,8 +897,8 @@ export const BENCH_COOLERS = [
   cooler("h-slot", "Slot cartridge cooler", 1997, "cool-slot", ["slot1", "slota"], 60, 40, "1997: a heatsink and fans bolted to the CPU cartridge."),
   cooler("h-orb", "Thermalbake Golden Orb", 1999, "cool-orb", ["socket7", "socketa"], 70, 45, "1999: a round gold heatsink with a fan sunk in the middle."),
   cooler("h-pal8045", "Beta Nova PAL8045", 2000, "cool-pal8045", ["socketa", "s478"], 95, 60, "2000: a tall copper-based heatsink for Socket A, from a maker long gone."),
-  cooler("h-cnps7000", "Zillman CNPS7000", 2003, "cool-cnps7000", ["socketa", "s478", "s939", "lga775"], 115, 105, "2003: a copper flower of fins, from a maker that went bankrupt in 2014."),
-  cooler("h-ninja", "Sickle Ninja", 2005, "cool-ninja", ["s939", "lga775", "am2"], 130, 155, "2005: a heatpipe tower quiet enough to run with no fan."),
+  cooler("h-cnps7000", "Zillman CNPS7000", 2003, "cool-cnps7000", ["socketa", "s478", "s754", "s939", "lga775"], 115, 105, "2003: a copper flower of fins, from a maker that went bankrupt in 2014."),
+  cooler("h-ninja", "Sickle Ninja", 2005, "cool-ninja", ["s754", "s939", "lga775", "am2"], 130, 155, "2005: a heatpipe tower quiet enough to run with no fan."),
   cooler("h-212", "Cooler Mister Hyper 212", 2008, "cool-212", ["lga775", "lga1366", "lga1156", "am2", "am3"], 150, 160, "2008: a cheap heatpipe tower that sold for over a decade."),
   cooler("h-d14", "Nocturne NH-D14", 2009, "cool-d14", [...LGA_OLD, "am2", "am3", "lga1151", "lga1151v2", "am4"], 190, 160, "2009: two towers and two fans; new mounting kits kept it going."),
   cooler("h-d15", "Nocturne NH-D15", 2014, "cool-d15", ["lga1155", "lga1150", "lga1366", ...LGA_NEW, "am3", "am4", "am5"], 220, 165, "2014: the big twin tower many water coolers couldn't beat."),

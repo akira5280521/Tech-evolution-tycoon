@@ -254,6 +254,17 @@
       "spec": "2003: an 875P board built for overclocking."
     },
     {
+      "id": "b-k8t800",
+      "name": "Viable Chips K8T800 board",
+      "year": 2003,
+      "socket": "s754",
+      "mem": "ddr",
+      "slots": 3,
+      "gpuSlot": "agp-1.5",
+      "pcie": 0,
+      "spec": "2003: Socket 754 for the first 64-bit chips, one channel of DDR-400 and AGP 8x."
+    },
+    {
       "id": "b-nf3",
       "name": "Raster nForce3 Ultra board",
       "year": 2004,

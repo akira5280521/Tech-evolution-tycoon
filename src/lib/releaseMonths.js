@@ -78,7 +78,7 @@ export const RELEASE_MONTH = {
   // Boards and add-in cards
   "board-altair": 1, "board-orchard2": 6, "board-trs80": 8, "board-5150": 8, "board-at": 8,
   "board-deskpro": 9, "board-vlb": 8, "board-430lx": 3, "board-nxvl": 3, "board-430fx": 1,
-  "board-440fx": 5, "board-430tx": 2, "board-440lx": 8, "board-mvp3": 6, "board-440bx": 4, "board-be6": 10,
+  "board-440fx": 5, "board-430tx": 2, "board-440lx": 8, "board-mvp3": 6, "board-440bx": 4, "board-be6": 5,
   "board-amd750": 8, "board-kt7": 6, "board-845": 9, "board-kt266a": 9, "board-8rda": 10, "board-875p": 4,
   "board-ic7": 5, "board-nf3": 6, "board-nf4": 10, "board-915btx": 6, "board-lanparty": 6, "board-945p": 6,
   "board-p965": 6, "board-p35": 6, "board-790fx": 11, "board-x48": 3, "board-x58": 11, "board-x58c": 6,

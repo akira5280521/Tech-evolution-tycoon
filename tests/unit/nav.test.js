@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
 import { blankMeta, snapshotMeta } from "../../src/lib/empire.js";
 import { STARTER_GOALS } from "../../src/lib/goals.js";
-import { eraChipLabel, eraChips } from "../../src/lib/eraChips.js";
 import { matchesSearch, revealedHaystack, searchHaystack } from "../../src/lib/searchText.js";
 import { rowFullyUpgraded, shouldCollapseRow } from "../../src/lib/rowCollapse.js";
 import { nextGoal, nextGoalLabel } from "../../src/lib/nextGoal.js";
@@ -36,27 +35,6 @@ function base(over = {}) {
     ...over,
   };
 }
-
-test("era chips: short names, unlocked eras, one trailing ???", () => {
-  assert.equal(eraChipLabel(BUSINESSES.find((c) => c.id === "glass")), "Glass");
-  assert.equal(eraChipLabel(BUSINESSES.find((c) => c.id === "radios")), "Radios");
-  const onlyFirst = base();
-  const chips = eraChips(onlyFirst);
-  assert.equal(chips[0].id, "timber");
-  assert.equal(chips[0].locked, false);
-  assert.equal(chips[1].label, "???");
-  assert.equal(chips[1].locked, true);
-  assert.equal(chips.filter((c) => c.locked).length, 1);
-
-  const two = base({
-    biz: biz({ timber: 10, paper: 1 }),
-    lifetime: 1e12,
-    erasOpened: ["paper"],
-  });
-  const opened = eraChips(two).filter((c) => !c.locked).map((c) => c.id);
-  assert.deepEqual(opened, ["timber", "paper"]);
-  assert.equal(eraChips(two).at(-1).label, "???");
-});
 
 test("search: empty query matches all; empty haystack hides locked names", () => {
   assert.equal(matchesSearch("", "anything"), true);

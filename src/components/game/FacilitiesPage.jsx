@@ -30,6 +30,7 @@ import {
   benchTabSoon,
   benchListOrder,
   misfitLabel,
+  cpuBoardNote,
   roomJob,
   stageJobs,
 } from "@/lib/facilities";
@@ -71,6 +72,7 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
   const cap = partMax(part, facilityId, plantCounts);
   const maxed = !onBench && partMaxed(part, owned, facilityId, plantCounts);
   const affordable = open && !building && !lock && !part.soon && !maxed && !fit.reason && !short.length && Number.isFinite(cost) && cash >= cost && owned < cap;
+  const boardNote = facilityId === "bench" ? cpuBoardNote(state, part, state.facilities?.bench || {}) : null;
   const misfit = facilityId === "bench" && !(owned > 0 && part.kind !== "stick") ? misfitLabel(part, fit.reason) : null;
   const installs = stageJobs(state).filter((j) => j.kind === "install" && j.facilityId === facilityId && j.partId === part.id);
   return (
@@ -86,6 +88,9 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
         <div className={`min-w-0 flex-1 ${dim ? "opacity-60" : ""}`}>
           <p className="break-words font-pixel text-[0.55rem] leading-4 text-[var(--game-fg)] [overflow-wrap:anywhere]">{part.name}</p>
           <p className="break-words font-term text-base leading-5 text-[var(--game-muted)]">{part.spec}</p>
+          {facilityId === "bench" && part.kind === "cpu" && boardNote && (
+            <p data-fits-board className="break-words font-term text-base leading-5 text-[var(--game-muted)]">{boardNote}.</p>
+          )}
           {lock ? (
             <p data-part-lock className="break-words font-term text-base leading-5 text-[var(--game-muted)]">{lock}.</p>
           ) : (

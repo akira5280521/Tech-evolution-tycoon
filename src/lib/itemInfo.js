@@ -43,6 +43,7 @@ import {
   LAB_PROJECTS,
   SHOP,
   SPECIALTIES,
+  specialtyCost,
   businessIncomePerSecond,
   effectiveCycleMs,
   empireFactors,
@@ -567,7 +568,7 @@ function specialtyInfo(state, id) {
   const mine = (state?.specialties || []).includes(id);
   return {
     title: spec.name,
-    text: `A company focus you keep through every prestige: ${spec.blurb.replace(/\.$/, "")}. ${mine ? "It's yours." : `Costs ${spec.cost} R&D points and ${Math.round(RESEARCH_MS / 1000)} seconds of research.`}`,
+    text: `A company focus you keep through every prestige: ${spec.blurb.replace(/\.$/, "")}. ${mine ? "It's yours." : `Costs ${specialtyCost(state).toLocaleString("en-US")} R&D points (it doubles every 15 years of the game) and ${Math.round(RESEARCH_MS / 1000)} seconds of research.`}`,
   };
 }
 

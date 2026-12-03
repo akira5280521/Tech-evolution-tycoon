@@ -9,19 +9,13 @@ function midSave(over = {}, prefs = {}) {
   };
 }
 
-test("era chips jump to an unlocked era", async ({ page }) => {
+test("GAME has no shortcut strip of era buttons under TECH / SUPPLY", async ({ page }) => {
   const { save, opts } = midSave();
   const seen = await open(page, "/", save, opts);
   await tipsOff(page);
-  const chips = page.locator("[data-era-chips]");
-  await expect(chips).toBeVisible();
-  await expect(chips.getByRole("button", { name: "Timber" })).toBeVisible();
-  await expect(page.locator("[data-era-chip=locked]")).toHaveCount(1);
-  const paper = page.locator("[data-era-chip=paper]");
-  if (await paper.count()) {
-    await paper.click();
-    await expect(page.locator("[data-row=paper]")).toBeVisible();
-  }
+  await expect(page.locator("[data-row=timber]")).toBeVisible();
+  await expect(page.locator("[data-era-chips]")).toHaveCount(0);
+  await expect(page.locator("[data-era-chip]")).toHaveCount(0);
   expectClean(seen);
 });
 

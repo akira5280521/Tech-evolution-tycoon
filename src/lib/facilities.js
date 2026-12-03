@@ -1725,6 +1725,76 @@ export function benchLimit(counts, opts) {
   return "Running full";
 }
 
+
+// What to do about "the CPU wants more memory than the bench has", said the
+// way its era said it and never asking for what can't be done. The board's
+// slots are counted, so a full board is told to swap a bigger bank in (or,
+// when no bigger one is open yet, which one comes next and why it's locked),
+// and a board that can't hold what the CPU wants is told so and pointed at a
+// board that can. Returns null when memory is enough. { alert, hint, hard }:
+// alert is the ROOM STATUS line, hint the "Next:" line, hard is true when no
+// memory purchase on this board will ever be enough.
+// 4 banks of 256 KB chips are 1,024 KB; the part table counts 0.256 MB each,
+// so a total near a quarter-megabyte step reads as that step (1 MB, not 1.02).
+const memTotal = (mb) => {
+  const near = Math.round(mb * 4) / 4;
+  return mb >= 1 && Math.abs(mb - near) / near < 0.03 ? memSize(near) : memSize(mb);
+};
+const aPart = (name) => (/^\d/.test(name) ? name : `${/^[AEIOU]/i.test(name) ? "an" : "a"} ${name}`);
+export function benchMemoryFix(state, counts, b) {
+  const board = b?.board;
+  const chip = b?.cpu;
+  if (!board || !chip || !(b.ramMb < b.needMb - 1e-9)) return null;
+  const benchOf = (kind) => PARTS.filter((p) => p.kind === kind && p.fits.includes("bench"));
+  const c = counts || {};
+  const all = benchOf("stick").filter((m) => m.mem === board.mem);
+  const open = all.filter((m) => partOpen(state, m) && !partRetired(state, m));
+  const installed = benchHas(c, "stick").flatMap((m) => Array(c[m.id]).fill(m)).sort((x, y) => x.mb - y.mb);
+  const slots = board.slots;
+  const free = slots - installed.length;
+  const best = (list) => list.reduce((m, x) => (x.mb > m ? x.mb : m), 0);
+  const capWith = (list) => {
+    const top = best(list);
+    const held = installed.map((m) => m.mb);
+    while (held.length < slots) held.push(0);
+    return held.reduce((n, mb) => n + Math.max(mb, top), 0);
+  };
+  const capOpen = capWith(open);
+  const capAll = slots * best(all);
+  const need = b.needMb;
+  const bigEnough = (list, have) => list.filter((m) => have + m.mb >= need - 1e-9).sort((x, y) => x.mb - y.mb || x.cost - y.cost)[0];
+  const biggest = (list) => list.slice().sort((x, y) => y.mb - x.mb || x.cost - y.cost)[0];
+  const wants = `the ${chip.name} wants ${memTotal(need)}`;
+  let fix;
+  if (capOpen >= need - 1e-9) {
+    if (free > 0) {
+      const pick = bigEnough(open, b.ramMb) || biggest(open);
+      fix = { text: `add ${aPart(pick.name)}`, hint: `add ${aPart(pick.name)}; ${wants}` };
+    } else {
+      const small = installed[0];
+      const pool = open.filter((m) => m.mb > small.mb);
+      const pick = bigEnough(pool, b.ramMb - small.mb) || biggest(pool);
+      fix = { text: `all ${slots} slots are full; swap the ${small.name} for ${aPart(pick.name)}`, hint: `swap the ${small.name} for ${aPart(pick.name)}; every slot is full and ${wants}` };
+    }
+  } else if (capAll >= need - 1e-9) {
+    const pick = all.filter((m) => !open.includes(m) && slots * m.mb >= need - 1e-9).sort((x, y) => x.year - y.year || x.mb - y.mb)[0];
+    const when = playerYear(state) < pick.year ? `arrives in ${pick.year}` : "needs research in TECH";
+    const best1 = biggest(open);
+    const now = best1 ? `${best1.name} is the most you can buy yet` : (installed.length ? "nothing bigger is open yet" : "no memory for these slots is open yet");
+    fix = { text: `${now}; the ${pick.name} ${when}`, hint: `${now}; the ${pick.name} ${when}, and ${wants}` };
+  } else {
+    const fits = (x) => x.fits.includes("bench") && !cpuFitsBoard(chip, x) && x.slots * best(benchOf("stick").filter((m) => m.mem === x.mem)) >= need - 1e-9;
+    const better = benchOf("board").filter(fits).sort((x, y) => Number(partOpen(state, y)) - Number(partOpen(state, x)) || x.year - y.year || x.cost - y.cost)[0];
+    const limit = `the ${board.name} holds ${memTotal(capAll)} at most and ${wants}`;
+    if (better) {
+      const lock = partOpen(state, better) ? "" : ` (${playerYear(state) < better.year ? `arrives in ${better.year}` : "needs research in TECH"})`;
+      return { hard: true, alert: `Memory limited: ${limit}; a ${better.name}${lock} holds enough`, hint: `${limit}; move to the ${better.name}${lock}` };
+    }
+    return { hard: true, alert: `Memory limited: ${limit}; no board for this CPU holds more`, hint: `${limit}; no board for this CPU holds more, so this is as fast as it gets` };
+  }
+  return { hard: false, alert: `Memory short: ${fix.text}`, hint: fix.hint };
+}
+
 export function benchHint(state) {
   const b = benchStock(countsOf(state, "bench"), { oc: state?.benchOc !== false });
   if (!b.board) return "Next: a motherboard, then a CPU for its socket, memory for its slots and a power supply.";
@@ -1735,7 +1805,10 @@ export function benchHint(state) {
       ? `The ${b.board.name}'s own ${b.supply} W supply can't run ${Math.round(b.draw)} W of parts; take a card or disk out, or move to a board with a supply of its own.`
       : `Next: a bigger supply; the PC draws ${Math.round(b.draw)} W from a ${b.supply} W supply.`;
   }
-  if (b.memory < 0.999) return `Next: more ${MEM_NAMES[b.board.mem]} memory; the ${b.cpu.name} wants ${memSize(b.needMb)}.`;
+  if (b.memory < 0.999) {
+    const fix = benchMemoryFix(state, countsOf(state, "bench"), b);
+    return fix ? `Next: ${fix.hint}.` : `Next: more ${MEM_NAMES[b.board.mem]} memory; the ${b.cpu.name} wants ${memSize(b.needMb)}.`;
+  }
   if (b.unplugged) return `Next: a supply with the plug the ${b.card.name} needs.`;
   if (b.thermal < 0.999) return `Next: a cooler for ${SOCKET_NAMES[b.board.socket]} that moves ${Math.round(b.cpu.watts)} W; the CPU is slowing down from heat.`;
   if (b.ocBlocked) return `Overclock is off: the cooler moves ${b.coolCap} W and an overclocked ${b.cpu.name} makes ${Math.round(b.cpu.watts * 1.35)} W.`;
@@ -1788,6 +1861,25 @@ export function misfitLabel(part, reason) {
     if (name) return `NEEDS ${name.toUpperCase()} SOCKET`;
   }
   return "DOESN'T FIT";
+}
+
+// Which boards a bench CPU goes in, so its card names them (GD-15 15d: the
+// Z80 and 8080 cards say "Fits the Altair 8800"). Only boards the company's
+// year has reached are named, the board already on the bench first, at most
+// three of them. null for anything that isn't a CPU or has no board yet.
+export function cpuBoardNote(state, part, counts) {
+  if (part?.kind !== "cpu") return null;
+  const year = playerYear(state);
+  const boards = PARTS.filter((p) => p.kind === "board" && p.fits.includes("bench") && p.year <= year && !cpuFitsBoard(part, p));
+  if (!boards.length) return null;
+  const [onBench] = benchHas(counts || {}, "board");
+  const mine = onBench && boards.some((b) => b.id === onBench.id) ? onBench : null;
+  if (mine) return `Fits your ${mine.name}`;
+  const names = boards.sort((a, b) => a.year - b.year || a.name.localeCompare(b.name)).map((b) => b.name);
+  const shown = names.slice(0, 3);
+  const more = names.length - shown.length;
+  const list = shown.length > 1 ? `${shown.slice(0, -1).join(", ")}${more ? "," : " or"} ${shown[shown.length - 1]}` : shown[0];
+  return `Fits the ${list}${more ? ` and ${more} more` : ""}`;
 }
 
 export function memSize(mb) {

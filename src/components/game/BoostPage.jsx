@@ -65,7 +65,7 @@ export default function BoostPage() {
     { id: "prestige", label: "PRESTIGE", dot: prestigeReady(state) },
   ];
   return (
-    <ScreenShell title="BOOST" subtitle="">
+    <ScreenShell title="BOOST" subtitle="" floor="boost">
       <p data-boost-total className="font-term text-lg leading-6 text-[var(--game-accent)]">
         All boosts: income x{total < 100 ? total.toFixed(2) : Math.round(total).toLocaleString("en-US")}
         {timers.length ? ` · ${timers.length} running now` : ""}

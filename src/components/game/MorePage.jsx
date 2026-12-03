@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { FlaskConical } from "lucide-react";
 import { BUSINESSES, RESEARCH_MS, count, investorsFor, money } from "@/lib/gameConfig";
-import { SPECIALTIES, canCommit, specialtySlots } from "@/lib/empire";
+import { SPECIALTIES, canCommit, specialtyCost, specialtySlots } from "@/lib/empire";
 import { serverOutput } from "@/lib/research";
 import { getSaveData } from "@/lib/gameSave";
 import { eraNameAt, eraReachedIndex, formatDuration, longestRun, runLengthMs } from "@/lib/records";
@@ -435,7 +435,7 @@ export function SpecialtyList({ state, onCommit }) {
               <div className="flex items-start gap-2">
                 <div className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-2">
                   <h3 className="font-pixel text-[0.65rem]">{spec.name}</h3>
-                  <span className="font-term text-lg text-[var(--game-muted)]">{spec.cost} R&amp;D</span>
+                  <span className="font-term text-lg text-[var(--game-muted)]">{specialtyCost(state).toLocaleString("en-US")} R&amp;D</span>
                 </div>
                 <ItemHelp kind="specialty" id={spec.id} state={state} name={spec.name} className="-mr-2 -mt-2.5" />
               </div>

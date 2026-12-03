@@ -26,7 +26,6 @@ import AnniversaryBanner from "./AnniversaryBanner";
 import { ItemHelp, TipCard } from "./HintSheet";
 import { currentTutorialStep, stepTarget, tutorialActive } from "@/lib/tutorial";
 import { StickyHud } from "./chrome";
-import { EraChipStrip } from "./EraChipStrip";
 import { shouldCollapseRow, rowFullyUpgraded } from "@/lib/rowCollapse";
 
 // The first-run Timber note stays up until the player has both run a business
@@ -284,14 +283,6 @@ export default function GameScreen() {
                 );
               })}
             </div>
-            <EraChipStrip
-              state={state}
-              onPick={(chip) => {
-                const want = sectionOfId(chip.id);
-                if (want) chooseSection(want);
-                setScrollTo(chip.id);
-              }}
-            />
             {!playedAndBought(state) && !tutorialActive(state) && (
               <p data-onboard className="mt-2 border-2 border-[var(--game-accent)] bg-[var(--game-accent-bg)] p-2 font-term text-lg leading-6 text-[var(--game-fg)]">
                 Tap the Timber Camp picture to run the business. Then tap BUY. BUY spends cash.

@@ -5,6 +5,7 @@
 
 import { blankFacilities, facilityReport, noteFacilityNews, plantsHaveParts, readFacilities, recentNews, settleStages } from "./facilities.js";
 import { advanceResearch, awayBankCap } from "./research.js";
+import { playerYear } from "./eraYear.js";
 import { generationPayMult } from "./generations.js";
 import { anniversaryMult } from "./anniversaries.js";
 import { blankTutorial } from "./tutorial.js";
@@ -46,6 +47,8 @@ export const SINGULARITY_MAX = 4;
 // which the starter punch-card machine now stands in for (0.0.29).
 // Eras made 0.001 R&D a second each until 0.0.29; now research machines do.
 export const DATA_PER_ERA = 0;
+// The base (and the floor) of a permanent perk's price in R&D points, and what
+// a job started before the year-based price existed still costs.
 export const SPECIALTY_COST = 10;
 // Speed gate, mastery bar and badge count live on each era in BUSINESSES, so
 // the order of the rows can change without shifting these numbers.
@@ -350,6 +353,18 @@ export const SPECIALTIES = [
   { id: "velocity", name: "VELOCITY", cost: SPECIALTY_COST, blurb: "Every production cycle 8% faster, forever." },
   { id: "signal", name: "SIGNAL", cost: SPECIALTY_COST, blurb: "+10% all income, forever." },
 ];
+
+// A permanent perk (SCALE, VELOCITY, SIGNAL) costs 500 x 2^((year - 1970) / 15)
+// R&D points, doubling every 15 years, at the game year it is bought (Andrew,
+// Dec 3, 2026): 500 in 1970, 690 in 1977, 1,600 in 1995, 6,100 in 2024. The
+// price rounds to two significant figures and never drops under the old 10.
+export function specialtyCost(state) {
+  const year = playerYear(state);
+  const raw = 500 * Math.pow(2, (year - 1970) / 15);
+  if (!Number.isFinite(raw) || raw <= SPECIALTY_COST) return SPECIALTY_COST;
+  const step = Math.pow(10, Math.floor(Math.log10(raw)) - 1);
+  return Math.max(SPECIALTY_COST, Math.round(raw / step) * step);
+}
 
 export const CHALLENGES = [
   {
@@ -1314,7 +1329,7 @@ function copyTimedJob(job) {
 export function beginResearch(state, id, now) {
   if (timedJob(state.researchJob)) return false;
   if (!canCommit(state, id)) return false;
-  state.researchJob = { id, startedAt: now, readyAt: now + RESEARCH_MS };
+  state.researchJob = { id, startedAt: now, readyAt: now + RESEARCH_MS, cost: specialtyCost(state) };
   state.modStamp = (state.modStamp || 0) + 1;
   return true;
 }
@@ -1359,7 +1374,7 @@ export function finishTimedWork(state, now) {
   state.researchJob = research;
   if (research && jobDone(research, now)) {
     state.researchJob = null;
-    if (commitSpecialty(state, research.id)) notes.push({ type: "research", id: research.id });
+    if (commitSpecialty(state, research.id, Number.isFinite(research.cost) && research.cost > 0 ? research.cost : SPECIALTY_COST)) notes.push({ type: "research", id: research.id });
   }
   const refine = timedJob(state.refineJob);
   state.refineJob = refine;
@@ -1478,13 +1493,18 @@ export function canCommit(state, id) {
   if (!SPECIALTIES.some((entry) => entry.id === id)) return false;
   if ((state.specialties || []).includes(id)) return false;
   if ((state.specialties || []).length >= specialtySlots(state)) return false;
-  if ((state.data || 0) < SPECIALTY_COST) return false;
+  if ((state.data || 0) < specialtyCost(state)) return false;
   return true;
 }
 
-export function commitSpecialty(state, id) {
-  if (!canCommit(state, id)) return false;
-  state.data -= SPECIALTY_COST;
+// cost: the price locked when the research began (a job from before the
+// year-based price has none and keeps the old 10).
+export function commitSpecialty(state, id, cost = specialtyCost(state)) {
+  if (!SPECIALTIES.some((entry) => entry.id === id)) return false;
+  if ((state.specialties || []).includes(id)) return false;
+  if ((state.specialties || []).length >= specialtySlots(state)) return false;
+  if ((state.data || 0) < cost) return false;
+  state.data -= cost;
   state.specialties = [...(state.specialties || []), id];
   state.modStamp = (state.modStamp || 0) + 1;
   return true;

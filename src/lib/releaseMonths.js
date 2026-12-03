@@ -47,7 +47,7 @@ export const RELEASE_MONTH = {
   "med-sa400": 9, "med-disk2": 7, "drv-st506": 6, "med-360k": 6, "drv-ro352": 6, "drv-st225": 6,
   "med-144": 6, "drv-cp3044": 6, "med-cd2x": 6, "drv-lps540": 6, "med-zip": 6, "med-ez135": 6,
   "drv-caviar": 6, "med-jaz": 6, "drv-16gp": 6, "med-ls120": 6, "med-dvd": 6, "med-cdrw": 6,
-  "add-fasttrak": 6, "drv-fireball": 6, "drv-75gxp": 6, "drv-mpg": 6, "med-cd52": 6, "drv-dm9": 6,
+  "add-fasttrak": 6, "drv-fireball": 6, "drv-75gxp": 6, "drv-mpg": 6, "med-cd52": 6, "drv-dm9": 10,
   "drv-raptor": 6, "med-dvdrw": 6, "med-hddvd": 6, "med-bd": 6, "drv-7k1000": 6, "add-raid5805": 6,
   "drv-spinpoint": 6, "drv-vraptor": 6, "ssd-x25m": 9, "ssd-vertex": 9, "drv-3tb": 10, "ssd-840pro": 9,
   "ssd-850evo": 12, "ssd-950pro": 10, "drv-10tb": 6, "ssd-900p": 10, "ssd-mx500": 6, "ssd-mp600": 7,
@@ -63,7 +63,7 @@ export const RELEASE_MONTH = {
   "pwr-at": 8, "pwr-atx": 7, "pwr-80": 2, "pwr-gold": 6, "pwr-plat": 6, "pwr-titan": 6, "pwr-at230": 6,
   "pwr-atx400": 6, "pwr-sfx": 6, "pwr-sf750": 6, "pwr-atx3": 6, "pwr-sf1000": 6, "pwr-atx31": 6,
   // Network
-  "net-eth": 9, "net-10baset": 9, "net-100": 6, "net-wifi": 6, "net-gige": 6, "net-10g": 6, "net-ibqdr": 6,
+  "net-eth": 9, "net-10baset": 9, "net-100": 6, "net-wifi": 6, "net-pro1000": 6, "net-gige": 6, "net-10g": 6, "net-ibqdr": 6,
   "net-n": 9, "net-ac": 12, "net-ibedr": 6, "net-nvlink": 6, "net-ibhdr": 11, "net-nvswitch": 6,
   "net-ax": 9, "net-be": 1,
   "mod-300": 7, "net-3c501": 9, "mod-1200": 6, "net-tokenring": 10, "mod-2400": 6, "mod-14k": 6,

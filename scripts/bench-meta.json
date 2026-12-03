@@ -1119,11 +1119,11 @@
     {
       "id": "d-dm9",
       "name": "Maxtorque DiamondMax Plus 9",
-      "year": 2003,
+      "year": 2002,
       "iface": "ide",
       "gb": 200,
       "bus": null,
-      "spec": "2003: 200 GB on ATA-133, from a maker bought in 2006."
+      "spec": "2002: 200 GB on ATA-133, from a maker bought in 2006."
     },
     {
       "id": "d-raptor",

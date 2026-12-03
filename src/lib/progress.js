@@ -13,13 +13,22 @@ function pctOf(done, total) {
   return Math.min(99, Math.max(0, Math.floor(p)));
 }
 
+// The exact share for a bar's width (two decimals), so a long job's bar
+// creeps every paint instead of waiting a whole percent. Below 100 until done.
+function fillOf(done, total) {
+  if (!(total > 0)) return 0;
+  const p = (Math.max(0, done) / total) * 100;
+  if (p >= 100) return 100;
+  return Math.min(99.99, Math.max(0, Math.floor(p * 100) / 100));
+}
+
 // A TECH job ({ progressMs, durationMs }) running at `speed` (researchSpeed).
 export function techProgress(job, speed = 1) {
   if (!job) return null;
   const total = finite(job.durationMs);
   const done = Math.min(total, finite(job.progressMs));
   const rate = Math.max(0.25, finite(speed) || 1);
-  return { pct: pctOf(done, total), leftMs: Math.max(0, (total - done) / rate) };
+  return { pct: pctOf(done, total), fill: fillOf(done, total), leftMs: Math.max(0, (total - done) / rate) };
 }
 
 // A wall-clock job that started at `startedAt` and takes `totalMs`.
@@ -27,7 +36,7 @@ export function timedProgress(startedAt, totalMs, now = Date.now()) {
   const total = finite(totalMs);
   if (!(total > 0)) return null;
   const done = Math.min(total, Math.max(0, finite(now) - finite(startedAt)));
-  return { pct: pctOf(done, total), leftMs: Math.max(0, total - done) };
+  return { pct: pctOf(done, total), fill: fillOf(done, total), leftMs: Math.max(0, total - done) };
 }
 
 // "1h 12m", "4m 05s", "12s".
@@ -41,8 +50,19 @@ export function formatLeft(ms) {
   return `${s}s`;
 }
 
-// "42% · 1h 12m left"
+// The bar's width in percent: the exact fill when there is one.
+export function barWidth(progress) {
+  if (!progress) return 0;
+  return typeof progress.fill === "number" ? progress.fill : progress.pct;
+}
+
+// "42% · 1h 12m left". A queued job ({ waiting: true }) counts down to its
+// start instead: "Starts in 1m 20s", or its reason ("Waiting for 500 R&D").
 export function progressLabel(progress) {
   if (!progress) return "";
+  if (progress.waiting) {
+    if (typeof progress.startsInMs === "number") return `Starts in ${formatLeft(progress.startsInMs)}`;
+    return progress.note || "Waiting in line";
+  }
   return `${progress.pct}% · ${formatLeft(progress.leftMs)} left`;
 }

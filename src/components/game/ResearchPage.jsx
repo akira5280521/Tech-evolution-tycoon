@@ -17,6 +17,7 @@ import {
   researchMaterials,
   inGameMonth,
   queueBlock,
+  queueStarts,
   researchSection,
   researchWhereLabel,
   serverTier,
@@ -26,7 +27,7 @@ import { monthName } from "@/lib/releaseMonths";
 import { REFINED } from "@/lib/gameConfig";
 import { useGameState } from "./GameState";
 import { GoldButton, Panel, ProgressBar } from "./chrome";
-import { techProgress } from "@/lib/progress";
+import { formatLeft, techProgress } from "@/lib/progress";
 import { ItemHelp } from "./HintSheet";
 import { SearchBox } from "./SearchBox";
 import { matchesSearch, revealedHaystack } from "@/lib/searchText";
@@ -74,6 +75,18 @@ function tabsFor(section) {
 
 // The full TECH timeline, as the TECH tab of the R&D menu. focusId: a
 // project to open and scroll to (from GO TO TECH or a NEXT goal).
+// A queued row counts down to its start (running job left + the projects
+// ahead of it), not the project's own length, which stays on the cost line.
+// One fixed line so the row never changes height as it ticks.
+function QueueStart({ start }) {
+  const text = !start ? "" : typeof start.startsInMs === "number" ? `STARTS IN ${formatLeft(start.startsInMs).toUpperCase()}` : `WAITS: ${start.note}`;
+  return (
+    <p data-research-starts className="h-4 truncate font-pixel text-[0.5rem] leading-4 tabular-nums text-[var(--game-muted)]">
+      {text}
+    </p>
+  );
+}
+
 export default function TechList({ focusId = "" }) {
   const { state, startTech, queueTech, noteTutorialPage, markReadyView } = useGameState();
   const [section, setSection] = useState("home");
@@ -117,6 +130,7 @@ export default function TechList({ focusId = "" }) {
   const jobs = techJobs(state);
   const twoSlots = secondTechSlot(state);
   const speed = researchSpeed(state);
+  const starts = queueStarts(state, speed);
   const month = inGameMonth(state);
   const mark1 = researchItem("srv-mark1");
   const needsServer = !!mark1 && playerYear(state) >= mark1.year && !(state.techDone || []).includes("srv-mark1") && !jobs.some((j) => j.id === "srv-mark1");
@@ -261,7 +275,10 @@ export default function TechList({ focusId = "" }) {
                       <ProgressBar progress={techProgress(jobs.find((j) => j.id === entry.id), speed)} label={`${entry.name} research`} dataAttr="tech" />
                     </div>
                   ) : lock && queued ? (
-                    <p data-research-queued className="mt-1 font-pixel text-[0.5rem] leading-4 text-[var(--game-accent)]">IN THE QUEUE · {lock}</p>
+                    <div className="mt-1">
+                      <p data-research-queued className="font-pixel text-[0.5rem] leading-4 text-[var(--game-accent)]">IN THE QUEUE · {lock}</p>
+                      <QueueStart start={starts[entry.id]} />
+                    </div>
                   ) : lock && qBlock === null ? (
                     <div className="mt-2">
                       <p data-research-lock className="font-pixel text-[0.5rem] leading-4 text-[var(--game-muted)]">{lock}: it can wait behind it in the queue.</p>
@@ -287,7 +304,10 @@ export default function TechList({ focusId = "" }) {
                         {formatDuration(entry.durationMs / researchSpeed(state))}
                       </p>
                       {queued ? (
-                        <p data-research-queued className="font-pixel text-[0.5rem] leading-4 text-[var(--game-accent)]">IN THE QUEUE</p>
+                        <div>
+                          <p data-research-queued className="font-pixel text-[0.5rem] leading-4 text-[var(--game-accent)]">IN THE QUEUE</p>
+                          <QueueStart start={starts[entry.id]} />
+                        </div>
                       ) : state.techJob && qBlock === null ? (
                         <GoldButton dataAttr={`queue-${entry.id}`} onClick={() => queueTech(entry.id)}>
                           <span className="font-pixel text-[0.55rem]">ADD TO QUEUE</span>

@@ -199,8 +199,11 @@ function LayeredRoom({ room, state }) {
 export function StorageRoom({ state }) {
   const room = STORAGE_ROOM;
   const layout = storageLayout(state);
+  const anim = layout.items.find((it) => it.animation)?.animation;
+  const { frame, ref, reduce } = useRoomFrame(!!anim, anim?.durationMs || 70, anim?.frames || 24);
   return (
     <div
+      ref={ref}
       data-facility-room="servers"
       data-storage-room={layout.group.id}
       role="img"
@@ -209,18 +212,52 @@ export function StorageRoom({ state }) {
       style={{ aspectRatio: `${room.width} / ${room.height}` }}
     >
       <img src={layout.base} alt="" className="facility-room-layer pixel-art" style={{ left: 0, top: 0, width: "100%", height: "100%", zIndex: 0 }} draggable={false} />
-      {layout.items.map((item) => (
-        <img
-          key={item.partId}
-          src={item.sprite}
-          alt=""
-          data-storage-item={item.partId}
-          data-storage-zone={item.zone}
-          className="facility-room-layer pixel-art"
-          style={{ ...layerStyle(item.x, item.y, item.w, item.h, room), zIndex: 10 }}
-          draggable={false}
-        />
-      ))}
+      {layout.items.map((item) => {
+        const spin = item.animation;
+        if (spin?.kind === "strip" && item.strip) {
+          const n = spin.frames;
+          const show = (reduce ? 0 : frame) % n;
+          return (
+            <div
+              key={item.partId}
+              data-storage-item={item.partId}
+              data-storage-zone={item.zone}
+              data-storage-strip=""
+              className="facility-room-layer facility-room-strip pixel-art"
+              style={{ ...layerStyle(item.x, item.y, item.w, item.h, room), zIndex: 10, overflow: "hidden" }}
+            >
+              <img
+                src={item.strip}
+                alt=""
+                draggable={false}
+                className="pixel-art"
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  top: 0,
+                  height: "100%",
+                  width: `${n * 100}%`,
+                  maxWidth: "none",
+                  transform: `translateX(-${(show * 100) / n}%)`,
+                  imageRendering: "pixelated",
+                }}
+              />
+            </div>
+          );
+        }
+        return (
+          <img
+            key={item.partId}
+            src={item.sprite}
+            alt=""
+            data-storage-item={item.partId}
+            data-storage-zone={item.zone}
+            className="facility-room-layer pixel-art"
+            style={{ ...layerStyle(item.x, item.y, item.w, item.h, room), zIndex: 10 }}
+            draggable={false}
+          />
+        );
+      })}
       {layout.chips.map((chip) => (
         <span
           key={`${chip.kind}-${chip.partId || chip.zone}-${chip.bottom}`}

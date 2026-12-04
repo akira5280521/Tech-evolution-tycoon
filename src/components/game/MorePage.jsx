@@ -251,6 +251,7 @@ const HOW_TO = [
     title: "THE TECH TIMELINE",
     lines: [
       "R&D > TECH lists the chips, memory, storage, cooling, power and networking of the eras you have reached, in the order they came out. Later eras stay hidden as ??? and will not match a name search. One project runs at a time and keeps going while the app is closed.",
+      "Once you have a queue slot, ADD TO QUEUE puts a project behind the one that is running. A queued row counts down to when it will start, or says why it is waiting.",
       "\"Requires 1985\" means your company hasn't reached that year yet. \"Research X first\" means finish the project before it. Processor and graphics projects unlock each chip generation's extra pay. Finished research is kept when you prestige.",
     ],
   },

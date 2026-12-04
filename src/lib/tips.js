@@ -206,7 +206,7 @@ export const TIPS = [
     id: "queue-slot",
     page: "research",
     title: "RESEARCH QUEUE",
-    text: "Your first queue slot is open. On TECH, tap ADD TO QUEUE on a project while another runs: it waits here and starts by itself when the lab is free.",
+    text: "Your first queue slot is open. On TECH, tap ADD TO QUEUE on a project while another runs: it waits here and starts by itself when the lab is free. A queued row counts down to when it starts, or says why it is waiting.",
     target: "[data-queue-slot='1']",
     when: (s) => queueSlots(s) >= 1,
   },

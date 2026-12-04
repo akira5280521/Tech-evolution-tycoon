@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { FlaskConical, Gamepad2, Trophy, Zap } from "lucide-react";
 import { HUB_ITEMS, HUB_LABEL } from "@/lib/hub";
-import { companyName } from "@/lib/company";
+import { cleanCompanyName, companyName } from "@/lib/company";
 import { investorsFor } from "@/lib/gameConfig";
 import { useGameState } from "./GameState";
 import ScreenShell from "./chrome";
@@ -72,7 +72,7 @@ export default function RigsHub() {
   const prestigeOpen = (state.investors || 0) > 0 || !!state.prestiged || (state.lifetime || 0) >= 1e8 || investorsFor(state.lifetime) > 0;
   const plantDot = HUB_ITEMS.some((item) => item.open(state) && hqCardHasDot(dots, item.id));
   return (
-    <ScreenShell title={HUB_LABEL} subtitle={`${companyName(state)}: your company, floor by floor.`}>
+    <ScreenShell title={HUB_LABEL} subtitle={cleanCompanyName(state.companyName) ? `${companyName(state)}: your company, floor by floor.` : "Your company, floor by floor."}>
       <div data-hq-floors className="space-y-3">
         <Floor id="boost" floor="4F" title="BOARDROOM · BOOST" icon={Zap} to="/boost" dot={(dots.boost || []).length > 0}>
           <RoomTile id="boost-now" label="NOW" to="/boost" hash="now" />

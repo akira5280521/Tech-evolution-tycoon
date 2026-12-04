@@ -277,7 +277,7 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
             {row.board ? ` · Graphics: ${row.card?.name || (row.cpu?.igpu ? "on the CPU" : row.board.ownVideo ? "the computer's own" : "none")}` : ""}
             {row.board && (!row.board.builtin || row.board.builtinWatts > 0) ? ` · Power: ${Math.round(row.draw)} W of ${row.supply || 0} W` : row.board ? " · Power: the computer's own supply" : ""}
             {row.link ? ` · PCIe ${row.link}.0` : ""}
-            {row.cpu && row.cpu.watts > 5 ? ` · Cooling: ${row.cooler ? `${row.cooler.name}, ${row.coolCap} W for ${Math.round(row.heat)} W` : "none"}` : ""}
+            {row.cpu && row.cpu.watts > 5 ? ` · Cooling: ${row.cooler ? `${row.cooler.name}, ${row.coolCap} W for ${Math.round(row.heat)} W` : row.board?.builtin ? "the computer's own" : "none"}` : ""}
             {row.board ? ` · Drive: ${row.drive ? `${row.drive.name}, ${row.driveText}, ${Number(row.driveMbs.toFixed(1))} MB/s` : "none"}` : ""}
           </p>
         )}

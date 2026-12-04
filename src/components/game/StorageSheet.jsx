@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { commas } from "@/lib/fullNumber";
 import { useArm } from "./useArm";
-import { MARKET_LOT, STORAGE_STEP, SWAP_FEE, materialPrice, refineAmount, refiningOpen, storageCost, storageLevel, supplyCap, supplyFullShown, swapOffer } from "@/lib/empire";
+import { MARKET_LOT, STORAGE_STEP, SWAP_FEE, materialPrice, refineAmount, refineBlock, refiningOpen, storageCost, storageLevel, supplyCap, supplyFullShown, swapOffer } from "@/lib/empire";
 import { REFINED, REFINE_MS, REFINE_RATIO, SUPPLY_KEYS, fmt, money, unitPrice } from "@/lib/gameConfig";
 
 // Whole numbers up to a million read best with commas: "840 / 1,000".
@@ -106,7 +106,7 @@ function RefinePanel({ state, grade, onRefine, highlight = false }) {
           onClick={() => onRefine?.(grade)}
           className="mt-1 min-h-12 w-full border-2 border-[var(--game-accent)] px-3 font-pixel text-[0.5rem] text-[var(--game-accent)] shadow-[3px_3px_0_0_#000] disabled:border-[var(--game-border)] disabled:text-[var(--game-dim)]"
         >
-          {can > 0 ? `REFINE ${can} · ${Math.round(REFINE_MS / 1000)}s` : `NEED ${REFINE_RATIO} ${spec.from.toUpperCase()} PER UNIT`}
+          {can > 0 ? `REFINE ${can} · ${Math.round(REFINE_MS / 1000)}s` : refineBlock(state, grade) || `NEED ${REFINE_RATIO} ${spec.from.toUpperCase()} PER UNIT`}
           <span className="block font-term text-base leading-5">uses {(can * REFINE_RATIO).toLocaleString("en-US")} {spec.from}</span>
         </button>
       )}

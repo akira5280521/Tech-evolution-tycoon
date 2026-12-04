@@ -25,6 +25,9 @@ test("part icons stay at their native pixel size (Filament Forge is 128)", () =>
   assert.deepEqual(pngSize(join(root, "public/icons/bench/c-286.png")), { w: 64, h: 64 });
   assert.deepEqual(pngSize(join(root, "public/icons/facilities/museum.png")), { w: 16, h: 16 });
   assert.deepEqual(pngSize(join(root, "public/icons/facilities/museum-32.png")), { w: 32, h: 32 });
+  // Straight-on Cray-1 and X-MP part icons, approved Dec 4, 2026 and drawn at 128.
+  assert.deepEqual(pngSize(join(root, "public/icons/parts/cray1.png")), { w: 128, h: 128 });
+  assert.deepEqual(pngSize(join(root, "public/icons/parts/xmp.png")), { w: 128, h: 128 });
 });
 
 test("no exact nearest-neighbour enlargement is stored above its native size", () => {

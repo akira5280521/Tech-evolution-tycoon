@@ -79,7 +79,7 @@ export const GLOSSARY = {
   },
   queue: {
     term: "RESEARCH QUEUE",
-    text: "One TECH project runs at a time. Queue slots let more wait their turn: the next one starts by itself when the running one finishes, and pays its R&D points then. The first slot is the Lab Notebook (1951) in R&D > LAB PROJECTS; more come with later eras, up to 4. They are earned with R&D points, never bought with money.",
+    text: "One TECH project runs at a time. Queue slots let more wait their turn: the next one starts by itself when the running one finishes, and pays its R&D points then. A queued row counts down to when it starts, or says why it is waiting. The first slot is the Lab Notebook (1951) in R&D > LAB PROJECTS; more come with later eras, up to 4. They are earned with R&D points, never bought with money.",
   },
   lab: {
     term: "LAB PROJECTS",

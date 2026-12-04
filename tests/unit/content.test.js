@@ -96,6 +96,14 @@ test("every tip and tutorial step has words and a known page", () => {
   for (const guide of HOWTO_GUIDES) assert.ok(guide.title && guide.lines?.length, `guide ${guide.id}`);
 });
 
+// The R&D queue countdown (#174) must stay named in the tip and How to Play.
+test("the research queue tip and How to Play mention the start countdown", () => {
+  const tip = TIPS.find((x) => x.id === "queue-slot");
+  assert.match(tip.text, /counts down to when it starts/);
+  const guide = HOWTO_GUIDES.find((g) => g.id === "howto-starter");
+  assert.ok(guide.lines.some((line) => /counts down to when it will start/.test(line)), "howto-starter names the countdown");
+});
+
 test("release notes exist for the current version", () => {
   const code = readFileSync(new URL("../../src/lib/appVersion.js", import.meta.url), "utf8").match(/WEB_VERSION_NAME = "([\d.]+)"/)[1];
   assert.ok(existsSync(new URL(`../../docs/releases/v${code}.md`, import.meta.url)), `docs/releases/v${code}.md`);

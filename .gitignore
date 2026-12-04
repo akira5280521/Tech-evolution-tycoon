@@ -40,3 +40,4 @@ base44/.app.jsonc
 # Browser test output
 test-results/
 playwright-report/
+__pycache__/

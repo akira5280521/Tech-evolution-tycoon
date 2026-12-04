@@ -1,5 +1,5 @@
 import { BUSINESSES, FOREMAN_COST, UPGRADE_MS, eraOpen, investorsFor, money } from "@/lib/gameConfig";
-import { LAB_CLEAN, empireFactors, hasPerk, isMastered, masteryNeed, overclockOn, upgradeOffer, upgradesOf } from "@/lib/empire";
+import { LAB_CLEAN, empireFactors, installSecondsLeft, hasPerk, isMastered, masteryNeed, overclockOn, upgradeOffer, upgradesOf } from "@/lib/empire";
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { useGameState } from "./GameState";
@@ -274,6 +274,8 @@ function UpgradeCard({ piece, owned, bought, cash, onBuy, job, index, state, id 
   const installing = job && job.index === index && job.kind === piece.kind;
   const pct = installing ? Math.max(0, Math.min(100, ((Date.now() - job.startedAt) / UPGRADE_MS) * 100)) : 0;
   const busy = job && !installing;
+  // Another upgrade is installing: say so, with the seconds left, instead of a dead BUY.
+  const waitLeft = busy ? installSecondsLeft(job) : 0;
   if (locked && !bought) {
     // Not unlocked yet: greyed out, name and effect stay hidden.
     return (
@@ -310,6 +312,7 @@ function UpgradeCard({ piece, owned, bought, cash, onBuy, job, index, state, id 
           <GoldButton disabled={!afford || busy} onClick={onBuy} dataAttr={`upgrade-${piece.kind}`}>
             <span className="block font-pixel text-[0.65rem]">BUY</span>
             <span className="font-term text-xl">{money(piece.cost)}</span>
+            {waitLeft > 0 && <span data-upgrade-wait className="block font-term text-base leading-5">Installing, {waitLeft}s left</span>}
           </GoldButton>
         </div>
       )}

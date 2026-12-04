@@ -43,7 +43,7 @@ test("server room status: real kW and FLOPS, red Heat and Power bars with alerts
   expectClean(seen);
 });
 
-test("a healthy room has no red bars; the mine and cluster show Coming soon until reached", async ({ page }) => {
+test("a healthy room has no red bars; the mine and cluster show LOCKED until reached", async ({ page }) => {
   const seen = await open(page, "/facilities/servers", through("supercomputers", { servers: { cray1: 1, mgset: 2, freon: 2, pack3330: 1 } }));
   const panel = page.locator("[data-room-status='servers']");
   await expect(panel.locator("[data-status-bar]")).toHaveCount(4);
@@ -52,7 +52,7 @@ test("a healthy room has no red bars; the mine and cluster show Coming soon unti
   await page.goto("/facilities/mine");
   const mine = page.locator("[data-room-status='mine']");
   await expect(mine).toHaveAttribute("data-locked", "");
-  await expect(mine.locator("[data-status-summary]")).toHaveText("COMING SOON");
+  await expect(mine.locator("[data-status-summary]")).toHaveText("LOCKED");
   await expect(mine.locator("[data-status-bar]")).toHaveCount(4);
   expectClean(seen);
 });

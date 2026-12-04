@@ -953,6 +953,16 @@ function diskFor(facilityId, counts, open) {
   return best || biggest;
 }
 
+// The disk to add when a plant is short of storage, whatever else is short
+// too. plantShort() only reports the first shortage (power, then cooling, then
+// network, then disk), so a room short of both power and storage used to say a
+// bare "add a disk" (audit follow-up, Dec 4, 2026). { part, cost } or null.
+export function diskToAdd(state, facilityId = "servers", counts = countsOf(state, facilityId)) {
+  const stocked = stock(counts, facilityId);
+  if (!(stocked.need > 0 && stocked.storage < stocked.need)) return null;
+  return diskFor(facilityId, counts, openParts(state));
+}
+
 // The cheapest network that carries all of the plant's work, or the biggest.
 function linkFor(facilityId, counts, open) {
   const stocked = stock(counts, facilityId);

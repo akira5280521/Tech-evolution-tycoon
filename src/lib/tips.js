@@ -180,7 +180,7 @@ export const TIPS = [
     id: "page-boost",
     page: "boost",
     title: "UPGRADES",
-    text: "Each business has two upgrades. One pays 3 times as much, one runs twice as fast. They cost cash. The Foreman perk is at the top. NOW shows boosts on a timer, BONUSES what you keep for good, PRESTIGE starting over for investors.",
+    text: "Each business has two upgrades. One pays 3 times as much, one runs twice as fast. They cost cash. The Foreman perk is at the top. One installs at a time (12 s); other BUYs count down. NOW shows boosts on a timer, BONUSES what you keep for good, PRESTIGE starting over for investors.",
   },
   {
     id: "page-board",
@@ -219,7 +219,7 @@ export const TIPS = [
     id: "page-hq",
     page: "rigs",
     title: "HQ",
-    text: "Your company, floor by floor. Each card is a department; tap a room to go there. A red dot means something is ready; grey rooms aren't open yet. The HQ link at the top of every menu brings you back.",
+    text: "Your company, floor by floor. Each card is a department; tap a room to go there. A red dot means something is ready; a room with a padlock isn't open yet and says what opens it. The HQ link at the top of every menu brings you back.",
   },
   {
     id: "page-prestige",

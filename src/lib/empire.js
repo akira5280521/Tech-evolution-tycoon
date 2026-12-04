@@ -1360,6 +1360,13 @@ function applyUpgradeFlag(state, index, kind) {
   return true;
 }
 
+// Whole seconds until a running upgrade install is done (0 when it is finished).
+// BOOST shows it on the other BUY buttons while one installs.
+export function installSecondsLeft(job, now = Date.now()) {
+  if (!job || !(job.readyAt > now)) return 0;
+  return Math.ceil((job.readyAt - now) / 1000);
+}
+
 // Spend now, install over a visible timer. The tick applies the flag.
 export function buyUpgrade(state, index, kind, now = Date.now()) {
   if (timedJob(state.upgradeJob)) return false;

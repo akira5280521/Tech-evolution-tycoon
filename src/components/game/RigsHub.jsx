@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
-import { FlaskConical, Gamepad2, Trophy, Zap } from "lucide-react";
+import { FlaskConical, Gamepad2, Lock, Trophy, Zap } from "lucide-react";
 import { HUB_ITEMS, HUB_LABEL } from "@/lib/hub";
 import { cleanCompanyName, companyName } from "@/lib/company";
 import { investorsFor } from "@/lib/gameConfig";
@@ -26,13 +26,13 @@ function GoButton({ id, disabled }) {
 const tileBase = "relative flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 border-2 p-2 text-center shadow-[3px_3px_0_0_#000]";
 
 // One room on a floor card: a small tappable tile. Locked rooms are greyed
-// with "Coming soon" and can't be tapped.
+// with a lock and what opens them, and can't be tapped.
 function RoomTile({ id, label, to, hash, locked, dot, need }) {
   if (locked) {
     return (
       <div aria-disabled="true" data-hub-room={id} data-locked="" className={`${tileBase} border-[var(--game-border)] bg-[var(--game-panel)] text-[var(--game-dim)] opacity-60`}>
         <span className="font-pixel text-[0.5rem] leading-4">??? {label}</span>
-        <span className="font-term text-sm leading-4">{need || "Coming soon"}</span>
+        <span className="flex items-center gap-1 font-term text-sm leading-4"><Lock className="h-3 w-3 shrink-0" aria-hidden="true" />{need || "Locked"}</span>
       </div>
     );
   }
@@ -128,8 +128,10 @@ function PlantCard({ item, state, dots }) {
         {icon}
         <div className="min-w-0 flex-1">
           <p className="truncate font-pixel text-[0.55rem] leading-5">??? <span className="text-[var(--game-dim)]">{item.label}</span></p>
-          <p data-hub-need className="truncate font-pixel text-[0.5rem] leading-4">{item.need?.(state) || "Unlocks later in the timeline."}</p>
-          <p className="font-pixel text-[0.5rem] leading-4">COMING SOON</p>
+          <p data-hub-need className="flex items-start gap-1 font-pixel text-[0.5rem] leading-4">
+            <Lock data-lock-icon className="mt-px h-3 w-3 shrink-0" aria-hidden="true" />
+            <span className="min-w-0 break-words">{item.need?.(state) || "Unlocks later in the timeline."}</span>
+          </p>
         </div>
         <GoButton id={item.id} disabled />
       </div>

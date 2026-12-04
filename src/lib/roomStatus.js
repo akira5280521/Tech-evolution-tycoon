@@ -6,7 +6,7 @@
 // (which is also the heat the room must remove), compute in FLOPS. The
 // limits keep the game's own rules: a room with half the generators it needs
 // can supply half its machines' real draw.
-import { MINE_RAM_GB, PARTS, benchMemoryFix, TIERS, partMax, benchJob, benchStock, liveCounts, memSize, plantShort, plantStock, readFacilities, stageJobs } from "./facilities.js";
+import { MINE_RAM_GB, PARTS, benchMemoryFix, diskToAdd, TIERS, partMax, benchJob, benchStock, liveCounts, memSize, plantShort, plantStock, readFacilities, stageJobs } from "./facilities.js";
 import { MACHINE_SPECS, fmtBytes, fmtFlops, fmtKw } from "./machineSpecs.js";
 
 const EPS = 1e-6;
@@ -27,9 +27,12 @@ function bar(id, label, icon, made, need, text, extra = {}) {
   return { id, label, icon, made: m, need: n, text, fill: m / top, mark: n / top, bad: false, alert: null, ...extra };
 }
 
-function short(b, alert) {
+// `part` is the part the alert tells the player to add: tapping the alert
+// opens that part's row in the room's shop (RoomStatus, FacilitiesPage).
+function short(b, alert, part = null, facilityId = null) {
   b.bad = true;
   b.alert = alert;
+  b.fix = part && facilityId ? { facilityId, partId: part.id, kind: part.kind } : null;
   return b;
 }
 
@@ -58,6 +61,10 @@ function addText(name, fallback, capped) {
 
 function partName(short, kind) {
   return short?.kind === kind && short.part ? short.part.name : null;
+}
+
+function partOf(short, kind) {
+  return short?.kind === kind && short.part ? short.part : null;
 }
 
 function alertText(what, name, fallback) {
@@ -136,7 +143,12 @@ function serverStatus(state, counts) {
   const compute = belowInstalled(bar("compute", "COMPUTE", "cpu", running, flops, `${fmtFlops(running)} / ${fmtFlops(flops)}`, { tone: "blue" }));
   bars.push(compute);
   const storage = bar("storage", "STORAGE", "disk", s.storage * 1e9, s.need * 1e9, `${fmtBytes(s.storage * 1e9)} / ${fmtBytes(s.need * 1e9)}`, { tone: "green" });
-  if (s.need > 0 && s.storage < s.need) short(storage, alertText("Storage", partName(shortPart, "disk"), "a disk"));
+  if (s.need > 0 && s.storage < s.need) {
+    // The right disk, even when power or cooling is short first (shortPart is
+    // only the first shortage).
+    const disk = diskToAdd(state, "servers", counts)?.part || null;
+    short(storage, disk ? alertText("Storage", disk.name, "") : "Storage short: no disk to add yet; research a bigger one in R&D", disk, "servers");
+  }
   bars.push(storage);
   // Heat: cooling is what's made, the machines' heat is what's needed.
   const heatBar = bar("heat", "HEAT", "heat", cooling, heat, `${fmtKw(cooling)} / ${fmtKw(heat)}`, { tone: "orange" });
@@ -145,21 +157,21 @@ function serverStatus(state, counts) {
     const name = partName(shortPart, "cool");
     // Name the real shortfall: which coolant, which room, and by how much.
     const capped = name ? null : cappedOut(counts, "cool", coolShort.group, coolShort.coolant);
-    short(heatBar, `${what[0].toUpperCase()}${what.slice(1)} short in the ${GROUP[coolShort.group]} (${fmtKw(coolShort.made)} for ${fmtKw(coolShort.need)} of heat): ${addText(name, `more ${what}`, capped)}`);
+    short(heatBar, `${what[0].toUpperCase()}${what.slice(1)} short in the ${GROUP[coolShort.group]} (${fmtKw(coolShort.made)} for ${fmtKw(coolShort.need)} of heat): ${addText(name, `more ${what}`, capped)}`, partOf(shortPart, "cool"), "servers");
   }
   bars.push(heatBar);
   const power = bar("power", "POWER", "bolt", supply, draw, `${fmtKw(supply)} / ${fmtKw(draw)}`, { tone: "yellow" });
   if (powerShort) {
     const name = partName(shortPart, "power");
     const capped = name ? null : cappedOut(counts, "power", powerShort.group);
-    short(power, `Power short in the ${GROUP[powerShort.group]} (${fmtKw(powerShort.made)} for ${fmtKw(powerShort.need)}): ${addText(name, "more power", capped)}`);
+    short(power, `Power short in the ${GROUP[powerShort.group]} (${fmtKw(powerShort.made)} for ${fmtKw(powerShort.need)}): ${addText(name, "more power", capped)}`, partOf(shortPart, "power"), "servers");
   }
   bars.push(power);
   const rackWork = s.groups.rack.work;
   if (rackWork > 0) {
     const carried = Math.min(s.linkCap, rackWork);
     const net = bar("network", "NETWORK", "link", s.linkCap, rackWork, `${Math.round((carried / rackWork) * 100)}% of rack traffic`, { tone: "blue" });
-    if (s.netFactor < 0.999) short(net, alertText("Network", partName(shortPart, "link"), "a network switch"));
+    if (s.netFactor < 0.999) short(net, alertText("Network", partName(shortPart, "link"), "a network switch"), partOf(shortPart, "link"), "servers");
     bars.push(net);
   }
   return { online, memBytes, bars };
@@ -173,21 +185,21 @@ function cardPlantStatus(state, counts, facilityId) {
   const runningWork = s.work * s.speed;
   bars.push(belowInstalled(bar(mine ? "hash" : "compute", mine ? "HASH" : "COMPUTE", "cpu", runningWork, s.work, mine ? `${Math.round(runningWork)} / ${s.work} MH/s` : `${Math.round(runningWork)} / ${s.work} TFLOPS`, { tone: "blue" })));
   const heat = bar("heat", "HEAT", "heat", s.cool, s.watts, `${fmtKw(s.cool / 1000)} / ${fmtKw(s.watts / 1000)}`, { tone: "orange" });
-  if (s.watts > 0 && s.cool < s.watts) short(heat, alertText("Cooling", partName(shortPart, "cool"), "a cooler"));
+  if (s.watts > 0 && s.cool < s.watts) short(heat, alertText("Cooling", partName(shortPart, "cool"), "a cooler"), partOf(shortPart, "cool"), facilityId);
   const power = bar("power", "POWER", "bolt", s.power, s.watts, `${fmtKw(s.power / 1000)} / ${fmtKw(s.watts / 1000)}`, { tone: "yellow" });
-  if (s.watts > 0 && s.power < s.watts) short(power, alertText("Power", partName(shortPart, "power"), "a power supply"));
+  if (s.watts > 0 && s.power < s.watts) short(power, alertText("Power", partName(shortPart, "power"), "a power supply"), partOf(shortPart, "power"), facilityId);
   bars.push(power, heat);
   // Memory: the mine needs 16 GB; the cluster wants the RAM of the next
   // model its cards could train.
   const fit = TIERS.find((t) => s.vram >= t.vram && s.ram >= t.ram);
   const want = mine ? MINE_RAM_GB : Math.max(32, (TIERS.slice().reverse().find((t) => s.vram >= t.vram && s.ram < t.ram) || fit || TIERS[TIERS.length - 1]).ram);
   const mem = bar("memory", "MEMORY", "ram", s.ram, want, `${s.ram} / ${want} GB`, { tone: "green" });
-  if (s.gpus > 0 && (mine ? s.ram < MINE_RAM_GB : !fit)) short(mem, alertText("Memory", partName(shortPart, "ram"), "more RAM"));
+  if (s.gpus > 0 && (mine ? s.ram < MINE_RAM_GB : !fit)) short(mem, alertText("Memory", partName(shortPart, "ram"), "more RAM"), partOf(shortPart, "ram"), facilityId);
   bars.push(mem);
   if (!mine && s.gpus > 1) {
     const carried = Math.min(s.linkCap, s.work);
     const net = bar("network", "NETWORK", "link", s.linkCap, s.work, `${Math.round((carried / s.work) * 100)}% of card traffic`, { tone: "blue" });
-    if (s.netFactor < 0.999) short(net, alertText("Network", partName(shortPart, "link"), "a card link"));
+    if (s.netFactor < 0.999) short(net, alertText("Network", partName(shortPart, "link"), "a card link"), partOf(shortPart, "link"), facilityId);
     bars.push(net);
   }
   return { online: s.gpus, bars };

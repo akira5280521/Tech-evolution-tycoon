@@ -449,10 +449,13 @@ def render_imac(w, h):
 
 # --- Power Macintosh 6100 pizza-box front ----------------------------------
 # Layout measured on File:610066AV.jpg (front elevation, 1076x326, CC BY 4.0)
-# and File:PowerMac 6100-66a.JPG (sharper bezel, CC BY-SA 3.0). Panel splits
-# at 29.2% and 70.0% of the bezel width. Palette sampled from the AV photo
-# (even mid of the left and centre panels; the brown cast on the right is
-# lighting, not a different plastic).
+# as fractions of the case front (x=33..1038, y=80..247, 1006x167), then
+# converted to the 124x24 face (sprite is 124x26 with 2 px feet). 66a was
+# used only to confirm horizontal fractions (it is slightly angled, so its
+# vertical fractions are stretched). Round slots down so they stay thin.
+# Andrew rejected the first tray as too thick (Dec 4, 2026, 1:08 PM CT).
+# Palette sampled from the AV photo (even mid of the left and centre panels;
+# the brown cast on the right is lighting, not a different plastic).
 
 # Platinum ramp, hue-shifted (cool shadow, warm highlight), photo mid (184,177,172)
 PT = [
@@ -558,103 +561,106 @@ def render_pm6100(w, h):
     def sy(f):
         return int(round(f * body_h * S))
 
-    # Panel seams at 29.2% and 70.0% of width (measured).
+    # Panel seams at 0.2922 and 0.6998 of width (AV, converted to x=36 and 87).
     seam_col = PT[1]
-    for frac in (0.292, 0.700):
+    for frac in (0.2922, 0.6998):
         x = sx(frac)
         for yy in range(sy(0.04), sy(0.96)):
             c.put(x, yy, seam_col)
             c.put(x + 1, yy, PT[2])
 
     # --- left badge panel ------------------------------------------------
-    # Plain rainbow tile (no apple shape), centred in the upper half.
-    tile_w, tile_h = int(5.5 * S), int(4.0 * S)
-    tile_x = sx(0.146) - tile_w // 2
-    tile_y = sy(0.18)
-    bar = max(1, tile_h // 6)
-    for i, col in enumerate(RAINBOW):
+    # Rainbow tile is a small 3x4 mark (photo is ~2.4x2.4 px at this size;
+    # 3x4 is the smallest tile that still reads as a rainbow). No apple.
+    tile_w, tile_h = 3 * S, 4 * S
+    tile_x, tile_y = 16 * S, 4 * S
+    bar = tile_h // 4
+    for i, col in enumerate((RAINBOW[0], RAINBOW[1], RAINBOW[3], RAINBOW[5])):
         for dy in range(bar):
             for dx in range(tile_w):
                 c.put(tile_x + dx, tile_y + i * bar + dy, col)
     # Light plate with "6100/60" under the tile (game model is the 60 MHz 1994 unit).
+    # Real sticker is ~3.5 px tall at this size; 5 px type is the smallest 3x5 font.
     plate = "6100/60"
-    tw = text3_w(plate, scale=S, gap=S)
-    # At 8x a 3x5 * 8 is huge (40 px tall) - too big for the 208 px body.
-    # Use scale 2 at 8x (= 0.25 px per font px at 1x, won't survive). Better:
-    # scale so the glyph is about 5 px tall at 1x, i.e. 5*S at 8x... 5*8=40, and
-    # body is 24*8=192, 40 is 21% of body - a bit large but the real badge is
-    # readable. Use scale=2 (10 px at 8x = 1.25 at 1x) for a compact plate, plus
-    # a slightly larger one if it fits. Measured badge is ~18/173 of body ~10%.
-    # 10% of 192 = 19 px, so scale=3 (15 px) + pad.
     fs = 3
     tw = text3_w(plate, scale=fs, gap=1)
     th = 5 * fs
-    px = sx(0.146) - tw // 2
-    py = sy(0.52)
-    # white-ish plate behind the text
+    px = int(round(17.5 * S)) - tw // 2
+    py = 12 * S
     pad_x, pad_y = 4, 3
     for yy in range(py - pad_y, py + th + pad_y):
         for xx in range(px - pad_x, px + tw + pad_x):
             c.put(xx, yy, (228, 224, 216))
     text3(c, px, py, plate, (70, 64, 58), scale=fs, gap=1)
-    # Headphone jack, bottom-left of the badge panel.
-    jx, jy, jr = sx(0.04), sy(0.86), int(1.1 * S)
+    # Headphone jack, lower left of the badge panel (frac 0.0348, 0.7784 -> 4, 19).
+    jx, jy, jr = int(round(4.3 * S)), int(round(18.7 * S)), max(2, S // 3)
     c.disc(jx, jy, jr, PT[1])
-    c.disc(jx, jy, max(1, jr - 3), PT_JACK)
+    c.disc(jx, jy, max(1, jr - 2), PT_JACK)
 
     # --- CD bay ----------------------------------------------------------
-    # Tray door: x 0.348..0.611, y 0.13..0.36 of the bezel (measured).
-    tx0, ty0 = sx(0.348), sy(0.13)
-    tw_, th_ = sx(0.611) - tx0, sy(0.36) - ty0
-    # Recess around the tray
-    for yy in range(ty0 - 2, ty0 + th_ + 3):
-        for xx in range(tx0 - 2, tx0 + tw_ + 3):
-            if c.get(xx, yy)[3]:
-                c.put(xx, yy, PT[2])
-    _rr_px(c, tx0, ty0, tw_, th_, max(2, S // 2), PT_TRAY, outline=PT_TRAY_EDGE)
-    # Thin underside shadow on the tray
-    for xx in range(tx0 + 2, tx0 + tw_ - 2):
-        c.put(xx, ty0 + th_ - 2, (200, 198, 192))
-        c.put(xx, ty0 + 1, (250, 250, 248))
-    # Eject pill + LED on the lower right of the CD panel.
-    ex, ey = sx(0.655), sy(0.68)
-    ew, eh = int(3.2 * S), int(1.3 * S)
+    # Outer opening 0.3509-0.6730 x 0.1497-0.4431 (39.94 x 7.04 px).
+    # Inner door   0.3539-0.6700 x 0.1976-0.4251 (39.20 x 5.46 px).
+    # Rounded to a 40x7 opening at (44, 4) with a 38x5 door, 1 px dark gap.
+    tx0, ty0 = 44 * S, 4 * S
+    tw_, th_ = 40 * S, 7 * S
+    for yy in range(ty0, ty0 + th_):
+        for xx in range(tx0, tx0 + tw_):
+            c.put(xx, yy, PT_TRAY_EDGE)
+    ix0, iy0, iw, ih = tx0 + S, ty0 + S, tw_ - 2 * S, th_ - 2 * S
+    for yy in range(iy0, iy0 + ih):
+        for xx in range(ix0, ix0 + iw):
+            c.put(xx, yy, PT_TRAY)
+    for xx in range(ix0, ix0 + iw):
+        c.put(xx, iy0, (242, 240, 236))
+        c.put(xx, iy0 + ih - 1, (214, 212, 206))
+    # Eject pill + LED under the right of the tray (LED 0.611, 0.569 -> 76, 14;
+    # eject ~0.630-0.649, 0.61 -> 78-81, 14).
+    ex, ey = int(round(79.2 * S)), 14 * S
+    ew, eh = int(4.0 * S), int(1.2 * S)
     _rr_px(c, ex - ew // 2, ey - eh // 2, ew, eh, eh // 2, PT[4], outline=PT[1])
-    lx, ly = sx(0.625), sy(0.68)
-    c.disc(lx, ly, max(2, S // 2), PT_LED)
+    lx, ly = 76 * S, 14 * S
+    c.disc(lx, ly, max(2, S // 3), PT_LED)
 
     # --- floppy / power panel --------------------------------------------
-    # Dark floppy slot with the wide Mac oval on the right.
-    fx0, fy0 = sx(0.716), sy(0.10)
-    fw, fh = sx(0.954) - fx0, sy(0.30) - fy0
-    # Slot body
-    _rr_px(c, fx0, fy0, fw, fh, max(2, S), PT_SLOT, outline=(8, 8, 12))
-    # Oval window (the shutter opening) on the right 40% of the slot, slightly taller feel.
-    oval_cx = fx0 + int(fw * 0.62)
-    oval_cy = fy0 + fh // 2
-    oval_rx = int(fw * 0.22)
-    oval_ry = max(2, fh // 2 - 2)
-    for yy in range(oval_cy - oval_ry, oval_cy + oval_ry + 1):
-        for xx in range(oval_cx - oval_rx, oval_cx + oval_rx + 1):
-            if ((xx + 0.5 - oval_cx) / max(1, oval_rx)) ** 2 + ((yy + 0.5 - oval_cy) / max(1, oval_ry)) ** 2 <= 1:
-                c.put(xx, yy, (10, 10, 14))
-    # Small eject pinhole to the right of the slot
-    c.disc(sx(0.968), sy(0.20), max(1, S // 3), PT[1])
-    # "PowerPC" is placed crisp at 1x in polish_pm6100; a 8x 3x5 label only smears.
+    # Slot 0.7237-0.9483 x 0.2635-0.3832 (27.85 x 2.87 px) -> 28x3 at (90, 6).
+    # Thin dark slit with a centred platinum oval; the slit runs through it.
+    fx0, fy0 = 90 * S, 6 * S
+    fw, fh = 28 * S, 3 * S
+    for yy in range(fy0, fy0 + fh):
+        for xx in range(fx0, fx0 + fw):
+            c.put(xx, yy, PT[1])
+    # slit on the middle third of the 3 px
+    for yy in range(fy0 + S, fy0 + 2 * S):
+        for xx in range(fx0, fx0 + fw):
+            c.put(xx, yy, PT_SLOT)
+    # centred oval ~9 px wide, same plastic, slit still through the middle
+    ox0 = fx0 + int(round((fw - 9 * S) / 2))
+    for yy in range(fy0, fy0 + fh):
+        for xx in range(ox0, ox0 + 9 * S):
+            # round the 9x3 oval slightly at the ends
+            end = min(xx - ox0, ox0 + 9 * S - 1 - xx)
+            if end == 0 and (yy == fy0 or yy == fy0 + fh - 1):
+                continue
+            if fy0 + S <= yy < fy0 + 2 * S:
+                c.put(xx, yy, PT_SLOT)
+            else:
+                c.put(xx, yy, PT[2])
+    # Tiny eject pinhole just to the right of the slot
+    c.disc(119 * S, 7 * S, max(1, S // 4), PT[1])
+    # "PowerPC" is placed crisp at 1x in polish_pm6100; an 8x 3x5 label only smears.
 
-    # Power button, lower right: recessed ring with a | mark.
-    bx, by, br = sx(0.935), sy(0.78), int(2.4 * S)
+    # Power button, lower right (0.9315, 0.8456 -> 116, 20): recessed ring with a | mark.
+    bx, by, br = int(round(115.5 * S)), int(round(20.3 * S)), int(2.2 * S)
     c.disc(bx, by, br + 2, PT[1])
     c.disc(bx, by, br, PT[4])
     c.disc(bx - 1, by - 1, int(br * 0.55), PT[5])
-    # | stem
-    stem_h = int(1.6 * S)
+    stem_h = int(1.4 * S)
     stem_w = max(2, S // 2)
     for dy in range(-stem_h, 0):
         for dx in range(-stem_w // 2, stem_w // 2 + 1):
             c.put(bx + dx, by + dy, PT[1])
 
-    # Bottom lip: slightly lighter edge along the last 1 px (at 1x) of the body.
+        # Bottom lip: slightly lighter edge along the last 1 px (at 1x) of the body.
     for xx in range(0, W):
         for yy in range(body_h * S - S, body_h * S):
             if c.get(xx, yy)[3]:
@@ -711,10 +717,12 @@ def polish_imac(im):
 
 
 def polish_pm6100(im):
-    """After BOX-down, re-place 1x features so slots, badge and button stay sharp."""
+    """After BOX-down, re-place 1x features from measured 124x24 fractions."""
     a = np.array(im)
     h, w = a.shape[:2]
     body = h - 2
+    # Seams: 0.2922*124 = 36.23, 0.6998*124 = 86.78 -> 36 and 87.
+    seam1, seam2 = 36, 87
 
     def setp(x, y, col):
         if 0 <= x < w and 0 <= y < h:
@@ -726,38 +734,34 @@ def polish_pm6100(im):
             for x in range(x0, x1):
                 setp(x, y, col)
 
-    # Clean any smear on the floppy panel (right of the second seam) below the
-    # slot, then redraw features on a flat mid platinum.
-    seam2 = int(round(0.700 * (w - 1)))
-    mid = PT[3]
-    for y in range(9, body - 1):
-        for x in range(seam2 + 1, w - 1):
-            if a[y, x, 3]:
-                # keep the overall right-side shading (slightly darker toward the edge)
-                t = (x - seam2) / max(1, (w - 1 - seam2))
-                col = tuple(int(mid[i] * (1 - 0.08 * t) + PT[2][i] * (0.08 * t)) for i in range(3))
-                setp(x, y, col)
+    def shade_right(x):
+        t = (x - seam2) / max(1, (w - 1 - seam2))
+        return tuple(int(PT[3][i] * (1 - 0.08 * t) + PT[2][i] * (0.08 * t)) for i in range(3))
+
+    # Leave the area-averaged body (top-light banding, right-side shade,
+    # bottom lip). Only the 1x marks below are punched on top; they now
+    # sit on the same fractions as the 8x pass, so leftover smear is gone.
 
     # Panel seams
-    for frac in (0.292, 0.700):
-        x = int(round(frac * (w - 1)))
+    for x in (seam1, seam2):
         for y in range(1, body - 1):
             if a[y, x, 3]:
                 setp(x, y, PT[1])
 
-    # Rainbow tile, 5x6, six 1-px bars
-    tw, th = 5, 6
-    tx = int(round(0.146 * w)) - tw // 2
-    ty = 3
-    for i, col in enumerate(RAINBOW):
+    # Rainbow tile, 3x4 at (16, 4). Photo bbox is 16.1-18.5 x 4.6-7.0;
+    # 3x4 is the smallest tile that still shows a four-bar rainbow.
+    tw, th = 3, 4
+    tx, ty = 16, 4
+    for i, col in enumerate((RAINBOW[0], RAINBOW[1], RAINBOW[3], RAINBOW[5])):
         for x in range(tx, tx + tw):
             setp(x, ty + i, col)
 
-    # 6100/60 plate
+    # 6100/60 plate. Photo sticker is y 12.5-16 (~3.5 px) and ~12 px wide;
+    # 3x5 type cannot shrink further, so this stays a readability compromise.
     plate = "6100/60"
     twt = text3_w(plate, scale=1, gap=1)
-    px = int(round(0.146 * w)) - twt // 2
-    py = 11
+    px = 18 - twt // 2
+    py = 12
     for y in range(py - 1, py + 6):
         for x in range(px - 1, px + twt + 1):
             setp(x, y, (228, 224, 216))
@@ -767,60 +771,65 @@ def polish_pm6100(im):
     text3(tmp, px, py, plate, (70, 64, 58), scale=1, gap=1)
     a = np.array(tmp.im)
 
-    # Headphone jack, bottom-left of the badge panel
-    setp(max(2, int(round(0.04 * w))), body - 3, PT_JACK)
-    setp(max(2, int(round(0.04 * w))) + 1, body - 3, PT[1])
+    # Headphone jack (0.0348, 0.7784) -> (4, 19)
+    setp(4, 19, PT_JACK)
 
-    # CD tray: inset light door with a 1 px bezel
-    x0, x1 = int(round(0.348 * w)), int(round(0.611 * w))
-    y0, y1 = 3, 9
+    # CD tray: 40x7 outer opening at (44, 4), 38x5 door inset 1 px.
+    # Outer 0.3509-0.6730 x 0.1497-0.4431 (39.94 x 7.04) -> pixels 44-83, 4-10.
+    # Inner 0.3539-0.6700 x 0.1976-0.4251 (39.20 x 5.46) -> pixels 45-82, 5-9.
+    # Height rounded down so the slot stays thin (not a block).
+    x0, x1, y0, y1 = 44, 84, 4, 11
     rect(x0, y0, x1, y1, PT_TRAY_EDGE)
     rect(x0 + 1, y0 + 1, x1 - 1, y1 - 1, PT_TRAY)
     for x in range(x0 + 1, x1 - 1):
-        setp(x, y0 + 1, (250, 250, 248))
+        setp(x, y0 + 1, (242, 240, 236))
+        setp(x, y1 - 2, (214, 212, 206))
 
-    # Eject pill + LED under the right of the CD bay
-    ey = 16
-    ex = int(round(0.655 * w))
-    for x in range(ex - 2, ex + 3):
-        setp(x, ey, PT[4])
-    setp(int(round(0.625 * w)), ey, PT_LED)
+    # LED (76, 14) and eject pill (78-81, 14) under the right of the tray.
+    setp(76, 14, PT_LED)
+    for x in range(78, 82):
+        setp(x, 14, PT[2])
+    setp(78, 14, PT[1])
+    setp(81, 14, PT[1])
 
-    # Floppy slot + wide oval on the right
-    x0, x1 = int(round(0.716 * w)), int(round(0.954 * w))
-    y0, y1 = 2, 8
-    rect(x0, y0, x1, y1, PT_SLOT)
-    ocx = int(x0 + (x1 - x0) * 0.62)
-    orx, ory = 5, 2
-    ocy = (y0 + y1 - 1) / 2
-    for y in range(y0, y1):
-        for x in range(ocx - orx, min(x1 - 1, ocx + orx + 1)):
-            if ((x - ocx) / orx) ** 2 + ((y - ocy) / max(0.6, ory)) ** 2 <= 1:
-                setp(x, y, (10, 10, 14))
-    # Eject pinhole
-    setp(min(w - 3, x1 + 1), 4, PT[1])
+    # Floppy slot: 28x3 at (90, 6). Photo 0.7237-0.9483 x 0.2635-0.3832
+    # (27.85 x 2.87) — a thin slit, not a 6 px block. Centred oval in the
+    # same plastic, with the slit running through it.
+    x0, x1, y0, y1 = 90, 118, 6, 9
+    for x in range(x0, x1):
+        setp(x, 6, PT[1])
+        setp(x, 7, PT_SLOT)
+        setp(x, 8, PT[1])
+    ox0, ox1 = 100, 109
+    for x in range(ox0, ox1):
+        setp(x, 6, PT[2])
+        setp(x, 8, PT[2])
+        setp(x, 7, PT_SLOT)
+    setp(ox0, 6, PT[1])
+    setp(ox1 - 1, 6, PT[1])
+    setp(ox0, 8, PT[1])
+    setp(ox1 - 1, 8, PT[1])
+    # Eject pinhole just right of the slot
+    setp(119, 7, PT[1])
 
-    # Compact "PPC" under the left of the slot (PowerPC, readable at 1x)
+    # Compact "PPC" under the left of the slot (PowerPC, readable at 1x).
+    # Photo word sits below the slit in the lower-left of the right panel.
     tmp = C(w, h, (0, 0, 0, 0))
     tmp.im = Image.fromarray(a, "RGBA").copy()
     tmp.px = tmp.im.load()
-    text3(tmp, x0, 10, "PPC", (70, 80, 110), scale=1, gap=1)
+    text3(tmp, 90, 12, "PPC", (70, 80, 110), scale=1, gap=1)
     a = np.array(tmp.im)
 
-    # Power button: clear a patch of the panel, then a 5 px recessed disc
-    # with a 2 px vertical stem (the | of the power mark).
-    bx, by = int(round(0.935 * w)), body - 5
+    # Power button: 5 px recessed disc at (116, 20) (0.9315, 0.8456).
+    bx, by = 116, 20
     for y in range(by - 3, by + 4):
         for x in range(bx - 3, bx + 4):
             if 0 <= x < w - 1 and 0 <= y < body:
-                tshade = (x - seam2) / max(1, (w - 1 - seam2))
-                col = tuple(int(PT[3][i] * (1 - 0.08 * tshade) + PT[2][i] * (0.08 * tshade)) for i in range(3))
-                setp(x, y, col)
-    # ring
+                setp(x, y, shade_right(x))
     for y in range(by - 2, by + 3):
         for x in range(bx - 2, bx + 3):
             d2 = (x - bx) ** 2 + (y - by) ** 2
-            if d2 == 4 or (d2 == 5):
+            if d2 == 4 or d2 == 5:
                 setp(x, y, PT[1])
             elif d2 <= 2:
                 setp(x, y, PT[4])

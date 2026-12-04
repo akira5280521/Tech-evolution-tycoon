@@ -31,6 +31,10 @@ test("the 2009-2012 cards carry their real specs and reuse the bench research", 
   assert.deepEqual([part("artix5970").research, part("artix5970").watts, part("artix5970").work], ["vid-5970", 294, 5]);
   assert.deepEqual([part("alder6990").research, part("alder6990").year, part("alder6990").watts, part("alder6990").vram], ["vid-6990", 2011, 375, 4]);
   assert.deepEqual([part("alder7970").research, part("alder7970").year, part("alder7970").watts], ["vid-7970", 2012, 250]);
+  assert.equal(c5870.cost, 600_000_000);
+  assert.equal(part("artix5970").cost, 800_000_000);
+  assert.equal(part("alder6990").cost, 800_000_000);
+  assert.equal(part("alder7970").cost, 700_000_000);
   for (const id of ["artix5870", "artix5970", "alder6990", "alder7970"]) assert.deepEqual(part(id).fits, ["mine"], id);
   const r = Object.fromEntries(RESEARCH.map((e) => [e.id, e]));
   assert.equal(r["mine-opencl"].prereq, "vid-5870");

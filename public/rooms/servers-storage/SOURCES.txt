@@ -1,0 +1,40 @@
+Reference photos for the storage room art (Wikimedia Commons). Used only as drawing references; no photo pixels are in the game.
+
+tape: File:IBM 729 tape drives.agr.jpg
+tape: File:IBM 729 restored.jpg
+ramac: File:IBM 350 RAMAC.jpg
+ramac: File:BRL61-IBM 305 RAMAC.jpeg
+pack2311: File:IBM 1311 disk drive at CHM.jpg
+pack2311: File:IZOT 0004С Disk Pack 1.jpg
+pack2311: File:IBM 2315 disk cartridge.agr.jpg
+pack3330: File:IBM magnetic disk drives 3330+3333.png
+pack3330: File:IBM 1403 printer and IBM 3340 HDD's.jpg
+disk3380: File:IBM3380DiskDriveModule.agr.jpg
+disk3380: File:Hitachi 3380 series HDD.jpg
+tape3480: File:IBM 3490E tape drive.JPG
+tape3480: File:IBM 3490-B40 quad (part of 3490E tape cabinet) (5772449459).jpg
+nearline: File:StorageTek 9310 powderhorn 1.jpg
+nearline: File:StorageTek tape library exterior at NERSC.jpg
+disk3390: File:IBM 3390 HDD (1).jpg
+symm: File:EMC Symmetrix in Computer Museum of America (1).jpg
+symm: File:EMC Symmetrix DMX1000 Front.jpg
+barracuda2: File:Seagate-ST4702N-03.jpg
+barracuda2: File:Harddrive 5.25 full height, digital, probably ESDI P4510381.JPG
+faserver: File:NetApp FAS - IMG 1679.jpg
+disk10k: File:Seagate ST15230WC side view.jpg
+disk10k: File:IBM DCAS-34330-7997.jpg
+lto1: File:IBM Ultrium LTO 2.jpg
+lto1: File:LTX400G Sony.jpg
+cheetah15: File:Seagate Cheetah 15K.5 Drive Top.png
+cheetah15: File:SAS15KHDD.jpg
+hdd1t: File:Two Western Digital VelociRaptor 1 TB SATA 10,000 rpm 3.5-inch HDDs.jpg
+hdd1t: File:HDS721680PLA380 2007-01.jpg
+iodrive: File:SanDisk Fusion ioMemory PX600-5200 PCI-E SSD.jpg
+pod: File:StoragePod.jpg
+pod: File:StoragePod Backblaze 2.0 Exposed.jpg
+he6: File:HGST HUA723020ALA640 2013-01.jpg
+flasharray: File:Pure Storage FlashArrayX.png
+ssd2t: File:Intel DC S3700 SSD series, top side of a 100 GB SATA 3.0 model.jpg
+ssd2t: File:Dual SSD SATA adapter with Samsung 860 EVO SSD and 2.5-inch enclosure.jpg
+
+Weak or missing photos (sprites are interpretations of the closest real photos): Sun X4500 (thumper), Seagate ST12550N (barracuda2), Pure FlashArray//m (flasharray), IBM 3336 pack (pack3330).

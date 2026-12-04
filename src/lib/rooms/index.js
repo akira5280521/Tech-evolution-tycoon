@@ -23,6 +23,14 @@ export {
   MONITOR_MODES,
 } from "./roomConditions.js";
 export { SERVERS_STAGE_DEFS } from "./serversRoom.js";
+export {
+  STORAGE_ROOM,
+  STORAGE_GROUPS,
+  STORAGE_SPRITES,
+  storageLayout,
+  storageGroup,
+  storageSummary,
+} from "./storageRoom.js";
 
 export const ROOMS = {
   bench: BENCH_ROOM,

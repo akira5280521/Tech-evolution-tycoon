@@ -57,6 +57,9 @@ export const STORAGE_SPRITES = {
 };
 export const SHADOW_ROWS = 2;
 
+// Same 24-frame, 70 ms loop as the old machine-room tape-2 strip.
+export const TAPE_ANIM = { frames: 24, durationMs: 70, kind: "strip" };
+
 export const STORAGE_ROOM = {
   facilityId: "servers",
   view: "storage",
@@ -85,12 +88,19 @@ export function storageBase(group) {
   return `${STORAGE_ART}/base-${group.id}.png`;
 }
 
-export function storageSprite(group, partId) {
+export function storageArtGroup(group, partId) {
   // Each group has sprites for the parts from its years and earlier. A part
   // newer than the backdrop (an odd old save) uses its own era's lighting.
   const year = YEAR[partId] || 0;
-  const g = year <= group.to ? group : storageGroupFor(year);
-  return `${STORAGE_ART}/${g.id}/${partId}.png`;
+  return year <= group.to ? group : storageGroupFor(year);
+}
+
+export function storageSprite(group, partId) {
+  return `${STORAGE_ART}/${storageArtGroup(group, partId).id}/${partId}.png`;
+}
+
+export function storageTapeStrip(group) {
+  return `${STORAGE_ART}/${storageArtGroup(group, "tape").id}/tape-strip.png`;
 }
 
 // { partId: count } of the storage the player owns (count > 0 only).
@@ -152,7 +162,12 @@ export function storageLayout(state) {
     const art = STORAGE_SPRITES[partId];
     const x = Math.round(cx - art.w / 2);
     const y = line - art.h + 1;
-    items.push({ partId, zone, x, y, w: art.w, h: art.h + SHADOW_ROWS, sprite: storageSprite(group, partId), count: owned[partId] });
+    const item = { partId, zone, x, y, w: art.w, h: art.h + SHADOW_ROWS, sprite: storageSprite(group, partId), count: owned[partId] };
+    if (partId === "tape") {
+      item.strip = storageTapeStrip(group);
+      item.animation = TAPE_ANIM;
+    }
+    items.push(item);
     if (owned[partId] >= 2) chips.push({ kind: "count", partId, zone, text: `x${owned[partId]}`, cx: x + art.w - 3, bottom: line + 3 });
   };
   const row = (ids, more, lo, hi, line, zone) => {

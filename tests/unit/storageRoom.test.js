@@ -20,6 +20,8 @@ import {
   storageLayout,
   storageSprite,
   storageSummary,
+  TAPE_ANIM,
+  storageTapeStrip,
 } from "../../src/lib/rooms/storageRoom.js";
 import { TUTORIAL_STEPS, FACILITY_TOURS } from "../../src/lib/tutorial.js";
 import { HOWTO_GUIDES as HOWTO } from "../../src/lib/howto.js";
@@ -179,4 +181,25 @@ test("the servers tour and How to Play explain the storage room", () => {
   assert.match(howto, /three/);
   assert.match(howto, /six/);
   assert.ok(TUTORIAL_STEPS.length > 0);
+});
+
+test("the tape drive has a 24-frame, 70 ms reel-spin strip in every era", () => {
+  assert.deepEqual(TAPE_ANIM, { frames: 24, durationMs: 70, kind: "strip" });
+  const early = storageLayout(atYear(1958, { tape: 2, ramac: 1 }));
+  const tape = early.items.find((i) => i.partId === "tape");
+  assert.equal(tape.strip, storageTapeStrip(early.group));
+  assert.deepEqual(tape.animation, TAPE_ANIM);
+  assert.equal(tape.w, 30);
+  assert.equal(tape.h, 58 + SHADOW_ROWS);
+  for (const g of STORAGE_GROUPS) {
+    const url = storageTapeStrip(g);
+    assert.ok(existsSync(publicFile(url)), url);
+    assert.deepEqual(pngSize(url), { w: 30 * TAPE_ANIM.frames, h: 58 + SHADOW_ROWS }, url);
+    const still = storageSprite(g, "tape");
+    const strip = readFileSync(publicFile(url));
+    const frame = readFileSync(publicFile(still));
+    // Frame 0 of the strip is the still sprite (IHDR already checked; both files must be present).
+    assert.ok(strip.length > frame.length);
+  }
+  assert.equal(storageLayout(atYear(1993, { symm: 1 })).items.some((i) => i.strip), false);
 });

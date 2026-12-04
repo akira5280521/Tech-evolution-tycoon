@@ -99,3 +99,19 @@ test("each era group has its own backdrop, and a full room caps at 3 + 6 with +N
     await page.close();
   }
 });
+
+test("a tape drive in the storage room plays a 24-frame reel strip", async ({ page }) => {
+  const save = serversSave({ tape: 2, ramac: 1 }, 1958);
+  const seen = await open(page, "/facilities/servers#storage", save);
+  await tipsOff(page);
+  const reel = page.locator("[data-storage-item='tape'][data-storage-strip]");
+  await expect(reel).toBeVisible();
+  const img = reel.locator("img");
+  await expect(img).toHaveAttribute("src", /tape-strip\.png$/);
+  const first = await img.evaluate((el) => getComputedStyle(el).transform);
+  await page.waitForTimeout(250);
+  const later = await img.evaluate((el) => getComputedStyle(el).transform);
+  expect(later).not.toEqual(first);
+  expect(await outside(page)).toEqual([]);
+  expectClean(seen);
+});

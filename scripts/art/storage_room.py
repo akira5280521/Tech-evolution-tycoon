@@ -8,11 +8,12 @@ Writes (run from the repo root):
   public/rooms/servers-storage/base-g1..g4.png   empty era room, 360x200 (shelving unit included)
   public/rooms/servers-storage/g<N>/<part>.png    each part lit for that era, with a 2 px contact shadow
                                                   under its bottom row (sprite height = art height + 2)
+  public/rooms/servers-storage/g<N>/tape-strip.png 24-frame reel spin, 70 ms/frame (same feel as the old machine-room tape)
 and prints the art sizes that src/lib/rooms/storageRoom.js uses.
 
   python3 scripts/art/storage_room.py
 """
-import json
+import json, math
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -79,13 +80,33 @@ def outline(im):
 def disc(d, cx, cy, r, c):
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=c + (255,))
 
-def spr_tape():   # IBM 729 tape drive: pale grey cabinet, window with two reels, vacuum columns, blue-grey door, dark control strip
+TAPE_FRAMES = 24
+TAPE_FRAME_MS = 70
+
+def draw_reel(d, cx, cy, frame):
+    """IBM 729 reel: brown tape pack, 3 silver spokes that turn 15 deg per frame (24 frames = a full turn)."""
+    tape, hi, rim = (92, 60, 40), (130, 92, 62), (70, 46, 32)
+    spoke, hub, pin = (232, 230, 220), (204, 208, 216), (40, 40, 48)
+    disc(d, cx, cy, 5, tape)
+    for a in range(0, 360, 10):
+        rad = math.radians(a)
+        P(d, round(cx + 5 * math.cos(rad)), round(cy + 5 * math.sin(rad)), rim)
+    # Frame 0 has a spoke pointing up, like the old machine-room tape-2 strip.
+    ang0 = -90 + frame * (360 / TAPE_FRAMES)
+    for k in range(3):
+        a = math.radians(ang0 + k * 120)
+        for t in (2, 3, 4):
+            P(d, round(cx + t * math.cos(a)), round(cy + t * math.sin(a)), spoke)
+    disc(d, cx, cy, 2, hub)
+    P(d, cx, cy, pin)
+    P(d, cx - 3, cy - 2, hi); P(d, cx - 2, cy - 3, hi)
+
+def spr_tape(frame=0):   # IBM 729 tape drive: pale grey cabinet, window with two reels, vacuum columns, blue-grey door, dark control strip
     w, h = 28, 56; im, d = mk(w, h)
     R(d, 0, 0, w - 1, h - 1, (206, 208, 204)); R(d, 0, 0, w - 1, 1, (232, 234, 230)); R(d, w - 2, 2, w - 1, h - 5, (166, 168, 166)); R(d, 0, 2, 0, h - 5, (228, 230, 226))
     R(d, 3, 4, 24, 22, (60, 66, 82)); R(d, 4, 5, 23, 21, (20, 20, 28))                    # reel window
     for cx in (9, 19):
-        disc(d, cx, 13, 5, (92, 60, 40)); disc(d, cx, 13, 5, (92, 60, 40)); disc(d, cx, 13, 2, (204, 208, 216)); P(d, cx, 13, (40, 40, 48))
-        P(d, cx - 3, 11, (130, 92, 62)); P(d, cx - 2, 10, (130, 92, 62))
+        draw_reel(d, cx, 13, frame)
     R(d, 5, 21, 22, 21, (54, 58, 74))
     R(d, 3, 25, 24, 43, (64, 88, 126)); R(d, 3, 25, 24, 25, (92, 118, 160))                # blue-grey door with the vacuum columns
     for x0 in (6, 17):
@@ -403,6 +424,12 @@ def main():
             sp = light_sprite(fn(), g["tint"])
             sizes[pid] = [sp.width, sp.height]
             contact_shadow(sp).save(OUT / f"g{k}" / f"{pid}.png", optimize=True)
+            if pid == "tape":
+                frames = [contact_shadow(light_sprite(spr_tape(i), g["tint"])) for i in range(TAPE_FRAMES)]
+                strip = Image.new("RGBA", (frames[0].width * TAPE_FRAMES, frames[0].height), (0, 0, 0, 0))
+                for i, fr in enumerate(frames):
+                    strip.paste(fr, (i * fr.width, 0))  # no mask: keep contact-shadow alpha
+                strip.save(OUT / f"g{k}" / "tape-strip.png", optimize=True)
     print(json.dumps({p: sizes[p] for p in YEAR}, separators=(",", ":")))
 
 if __name__ == "__main__":

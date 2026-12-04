@@ -48,6 +48,21 @@ test("before the GPU miner the mine room is dimmed and names the research it nee
   expectClean(seen);
 });
 
+test("an empty mine with a supply shows 0 draw, empty bars, and no short warning", async ({ page }) => {
+  const seen = await open(page, "/facilities/mine", mineSave(2010, { psu750: 1, fans: 1, ddr3_2: 2 }));
+  await tipsOff(page);
+  const status = page.locator("[data-room-status='mine']");
+  await expect(status.locator("[data-status-summary]")).toContainText("0 online");
+  await expect(status.locator("[data-status-bar='power'] [data-status-value]")).toHaveText("750 W · no cards");
+  await expect(status.locator("[data-status-bar='heat'] [data-status-value]")).toHaveText("250 W · no cards");
+  await expect(status.locator("[data-status-bar='power']")).not.toHaveAttribute("data-bad", "");
+  await expect(status.locator("[data-status-bar='heat']")).not.toHaveAttribute("data-bad", "");
+  await expect(status.locator("[data-status-alert]")).toHaveCount(0);
+  await expect(status.locator("[data-status-bar='power'] [data-status-fill]")).toHaveCount(0);
+  await expect(status.locator("[data-status-bar='heat'] [data-status-fill]")).toHaveCount(0);
+  expectClean(seen);
+});
+
 test("a 2010 mine shows its crates and cards; tapping rack A opens the rack sheet", async ({ page }) => {
   const seen = await open(page, "/facilities/mine", mineSave(2010, { artix5870: 2, artix5970: 1, psu1200: 1, liquid: 2, ddr3_2: 2 }));
   await tipsOff(page);

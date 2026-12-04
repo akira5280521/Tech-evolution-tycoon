@@ -24,7 +24,9 @@ function bar(id, label, icon, made, need, text, extra = {}) {
   const m = Math.max(0, Number(made) || 0);
   const n = Math.max(0, Number(need) || 0);
   const top = Math.max(m, n) * 1.15 || 1;
-  return { id, label, icon, made: m, need: n, text, fill: m / top, mark: n / top, bad: false, alert: null, ...extra };
+  // With no demand the marker is hidden, so a fill scaled to unused supply
+  // reads as "full" or over cap (empty mine: 750 W / 0 W with a packed bar).
+  return { id, label, icon, made: m, need: n, text, fill: n > 0 ? m / top : 0, mark: n / top, bad: false, alert: null, ...extra };
 }
 
 // `part` is the part the alert tells the player to add: tapping the alert
@@ -183,10 +185,15 @@ function cardPlantStatus(state, counts, facilityId) {
   const mine = facilityId === "mine";
   const bars = [];
   const runningWork = s.work * s.speed;
-  bars.push(belowInstalled(bar(mine ? "hash" : "compute", mine ? "HASH" : "COMPUTE", "cpu", runningWork, s.work, mine ? `${Math.round(runningWork)} / ${s.work} MH/s` : `${Math.round(runningWork)} / ${s.work} TFLOPS`, { tone: "blue" })));
-  const heat = bar("heat", "HEAT", "heat", s.cool, s.watts, `${fmtKw(s.cool / 1000)} / ${fmtKw(s.watts / 1000)}`, { tone: "orange" });
+  const idle = s.gpus <= 0;
+  const unit = mine ? "MH/s" : "TFLOPS";
+  const hashText = idle ? `0 ${unit} · no cards` : `${Math.round(runningWork)} / ${s.work} ${unit}`;
+  bars.push(belowInstalled(bar(mine ? "hash" : "compute", mine ? "HASH" : "COMPUTE", "cpu", runningWork, s.work, hashText, { tone: "blue" })));
+  const heatText = idle ? `${fmtKw(s.cool / 1000)} · no cards` : `${fmtKw(s.cool / 1000)} / ${fmtKw(s.watts / 1000)}`;
+  const heat = bar("heat", "HEAT", "heat", s.cool, s.watts, heatText, { tone: "orange" });
   if (s.watts > 0 && s.cool < s.watts) short(heat, alertText("Cooling", partName(shortPart, "cool"), "a cooler"), partOf(shortPart, "cool"), facilityId);
-  const power = bar("power", "POWER", "bolt", s.power, s.watts, `${fmtKw(s.power / 1000)} / ${fmtKw(s.watts / 1000)}`, { tone: "yellow" });
+  const powerText = idle ? `${fmtKw(s.power / 1000)} · no cards` : `${fmtKw(s.power / 1000)} / ${fmtKw(s.watts / 1000)}`;
+  const power = bar("power", "POWER", "bolt", s.power, s.watts, powerText, { tone: "yellow" });
   if (s.watts > 0 && s.power < s.watts) short(power, alertText("Power", partName(shortPart, "power"), "a power supply"), partOf(shortPart, "power"), facilityId);
   bars.push(power, heat);
   // Memory: the mine needs 4 GB on its DDR3 board, 16 GB on DDR4; the
@@ -194,7 +201,8 @@ function cardPlantStatus(state, counts, facilityId) {
   const fit = TIERS.find((t) => s.vram >= t.vram && s.ram >= t.ram);
   const mineWant = mine ? mineRamNeed(counts) : 0;
   const want = mine ? mineWant : Math.max(32, (TIERS.slice().reverse().find((t) => s.vram >= t.vram && s.ram < t.ram) || fit || TIERS[TIERS.length - 1]).ram);
-  const mem = bar("memory", "MEMORY", "ram", s.ram, want, `${s.ram} / ${want} GB`, { tone: "green" });
+  const memText = idle ? `${s.ram} GB · no cards` : `${s.ram} / ${want} GB`;
+  const mem = bar("memory", "MEMORY", "ram", s.ram, idle ? 0 : want, memText, { tone: "green" });
   if (s.gpus > 0 && (mine ? s.ram < mineWant : !fit)) short(mem, alertText("Memory", partName(shortPart, "ram"), "more RAM"), partOf(shortPart, "ram"), facilityId);
   bars.push(mem);
   if (!mine && s.gpus > 1) {

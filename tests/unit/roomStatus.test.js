@@ -143,3 +143,34 @@ test("status bars: fill is what's made, marker is what's needed and moves with i
   assert.match(byId(few, "storage").text, /^.+ \/ .+$/);
   assert.ok(byId(few, "storage").made >= byId(few, "storage").need, "storage reads disk space / data needed");
 });
+
+// Andrew, Dec 4, 2026: an empty mine (0 cards) with a PSU and fans must not
+// read "750 W / 0 W" on a packed bar. Draw is 0, unused supply stays in the
+// text, the bar stays empty, and no short warning fires.
+test("an empty mine with a supply and no cards shows 0 draw and does not fill the bars or warn", () => {
+  const s = roomStatus({ facilities: { mine: { psu750: 1, fans: 1, ddr3_2: 2 } } }, "mine");
+  assert.equal(s.online, 0);
+  const power = byId(s, "power");
+  const heat = byId(s, "heat");
+  const mem = byId(s, "memory");
+  const hash = byId(s, "hash");
+  assert.equal(power.need, 0);
+  assert.equal(heat.need, 0);
+  assert.equal(power.made, 750);
+  assert.equal(heat.made, 250);
+  assert.equal(power.fill, 0);
+  assert.equal(heat.fill, 0);
+  assert.equal(mem.fill, 0);
+  assert.equal(hash.fill, 0);
+  assert.equal(power.bad, false);
+  assert.equal(heat.bad, false);
+  assert.equal(mem.bad, false);
+  assert.equal(power.alert, null);
+  assert.equal(heat.alert, null);
+  assert.match(power.text, /750 W · no cards/);
+  assert.match(heat.text, /250 W · no cards/);
+  assert.match(mem.text, /4 GB · no cards/);
+  assert.match(hash.text, /no cards/);
+  assert.doesNotMatch(power.text, /\/ 0 W/);
+  assert.doesNotMatch(heat.text, /\/ 0 W/);
+});

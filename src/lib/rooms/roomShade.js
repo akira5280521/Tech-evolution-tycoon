@@ -6,8 +6,11 @@
 // Future backdrops pick this up with no new entries, as long as they are
 // listed by listShadeEras() (which reads the room defs).
 //
-// Also detects a hanging ceiling lamp, a green desk lamp, and a window-light
-// shaft so flicker and dust only run when that source exists in this era.
+// Light SOURCES (a hanging lamp, a desk lamp, a window) are registered per
+// backdrop in LIGHT_SOURCES below, not guessed from pixels: guessing matched
+// the BitBark coin, the wooden doors and the window glass (Dec 4 audit).
+// A test checks every registered source against the backdrop's pixels and
+// that every era has an entry, so a new era cannot ship without one.
 
 import { BENCH_ROOM } from "./benchSlots.js";
 import { SERVERS_ROOM } from "./serversRoom.js";
@@ -72,86 +75,67 @@ function boxBlurRGB(data, w, h, radius) {
   return out;
 }
 
-export function detectHangingLamp(data, w, h) {
-  // Compact warm cluster in the top 70 rows, not a wide window.
-  const hits = [];
-  const y1 = Math.min(70, h);
-  for (let y = 0; y < y1; y++) {
-    for (let x = 0; x < w; x++) {
-      const i = (y * w + x) * 4;
-      const r = data[i], g = data[i + 1], b = data[i + 2];
-      if (r > 180 && g > 120 && r > b + 30 && r > g - 10) hits.push({ x, y, r, g, b });
-    }
-  }
-  if (hits.length < 4 || hits.length > 400) return null;
-  const xs = hits.map((p) => p.x), ys = hits.map((p) => p.y);
-  const minX = Math.min(...xs), maxX = Math.max(...xs);
-  const minY = Math.min(...ys), maxY = Math.max(...ys);
-  if (maxX - minX > 36 || maxY - minY > 20) return null;
-  const cx = xs.reduce((a, b) => a + b, 0) / xs.length;
-  const cy = ys.reduce((a, b) => a + b, 0) / ys.length;
-  const col = {
-    r: Math.round(hits.reduce((a, p) => a + p.r, 0) / hits.length),
-    g: Math.round(hits.reduce((a, p) => a + p.g, 0) / hits.length),
-    b: Math.round(hits.reduce((a, p) => a + p.b, 0) / hits.length),
-  };
-  return { cx, cy, minX, maxX, minY, maxY, color: col, kind: "hanging" };
+
+// ---- registered light sources ----------------------------------------------
+// (The 1950s+ machine room's window is a night window with blinds: no sunlight
+// shaft, so it has no window entry and no dust.)
+const SERVER_LAMP = { x: 152, y: 35, color: [240, 200, 115], radius: 70 };
+const STORAGE_WINDOW = { frame: [110, 30, 180, 84] };
+export const LIGHT_SOURCES = {
+  "/rooms/servers/base-1930s.png": { window: { frame: [265, 28, 347, 108] } },
+  "/rooms/servers/base-1950s.png": { hanging: SERVER_LAMP },
+  "/rooms/servers/base-raised.png": { hanging: SERVER_LAMP },
+  "/rooms/servers/base-datacenter.png": { hanging: SERVER_LAMP },
+  "/rooms/bench/base.png": {
+    desk: { x: 60, y: 79, color: [232, 204, 128], radius: 40 },
+    window: { frame: [262, 27, 345, 105] },
+  },
+  "/rooms/servers-storage/base-g1.png": { window: STORAGE_WINDOW },
+  "/rooms/servers-storage/base-g2.png": { window: STORAGE_WINDOW },
+  "/rooms/servers-storage/base-g3.png": { window: STORAGE_WINDOW },
+  "/rooms/servers-storage/base-g4.png": { window: STORAGE_WINDOW },
+  // A bare bulb on a cord; the 2017 and 2021 rooms are lit by fluorescent tubes
+  // and have no window, so they have no pool, flicker or dust.
+  "/rooms/mine/base-2011.png": { hanging: { x: 190, y: 31, color: [255, 232, 160], radius: 46, strength: 0.7 } },
+  "/rooms/mine/base-2017.png": {},
+  "/rooms/mine/base-2021.png": {},
+};
+export function lightSourcesFor(backdrop) {
+  return LIGHT_SOURCES[backdrop] || null;
 }
 
-export function detectDeskLamp(data, w, h) {
-  // Green glass shade, mid-left, desk height (bench banker's lamp).
-  const hits = [];
-  for (let y = Math.floor(h * 0.25); y < Math.floor(h * 0.7); y++) {
-    for (let x = 0; x < Math.floor(w * 0.45); x++) {
+function windowGlassColor(data, w, win) {
+  const [x0, y0, x1, y1] = win.frame;
+  let r = 0, g = 0, b = 0, n = 0;
+  for (let y = y0 + 6; y < y1 - 6; y += 2) {
+    for (let x = x0 + 6; x < x1 - 6; x += 2) {
       const i = (y * w + x) * 4;
-      const r = data[i], g = data[i + 1], b = data[i + 2];
-      if (g > r + 20 && g > b + 15 && g > 60) hits.push({ x, y, r, g, b });
+      if (luma(data[i], data[i + 1], data[i + 2]) < 90) continue;
+      r += data[i]; g += data[i + 1]; b += data[i + 2]; n++;
     }
   }
-  if (hits.length < 20 || hits.length > 800) return null;
-  const xs = hits.map((p) => p.x), ys = hits.map((p) => p.y);
-  const minX = Math.min(...xs), maxX = Math.max(...xs);
-  const minY = Math.min(...ys), maxY = Math.max(...ys);
-  if (maxX - minX > 40 || maxY - minY > 50) return null;
-  const cx = xs.reduce((a, b) => a + b, 0) / xs.length;
-  const cy = ys.reduce((a, b) => a + b, 0) / ys.length;
-  const col = {
-    r: Math.round(hits.reduce((a, p) => a + p.r, 0) / hits.length),
-    g: Math.round(hits.reduce((a, p) => a + p.g, 0) / hits.length),
-    b: Math.round(hits.reduce((a, p) => a + p.b, 0) / hits.length),
-  };
-  return { cx, cy, minX, maxX, minY, maxY, color: col, kind: "desk" };
+  return n ? [Math.round(r / n), Math.round(g / n), Math.round(b / n)] : [200, 190, 160];
 }
 
-export function detectShaft(data, w, h) {
-  // A window-light wash: a brighter vertical band on the right (or left) third,
-  // inward from a bright glass, covering a stretch of wall/desk. Returns a
-  // boolean mask (Uint8Array of w*h) or null.
-  const lum = new Float64Array(w * h);
-  const values = [];
-  for (let i = 0, p = 0; i < data.length; i += 4, p++) {
-    lum[p] = luma(data[i], data[i + 1], data[i + 2]);
-    values.push(lum[p]);
-  }
-  const med = median(values);
-  // Prefer the right-hand window (bench, servers, storage).
-  const x0 = Math.floor(w * 0.55);
-  let bright = 0;
+// Cells where dust can drift: the lit air around a window, never the glass or
+// its frame (motes inside the glass read as stars or dead pixels).
+export function windowDustZone(win, w, h) {
+  const [x0, y0, x1, y1] = win.frame;
   const mask = new Uint8Array(w * h);
-  for (let y = 20; y < h * 0.85; y++) {
-    for (let x = x0; x < w; x++) {
-      const p = y * w + x;
-      if (lum[p] > med * 1.25 && lum[p] > 70) {
-        mask[p] = 1;
-        bright++;
-      }
+  const E = 26;
+  let count = 0;
+  for (let y = Math.max(0, y0 - 4); y < Math.min(h, y1 + E); y++) {
+    for (let x = Math.max(0, x0 - E); x < Math.min(w, x1 + E); x++) {
+      const inFrame = x >= x0 - 3 && x <= x1 + 3 && y >= y0 - 3 && y <= y1 + 3;
+      if (inFrame) continue;
+      mask[y * w + x] = 1;
+      count++;
     }
   }
-  if (bright < 80 || bright > (w * h) / 3) return null;
-  return { mask, count: bright, side: "right", median: med };
+  return { mask, count, frame: win.frame };
 }
 
-export function lightingFromPixels(data, w, h) {
+export function lightingFromPixels(data, w, h, sources = null) {
   const blur = boxBlurRGB(data, w, h, SHADE_BLUR);
   const lumas = [];
   for (let p = 0; p < w * h; p++) lumas.push(luma(blur[p * 3], blur[p * 3 + 1], blur[p * 3 + 2]));
@@ -159,39 +143,27 @@ export function lightingFromPixels(data, w, h) {
   const scaleR = new Float32Array(w * h);
   const scaleG = new Float32Array(w * h);
   const scaleB = new Float32Array(w * h);
+  const lum = new Float32Array(w * h);
   let varSum = 0;
   for (let p = 0; p < w * h; p++) {
     const sr = clamp(blur[p * 3] / mid, 0.72, 1.35);
     const sg = clamp(blur[p * 3 + 1] / mid, 0.72, 1.35);
     const sb = clamp(blur[p * 3 + 2] / mid, 0.72, 1.35);
     scaleR[p] = sr; scaleG[p] = sg; scaleB[p] = sb;
+    lum[p] = lumas[p]; // blurred, so lamp/pool alpha never follows single-pixel noise
     varSum += (sr - 1) * (sr - 1);
   }
-  const hangingLamp = detectHangingLamp(data, w, h);
-  const deskLamp = detectDeskLamp(data, w, h);
-  const shaft = detectShaft(data, w, h);
-  // Palette sample for dust: mid-bright backdrop colours near the shaft, or room mid.
-  const palette = samplePalette(data, w, h, shaft);
+  const src = sources || {};
+  const win = src.window || null;
+  const shaft = win ? { ...windowDustZone(win, w, h), color: windowGlassColor(data, w, win), data } : null;
   return {
     w, h, mid,
-    scaleR, scaleG, scaleB,
+    scaleR, scaleG, scaleB, lum,
     variation: varSum / (w * h),
-    hangingLamp, deskLamp, shaft, palette,
+    hangingLamp: src.hanging ? { ...src.hanging, cx: src.hanging.x, cy: src.hanging.y } : null,
+    deskLamp: src.desk ? { ...src.desk, cx: src.desk.x, cy: src.desk.y } : null,
+    shaft,
   };
-}
-
-function samplePalette(data, w, h, shaft) {
-  const cols = [];
-  const step = 7;
-  for (let y = 0; y < h; y += step) {
-    for (let x = 0; x < w; x += step) {
-      const i = (y * w + x) * 4;
-      if (shaft && !shaft.mask[y * w + x]) continue;
-      cols.push([data[i], data[i + 1], data[i + 2]]);
-    }
-  }
-  const pick = cols.length ? cols : [[180, 180, 190], [200, 190, 160], [160, 170, 180]];
-  return pick.slice(0, 8);
 }
 
 function clamp(v, a, b) {
@@ -228,34 +200,35 @@ export function shadeSprite(data, sw, sh, dx, dy, lighting, { frames = 1 } = {})
   return out;
 }
 
-// Lift moth / dark-speck pixels toward the hanging-lamp colour by how close
-// they are to the lamp (they "catch" the pool of light).
+// The moths keep their own shape and darkness; near the lamp they pick up a
+// little of its colour, and their 1 px glint takes the lamp colour outright.
+// (A first pass blended them 70% to the lamp colour and they read as flat
+// beige squares.)
 export function catchLampLight(data, sw, sh, dx, dy, lamp, flicker = 1, { frames = 1 } = {}) {
   if (!lamp) return data;
-  const out = data;
   const fw = sw / frames;
-  const sigma = 28;
+  const sigma = 30;
   const twoS2 = 2 * sigma * sigma;
   const col = lamp.color;
+  const [lr, lg, lb] = Array.isArray(col) ? col : [col.r, col.g, col.b];
   for (let f = 0; f < frames; f++) {
     for (let y = 0; y < sh; y++) {
       for (let x = 0; x < fw; x++) {
         const i = (y * sw + f * fw + x) * 4;
-        const a = out[i + 3];
-        if (a < 16) continue;
-        // Skip already-bright fixture glass (the bulb itself).
-        if (out[i] > 200 && out[i + 1] > 150) continue;
+        if (data[i + 3] < 16) continue;
         const dist2 = (dx + x - lamp.cx) ** 2 + (dy + y - lamp.cy) ** 2;
         const fall = Math.exp(-dist2 / twoS2) * flicker;
-        if (fall < 0.04) continue;
-        const t = Math.min(0.7, fall * 0.85);
-        out[i] = Math.round(out[i] + (col.r - out[i]) * t);
-        out[i + 1] = Math.round(out[i + 1] + (col.g - out[i + 1]) * t);
-        out[i + 2] = Math.round(out[i + 2] + (col.b - out[i + 2]) * t);
+        if (fall < 0.05) continue;
+        const bright = data[i] > 140 || data[i + 1] > 130;
+        if (bright && data[i] > 200 && data[i + 1] > 150) continue; // the lamp's own glint cells
+        const t = bright ? Math.min(0.8, fall) : Math.min(0.14, fall * 0.18);
+        data[i] = Math.round(data[i] + (lr - data[i]) * t);
+        data[i + 1] = Math.round(data[i + 1] + (lg - data[i + 1]) * t);
+        data[i + 2] = Math.round(data[i + 2] + (lb - data[i + 2]) * t);
       }
     }
   }
-  return out;
+  return data;
 }
 
 // Slow irregular flicker in ±FLICKER_AMP. Two slow sines plus a seeded
@@ -269,79 +242,77 @@ export function lampFlicker(frame, seed = 1, loop = 120) {
   return 1 + FLICKER_AMP * v;
 }
 
-// Soft warm (or era-coloured) pool of light on the wall around a hanging lamp.
-// Returns RGBA pixels the size of the room; most are transparent.
+// Soft pool of light around a registered hanging lamp, on the wall below it
+// and a little above it. It is lighten-only, fades to zero at its radius (no
+// clipped edge) and eases off on pixels that are already bright.
 export function lampPoolPixels(lighting, flicker = 1) {
   const lamp = lighting.hangingLamp;
   const { w, h } = lighting;
   const out = new Uint8ClampedArray(w * h * 4);
   if (!lamp) return out;
-  const sigma = 32;
-  const twoS2 = 2 * sigma * sigma;
+  const R = lamp.radius || 60;
   const col = lamp.color;
-  const amp = 0.42 * flicker;
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const dist2 = (x - lamp.cx) ** 2 + (y - lamp.cy) ** 2;
-      const fall = Math.exp(-dist2 / twoS2);
-      const a = fall * amp;
-      if (a < 0.02) continue;
-      // Don't blow out an already-bright window pixel: scale by how dim the
-      // local backdrop lighting is.
+  const amp = 0.4 * (lamp.strength || 1) * (1 + (flicker - 1) * 0.6);
+  const x0 = Math.max(0, Math.floor(lamp.cx - R)), x1 = Math.min(w, Math.ceil(lamp.cx + R));
+  const y0 = Math.max(0, Math.floor(lamp.cy - R * 0.5)), y1 = Math.min(h, Math.ceil(lamp.cy + R));
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const dx = x - lamp.cx;
+      let dy = y - lamp.cy;
+      if (dy < 0) dy *= 2; // lamp light does not climb the ceiling as far as it falls
+      const d = Math.sqrt(dx * dx + dy * dy) / R;
+      if (d >= 1) continue;
+      const fall = (1 - d) * (1 - d);
       const p = y * w + x;
-      const local = (lighting.scaleR[p] + lighting.scaleG[p] + lighting.scaleB[p]) / 3;
-      const k = local > 1.2 ? Math.max(0, 1.6 - local) : 1;
+      const bright = clamp(1.5 - lighting.lum[p] / 150, 0.2, 1);
+      const a = fall * amp * bright;
+      if (a < 0.015) continue;
       const i = p * 4;
-      out[i] = col.r;
-      out[i + 1] = col.g;
-      out[i + 2] = col.b;
-      out[i + 3] = Math.round(Math.min(255, a * k * 255));
+      out[i] = col[0]; out[i + 1] = col[1]; out[i + 2] = col[2];
+      out[i + 3] = Math.round(Math.min(255, a * 255));
     }
   }
   return out;
 }
 
-// Desk-lamp glow: a soft brightening of the existing green-shade pool
-// (multiply the region around the detected lamp by the flicker).
+// Desk-lamp flicker: only the *change* in the lamp's light is drawn (the
+// steady light is in the art). A smooth round falloff to zero at its radius, so
+// there is no rectangular edge; brighter frames add warm light, dimmer frames add
+// a little shade.
 export function deskLampGlowPixels(lighting, flicker = 1) {
   const lamp = lighting.deskLamp;
   const { w, h } = lighting;
   const out = new Uint8ClampedArray(w * h * 4);
   if (!lamp) return out;
-  const sigma = 22;
-  const twoS2 = 2 * sigma * sigma;
+  const delta = (flicker - 1) / FLICKER_AMP; // -1..1
+  const amp = Math.abs(delta) * 0.11;
+  if (amp < 0.004) return out;
+  const R = lamp.radius || 40;
   const col = lamp.color;
-  // flicker is 0.965-1.035; we want the overlay to show the delta only.
-  const delta = flicker - 1; // ±0.035
-  const amp = Math.abs(delta) * 2.4;
-  if (amp < 0.002) return out;
-  const sign = delta >= 0 ? 1 : -1;
-  for (let y = Math.max(0, Math.floor(lamp.minY - 16)); y < Math.min(h, lamp.maxY + 28); y++) {
-    for (let x = Math.max(0, Math.floor(lamp.minX - 16)); x < Math.min(w, lamp.maxX + 24); x++) {
-      const dist2 = (x - lamp.cx) ** 2 + (y - lamp.cy) ** 2;
-      const fall = Math.exp(-dist2 / twoS2);
-      const a = fall * amp;
-      if (a < 0.01) continue;
+  const x0 = Math.max(0, Math.floor(lamp.cx - R)), x1 = Math.min(w, Math.ceil(lamp.cx + R));
+  const y0 = Math.max(0, Math.floor(lamp.cy - R)), y1 = Math.min(h, Math.ceil(lamp.cy + R));
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const d = Math.hypot(x - lamp.cx, (y - lamp.cy) * 1.1) / R;
+      if (d >= 1) continue;
+      const a = (1 - d) * (1 - d) * amp;
+      if (a < 0.006) continue;
       const i = (y * w + x) * 4;
-      if (sign > 0) {
-        out[i] = Math.min(255, col.r + 40);
-        out[i + 1] = Math.min(255, col.g + 40);
-        out[i + 2] = Math.min(255, col.b + 20);
-        out[i + 3] = Math.round(Math.min(180, a * 255));
-      } else {
-        out[i] = 8; out[i + 1] = 10; out[i + 2] = 8;
-        out[i + 3] = Math.round(Math.min(140, a * 220));
-      }
+      if (delta >= 0) { out[i] = col[0]; out[i + 1] = col[1]; out[i + 2] = col[2]; }
+      else { out[i] = 10; out[i + 1] = 8; out[i + 2] = 6; }
+      out[i + 3] = Math.round(Math.min(255, a * 255));
     }
   }
   return out;
 }
 
-// A few 1 px motes drifting slowly inside the window shaft only.
+// A few 1 px motes drifting slowly in the lit air beside a window. They stay
+// out of the glass and frame, take their colour from the wall they cross
+// warmed toward the window light, and never leave the zone.
 export function dustMotes(frame, lighting, loop = 240) {
   const shaft = lighting.shaft;
   if (!shaft) return [];
-  const { w, h, palette } = lighting;
+  const { w } = lighting;
   const cells = [];
   for (let p = 0; p < shaft.mask.length; p++) if (shaft.mask[p]) cells.push(p);
   if (cells.length < 8) return [];
@@ -351,47 +322,50 @@ export function dustMotes(frame, lighting, loop = 240) {
     const seed = (i + 1) * 9973;
     const base = cells[(seed * 13) % cells.length];
     const bx = base % w, by = Math.floor(base / w);
-    // Slow drift: a small ellipse, ~8-14 px, staying in the shaft if possible.
     const ang = (2 * Math.PI * (t + seed)) / loop + i;
-    const rx = 5 + (seed % 7), ry = 8 + (seed % 9);
+    const rx = 4 + (seed % 6), ry = 6 + (seed % 7);
     let x = Math.round(bx + rx * Math.cos(ang));
     let y = Math.round(by + ry * Math.sin(ang * 0.7));
-    x = Math.max(0, Math.min(w - 1, x));
-    y = Math.max(0, Math.min(h - 1, y));
-    if (!shaft.mask[y * w + x]) {
-      // snap back to the nearest shaft cell if we drifted out
-      x = bx; y = by;
-    }
-    const col = palette[i % palette.length] || [200, 190, 170];
-    out.push({ x, y, color: col });
+    if (x < 0 || y < 0 || x >= w || y >= lighting.h || !shaft.mask[y * w + x]) { x = bx; y = by; }
+    const j = (y * w + x) * 4;
+    const gc = shaft.color;
+    const lr = shaft.data[j], lg = shaft.data[j + 1], lb = shaft.data[j + 2];
+    const k = 0.5;
+    out.push({
+      x, y,
+      color: [
+        Math.min(255, Math.round(lr + (gc[0] - lr) * k + 18)),
+        Math.min(255, Math.round(lg + (gc[1] - lg) * k + 14)),
+        Math.min(255, Math.round(lb + (gc[2] - lb) * k + 8)),
+      ],
+    });
   }
   return out;
 }
 
-// CRT / LED glow spill onto nearby desk and wall (a few pixels, room palette).
+// CRT / LED glow spill onto the desk and wall right around a screen: a soft
+// round falloff measured from the screen's own rectangle, zero at SPILL_REACH
+// px (a first pass clipped an exponential at a bounding box and left a
+// visible rectangle).
+export const SPILL_REACH = 14;
 export function glowSpill(rects, frame, lighting) {
-  // rects: [{x,y,w,h,r,g,b, strength}]
   const { w, h } = lighting;
   const out = new Uint8ClampedArray(w * h * 4);
   for (const rec of rects) {
-    const cx = rec.x + rec.w / 2, cy = rec.y + rec.h / 2;
-    const rad = Math.max(rec.w, rec.h) * 0.9 + 8;
-    const twoS2 = 2 * (rad * 0.7) ** 2;
     const pulse = rec.pulse ? 0.85 + 0.15 * Math.sin((2 * Math.PI * frame) / 48) : 1;
-    for (let y = Math.max(0, Math.floor(rec.y - 8)); y < Math.min(h, Math.ceil(rec.y + rec.h + 10)); y++) {
-      for (let x = Math.max(0, Math.floor(rec.x - 8)); x < Math.min(w, Math.ceil(rec.x + rec.w + 10)); x++) {
-        // only paint outside the sprite itself (the spill)
-        const inside = x >= rec.x && x < rec.x + rec.w && y >= rec.y && y < rec.y + rec.h;
-        if (inside) continue;
-        const dist2 = (x - cx) ** 2 + (y - cy) ** 2;
-        const a = Math.exp(-dist2 / twoS2) * 0.22 * pulse * (rec.strength || 1);
-        if (a < 0.02) continue;
+    const x0 = Math.max(0, Math.floor(rec.x - SPILL_REACH)), x1 = Math.min(w, Math.ceil(rec.x + rec.w + SPILL_REACH));
+    const y0 = Math.max(0, Math.floor(rec.y - SPILL_REACH)), y1 = Math.min(h, Math.ceil(rec.y + rec.h + SPILL_REACH));
+    for (let y = y0; y < y1; y++) {
+      for (let x = x0; x < x1; x++) {
+        const dx = x < rec.x ? rec.x - x : x >= rec.x + rec.w ? x - (rec.x + rec.w - 1) : 0;
+        const dy = y < rec.y ? rec.y - y : y >= rec.y + rec.h ? y - (rec.y + rec.h - 1) : 0;
+        const d = Math.hypot(dx, dy) / SPILL_REACH;
+        if (d >= 1 || (dx === 0 && dy === 0)) continue;
+        const a = (1 - d) * (1 - d) * 0.2 * pulse * (rec.strength || 1);
+        if (a < 0.012) continue;
         const i = (y * w + x) * 4;
-        // additive-ish: keep the stronger of existing and new
         const na = Math.round(a * 255);
-        if (na > out[i + 3]) {
-          out[i] = rec.r; out[i + 1] = rec.g; out[i + 2] = rec.b; out[i + 3] = na;
-        }
+        if (na > out[i + 3]) { out[i] = rec.r; out[i + 1] = rec.g; out[i + 2] = rec.b; out[i + 3] = na; }
       }
     }
   }
@@ -417,6 +391,25 @@ export function listShadeEras() {
   }
   for (const g of STORAGE_GROUPS) {
     out.push({ room: "storage", era: g.id, backdrop: storageBase(g) });
+  }
+  return out;
+}
+
+// Source-over composite of straight-alpha RGBA layers (each w*h*4), bottom first.
+export function compositeLayers(layers, w, h) {
+  const out = new Uint8ClampedArray(w * h * 4);
+  for (const layer of layers) {
+    if (!layer) continue;
+    for (let i = 0; i < out.length; i += 4) {
+      const a = layer[i + 3] / 255;
+      if (a <= 0) continue;
+      const pa = out[i + 3] / 255;
+      const outA = a + pa * (1 - a);
+      out[i] = Math.round((layer[i] * a + out[i] * pa * (1 - a)) / outA);
+      out[i + 1] = Math.round((layer[i + 1] * a + out[i + 1] * pa * (1 - a)) / outA);
+      out[i + 2] = Math.round((layer[i + 2] * a + out[i + 2] * pa * (1 - a)) / outA);
+      out[i + 3] = Math.round(outA * 255);
+    }
   }
   return out;
 }

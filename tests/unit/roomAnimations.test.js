@@ -32,9 +32,14 @@ import {
 } from "../../src/lib/rooms/roomAnim.js";
 import {
   lightingFromPixels,
-  detectHangingLamp,
-  detectDeskLamp,
-  detectShaft,
+  LIGHT_SOURCES,
+  lightSourcesFor,
+  lampPoolPixels,
+  deskLampGlowPixels,
+  glowSpill,
+  SPILL_REACH,
+  windowDustZone,
+  catchLampLight,
   lampFlicker,
   FLICKER_AMP,
   dustMotes,
@@ -449,13 +454,15 @@ function isBrass(c) {
   return r > 120 && g > 80 && r > b + 30 && g > b && r - b > 40;
 }
 
-test("strip layers are pixel-locked: left steps of 100%, no 100/24 translateX", () => {
+test("strip layers are pixel-locked: one exact-size canvas per strip, never an offset <img>", () => {
   const strip = src("src/components/game/RoomStrip.jsx");
-  assert.match(strip, /left: `\$\{-show \* 100}%`/);
+  // the frame is blitted 1:1 from the strip into a canvas one frame wide
+  assert.match(strip, /ctx\.drawImage\(img, show \* fw, 0, fw, fh, 0, 0, fw, fh\)/);
+  assert.match(strip, /imageSmoothingEnabled = false/);
+  assert.doesNotMatch(strip, /left: `\$\{-show \* 100}%`/, "left:-N*100% on an <img> still shifts pixels at fractional device scales");
   assert.doesNotMatch(strip, /translateX\(-`?\$\{?\(show \* 100\) \/ frames/);
   const room = src("src/components/game/FacilityRoom.jsx");
   assert.doesNotMatch(room, /translateX\(-\$\{?\(show \* 100\) \/ n/);
-  assert.equal(100 / 24, 4.166666666666667); // the old step was a repeating decimal
 });
 
 test("every era of every room has a shading entry, derived from that backdrop", () => {
@@ -472,7 +479,8 @@ test("every era of every room has a shading entry, derived from that backdrop", 
   assert.equal(rooms.get("storage"), 4);
   for (const e of eras) {
     const { w, h, data } = rgbaFromPng(e.backdrop);
-    const lit = lightingFromPixels(data, w, h);
+    assert.ok(lightSourcesFor(e.backdrop), `${e.backdrop} has no LIGHT_SOURCES entry`);
+    const lit = lightingFromPixels(data, w, h, lightSourcesFor(e.backdrop));
     assert.equal(lit.w, w);
     assert.equal(lit.scaleR.length, w * h);
     const mid = shadeChannels(128, 128, 128, Math.floor(w / 2), Math.floor(h / 2), lit);
@@ -480,25 +488,51 @@ test("every era of every room has a shading entry, derived from that backdrop", 
   }
 });
 
-test("the hanging lamp, desk lamp and window shaft are found only where they exist", () => {
-  const raised = rgbaFromPng("/rooms/servers/base-raised.png");
-  const lamp = detectHangingLamp(raised.data, raised.w, raised.h);
-  assert.ok(lamp, "raised-floor machine room has a hanging lamp");
-  assert.ok(lamp.cx > 130 && lamp.cx < 170 && lamp.cy < 50);
+function litBy(url) {
+  const { w, h, data } = rgbaFromPng(url);
+  return { w, h, data, lit: lightingFromPixels(data, w, h, lightSourcesFor(url)) };
+}
 
-  const thirties = rgbaFromPng("/rooms/servers/base-1930s.png");
-  // 1930s has no compact hanging lamp of that kind
-  const early = detectHangingLamp(thirties.data, thirties.w, thirties.h);
-  assert.equal(early, null);
-
-  const bench = rgbaFromPng("/rooms/bench/base.png");
-  const desk = detectDeskLamp(bench.data, bench.w, bench.h);
-  assert.ok(desk, "the den has a green desk lamp");
-  assert.ok(desk.cx > 45 && desk.cx < 80 && desk.cy > 60 && desk.cy < 110);
-  const shaft = detectShaft(bench.data, bench.w, bench.h);
-  assert.ok(shaft, "the den has a window-light shaft");
-  assert.ok(shaft.count > 80);
+test("registered light sources sit on real lamp / window pixels, and only where the art has them", () => {
+  for (const [url, s] of Object.entries(LIGHT_SOURCES)) {
+    const im = rgbaFromPng(url);
+    if (s.hanging) {
+      const c = pixel(im, s.hanging.x, s.hanging.y);
+      assert.ok(luma(c) > 170 && c[0] > c[2] + 25, `${url}: no bright warm bulb at ${s.hanging.x},${s.hanging.y} (${c})`);
+    }
+    if (s.desk) {
+      let green = 0;
+      for (let y = s.desk.y - 12; y <= s.desk.y + 4; y++) {
+        for (let x = s.desk.x - 14; x <= s.desk.x + 14; x++) {
+          const [r, g, b] = pixel(im, x, y);
+          if (g > r + 20 && g > b + 25) green++;
+        }
+      }
+      assert.ok(green > 20, `${url}: no green lamp shade near the desk lamp point (${green})`);
+    }
+    if (s.window) {
+      const [x0, y0, x1, y1] = s.window.frame;
+      let bright = 0, n = 0;
+      for (let y = y0 + 6; y < y1 - 6; y += 2) for (let x = x0 + 6; x < x1 - 6; x += 2) { n++; if (luma(pixel(im, x, y)) > 110) bright++; }
+      assert.ok(bright / n > 0.45, `${url}: window frame ${s.window.frame} is not mostly glass (${bright}/${n})`);
+    }
+  }
+  assert.ok(LIGHT_SOURCES["/rooms/servers/base-raised.png"].hanging);
+  assert.equal(LIGHT_SOURCES["/rooms/servers/base-1930s.png"].hanging, undefined);
+  assert.ok(LIGHT_SOURCES["/rooms/bench/base.png"].desk);
+  // the BitBark coin / orange doors / fluorescent tubes are not lamps
+  assert.deepEqual(LIGHT_SOURCES["/rooms/mine/base-2017.png"], {});
+  assert.deepEqual(LIGHT_SOURCES["/rooms/mine/base-2021.png"], {});
+  for (const g of ["g1", "g2", "g3", "g4"]) {
+    const s = LIGHT_SOURCES[`/rooms/servers-storage/base-${g}.png`];
+    assert.equal(s.hanging, undefined);
+    assert.equal(s.desk, undefined);
+  }
 });
+
+function luma(c) {
+  return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];
+}
 
 test("lamp flicker stays inside ±3-4% and does not strobe", () => {
   const vals = Array.from({ length: 120 }, (_, f) => lampFlicker(f, 1, 120));
@@ -512,19 +546,84 @@ test("lamp flicker stays inside ±3-4% and does not strobe", () => {
   assert.equal(FLICKER_AMP, 0.035);
 });
 
-test("dust motes stay inside the window shaft and hold still when there is no shaft", () => {
-  const bench = rgbaFromPng("/rooms/bench/base.png");
-  const lit = lightingFromPixels(bench.data, bench.w, bench.h);
+test("dust motes drift in the air beside a window: never inside the glass or frame, never in a room with no window", () => {
+  const { lit } = litBy("/rooms/bench/base.png");
   assert.ok(lit.shaft);
-  const motes = dustMotes(12, lit);
-  assert.equal(motes.length, DUST_COUNT);
-  for (const m of motes) {
-    assert.equal(lit.shaft.mask[m.y * lit.w + m.x], 1, `mote at ${m.x},${m.y} left the shaft`);
+  const [fx0, fy0, fx1, fy1] = lit.shaft.frame;
+  for (const frame of [0, 12, 60, 111, 200]) {
+    const motes = dustMotes(frame, lit);
+    assert.equal(motes.length, DUST_COUNT);
+    for (const m of motes) {
+      assert.equal(lit.shaft.mask[m.y * lit.w + m.x], 1, `mote at ${m.x},${m.y} left the zone`);
+      const inFrame = m.x >= fx0 - 3 && m.x <= fx1 + 3 && m.y >= fy0 - 3 && m.y <= fy1 + 3;
+      assert.ok(!inFrame, `mote at ${m.x},${m.y} is inside the window glass/frame`);
+    }
   }
-  const thirties = rgbaFromPng("/rooms/servers/base-1930s.png");
-  const dark = lightingFromPixels(thirties.data, thirties.w, thirties.h);
-  // If this era has no shaft, no motes. If it does, they stay in it.
-  if (!dark.shaft) assert.deepEqual(dustMotes(12, dark), []);
+  for (const url of ["/rooms/mine/base-2011.png", "/rooms/mine/base-2017.png", "/rooms/mine/base-2021.png"]) {
+    assert.deepEqual(dustMotes(12, litBy(url).lit), [], `${url} has no window, so no dust`);
+  }
+});
+
+test("lamp pool, desk glow and screen spill fall smoothly to zero: no clipped rectangles", () => {
+  const raised = litBy("/rooms/servers/base-raised.png").lit;
+  const pool = lampPoolPixels(raised, 1.03);
+  const { w, h } = raised;
+  const alphaAt = (arr, x, y) => arr[(y * w + x) * 4 + 3];
+  let max = 0;
+  for (let i = 3; i < pool.length; i += 4) max = Math.max(max, pool[i]);
+  assert.ok(max > 20 && max < 140, `pool peak alpha ${max}`);
+  // every pixel the pool touches is within its radius, and alpha at the radius edge is ~0
+  const R = raised.hangingLamp.radius;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (alphaAt(pool, x, y) > 0) assert.ok(Math.hypot(x - raised.hangingLamp.cx, y - raised.hangingLamp.cy) <= R + 1);
+  }
+  // no hard step: neighbouring alphas differ by a small amount
+  let step = 0;
+  for (let y = 0; y < h; y++) for (let x = 1; x < w; x++) step = Math.max(step, Math.abs(alphaAt(pool, x, y) - alphaAt(pool, x - 1, y)));
+  assert.ok(step <= 14, `pool has a hard edge (step ${step})`);
+
+  const bench = litBy("/rooms/bench/base.png").lit;
+  for (const f of [1 + FLICKER_AMP, 1 - FLICKER_AMP]) {
+    const glow = deskLampGlowPixels(bench, f);
+    let s = 0, mx = 0;
+    for (let y = 0; y < h; y++) for (let x = 1; x < bench.w; x++) {
+      const a = glow[(y * bench.w + x) * 4 + 3], b = glow[(y * bench.w + x - 1) * 4 + 3];
+      s = Math.max(s, Math.abs(a - b)); mx = Math.max(mx, a);
+    }
+    assert.ok(mx > 8 && mx <= 40, `desk glow peak ${mx}`);
+    assert.ok(s <= 5, `desk glow has a hard edge (step ${s})`);
+    // nothing at the glow bounds
+    const R2 = bench.deskLamp.radius;
+    for (let y = 0; y < h; y++) for (let x = 0; x < bench.w; x++) {
+      if (glow[(y * bench.w + x) * 4 + 3] > 0) assert.ok(Math.hypot(x - bench.deskLamp.cx, (y - bench.deskLamp.cy) * 1.1) < R2);
+    }
+  }
+  assert.equal(deskLampGlowPixels(bench, 1).every((v) => v === 0), true, "no change at steady brightness");
+
+  const rect = { x: 150, y: 90, w: 30, h: 20, r: 90, g: 220, b: 120 };
+  const spill = glowSpill([rect], 0, bench);
+  let rs = 0;
+  const inRect = (x, y) => x >= rect.x && x < rect.x + rect.w && y >= rect.y && y < rect.y + rect.h;
+  for (let y = 0; y < h; y++) for (let x = 1; x < bench.w; x++) if (!inRect(x, y) && !inRect(x - 1, y)) rs = Math.max(rs, Math.abs(spill[(y * bench.w + x) * 4 + 3] - spill[(y * bench.w + x - 1) * 4 + 3]));
+  assert.ok(rs <= 14, `screen spill steps ${rs}`);
+  assert.equal(spill[(rect.y + 5) * bench.w * 4 + (rect.x + 5) * 4 + 3], 0, "nothing is drawn over the screen itself");
+  assert.equal(spill[((rect.y + 5) * bench.w + rect.x - SPILL_REACH) * 4 + 3], 0, "zero at the reach");
+  assert.ok(spill[((rect.y + 5) * bench.w + rect.x - 2) * 4 + 3] > 0);
+});
+
+test("a moth keeps its shape and darkness in the lamp light; only its glint takes the lamp colour", () => {
+  const lamp = { cx: 20, cy: 20, color: [233, 189, 106] };
+  const px = new Uint8ClampedArray(8 * 4);
+  const put = (i, r, g, b, a = 255) => { px.set([r, g, b, a], i * 4); };
+  put(0, 60, 50, 40);        // dark wing
+  put(1, 120, 100, 80);      // mid wing
+  put(2, 250, 230, 150);     // glint
+  put(3, 0, 0, 0, 0);        // empty
+  catchLampLight(px, 8, 1, 18, 20, lamp, 1, { frames: 1 });
+  assert.ok(px[0] < 100 && px[1] < 90, `dark wing washed out: ${[px[0], px[1], px[2]]}`);
+  assert.ok(px[4] < 175, `mid wing turned beige: ${px[4]}`);
+  assert.ok(px[0] < px[4] && px[4] < px[8], "tonal order (dark < mid < glint) is kept");
+  assert.equal(px[15], 0);
 });
 
 test("room doors are full height with the knob about 36 in above the sill, in every era", () => {

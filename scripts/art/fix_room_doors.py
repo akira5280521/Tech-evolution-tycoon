@@ -124,23 +124,34 @@ def draw_steps(im, src_tiles, door_left, door_right, floor_top, sill):
                 continue  # keep the restored door
             if x < src_tiles.width and y < src_tiles.height:
                 px[x, y] = sp[x, y]
+    # Old sill stub left of the wainscot end (x 46..49, just above the floor):
+    # copy the wainscot column to its right so no fragment floats there.
+    for y in range(floor_top - 6, floor_top + 1):
+        for x in range(door_right + 1, door_right + 5):
+            px[x, y] = px[door_right + 5, y]
     # Dark landing under the door, slightly wider than the frame.
     for y in range(sill + 1, min(sill + 4, H)):
         for x in range(max(0, door_left - 1), min(door_right + 2, W)):
             px[x, y] = nose if y == sill + 1 else metal_lo
-    for i in range(n):
-        y_top = (sill + 1) - (i + 1) * step_h
-        y_bot = (sill + 1) - i * step_h
+    ground = sill + 1
+    # Highest step first so the lower ones overlap it: every step is a solid
+    # block down to the ground line (a stair profile, not floating plates).
+    for i in reversed(range(n)):
+        y_top = ground - (i + 1) * step_h
         x_l = x0 + i * tread
         x_r = x0 + (i + 1) * tread
-        for y in range(max(0, y_top), min(y_bot, H)):
+        for y in range(max(0, y_top), min(ground, H)):
             for x in range(x_l, min(x_r, W)):
-                if y <= y_top + 1:
-                    px[x, y] = nose if y == y_top else metal_hi  # tread
-                elif x == x_l or y == y_bot - 1:
-                    px[x, y] = metal_lo  # riser shade
+                if y == y_top:
+                    px[x, y] = nose                    # tread edge line
+                elif y == y_top + 1:
+                    px[x, y] = metal_hi                # lit tread
+                elif x == x_l:
+                    px[x, y] = metal_lo                # riser edge
+                elif y >= ground - 2:
+                    px[x, y] = metal_lo                # shadow at the foot
                 else:
-                    px[x, y] = metal
+                    px[x, y] = metal                   # riser face
     return im
 
 

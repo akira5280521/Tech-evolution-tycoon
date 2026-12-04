@@ -9,6 +9,8 @@ import {
   deskLampGlowPixels,
   dustMotes,
   glowSpill,
+  compositeLayers,
+  lightSourcesFor,
 } from "@/lib/rooms/roomShade";
 
 const cache = new Map();
@@ -33,7 +35,7 @@ export function useBackdropLighting(src) {
       const ctx = c.getContext("2d");
       ctx.drawImage(img, 0, 0);
       const id = ctx.getImageData(0, 0, c.width, c.height);
-      const lit = lightingFromPixels(id.data, c.width, c.height);
+      const lit = lightingFromPixels(id.data, c.width, c.height, lightSourcesFor(src));
       cache.set(src, lit);
       if (!cancelled) setLighting(lit);
     };
@@ -71,64 +73,33 @@ export function RoomAmbient({
     const w = lighting.w, h = lighting.h;
     const flicker = reduce ? 1 : lampFlicker(frame, 1);
     const deskFlicker = reduce ? 1 : lampFlicker(frame, 3);
+    // Back canvas (under the sprites): lamp pool, desk-lamp flicker and screen
+    // spill, composited into one layer so nothing paints over another.
     const back = backRef.current;
     if (back) {
       if (back.width !== w) { back.width = w; back.height = h; }
       const ctx = back.getContext("2d");
       ctx.clearRect(0, 0, w, h);
-      if (hasLamp) {
-        const pool = lampPoolPixels(lighting, flicker);
-        const id = ctx.createImageData(w, h);
-        id.data.set(pool);
-        ctx.putImageData(id, 0, 0);
-      }
-      if (hasDesk) {
-        const glow = deskLampGlowPixels(lighting, deskFlicker);
-        const id = ctx.createImageData(w, h);
-        id.data.set(glow);
-        ctx.globalCompositeOperation = "source-over";
-        ctx.putImageData(id, 0, 0);
-        // putImageData replaces; composite desk over pool by drawing twice
-      }
-      if (hasLamp && hasDesk) {
-        // Recompose: pool first, then desk on top, because putImageData wipes.
-        const pool = lampPoolPixels(lighting, flicker);
-        const glow = deskLampGlowPixels(lighting, deskFlicker);
-        const merged = new Uint8ClampedArray(pool);
-        for (let i = 0; i < merged.length; i += 4) {
-          const a = glow[i + 3] / 255;
-          if (a <= 0) continue;
-          const ia = 1 - a;
-          const pa = merged[i + 3] / 255;
-          const outA = a + pa * ia;
-          if (outA <= 0) continue;
-          merged[i] = Math.round((glow[i] * a + merged[i] * pa * ia) / outA);
-          merged[i + 1] = Math.round((glow[i + 1] * a + merged[i + 1] * pa * ia) / outA);
-          merged[i + 2] = Math.round((glow[i + 2] * a + merged[i + 2] * pa * ia) / outA);
-          merged[i + 3] = Math.round(outA * 255);
-        }
-        const id = ctx.createImageData(w, h);
-        id.data.set(merged);
-        ctx.putImageData(id, 0, 0);
-      }
+      const layers = [];
+      if (hasLamp) layers.push(lampPoolPixels(lighting, flicker));
+      if (hasDesk) layers.push(deskLampGlowPixels(lighting, deskFlicker));
+      if (hasGlow) layers.push(glowSpill(glowRects, frame, lighting));
+      if (layers.length) paintPixels(ctx, compositeLayers(layers, w, h), w, h);
     }
+    // Front canvas: dust only.
     const front = frontRef.current;
     if (front) {
       if (front.width !== w) { front.width = w; front.height = h; }
       const ctx = front.getContext("2d");
       ctx.clearRect(0, 0, w, h);
-      if (hasGlow) {
-        const spill = glowSpill(glowRects, frame, lighting);
-        paintPixels(ctx, spill, w, h);
-      }
       if (hasShaft && !reduce) {
         const motes = dustMotes(frame, lighting);
         for (const m of motes) {
-          ctx.fillStyle = `rgba(${m.color[0]},${m.color[1]},${m.color[2]},0.85)`;
+          ctx.fillStyle = `rgba(${m.color[0]},${m.color[1]},${m.color[2]},0.9)`;
           ctx.fillRect(m.x, m.y, 1, 1);
         }
         front.dataset.dustCount = String(motes.length);
-      } else if (front.dataset) {
+      } else {
         front.dataset.dustCount = "0";
       }
     }

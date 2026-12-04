@@ -74,7 +74,7 @@ function StatIcon({ kind, color }) {
   );
 }
 
-function StatusBar({ b, onFix }) {
+export function StatusBar({ b, onFix }) {
   const color = b.bad ? TONES.red : TONES[b.tone] || TONES.blue;
   const empty = b.made <= 0 && b.need <= 0;
   return (

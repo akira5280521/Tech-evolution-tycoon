@@ -11,7 +11,7 @@
 // until both plants together reach SHARE_CAP.
 
 import { BUSINESSES } from "./gameConfig.js";
-import { playerYear } from "./eraYear.js";
+import { ERA_YEAR, playerYear } from "./eraYear.js";
 import { BENCH_PARTS, BENCH_RD, MULTI_FAMILY, price } from "./benchParts.js";
 import { FIELD_ENGINEERS, benchBuildMs, installMs, installSet, readStages, roomBuildMs } from "./stages.js";
 
@@ -22,6 +22,14 @@ const TWIN_ADDINS = ["a-voodoo2", "a-blaster2"];
 const ROOM_UNITS = 60;
 const REFERENCE_WORK = 13;
 export const MINE_RAM_GB = 16;
+// A DDR3 mining board (2010-2013) runs full on two 2 GB sticks; once a DDR4
+// stick is in, the board is a DDR4 one and wants MINE_RAM_GB.
+export const MINE_DDR3_RAM_GB = 4;
+// The milk crates that come with the mine hold this many cards. Frames
+// (kind "frame", researched and bought like a supply) add their slots.
+export const MINE_CRATE_SLOTS = 4;
+// The research that opens the mine (with Tablets owned this run).
+export const MINE_RESEARCH = "mine-opencl";
 
 // The cluster trains the biggest model its memory allows. Frontier needs
 // 512 GB of RAM (16 DDR4 sticks, or 8 DDR5); Foundation needs 2 TB, a full
@@ -36,7 +44,8 @@ export const TIERS = [
 ];
 
 // Memory boards. The mine runs on a mining motherboard: 2 slots of desktop
-// DDR4, 32 GB at most (the 2017 B250 mining boards). The cluster runs on a
+// memory, 32 GB at most: DDR3 until the first DDR4 stick (the 2011 crate
+// rigs), then DDR4 (the 2017 B250 mining boards). The cluster runs on a
 // dual-socket server board with 32 slots: DDR4 (EPYC "Rome" class, as in the
 // 2020 A100 servers) until the first DDR5 stick, then a DDR5 board (as in the
 // 2022 H100 servers). DDR4 and DDR5 sticks don't fit the same board, so the
@@ -44,7 +53,7 @@ export const TIERS = [
 // cost). When every slot is full, a bigger stick replaces the smallest one
 // (also sold back at half); a stick no bigger than that can't be added.
 export const BOARDS = {
-  mine: { slots: 2, maxGb: 32, name: "DDR4 mining board (32 GB at most)" },
+  mine: { slots: 2, maxGb: 32, name: "mining board (32 GB at most)" },
   cluster: { slots: 32, maxGb: Infinity, name: "server board" },
 };
 const SELL_BACK = 0.5;
@@ -96,6 +105,18 @@ export const FACILITIES = [
 // needs the disk of its day (diskGb) for full speed.
 export const PARTS = [
   // --- Mine and cluster ----------------------------------------------------
+  // The 2009-2012 mine cards (the first GPU miners ran on them). The 5870 and
+  // 7970 open with the bench cards' research, so neither is charged twice.
+  { id: "artix5870", kind: "gpu", name: "Artix 5870", icon: "/icons/parts/artix5870.png", fits: ["mine"], year: 2009, research: "vid-5870", cost: 600_000_000, coef: 1.55, watts: 188, vram: 1, work: 3, spec: "1 GB GDDR5, 188 W, 2.72 TFLOPS FP32. A 5870-class card." },
+  { id: "artix5970", kind: "gpu", name: "Artix 5970", icon: "/icons/parts/artix5970.png", fits: ["mine"], year: 2009, research: "vid-5970", cost: 1_000_000_000, coef: 1.55, watts: 294, vram: 2, work: 5, spec: "2 GB GDDR5 (two Cypress chips), 294 W, 4.64 TFLOPS FP32. A 5970-class card." },
+  { id: "alder6990", kind: "gpu", name: "Alder 6990", icon: "/icons/parts/alder6990.png", fits: ["mine"], year: 2011, research: "vid-6990", cost: 1_300_000_000, coef: 1.55, watts: 375, vram: 4, work: 5, spec: "4 GB GDDR5 (two Cayman chips), 375 W, 5.10 TFLOPS FP32. A 6990-class card." },
+  { id: "alder7970", kind: "gpu", name: "Alder 7970", icon: "/icons/parts/alder7970.png", fits: ["mine"], year: 2012, research: "vid-7970", cost: 1_000_000_000, coef: 1.55, watts: 250, vram: 3, work: 4, spec: "3 GB GDDR5, 250 W, 3.79 TFLOPS FP32. A 7970-class card." },
+  // Mining frames: each adds card slots to the mine (the crates that come
+  // with it hold MINE_CRATE_SLOTS). Researched, then bought with cash.
+  { id: "rack-4u8", kind: "frame", name: "Gridbay SYS-4027GR-TR", icon: "/icons/parts/rack-4u8.png", fits: ["mine"], year: 2013, research: "rack-4u8", cost: 1_200_000_000, coef: 1.35, slots: 8, maker: "GRIDBAY", spec: "A 4U server for eight double-width cards, up to four 1,600 W supplies. Built for GPU computing, and it holds a mine's cards as well." },
+  { id: "rack-t6", kind: "frame", name: "6-card T-slot frame", icon: "/icons/parts/rack-t6.png", fits: ["mine"], year: 2014, research: "rack-t6", cost: 400_000_000, coef: 1.35, slots: 6, maker: "T-SLOT", spec: "An open frame of aluminium extrusion for six cards on risers. Miners bolted these together before shops sold them." },
+  { id: "rack-t8", kind: "frame", name: "Reedwill R2030002-0118", icon: "/icons/parts/rack-t8.png", fits: ["mine"], year: 2018, research: "rack-t8", cost: 800_000_000, coef: 1.35, slots: 8, maker: "REEDWILL", spec: "An open-air steel frame for eight cards, two ATX supplies and five 120 mm fans. It stacks." },
+  { id: "rack-t12", kind: "frame", name: "Alpincool Mining Rig 12", icon: "/icons/parts/rack-t12.png", fits: ["mine"], year: 2018, research: "rack-t12", cost: 1_500_000_000, coef: 1.35, slots: 12, maker: "ALPINCOOL", spec: "An open steel frame for twelve cards on two trays, two boards and four supplies. It takes 360 mm radiators too." },
   { id: "raster1080", kind: "gpu", name: "Raster 1080", icon: "/icons/parts/raster1080.png", fits: ["mine", "cluster"], year: 2016, research: "card-1080", cost: 2_000_000_000, coef: 1.55, watts: 180, vram: 8, work: 9, spec: "8 GB GDDR5X, 180 W, 8.9 TFLOPS FP32. A 1080-class card." },
   { id: "tensorP100", kind: "gpu", name: "Raster P100", icon: "/icons/parts/tensorP100.png", fits: ["cluster"], year: 2016, research: "card-p100", cost: 12_000_000_000, coef: 1.55, watts: 300, vram: 16, work: 21, spec: "16 GB HBM2, 300 W, 21 TFLOPS FP16. A P100 SXM2." },
   { id: "tensorV100", kind: "gpu", name: "Raster V100", icon: "/icons/parts/tensorV100.png", fits: ["cluster"], year: 2017, research: "card-v100", cost: 80_000_000_000, coef: 1.55, watts: 300, vram: 16, work: 60, spec: "16 GB HBM2, 300 W, 125 TFLOPS on its tensor cores. A V100 SXM2." },
@@ -105,6 +126,7 @@ export const PARTS = [
   { id: "tensorA100", kind: "gpu", name: "Raster A100", icon: "/icons/parts/tensorA100.png", fits: ["cluster"], year: 2020, research: "card-a100", cost: 220_000_000_000, coef: 1.55, watts: 400, vram: 80, work: 78, spec: "80 GB HBM2e, 400 W, 19.5 TFLOPS FP32 and 156 TFLOPS TF32. An A100 80 GB." },
   { id: "tensorH100", kind: "gpu", name: "Raster H100", icon: "/icons/parts/tensorH100.png", fits: ["cluster"], year: 2022, research: "card-h100", cost: 700_000_000_000, coef: 1.55, watts: 700, vram: 80, work: 160, spec: "80 GB HBM3, 700 W, 67 TFLOPS FP32 and about 990 TFLOPS TF32. An H100 SXM." },
   { id: "tensorB200", kind: "gpu", name: "Raster B200", icon: "/icons/parts/tensorB200.png", fits: ["cluster"], year: 2024, research: "card-b200", cost: 2_200_000_000_000, coef: 1.55, watts: 1000, vram: 192, work: 400, spec: "192 GB HBM3e, about 1,000 W, two dies on one package. A B200-class board." },
+  { id: "ddr3_2", kind: "ram", gen: "DDR3", name: "2 GB DDR3-1333", icon: "/icons/bench/m-ddr3a.png", fits: ["mine"], year: 2008, research: "mem-ddr3-1333", cost: 50_000_000, coef: 1.4, gb: 2, spec: "2 GB DDR3-1333 desktop stick (unbuffered), PC3-10600. Two fill a 2011 mining board." },
   { id: "ddr4_16", kind: "ram", gen: "DDR4", name: "16 GB DDR4-2400", icon: "/icons/parts/ddr4_32.png", fits: ["mine"], year: 2014, research: "mem-ddr4", cost: 150_000_000, coef: 1.4, gb: 16, spec: "16 GB DDR4-2400 desktop stick (unbuffered), PC4-19200." },
   { id: "ddr4_32", kind: "ram", gen: "DDR4", name: "32 GB DDR4-2400", icon: "/icons/parts/ddr4_32.png", fits: ["cluster"], year: 2014, research: "mem-ddr4", cost: 600_000_000, coef: 1.4, gb: 32, spec: "32 GB DDR4-2400 registered server stick (RDIMM), PC4-19200." },
   { id: "ddr5_64", kind: "ram", gen: "DDR5", name: "64 GB DDR5-4800", icon: "/icons/parts/ddr5_64.png", fits: ["cluster"], year: 2022, research: "mem-ddr5-64", cost: 4_000_000_000, coef: 1.4, gb: 64, spec: "64 GB DDR5-4800 registered server stick (RDIMM), PC5-38400." },
@@ -296,7 +318,9 @@ export const PARTS = [
 
 const STARTER = {
   bench: [],
-  mine: ["raster1080", "psu750", "fans", "ddr4_16"],
+  // A hint order only: nothing here is given free (the crates come with the
+  // mine; the first card is bought).
+  mine: ["artix5870", "psu750", "fans", "ddr3_2"],
   cluster: ["raster1080", "psu750", "fans", "ddr4_32"],
   servers: ["mark1", "mgset", "roomac", "tape"],
 };
@@ -305,6 +329,15 @@ const STARTER = {
 // player adds a rack or two per era instead of filling the plant at once, so
 // R&D grows with the company.
 const PART_NEWS = {
+  artix5870: "ARTIX 5870 STANDS IN A MILK CRATE",
+  artix5970: "ARTIX 5970 DOUBLES UP IN THE CRATE",
+  alder6990: "ALDER 6990 HOWLS IN THE BASEMENT",
+  alder7970: "ALDER 7970 JOINS THE CRATE ROW",
+  ddr3_2: "DDR3 STICK SLOTTED INTO THE MINING BOARD",
+  "rack-4u8": "GRIDBAY 4U SERVER RACKED FOR THE MINE",
+  "rack-t6": "SIX-CARD FRAME BOLTED TOGETHER IN THE MINE",
+  "rack-t8": "REEDWILL EIGHT-CARD FRAME UNBOXED",
+  "rack-t12": "ALPINCOOL TWELVE-CARD RIG FILLS THE CORNER",
   raster3060: "RASTER 3060 BOLTED INTO A SIDE RACK",
   raster3090: "RASTER 3090 RUMORED ON THE PLANT FLOOR",
   raster4090: "RASTER 4090 DRAWS MORE POWER THAN THE BREAK ROOM",
@@ -497,17 +530,25 @@ function ownedId(state, id) {
   return index >= 0 ? (state?.biz?.[index]?.owned || 0) : 0;
 }
 
-// The business each plant needs owned this run.
-export const FACILITY_UNLOCK = { servers: "mainframes", bench: "homepc", mine: "ai", cluster: "ai" };
+// The business each plant needs owned this run. The mine also needs the GPU
+// miner researched (MINE_RESEARCH, after the Artix 5870): it opens in 2010.
+export const FACILITY_UNLOCK = { servers: "mainframes", bench: "homepc", mine: "tablets", cluster: "ai" };
+
+function researchDone(state, id) {
+  return Array.isArray(state?.techDone) && state.techDone.includes(id);
+}
 
 export function facilityUnlocked(state, facilityId) {
-  return ownedId(state, FACILITY_UNLOCK[facilityId] || "ai") >= 1;
+  if (ownedId(state, FACILITY_UNLOCK[facilityId] || "ai") < 1) return false;
+  if (facilityId === "mine") return researchDone(state, MINE_RESEARCH);
+  return true;
 }
 
 // True if this run has the era, or a past run reached it, so How to Play
-// stays readable after a prestige.
+// stays readable after a prestige. (The mine's research is kept across runs.)
 export function facilityEverUnlocked(state, facilityId) {
   if (facilityUnlocked(state, facilityId)) return true;
+  if (facilityId === "mine" && !researchDone(state, MINE_RESEARCH)) return false;
   const bizId = FACILITY_UNLOCK[facilityId];
   const idx = BUSINESSES.findIndex((cfg) => cfg.id === bizId);
   const best = Number(state?.bestEra);
@@ -560,15 +601,22 @@ export function anyFacilityOpen(state) {
   return facilityUnlocked(state, "servers") || facilityUnlocked(state, "bench") || facilityUnlocked(state, "mine");
 }
 
-// What a plant still needs this run, for its greyed-out card on RIGS.
-export function facilityNeed(facilityId) {
+// What a plant still needs this run, for its greyed-out card on RIGS. The
+// mine names the research it is waiting on once Tablets is owned.
+export function facilityNeed(facilityId, state = null) {
   const id = FACILITY_UNLOCK[facilityId] || "ai";
   const name = BUSINESSES.find((cfg) => cfg.id === id)?.name || id;
+  if (facilityId === "mine" && state && ownedId(state, id) >= 1) {
+    if (!researchDone(state, "vid-5870")) return "Research the Artix 5870 first";
+    if (!researchDone(state, MINE_RESEARCH)) return "Research the GPU miner";
+  }
   return `Needs ${name} this run`;
 }
 
+// Either side plant open (the mine from 2010 with its research, the
+// cluster from 2016).
 export function facilitiesOpen(state) {
-  return facilityUnlocked(state, "mine");
+  return facilityUnlocked(state, "mine") || facilityUnlocked(state, "cluster");
 }
 
 export function partCost(part, owned) {
@@ -688,6 +736,8 @@ function stock(counts, facilityId) {
   let storage = 0;
   let need = 0;
   let linkCap = 0;
+  let ramGen = -1;
+  let slots = 0;
   const groups = { room: { watts: 0, power: 0, cool: 0, work: 0, by: {} }, rack: { watts: 0, power: 0, cool: 0, work: 0, by: {} } };
   for (const part of PARTS) {
     if (!part.fits.includes(facilityId)) continue;
@@ -718,7 +768,10 @@ function stock(counts, facilityId) {
         g.by[coolant] = g.by[coolant] || { watts: 0, cool: 0, work: 0 };
         g.by[coolant].cool += part.cool * n;
       }
-    } else if (part.kind === "ram") ram += part.gb * n;
+    } else if (part.kind === "ram") {
+      ram += part.gb * n;
+      ramGen = Math.max(ramGen, RAM_GENS.indexOf(part.gen));
+    } else if (part.kind === "frame") slots += (part.slots || 0) * n;
     else if (part.kind === "disk") storage += part.gb * n;
     else if (part.kind === "tabulator" || part.starter) tabulators += n;
     else if (part.kind === "link") linkCap = Math.max(linkCap, part.cap);
@@ -767,7 +820,7 @@ function stock(counts, facilityId) {
     liftOn += running * (1 + (g.boost || 0));
   }
   const boost = liftOff > 0 ? liftOn / liftOff : 1;
-  return { watts, power, cool, vram, ram, work, gpus, tabulators, speed, rawSpeed, storage, need, groups, linkCap, netFactor, boost };
+  return { watts, power, cool, vram, ram, ramGen, slots, work, gpus, tabulators, speed, rawSpeed, storage, need, groups, linkCap, netFactor, boost };
 }
 
 // Server upgrades: one of each kind in each room; a better one replaces it.
@@ -816,10 +869,43 @@ export function plantStock(counts, facilityId) {
   return stock(counts || {}, facilityId);
 }
 
+// RAM the mine needs for full speed: 4 GB on a DDR3 board, 16 GB once a
+// DDR4 (or newer) stick is in.
+export function mineRamNeed(counts) {
+  return mineRamNeedOf(stock(counts || {}, "mine"));
+}
+
+function mineRamNeedOf(stocked) {
+  return stocked.ramGen >= RAM_GENS.indexOf("DDR4") ? MINE_RAM_GB : MINE_DDR3_RAM_GB;
+}
+
+// --- Mine frames ---------------------------------------------------------
+// Card slots: the crates plus every frame owned. Cards past it can't be
+// bought (owned ones from older saves still run).
+export function mineCapacity(counts) {
+  let slots = MINE_CRATE_SLOTS;
+  for (const [id, n] of Object.entries(counts || {})) {
+    const part = byId[id];
+    if (part?.kind === "frame" && n > 0) slots += (part.slots || 0) * n;
+  }
+  return slots;
+}
+
+export function mineCards(counts) {
+  let cards = 0;
+  for (const [id, n] of Object.entries(counts || {})) {
+    const part = byId[id];
+    if (part?.kind === "gpu" && part.fits.includes("mine") && n > 0) cards += n;
+  }
+  return cards;
+}
+
+export const MINE_FULL_REASON = "Every frame slot is full. Research or buy a bigger frame.";
+
 function memoryFactor(facilityId, stocked) {
   if (facilityId === "servers") return { factor: 1, limit: null };
   if (facilityId === "mine") {
-    if (stocked.ram >= MINE_RAM_GB) return { factor: 1, limit: null };
+    if (stocked.ram >= mineRamNeedOf(stocked)) return { factor: 1, limit: null };
     return { factor: 0.25, limit: "Needs more RAM" };
   }
   const fit = TIERS.find((tier) => stocked.vram >= tier.vram && stocked.ram >= tier.ram);
@@ -854,6 +940,14 @@ function hardwareLimit(stocked, mem, facilityId) {
   if (mem.limit && memFactor < 0.999) return mem.limit;
   if (stocked.netFactor < 0.999) return "Network-limited";
   return "Running full";
+}
+
+// How fast the mine's cards really run (power, cooling and memory) and
+// what holds them back, for the rack sheet.
+export function mineRun(counts) {
+  const stocked = stock(counts || {}, "mine");
+  const mem = memoryFactor("mine", stocked);
+  return { speed: stocked.gpus > 0 ? stocked.speed * mem.factor : 0, limit: hardwareLimit(stocked, mem, "mine"), stocked };
 }
 
 function rowOf(facilityId, counts) {
@@ -986,6 +1080,7 @@ function hintFor(facilityId, counts, limit, open) {
   }
   const kind = limit === "Needs more VRAM" || limit === "Add a GPU" || limit === "Running full" ? (facilityId === "servers" ? "server" : "gpu") : null;
   if (!kind) return null;
+  if (facilityId === "mine" && mineCards(counts) >= mineCapacity(counts)) return cheapest(facilityId, "frame", counts, open);
   return cheapest(facilityId, kind, counts, open);
 }
 
@@ -1048,6 +1143,9 @@ export function openParts(state) {
 // --- Memory boards ---------------------------------------------------------
 
 const RAM_PARTS = PARTS.filter((p) => p.kind === "ram");
+// Memory generations, oldest first. A board takes one at a time: a newer
+// stick swaps the board and sells the older sticks back.
+const RAM_GENS = ["DDR3", "DDR4", "DDR5"];
 
 // What a plant's board holds now: slots used, total GB, DDR generation.
 export function boardOf(facilityId, counts) {
@@ -1055,16 +1153,19 @@ export function boardOf(facilityId, counts) {
   if (!board) return null;
   let used = 0;
   let gb = 0;
-  let ddr5 = false;
+  let newest = -1;
   for (const part of RAM_PARTS) {
     const n = counts?.[part.id] || 0;
     if (!n || !part.fits.includes(facilityId)) continue;
     used += n;
     gb += n * part.gb;
-    if (part.gen === "DDR5") ddr5 = true;
+    newest = Math.max(newest, RAM_GENS.indexOf(part.gen));
   }
-  const gen = ddr5 ? "DDR5" : "DDR4";
-  const name = facilityId === "cluster" ? `${gen} ${board.name}` : board.name;
+  // An empty board is the oldest kind its plant takes (DDR3 for the mine,
+  // DDR4 for the cluster).
+  const first = facilityId === "mine" ? "DDR3" : "DDR4";
+  const gen = newest >= 0 ? RAM_GENS[newest] : first;
+  const name = `${gen} ${board.name}`;
   return { slots: board.slots, used, gb, gen, maxGb: board.maxGb, name };
 }
 
@@ -1102,21 +1203,26 @@ export function fitPart(counts, facilityId, partId) {
     next[part.id] = 1;
     return { counts: next, refund, note: notes.join("; ") || null };
   }
+  if (facilityId === "mine" && part.kind === "gpu" && mineCards(counts) >= mineCapacity(counts)) return { reason: MINE_FULL_REASON };
   const next = { ...counts, [partId]: owned + 1 };
   const board = BOARDS[facilityId];
   if (part.kind !== "ram" || !board) return { counts: next, refund: 0, note: null };
   let refund = 0;
   const notes = [];
+  const genOf = (p) => RAM_GENS.indexOf(p.gen);
   const otherGen = RAM_PARTS.filter((p) => p.gen !== part.gen && (counts?.[p.id] || 0) > 0);
   if (otherGen.length) {
-    if (part.gen === "DDR4") return { reason: "This board takes DDR5 now." };
+    const newest = otherGen.reduce((g, p) => Math.max(g, genOf(p)), -1);
+    if (newest > genOf(part)) return { reason: `This board takes ${RAM_GENS[newest]} now.` };
     let sticks = 0;
+    const olds = new Set();
     for (const other of otherGen) {
       refund += soldBack(other, counts[other.id], 0);
       sticks += counts[other.id];
+      olds.add(other.gen);
       delete next[other.id];
     }
-    notes.push(`switches to a DDR5 board (${sticks} DDR4 stick${sticks === 1 ? "" : "s"} sold back)`);
+    notes.push(`switches to a ${part.gen} board (${sticks} ${[...olds].join("/")} stick${sticks === 1 ? "" : "s"} sold back)`);
   }
   const used = RAM_PARTS.reduce((sum, p) => sum + (next[p.id] || 0), 0);
   if (used > board.slots) {
@@ -1937,11 +2043,11 @@ export function migrateFacilities(raw) {
       for (let i = 0; i < n; i++) total += partCost(part, i);
       return total;
     };
-    if (RAM_PARTS.some((p) => p.gen === "DDR5" && counts[p.id]) && RAM_PARTS.some((p) => p.gen === "DDR4" && counts[p.id])) {
-      for (const p of RAM_PARTS.filter((x) => x.gen === "DDR4" && counts[x.id])) {
-        refund += full(p, counts[p.id]);
-        delete counts[p.id];
-      }
+    // One memory generation per board: the newest stays, older sticks are refunded.
+    const newest = RAM_PARTS.filter((p) => counts[p.id]).reduce((g, p) => Math.max(g, RAM_GENS.indexOf(p.gen)), -1);
+    for (const p of RAM_PARTS.filter((x) => counts[x.id] && RAM_GENS.indexOf(x.gen) < newest)) {
+      refund += full(p, counts[p.id]);
+      delete counts[p.id];
     }
     const order = RAM_PARTS.filter((p) => counts[p.id]).sort((a, b) => a.gb - b.gb);
     for (const p of order) {
@@ -1953,6 +2059,44 @@ export function migrateFacilities(raw) {
     }
   }
   return { facilities, refund: Number.isFinite(refund) ? refund : 0 };
+}
+
+// Saves from before the mine opened in 2010 (save version 20). A save that
+// already had the mine (AI Accelerators reached, a Raster 1080 researched, or
+// mine parts owned now or in last run's layout) is given the Artix 5870 and
+// GPU miner research, so the plant stays open. If it owns more mine cards than
+// the crates hold, it is also given the frame research its year allows and
+// enough of the biggest of those frames, free, so every card keeps a slot (the
+// same for last run's layout, so REBUILD can seat them). Changes state in
+// place; returns true when it gave anything. Run fillResearchGaps after.
+export function migrateMineRigs(state) {
+  if (!state) return false;
+  const facilities = readFacilities(state.facilities);
+  const last = readFacilities(state.lastPlants);
+  const aiIdx = BUSINESSES.findIndex((cfg) => cfg.id === "ai");
+  const best = Number(state.bestEra);
+  const done = new Set(Array.isArray(state.techDone) ? state.techDone : []);
+  const hasParts = (counts) => Object.values(counts || {}).some((n) => n > 0);
+  const hadMine = ownedId(state, "ai") >= 1 || (Number.isFinite(best) && best >= aiIdx) || done.has("card-1080") || hasParts(facilities.mine) || hasParts(last.mine);
+  if (!hadMine) return false;
+  done.add("vid-5870");
+  done.add(MINE_RESEARCH);
+  const bizYear = BUSINESSES.reduce((y, cfg, i) => (i <= best || ownedId(state, cfg.id) >= 1 ? Math.max(y, ERA_YEAR[cfg.id] || 0) : y), 0);
+  const year = Math.max(playerYear(state), bizYear, 2016);
+  const frames = PARTS.filter((p) => p.kind === "frame" && p.year <= year).sort((a, b) => b.slots - a.slots || b.year - a.year);
+  const seat = (counts) => {
+    const over = mineCards(counts) - mineCapacity(counts);
+    if (over <= 0 || !frames.length) return false;
+    const frame = frames[0];
+    counts[frame.id] = (counts[frame.id] || 0) + Math.ceil(over / frame.slots);
+    done.add(frame.research);
+    return true;
+  };
+  const seated = seat(facilities.mine);
+  if (seat(last.mine)) state.lastPlants = last;
+  if (seated) state.facilities = facilities;
+  state.techDone = [...done];
+  return true;
 }
 
 // Every build needs a power supply. A save from before that rule whose bench
@@ -2064,9 +2208,16 @@ export function nextPurchase(state, businessPerSecond) {
       if (!(added > 0)) continue;
       const payback = plan.cost / added;
       if (payback > 15 * 60) continue;
-      if (!best || payback < best.payback) best = { ...offer, payback, bundleCost: plan.cost, extras: plan.extras };
+      if (!best || payback < best.payback) best = { ...offer, payback, bundleCost: plan.cost, extras: plan.extras, frameId: plan.frameId };
     }
   }
+  // A card for a full mine needs its frame first: suggest the frame.
+  if (best?.frameId) {
+    const frame = byId[best.frameId];
+    const { frameId, ...rest } = best;
+    return { ...rest, partId: frameId, name: frame.name, cost: partCost(frame, countsOf(state, "mine")[frameId] || 0), forCard: best.partId };
+  }
+  if (best) delete best.frameId;
   return best;
 }
 
@@ -2078,11 +2229,24 @@ export function supportPlan(state, facilityId, partId) {
 }
 
 function withSupport(state, facilityId, partId, open = openParts(state)) {
-  const first = applyPart(state, facilityId, partId);
+  // A card for a full mine is judged with the cheapest frame it needs.
+  let frame = null;
+  if (facilityId === "mine" && byId[partId]?.kind === "gpu") {
+    const counts = countsOf(state, facilityId);
+    if (mineCards(counts) >= mineCapacity(counts)) {
+      const pick = cheapest(facilityId, "frame", counts, open);
+      if (!pick) return null;
+      const framed = applyPart(state, facilityId, pick.part.id);
+      if (!framed) return null;
+      frame = { state: framed.state, cost: pick.cost, name: pick.part.name, id: pick.part.id };
+    }
+  }
+  const base = frame ? frame.state : state;
+  const first = applyPart(base, facilityId, partId);
   if (!first) return null;
   let next = first.state;
-  let cost = partCost(byId[partId], countsOf(state, facilityId)[partId] || 0) - first.refund;
-  const extras = [];
+  let cost = partCost(byId[partId], countsOf(base, facilityId)[partId] || 0) - first.refund + (frame ? frame.cost : 0);
+  const extras = frame ? [frame.name] : [];
   const notes = first.note ? [first.note] : [];
   const add = (id) => {
     const owned = countsOf(next, facilityId)[id] || 0;
@@ -2108,7 +2272,7 @@ function withSupport(state, facilityId, partId, open = openParts(state)) {
     const counts = countsOf(next, facilityId);
     const stocked = stock(counts, facilityId);
     const short = shortOf(facilityId, stocked);
-    if (!short) return { state: next, cost, extras, notes };
+    if (!short) return { state: next, cost, extras, notes, frameId: frame?.id || null };
     const pick = cheapest(facilityId, short.kind, counts, open, short.group, short.coolant);
     if (!pick || !add(pick.part.id)) return null;
   }
@@ -2125,6 +2289,7 @@ function marginal(state, offer, businessPerSecond) {
 
 export function facilityHint(state, facilityId, businessPerSecond) {
   if (!facilityUnlocked(state, facilityId)) {
+    if (facilityId === "mine") return `${facilityNeed("mine", state)}.`;
     return facilityId === "servers" ? "Requires 1951" : facilityId === "bench" ? "Requires 1977" : "Own an AI Accelerator to open the plant.";
   }
   if (facilityId === "bench") return benchHint(state);
@@ -2155,7 +2320,8 @@ export function noteFacilityNews(state, businessPerSecond) {
   const push = (id, text) => {
     if (pushHeadline(state, id, text)) added = true;
   };
-  if (facilitiesOpen(state)) push("plant-open", "SIDE PLANT CLEARED BESIDE THE AI ACCELERATORS");
+  if (facilityUnlocked(state, "mine")) push("plant-open", "BITBARK MINE OPENS: MILK CRATES IN THE BASEMENT");
+  if (facilityUnlocked(state, "cluster")) push("cluster-open", "TRAINING CLUSTER CLEARED BESIDE THE AI ACCELERATORS");
   if (facilityUnlocked(state, "servers")) push("servers-open", "RESEARCH MACHINE ROOM CLEARED BESIDE THE MAINFRAMES");
   const report = facilityReport(state, businessPerSecond);
   for (const facilityId of ["mine", "cluster", "servers"]) {
@@ -2234,6 +2400,12 @@ export const PAYBACK_SECONDS = 15 * 60;
 function rebuildOk(state, row, cost, limits) {
   if (!limits) return true;
   if (row.facilityId === "servers") return cost <= limits.maxCost;
+  // A frame adds nothing by itself: it is worth buying back while last
+  // run's cards need the slots.
+  if (byId[row.partId]?.kind === "frame") {
+    const now = countsOf(state, "mine");
+    return mineCards(readFacilities(state?.lastPlants).mine) > mineCapacity(now) && cost <= (limits.businessPerSecond || 0) * PAYBACK_SECONDS;
+  }
   const plan = withSupport(state, row.facilityId, row.partId);
   if (!plan) return false;
   const biz = limits.businessPerSecond || 0;
@@ -2284,7 +2456,7 @@ export function rebuildPlants(state, limits = null) {
 export const PART_GROUPS = {
   chips: { key: "wafers", refined: "polysilicon", from: 2020, kinds: ["gpu", "ram", "server", "smem", "scpu", "saccel", "board", "cpu", "stick", "cache", "video", "accel", "addin", "sound", "fpu", "net", "modem"] },
   glass: { key: "glass", kinds: ["disk", "monitor", "drive", "media"] },
-  metal: { key: "copper", refined: "ofcopper", from: 2018, kinds: ["cool", "power", "link", "bridge", "psu", "case", "cooler"] },
+  metal: { key: "copper", refined: "ofcopper", from: 2018, kinds: ["cool", "power", "link", "bridge", "psu", "case", "cooler", "frame"] },
   // The starter punch-card machine: an oak-and-iron cabinet, a little wood.
   wood: { key: "wood", kinds: ["tabulator"] },
 };

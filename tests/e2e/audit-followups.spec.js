@@ -32,7 +32,7 @@ function mkSave(year, facilities, extra = {}, ownedHomepc = null) {
   };
 }
 
-test("a locked bench keeps its picture, dimmed, with a lock and what opens it; the mine keeps its coming-soon strip", async ({ page }) => {
+test("a locked bench keeps its picture, dimmed, with a lock and what opens it; the mine does the same", async ({ page }) => {
   const seen = await open(page, "/facilities/bench", mkSave(1951, {}));
   await tipsOff(page);
   const room = page.locator("[data-room-locked='bench']");
@@ -43,8 +43,8 @@ test("a locked bench keeps its picture, dimmed, with a lock and what opens it; t
   await expect(page.locator("[data-room-status='bench'] [data-status-summary]")).toHaveText("LOCKED");
   await expect(page.locator("main, body").first()).not.toContainText("COMING SOON");
   await page.goto("/facilities/mine");
-  await expect(page.locator("[data-facility-room='mine'][data-room-soon]")).toContainText("Room coming soon");
-  await expect(page.locator("[data-facility='mine'] [data-facility-needs]")).toContainText("LOCKED · Needs AI Accelerators this run");
+  await expect(page.locator("[data-room-locked='mine'] [data-room-locked-need]")).toContainText("LOCKED · Needs Tablets this run");
+  await expect(page.locator("[data-facility='mine'] [data-facility-needs]")).toContainText("LOCKED · Needs Tablets this run");
   expectClean(seen);
 });
 

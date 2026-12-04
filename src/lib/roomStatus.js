@@ -6,7 +6,7 @@
 // (which is also the heat the room must remove), compute in FLOPS. The
 // limits keep the game's own rules: a room with half the generators it needs
 // can supply half its machines' real draw.
-import { MINE_RAM_GB, PARTS, benchMemoryFix, diskToAdd, TIERS, partMax, benchJob, benchStock, liveCounts, memSize, plantShort, plantStock, readFacilities, stageJobs } from "./facilities.js";
+import { mineRamNeed, PARTS, benchMemoryFix, diskToAdd, TIERS, partMax, benchJob, benchStock, liveCounts, memSize, plantShort, plantStock, readFacilities, stageJobs } from "./facilities.js";
 import { MACHINE_SPECS, fmtBytes, fmtFlops, fmtKw } from "./machineSpecs.js";
 
 const EPS = 1e-6;
@@ -189,12 +189,13 @@ function cardPlantStatus(state, counts, facilityId) {
   const power = bar("power", "POWER", "bolt", s.power, s.watts, `${fmtKw(s.power / 1000)} / ${fmtKw(s.watts / 1000)}`, { tone: "yellow" });
   if (s.watts > 0 && s.power < s.watts) short(power, alertText("Power", partName(shortPart, "power"), "a power supply"), partOf(shortPart, "power"), facilityId);
   bars.push(power, heat);
-  // Memory: the mine needs 16 GB; the cluster wants the RAM of the next
-  // model its cards could train.
+  // Memory: the mine needs 4 GB on its DDR3 board, 16 GB on DDR4; the
+  // cluster wants the RAM of the next model its cards could train.
   const fit = TIERS.find((t) => s.vram >= t.vram && s.ram >= t.ram);
-  const want = mine ? MINE_RAM_GB : Math.max(32, (TIERS.slice().reverse().find((t) => s.vram >= t.vram && s.ram < t.ram) || fit || TIERS[TIERS.length - 1]).ram);
+  const mineWant = mine ? mineRamNeed(counts) : 0;
+  const want = mine ? mineWant : Math.max(32, (TIERS.slice().reverse().find((t) => s.vram >= t.vram && s.ram < t.ram) || fit || TIERS[TIERS.length - 1]).ram);
   const mem = bar("memory", "MEMORY", "ram", s.ram, want, `${s.ram} / ${want} GB`, { tone: "green" });
-  if (s.gpus > 0 && (mine ? s.ram < MINE_RAM_GB : !fit)) short(mem, alertText("Memory", partName(shortPart, "ram"), "more RAM"), partOf(shortPart, "ram"), facilityId);
+  if (s.gpus > 0 && (mine ? s.ram < mineWant : !fit)) short(mem, alertText("Memory", partName(shortPart, "ram"), "more RAM"), partOf(shortPart, "ram"), facilityId);
   bars.push(mem);
   if (!mine && s.gpus > 1) {
     const carried = Math.min(s.linkCap, s.work);

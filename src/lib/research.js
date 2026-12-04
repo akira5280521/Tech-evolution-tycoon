@@ -92,6 +92,11 @@ export const RESEARCH = [
   item({ id: "gpu-2080", tab: "gpu", year: 2018, name: "Raster 2080", spec: "First consumer card with ray-tracing cores", rd: 56, durationMs: 100_000, prereq: "gpu-100" }),
 
   // Cards for the mine and cluster. Each opens its part on the Facilities page.
+  // The Artix 5870 (vid-5870) and Alder 7970 (vid-7970) are the bench cards'
+  // rows; they open the mine's cards too.
+  item({ id: "mine-opencl", tab: "gpu", year: 2010, name: "GPU miner", spec: "An OpenCL program that mints coins on a graphics card and opens the Bitbark mine", rd: 12, durationMs: 50_000, prereq: "vid-5870" }),
+  item({ id: "vid-5970", tab: "gpu", year: 2009, name: "Artix 5970", spec: "Two Cypress chips on one card, 2 GB GDDR5, 294 W, 4.64 TFLOPS FP32", rd: 18, durationMs: 60_000, prereq: "vid-5870" }),
+  item({ id: "vid-6990", tab: "gpu", year: 2011, name: "Alder 6990", spec: "Two Cayman chips on one card, 4 GB GDDR5, 375 W, 5.10 TFLOPS FP32", rd: 20, durationMs: 60_000, prereq: "vid-5970" }),
   item({ id: "card-1080", tab: "gpu", year: 2016, name: "Raster 1080", spec: "8 GB GDDR5X, 180 W, 8.9 TFLOPS FP32", rd: 16, durationMs: 60_000, prereq: null }),
   item({ id: "card-p100", tab: "gpu", year: 2016, name: "Raster P100", spec: "16 GB HBM2, the first data-center card with stacked memory", rd: 48, durationMs: 70_000, prereq: "card-1080" }),
   item({ id: "card-v100", tab: "gpu", year: 2017, name: "Raster V100", spec: "16 GB HBM2 and the first tensor cores", rd: 56, durationMs: 80_000, prereq: "card-p100" }),
@@ -101,6 +106,13 @@ export const RESEARCH = [
   item({ id: "card-4090", tab: "gpu", year: 2022, name: "Raster 4090", spec: "24 GB GDDR6X, 450 W, 82.6 TFLOPS FP32", rd: 64, durationMs: 90_000, prereq: "card-3090" }),
   item({ id: "card-h100", tab: "gpu", year: 2022, name: "Raster H100", spec: "80 GB HBM3, 700 W", rd: 72, durationMs: 100_000, prereq: "card-a100" }),
   item({ id: "card-b200", tab: "gpu", year: 2024, name: "Raster B200", spec: "192 GB HBM3e, two dies on one package", rd: 80, durationMs: 110_000, prereq: "card-h100" }),
+
+  // Mining frames: each adds card slots to the Bitbark mine (the crates that
+  // come with it hold 4). The 4U server is a side step, not a bigger frame.
+  item({ id: "rack-4u8", tab: "cases", year: 2013, name: "Gridbay SYS-4027GR-TR", spec: "A 4U server for eight double-width cards: 8 mine slots", rd: 20, durationMs: 50_000, prereq: "mine-opencl" }),
+  item({ id: "rack-t6", tab: "cases", year: 2014, name: "6-card T-slot frame", spec: "An open aluminium frame for six cards on risers: 6 mine slots", rd: 24, durationMs: 55_000, prereq: "mine-opencl" }),
+  item({ id: "rack-t8", tab: "cases", year: 2018, name: "Reedwill R2030002-0118", spec: "An open-air steel frame for eight cards and two supplies: 8 mine slots", rd: 32, durationMs: 65_000, prereq: "rack-t6" }),
+  item({ id: "rack-t12", tab: "cases", year: 2018, name: "Alpincool Mining Rig 12", spec: "An open steel frame for twelve cards on two trays: 12 mine slots", rd: 40, durationMs: 75_000, prereq: "rack-t8" }),
 
   item({ id: "mem-dram", tab: "memory", year: 1970, name: "1K DRAM", spec: "1 kilobit dynamic RAM, the chip that replaced cores", rd: 8, durationMs: 20_000, prereq: null }),
   item({ id: "mem-simm", tab: "memory", year: 1988, name: "30-pin SIMM", spec: "8-bit module, typically 1–4 MB", rd: 16, durationMs: 40_000, prereq: "mem-dram" }),

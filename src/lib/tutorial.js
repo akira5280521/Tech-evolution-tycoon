@@ -152,7 +152,7 @@ export const TUTORIAL_STEPS = [
   {
     id: "later",
     title: "WHAT'S AHEAD",
-    text: `Other plants open later: the PC Build Bench, the Bitbark Mine and the training cluster. A short guide walks you through each one when it unlocks. They are on HQ's HARDWARE floor. BOOST holds upgrades and prestige, PROGRESS your runs, badges and the museum, and MORE > HOW TO PLAY explains every word.`,
+    text: `Other plants open later: the PC Build Bench, then the Bitbark Mine, then the training cluster. A short guide walks you through each one when it unlocks. They are on HQ's HARDWARE floor. BOOST holds upgrades and prestige, PROGRESS your runs, badges and the museum, and MORE > HOW TO PLAY explains every word.`,
     target: '[data-tab="research"]',
     manual: true,
     button: "DONE",
@@ -194,6 +194,9 @@ export function readTutorial(raw, hasProgress) {
     toursSeen: Array.isArray(raw.toursSeen) ? raw.toursSeen.filter((id) => typeof id === "string").slice(0, 40) : [],
     toursSkipped: Array.isArray(raw.toursSkipped) ? raw.toursSkipped.filter((id) => typeof id === "string").slice(0, 20) : [],
     toursDone: Array.isArray(raw.toursDone) ? raw.toursDone.filter((id) => typeof id === "string").slice(0, 20) : [],
+    // Kept, so a tour left half-way (closed the app) picks up again instead
+    // of being marked done on the next load.
+    toursReady: !!raw.toursReady,
   };
 }
 
@@ -259,8 +262,11 @@ export const FACILITY_TOURS = [
     when: (s) => facilityUnlocked(s, "mine"),
     route: "/facilities/mine",
     steps: [
-      { id: "mine-intro", title: "BITBARK MINE", text: "Graphics cards here mint Bitbark, a game coin that stays in the game. It adds a little extra income.", target: "[data-facility='mine']", manual: true },
-      { id: "mine-run", title: "POWER AND COOLING", text: "Buy a card, then enough power and cooling. The plant runs slower if either can't keep up: ROOM STATUS under the room turns that bar red and says what to add; tap it to jump to that part.", target: "[data-room-status='mine']", manual: true, button: "DONE" },
+      { id: "mine-intro", title: "BITBARK MINE", text: "Graphics cards here mint Bitbark, a game coin that stays in the game. It adds a little extra income. Milk crates came with the plant and hold 4 cards.", target: "[data-facility='mine']", manual: true },
+      { id: "mine-buy", title: "BUY A CARD", text: "There is no starter card. You already researched the Artix 5870: buy one here, then enough power and cooling so it can run.", target: "[data-facility='mine']", manual: true },
+      { id: "mine-run", title: "POWER AND COOLING", text: "ROOM STATUS under the room shows hash, power, heat and memory. The plant runs slower if power or cooling can't keep up: a bar that stops short of its marker turns red and says what to add; tap it to jump to that part.", target: "[data-room-status='mine']", manual: true },
+      { id: "mine-frames", title: "BIGGER FRAMES", text: "Crates hold 4 cards. Research bigger frames in R&D > TECH and buy them here: 6, then 8, then 12. Cards fill oldest type first, left to right. A second frame appears when the first is full. A +N chip counts the rest.", target: "[data-facility='mine']", manual: true },
+      { id: "mine-tap", title: "TAP A RACK", text: "Tap a rack to see its card: hash rate, power draw, efficiency, and the cards face-out with their fans spinning. Heat and power for the whole mine are underneath. CLOSE puts the card away.", target: "[data-mine-rack='A']", manual: true, button: "DONE" },
     ],
   },
   {

@@ -37,7 +37,7 @@ export const SAVE_KEY = "pc-tycoon-save-v1";
 // researched the computer those parts used to hide under keep them open.
 // v19 makes each Chippewa machine require its matching cooling project first;
 // a save that already finished the computer is granted that cooling.
-export const SAVE_VERSION = 19;
+export const SAVE_VERSION = 20;
 const V1_INVESTOR_DIVISOR = 1000;
 // Row order of each older save version.
 const V4_ORDER = ["sand", "copper", "silicon", "wafers", "tubes", "punchcards", "transistors", "ics", "cpu", "homepc", "gpu", "rgb", "quantum"];

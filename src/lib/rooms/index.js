@@ -35,7 +35,7 @@ export {
 export const ROOMS = {
   bench: BENCH_ROOM,
   servers: SERVERS_ROOM,
-  mine: { facilityId: "mine", ready: false, width: 360, height: 200, slots: [] },
+  mine: { facilityId: "mine", ready: true, custom: true, width: 360, height: 200, slots: [] },
   cluster: { facilityId: "cluster", ready: false, width: 360, height: 200, slots: [] },
 };
 
@@ -66,3 +66,4 @@ export function unknownUnlockIds(room) {
   const known = new Set(PARTS.map((p) => p.id));
   return roomUnlockIds(room).filter((id) => !known.has(id));
 }
+export { mineLayout, rackInfo, mineSequence, mineFrames, mineBase, MINE_FRAMES } from "./mineRoom.js";

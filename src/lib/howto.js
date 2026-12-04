@@ -64,10 +64,14 @@ export const HOWTO_GUIDES = [
     id: "howto-mine",
     title: "BITBARK MINE",
     facilityId: "mine",
-    unlocks: "AI Accelerators",
+    unlocks: "Tablets, once you research the Artix 5870 and then the GPU miner",
     lines: [
       "Graphics cards in the mine mint Bitbark, a game coin that cannot be traded or taken out of the game. It adds a little extra income.",
-      "Buy a card, then enough power and cooling. The plant runs slower if either can't keep up: ROOM STATUS under the room shows hash, power, heat and memory, and a red bar says what to add; tap it to jump to that part. Parts are lost when you prestige.",
+      "The plant opens in 2010 with Tablets, but only after you research the Artix 5870 in R&D > TECH, then the GPU miner. Milk crates come with the plant and hold 4 cards. There is no starter card: buy an Artix 5870, then enough power and cooling. Later cards (the Artix 5970, Alder 6990, Alder 7970, then the Raster 1080 and after) each need their own TECH project first.",
+      "Buy a card, then enough power and cooling. The plant runs slower if either can't keep up: ROOM STATUS under the room shows hash, power, heat and memory. Each bar is what the room makes or has; the white marker is what it needs. A bar that stops short of its marker turns red and says what to add; tap it to jump to that part. The mining board takes two 2 GB DDR3 sticks until your first DDR4 stick, which wants 16 GB.",
+      "Research bigger frames in R&D > TECH and buy them here: a 6-card T-slot frame (2014), then the 8-card Reedwill R2030002-0118 and the 12-card Alpincool Mining Rig 12 (both 2018). The Gridbay SYS-4027GR-TR (2013) is a 4U server that holds 8 cards: not bigger, just earlier. Capacity is the slots on every frame you own. The room shows at most two frames; a +N chip counts cards that do not fit in the picture. Cards fill oldest type first, left to right, bottom tray first, then the second frame.",
+      "Tap a rack to open its card. It shows that rack's hash rate, power draw and efficiency, the cards face-out with their fans spinning, and the mine's heat and power bars (those two are shared by every rack). CLOSE puts the card away.",
+      "Parts are lost when you prestige. Finished research is kept, so the plant reopens in a new run once you reach Tablets again.",
     ],
   },
   {

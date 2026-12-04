@@ -27,7 +27,7 @@ export const HUB_ITEMS = [
     // Research servers stay open from era 1 so the starter punch-card machine
     // can be bought before Mainframes. The rest wait for their era this run.
     open: (state) => (fac.id === "servers" ? !!state : facilityUnlocked(state, fac.id)),
-    need: () => facilityNeed(fac.id),
+    need: (state = null) => facilityNeed(fac.id, state),
   })),
 ];
 
@@ -61,7 +61,7 @@ export function hubEvidence(state) {
   for (const counts of Object.values(plants)) {
     if (counts && typeof counts === "object" && Object.values(counts).some((n) => Number(n) > 0)) return true;
   }
-  if (readNews(state.news).some((entry) => entry.id === "servers-open" || entry.id === "plant-open")) return true;
+  if (readNews(state.news).some((entry) => entry.id === "servers-open" || entry.id === "plant-open" || entry.id === "cluster-open")) return true;
   const best = Number(state.bestEra);
   return Number.isFinite(FIRST_PLANT_INDEX) && Number.isFinite(best) && best >= FIRST_PLANT_INDEX;
 }

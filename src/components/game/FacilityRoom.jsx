@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useRoomFrame, layerStyle } from "./roomFrame";
-import { StripLayer, LedLayer } from "./RoomStrip";
+import { StripLayer, LedLayer, ShadedStripLayer, useShadedSrc } from "./RoomStrip";
+import { RoomAmbient, useBackdropLighting } from "./RoomAmbient";
 import MineRoom from "./MineRoom";
 import { Lock } from "lucide-react";
 import { PREFS_EVENT, readPrefs } from "@/lib/gamePrefs";
@@ -41,13 +42,26 @@ function standsOnFloor(room, slot, variant) {
 // A CRT's glass: a soft scan-line roll and a slow phosphor drift, baked into a
 // 24-frame strip (scripts/art/room_anim.py). Nothing flashes: frames differ by
 // at most a few percent of brightness. A flat panel (LCD/OLED) keeps its still.
-function CrtScreen({ screen, kind, frame, reduce, room, screenKey }) {
+function CrtScreen({ screen, kind, frame, reduce, room, screenKey, lighting }) {
   const strip = screenStrip(screen.sprite, kind);
   const style = { ...layerStyle(screen.x, screen.y, screen.w, screen.h, room), zIndex: 35 };
+  const shadedStill = useShadedSrc(screen.sprite, lighting, screen.x, screen.y, screen.w, screen.h);
+  const shadedStrip = useShadedSrc(strip, lighting, screen.x, screen.y, screen.w, screen.h);
   if (!strip) {
-    return <img src={screen.sprite} alt="" data-room-screen={screenKey} className="facility-room-layer pixel-art" style={style} draggable={false} />;
+    return <img src={shadedStill} alt="" data-room-screen={screenKey} className="facility-room-layer pixel-art" style={style} draggable={false} />;
   }
-  return <StripLayer src={strip} frames={ROOM_FRAMES} frame={frame} reduce={reduce} data-room-screen={screenKey} data-room-crt="" style={style} />;
+  return <StripLayer src={shadedStrip} originalSrc={strip} frames={ROOM_FRAMES} frame={frame} reduce={reduce} data-room-screen={screenKey} data-room-crt="" style={style} />;
+}
+
+function crtGlow(screen, mode) {
+  const green = mode === "green" || mode === "amber";
+  return {
+    x: screen.x, y: screen.y, w: screen.w, h: screen.h,
+    r: green ? (mode === "amber" ? 220 : 70) : 90,
+    g: green ? (mode === "amber" ? 150 : 210) : 150,
+    b: green ? (mode === "amber" ? 50 : 80) : 90,
+    strength: 1,
+  };
 }
 
 function LayeredRoom({ room, state }) {
@@ -76,14 +90,24 @@ function LayeredRoom({ room, state }) {
     leds: variant.sprite ? ledsFor(variant.sprite, `${room.facilityId}:${variant.x},${variant.y}`) : null,
   }));
   const anyLeds = onScreen.some((o) => o.leds);
-  const anyAnim = anyLeds || onScreen.some((o) => o.strip || o.variant.screenVariants);
+  const base = pickBase(room, state);
+  const lighting = useBackdropLighting(base.sprite);
+  const anyAmbient = !!(lighting && (lighting.hangingLamp || lighting.deskLamp || lighting.shaft));
+  const anyAnim = anyLeds || anyAmbient || onScreen.some((o) => o.strip || o.variant.screenVariants);
   const { frame, ref, reduce } = useRoomFrame(anyAnim, ROOM_FRAME_MS, anyLeds ? LED_FRAMES : ROOM_FRAMES);
 
-  const base = pickBase(room, state);
   // PLACEHOLDER ART (lib/rooms/placeholderRacks.js): owned computers with no
   // picture of their own stand in the room as a generic rack, behind the
   // machines that do have art. To be replaced by real-model sprites.
   const stand = placeholdersFor(room, state);
+
+  const glowRects = [];
+  for (const { variant } of onScreen) {
+    if (!variant.screenVariants) continue;
+    const mode = resolveMonitorMode(pref, variant.eraDefault);
+    const screen = variant.screenVariants[mode] || variant.screenVariants[variant.eraDefault] || variant.screenVariants.color;
+    if (screen) glowRects.push(crtGlow(screen, mode));
+  }
 
   return (
     <div ref={ref} data-facility-room={room.facilityId} className="facility-room" style={{ aspectRatio: `${room.width} / ${room.height}` }}>
@@ -94,6 +118,7 @@ function LayeredRoom({ room, state }) {
         style={{ left: 0, top: 0, width: "100%", height: "100%", zIndex: 0 }}
         draggable={false}
       />
+      <RoomAmbient lighting={lighting} frame={frame} reduce={reduce} glowRects={glowRects} />
       {stand.map((rack) => (
         <img
           key={`placeholder-${rack.partId}`}
@@ -123,12 +148,18 @@ function LayeredRoom({ room, state }) {
         }
         if (strip) {
           nodes.push(
-            <StripLayer
+            <ShadedStripLayer
               key={`${slot.id}-${variant.x}-${variant.y}`}
               src={strip.src}
               frames={strip.frames}
               frame={frame}
               reduce={reduce}
+              lighting={lighting}
+              x={variant.x}
+              y={variant.y}
+              w={variant.w}
+              h={variant.h}
+              catchLamp={!!(strip.src && String(strip.src).includes("lamp-motes"))}
               data-room-slot={slot.id}
               data-room-unlock={variant.unlockId || undefined}
               data-room-fan={fanStrip(variant.sprite) ? "" : undefined}
@@ -158,6 +189,9 @@ function LayeredRoom({ room, state }) {
               spriteW={variant.w}
               spriteH={variant.h}
               ledOn={ledOn}
+              lighting={lighting}
+              destX={variant.x}
+              destY={variant.y}
               data-room-leds={slot.id}
               style={{ ...layerStyle(variant.x, variant.y, variant.w, variant.h, room), zIndex: z }}
             />,
@@ -178,6 +212,7 @@ function LayeredRoom({ room, state }) {
                 reduce={reduce}
                 room={room}
                 screenKey={`${variant.unlockId}+${mode}`}
+                lighting={lighting}
               />,
             );
           }
@@ -195,7 +230,9 @@ export function StorageRoom({ state }) {
   const room = STORAGE_ROOM;
   const layout = storageLayout(state);
   const anim = layout.items.find((it) => it.animation)?.animation;
-  const { frame, ref, reduce } = useRoomFrame(!!anim, anim?.durationMs || 70, anim?.frames || 24);
+  const lighting = useBackdropLighting(layout.base);
+  const anyAmbient = !!(lighting && (lighting.hangingLamp || lighting.deskLamp || lighting.shaft));
+  const { frame, ref, reduce } = useRoomFrame(!!anim || anyAmbient, anim?.durationMs || 70, anim?.frames || 24);
   return (
     <div
       ref={ref}
@@ -207,37 +244,28 @@ export function StorageRoom({ state }) {
       style={{ aspectRatio: `${room.width} / ${room.height}` }}
     >
       <img src={layout.base} alt="" className="facility-room-layer pixel-art" style={{ left: 0, top: 0, width: "100%", height: "100%", zIndex: 0 }} draggable={false} />
+      <RoomAmbient lighting={lighting} frame={frame} reduce={reduce} />
       {layout.items.map((item) => {
         const spin = item.animation;
         if (spin?.kind === "strip" && item.strip) {
           const n = spin.frames;
-          const show = (reduce ? 0 : frame) % n;
           return (
-            <div
+            <ShadedStripLayer
               key={item.partId}
+              src={item.strip}
+              frames={n}
+              frame={frame}
+              reduce={reduce}
+              lighting={lighting}
+              x={item.x}
+              y={item.y}
+              w={item.w}
+              h={item.h}
               data-storage-item={item.partId}
               data-storage-zone={item.zone}
               data-storage-strip=""
-              className="facility-room-layer facility-room-strip pixel-art"
-              style={{ ...layerStyle(item.x, item.y, item.w, item.h, room), zIndex: 10, overflow: "hidden" }}
-            >
-              <img
-                src={item.strip}
-                alt=""
-                draggable={false}
-                className="pixel-art"
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  top: 0,
-                  height: "100%",
-                  width: `${n * 100}%`,
-                  maxWidth: "none",
-                  transform: `translateX(-${(show * 100) / n}%)`,
-                  imageRendering: "pixelated",
-                }}
-              />
-            </div>
+              style={{ ...layerStyle(item.x, item.y, item.w, item.h, room), zIndex: 10 }}
+            />
           );
         }
         return (

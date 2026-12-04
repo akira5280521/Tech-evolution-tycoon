@@ -99,11 +99,24 @@ export function screenStrip(spriteUrl, kind) {
   return String(spriteUrl).replace(/\.png$/, "-strip.png");
 }
 
-// Mine card tails with a fan visible from the tail end: open-air cards show
-// their fin gaps, the 6990 its exhaust vents. Closed-tail blower cards do not.
+// Mine card tails with motion from the tail end: open-air cards show blades
+// through the fin gaps; closed-tail blower cards get a slow exhaust pulse.
 export const TAIL_FAN_CARDS = ["raster3060", "raster3090", "raster4090", "alder6990"];
+export const TAIL_BLOWER_CARDS = ["artix5870", "artix5970", "alder7970", "raster1080"];
 export function tailStrip(cardId) {
-  return TAIL_FAN_CARDS.includes(cardId) ? `/rooms/mine/tail-${cardId}-strip.png` : null;
+  return TAIL_FAN_CARDS.includes(cardId) || TAIL_BLOWER_CARDS.includes(cardId)
+    ? `/rooms/mine/tail-${cardId}-strip.png`
+    : null;
+}
+
+// Era backdrops that have a visible wall fan. Only the 2021 mine room does
+// today (2011 is a breaker panel, 2017 a louvered window); detection lives in
+// scripts/art/room_anim.py so a later era can be added the same way.
+export const WALL_FANS = {
+  "/rooms/mine/base-2021.png": { strip: "/rooms/mine/fan-2021-strip.png", x: 302, y: 34, w: 42, h: 40 },
+};
+export function wallFanFor(baseUrl) {
+  return WALL_FANS[baseUrl] || null;
 }
 
 // Bench case art that has a fan you can see, and its strip.

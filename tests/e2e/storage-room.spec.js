@@ -106,11 +106,10 @@ test("a tape drive in the storage room plays a 24-frame reel strip", async ({ pa
   await tipsOff(page);
   const reel = page.locator("[data-storage-item='tape'][data-storage-strip]");
   await expect(reel).toBeVisible();
-  const img = reel.locator("img");
-  await expect(img).toHaveAttribute("src", /tape-strip\.png$/);
-  const first = await img.evaluate((el) => getComputedStyle(el).transform);
+  await expect(reel).toHaveAttribute("data-strip-src", /tape-strip\.png$/);
+  const first = await reel.evaluate((el) => el.getAttribute("data-strip-frame"));
   await page.waitForTimeout(250);
-  const later = await img.evaluate((el) => getComputedStyle(el).transform);
+  const later = await reel.evaluate((el) => el.getAttribute("data-strip-frame"));
   expect(later).not.toEqual(first);
   expect(await outside(page)).toEqual([]);
   expectClean(seen);

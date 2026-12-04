@@ -5,7 +5,8 @@ Same recipe as the approved storage-room reel spin (storage_room.py): a strip of
 24 frames, one sprite wide each, played at 70 ms a frame, frame 0 first.
 Writes (run from the repo root, only Pillow needed):
 
-  public/rooms/mine/tail-<card>-strip.png           fan blades glimpsed through the tail fins / vents
+  public/rooms/mine/tail-<card>-strip.png           fan blades (open-air) or exhaust pulse (blowers)
+  public/rooms/mine/fan-2021-strip.png              wall fan, 2021 mine backdrop only
   public/rooms/bench/sprites/case-atdesk-open-strip.png   PSU fan turning
   public/rooms/bench/sprites/case-mid-strip.png           PSU fan turning
   public/rooms/bench/sprites/cases/haf932-strip.png       230 mm front fan turning
@@ -128,30 +129,115 @@ TAILS = {
 }
 
 
+def _blend(a, b, t):
+    return tuple(int(a[i] + (b[i] - a[i]) * t + 0.5) for i in range(3)) + (255,)
+
+
 def tail_strip(cid):
-    """Seen from the tail the card is edge-on, so a fan on its face is an edge-on disc: each blade tip
-    just slides up and down across the fin gaps (a sine of its angle). Three blades, 120 deg apart; the
-    bright band is the same height in every gap, so the fins stay clean."""
+    """Seen from the tail the card is edge-on, so a fan on its face is an edge-on disc.
+    Three blades, 120 deg apart, sweep through every fin gap as a 2-row tip (a bright
+    glint plus a darker body row) so the rotation reads at phone size without flicker."""
     base = Image.open(PUB / f"mine/tail-{cid}.png").convert("RGBA")
     t = TAILS[cid]
     cy = (t["y0"] + t["y1"]) / 2
     rad = (t["y1"] - t["y0"]) / 2
+    glint = t["glint"]
+    body = tuple(max(0, int(v * 0.45)) for v in glint)
     frames = []
     for f in range(FRAMES):
         fr = base.copy()
         px = fr.load()
         th = 2 * math.pi * f / FRAMES
-        rows = set()
+        # sub-pixel row so neighbouring frames share a 1-row fade and don't pop
         for k in range(3):
-            yy = int(round(cy + rad * math.sin(th + k * 2 * math.pi / 3)))
+            yf = cy + rad * math.sin(th + k * 2 * math.pi / 3)
             if t.get("rows") == "even":
-                yy = t["y0"] + ((yy - t["y0"]) // 2) * 2
-            rows.add(max(t["y0"], min(t["y1"], yy)))
-        for yy in rows:
+                yf = t["y0"] + ((yf - t["y0"]) / 2) * 2
+            y0 = int(math.floor(yf))
+            frac = yf - y0
             for x in t["cols"]:
-                px[x, yy] = t["glint"] + (255,)
+                for yy, w in ((y0, 1 - frac), (y0 + 1, frac)):
+                    if yy < t["y0"] or yy > t["y1"]:
+                        continue
+                    cur = px[x, yy][:3]
+                    # 2-row tip: the nearer row is the glint, the other a darker body
+                    col = _blend(cur, glint if w > 0.45 else body, 0.55 + 0.35 * w)
+                    px[x, yy] = col
         frames.append(fr)
     return PUB / f"mine/tail-{cid}-strip.png", strip_of(frames)
+
+
+# Closed-tail blower cards: no fan is visible from the tail, but the exhaust
+# opening (or the rear grille slits) takes a slow shade pulse, like warm air
+# leaving the shroud. No failing-device flicker.
+BLOWERS = {
+    "artix5870": {"cells": [(x, y) for y in list(range(8, 14)) + list(range(16, 23)) for x in range(3, 8)]},
+    "artix5970": {"cells": [(x, y) for y in range(7, 24) for x in range(3, 8) if True]},
+    "alder7970": {"cells": [(x, y) for y in list(range(6, 8)) + list(range(9, 11)) for x in range(3, 8)]},
+    "raster1080": {"cells": [(x, y) for y in range(8, 23) for x in range(3, 8)]},
+}
+
+
+def blower_strip(cid):
+    """Subtle exhaust pulse on the closed tail: vent pixels ease +-8% over the loop."""
+    base = Image.open(PUB / f"mine/tail-{cid}.png").convert("RGBA")
+    cells = BLOWERS[cid]["cells"]
+    frames = []
+    for f in range(FRAMES):
+        fr = base.copy()
+        px = fr.load()
+        gain = 1.0 + 0.08 * math.sin(2 * math.pi * f / FRAMES)
+        for x, y in cells:
+            r, g, b, a = px[x, y]
+            if a < 16:
+                continue
+            px[x, y] = (
+                max(0, min(255, int(r * gain + 0.5))),
+                max(0, min(255, int(g * gain + 0.5))),
+                max(0, min(255, int(b * gain + 0.5))),
+                a,
+            )
+        frames.append(fr)
+    return PUB / f"mine/tail-{cid}-strip.png", strip_of(frames)
+
+
+# 2021 Bitbark wall fan, measured on base-2021.png (square housing, 8 blades).
+WALL_FAN = {
+    "base": PUB / "mine/base-2021.png",
+    "out": PUB / "mine/fan-2021-strip.png",
+    "box": (302, 34, 42, 40),   # x, y, w, h
+    "cx": 21.5, "cy": 20.0,     # centre in box space
+    "r_out": 16.0, "r_hub": 3.5, "blades": 8,
+}
+
+
+def wall_fan_strip():
+    """24-frame spin of the 2021 mine wall fan. Frame 0 is the still crop, so
+    the overlay never pops. Later frames redraw the blade disc only; the
+    housing and wall around it stay the still pixels."""
+    info = WALL_FAN
+    base = Image.open(info["base"]).convert("RGBA")
+    x, y, w, h = info["box"]
+    still = base.crop((x, y, x + w, y + h))
+    cols = {"blade": (86, 96, 112), "edge": (50, 56, 68), "hub": (150, 156, 168)}
+    # dark well behind the blades, sampled from the still disc
+    well = (14, 16, 22)
+    frames = [still.copy()]
+    for f in range(1, FRAMES):
+        fr = still.copy()
+        disc_fill(fr, info["cx"], info["cy"], info["r_out"] - 0.2, well)
+        fr.alpha_composite(fan_overlay(
+            w, h, info["cx"], info["cy"], info["r_out"] - 0.4, info["r_hub"],
+            info["blades"], f, cols, sweep=0.35,
+        ))
+        # re-stamp anything outside the blade disc (the square frame) from the still
+        sp, fp = still.load(), fr.load()
+        for yy in range(h):
+            for xx in range(w):
+                if math.hypot(xx + 0.5 - info["cx"], yy + 0.5 - info["cy"]) > info["r_out"] + 0.4:
+                    fp[xx, yy] = sp[xx, yy]
+        frames.append(fr)
+    return info["out"], strip_of(frames)
 
 
 # ---------------------------------------------------------------- CRT screens
@@ -188,6 +274,9 @@ def all_outputs():
     outs = []
     for cid in TAILS:
         outs.append(tail_strip(cid))
+    for cid in BLOWERS:
+        outs.append(blower_strip(cid))
+    outs.append(wall_fan_strip())
     for stem, cx, cy, ro, rh, nb in (("case-atdesk-open", 15.0, 15.0, 5.0, 1.5, 5), ("case-mid", 44.0, 15.0, 5.0, 1.5, 5)):
         name, im = psu_fan_strip(PUB / f"bench/sprites/{stem}.png", cx, cy, ro, rh, nb, PUB / f"bench/sprites/{stem}-strip.png")
         outs.append((name, im))

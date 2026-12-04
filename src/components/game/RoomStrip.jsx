@@ -1,15 +1,65 @@
 // A strip animation: a PNG of `frames` sprites side by side, one shown at a
 // time (the same build as the approved storage-room reels). `frame` comes from
 // useRoomFrame; with reduced motion the clock holds frame 0.
-import { memo, useEffect, useRef } from "react";
+//
+// Pixel-locked: the visible frame is moved with `left: -N * 100%` of the
+// container (one exact frame width per step). A `translateX((frame*100)/24%)`
+// of the strip itself used a repeating decimal and jittered the whole sprite
+// about 1 CSS px in time with the fan.
+import { memo, useEffect, useRef, useState } from "react";
 import { stripFrame } from "@/lib/roomClock";
+import { shadeSprite, catchLampLight, shadeChannels } from "@/lib/rooms/roomShade";
 
-export function StripLayer({ src, frames = 24, frame, reduce = false, style, className = "", ...rest }) {
+export function useShadedSrc(src, lighting, x, y, sw, sh, { catchLamp = false } = {}) {
+  const [url, setUrl] = useState(src);
+  useEffect(() => {
+    if (!src) return undefined;
+    if (!lighting) {
+      setUrl(src);
+      return undefined;
+    }
+    let revoked = null;
+    let cancelled = false;
+    const img = new Image();
+    img.onload = () => {
+      if (cancelled) return;
+      const c = document.createElement("canvas");
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      const id = ctx.getImageData(0, 0, c.width, c.height);
+      const frames = sw > 0 ? Math.max(1, Math.round(c.width / sw)) : 1;
+      const shaded = shadeSprite(id.data, c.width, c.height, x, y, lighting, { frames });
+      if (catchLamp && lighting.hangingLamp) {
+        catchLampLight(shaded, c.width, c.height, x, y, lighting.hangingLamp, 1, { frames });
+      }
+      id.data.set(shaded);
+      ctx.putImageData(id, 0, 0);
+      c.toBlob((blob) => {
+        if (cancelled || !blob) return;
+        const next = URL.createObjectURL(blob);
+        setUrl(next);
+        if (revoked) URL.revokeObjectURL(revoked);
+        revoked = next;
+      }, "image/png");
+    };
+    img.src = src;
+    return () => {
+      cancelled = true;
+      if (revoked) URL.revokeObjectURL(revoked);
+    };
+  }, [src, lighting, x, y, sw, sh, catchLamp]);
+  return url || src;
+}
+
+export function StripLayer({ src, originalSrc, frames = 24, frame, reduce = false, style, className = "", ...rest }) {
   const show = stripFrame(frame, frames, reduce);
   return (
     <div
       {...rest}
       data-strip-frame={show}
+      data-strip-src={originalSrc || src}
       className={`facility-room-layer facility-room-strip pixel-art ${className}`}
       style={{ ...style, overflow: "hidden" }}
     >
@@ -20,12 +70,11 @@ export function StripLayer({ src, frames = 24, frame, reduce = false, style, cla
         className="pixel-art"
         style={{
           position: "absolute",
-          left: 0,
+          left: `${-show * 100}%`,
           top: 0,
           height: "100%",
           width: `${frames * 100}%`,
           maxWidth: "none",
-          transform: `translateX(-${(show * 100) / frames}%)`,
           imageRendering: "pixelated",
         }}
       />
@@ -37,7 +86,7 @@ export function StripLayer({ src, frames = 24, frame, reduce = false, style, cla
 // (one pixel per sprite pixel, stretched with nearest-neighbour like the art).
 // Only the lights are painted, so the machine keeps its own picture under it and
 // a rack in front still hides the lights of the rack behind it.
-function LedLayerBase({ leds, frame, style, spriteW, spriteH, ledOn, ...rest }) {
+function LedLayerBase({ leds, frame, style, spriteW, spriteH, ledOn, lighting, destX = 0, destY = 0, ...rest }) {
   const ref = useRef(null);
   useEffect(() => {
     const cv = ref.current;
@@ -48,11 +97,19 @@ function LedLayerBase({ leds, frame, style, spriteW, spriteH, ledOn, ...rest }) 
     for (const l of leds) {
       const on = ledOn(l.kind, l.seed, frame);
       if (on) lit++;
-      ctx.fillStyle = on ? l.on : l.off;
+      let color = on ? l.on : l.off;
+      if (lighting) {
+        const r = parseInt(color.slice(1, 3), 16);
+        const g = parseInt(color.slice(3, 5), 16);
+        const b = parseInt(color.slice(5, 7), 16);
+        const [nr, ng, nb] = shadeChannels(r, g, b, destX + l.x, destY + l.y, lighting);
+        color = `rgb(${nr},${ng},${nb})`;
+      }
+      ctx.fillStyle = color;
       ctx.fillRect(l.x, l.y, l.w, l.h);
     }
     cv.dataset.ledLit = String(lit);
-  }, [leds, frame, spriteW, spriteH, ledOn]);
+  }, [leds, frame, spriteW, spriteH, ledOn, lighting, destX, destY]);
   return (
     <canvas
       {...rest}
@@ -66,3 +123,8 @@ function LedLayerBase({ leds, frame, style, spriteW, spriteH, ledOn, ...rest }) 
   );
 }
 export const LedLayer = memo(LedLayerBase);
+
+export function ShadedStripLayer({ src, lighting, x, y, w, h, catchLamp = false, ...rest }) {
+  const shaded = useShadedSrc(src, lighting, x, y, w, h, { catchLamp });
+  return <StripLayer src={shaded} originalSrc={src} {...rest} />;
+}

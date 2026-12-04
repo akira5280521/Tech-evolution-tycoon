@@ -66,7 +66,7 @@ test.describe("motion on", () => {
     const fans = page.locator("[data-mine-fan]");
     await expect(fans.first()).toBeVisible();
     expect(await fans.count()).toBeGreaterThanOrEqual(9);
-    await expect(fans.first().locator("img")).toHaveAttribute("src", /tail-.*-strip\.png$/);
+    await expect(fans.first()).toHaveAttribute("data-strip-src", /tail-.*-strip\.png$/);
     const frames = await sample(page, () => frameOf(fans));
     expect(frames.size).toBeGreaterThan(8);
     for (const f of frames) expect(f).toBeGreaterThanOrEqual(0);
@@ -103,10 +103,10 @@ test.describe("motion on", () => {
     await tipsOff(page);
     const fan = page.locator("[data-room-fan]");
     await expect(fan.first()).toBeVisible();
-    await expect(fan.first().locator("img")).toHaveAttribute("src", /haf932-strip\.png$/);
+    await expect(fan.first()).toHaveAttribute("data-strip-src", /haf932-strip\.png$/);
     const crt = page.locator("[data-room-crt]");
     await expect(crt.first()).toBeVisible();
-    await expect(crt.first().locator("img")).toHaveAttribute("src", /y-5151-.*-strip\.png$/);
+    await expect(crt.first()).toHaveAttribute("data-strip-src", /y-5151-.*-strip\.png$/);
     const leds = page.locator("[data-room-leds]");
     const fanFrames = await sample(page, () => frameOf(fan), 1500);
     expect(fanFrames.size).toBeGreaterThan(6);
@@ -114,6 +114,35 @@ test.describe("motion on", () => {
     expect(crtFrames.size).toBeGreaterThan(6);
     const lamp = await sample(page, () => lit(leds), 5000, 100);
     expect(lamp.size).toBeGreaterThan(1);
+    expectClean(seen);
+  });
+
+  test("the 2021 mine wall fan spins while the mine runs", async ({ page }) => {
+    const seen = await open(page, "/facilities/mine", roomSave(2021, { mine: MINE }));
+    await tipsOff(page);
+    const fan = page.locator("[data-mine-wall-fan]");
+    await expect(fan).toHaveCount(1);
+    await expect(fan).toHaveAttribute("data-strip-src", /fan-2021-strip\.png$/);
+    const frames = await sample(page, () => frameOf(fan), 1500);
+    expect(frames.size).toBeGreaterThan(6);
+    expectClean(seen);
+  });
+
+  test("the bench case and CRT stay pixel-locked while the fan turns", async ({ page }) => {
+    const seen = await open(page, "/facilities/bench", roomSave(2009, { bench: BENCH }));
+    await tipsOff(page);
+    const fan = page.locator("[data-room-fan]").first();
+    const crt = page.locator("[data-room-crt]").first();
+    await expect(fan).toBeVisible();
+    await expect(crt).toBeVisible();
+    const keyOf = async (loc) => {
+      const b = await loc.boundingBox();
+      return `${b.x.toFixed(2)},${b.y.toFixed(2)},${b.width.toFixed(2)},${b.height.toFixed(2)}`;
+    };
+    const fanBoxes = await sample(page, () => keyOf(fan), 1500);
+    const crtBoxes = await sample(page, () => keyOf(crt), 1500);
+    expect([...fanBoxes]).toHaveLength(1);
+    expect([...crtBoxes]).toHaveLength(1);
     expectClean(seen);
   });
 
@@ -150,6 +179,15 @@ test.describe("reduced motion", () => {
     await expect(fans.first()).toBeVisible();
     const frames = await sample(page, () => frameOf(fans), 1000);
     expect([...frames]).toEqual([0]);
+    expectClean(seen);
+  });
+
+  test("the 2021 mine wall fan holds frame 0", async ({ page }) => {
+    const seen = await open(page, "/facilities/mine", roomSave(2021, { mine: MINE }));
+    await tipsOff(page);
+    const fan = page.locator("[data-mine-wall-fan]");
+    await expect(fan).toHaveCount(1);
+    expect([...(await sample(page, () => frameOf(fan), 800))]).toEqual([0]);
     expectClean(seen);
   });
 

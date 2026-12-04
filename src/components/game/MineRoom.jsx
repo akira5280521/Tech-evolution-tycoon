@@ -5,8 +5,9 @@
 import { mineLayout } from "@/lib/rooms";
 import { mineRun, liveCounts, readFacilities } from "@/lib/facilities";
 import { useRoomFrame, layerStyle } from "./roomFrame";
-import { StripLayer } from "./RoomStrip";
-import { tailStrip } from "@/lib/rooms/roomAnim";
+import { ShadedStripLayer } from "./RoomStrip";
+import { RoomAmbient, useBackdropLighting } from "./RoomAmbient";
+import { tailStrip, wallFanFor } from "@/lib/rooms/roomAnim";
 import { ROOM_FRAMES, ROOM_FRAME_MS } from "@/lib/roomClock";
 
 const LED_ON = "#62ff8a";
@@ -20,7 +21,10 @@ export default function MineRoom({ state, onRack = null }) {
   // through the tails of open-air cards, and the riser lights (a 420 ms step,
   // as before). Both stop with reduced motion, a hidden page or when the mine
   // isn't running.
-  const { frame, ref, reduce } = useRoomFrame(running && layout.total > 0, ROOM_FRAME_MS, ROOM_FRAMES);
+  const wallFan = wallFanFor(layout.base);
+  const lighting = useBackdropLighting(layout.base);
+  const anyAmbient = !!(lighting && (lighting.hangingLamp || lighting.deskLamp || lighting.shaft));
+  const { frame, ref, reduce } = useRoomFrame(running && (layout.total > 0 || wallFan || anyAmbient), ROOM_FRAME_MS, ROOM_FRAMES);
   const ledStep = Math.floor(frame / 6);
   const room = layout;
   return (
@@ -33,6 +37,22 @@ export default function MineRoom({ state, onRack = null }) {
       style={{ aspectRatio: `${room.width} / ${room.height}` }}
     >
       <img src={layout.base} alt="" className="facility-room-layer pixel-art" style={{ left: 0, top: 0, width: "100%", height: "100%", zIndex: 0 }} draggable={false} />
+      <RoomAmbient lighting={lighting} frame={frame} reduce={reduce} />
+      {wallFan && running && (
+        <ShadedStripLayer
+          src={wallFan.strip}
+          frames={ROOM_FRAMES}
+          frame={frame}
+          reduce={reduce}
+          lighting={lighting}
+          x={wallFan.x}
+          y={wallFan.y}
+          w={wallFan.w}
+          h={wallFan.h}
+          data-mine-wall-fan=""
+          style={{ ...layerStyle(wallFan.x, wallFan.y, wallFan.w, wallFan.h, room), zIndex: 1 }}
+        />
+      )}
       {layout.frames.map((f) => (
         <div key={`frame-${f.label}`}>
           <img
@@ -48,12 +68,17 @@ export default function MineRoom({ state, onRack = null }) {
             const style = { ...layerStyle(c.x, c.y, c.w, c.h, room), zIndex: 3 };
             if (strip) {
               return (
-                <StripLayer
+                <ShadedStripLayer
                   key={`${f.label}-${i}`}
                   src={strip}
                   frames={ROOM_FRAMES}
                   frame={frame}
                   reduce={reduce}
+                  lighting={lighting}
+                  x={c.x}
+                  y={c.y}
+                  w={c.w}
+                  h={c.h}
                   data-mine-card={c.cardId}
                   data-mine-fan=""
                   style={style}

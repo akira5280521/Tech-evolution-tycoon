@@ -20,6 +20,8 @@ import {
   LED_KINDS,
   FAN_STRIPS,
   TAIL_FAN_CARDS,
+  TAIL_BLOWER_CARDS,
+  wallFanFor,
   fanStrip,
   hasLeds,
   ledOn,
@@ -28,6 +30,18 @@ import {
   screenStrip,
   tailStrip,
 } from "../../src/lib/rooms/roomAnim.js";
+import {
+  lightingFromPixels,
+  detectHangingLamp,
+  detectDeskLamp,
+  detectShaft,
+  lampFlicker,
+  FLICKER_AMP,
+  dustMotes,
+  DUST_COUNT,
+  listShadeEras,
+  shadeChannels,
+} from "../../src/lib/rooms/roomShade.js";
 import { BENCH_ROOM, SERVERS_ROOM } from "../../src/lib/rooms/index.js";
 import { TAPE_ANIM } from "../../src/lib/rooms/storageRoom.js";
 import { mineLayout } from "../../src/lib/rooms/mineRoom.js";
@@ -322,7 +336,7 @@ test("lit lamps on cases: green power lights stay on, the red disk light on the 
 
 test("every strip is 24 sprites wide, the same height as its sprite", () => {
   const pairs = [];
-  for (const id of TAIL_FAN_CARDS) pairs.push([`/rooms/mine/tail-${id}.png`, tailStrip(id)]);
+  for (const id of [...TAIL_FAN_CARDS, ...TAIL_BLOWER_CARDS]) pairs.push([`/rooms/mine/tail-${id}.png`, tailStrip(id)]);
   for (const [sprite, { strip }] of Object.entries(FAN_STRIPS)) pairs.push([sprite, strip]);
   for (const v of BENCH_ROOM.monitorDisplay.monitors) {
     for (const slot of BENCH_ROOM.slots) {
@@ -332,7 +346,9 @@ test("every strip is 24 sprites wide, the same height as its sprite", () => {
       }
     }
   }
-  assert.ok(pairs.length >= 4 + 3 + 9);
+  assert.ok(pairs.length >= 8 + 3 + 9);
+  const wall = pngSize("/rooms/mine/fan-2021-strip.png");
+  assert.deepEqual(wall, { w: 42 * ROOM_FRAMES, h: 40 });
   for (const [sprite, strip] of pairs) {
     assert.ok(existsSync(publicFile(strip)), strip);
     const a = pngSize(sprite);
@@ -341,15 +357,23 @@ test("every strip is 24 sprites wide, the same height as its sprite", () => {
   }
 });
 
-test("the mine fans: open-air and vented cards have a strip, closed-tail blowers do not, and the mine plays them", () => {
+test("the mine fans: open-air, vented and blower tails all have a strip, and the mine plays them", () => {
   assert.deepEqual(TAIL_FAN_CARDS, ["raster3060", "raster3090", "raster4090", "alder6990"]);
-  for (const id of TAIL_FAN_CARDS) assert.equal(tailStrip(id), `/rooms/mine/tail-${id}-strip.png`);
-  for (const id of ["artix5870", "artix5970", "alder7970", "raster1080"]) assert.equal(tailStrip(id), null, `${id} has no fan at its tail`);
+  assert.deepEqual(TAIL_BLOWER_CARDS, ["artix5870", "artix5970", "alder7970", "raster1080"]);
+  for (const id of [...TAIL_FAN_CARDS, ...TAIL_BLOWER_CARDS]) {
+    assert.equal(tailStrip(id), `/rooms/mine/tail-${id}-strip.png`);
+  }
+  assert.equal(tailStrip("unknown-card"), null);
   const layout = mineLayout({ biz: [], facilities: { mine: { "rack-t6": 1, raster3060: 2, artix5870: 1 } } });
   assert.ok(layout.frames.length >= 1);
   const jsx = src("src/components/game/MineRoom.jsx");
   assert.match(jsx, /tailStrip\(/);
-  assert.match(jsx, /useRoomFrame\(running && layout\.total > 0, ROOM_FRAME_MS, ROOM_FRAMES\)/, "fans only turn while the mine runs");
+  assert.match(jsx, /wallFanFor\(/);
+  assert.match(jsx, /data-mine-wall-fan/);
+  assert.match(jsx, /running && \(layout\.total > 0 \|\| wallFan \|\| anyAmbient\)/, "fans only turn while the mine runs");
+  assert.ok(wallFanFor("/rooms/mine/base-2021.png"));
+  assert.equal(wallFanFor("/rooms/mine/base-2011.png"), null);
+  assert.equal(wallFanFor("/rooms/mine/base-2017.png"), null);
 });
 
 test("the case fans: the open AT desktop, the open tower and the HAF 932 have one", () => {
@@ -396,4 +420,136 @@ test("the new motion is in How to Play, with the reduced-motion note", () => {
   assert.match(text("howto-servers"), /lights blink.*Reduce motion/s);
   assert.match(text("howto-bench"), /fan that spins.*scan line.*Reduce motion/s);
   assert.match(text("howto-mine"), /fan blades.*Reduce motion/s);
+});
+
+
+// ---- pixel lock, era shading, flicker, dust, doors ----------------------
+
+function rgbaFromPng(url) {
+  const png = readPng(url);
+  const { w, h, bpp, data } = png;
+  const out = new Uint8ClampedArray(w * h * 4);
+  for (let i = 0, p = 0; i < w * h; i++, p += bpp) {
+    const o = i * 4;
+    out[o] = data[p];
+    out[o + 1] = data[p + 1];
+    out[o + 2] = data[p + 2];
+    out[o + 3] = bpp === 4 ? data[p + 3] : 255;
+  }
+  return { w, h, data: out };
+}
+
+function pixel(rgba, x, y) {
+  const i = (y * rgba.w + x) * 4;
+  return [rgba.data[i], rgba.data[i + 1], rgba.data[i + 2]];
+}
+
+function isBrass(c) {
+  const [r, g, b] = c;
+  return r > 120 && g > 80 && r > b + 30 && g > b && r - b > 40;
+}
+
+test("strip layers are pixel-locked: left steps of 100%, no 100/24 translateX", () => {
+  const strip = src("src/components/game/RoomStrip.jsx");
+  assert.match(strip, /left: `\$\{-show \* 100}%`/);
+  assert.doesNotMatch(strip, /translateX\(-`?\$\{?\(show \* 100\) \/ frames/);
+  const room = src("src/components/game/FacilityRoom.jsx");
+  assert.doesNotMatch(room, /translateX\(-\$\{?\(show \* 100\) \/ n/);
+  assert.equal(100 / 24, 4.166666666666667); // the old step was a repeating decimal
+});
+
+test("every era of every room has a shading entry, derived from that backdrop", () => {
+  const eras = listShadeEras();
+  const rooms = new Map();
+  for (const e of eras) {
+    assert.ok(e.backdrop && e.era && e.room, JSON.stringify(e));
+    assert.ok(existsSync(publicFile(e.backdrop)), e.backdrop);
+    rooms.set(e.room, (rooms.get(e.room) || 0) + 1);
+  }
+  assert.equal(rooms.get("servers"), 4);
+  assert.ok(rooms.get("bench") >= 1);
+  assert.equal(rooms.get("mine"), 3);
+  assert.equal(rooms.get("storage"), 4);
+  for (const e of eras) {
+    const { w, h, data } = rgbaFromPng(e.backdrop);
+    const lit = lightingFromPixels(data, w, h);
+    assert.equal(lit.w, w);
+    assert.equal(lit.scaleR.length, w * h);
+    const mid = shadeChannels(128, 128, 128, Math.floor(w / 2), Math.floor(h / 2), lit);
+    assert.ok(mid.every((v) => v >= 0 && v <= 255));
+  }
+});
+
+test("the hanging lamp, desk lamp and window shaft are found only where they exist", () => {
+  const raised = rgbaFromPng("/rooms/servers/base-raised.png");
+  const lamp = detectHangingLamp(raised.data, raised.w, raised.h);
+  assert.ok(lamp, "raised-floor machine room has a hanging lamp");
+  assert.ok(lamp.cx > 130 && lamp.cx < 170 && lamp.cy < 50);
+
+  const thirties = rgbaFromPng("/rooms/servers/base-1930s.png");
+  // 1930s has no compact hanging lamp of that kind
+  const early = detectHangingLamp(thirties.data, thirties.w, thirties.h);
+  assert.equal(early, null);
+
+  const bench = rgbaFromPng("/rooms/bench/base.png");
+  const desk = detectDeskLamp(bench.data, bench.w, bench.h);
+  assert.ok(desk, "the den has a green desk lamp");
+  assert.ok(desk.cx > 45 && desk.cx < 80 && desk.cy > 60 && desk.cy < 110);
+  const shaft = detectShaft(bench.data, bench.w, bench.h);
+  assert.ok(shaft, "the den has a window-light shaft");
+  assert.ok(shaft.count > 80);
+});
+
+test("lamp flicker stays inside ±3-4% and does not strobe", () => {
+  const vals = Array.from({ length: 120 }, (_, f) => lampFlicker(f, 1, 120));
+  for (const v of vals) {
+    assert.ok(v >= 1 - 0.04 - 1e-9 && v <= 1 + 0.04 + 1e-9, v);
+  }
+  let worst = 0;
+  for (let i = 0; i < vals.length; i++) worst = Math.max(worst, Math.abs(vals[i] - vals[(i + 1) % vals.length]));
+  assert.ok(worst < 0.015, `adjacent-frame jump ${worst} would read as a strobe`);
+  assert.ok(Math.max(...vals) - Math.min(...vals) > 0.04, "the loop actually varies");
+  assert.equal(FLICKER_AMP, 0.035);
+});
+
+test("dust motes stay inside the window shaft and hold still when there is no shaft", () => {
+  const bench = rgbaFromPng("/rooms/bench/base.png");
+  const lit = lightingFromPixels(bench.data, bench.w, bench.h);
+  assert.ok(lit.shaft);
+  const motes = dustMotes(12, lit);
+  assert.equal(motes.length, DUST_COUNT);
+  for (const m of motes) {
+    assert.equal(lit.shaft.mask[m.y * lit.w + m.x], 1, `mote at ${m.x},${m.y} left the shaft`);
+  }
+  const thirties = rgbaFromPng("/rooms/servers/base-1930s.png");
+  const dark = lightingFromPixels(thirties.data, thirties.w, thirties.h);
+  // If this era has no shaft, no motes. If it does, they stay in it.
+  if (!dark.shaft) assert.deepEqual(dustMotes(12, dark), []);
+});
+
+test("room doors are full height with the knob about 36 in above the sill, in every era", () => {
+  const PX_PER_IN = 1.06;
+  const cases = [
+    // [url, x0, y0, x1, y1 inclusive-ish, knobX, knobY]
+    ["/rooms/servers/base-1930s.png", 6, 57, 45, 146, 37, 109],
+    ["/rooms/servers/base-1950s.png", 6, 57, 45, 146, 37, 109],
+    ["/rooms/servers/base-raised.png", 6, 57, 45, 146, 37, 109],
+    ["/rooms/servers/base-datacenter.png", 6, 57, 45, 146, 37, 109],
+    ["/rooms/servers-storage/base-g1.png", 16, 47, 46, 132, 42, 94],
+    ["/rooms/servers-storage/base-g2.png", 16, 47, 46, 132, 42, 94],
+    ["/rooms/servers-storage/base-g3.png", 16, 47, 46, 132, 42, 94],
+    ["/rooms/servers-storage/base-g4.png", 16, 47, 46, 132, 42, 94],
+    ["/rooms/bench/base.png", 4, 46, 44, 146, 39, 108],
+  ];
+  for (const [url, x0, y0, x1, y1, kx, ky] of cases) {
+    const im = rgbaFromPng(url);
+    const h = y1 - y0; // 85 or 89
+    assert.ok(h >= 64, `${url}: door only ${h} px tall`);
+    // ~80 in at 1.06 px/in is ~85 px; allow the slightly shorter bench door (66 px ~ 62 in of a residential door, already full-height to its floor).
+    if (!url.includes("bench")) assert.ok(h >= 80, `${url}: ${h} px is shorter than an 80-inch door`);
+    const fromSill = y1 - ky;
+    const inches = fromSill / PX_PER_IN;
+    assert.ok(inches >= 30 && inches <= 42, `${url}: knob ${fromSill} px (~${inches.toFixed(0)} in) off the sill`);
+    assert.ok(isBrass(pixel(im, kx, ky)) || isBrass(pixel(im, kx, ky + 1)), `${url}: no brass knob at ${kx},${ky} (${pixel(im, kx, ky)})`);
+  }
 });

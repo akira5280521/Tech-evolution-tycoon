@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useRoomFrame, layerStyle } from "./roomFrame";
+import { StripLayer, LedLayer } from "./RoomStrip";
 import MineRoom from "./MineRoom";
 import { Lock } from "lucide-react";
 import { PREFS_EVENT, readPrefs } from "@/lib/gamePrefs";
@@ -14,13 +15,8 @@ import {
   PLACEHOLDER_RACK_Z,
 } from "@/lib/rooms";
 import { STORAGE_ROOM, storageLayout, storageSummary } from "@/lib/rooms/storageRoom";
-
-const FLICKER = {
-  green: [1, 0.58, 0.48],
-  amber: [1, 0.58, 0.48],
-  color: [1, 0.46, 0.36],
-  lcd_oled: [1],
-};
+import { ledsFor, ledOn, fanStrip, screenStrip, LED_FRAMES } from "@/lib/rooms/roomAnim";
+import { ROOM_FRAMES, ROOM_FRAME_MS } from "@/lib/roomClock";
 
 function useMonitorPref() {
   const [pref, setPref] = useState(() => (typeof window !== "undefined" ? readPrefs().monitorDisplay : "era"));
@@ -42,27 +38,20 @@ function standsOnFloor(room, slot, variant) {
   return bottom >= 125 && bottom <= 192 && variant.h >= 24;
 }
 
-function FlickerScreen({ screen, kind, frame, reduce, room, screenKey }) {
-  const steps = FLICKER[kind] || FLICKER.color;
-  const brightness = reduce || steps.length <= 1 ? 1 : steps[frame % steps.length];
-  return (
-    <img
-      src={screen.sprite}
-      alt=""
-      data-room-screen={screenKey}
-      className="facility-room-layer pixel-art"
-      style={{ ...layerStyle(screen.x, screen.y, screen.w, screen.h, room), opacity: brightness, zIndex: 35 }}
-      draggable={false}
-    />
-  );
+// A CRT's glass: a soft scan-line roll and a slow phosphor drift, baked into a
+// 24-frame strip (scripts/art/room_anim.py). Nothing flashes: frames differ by
+// at most a few percent of brightness. A flat panel (LCD/OLED) keeps its still.
+function CrtScreen({ screen, kind, frame, reduce, room, screenKey }) {
+  const strip = screenStrip(screen.sprite, kind);
+  const style = { ...layerStyle(screen.x, screen.y, screen.w, screen.h, room), zIndex: 35 };
+  if (!strip) {
+    return <img src={screen.sprite} alt="" data-room-screen={screenKey} className="facility-room-layer pixel-art" style={style} draggable={false} />;
+  }
+  return <StripLayer src={strip} frames={ROOM_FRAMES} frame={frame} reduce={reduce} data-room-screen={screenKey} data-room-crt="" style={style} />;
 }
 
 function LayeredRoom({ room, state }) {
   const pref = useMonitorPref();
-  const anyAnim = (room.slots || []).some((s) => (s.variants || []).some((v) => v.animation));
-  const duration = 70;
-  const frames = 24;
-  const { frame, ref, reduce } = useRoomFrame(anyAnim, duration, frames);
 
   // Worked out on every render. `state` is one object the game changes in
   // place, so a memo keyed on it never refreshed: the base art swapped with
@@ -75,6 +64,20 @@ function LayeredRoom({ room, state }) {
       drawn.push({ slot, variant });
     }
   }
+
+  // What moves on screen right now: the strips (cats, tab601, the PSU and case
+  // fans), the CRT roll and the blinking lights. One clock for the room; it
+  // stops by itself when the room is off-screen, the page is hidden or the
+  // player asked for reduced motion (lib/roomClock.js).
+  const onScreen = drawn.map(({ slot, variant }) => ({
+    slot,
+    variant,
+    strip: variant.strip && variant.animation?.kind === "strip" ? { src: variant.strip, frames: variant.animation.frames || ROOM_FRAMES } : (variant.sprite && fanStrip(variant.sprite) ? { src: fanStrip(variant.sprite), frames: ROOM_FRAMES } : null),
+    leds: variant.sprite ? ledsFor(variant.sprite, `${room.facilityId}:${variant.x},${variant.y}`) : null,
+  }));
+  const anyLeds = onScreen.some((o) => o.leds);
+  const anyAnim = anyLeds || onScreen.some((o) => o.strip || o.variant.screenVariants);
+  const { frame, ref, reduce } = useRoomFrame(anyAnim, ROOM_FRAME_MS, anyLeds ? LED_FRAMES : ROOM_FRAMES);
 
   const base = pickBase(room, state);
   // PLACEHOLDER ART (lib/rooms/placeholderRacks.js): owned computers with no
@@ -102,9 +105,8 @@ function LayeredRoom({ room, state }) {
           draggable={false}
         />
       ))}
-      {drawn.map(({ slot, variant }) => {
+      {onScreen.map(({ slot, variant, strip, leds }) => {
         const z = slot.z || variant.z || 1;
-        const anim = variant.animation;
         const nodes = [];
         if (standsOnFloor(room, slot, variant)) {
           nodes.push(
@@ -119,40 +121,19 @@ function LayeredRoom({ room, state }) {
             />,
           );
         }
-        if (anim?.kind === "strip" && variant.strip) {
-          const fw = variant.w;
-          const fh = variant.h;
-          const n = anim.frames || frames;
-          const show = (reduce ? 0 : frame) % n;
+        if (strip) {
           nodes.push(
-            <div
+            <StripLayer
               key={`${slot.id}-${variant.x}-${variant.y}`}
+              src={strip.src}
+              frames={strip.frames}
+              frame={frame}
+              reduce={reduce}
               data-room-slot={slot.id}
               data-room-unlock={variant.unlockId || undefined}
-              className="facility-room-layer facility-room-strip pixel-art"
-              style={{
-                ...layerStyle(variant.x, variant.y, fw, fh, room),
-                zIndex: z,
-                overflow: "hidden",
-              }}
-            >
-              <img
-                src={variant.strip}
-                alt=""
-                draggable={false}
-                className="pixel-art"
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  top: 0,
-                  height: "100%",
-                  width: `${n * 100}%`,
-                  maxWidth: "none",
-                  transform: `translateX(-${(show * 100) / n}%)`,
-                  imageRendering: "pixelated",
-                }}
-              />
-            </div>,
+              data-room-fan={fanStrip(variant.sprite) ? "" : undefined}
+              style={{ ...layerStyle(variant.x, variant.y, variant.w, variant.h, room), zIndex: z }}
+            />,
           );
         } else if (variant.sprite) {
           nodes.push(
@@ -168,6 +149,20 @@ function LayeredRoom({ room, state }) {
             />,
           );
         }
+        if (leds) {
+          nodes.push(
+            <LedLayer
+              key={`${slot.id}-${variant.x}-${variant.y}-leds`}
+              leds={leds}
+              frame={frame}
+              spriteW={variant.w}
+              spriteH={variant.h}
+              ledOn={ledOn}
+              data-room-leds={slot.id}
+              style={{ ...layerStyle(variant.x, variant.y, variant.w, variant.h, room), zIndex: z }}
+            />,
+          );
+        }
         if (variant.screenVariants) {
           const mode = resolveMonitorMode(pref, variant.eraDefault);
           const screen = variant.screenVariants[mode] || variant.screenVariants[variant.eraDefault] || variant.screenVariants.color;
@@ -175,7 +170,7 @@ function LayeredRoom({ room, state }) {
             const mon = room.monitorDisplay?.monitors?.find((m) => m.unlockId === variant.unlockId);
             const kind = monitorFlickerKind(mon?.phosphorOrPanel, mode);
             nodes.push(
-              <FlickerScreen
+              <CrtScreen
                 key={`${slot.id}-screen`}
                 screen={screen}
                 kind={kind}

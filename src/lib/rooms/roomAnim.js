@@ -1,0 +1,117 @@
+// Room animations (Dec 4, 2026): blinking rack, case and Cray lights, the mine
+// card fans, the case fans and the CRT roll. Timing is lib/roomClock.js (the
+// 24-frame, 70 ms loop of the approved storage reels); everything here is pure
+// so the tests can check it.
+import { LED_SITES } from "./roomLeds.js";
+import { LED_FRAMES, ROOM_FRAMES } from "../roomClock.js";
+
+export { LED_SITES, LED_FRAMES, ROOM_FRAMES };
+export const LED_KINDS = ["S", "L", "D", "H", "P"];
+
+// Run lengths in frames (70 ms each) for each kind of light. Every "on" run is
+// at least 2 frames so nothing flashes frame by frame, and a light is a 1-2
+// pixel dot, far below the size where flashing matters.
+const RUNS = {
+  S: { on: [14, 40], off: [2, 4], dropoutChance: 0.35 }, // steady; at most one short drop-out a loop
+  L: { on: [3, 8], off: [2, 6] },                        // link activity
+  D: { on: [2, 5], off: [3, 11] },                       // drive activity: short bursts, uneven gaps
+  H: { on: [2, 6], off: [5, 22] },                       // case hard-disk light: longer gaps
+  P: { on: [5, 12], off: [4, 11] },                      // Cray panel lights: slow and calm
+};
+
+// FNV-1a, so a seed is the same on every phone.
+export function hashSeed(text) {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function rng(seed) {
+  let s = (seed >>> 0) || 1;
+  return () => {
+    s ^= s << 13; s >>>= 0;
+    s ^= s >>> 17;
+    s ^= s << 5; s >>>= 0;
+    return s / 4294967296;
+  };
+}
+
+const cache = new Map();
+
+// One light's on/off pattern over the LED loop: a Uint8Array of LED_FRAMES.
+export function ledPattern(kind, seed) {
+  const key = `${kind}:${seed}`;
+  if (cache.has(key)) return cache.get(key);
+  const spec = RUNS[kind] || RUNS.L;
+  const rand = rng(hashSeed(key));
+  const span = (r) => r[0] + Math.floor(rand() * (r[1] - r[0] + 1));
+  const out = new Uint8Array(LED_FRAMES);
+  if (kind === "S") {
+    out.fill(1);
+    if (rand() < spec.dropoutChance) {
+      const at = Math.floor(rand() * (LED_FRAMES - spec.off[1]));
+      const len = span(spec.off);
+      for (let i = 0; i < len; i++) out[at + i] = 0;
+    }
+  } else {
+    let on = rand() < 0.5;
+    let i = 0;
+    while (i < LED_FRAMES) {
+      const len = span(on ? spec.on : spec.off);
+      for (let k = 0; k < len && i < LED_FRAMES; k++, i++) out[i] = on ? 1 : 0;
+      on = !on;
+    }
+  }
+  cache.set(key, out);
+  return out;
+}
+
+export function ledOn(kind, seed, frame) {
+  const p = ledPattern(kind, seed);
+  return p[((frame % LED_FRAMES) + LED_FRAMES) % LED_FRAMES] === 1;
+}
+
+// The lights of one placed machine: each light gets its own seed from the
+// sprite, its index and where the machine stands, so two racks of the same kind
+// (and every light on one rack) blink out of step.
+const ledCache = new Map();
+export function ledsFor(spriteUrl, salt = "") {
+  const key = String(spriteUrl || "").replace(/\.png$/, "");
+  const sites = LED_SITES[key];
+  if (!sites) return null;
+  const ck = `${key}|${salt}`;
+  if (!ledCache.has(ck)) {
+    ledCache.set(ck, sites.map(([x, y, w, h, kind, on, off], i) => ({ x, y, w, h, kind, on, off, seed: hashSeed(`${key}#${i}#${salt}`) })));
+  }
+  return ledCache.get(ck);
+}
+
+export function hasLeds(spriteUrl) {
+  return !!LED_SITES[String(spriteUrl || "").replace(/\.png$/, "")];
+}
+
+// Where a screen's rolling-scanline strip lives. The LCD/OLED kind has no strip.
+export function screenStrip(spriteUrl, kind) {
+  if (kind === "lcd_oled") return null;
+  return String(spriteUrl).replace(/\.png$/, "-strip.png");
+}
+
+// Mine card tails with a fan visible from the tail end: open-air cards show
+// their fin gaps, the 6990 its exhaust vents. Closed-tail blower cards do not.
+export const TAIL_FAN_CARDS = ["raster3060", "raster3090", "raster4090", "alder6990"];
+export function tailStrip(cardId) {
+  return TAIL_FAN_CARDS.includes(cardId) ? `/rooms/mine/tail-${cardId}-strip.png` : null;
+}
+
+// Bench case art that has a fan you can see, and its strip.
+export const FAN_STRIPS = {
+  "/rooms/bench/sprites/case-atdesk-open.png": { strip: "/rooms/bench/sprites/case-atdesk-open-strip.png", what: "PSU fan" },
+  "/rooms/bench/sprites/case-mid.png": { strip: "/rooms/bench/sprites/case-mid-strip.png", what: "PSU fan" },
+  "/rooms/bench/sprites/cases/haf932.png": { strip: "/rooms/bench/sprites/cases/haf932-strip.png", what: "230 mm front fan" },
+};
+export function fanStrip(spriteUrl) {
+  return FAN_STRIPS[spriteUrl]?.strip || null;
+}

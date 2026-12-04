@@ -5,6 +5,9 @@
 import { mineLayout } from "@/lib/rooms";
 import { mineRun, liveCounts, readFacilities } from "@/lib/facilities";
 import { useRoomFrame, layerStyle } from "./roomFrame";
+import { StripLayer } from "./RoomStrip";
+import { tailStrip } from "@/lib/rooms/roomAnim";
+import { ROOM_FRAMES, ROOM_FRAME_MS } from "@/lib/roomClock";
 
 const LED_ON = "#62ff8a";
 const LED_DIM = "#1f6a34";
@@ -13,8 +16,12 @@ export default function MineRoom({ state, onRack = null }) {
   const layout = mineLayout(state);
   const counts = liveCounts({ ...state, facilities: readFacilities(state?.facilities) }, "mine");
   const running = mineRun(counts).speed > 0;
-  // Two-frame activity flicker, 450 ms a step; held still with reduced motion.
-  const { frame, ref } = useRoomFrame(running && layout.total > 0, 450, 2);
+  // The room clock (lib/roomClock.js: 24 frames, 70 ms): the fan blades seen
+  // through the tails of open-air cards, and the riser lights (a 420 ms step,
+  // as before). Both stop with reduced motion, a hidden page or when the mine
+  // isn't running.
+  const { frame, ref, reduce } = useRoomFrame(running && layout.total > 0, ROOM_FRAME_MS, ROOM_FRAMES);
+  const ledStep = Math.floor(frame / 6);
   const room = layout;
   return (
     <div
@@ -36,24 +43,42 @@ export default function MineRoom({ state, onRack = null }) {
             style={{ ...layerStyle(f.x, f.y, f.w, f.h, room), zIndex: 2 }}
             draggable={false}
           />
-          {f.cards.map((c, i) => (
-            <img
-              key={`${f.label}-${i}`}
-              src={c.sprite}
-              alt=""
-              data-mine-card={c.cardId}
-              className="facility-room-layer pixel-art"
-              style={{ ...layerStyle(c.x, c.y, c.w, c.h, room), zIndex: 3 }}
-              draggable={false}
-            />
-          ))}
+          {f.cards.map((c, i) => {
+            const strip = tailStrip(c.cardId);
+            const style = { ...layerStyle(c.x, c.y, c.w, c.h, room), zIndex: 3 };
+            if (strip) {
+              return (
+                <StripLayer
+                  key={`${f.label}-${i}`}
+                  src={strip}
+                  frames={ROOM_FRAMES}
+                  frame={frame}
+                  reduce={reduce}
+                  data-mine-card={c.cardId}
+                  data-mine-fan=""
+                  style={style}
+                />
+              );
+            }
+            return (
+              <img
+                key={`${f.label}-${i}`}
+                src={c.sprite}
+                alt=""
+                data-mine-card={c.cardId}
+                className="facility-room-layer pixel-art"
+                style={style}
+                draggable={false}
+              />
+            );
+          })}
           {f.cards.map((c, i) => (
             <div
               key={`${f.label}-led-${i}`}
               aria-hidden="true"
-              data-mine-led={(frame + i) % 2 ? "dim" : "on"}
+              data-mine-led={(ledStep + i) % 2 ? "dim" : "on"}
               className="facility-room-layer"
-              style={{ ...layerStyle(c.x + 5, c.y + c.h, 2, 1, room), zIndex: 4, backgroundColor: running && (frame + i) % 2 === 0 ? LED_ON : LED_DIM }}
+              style={{ ...layerStyle(c.x + 5, c.y + c.h, 2, 1, room), zIndex: 4, backgroundColor: running && (ledStep + i) % 2 === 0 ? LED_ON : LED_DIM }}
             />
           ))}
           {onRack && (

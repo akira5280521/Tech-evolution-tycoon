@@ -1,6 +1,7 @@
 // Shared room animation helpers (the layered rooms and the mine room).
 import { useEffect, useRef, useState } from "react";
 import { isPageHidden } from "@/lib/pageVisibility";
+import { ROOM_FRAMES, ROOM_FRAME_MS, clockActive, startRoomClock } from "@/lib/roomClock";
 
 export function useReducedMotion() {
   const [reduce, setReduce] = useState(() =>
@@ -16,9 +17,9 @@ export function useReducedMotion() {
   return reduce;
 }
 
-// 24-frame, 70 ms loop. Pauses when the page is hidden, the room is off-screen,
-// or the player asked for reduced motion (holds frame 0).
-export function useRoomFrame(animate, durationMs, frames) {
+// 24-frame, 70 ms loop (lib/roomClock.js). Pauses when the page is hidden, the
+// room is off-screen, or the player asked for reduced motion (holds frame 0).
+export function useRoomFrame(animate, durationMs = ROOM_FRAME_MS, frames = ROOM_FRAMES) {
   const reduce = useReducedMotion();
   const ref = useRef(null);
   const [frame, setFrame] = useState(0);
@@ -31,31 +32,20 @@ export function useRoomFrame(animate, durationMs, frames) {
     return () => io.disconnect();
   }, []);
   useEffect(() => {
-    if (!animate || reduce || frames <= 1) {
-      setFrame(0);
+    if (!clockActive({ animate, reduce, onScreen, frames })) {
+      // Off-screen (T5 item 45, battery): no timer at all. Reduced motion, or
+      // nothing to animate: hold frame 0.
+      if (!animate || reduce || frames <= 1) setFrame(0);
       return undefined;
     }
-    // Off-screen: no timer at all (T5 item 45, battery). On screen: wake once
-    // per frame step instead of every display frame, and stop while hidden.
-    if (!onScreen) return undefined;
-    let timer = 0;
-    let current = 0;
-    const step = () => {
-      timer = 0;
-      if (isPageHidden()) return;
-      current = (current + 1) % frames;
-      setFrame(current);
-      timer = setTimeout(step, durationMs);
-    };
-    const onVis = () => {
-      if (!isPageHidden() && !timer) timer = setTimeout(step, durationMs);
-    };
-    timer = setTimeout(step, durationMs);
-    document.addEventListener("visibilitychange", onVis);
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener("visibilitychange", onVis);
-    };
+    const clock = startRoomClock({
+      frames,
+      durationMs,
+      onFrame: setFrame,
+      isHidden: isPageHidden,
+      visibility: typeof document !== "undefined" ? document : null,
+    });
+    return () => clock.stop();
   }, [animate, durationMs, frames, reduce, onScreen]);
   return { frame, ref, reduce };
 }

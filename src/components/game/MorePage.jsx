@@ -188,6 +188,7 @@ const HOW_TO = [
       "The strip at the top shows what you have. If a material runs out, the business that needs it stops paying.",
       "Each material's bins hold so much. FULL shows once they're 99% full, and output past the cap is lost. Tap a material to buy bigger bins; they stay through prestige.",
       "From Integrated Circuits on, tap silicon, copper or germanium to refine it: ten make one of a refined grade (polysilicon, oxygen-free copper, high-purity germanium) after a minute. Some late research needs them.",
+      "If a locked era or a TECH project needs a refined grade such as OF copper, tap the reason to go straight to REFINE.",
       "RIGS parts take materials too: chips and boards wafers, screens and disks glass, power, cooling, cases and cables copper. From 2018 the copper parts take oxygen-free copper, and from 2020 the chip parts polysilicon. The BUY button shows what's missing.",
       "Two lab projects use materials: FAB TEST RUN (400 wafers for an era token, three a day) and CLEAN ROOM (100 polysilicon: TECH research 25% faster for 15 minutes).",
       "Tap a material to sell spare stock for a little cash, or swap it for another material (with a 10% fee). Prices are small, set by the era that makes it, and drift slowly.",

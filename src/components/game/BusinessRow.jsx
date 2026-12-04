@@ -1,3 +1,4 @@
+import { needsRefineLabel, materialName, isRefined } from "@/lib/refineHint";
 import { Fragment, memo, useEffect, useRef, useState } from "react";
 import { fullMoney } from "@/lib/fullNumber";
 import { formatLeft, stageAt } from "@/lib/stages";
@@ -290,7 +291,7 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
                 onClick={() => onNeed(key)}
                 className="min-h-12 border-2 border-[var(--game-danger)] bg-[var(--game-panel)] px-2 font-pixel text-[0.5rem] leading-4 text-[var(--game-danger)] shadow-[2px_2px_0_0_#000]"
               >
-                Needs {key} &gt;
+                {isRefined(key) ? needsRefineLabel(key) : `Needs ${materialName(key)} >`}
               </button>
             ))}
           </div>

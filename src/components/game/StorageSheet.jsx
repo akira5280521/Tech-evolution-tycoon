@@ -17,7 +17,7 @@ function refinedOf(key) {
   return Object.keys(REFINED).find((k) => REFINED[k].from === key) || null;
 }
 
-export default function StorageSheet({ state, materialKey, onUpgrade, onRefine, onSell, onSwap, shown = SUPPLY_KEYS, onClose }) {
+export default function StorageSheet({ state, materialKey, onUpgrade, onRefine, onSell, onSwap, shown = SUPPLY_KEYS, onClose, highlight = false }) {
   const have = state.supply?.[materialKey] || 0;
   const cap = supplyCap(state, materialKey);
   const full = supplyFullShown(state, materialKey);
@@ -56,7 +56,7 @@ export default function StorageSheet({ state, materialKey, onUpgrade, onRefine, 
           {"New output past the cap is lost. Bigger bins keep more for the rows that need it, and stay through prestige."}
         </p>
       </div>
-      {refiningOpen(state) && refinedOf(materialKey) && <RefinePanel state={state} grade={refinedOf(materialKey)} onRefine={onRefine} />}
+      {refiningOpen(state) && refinedOf(materialKey) && <RefinePanel state={state} grade={refinedOf(materialKey)} onRefine={onRefine} highlight={highlight} />}
       <MarketPanel state={state} materialKey={materialKey} shown={shown} onSell={onSell} onSwap={onSwap} />
       </div>
       <div className="hint-sheet-actions mt-2 flex flex-wrap items-center justify-end gap-2">
@@ -84,13 +84,13 @@ export default function StorageSheet({ state, materialKey, onUpgrade, onRefine, 
 
 // The refinery: ten of the raw material make one of the refined grade, a
 // batch at a time.
-function RefinePanel({ state, grade, onRefine }) {
+function RefinePanel({ state, grade, onRefine, highlight = false }) {
   const spec = REFINED[grade];
   const job = state.refineJob;
   const can = refineAmount(state, grade);
   const left = job ? Math.max(0, Math.ceil((job.readyAt - Date.now()) / 1000)) : 0;
   return (
-    <div data-refine={grade} className="mt-2 border-2 border-[var(--game-border)] p-2">
+    <div data-refine={grade} data-refine-highlight={highlight ? "" : undefined} className={`mt-2 border-2 p-2 ${highlight ? "border-[var(--game-accent)] bg-[var(--game-accent-bg)]" : "border-[var(--game-border)]"}`}>
       <p className="break-words font-term text-lg leading-6 text-[var(--game-fg)]">
         Refinery: {REFINE_RATIO} {spec.from} make 1 {spec.name}. Late research needs it.
       </p>

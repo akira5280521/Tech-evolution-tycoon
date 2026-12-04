@@ -17,8 +17,8 @@ The Deskpro 386 keeps `mem: "dip"`: Compaq's boards carried socketed 1 Mbit chip
 the old 256 KB banks on it still load. The A1200 went from 1 to 2 memory places (Chip RAM and the
 trapdoor).
 
-New parts reuse the existing 41256 chip-bank icon until a detail pass draws them. (No art was
-generated.)
+Each part has its own icon (drawn Dec 4, 2026 from the real boards; see
+`docs/hardware/icons-gd51-2026-12-04.md`).
 
 ## Sources
 - Wikipedia, Compaq Deskpro 386: https://en.wikipedia.org/wiki/Compaq_Deskpro_386 (daughtercard with

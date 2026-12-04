@@ -9,7 +9,8 @@
 //    this slot draws it, so a built tower is never missing from the desk.
 //  - k-babyat also stands beside the desk from 100 Home Computers
 //    ("case-babyat"); below that this slot draws it.
-// A whole computer with no case (Power Mac, iMac...) has nothing to show here.
+// Whole computers with a built-in case (Power Mac 6100, iMac) have their own
+// fronts here too; they are drawn when that board is in the bench stock.
 
 // [width, height] of each sprite in room units (the room is 360 x 200).
 export const CASE_FRONTS = {
@@ -48,6 +49,10 @@ export const CASE_FRONTS = {
   "k-xaser": [42, 58],
   "k-xt": [76, 34],
   "k-y60": [44, 56],
+  // Built-in cases on whole-computer boards (not k-* parts). Sprites from
+  // scripts/art/bench_mac_fronts.py.
+  "b-pm6100": [124, 26],
+  "b-imac": [60, 60],
 };
 
 // Where the case stands: centred on the desk where the old AT desktop sits,

@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
 import { PARTS, SERVER_UPGRADE_KINDS, fitPart, partMax } from "../../src/lib/facilities.js";
-import { RESEARCH, researchItem, serverOutput } from "../../src/lib/research.js";
+import { RESEARCH, researchItem, researchPrereqs, serverOutput } from "../../src/lib/research.js";
 import { machineSpec } from "../../src/lib/machineSpecs.js";
 import { RESEARCH_NOTES, itemInfo } from "../../src/lib/itemInfo.js";
 import { partValue } from "../../src/lib/plantValue.js";
@@ -74,7 +74,8 @@ test("the new machines have real specs, a tier and research of their year", () =
 });
 
 test("audit date fixes: the 7600 leads to the Chippewa 1, the PDP-8 to the 11/20, the clip-on heatsink is 1989", () => {
-  assert.equal(researchItem("srv-cray1").prereq, "srv-7600");
+  assert.ok(researchPrereqs(researchItem("srv-cray1")).includes("srv-7600"));
+  assert.ok(researchPrereqs(researchItem("srv-cray1")).includes("cool-freon"));
   assert.equal(researchItem("srv-1120").prereq, "srv-pdp8");
   assert.equal(researchItem("cool-sink").year, 1989);
   assert.equal(researchItem("cool-clip"), null);

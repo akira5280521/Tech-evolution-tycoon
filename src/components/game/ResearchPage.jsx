@@ -6,6 +6,7 @@ import {
   researchItem,
   researchCost,
   researchLock,
+  researchPrereqs,
   researchRows,
   researchSpeed,
   researchUnlocks,
@@ -258,8 +259,8 @@ export default function TechList({ focusId = "" }) {
                 <div className={`min-w-0 flex-1 ${lock ? "opacity-60" : ""}`}>
                   <p className="break-words font-pixel text-[0.55rem] leading-4 text-[var(--game-fg)] [overflow-wrap:anywhere]">{entry.year >= 1000 ? `${monthName(entry.month)} ${entry.year}` : entry.year} · {entry.name}</p>
                   <p data-research-where className="font-pixel text-[0.45rem] leading-4 text-[var(--game-violet,var(--game-muted))]">USED IN: {researchWhereLabel(entry).toUpperCase()}</p>
-                  {!done && entry.prereq && researchItem(entry.prereq) && (
-                    <p data-research-after className="break-words font-term text-base leading-5 text-[var(--game-muted)]">After: {researchItem(entry.prereq).name}{(state.techDone || []).includes(entry.prereq) ? " (done)" : ""}</p>
+                  {!done && researchPrereqs(entry).some((id) => researchItem(id)) && (
+                    <p data-research-after className="break-words font-term text-base leading-5 text-[var(--game-muted)]">After: {researchPrereqs(entry).map((id) => researchItem(id)).filter(Boolean).map((prior) => `${prior.name}${(state.techDone || []).includes(prior.id) ? " (done)" : ""}`).join(", ")}</p>
                   )}
                   <p className="break-words font-term text-base leading-5 text-[var(--game-muted)]">{entry.spec}</p>
                   {opens.length > 0 && (

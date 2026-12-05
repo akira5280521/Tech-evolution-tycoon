@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   QUEUE_SLOTS, advanceResearch, buyQueueSlot, canQueueResearch, queueBlock, queueResearch, queueSlotQuote, queueSlots, queueStarts, queueWait,
-  readTechQueue, researchCost, researchItem, researchSection, researchWhere, researchWhereLabel, serverTier, startResearch, unqueueResearch,
+  readTechQueue, researchCost, researchItem, researchPrereqs, researchSection, researchWhere, researchWhereLabel, serverTier, startResearch, unqueueResearch,
 } from "../../src/lib/research.js";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
 import { cleanLab } from "../../src/lib/empire.js";
@@ -97,7 +97,8 @@ test("server tiers: the Chippewa 1 is a supercomputer after the 7600, the 11/780
   assert.equal(serverTier(researchItem("srv-1120")), "mini");
   assert.equal(serverTier(researchItem("srv-780")), "mini");
   assert.equal(serverTier(researchItem("srv-cray1")), "super");
-  assert.equal(researchItem("srv-cray1").prereq, "srv-7600");
+  assert.ok(researchPrereqs(researchItem("srv-cray1")).includes("srv-7600"));
+  assert.ok(researchPrereqs(researchItem("srv-cray1")).includes("cool-freon"));
   assert.equal(serverTier(researchItem("srv-7600")), "super");
   assert.equal(researchItem("srv-1120").prereq, "srv-pdp8");
   assert.equal(serverTier(researchItem("cpu-386")), null);

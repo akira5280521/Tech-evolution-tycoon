@@ -14,7 +14,7 @@ export const GENERATIONS = {
       card: { title: "CHIPWRIGHT 8080", text: "The Chipwright 8080 arrived in April 1974. It is an 8-bit NMOS chip at 2 MHz in a 40-pin package, and it ran the first widely sold computer kits." } },
     { id: "cpu-8086", need: 50, year: "1978", name: "Chipwright 8086", tagline: "16-bit, 5 to 10 MHz, about 29,000 transistors.",
       card: { title: "CHIPWRIGHT 8086", text: "On 8 June 1978 the Chipwright 8086 made the processor 16-bit. The first parts ran at 5 to 10 MHz and held about 29,000 transistors." } },
-    { id: "cpu-386", need: 100, year: "1985", name: "Chipwright 386", tagline: "A 32-bit chip, first sold at 16 MHz, with about 275,000 transistors.",
+    { id: "cpu-386", need: 100, year: "1985", name: "Chipwright 386", tagline: "A 32-bit chip, 12 MHz at launch, with about 275,000 transistors.",
       card: { title: "CHIPWRIGHT 386", text: "The Chipwright 386, introduced on 17 October 1985, was a 32-bit processor. The first ones ran at 16 MHz and carried about 275,000 transistors." } },
     { id: "cpu-alder64", need: 200, year: "2003", name: "Alder 64", tagline: "Alder Micro Devices' first 64-bit PC chip, at 130 nm. Desktops followed that September.",
       card: { title: "ALDER 64", text: "In April 2003 Alder Micro Devices shipped the first chips to run the 64-bit extension of the PC instruction set, at 130 nm. The desktop version followed in September." } },

@@ -29,11 +29,14 @@ test("the tape drive and other non-starter server parts need their TECH project"
   assert.equal(partOpen(researched, tape), true);
   assert.match(partLock(s, mark1) || "", /Research|Tech/i);
   assert.match(partLock({ ...s, biz: owning(["timber", "laptops"]) }, labfan) || "", /Research|Requires|Tech/i);
-  for (const id of ["mgset", "roomac"]) {
+  const kit = { mgset: "pwr-mgset", roomac: "cool-roomac" };
+  for (const [id, research] of Object.entries(kit)) {
     const part = PARTS.find((p) => p.id === id);
-    assert.equal(part.research, "srv-mark1");
+    assert.equal(part.research, research);
     assert.match(partLock(s, part) || "", /Research .+ in TECH/);
     assert.equal(purchasePart(s, "servers", id).ok, false);
+    assert.equal(purchasePart({ ...s, techDone: ["srv-mark1"] }, "servers", id).ok, false, "Mark 1 alone no longer opens the kit");
+    assert.equal(partLock({ ...s, techDone: [research] }, part), null);
   }
 });
 

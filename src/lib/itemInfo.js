@@ -60,7 +60,7 @@ import {
   upgradesOf,
 } from "./empire.js";
 import { GENERATIONS, GENERATION_BONUS, generationAt, generationIndex, generationPayMult } from "./generations.js";
-import { RESEARCH, RESEARCH_TABS, awayBankCap, awayBankHours, playerYear, researchCost, researchItem, researchLock, researchSpeed, researchUnlocks, serverOutput } from "./research.js";
+import { RESEARCH, RESEARCH_TABS, awayBankCap, awayBankHours, playerYear, researchCost, researchItem, researchLock, researchPrereqs, researchSpeed, researchUnlocks, serverOutput } from "./research.js";
 import { FACILITIES, MEM_NAMES, PARTS, SHARE_CAP, SOCKET_NAMES, diskSize, facilityReport, facilityUnlocked, partPlantOpen, FORM_NAMES, memSize, partCost, partLock, PORT_NAMES } from "./facilities.js";
 import { HUB_LABEL } from "./hub.js";
 
@@ -99,7 +99,7 @@ export const ERA_FACTS = {
   rgb: "RGB battlestations are gaming PCs with lit fans, glass sides and fast graphics cards, everywhere from the mid-2010s.",
   ai: "Tensor Foundry's T1 (2016) is a chip built for neural networks: a 256 by 256 grid of 8-bit multiply-accumulators.",
   quantum: "Quantum computers keep qubits near absolute zero under a gold-plated 'chandelier'; in 2019 a 53-qubit chip ran a test in minutes.",
-  supercomputers: "Supercomputers like the 1982 Chippewa X-MP worked through long rows of numbers at once; one cost about $15 million.",
+  supercomputers: "Supercomputers like the Chippewa X-MP (1982, with four processors from 1984) worked through long rows of numbers at once; a four-processor one cost about $15 million.",
   workstations: "Workstations like the 1985 Sunrise-3 put a fast chip, a large bitmapped screen and a network port on an engineer's desk.",
   laptops: "The 1988 Compass SLT/286 was a whole PC that folded shut, with a battery, at about 14 pounds.",
   multimedia: "Multimedia PCs of the early 1990s added a CD-ROM drive, a sound card and speakers, often sold together as an upgrade kit.",
@@ -371,7 +371,7 @@ function researchInfo(state, id) {
   const title = entry.name.toUpperCase();
   const what = `${entry.year}: ${entry.spec}.`;
   if (entry.soon) return { title, text: `${what} ${SOON_TEXT}` };
-  const following = RESEARCH.find((other) => other.prereq === id && !other.soon);
+  const following = RESEARCH.find((other) => researchPrereqs(other).includes(id) && !other.soon);
   let gen = null;
   let row = null;
   for (const [rowId, list] of Object.entries(GENERATIONS)) {

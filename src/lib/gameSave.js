@@ -32,8 +32,12 @@ export const SAVE_KEY = "pc-tycoon-save-v1";
 // moth / Moore's Law story events. Older saves start with none in progress.
 // v16 puts TECH in date order with release months: older saves fill in the
 // projects now before ones they finished, and a late save still on punch
-// cards gets its first research server.
-export const SAVE_VERSION = 17;
+// cards gets its first research server. v18 gives each of the five server-room
+// cooling and power parts its own TECH project: older saves that already
+// researched the computer those parts used to hide under keep them open.
+// v19 makes each Chippewa machine require its matching cooling project first;
+// a save that already finished the computer is granted that cooling.
+export const SAVE_VERSION = 19;
 const V1_INVESTOR_DIVISOR = 1000;
 // Row order of each older save version.
 const V4_ORDER = ["sand", "copper", "silicon", "wafers", "tubes", "punchcards", "transistors", "ics", "cpu", "homepc", "gpu", "rgb", "quantum"];

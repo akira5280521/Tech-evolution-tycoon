@@ -254,6 +254,17 @@
       "spec": "2003: an 875P board built for overclocking."
     },
     {
+      "id": "b-k8t800",
+      "name": "Viable Chips K8T800 board",
+      "year": 2003,
+      "socket": "s754",
+      "mem": "ddr",
+      "slots": 3,
+      "gpuSlot": "agp-1.5",
+      "pcie": 0,
+      "spec": "2003: Socket 754 for the first 64-bit chips, one channel of DDR-400 and AGP 8x."
+    },
+    {
       "id": "b-nf3",
       "name": "Raster nForce3 Ultra board",
       "year": 2004,
@@ -1108,11 +1119,11 @@
     {
       "id": "d-dm9",
       "name": "Maxtorque DiamondMax Plus 9",
-      "year": 2003,
+      "year": 2002,
       "iface": "ide",
       "gb": 200,
       "bus": null,
-      "spec": "2003: 200 GB on ATA-133, from a maker bought in 2006."
+      "spec": "2002: 200 GB on ATA-133, from a maker bought in 2006."
     },
     {
       "id": "d-raptor",

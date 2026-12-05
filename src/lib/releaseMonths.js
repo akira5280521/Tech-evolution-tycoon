@@ -47,7 +47,7 @@ export const RELEASE_MONTH = {
   "med-sa400": 9, "med-disk2": 7, "drv-st506": 6, "med-360k": 6, "drv-ro352": 6, "drv-st225": 6,
   "med-144": 6, "drv-cp3044": 6, "med-cd2x": 6, "drv-lps540": 6, "med-zip": 6, "med-ez135": 6,
   "drv-caviar": 6, "med-jaz": 6, "drv-16gp": 6, "med-ls120": 6, "med-dvd": 6, "med-cdrw": 6,
-  "add-fasttrak": 6, "drv-fireball": 6, "drv-75gxp": 6, "drv-mpg": 6, "med-cd52": 6, "drv-dm9": 6,
+  "add-fasttrak": 6, "drv-fireball": 6, "drv-75gxp": 6, "drv-mpg": 6, "med-cd52": 6, "drv-dm9": 10,
   "drv-raptor": 6, "med-dvdrw": 6, "med-hddvd": 6, "med-bd": 6, "drv-7k1000": 6, "add-raid5805": 6,
   "drv-spinpoint": 6, "drv-vraptor": 6, "ssd-x25m": 9, "ssd-vertex": 9, "drv-3tb": 10, "ssd-840pro": 9,
   "ssd-850evo": 12, "ssd-950pro": 10, "drv-10tb": 6, "ssd-900p": 10, "ssd-mx500": 6, "ssd-mp600": 7,
@@ -63,7 +63,7 @@ export const RELEASE_MONTH = {
   "pwr-at": 8, "pwr-atx": 7, "pwr-80": 2, "pwr-gold": 6, "pwr-plat": 6, "pwr-titan": 6, "pwr-at230": 6,
   "pwr-atx400": 6, "pwr-sfx": 6, "pwr-sf750": 6, "pwr-atx3": 6, "pwr-sf1000": 6, "pwr-atx31": 6,
   // Network
-  "net-eth": 9, "net-10baset": 9, "net-100": 6, "net-wifi": 6, "net-gige": 6, "net-10g": 6, "net-ibqdr": 6,
+  "net-eth": 9, "net-10baset": 9, "net-100": 6, "net-wifi": 6, "net-pro1000": 6, "net-gige": 6, "net-10g": 6, "net-ibqdr": 6,
   "net-n": 9, "net-ac": 12, "net-ibedr": 6, "net-nvlink": 6, "net-ibhdr": 11, "net-nvswitch": 6,
   "net-ax": 9, "net-be": 1,
   "mod-300": 7, "net-3c501": 9, "mod-1200": 6, "net-tokenring": 10, "mod-2400": 6, "mod-14k": 6,
@@ -78,9 +78,9 @@ export const RELEASE_MONTH = {
   // Boards and add-in cards
   "board-altair": 1, "board-orchard2": 6, "board-trs80": 8, "board-5150": 8, "board-at": 8,
   "board-deskpro": 9, "board-vlb": 8, "board-430lx": 3, "board-nxvl": 3, "board-430fx": 1,
-  "board-440fx": 5, "board-430tx": 2, "board-440lx": 8, "board-mvp3": 6, "board-440bx": 4, "board-be6": 10,
+  "board-440fx": 5, "board-430tx": 2, "board-440lx": 8, "board-mvp3": 6, "board-440bx": 4, "board-be6": 5,
   "board-amd750": 8, "board-kt7": 6, "board-845": 9, "board-kt266a": 9, "board-8rda": 10, "board-875p": 4,
-  "board-ic7": 5, "board-nf3": 6, "board-nf4": 10, "board-915btx": 6, "board-lanparty": 6, "board-945p": 6,
+  "board-ic7": 5, "board-k8t800": 9, "board-nf3": 6, "board-nf4": 10, "board-915btx": 6, "board-lanparty": 6, "board-945p": 6,
   "board-p965": 6, "board-p35": 6, "board-790fx": 11, "board-x48": 3, "board-x58": 11, "board-x58c": 6,
   "board-p55": 9, "board-890fx": 4, "board-p67": 1, "board-h67": 1, "board-z68": 5, "board-990fx": 6,
   "board-z77": 4, "board-z87": 6, "board-h87": 6, "board-z97": 5, "board-z170": 8, "board-z170i": 8,
@@ -104,7 +104,7 @@ export const RELEASE_MONTH = {
   "case-defines": 6, "case-570x": 6, "case-meshifyc": 6, "case-mesh": 6, "case-o11": 6, "case-o11xl": 6,
   "case-nr200": 6, "case-lancool": 6, "case-north": 6, "case-y60": 6, "case-o11v": 6, "case-northxl": 6,
   // 0.0.31: the 1950s-70s machine room and the first home-computer cases
-  "pwr-ups": 6, "pwr-switch": 6, "cool-crac": 6, "case-s100": 1, "case-plastic": 6, "net-imp": 10,
+  "pwr-mgset": 2, "pwr-ups": 6, "pwr-switch": 6, "cool-roomac": 2, "cool-crac": 6, "cool-freon": 3, "cool-fluorinert": 5, "cool-chiller": 2, "case-s100": 1, "case-plastic": 6, "net-imp": 10,
   // Added from the 2026 hardware audit (Home PC parts).
   "board-altair680": 11, "board-orchard1": 7, "board-pet": 10, "board-ti994": 10, "board-atari800": 11, "board-trs80m3": 7,
   "board-vic20": 9, "board-c64": 8, "board-orchard2e": 1, "board-5160": 3, "board-deskpro86": 6, "board-mac128": 1,
@@ -123,7 +123,7 @@ export const RELEASE_MONTH = {
   "mem-core": 8, "mem-2361": 4, "cpu-zeon400": 6, "cpu-zeon5570": 3, "acc-ap120b": 6, "acc-fps164": 6, "acc-csx600": 6,
   "mem-rdimm": 6, "mem-fbdimm": 6, "net-3705": 3, "card-c870": 6, "card-m2050": 5, "card-k20x": 11, "store-3480": 3, "store-3390": 11, "store-lto1": 9, "cool-rdhx": 4,
   // Added from the second hardware audit (P1).
-  "srv-pdp10": 6, "srv-nonstop": 6, "srv-microvax": 5, "srv-cm2": 4, "srv-as400": 6, "srv-beowulf": 6, "srv-ascired": 12, "srv-deepblue": 5, "srv-dl380": 6, "srv-corkboard": 6, "srv-z900": 10, "srv-rlx": 5, "srv-earthsim": 3, "srv-bgl": 11, "srv-t2000": 12, "srv-pe2950": 6, "srv-roadrunner": 6, "srv-r710": 3, "srv-k": 6, "srv-xk7": 10, "srv-fugaku": 6, "cpu-power4": 10, "cpu-zeon5160": 6, "cpu-zeone5": 3, "cpu-epic7742": 8, "mem-ddr3r": 6, "acc-cs1": 11, "card-mi250x": 11, "card-mi300x": 12, "card-gb200": 3, "store-nearline": 6, "store-7200": 6, "store-nas": 6, "store-15k": 2, "store-iodrive": 3, "store-he6": 11, "net-ags": 6, "net-switch": 10, "pwr-genset": 6, "pwr-smartups": 6, "cool-hotaisle": 6, "cool-freeair": 4, "cool-dlc": 6,
+  "srv-pdp10": 6, "srv-nonstop": 6, "srv-microvax": 5, "srv-cm2": 4, "srv-as400": 6, "srv-beowulf": 6, "srv-ascired": 12, "srv-deepblue": 5, "srv-dl380": 1, "srv-corkboard": 6, "srv-z900": 10, "srv-rlx": 5, "srv-earthsim": 3, "srv-bgl": 11, "srv-t2000": 12, "srv-pe2950": 6, "srv-roadrunner": 6, "srv-r710": 3, "srv-k": 6, "srv-xk7": 10, "srv-fugaku": 6, "cpu-power4": 10, "cpu-zeon5160": 6, "cpu-zeone5": 3, "cpu-epic7742": 8, "mem-ddr3r": 6, "acc-cs1": 11, "card-mi250x": 11, "card-mi300x": 12, "card-gb200": 3, "store-nearline": 6, "store-7200": 6, "store-nas": 6, "store-15k": 2, "store-iodrive": 3, "store-he6": 11, "net-ags": 6, "net-switch": 10, "pwr-genset": 6, "pwr-smartups": 6, "cool-hotaisle": 6, "cool-freeair": 4, "cool-dlc": 6,
   "board-imsai": 12, "board-orchard2p": 6, "board-coco": 8, "board-zx80": 1, "board-zx81": 3, "board-ti994a": 6, "board-bbcb": 12, "board-osborne": 4, "board-pc9801": 10, "board-zxspectrum": 4, "board-800xl": 6, "board-lisa": 1, "board-portable": 3, "board-tandy1000": 11, "board-pcjr": 3, "board-cpc464": 4, "board-c128": 1, "board-turbopc": 6, "board-iigs": 9, "board-macplus": 1, "board-1040st": 6, "board-pc1512": 9, "board-neat": 6, "board-a500": 4, "board-mac2": 3, "board-ps2m50": 4, "board-a310": 6, "board-4dx2": 6, "board-420tx": 11, "board-a1200": 10, "board-pm6100": 3, "board-imac": 8, "board-bp6": 6, "board-850": 8, "cpu-6809": 6, "cpu-68020": 6, "cpu-65c816": 6, "cpu-8502": 1, "cpu-arm2": 6, "cpu-68030": 6, "cpu-68040": 1, "cpu-486dx2": 3, "cpu-ppc601": 10, "cpu-am5x86": 11, "cpu-ppc750": 11, "cpu-p3-1000": 3, "vid-millennium": 6, "vid-ti4600": 2, "vid-4870": 6, "snd-sc55": 6, "drv-st412": 6, "drv-hardcard": 6, "drv-7200-10": 6, "med-810": 6, "med-1541": 6, "med-12mb": 8, "med-usbkey": 6, "mod-vicmodem": 6, "mod-hst": 6, "mon-1084s": 6, "cool-vapochill": 6,
 };
 

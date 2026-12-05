@@ -2,7 +2,7 @@
 // one project at a time (#59), the first research server (#58).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { RESEARCH, MONTH_MS, canStartResearch, inGameMonth, noteCompanyYear, playerYear, researchCost, researchItem, researchLock, researchRows, rescuePunchCardSave, startResearch } from "../../src/lib/research.js";
+import { RESEARCH, MONTH_MS, canStartResearch, inGameMonth, noteCompanyYear, playerYear, researchCost, researchItem, researchLock, researchPrereqs, researchRows, rescuePunchCardSave, startResearch } from "../../src/lib/research.js";
 import { RELEASE_MONTH } from "../../src/lib/releaseMonths.js";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
 import { techRevealed } from "../../src/lib/techFog.js";
@@ -20,14 +20,21 @@ test("every project has a real release month", () => {
 
 test("every prerequisite exists, came out no later, and no chain loops", () => {
   for (const e of RESEARCH) {
-    if (!e.prereq) continue;
-    const p = byId[e.prereq];
-    assert.ok(p, `${e.id} needs missing ${e.prereq}`);
-    assert.ok(key(p) <= key(e), `${e.id} (${e.year}-${e.month}) needs later ${p.id} (${p.year}-${p.month})`);
+    for (const pid of researchPrereqs(e)) {
+      const p = byId[pid];
+      assert.ok(p, `${e.id} needs missing ${pid}`);
+      assert.ok(key(p) <= key(e), `${e.id} (${e.year}-${e.month}) needs later ${p.id} (${p.year}-${p.month})`);
+    }
     const seen = new Set();
-    for (let x = e; x?.prereq; x = byId[x.prereq]) {
-      assert.ok(!seen.has(x.id), `loop at ${e.id}`);
+    const stack = [e];
+    while (stack.length) {
+      const x = stack.pop();
+      if (!x || seen.has(x.id)) continue;
       seen.add(x.id);
+      for (const pid of researchPrereqs(x)) {
+        assert.ok(pid !== e.id, `loop at ${e.id}`);
+        stack.push(byId[pid]);
+      }
     }
   }
 });
@@ -46,7 +53,9 @@ test("the 1970s company sees power, cooling, case and network projects it can st
     const open = researchRows(tab).filter((e) => techRevealed(s, e) && e.year <= 1977);
     assert.ok(open.length > 0, `${tab} has a 1970s project`);
   }
-  assert.equal(researchLock(s, researchItem("pwr-ups")), null);
+  assert.equal(researchLock(s, researchItem("pwr-mgset")), null);
+  assert.equal(researchLock(s, researchItem("cool-roomac")), null);
+  assert.match(researchLock(s, researchItem("pwr-ups")), /Motor-generator/);
   assert.equal(researchLock(s, researchItem("case-s100")), null);
   assert.match(researchLock(s, researchItem("board-altair")), /S-100 cabinet/);
 });
@@ -77,10 +86,14 @@ test("only one project at a time", () => {
 
 test("the first research server is cheap, and a late save stuck on punch cards gets one", () => {
   assert.ok(researchCost(researchItem("srv-mark1")) <= 2);
+  assert.ok(researchCost(researchItem("pwr-mgset")) <= 2);
+  assert.ok(researchCost(researchItem("cool-roomac")) <= 2);
   const s = at("minis");
   s.facilities = { servers: { tab601: 6 } };
   assert.ok(rescuePunchCardSave(s));
   assert.ok(s.techDone.includes("srv-mark1"));
+  assert.ok(s.techDone.includes("pwr-mgset"));
+  assert.ok(s.techDone.includes("cool-roomac"));
   assert.equal(s.facilities.servers.mark1, 1);
   assert.equal(s.facilities.servers.mgset, 1);
   assert.equal(s.facilities.servers.roomac, 1);

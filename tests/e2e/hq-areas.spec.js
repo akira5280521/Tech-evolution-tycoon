@@ -68,7 +68,8 @@ test("How to Play locks later facility guides until their era", async ({ page })
   await expect(page.locator("[data-howto='howto-starter']")).toBeVisible();
   await expect(page.locator("[data-howto='howto-museum']")).toBeVisible();
   await expect(page.locator("[data-howto='howto-bench']")).toHaveAttribute("data-howto-locked", "");
-  await expect(page.locator("[data-howto='howto-bench']")).toContainText("COMING SOON");
+  await expect(page.locator("[data-howto='howto-bench']")).toContainText("LOCKED · Unlocks with Home Computers");
+  await expect(page.locator("[data-howto='howto-bench']")).not.toContainText("COMING SOON");
   expectClean(seen);
 });
 

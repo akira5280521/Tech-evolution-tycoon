@@ -63,12 +63,20 @@ function item(row) {
   return row;
 }
 
+// A project may name one prerequisite or a list (a Chippewa machine needs
+// both the previous computer and its matching cooling).
+export function researchPrereqs(entry) {
+  const raw = entry?.prereq;
+  if (!raw) return [];
+  return (Array.isArray(raw) ? raw : [raw]).filter((id) => typeof id === "string" && id);
+}
+
 export const RESEARCH = [
   item({ id: "cpu-4bit", tab: "cpu", year: 1971, name: "Chipwright 4004", spec: "4-bit, 740 kHz, about 2,300 transistors", rd: 8, durationMs: 20_000, prereq: null }),
   item({ id: "cpu-8080", tab: "cpu", year: 1974, name: "Chipwright 8080", spec: "8-bit, 2 MHz, 40-pin package", rd: 12, durationMs: 30_000, prereq: "cpu-4bit" }),
   item({ id: "cpu-8086", tab: "cpu", year: 1978, name: "Chipwright 8086", spec: "16-bit, 5–10 MHz, about 29,000 transistors", rd: 16, durationMs: 40_000, prereq: "cpu-8080" }),
   item({ id: "cpu-286", tab: "cpu", year: 1982, name: "Chipwright 286", spec: "16-bit, 6–12 MHz, 24-bit addresses", rd: 20, durationMs: 50_000, prereq: "cpu-8086" }),
-  item({ id: "cpu-386", tab: "cpu", year: 1985, name: "Chipwright 386", spec: "32-bit, first sold at 16 MHz, about 275,000 transistors", rd: 24, durationMs: 60_000, prereq: "cpu-286" }),
+  item({ id: "cpu-386", tab: "cpu", year: 1985, name: "Chipwright 386", spec: "32-bit, 12 MHz at launch, about 275,000 transistors", rd: 24, durationMs: 60_000, prereq: "cpu-286" }),
   item({ id: "cpu-486", tab: "cpu", year: 1989, name: "Chipwright 486", spec: "25–50 MHz, cache and floating point on the chip", rd: 28, durationMs: 70_000, prereq: "cpu-386" }),
   item({ id: "cpu-pentium", tab: "cpu", year: 1993, name: "Chipwright 586", spec: "Superscalar, 60 MHz at launch, about 3.1 million transistors", rd: 32, durationMs: 80_000, prereq: "cpu-486" }),
   item({ id: "cpu-alder64", tab: "cpu", year: 2003, name: "Alder 64", spec: "64-bit PC chip, 130 nm", rd: 40, durationMs: 90_000, prereq: "cpu-pentium" }),
@@ -84,6 +92,11 @@ export const RESEARCH = [
   item({ id: "gpu-2080", tab: "gpu", year: 2018, name: "Raster 2080", spec: "First consumer card with ray-tracing cores", rd: 56, durationMs: 100_000, prereq: "gpu-100" }),
 
   // Cards for the mine and cluster. Each opens its part on the Facilities page.
+  // The Artix 5870 (vid-5870) and Alder 7970 (vid-7970) are the bench cards'
+  // rows; they open the mine's cards too.
+  item({ id: "mine-opencl", tab: "gpu", year: 2010, name: "GPU miner", spec: "An OpenCL program that mints coins on a graphics card and opens the Bitbark mine", rd: 12, durationMs: 50_000, prereq: "vid-5870" }),
+  item({ id: "vid-5970", tab: "gpu", year: 2009, name: "Artix 5970", spec: "Two Cypress chips on one card, 2 GB GDDR5, 294 W, 4.64 TFLOPS FP32", rd: 18, durationMs: 60_000, prereq: "vid-5870" }),
+  item({ id: "vid-6990", tab: "gpu", year: 2011, name: "Alder 6990", spec: "Two Cayman chips on one card, 4 GB GDDR5, 375 W, 5.10 TFLOPS FP32", rd: 20, durationMs: 60_000, prereq: "vid-5970" }),
   item({ id: "card-1080", tab: "gpu", year: 2016, name: "Raster 1080", spec: "8 GB GDDR5X, 180 W, 8.9 TFLOPS FP32", rd: 16, durationMs: 60_000, prereq: null }),
   item({ id: "card-p100", tab: "gpu", year: 2016, name: "Raster P100", spec: "16 GB HBM2, the first data-center card with stacked memory", rd: 48, durationMs: 70_000, prereq: "card-1080" }),
   item({ id: "card-v100", tab: "gpu", year: 2017, name: "Raster V100", spec: "16 GB HBM2 and the first tensor cores", rd: 56, durationMs: 80_000, prereq: "card-p100" }),
@@ -93,6 +106,13 @@ export const RESEARCH = [
   item({ id: "card-4090", tab: "gpu", year: 2022, name: "Raster 4090", spec: "24 GB GDDR6X, 450 W, 82.6 TFLOPS FP32", rd: 64, durationMs: 90_000, prereq: "card-3090" }),
   item({ id: "card-h100", tab: "gpu", year: 2022, name: "Raster H100", spec: "80 GB HBM3, 700 W", rd: 72, durationMs: 100_000, prereq: "card-a100" }),
   item({ id: "card-b200", tab: "gpu", year: 2024, name: "Raster B200", spec: "192 GB HBM3e, two dies on one package", rd: 80, durationMs: 110_000, prereq: "card-h100" }),
+
+  // Mining frames: each adds card slots to the Bitbark mine (the crates that
+  // come with it hold 4). The 4U server is a side step, not a bigger frame.
+  item({ id: "rack-4u8", tab: "cases", year: 2013, name: "Gridbay SYS-4027GR-TR", spec: "A 4U server for eight double-width cards: 8 mine slots", rd: 20, durationMs: 50_000, prereq: "mine-opencl" }),
+  item({ id: "rack-t6", tab: "cases", year: 2014, name: "6-card T-slot frame", spec: "An open aluminium frame for six cards on risers: 6 mine slots", rd: 24, durationMs: 55_000, prereq: "mine-opencl" }),
+  item({ id: "rack-t8", tab: "cases", year: 2018, name: "Rosewon't R2030002-0118", spec: "An open-air steel frame for eight cards and two supplies: 8 mine slots", rd: 32, durationMs: 65_000, prereq: "rack-t6" }),
+  item({ id: "rack-t12", tab: "cases", year: 2018, name: "Alphawarm Mining Rig 12", spec: "An open steel frame for twelve cards on two trays: 12 mine slots", rd: 40, durationMs: 75_000, prereq: "rack-t8" }),
 
   item({ id: "mem-dram", tab: "memory", year: 1970, name: "1K DRAM", spec: "1 kilobit dynamic RAM, the chip that replaced cores", rd: 8, durationMs: 20_000, prereq: null }),
   item({ id: "mem-simm", tab: "memory", year: 1988, name: "30-pin SIMM", spec: "8-bit module, typically 1–4 MB", rd: 16, durationMs: 40_000, prereq: "mem-dram" }),
@@ -121,7 +141,11 @@ export const RESEARCH = [
   item({ id: "store-ssd2t", tab: "storage", year: 2015, name: "2 TB SSD", spec: "2 TB of NAND flash on SATA", rd: 36, durationMs: 65_000, prereq: "store-ssd" }),
   item({ id: "store-nvme", tab: "storage", year: 2013, name: "NVMe", spec: "Flash on PCI Express, not a SATA bridge", rd: 40, durationMs: 70_000, prereq: "store-ssd" }),
 
-  item({ id: "cool-crac", tab: "cooling", year: 1970, name: "Computer-room air unit", spec: "A floor-standing air conditioner built for machine rooms, cooling several computers", rd: 5, durationMs: 25_000, prereq: null }),
+  item({ id: "cool-roomac", tab: "cooling", year: 1951, name: "Room air conditioner", spec: "A recirculating air system with an external cooling unit, enough for one machine-room computer", rd: 3, fixedCost: 2, durationMs: 25_000, prereq: null }),
+  item({ id: "cool-crac", tab: "cooling", year: 1970, name: "Computer-room air unit", spec: "A floor-standing air conditioner built for machine rooms, cooling several computers", rd: 5, durationMs: 25_000, prereq: "cool-roomac" }),
+  item({ id: "cool-freon", tab: "cooling", year: 1976, name: "Freon cooling unit", spec: "Liquid Freon through steel pipes in the frame, chilled below the machine", rd: 8, durationMs: 40_000, prereq: "cool-crac" }),
+  item({ id: "cool-fluorinert", tab: "cooling", year: 1985, name: "Fluorinert exchanger", spec: "Pumps the inert liquid through the boards and chills it outside the box", rd: 12, durationMs: 45_000, prereq: "cool-freon" }),
+  item({ id: "cool-chiller", tab: "cooling", year: 1988, name: "Chilled-water loop", spec: "Chilled water from the building plant, piped to the cabinets", rd: 14, durationMs: 50_000, prereq: "cool-fluorinert" }),
   item({ id: "cool-sink", tab: "cooling", year: 1989, name: "Clip-on heatsink", spec: "An aluminium block clipped to a 386 or 486 chip, no fan", rd: 8, durationMs: 20_000, prereq: null }),
   item({ id: "cool-labfan", tab: "cooling", year: 1989, name: "Rack fan", spec: "A 120 mm fan for a server rack, about 300 W of airflow.", rd: 10, durationMs: 25_000, prereq: "cool-sink" }),
   item({ id: "cool-fan", tab: "cooling", year: 1994, name: "Case fan", spec: "80 mm fan, a few watts of airflow", rd: 12, durationMs: 30_000, prereq: "cool-sink" }),
@@ -129,7 +153,8 @@ export const RESEARCH = [
   item({ id: "cool-liquid", tab: "cooling", year: 2008, name: "360 mm loop", spec: "External radiator, about 700 W of heat", rd: 28, durationMs: 60_000, prereq: "cool-pipe" }),
   item({ id: "cool-immersion", tab: "cooling", year: 2022, name: "Immersion bath", spec: "The rack sits in a dielectric bath", rd: 64, durationMs: 100_000, prereq: "cool-liquid" }),
 
-  item({ id: "pwr-ups", tab: "power", year: 1967, name: "Battery UPS", spec: "Rectifier, batteries and inverter: the machine room rides through a power cut", rd: 4, durationMs: 25_000, prereq: null }),
+  item({ id: "pwr-mgset", tab: "power", year: 1951, name: "Motor-generator set", spec: "A motor turning a generator: steady power for one machine-room computer", rd: 3, fixedCost: 2, durationMs: 25_000, prereq: null }),
+  item({ id: "pwr-ups", tab: "power", year: 1967, name: "Battery UPS", spec: "Rectifier, batteries and inverter: the machine room rides through a power cut", rd: 4, durationMs: 25_000, prereq: "pwr-mgset" }),
   item({ id: "pwr-switch", tab: "power", year: 1977, name: "Switch-mode supply", spec: "A small switching supply that runs cool, as in the first home computers", rd: 5, durationMs: 25_000, prereq: "pwr-ups" }),
   // The supplies that came inside the first home computers: shown on the
   // bench as INCLUDED WITH THIS BOARD.
@@ -167,10 +192,10 @@ export const RESEARCH = [
   item({ id: "srv-360", tab: "servers", year: 1965, name: "Inland 360/50", spec: "One family of compatible machines, from small to large", rd: 5, durationMs: 30_000, prereq: "srv-7090" }),
   item({ id: "srv-1120", tab: "servers", year: 1970, name: "Maynard 11/20", spec: "A 16-bit minicomputer that fits in one cabinet", rd: 6, durationMs: 35_000, prereq: "srv-pdp8" }),
   item({ id: "srv-780", tab: "servers", year: 1977, name: "Maynard 11/780", spec: "32-bit, the yardstick for '1 MIPS'", rd: 8, durationMs: 40_000, prereq: "srv-1120" }),
-  item({ id: "srv-cray1", tab: "servers", year: 1976, name: "Chippewa 1", spec: "A Freon-cooled supercomputer, 160 MFLOPS", rd: 10, durationMs: 45_000, prereq: "srv-7600" }),
-  item({ id: "srv-xmp", tab: "servers", year: 1982, name: "Chippewa X-MP/48", spec: "Up to four processors sharing one memory", rd: 12, durationMs: 50_000, prereq: "srv-cray1" }),
-  item({ id: "srv-cray2", tab: "servers", year: 1985, name: "Chippewa 2", spec: "1.9 GFLOPS, boards bathed in Fluorinert", rd: 14, durationMs: 55_000, prereq: "srv-xmp" }),
-  item({ id: "srv-ymp", tab: "servers", year: 1988, name: "Chippewa Y-MP", spec: "Eight processors, liquid-cooled", rd: 16, durationMs: 60_000, prereq: "srv-cray2" }),
+  item({ id: "srv-cray1", tab: "servers", year: 1976, name: "Chippewa 1", spec: "A Freon-cooled supercomputer, 160 MFLOPS", rd: 10, durationMs: 45_000, prereq: ["srv-7600", "cool-freon"] }),
+  item({ id: "srv-xmp", tab: "servers", year: 1984, name: "Chippewa X-MP/48", spec: "Up to four processors sharing one memory", rd: 12, durationMs: 50_000, prereq: "srv-cray1" }),
+  item({ id: "srv-cray2", tab: "servers", year: 1985, name: "Chippewa 2", spec: "1.9 GFLOPS, boards bathed in Fluorinert", rd: 14, durationMs: 55_000, prereq: ["srv-xmp", "cool-fluorinert"] }),
+  item({ id: "srv-ymp", tab: "servers", year: 1988, name: "Chippewa Y-MP", spec: "Eight processors, liquid-cooled", rd: 16, durationMs: 60_000, prereq: ["srv-cray2", "cool-chiller"] }),
   item({ id: "srv-c90", tab: "servers", year: 1991, name: "Chippewa C90", spec: "Sixteen processors, 16 GFLOPS", rd: 18, durationMs: 65_000, prereq: "srv-ymp" }),
   item({ id: "srv-t3d", tab: "servers", year: 1993, name: "Chippewa T3D", spec: "Thousands of small processors in one machine", rd: 20, durationMs: 70_000, prereq: "srv-c90" }),
   item({ id: "srv-t90", tab: "servers", year: 1995, name: "Chippewa T90", spec: "32 vector processors, 58 GFLOPS", rd: 22, durationMs: 75_000, prereq: "srv-t3d" }),
@@ -242,7 +267,7 @@ export const RESEARCH = [
   item({ id: "srv-beowulf", tab: "servers", year: 1994, name: "Beowulf cluster", spec: "Sixteen ordinary PCs on Ethernet working as one", rd: 20, durationMs: 55_000, prereq: "srv-tower" }),
   item({ id: "srv-ascired", tab: "servers", year: 1996, name: "Chipwright ASCI Red", spec: "9,152 586 Pro chips, the first teraflop", rd: 24, durationMs: 80_000, prereq: "srv-cm5" }),
   item({ id: "srv-deepblue", tab: "servers", year: 1997, name: "Inland Deep Blue", spec: "The chess machine that beat the world champion", rd: 24, durationMs: 80_000, prereq: "srv-as400" }),
-  item({ id: "srv-dl380", tab: "servers", year: 1998, name: "Compass ProLiant DL380", spec: "Two P-III chips in 2U, the best-selling server line", rd: 24, durationMs: 60_000, prereq: "srv-systempro" }),
+  item({ id: "srv-dl380", tab: "servers", year: 2000, name: "Compass ProLiant DL380", spec: "Two P-III chips in 2U, the best-selling server line", rd: 24, durationMs: 60_000, prereq: "srv-systempro" }),
   item({ id: "srv-corkboard", tab: "servers", year: 1999, name: "Tensor Foundry corkboard tray", spec: "Bare PC boards on cork trays, cheap and many", rd: 24, durationMs: 60_000, prereq: "srv-beowulf" }),
   item({ id: "srv-z900", tab: "servers", year: 2000, name: "Inland z900", spec: "The first 64-bit z/Architecture mainframe", rd: 26, durationMs: 85_000, prereq: "srv-3090" }),
   item({ id: "srv-rlx", tab: "servers", year: 2001, name: "Chillax Technologies ServerBlade 324", spec: "24 low-power blades in 3U, the first blade server", rd: 26, durationMs: 65_000, prereq: "srv-2u" }),
@@ -276,6 +301,7 @@ export const RESEARCH = [
   item({ id: "pwr-smartups", tab: "power", year: 1990, name: "Upsy Daisy Smart-UPS 1400", spec: "Battery backup on a rack shelf", rd: 10, durationMs: 35_000, prereq: "pwr-ups" }),
   item({ id: "cool-hotaisle", tab: "cooling", year: 2004, name: "Hot-aisle containment", spec: "Doors and a roof over the hot aisle", rd: 22, durationMs: 50_000, prereq: "cool-crac" }),
   item({ id: "cool-freeair", tab: "cooling", year: 2011, name: "Free-air evaporative cooling", spec: "Outside air and a fine mist instead of chillers", rd: 30, durationMs: 60_000, prereq: "cool-hotaisle" }),
+  item({ id: "cool-cdu", tab: "cooling", year: 2015, name: "Coolant distribution unit", spec: "A liquid-to-liquid heat exchanger rated for 650 kW, five chilled-water loops in one cabinet", rd: 36, durationMs: 70_000, prereq: "cool-chiller" }),
   item({ id: "cool-dlc", tab: "cooling", year: 2018, name: "Direct liquid cooling", spec: "Cold plates on every chip, fed from the end of the row", rd: 40, durationMs: 75_000, prereq: "cool-liquid" }),
 ];
 
@@ -285,6 +311,11 @@ function dateKey(id, year) {
 }
 // The first part of a kind builds on a project from the main table.
 const CHAIN_START = { "board-altair": "case-s100", "case-atdesk": "case-plastic", "mod-300": "net-imp", "net-3c501": "net-eth", "drv-st506": "store-3380", "mem-4116": "mem-dram", "vid-cga": "cpu-8088", "vid-mda": "cpu-8088", "mon-5151": "cpu-8088", "snd-covox": "cpu-286", "pwr-at230": "pwr-at" };
+
+// Kinds whose research chains by maker line (see below).
+const MAKER_LINES = ["board", "stick", "video", "accel", "sound", "addin"];
+// A maker's first part of a kind builds on the part it copied.
+const CLONE_START = { "board-imsai": "board-altair", "board-portable": "board-5150", "board-deskpro86": "board-5150", "board-turbopc": "board-5150", "vid-herc": "vid-mda", "vid-colorplus": "vid-cga" };
 
 // Bench parts that need a project of their own get one: CPUs on the CPU tab
 // (each after the last chip of its maker), boards on BOARDS, sticks on MEMORY.
@@ -303,14 +334,29 @@ const CHAIN_START = { "board-altair": "case-s100", "case-atdesk": "case-plastic"
       const earlier = RESEARCH.filter((e) => e.tab === "cpu" && dateKey(e.id, e.year) <= at && brand(e.name) === brand(part.name));
       prereq = earlier.sort((a, b) => dateKey(b.id, b.year) - dateKey(a.id, a.year))[0]?.id || null;
     } else {
-      // Every other part follows the last earlier part of its kind, so a
-      // 5.25-inch drive comes after the 8-inch one, never before it.
+      // Boards, memory and cards follow the last earlier part of their OWN
+      // maker line (an Inland board after the Inland board before it, never
+      // after a rival's), so the Inland CGA card follows no other maker's card
+      // and the Altair 680 isn't the step before the IMSANE 8080. A line's
+      // first part follows the part it copied (CLONE_START: the IMSANE 8080 is
+      // an Altair 8800 clone), or the project it builds on (CHAIN_START), and
+      // memory otherwise follows the last earlier memory of its own kind of
+      // slot. Technology lines (drives, supplies, cases...) still follow the
+      // last earlier part of their kind, so a 5.25-inch drive comes after the
+      // 8-inch one, never before it.
       // Same-month parts go in name order so the chain never loops.
       const order = (q) => [dateKey(q.research, q.year), q.research];
       const before = (a, b) => order(a)[0] - order(b)[0] || (order(a)[1] < order(b)[1] ? -1 : order(a)[1] > order(b)[1] ? 1 : 0);
+      const maker = (q) => (/^[A-Za-z]/.test(q.name) ? brand(q.name) : null);
       const earlier = PARTS.filter((q) => q.kind === part.kind && q.fits.includes("bench") && q.research && q.research !== part.research && before(q, part) < 0)
         .sort((a, b) => before(b, a));
-      prereq = earlier[0]?.research || CHAIN_START[part.research] || null;
+      if (MAKER_LINES.includes(part.kind)) {
+        const sameMaker = maker(part) ? earlier.find((q) => maker(q) === maker(part)) : null;
+        const sameSlot = part.kind === "stick" ? earlier.find((q) => q.mem === part.mem) : null;
+        prereq = sameMaker?.research || CLONE_START[part.research] || CHAIN_START[part.research] || sameSlot?.research || null;
+      } else {
+        prereq = earlier[0]?.research || CHAIN_START[part.research] || null;
+      }
     }
     RESEARCH.push(item({
       id: part.research,
@@ -360,6 +406,31 @@ export function readTechDone(raw) {
     if (typeof id === "string" && byId[id] && !out.includes(id)) out.push(id);
   }
   return out.slice(0, RESEARCH.length);
+}
+
+// Server-room cooling and power that used to unlock with a computer project
+// (Mark 1, Chippewa 1, Chippewa 2, Y-MP). Used once when loading a save from
+// before these rows had projects of their own, so those parts stay buyable.
+const KIT_FROM_SERVER = {
+  "srv-mark1": ["pwr-mgset", "cool-roomac"],
+  "srv-cray1": ["cool-freon"],
+  "srv-cray2": ["cool-fluorinert"],
+  "srv-ymp": ["cool-chiller"],
+};
+export function inheritKitResearch(state) {
+  const done = new Set(readTechDone(state?.techDone));
+  let added = false;
+  for (const [from, ids] of Object.entries(KIT_FROM_SERVER)) {
+    if (!done.has(from)) continue;
+    for (const id of ids) {
+      if (byId[id] && !done.has(id)) {
+        done.add(id);
+        added = true;
+      }
+    }
+  }
+  if (added) state.techDone = [...done];
+  return added;
 }
 
 // Saves from before the merge kept server output in its own field. It's
@@ -451,8 +522,9 @@ export function researchLock(state, entry, now = Date.now()) {
   const year = playerYear(state);
   if (year < entry.year) return `Requires ${entry.year}`;
   if (year === entry.year && (entry.month || 1) > 1 && inGameMonth(state, now).month < entry.month) return `Opens in ${monthName(entry.month)} ${entry.year}`;
-  if (entry.prereq && !(state?.techDone || []).includes(entry.prereq)) {
-    const prior = byId[entry.prereq];
+  const missing = researchPrereqs(entry).find((id) => !(state?.techDone || []).includes(id));
+  if (missing) {
+    const prior = byId[missing];
     return prior ? `Research ${prior.name} first` : "Locked";
   }
   return null;
@@ -580,7 +652,11 @@ export function queueBlock(state, id) {
   if (queue.length >= queueSlots(state)) return queueSlots(state) ? "Queue full" : "No queue slot yet";
   const ahead = new Set([...techJobs(state).map((job) => job.id), ...queue]);
   const lock = researchLock(state, entry);
-  if (lock && !(entry.prereq && ahead.has(entry.prereq) && lock.startsWith("Research "))) return lock;
+  if (lock) {
+    const missing = researchPrereqs(entry).filter((id) => !(state?.techDone || []).includes(id));
+    const waitingOnQueue = missing.length > 0 && missing.every((id) => ahead.has(id)) && lock.startsWith("Research ");
+    if (!waitingOnQueue) return lock;
+  }
   return null;
 }
 
@@ -599,7 +675,17 @@ export function unqueueResearch(state, id) {
   if (!queue.includes(id)) return { ok: false };
   // Anything queued behind it that needed it goes too.
   const drop = new Set([id]);
-  for (const qid of queue) if (byId[qid]?.prereq && drop.has(byId[qid].prereq)) drop.add(qid);
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const qid of queue) {
+      if (drop.has(qid)) continue;
+      if (researchPrereqs(byId[qid]).some((pid) => drop.has(pid))) {
+        drop.add(qid);
+        changed = true;
+      }
+    }
+  }
   state.techQueue = queue.filter((qid) => !drop.has(qid));
   return { ok: true };
 }
@@ -639,6 +725,37 @@ export function queueWait(state) {
   const cost = researchCost(entry);
   if ((Number(state.data) || 0) < cost) return `Waiting for ${cost.toLocaleString("en-US")} R&D`;
   return null;
+}
+
+// When each queued project should start, in ms from now, at today's research
+// speed: the queue starts once every running project is done (startQueued only
+// runs with the lab free), then each one waits for the ones ahead of it.
+// { [id]: { startsInMs } }, or { [id]: { note } } while the lab is idle and the
+// head of the queue is held up (points, materials, a prereq), since then no
+// time can be promised.
+export function queueStarts(state, speed = researchSpeed(state)) {
+  const out = {};
+  const queue = techQueue(state);
+  if (!queue.length) return out;
+  const rate = Math.max(1, Number(speed) || 1);
+  const jobs = techJobs(state).map(readTechJob).filter(Boolean);
+  if (!jobs.length) {
+    const wait = queueWait(state);
+    if (wait) {
+      queue.forEach((id, i) => {
+        out[id] = { note: i === 0 ? wait : `After ${byId[queue[0]]?.name || "the project ahead"}` };
+      });
+      return out;
+    }
+  }
+  let t = jobs.reduce((m, job) => Math.max(m, (job.durationMs - job.progressMs) / rate), 0);
+  for (const id of queue) {
+    const entry = byId[id];
+    if (!entry) continue;
+    out[id] = { startsInMs: Math.max(0, t) };
+    t += (Number(entry.durationMs) || 0) / rate;
+  }
+  return out;
 }
 
 // ---- Home PC vs server room (T3 item 57) ----
@@ -761,11 +878,14 @@ export function fillResearchGaps(state) {
   while (changed) {
     changed = false;
     for (const entry of RESEARCH) {
-      if (entry.soon || !done.has(entry.id) || !entry.prereq || done.has(entry.prereq)) continue;
+      if (entry.soon || !done.has(entry.id)) continue;
       // Only back-fill a missing prerequisite when a later generation the
       // player already earned implies they passed that year.
-      done.add(entry.prereq);
-      changed = true;
+      for (const pid of researchPrereqs(entry)) {
+        if (done.has(pid)) continue;
+        done.add(pid);
+        changed = true;
+      }
     }
   }
   state.techDone = [...done];
@@ -783,6 +903,8 @@ export function rescuePunchCardSave(state) {
   const done = new Set(readTechDone(state.techDone));
   done.add(FIRST_RESEARCH_ID);
   done.add("srv-mark1");
+  done.add("pwr-mgset");
+  done.add("cool-roomac");
   state.techDone = [...done];
   facilities.servers = { ...servers, mark1: 1, mgset: Math.max(1, Number(servers.mgset) || 0), roomac: Math.max(1, Number(servers.roomac) || 0) };
   state.facilities = facilities;

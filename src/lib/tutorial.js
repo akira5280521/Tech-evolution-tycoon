@@ -152,7 +152,7 @@ export const TUTORIAL_STEPS = [
   {
     id: "later",
     title: "WHAT'S AHEAD",
-    text: `Other plants open later: the PC Build Bench, the Bitbark Mine and the training cluster. A short guide walks you through each one when it unlocks. They are on HQ's HARDWARE floor. BOOST holds upgrades and prestige, PROGRESS your runs, badges and the museum, and MORE > HOW TO PLAY explains every word.`,
+    text: `Other plants open later: the PC Build Bench, then the Bitbark Mine, then the training cluster. A short guide walks you through each one when it unlocks. They are on HQ's HARDWARE floor. BOOST holds upgrades and prestige, PROGRESS your runs, badges and the museum, and MORE > HOW TO PLAY explains every word.`,
     target: '[data-tab="research"]',
     manual: true,
     button: "DONE",
@@ -194,6 +194,9 @@ export function readTutorial(raw, hasProgress) {
     toursSeen: Array.isArray(raw.toursSeen) ? raw.toursSeen.filter((id) => typeof id === "string").slice(0, 40) : [],
     toursSkipped: Array.isArray(raw.toursSkipped) ? raw.toursSkipped.filter((id) => typeof id === "string").slice(0, 20) : [],
     toursDone: Array.isArray(raw.toursDone) ? raw.toursDone.filter((id) => typeof id === "string").slice(0, 20) : [],
+    // Kept, so a tour left half-way (closed the app) picks up again instead
+    // of being marked done on the next load.
+    toursReady: !!raw.toursReady,
   };
 }
 
@@ -236,9 +239,10 @@ export const FACILITY_TOURS = [
     route: "/facilities/servers",
     steps: [
       { id: "servers-room", title: "MACHINE ROOM", text: "Mainframes opened the rest of this room. Research a computer in R&D > TECH, then come back here to buy it. A new computer takes a few minutes to deliver and install before it comes online, even with the app closed.", target: "[data-facility='servers']", manual: true },
-      { id: "servers-kit", title: "POWER AND COOLING", text: "Each machine-room computer needs its own motor-generator and air conditioner, and a tape or disk once you have researched one.", target: "[data-facility='servers']", manual: true },
+      { id: "servers-kit", title: "POWER AND COOLING", text: "Each machine-room computer needs power and cooling: 1 to 5 units of each, as its card says. A motor-generator or room air conditioner gives 1 unit; later Chippewas need the cooling their maker used (Freon, Fluorinert, chilled water). Research those under POWER and COOLING, then a tape or disk once you have researched one.", target: "[data-facility='servers']", manual: true },
+      { id: "servers-storage", title: "STORAGE ROOM", text: "Tap STORAGE ROOM above the picture to see the tapes and disks you own, drawn as the real drives and media in a room that changes with your era. Cabinets stand on the floor and small media and drives sit on the shelves. Each shows once with xN for how many you have; the newest 3 cabinets and 6 shelf items show, and a +N tag counts the other kinds.", target: "[data-sub-tabs='servers-room']", manual: true },
       { id: "servers-upgrades", title: "SERVER UPGRADES", text: "Later, the SERVER UPGRADES tab adds memory, CPUs and accelerators that make every room or rack machine a little faster. One of each kind; a newer one replaces the old.", target: "[data-facility='servers']", manual: true },
-      { id: "servers-status", title: "ROOM STATUS", text: "Under the room, ROOM STATUS shows compute, storage, heat and power, each against a white limit marker. A bar past its marker turns red and says what to add.", target: "[data-room-status='servers']", manual: true, button: "DONE" },
+      { id: "servers-status", title: "ROOM STATUS", text: "Under the room, ROOM STATUS shows compute, storage, heat and power. Each bar is what the room makes; the white marker is what it needs. A bar that stops short of its marker turns red and says what to add; when it names a part, tap it to jump to that part below.", target: "[data-room-status='servers']", manual: true, button: "DONE" },
     ],
   },
   {
@@ -258,8 +262,11 @@ export const FACILITY_TOURS = [
     when: (s) => facilityUnlocked(s, "mine"),
     route: "/facilities/mine",
     steps: [
-      { id: "mine-intro", title: "BITBARK MINE", text: "Graphics cards here mint Bitbark, a game coin that stays in the game. It adds a little extra income.", target: "[data-facility='mine']", manual: true },
-      { id: "mine-run", title: "POWER AND COOLING", text: "Buy a card, then enough power and cooling. The plant runs slower if either can't keep up: ROOM STATUS under the room turns that bar red and says what to add.", target: "[data-room-status='mine']", manual: true, button: "DONE" },
+      { id: "mine-intro", title: "BITBARK MINE", text: "Graphics cards here mint Bitbark, a game coin that stays in the game. It adds a little extra income. Milk crates came with the plant and hold 4 cards.", target: "[data-facility='mine']", manual: true },
+      { id: "mine-buy", title: "BUY A CARD", text: "There is no starter card. You already researched the Artix 5870: buy one here, then enough power and cooling so it can run.", target: "[data-facility='mine']", manual: true },
+      { id: "mine-run", title: "POWER AND COOLING", text: "ROOM STATUS under the room shows hash, power, heat and memory. The plant runs slower if power or cooling can't keep up: a bar that stops short of its marker turns red and says what to add; tap it to jump to that part.", target: "[data-room-status='mine']", manual: true },
+      { id: "mine-frames", title: "BIGGER FRAMES", text: "Crates hold 4 cards. Research bigger frames in R&D > TECH and buy them here: 6, then 8, then 12. Cards fill oldest type first, left to right. A second frame appears when the first is full. A +N chip counts the rest.", target: "[data-facility='mine']", manual: true },
+      { id: "mine-tap", title: "TAP A RACK", text: "Tap a rack to see its card: hash rate, power draw, efficiency, and the cards face-out with their fans spinning. Heat and power for the whole mine are underneath. CLOSE puts the card away.", target: "[data-mine-rack='A']", manual: true, button: "DONE" },
     ],
   },
   {
@@ -269,7 +276,7 @@ export const FACILITY_TOURS = [
     route: "/facilities/cluster",
     steps: [
       { id: "cluster-intro", title: "TRAINING CLUSTER", text: "The cluster trains a model and bills the studio. A bigger model needs more memory.", target: "[data-facility='cluster']", manual: true },
-      { id: "cluster-run", title: "CARDS AND MEMORY", text: "Buy graphics cards, memory, power and cooling. ROOM STATUS under the room shows each one against its limit and says what to add, including RAM for the next model size.", target: "[data-room-status='cluster']", manual: true, button: "DONE" },
+      { id: "cluster-run", title: "CARDS AND MEMORY", text: "Buy graphics cards, memory, power and cooling. ROOM STATUS under the room shows each one against its limit and says what to add, including RAM for the next model size; tap the red box to jump to that part.", target: "[data-room-status='cluster']", manual: true, button: "DONE" },
     ],
   },
 ];

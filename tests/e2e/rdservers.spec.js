@@ -25,7 +25,8 @@ test("a fresh game buys the starter machine in HQ > RESEARCH SERVERS and R&D poi
   // The machine room's other computers stay hidden and marked Coming soon until Mainframes.
   await expect(room.locator("[data-part='mark1']")).toHaveCount(0);
   await expect(room.locator("[data-facility-needs]")).toContainText("Needs Mainframes");
-  await expect(room.locator("[data-facility-needs]")).toContainText("COMING SOON");
+  await expect(room.locator("[data-facility-needs]")).toContainText("LOCKED");
+  await expect(room.locator("[data-facility-needs]")).not.toContainText("COMING SOON");
   const buy = room.locator("[data-action='buy-tab601']");
   await expect(buy).toBeEnabled();
   const before = (await saved(page))?.data || 0;

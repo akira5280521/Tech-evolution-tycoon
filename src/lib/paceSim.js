@@ -36,7 +36,7 @@ import {
   upgradesOf,
 } from "./empire.js";
 import { PARTS, STARTER_PART_ID, partCost, purchasePart } from "./facilities.js";
-import { RESEARCH, canStartResearch, researchCost, startResearch } from "./research.js";
+import { RESEARCH, canStartResearch, researchCost, researchPrereqs, startResearch } from "./research.js";
 import {
   applyFork,
   applyPrestige,
@@ -61,12 +61,14 @@ const IDLE_GAP_MS = 8 * 60 * 60 * 1000;
 function researchChain(id) {
   const out = [];
   const seen = new Set();
-  let cur = RESEARCH.find((entry) => entry.id === id);
-  while (cur && !seen.has(cur.id)) {
+  const walk = (curId) => {
+    const cur = RESEARCH.find((entry) => entry.id === curId);
+    if (!cur || seen.has(cur.id)) return;
     seen.add(cur.id);
-    out.unshift(cur.id);
-    cur = cur.prereq ? RESEARCH.find((entry) => entry.id === cur.prereq) : null;
-  }
+    for (const pid of researchPrereqs(cur)) walk(pid);
+    out.push(cur.id);
+  };
+  walk(id);
   return out;
 }
 

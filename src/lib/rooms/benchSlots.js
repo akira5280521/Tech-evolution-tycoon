@@ -1,3 +1,4 @@
+import { BUILT_CASE_SLOT } from "./benchCases.js";
 // PC Build Bench layered room. Converted from the approved slots.json
 // (360×200). Sprite URLs live under /rooms/bench/. Later-era TECH is not
 // in this den — only in-era bench parts appear, when the player actually
@@ -667,35 +668,11 @@ export const BENCH_ROOM = {
     ],
     "keying": "resolvedMode = (prefs.monitorDisplay === 'era') ? monitor.eraDefault : prefs.monitorDisplay",
     "flicker": {
-      "green": {
-        "bright": 1,
-        "dim": [
-          0.58,
-          0.48
-        ],
-        "kind": "phosphor"
-      },
-      "amber": {
-        "bright": 1,
-        "dim": [
-          0.58,
-          0.48
-        ],
-        "kind": "phosphor"
-      },
-      "color": {
-        "bright": 1,
-        "dim": [
-          0.46,
-          0.36
-        ],
-        "kind": "crt"
-      },
-      "lcd_oled": {
-        "bright": 1,
-        "dim": [],
-        "kind": "static"
-      }
+      "note": "Dec 4, 2026: the old 1 / 0.58 / 0.48 opacity steps strobed at about 5 Hz and are gone. A CRT now shows a fixed scan-line texture, a +-3% phosphor drift over the 1.68 s loop and one soft dark band rolling down the glass (scripts/art/room_anim.py, <screen>-strip.png). Nothing flashes.",
+      "green": { "kind": "scan-roll" },
+      "amber": { "kind": "scan-roll" },
+      "color": { "kind": "scan-roll" },
+      "lcd_oled": { "kind": "static" }
     },
     "monitors": [
       {
@@ -806,3 +783,6 @@ export const BENCH_ROOM = {
     ]
   }
 };
+
+// The case the player built with (see benchCases.js).
+BENCH_ROOM.slots.push(BUILT_CASE_SLOT);

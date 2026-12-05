@@ -9,7 +9,7 @@
 import { BUSINESSES, FOREMAN_COST, investorsFor, managerNeed, shortMaterial } from "./gameConfig.js";
 import { forkCost, managerPrice, singularityMult, upgradeOffer, upgradesOf } from "./empire.js";
 import { currentCoach, tutorialActive } from "./tutorial.js";
-import { facilitiesOpen, facilityUnlocked } from "./facilities.js";
+import { facilityUnlocked } from "./facilities.js";
 import { queueSlots, serverOutput } from "./research.js";
 import { HUB_LABEL } from "./hub.js";
 
@@ -151,12 +151,20 @@ export const TIPS = [
     when: (s) => facilityUnlocked(s, "servers"),
   },
   {
-    id: "facilities",
+    id: "mine-open",
     page: "game",
-    title: "MINE AND CLUSTER",
-    text: `Two more plants opened under ${HUB_LABEL}: the Bitbark mine and the AI training cluster. Buy graphics cards, memory, power and cooling. They add a small extra income, and run slower if power or cooling can't keep up.`,
+    title: "BITBARK MINE",
+    text: `The Bitbark mine opened under ${HUB_LABEL}. Milk crates came with it. Buy an Artix 5870, then enough power and cooling. It adds a little extra income, and runs slower if power or cooling can't keep up.`,
     target: '[data-open-facilities]',
-    when: (s) => facilitiesOpen(s),
+    when: (s) => facilityUnlocked(s, "mine"),
+  },
+  {
+    id: "cluster-open",
+    page: "game",
+    title: "TRAINING CLUSTER",
+    text: `The training cluster opened under ${HUB_LABEL}. Buy graphics cards, memory, power and cooling. A bigger model needs more memory, and it runs slower if power or cooling can't keep up.`,
+    target: '[data-open-facilities]',
+    when: (s) => facilityUnlocked(s, "cluster"),
   },
   {
     id: "challenges",
@@ -180,7 +188,7 @@ export const TIPS = [
     id: "page-boost",
     page: "boost",
     title: "UPGRADES",
-    text: "Each business has two upgrades. One pays 3 times as much, one runs twice as fast. They cost cash. The Foreman perk is at the top. NOW shows boosts on a timer, BONUSES what you keep for good, PRESTIGE starting over for investors.",
+    text: "Each business has two upgrades. One pays 3 times as much, one runs twice as fast. They cost cash. The Foreman perk is at the top. One installs at a time (12 s); other BUYs count down. NOW shows boosts on a timer, BONUSES what you keep for good, PRESTIGE starting over for investors.",
   },
   {
     id: "page-board",
@@ -198,7 +206,7 @@ export const TIPS = [
     id: "queue-slot",
     page: "research",
     title: "RESEARCH QUEUE",
-    text: "Your first queue slot is open. On TECH, tap ADD TO QUEUE on a project while another runs: it waits here and starts by itself when the lab is free.",
+    text: "Your first queue slot is open. On TECH, tap ADD TO QUEUE on a project while another runs: it waits here and starts by itself when the lab is free. A queued row counts down to when it starts, or says why it is waiting.",
     target: "[data-queue-slot='1']",
     when: (s) => queueSlots(s) >= 1,
   },
@@ -219,7 +227,7 @@ export const TIPS = [
     id: "page-hq",
     page: "rigs",
     title: "HQ",
-    text: "Your company, floor by floor. Each card is a department; tap a room to go there. A red dot means something is ready; grey rooms aren't open yet. The HQ link at the top of every menu brings you back.",
+    text: "Your company, floor by floor. Each card is a department; tap a room to go there. A red dot means something is ready; a room with a padlock isn't open yet and says what opens it. The HQ link at the top of every menu brings you back.",
   },
   {
     id: "page-prestige",
@@ -231,7 +239,7 @@ export const TIPS = [
     id: "page-facilities",
     page: "facilities",
     title: "YOUR PLANTS",
-    text: "Each plant shows what's holding it back: power, cooling, memory or more cards. Research servers make R&D points; the mine and cluster add a little income. Parts are lost when you prestige.",
+    text: "Each plant shows what's holding it back: power, cooling, memory or more cards. Research servers make R&D points; the mine and cluster add a little income. In the mine, research bigger frames to hold more cards, and tap a rack for its hash rate. Parts are lost when you prestige.",
   },
   {
     id: "page-badges",

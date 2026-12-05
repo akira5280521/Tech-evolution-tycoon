@@ -1,6 +1,8 @@
 import { BENCH_ROOM } from "./benchSlots.js";
 import { SERVERS_ROOM } from "./serversRoom.js";
 import { PARTS } from "../facilities.js";
+import { placeholderRacks } from "./placeholderRacks.js";
+export { PLACEHOLDER_RACK_Z } from "./placeholderRacks.js";
 
 export { BENCH_ROOM } from "./benchSlots.js";
 export { SERVERS_ROOM } from "./serversRoom.js";
@@ -21,13 +23,27 @@ export {
   MONITOR_MODES,
 } from "./roomConditions.js";
 export { SERVERS_STAGE_DEFS } from "./serversRoom.js";
+export {
+  STORAGE_ROOM,
+  STORAGE_GROUPS,
+  STORAGE_SPRITES,
+  storageLayout,
+  storageGroup,
+  storageSummary,
+} from "./storageRoom.js";
 
 export const ROOMS = {
   bench: BENCH_ROOM,
   servers: SERVERS_ROOM,
-  mine: { facilityId: "mine", ready: false, width: 360, height: 200, slots: [] },
+  mine: { facilityId: "mine", ready: true, custom: true, width: 360, height: 200, slots: [] },
   cluster: { facilityId: "cluster", ready: false, width: 360, height: 200, slots: [] },
 };
+
+// Generic stand-in racks for owned server computers that have no room picture
+// (see placeholderRacks.js). Only the machine room has them.
+export function placeholdersFor(room, state) {
+  return room?.facilityId === "servers" ? placeholderRacks(state, roomUnlockIds(room)) : [];
+}
 
 export function roomFor(facilityId) {
   return ROOMS[facilityId] || null;
@@ -50,3 +66,4 @@ export function unknownUnlockIds(room) {
   const known = new Set(PARTS.map((p) => p.id));
   return roomUnlockIds(room).filter((id) => !known.has(id));
 }
+export { mineLayout, rackInfo, mineSequence, mineFrames, mineBase, MINE_FRAMES } from "./mineRoom.js";

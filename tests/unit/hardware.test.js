@@ -49,7 +49,7 @@ test("the research servers open with Mainframes; the Mark 1, its room kit, and t
     assert.equal(purchasePart(s, "servers", id).ok, false, id);
     assert.match(partLock(s, PARTS.find((x) => x.id === id)) || "", /Research .+ in TECH/);
   }
-  s.techDone = ["srv-mark1", "store-tape"];
+  s.techDone = ["srv-mark1", "pwr-mgset", "cool-roomac", "store-tape"];
   for (const id of ["mgset", "roomac", "mark1", "tape"]) assert.ok(purchasePart(s, "servers", id, 1e12).ok, id);
   // The Mark 1 comes online after its install (T5 item 61).
   assert.equal(serverOutput(s).perSecond, 0);

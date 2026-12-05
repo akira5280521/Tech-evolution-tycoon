@@ -948,7 +948,13 @@ export function eraNeeds(state, index) {
     for (const m of bill) {
       const have = state?.supply?.[m.key] || 0;
       const name = REFINED[m.key]?.short || m.key;
-      needs.push({ kind: "material", key: m.key, have: paid ? m.amount : have, need: m.amount, met: paid || have >= m.amount, paid, label: paid ? `${m.amount.toLocaleString("en-US")} ${name}: paid` : `Use ${m.amount.toLocaleString("en-US")} ${name} to open it` });
+      const met = paid || have >= m.amount;
+      const label = paid
+        ? `${m.amount.toLocaleString("en-US")} ${name}: paid`
+        : REFINED[m.key] && !met
+          ? `Needs ${name}: tap to refine`
+          : `Use ${m.amount.toLocaleString("en-US")} ${name} to open it`;
+      needs.push({ kind: "material", key: m.key, have: paid ? m.amount : have, need: m.amount, met, paid, label });
     }
   }
   return needs;

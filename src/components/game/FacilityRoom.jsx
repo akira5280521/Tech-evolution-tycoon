@@ -1,5 +1,9 @@
-import { useEffect, useRef, useState } from "react";
-import { isPageHidden } from "@/lib/pageVisibility";
+import { Fragment, useEffect, useState } from "react";
+import { useRoomFrame, layerStyle } from "./roomFrame";
+import { StripLayer, LedLayer, ShadedStripLayer, useShadedSrc } from "./RoomStrip";
+import { RoomAmbient, useBackdropLighting } from "./RoomAmbient";
+import MineRoom from "./MineRoom";
+import { Lock } from "lucide-react";
 import { PREFS_EVENT, readPrefs } from "@/lib/gamePrefs";
 import {
   pickPlacements,
@@ -8,28 +12,12 @@ import {
   monitorFlickerKind,
   resolveServersStage,
   roomFor,
+  placeholdersFor,
+  PLACEHOLDER_RACK_Z,
 } from "@/lib/rooms";
-
-const FLICKER = {
-  green: [1, 0.58, 0.48],
-  amber: [1, 0.58, 0.48],
-  color: [1, 0.46, 0.36],
-  lcd_oled: [1],
-};
-
-function useReducedMotion() {
-  const [reduce, setReduce] = useState(() =>
-    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const on = () => setReduce(mq.matches);
-    on();
-    mq.addEventListener?.("change", on);
-    return () => mq.removeEventListener?.("change", on);
-  }, []);
-  return reduce;
-}
+import { STORAGE_ROOM, storageLayout, storageSummary, storageLoopFrames } from "@/lib/rooms/storageRoom";
+import { ledsFor, ledOn, fanStrip, spriteStrip, screenStrip, LED_FRAMES, NO_BAKED_SHADOW } from "@/lib/rooms/roomAnim";
+import { ROOM_FRAMES, ROOM_FRAME_MS } from "@/lib/roomClock";
 
 function useMonitorPref() {
   const [pref, setPref] = useState(() => (typeof window !== "undefined" ? readPrefs().monitorDisplay : "era"));
@@ -41,90 +29,46 @@ function useMonitorPref() {
   return pref;
 }
 
-// 24-frame, 70 ms loop. Pauses when the page is hidden, the room is off-screen,
-// or the player asked for reduced motion (holds frame 0).
-function useRoomFrame(animate, durationMs, frames) {
-  const reduce = useReducedMotion();
-  const ref = useRef(null);
-  const [frame, setFrame] = useState(0);
-  const [onScreen, setOnScreen] = useState(true);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver !== "function") return undefined;
-    const io = new IntersectionObserver((entries) => setOnScreen(entries.some((e) => e.isIntersecting)), { threshold: 0 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  useEffect(() => {
-    if (!animate || reduce || frames <= 1) {
-      setFrame(0);
-      return undefined;
-    }
-    // Off-screen: no timer at all (T5 item 45, battery). On screen: wake once
-    // per frame step instead of every display frame, and stop while hidden.
-    if (!onScreen) return undefined;
-    let timer = 0;
-    let current = 0;
-    const step = () => {
-      timer = 0;
-      if (isPageHidden()) return;
-      current = (current + 1) % frames;
-      setFrame(current);
-      timer = setTimeout(step, durationMs);
-    };
-    const onVis = () => {
-      if (!isPageHidden() && !timer) timer = setTimeout(step, durationMs);
-    };
-    timer = setTimeout(step, durationMs);
-    document.addEventListener("visibilitychange", onVis);
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener("visibilitychange", onVis);
-    };
-  }, [animate, durationMs, frames, reduce, onScreen]);
-  return { frame, ref, reduce };
-}
-
 // A soft pixel shadow under the machines that stand on the server room floor,
 // so they sit on it instead of floating (item 1).
 const FLOOR_SHADOW = "/rooms/shared/floor-shadow.png";
 function standsOnFloor(room, slot, variant) {
   if (room.facilityId !== "servers" || !variant.sprite || !variant.unlockId) return false;
+  // Most machine sprites carry their own soft shadow; a second one on top read as a noisy
+  // band under them. Only the sprites listed in NO_BAKED_SHADOW get this one.
+  if (!NO_BAKED_SHADOW.has(variant.sprite)) return false;
   if (/^l-/.test(variant.unlockId)) return false;
   const bottom = variant.y + variant.h;
   return bottom >= 125 && bottom <= 192 && variant.h >= 24;
 }
 
-function layerStyle(x, y, w, h, room) {
-  return {
-    left: `${(x / room.width) * 100}%`,
-    top: `${(y / room.height) * 100}%`,
-    width: `${(w / room.width) * 100}%`,
-    height: `${(h / room.height) * 100}%`,
-  };
+// A CRT's glass: a soft scan-line roll and a slow phosphor drift, baked into a
+// 24-frame strip (scripts/art/room_anim.py). Nothing flashes: frames differ by
+// at most a few percent of brightness. A flat panel (LCD/OLED) keeps its still.
+function CrtScreen({ screen, kind, frame, reduce, room, screenKey, lighting }) {
+  const strip = screenStrip(screen.sprite, kind);
+  const style = { ...layerStyle(screen.x, screen.y, screen.w, screen.h, room), zIndex: 35 };
+  const shadedStill = useShadedSrc(screen.sprite, lighting, screen.x, screen.y, screen.w, screen.h);
+  const shadedStrip = useShadedSrc(strip, lighting, screen.x, screen.y, screen.w, screen.h);
+  if (!strip) {
+    return <img src={shadedStill} alt="" data-room-screen={screenKey} className="facility-room-layer pixel-art" style={style} draggable={false} />;
+  }
+  return <StripLayer src={shadedStrip} originalSrc={strip} frames={ROOM_FRAMES} frame={frame} reduce={reduce} data-room-screen={screenKey} data-room-crt="" style={style} />;
 }
 
-function FlickerScreen({ screen, kind, frame, reduce, room, screenKey }) {
-  const steps = FLICKER[kind] || FLICKER.color;
-  const brightness = reduce || steps.length <= 1 ? 1 : steps[frame % steps.length];
-  return (
-    <img
-      src={screen.sprite}
-      alt=""
-      data-room-screen={screenKey}
-      className="facility-room-layer pixel-art"
-      style={{ ...layerStyle(screen.x, screen.y, screen.w, screen.h, room), opacity: brightness, zIndex: 35 }}
-      draggable={false}
-    />
-  );
+function crtGlow(screen, mode) {
+  const green = mode === "green" || mode === "amber";
+  return {
+    x: screen.x, y: screen.y, w: screen.w, h: screen.h,
+    r: green ? (mode === "amber" ? 220 : 70) : 90,
+    g: green ? (mode === "amber" ? 150 : 210) : 150,
+    b: green ? (mode === "amber" ? 50 : 80) : 90,
+    strength: 1,
+  };
 }
 
 function LayeredRoom({ room, state }) {
   const pref = useMonitorPref();
-  const anyAnim = (room.slots || []).some((s) => (s.variants || []).some((v) => v.animation));
-  const duration = 70;
-  const frames = 24;
-  const { frame, ref, reduce } = useRoomFrame(anyAnim, duration, frames);
 
   // Worked out on every render. `state` is one object the game changes in
   // place, so a memo keyed on it never refreshed: the base art swapped with
@@ -138,7 +82,35 @@ function LayeredRoom({ room, state }) {
     }
   }
 
+  // What moves on screen right now: the strips (cats, tab601, the PSU and case
+  // fans), the CRT roll and the blinking lights. One clock for the room; it
+  // stops by itself when the room is off-screen, the page is hidden or the
+  // player asked for reduced motion (lib/roomClock.js).
+  const onScreen = drawn.map(({ slot, variant }) => ({
+    slot,
+    variant,
+    strip: variant.strip && variant.animation?.kind === "strip" ? { src: variant.strip, frames: variant.animation.frames || ROOM_FRAMES } : (variant.sprite && spriteStrip(variant.sprite) ? { src: spriteStrip(variant.sprite), frames: ROOM_FRAMES } : null),
+    leds: variant.sprite ? ledsFor(variant.sprite, `${room.facilityId}:${variant.x},${variant.y}`) : null,
+  }));
+  const anyLeds = onScreen.some((o) => o.leds);
   const base = pickBase(room, state);
+  const lighting = useBackdropLighting(base.sprite);
+  const anyAmbient = !!(lighting && (lighting.hangingLamp || lighting.deskLamp || lighting.shaft));
+  const anyAnim = anyLeds || anyAmbient || onScreen.some((o) => o.strip || o.variant.screenVariants);
+  const { frame, ref, reduce } = useRoomFrame(anyAnim, ROOM_FRAME_MS, anyLeds ? LED_FRAMES : ROOM_FRAMES);
+
+  // PLACEHOLDER ART (lib/rooms/placeholderRacks.js): owned computers with no
+  // picture of their own stand in the room as a generic rack, behind the
+  // machines that do have art. To be replaced by real-model sprites.
+  const stand = placeholdersFor(room, state);
+
+  const glowRects = [];
+  for (const { variant } of onScreen) {
+    if (!variant.screenVariants) continue;
+    const mode = resolveMonitorMode(pref, variant.eraDefault);
+    const screen = variant.screenVariants[mode] || variant.screenVariants[variant.eraDefault] || variant.screenVariants.color;
+    if (screen) glowRects.push(crtGlow(screen, mode));
+  }
 
   return (
     <div ref={ref} data-facility-room={room.facilityId} className="facility-room" style={{ aspectRatio: `${room.width} / ${room.height}` }}>
@@ -149,9 +121,20 @@ function LayeredRoom({ room, state }) {
         style={{ left: 0, top: 0, width: "100%", height: "100%", zIndex: 0 }}
         draggable={false}
       />
-      {drawn.map(({ slot, variant }) => {
+      <RoomAmbient lighting={lighting} frame={frame} reduce={reduce} glowRects={glowRects} />
+      {stand.map((rack) => (
+        <img
+          key={`placeholder-${rack.partId}`}
+          src={rack.sprite}
+          alt=""
+          data-room-placeholder={rack.partId}
+          className="facility-room-layer pixel-art"
+          style={{ ...layerStyle(rack.x, rack.y, rack.w, rack.h, room), zIndex: PLACEHOLDER_RACK_Z }}
+          draggable={false}
+        />
+      ))}
+      {onScreen.map(({ slot, variant, strip, leds }) => {
         const z = slot.z || variant.z || 1;
-        const anim = variant.animation;
         const nodes = [];
         if (standsOnFloor(room, slot, variant)) {
           nodes.push(
@@ -166,40 +149,25 @@ function LayeredRoom({ room, state }) {
             />,
           );
         }
-        if (anim?.kind === "strip" && variant.strip) {
-          const fw = variant.w;
-          const fh = variant.h;
-          const n = anim.frames || frames;
-          const show = (reduce ? 0 : frame) % n;
+        if (strip) {
           nodes.push(
-            <div
+            <ShadedStripLayer
               key={`${slot.id}-${variant.x}-${variant.y}`}
+              src={strip.src}
+              frames={strip.frames}
+              frame={frame}
+              reduce={reduce}
+              lighting={lighting}
+              x={variant.x}
+              y={variant.y}
+              w={variant.w}
+              h={variant.h}
+              catchLamp={!!(strip.src && String(strip.src).includes("lamp-motes"))}
               data-room-slot={slot.id}
               data-room-unlock={variant.unlockId || undefined}
-              className="facility-room-layer facility-room-strip pixel-art"
-              style={{
-                ...layerStyle(variant.x, variant.y, fw, fh, room),
-                zIndex: z,
-                overflow: "hidden",
-              }}
-            >
-              <img
-                src={variant.strip}
-                alt=""
-                draggable={false}
-                className="pixel-art"
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  top: 0,
-                  height: "100%",
-                  width: `${n * 100}%`,
-                  maxWidth: "none",
-                  transform: `translateX(-${(show * 100) / n}%)`,
-                  imageRendering: "pixelated",
-                }}
-              />
-            </div>,
+              data-room-fan={fanStrip(variant.sprite) ? "" : undefined}
+              style={{ ...layerStyle(variant.x, variant.y, variant.w, variant.h, room), zIndex: z }}
+            />,
           );
         } else if (variant.sprite) {
           nodes.push(
@@ -215,6 +183,23 @@ function LayeredRoom({ room, state }) {
             />,
           );
         }
+        if (leds) {
+          nodes.push(
+            <LedLayer
+              key={`${slot.id}-${variant.x}-${variant.y}-leds`}
+              leds={leds}
+              frame={frame}
+              spriteW={variant.w}
+              spriteH={variant.h}
+              ledOn={ledOn}
+              lighting={lighting}
+              destX={variant.x}
+              destY={variant.y}
+              data-room-leds={slot.id}
+              style={{ ...layerStyle(variant.x, variant.y, variant.w, variant.h, room), zIndex: z }}
+            />,
+          );
+        }
         if (variant.screenVariants) {
           const mode = resolveMonitorMode(pref, variant.eraDefault);
           const screen = variant.screenVariants[mode] || variant.screenVariants[variant.eraDefault] || variant.screenVariants.color;
@@ -222,7 +207,7 @@ function LayeredRoom({ room, state }) {
             const mon = room.monitorDisplay?.monitors?.find((m) => m.unlockId === variant.unlockId);
             const kind = monitorFlickerKind(mon?.phosphorOrPanel, mode);
             nodes.push(
-              <FlickerScreen
+              <CrtScreen
                 key={`${slot.id}-screen`}
                 screen={screen}
                 kind={kind}
@@ -230,6 +215,7 @@ function LayeredRoom({ room, state }) {
                 reduce={reduce}
                 room={room}
                 screenKey={`${variant.unlockId}+${mode}`}
+                lighting={lighting}
               />,
             );
           }
@@ -240,7 +226,109 @@ function LayeredRoom({ room, state }) {
   );
 }
 
-export default function FacilityRoom({ facilityId, state }) {
+// The STORAGE room (lib/rooms/storageRoom.js): the era backdrop plus the tape
+// and disk storage the player owns, each drawn once with an "xN" chip, and a
+// "+N" chip for the part types that don't fit.
+export function StorageRoom({ state }) {
+  const room = STORAGE_ROOM;
+  const layout = storageLayout(state);
+  const anim = layout.items.find((it) => it.animation)?.animation;
+  const lighting = useBackdropLighting(layout.base);
+  const anyAmbient = !!(lighting && (lighting.hangingLamp || lighting.deskLamp || lighting.shaft));
+  // Cabinet and drive lights (roomLeds.js) blink on the same clock; the loop is LED_FRAMES
+  // (a whole number of strip turns) when any are drawn.
+  const ledMap = new Map(layout.items.map((it) => [it.partId, ledsFor(it.sprite, `storage:${it.x},${it.y}`)]));
+  const anyLeds = [...ledMap.values()].some(Boolean);
+  const { frame, ref, reduce } = useRoomFrame(!!anim || anyAmbient || anyLeds, anim?.durationMs || ROOM_FRAME_MS, storageLoopFrames(layout, anyLeds ? LED_FRAMES : 0) || ROOM_FRAMES);
+  return (
+    <div
+      ref={ref}
+      data-facility-room="servers"
+      data-storage-room={layout.group.id}
+      role="img"
+      aria-label={storageSummary(state)}
+      className="facility-room"
+      style={{ aspectRatio: `${room.width} / ${room.height}` }}
+    >
+      <img src={layout.base} alt="" className="facility-room-layer pixel-art" style={{ left: 0, top: 0, width: "100%", height: "100%", zIndex: 0 }} draggable={false} />
+      <RoomAmbient lighting={lighting} frame={frame} reduce={reduce} />
+      {layout.items.map((item) => {
+        const spin = item.animation;
+        const leds = ledMap.get(item.partId);
+        const ledNode = leds ? (
+          <LedLayer
+            key={`${item.partId}-leds`}
+            leds={leds}
+            frame={frame}
+            spriteW={item.w}
+            spriteH={item.h}
+            ledOn={ledOn}
+            lighting={lighting}
+            destX={item.x}
+            destY={item.y}
+            data-storage-leds={item.partId}
+            style={{ ...layerStyle(item.x, item.y, item.w, item.h, room), zIndex: 10 }}
+          />
+        ) : null;
+        if (spin?.kind === "strip" && item.strip) {
+          const n = spin.frames;
+          return (
+            <Fragment key={item.partId}>
+            <ShadedStripLayer
+              src={item.strip}
+              frames={n}
+              frame={frame}
+              reduce={reduce}
+              lighting={lighting}
+              x={item.x}
+              y={item.y}
+              w={item.w}
+              h={item.h}
+              data-storage-item={item.partId}
+              data-storage-zone={item.zone}
+              data-storage-strip=""
+              style={{ ...layerStyle(item.x, item.y, item.w, item.h, room), zIndex: 10 }}
+            />
+            {ledNode}
+            </Fragment>
+          );
+        }
+        return (
+          <Fragment key={item.partId}>
+            <img
+              src={item.sprite}
+              alt=""
+              data-storage-item={item.partId}
+              data-storage-zone={item.zone}
+              className="facility-room-layer pixel-art"
+              style={{ ...layerStyle(item.x, item.y, item.w, item.h, room), zIndex: 10 }}
+              draggable={false}
+            />
+            {ledNode}
+          </Fragment>
+        );
+      })}
+      {layout.chips.map((chip) => (
+        <span
+          key={`${chip.kind}-${chip.partId || chip.zone}-${chip.bottom}`}
+          data-storage-chip={chip.kind}
+          data-storage-chip-part={chip.partId || undefined}
+          aria-hidden="true"
+          className="absolute whitespace-nowrap border-t border-[#c8c4b4] bg-[#24201e] px-[2px] font-pixel text-[0.375rem] leading-[0.5rem] text-[#f4f0dc]"
+          style={{ left: `${(chip.cx / room.width) * 100}%`, top: `${(chip.bottom / room.height) * 100}%`, transform: "translate(-50%, -100%)", zIndex: 30 }}
+        >
+          {chip.text}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+// A room the player hasn't reached this run keeps its picture, dimmed, with a
+// lock and what opens it. Only a room whose art isn't made yet says "coming
+// soon" (the cluster).
+export default function FacilityRoom({ facilityId, state, lockedNeed = null, view = "room", onRack = null }) {
+  if (facilityId === "servers" && view === "storage") return <StorageRoom state={state} />;
   const room = roomFor(facilityId);
   if (!room?.ready) {
     return (
@@ -249,5 +337,19 @@ export default function FacilityRoom({ facilityId, state }) {
       </div>
     );
   }
+  if (lockedNeed) {
+    return (
+      <div data-room-locked={facilityId} className="relative">
+        <div className="[filter:brightness(0.4)_saturate(0.5)]" aria-hidden="true">
+          {room.facilityId === "mine" ? <MineRoom state={state} /> : <LayeredRoom room={room} state={state} />}
+        </div>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 px-3 text-center">
+          <Lock className="h-8 w-8 text-[var(--game-fg)]" aria-hidden="true" />
+          <p data-room-locked-need className="font-pixel text-[0.55rem] leading-4 text-[var(--game-fg)] [text-shadow:1px_1px_0_#000]">LOCKED · {lockedNeed}</p>
+        </div>
+      </div>
+    );
+  }
+  if (room.facilityId === "mine") return <MineRoom state={state} onRack={onRack} />;
   return <LayeredRoom room={room} state={state} />;
 }

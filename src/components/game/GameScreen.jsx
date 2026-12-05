@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "@tanstack/react-router";
 import { fullNumber } from "@/lib/fullNumber";
 import { Loader2 } from "lucide-react";
 import { BUSINESSES, ERA_GATE, REFINED, SUPPLY_KEYS, blockedByGlass, eraOpen, frontierEra, isManaged, money, pluralName } from "@/lib/gameConfig";
@@ -26,8 +27,8 @@ import AnniversaryBanner from "./AnniversaryBanner";
 import { ItemHelp, TipCard } from "./HintSheet";
 import { currentTutorialStep, stepTarget, tutorialActive } from "@/lib/tutorial";
 import { StickyHud } from "./chrome";
-import { EraChipStrip } from "./EraChipStrip";
 import { shouldCollapseRow, rowFullyUpgraded } from "@/lib/rowCollapse";
+import { isRefined, parseStorageHash } from "@/lib/refineHint";
 
 // The first-run Timber note stays up until the player has both run a business
 // by hand and bought one. Either action on its own is not the whole loop.
@@ -58,12 +59,23 @@ export default function GameScreen() {
   const [collapseMaxed, setCollapseMaxed] = useState(true);
   const [expandedRows, setExpandedRows] = useState({});
   const [storageKey, setStorageKey] = useState(null);
+  const [storageHighlight, setStorageHighlight] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
   const [savedSection, setSavedSection] = useState(() => readPrefs().gameSection);
   // A dilemma or shortage event takes the screen: close the material sheet
   // so the two never stack.
   useEffect(() => {
     if (state.dilemma || state.storyEvent || state.contract?.status === "offered") setStorageKey(null);
   }, [state.dilemma, state.storyEvent, state.contract]);
+  // /#storage-ofcopper (from a locked era or a TECH row): open that sheet
+  // with REFINE highlighted.
+  useEffect(() => {
+    const key = parseStorageHash(location.hash);
+    if (!key) return;
+    setStorageKey(key);
+    setStorageHighlight(true);
+  }, [location.hash]);
   const [scrollTo, setScrollTo] = useState(() => pendingRowId());
   const startYRef = useRef(null);
   const pullRef = useRef(0);
@@ -167,6 +179,7 @@ export default function GameScreen() {
     // A refined grade has no maker row: open its sheet (REFINE lives there).
     if (maker < 0) {
       setStorageKey(key);
+      setStorageHighlight(isRefined(key));
       return;
     }
     setScrollTo(BUSINESSES[maker].id);
@@ -200,7 +213,7 @@ export default function GameScreen() {
       )}
 
       <StickyHud state={state} cps={cps} />
-      {storageKey && <StorageSheet state={state} materialKey={storageKey} onUpgrade={game.upgradeStorage} onRefine={game.refine} onSell={game.sellStock} onSwap={game.swapStock} shown={SUPPLY_KEYS.filter((key) => supplyShown(state, key))} onClose={() => setStorageKey(null)} />}
+      {storageKey && <StorageSheet state={state} materialKey={storageKey} onUpgrade={game.upgradeStorage} onRefine={game.refine} onSell={game.sellStock} onSwap={game.swapStock} shown={SUPPLY_KEYS.filter((key) => supplyShown(state, key))} highlight={storageHighlight} onClose={() => { setStorageKey(null); setStorageHighlight(false); if (parseStorageHash(location.hash)) navigate({ to: "/", hash: "", replace: true }); }} />}
 
       <div className="game-frame">
         <div className="game-side">
@@ -284,14 +297,6 @@ export default function GameScreen() {
                 );
               })}
             </div>
-            <EraChipStrip
-              state={state}
-              onPick={(chip) => {
-                const want = sectionOfId(chip.id);
-                if (want) chooseSection(want);
-                setScrollTo(chip.id);
-              }}
-            />
             {!playedAndBought(state) && !tutorialActive(state) && (
               <p data-onboard className="mt-2 border-2 border-[var(--game-accent)] bg-[var(--game-accent-bg)] p-2 font-term text-lg leading-6 text-[var(--game-fg)]">
                 Tap the Timber Camp picture to run the business. Then tap BUY. BUY spends cash.
@@ -350,7 +355,7 @@ export default function GameScreen() {
           {/* The next era waits at the end of the TECH list (or of SUPPLY
               before any TECH row is open). */}
           {firstLocked > 0 && (section === "tech" || !techOpen) && (
-            <LockedRow index={firstLocked} id={BUSINESSES[firstLocked].id} state={state} onOpen={game.openEraAt} />
+            <LockedRow index={firstLocked} id={BUSINESSES[firstLocked].id} state={state} onOpen={game.openEraAt} onNeed={showMaker} />
           )}
         </main>
       </div>

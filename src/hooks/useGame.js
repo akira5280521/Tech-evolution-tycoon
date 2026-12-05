@@ -26,6 +26,7 @@ import {
   PROJECTS,
   scaledChallengeGoal,
   beginResearch,
+  specialtyBlock,
   collectBadges,
   legacyBadgeIds,
   buyShopItem,
@@ -65,10 +66,10 @@ import { blankTutorial, readTutorial, TUTORIAL_STEPS, FACILITY_TOURS, tutorialCl
 import { markReadySeen, readReadySeen, seedReadySeen } from "@/lib/ready";
 import { cashOutBubble, cleanBubble, tickBubble } from "@/lib/bubble";
 import { collectHistory, isHistoryCardId } from "@/lib/history";
-import { FACILITIES, PARTS, REBUILD_SECONDS, buyFieldEngineers as takeFieldEngineers, facilityReport, noteFacilityNews, purchasePart, readFacilities, grantMissingPsu, readNews, migrateFacilities, rebuildPlants, settleClosedParts, grantStarter } from "@/lib/facilities";
+import { FACILITIES, PARTS, REBUILD_SECONDS, buyFieldEngineers as takeFieldEngineers, facilityReport, noteFacilityNews, purchasePart, readFacilities, grantMissingPsu, readNews, migrateFacilities, migrateMineRigs, rebuildPlants, settleClosedParts, grantStarter } from "@/lib/facilities";
 import { OPENING, readStages } from "@/lib/stages";
 import { noteHubSeen } from "@/lib/hub";
-import { advanceResearch, buyAwayShift, buyQueueSlot, fillResearchGaps, grantOwnedResearch, noteCompanyYear, queueResearch, readResearchData, readTechDone, readTechJob, readTechQueue, rescuePunchCardSave, startResearch, unqueueResearch } from "@/lib/research";
+import { advanceResearch, buyAwayShift, buyQueueSlot, fillResearchGaps, grantOwnedResearch, inheritKitResearch, noteCompanyYear, queueResearch, readResearchData, readTechDone, readTechJob, readTechQueue, rescuePunchCardSave, startResearch, unqueueResearch } from "@/lib/research";
 import { readGoalsDone, settleGoals } from "@/lib/goals";
 import { applyOrientation } from "@/lib/orientation";
 import { notesUnseen } from "@/lib/releaseNotes";
@@ -456,6 +457,36 @@ function loadSave() {
       state.techQueue = [];
       state.lab = { ...(state.lab || {}), queueSlots: 0 };
     }
+    if (prior < 18) {
+      // Room air conditioner, motor-generator, Freon, Fluorinert and the
+      // chilled-water loop used to unlock with a server project. Keep those
+      // parts open on older saves, and fill any new prerequisite behind a
+      // project they already finished.
+      inheritKitResearch(state);
+      fillResearchGaps(state);
+    }
+    if (prior < 19) {
+      // Chippewa 1, Chippewa 2 and the Y-MP now require their cooling first.
+      // A save that already researched the computer keeps it, and is granted
+      // the matching cooling so the machine still runs.
+      inheritKitResearch(state);
+      fillResearchGaps(state);
+    }
+    if (prior < 20) {
+      // The Bitbark mine now opens in 2010 with the GPU miner research, and
+      // its cards need frame slots. A save that already had the mine keeps it
+      // open, with frames for the cards it owns.
+      // Its tour is for new miners: a save that already ran the mine isn't
+      // pulled into it on load (the frames and rack card are in the page tip
+      // and How to Play).
+      if (migrateMineRigs(state) && state.tutorial) {
+        state.tutorial = { ...state.tutorial, toursDone: [...new Set([...(state.tutorial.toursDone || []), "tour-mine"])] };
+      }
+      fillResearchGaps(state);
+      // The old "MINE AND CLUSTER" tip split in two; a save that saw it has seen both.
+      const tips = state.tutorial?.tips;
+      if (Array.isArray(tips) && tips.includes("facilities")) state.tutorial = { ...state.tutorial, tips: [...new Set([...tips, "mine-open", "cluster-open"])] };
+    }
     noteCompanyYear(state);
     collectBadges(state);
     if (state.goalsDone == null || prior < 9) {
@@ -778,7 +809,9 @@ export function useGame() {
         announce(notes);
         dirty = true;
       }
-      const pending = s.researchJob || s.upgradeJob || s.projectJob || s.refineJob || s.biz.some((row) => (row.commissionUntil || 0) > wall || (row.holdUntil || 0) > wall);
+      // A running TECH project (techJob) advances every tick, so the R&D nav
+      // bar, its rows and the queue countdowns paint with it (GD-15, Dec 2).
+      const pending = s.researchJob || s.techJob || s.techJob2 || s.upgradeJob || s.projectJob || s.refineJob || s.biz.some((row) => (row.commissionUntil || 0) > wall || (row.holdUntil || 0) > wall);
       if (pending) dirty = true;
       // Long stage bars (installs up to an hour, era set-up) only need a
       // once-a-second paint, not the 4 Hz one (T5 item 45, battery).
@@ -1038,8 +1071,12 @@ export function useGame() {
 
   const chooseSpecialty = useCallback(
     (id) => {
-      if (!beginResearch(stateRef.current, id, Date.now())) return;
-      toast("Researching", { description: "The lab needs 20 seconds to finish." });
+      const why = specialtyBlock(stateRef.current, id);
+      if (why || !beginResearch(stateRef.current, id, Date.now())) {
+        if (why) toast("Can't start that research", { description: why });
+        return;
+      }
+      toast("Researching", { description: "The R&D points are spent; the lab needs 20 seconds to finish." });
       saveNow();
       bump();
     },

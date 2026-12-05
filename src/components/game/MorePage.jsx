@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
-import { FlaskConical } from "lucide-react";
+import { FlaskConical, Lock } from "lucide-react";
 import { BUSINESSES, RESEARCH_MS, count, investorsFor, money } from "@/lib/gameConfig";
-import { SPECIALTIES, canCommit, specialtySlots } from "@/lib/empire";
+import { SPECIALTIES, specialtyBlock, specialtyCost, specialtySlots } from "@/lib/empire";
 import { serverOutput } from "@/lib/research";
 import { getSaveData } from "@/lib/gameSave";
 import { eraNameAt, eraReachedIndex, formatDuration, longestRun, runLengthMs } from "@/lib/records";
@@ -188,6 +188,7 @@ const HOW_TO = [
       "The strip at the top shows what you have. If a material runs out, the business that needs it stops paying.",
       "Each material's bins hold so much. FULL shows once they're 99% full, and output past the cap is lost. Tap a material to buy bigger bins; they stay through prestige.",
       "From Integrated Circuits on, tap silicon, copper or germanium to refine it: ten make one of a refined grade (polysilicon, oxygen-free copper, high-purity germanium) after a minute. Some late research needs them.",
+      "If a locked era or a TECH project needs a refined grade such as OF copper, tap the reason to go straight to REFINE.",
       "RIGS parts take materials too: chips and boards wafers, screens and disks glass, power, cooling, cases and cables copper. From 2018 the copper parts take oxygen-free copper, and from 2020 the chip parts polysilicon. The BUY button shows what's missing.",
       "Two lab projects use materials: FAB TEST RUN (400 wafers for an era token, three a day) and CLEAN ROOM (100 polysilicon: TECH research 25% faster for 15 minutes).",
       "Tap a material to sell spare stock for a little cash, or swap it for another material (with a 10% fee). Prices are small, set by the era that makes it, and drift slowly.",
@@ -250,6 +251,7 @@ const HOW_TO = [
     title: "THE TECH TIMELINE",
     lines: [
       "R&D > TECH lists the chips, memory, storage, cooling, power and networking of the eras you have reached, in the order they came out. Later eras stay hidden as ??? and will not match a name search. One project runs at a time and keeps going while the app is closed.",
+      "Once you have a queue slot, ADD TO QUEUE puts a project behind the one that is running. A queued row counts down to when it will start, or says why it is waiting.",
       "\"Requires 1985\" means your company hasn't reached that year yet. \"Research X first\" means finish the project before it. Processor and graphics projects unlock each chip generation's extra pay. Finished research is kept when you prestige.",
     ],
   },
@@ -308,7 +310,7 @@ function HowTo({ state, tipsOff, onTips }) {
               <span aria-hidden="true" className="howto-caret shrink-0 text-[var(--game-muted)]">+</span>
             </summary>
             {locked ? (
-              <p data-howto-need className="px-3 pb-3 font-pixel text-[0.5rem] leading-4 text-[var(--game-dim)]">Unlocks with {guide.unlocks}. COMING SOON</p>
+              <p data-howto-need className="flex items-start gap-1 px-3 pb-3 font-pixel text-[0.5rem] leading-4 text-[var(--game-dim)]"><Lock className="mt-px h-3 w-3 shrink-0" aria-hidden="true" /><span className="min-w-0">LOCKED · Unlocks with {guide.unlocks}.</span></p>
             ) : (
               <ul className="space-y-2 px-3 pb-3">
                 {guide.lines.map((line) => (
@@ -428,14 +430,15 @@ export function SpecialtyList({ state, onCommit }) {
         {SPECIALTIES.map((spec) => {
           const owned = picked.includes(spec.id);
           const job = state.researchJob && state.researchJob.id === spec.id ? state.researchJob : null;
-          const open = canCommit(state, spec.id);
+          const why = specialtyBlock(state, spec.id);
+          const open = !why;
           const live = job ? timedProgress(job.startedAt, RESEARCH_MS) : null;
           return (
             <div key={spec.id} data-help-scope className="mt-3 border-2 border-[var(--game-border)] p-3">
               <div className="flex items-start gap-2">
                 <div className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-2">
                   <h3 className="font-pixel text-[0.65rem]">{spec.name}</h3>
-                  <span className="font-term text-lg text-[var(--game-muted)]">{spec.cost} R&amp;D</span>
+                  <span className="font-term text-lg text-[var(--game-muted)]">{specialtyCost(state).toLocaleString("en-US")} R&amp;D</span>
                 </div>
                 <ItemHelp kind="specialty" id={spec.id} state={state} name={spec.name} className="-mr-2 -mt-2.5" />
               </div>
@@ -452,6 +455,7 @@ export function SpecialtyList({ state, onCommit }) {
                   <GoldButton disabled={!open} onClick={() => onCommit(spec.id)} dataAttr={spec.id}>
                     <span className="font-pixel text-[0.6rem]">PICK {spec.name}</span>
                   </GoldButton>
+                  {why ? <p data-specialty-why={spec.id} className="mt-1 font-term text-lg leading-5 text-[var(--game-muted)]">{why}</p> : <p className="mt-1 font-term text-lg leading-5 text-[var(--game-muted)]">The points are spent when the research starts.</p>}
                 </div>
               )}
             </div>

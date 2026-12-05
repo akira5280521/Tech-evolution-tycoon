@@ -10,12 +10,14 @@ const REAL_COMPANIES = [
   "IBM", "Cray", "DEC", "Intel", "AMD", "NVIDIA", "Nvidia", "Compaq", "Dell", "SGI", "Silicon Graphics", "Fujitsu", "NEC", "Google",
   "Motorola", "Samsung", "Corsair", "Cisco", "Microsoft", "Atari", "Sony", "Apple", "Commodore", "Seagate", "Western Digital",
   "Logitech", "Razer", "Creative Labs", "Calxeda", "Hewlett", "HPE", "Sun Microsystems", "Tandem", "NetApp", "Cerebras",
-  "Mellanox", "Texas Instruments", "Zilog", "Cyrix", "Ampere", "Thinking Machines", "Control Data", "CDC", "Ferranti",
+  "Mellanox", "Rosewill", "Alphacool", "Super Micro", "Supermicro", "CoolIT", "Vertiv", "Motivair", "Texas Instruments", "Zilog", "Cyrix", "Ampere", "Thinking Machines", "Control Data", "CDC", "Ferranti",
 ];
 // Earlier parody spellings, too close to the real names (renamed Nov 2026).
 const OLD_NEAR_COPIES = ["Creatix", "Corsar", "Motorala", "Samsong", "NEZ", "Mitts", "Cyrus", "Atarri", "Macrohard", "Lyan Lee", "Hays", "Fujitsa", "Fractel", "Western Data", "Tsang", "Rowland", "Noctuo", "NZXZ", "Logitek", "Arem", "Akorn", "Abyte", "TriCom", "Texan Instruments", "Sinclare", "Moss", "Melanox", "Happaug", "Diamant", "Ensonix", "Amstrid", "VideoLogique", "Viatek", "Thermaltech", "Sonee", "Razor", "Quantim", "Purely", "NextGen", "Matrix", "Ioma", "Ess Three", "Elgatto", "EMZ", "Backblayz", "Arktik", "Antek", "Adapto", "Zalmon", "Xerux", "Wootin", "Votrix", "Vidix", "Teletipe", "SynOptix", "SyQuist", "Sugart", "Stanfield", "Silverstoner", "Scythie", "Rodima", "Promys", "Plantronix", "Osbourne", "Orchis", "OXZ", "Novel", "Novacion", "M&Arr", "Maxtel", "Linksis", "Leer Siegel", "Imsy", "Imagin", "Hite", "Herakles", "Gravitas", "Gatewey", "EVGO", "DFX", "Cromecco", "Covax", "Connor", "Centaurus", "Bigfeet", "Auzentek", "Asetech", "Aquanta", "Alienwhere", "Agea", "AdLab", "ASD", "Calxedon", "Amperion", "Sysco", "Kalpanna", "Cerebrus", "Tandum", "Fusionio", "NetApt", "ClearSpead", "RLZ", "APZ", "StorageTec", "Caterpiller", "Open Compute", "US Robots", "Chips & Technix", "Rendix", "Processor Techne", "Media Visia", "Danger Din", "Alpha Novatek",
   // Swapped after a name check found real companies with these names.
-  "4Com", "R&M", "Videon", "Eastern Digital", "Adaptix", "SynapTix", "Viaduct", "Quantro", "S-Cubed", "Vast Research", "Voxtra", "APX Power", "Relax Technologies"];
+  "4Com", "R&M", "Videon", "Eastern Digital", "Adaptix", "SynapTix", "Viaduct", "Quantro", "S-Cubed", "Vast Research", "Voxtra", "APX Power", "Relax Technologies",
+  // Dec 5, 2026: one letter off Alpicool (a registered trademark), and close to Rosewill.
+  "Alpincool", "Reedwill"];
 
 const words = (list) => new RegExp(`(?<![A-Za-z0-9])(${list.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![A-Za-z0-9])`);
 const REAL = words(REAL_COMPANIES);

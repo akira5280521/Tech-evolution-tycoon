@@ -9,11 +9,12 @@ import { inGameMonth } from "@/lib/research";
 import { monthName } from "@/lib/releaseMonths";
 import { PREFS_EVENT } from "@/lib/gamePrefs";
 import { HUB_LABEL, HUB_ROUTE } from "@/lib/hub";
-import { progressLabel } from "@/lib/progress";
+import { barWidth, progressLabel } from "@/lib/progress";
 import BottomTabs from "./BottomTabs";
 import { ItemHelp, TipCard } from "./HintSheet";
 import NewsTicker from "./NewsTicker";
 import { useGameState } from "./GameState";
+import FloorArt from "./FloorArt";
 
 export function BackButton({ to = "/" }) {
   return (
@@ -171,7 +172,7 @@ function Breadcrumb({ title, via }) {
   );
 }
 
-export default function ScreenShell({ title, subtitle, children, backTo = "/", titleIcon, crumbVia } = {}) {
+export default function ScreenShell({ title, subtitle, children, backTo = "/", titleIcon, crumbVia, floor } = {}) {
   const embedded = useContext(EmbedCtx);
   const { state } = useGameState();
   if (embedded) return <div data-embedded className="space-y-3">{children}</div>;
@@ -205,7 +206,10 @@ export default function ScreenShell({ title, subtitle, children, backTo = "/", t
           </div>
         </div>
       </header>
-      <main className="safe-x mx-auto max-w-4xl space-y-3 px-3 py-4">{children}</main>
+      <main className="safe-x mx-auto max-w-4xl space-y-3 px-3 py-4">
+        {floor && <FloorArt floor={floor} className="h-28" />}
+        {children}
+      </main>
       <BottomTabs />
       <TipCard />
     </div>
@@ -340,12 +344,12 @@ export function ProgressBar({ progress, label, dataAttr = "" }) {
         <div
           className="h-full bg-[var(--game-accent)] transition-[width] duration-700 ease-linear"
           style={{
-            width: `${progress.pct}%`,
+            width: `${barWidth(progress)}%`,
             backgroundImage: "repeating-linear-gradient(90deg, transparent 0 6px, rgba(0,0,0,0.35) 6px 8px)",
           }}
         />
       </div>
-      <p data-progress-text className="mt-1 font-term text-base leading-5 text-[var(--game-muted)]">{text}</p>
+      <p data-progress-text className="mt-1 truncate font-term text-base leading-5 tabular-nums text-[var(--game-muted)]">{text}</p>
     </div>
   );
 }

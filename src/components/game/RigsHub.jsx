@@ -1,13 +1,14 @@
 import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
-import { FlaskConical, Gamepad2, Trophy, Zap } from "lucide-react";
+import { FlaskConical, Gamepad2, Lock, Trophy, Zap } from "lucide-react";
 import { HUB_ITEMS, HUB_LABEL } from "@/lib/hub";
-import { companyName } from "@/lib/company";
+import { cleanCompanyName, companyName } from "@/lib/company";
 import { investorsFor } from "@/lib/gameConfig";
 import { useGameState } from "./GameState";
 import ScreenShell from "./chrome";
 import { hqCardHasDot, readyDots } from "@/lib/ready";
 import { ReadyDot } from "./ReadyDot";
+import FloorArt from "./FloorArt";
 
 function GoButton({ id, disabled }) {
   const cls = `inline-flex min-h-12 min-w-14 shrink-0 self-center items-center justify-center border-2 px-3 font-pixel text-[0.55rem] shadow-[3px_3px_0_0_#000] ${
@@ -25,13 +26,13 @@ function GoButton({ id, disabled }) {
 const tileBase = "relative flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 border-2 p-2 text-center shadow-[3px_3px_0_0_#000]";
 
 // One room on a floor card: a small tappable tile. Locked rooms are greyed
-// with "Coming soon" and can't be tapped.
+// with a lock and what opens them, and can't be tapped.
 function RoomTile({ id, label, to, hash, locked, dot, need }) {
   if (locked) {
     return (
       <div aria-disabled="true" data-hub-room={id} data-locked="" className={`${tileBase} border-[var(--game-border)] bg-[var(--game-panel)] text-[var(--game-dim)] opacity-60`}>
         <span className="font-pixel text-[0.5rem] leading-4">??? {label}</span>
-        <span className="font-term text-sm leading-4">{need || "Coming soon"}</span>
+        <span className="flex items-center gap-1 font-term text-sm leading-4"><Lock className="h-3 w-3 shrink-0" aria-hidden="true" />{need || "Locked"}</span>
       </div>
     );
   }
@@ -48,6 +49,7 @@ function RoomTile({ id, label, to, hash, locked, dot, need }) {
 function Floor({ id, floor, title, icon: Icon, to, dot, children, headAttr }) {
   return (
     <section data-hq-floor={id} className="border-2 border-[var(--game-border-strong)] bg-[var(--game-card)] p-2 shadow-[4px_4px_0_0_#000]">
+      <Link to={to} tabIndex={-1} aria-hidden="true" className="mb-2 block"><FloorArt floor={id} /></Link>
       <Link to={to} {...headAttr} className="relative flex min-h-12 items-center gap-2 px-1">
         <span data-floor-label className="shrink-0 border-2 border-[var(--game-violet-border)] px-1 font-pixel text-[0.5rem] leading-5 text-[var(--game-violet)]">{floor}</span>
         <Icon className="h-5 w-5 shrink-0 text-[var(--game-accent)]" aria-hidden="true" />
@@ -70,7 +72,7 @@ export default function RigsHub() {
   const prestigeOpen = (state.investors || 0) > 0 || !!state.prestiged || (state.lifetime || 0) >= 1e8 || investorsFor(state.lifetime) > 0;
   const plantDot = HUB_ITEMS.some((item) => item.open(state) && hqCardHasDot(dots, item.id));
   return (
-    <ScreenShell title={HUB_LABEL} subtitle={`${companyName(state)}: your company, floor by floor.`}>
+    <ScreenShell title={HUB_LABEL} subtitle={cleanCompanyName(state.companyName) ? `${companyName(state)}: your company, floor by floor.` : "Your company, floor by floor."}>
       <div data-hq-floors className="space-y-3">
         <Floor id="boost" floor="4F" title="BOARDROOM · BOOST" icon={Zap} to="/boost" dot={(dots.boost || []).length > 0}>
           <RoomTile id="boost-now" label="NOW" to="/boost" hash="now" />
@@ -85,6 +87,7 @@ export default function RigsHub() {
           <RoomTile id="rd-lab" label="LAB" to="/research" hash="lab" dot={research.some((k) => k.startsWith("lab:"))} />
         </Floor>
         <section data-hq-floor="plants" className="border-2 border-[var(--game-border-strong)] bg-[var(--game-card)] p-2 shadow-[4px_4px_0_0_#000]">
+          <div className="mb-2"><FloorArt floor="plants" /></div>
           <div className="relative flex min-h-12 items-center gap-2 px-1">
             <span data-floor-label className="shrink-0 border-2 border-[var(--game-violet-border)] px-1 font-pixel text-[0.5rem] leading-5 text-[var(--game-violet)]">2F</span>
             <span className="min-w-0 flex-1 font-pixel text-[0.6rem] leading-5 text-[var(--game-accent)]">HARDWARE · PLANTS</span>
@@ -125,8 +128,10 @@ function PlantCard({ item, state, dots }) {
         {icon}
         <div className="min-w-0 flex-1">
           <p className="truncate font-pixel text-[0.55rem] leading-5">??? <span className="text-[var(--game-dim)]">{item.label}</span></p>
-          <p data-hub-need className="truncate font-pixel text-[0.5rem] leading-4">{item.need?.(state) || "Unlocks later in the timeline."}</p>
-          <p className="font-pixel text-[0.5rem] leading-4">COMING SOON</p>
+          <p data-hub-need className="flex items-start gap-1 font-pixel text-[0.5rem] leading-4">
+            <Lock data-lock-icon className="mt-px h-3 w-3 shrink-0" aria-hidden="true" />
+            <span className="min-w-0 break-words">{item.need?.(state) || "Unlocks later in the timeline."}</span>
+          </p>
         </div>
         <GoButton id={item.id} disabled />
       </div>

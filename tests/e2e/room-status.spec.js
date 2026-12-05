@@ -22,10 +22,12 @@ test("server room status: real kW and FLOPS, red Heat and Power bars with alerts
   await expect(panel.locator("[data-status-bar]")).toHaveCount(4);
   await expect(panel.locator("[data-status-bar='compute']")).toContainText("COMPUTE");
   await expect(panel.locator("[data-status-bar='compute'] [data-status-value]")).toContainText("/ 320 MFLOPS");
-  await expect(panel.locator("[data-status-bar='heat'] [data-status-value]")).toContainText("230 kW /");
+  // Figures read made / needed: cooling / heat, supply / draw.
+  await expect(panel.locator("[data-status-bar='heat'] [data-status-value]")).toContainText("/ 230 kW");
   await expect(panel.locator("[data-status-bar='heat']")).toHaveAttribute("data-bad", "");
-  await expect(panel.locator("[data-status-bar='heat'] [data-status-alert]")).toContainText("Cooling short: add");
-  await expect(panel.locator("[data-status-bar='power'] [data-status-alert]")).toContainText("Power short: add");
+  await expect(panel.locator("[data-status-bar='heat'] [data-status-alert]")).toContainText("Freon cooling short in the machine room");
+  await expect(panel.locator("[data-status-bar='power'] [data-status-alert]")).toContainText("Power short in the machine room");
+  await expect(panel.locator("[data-status-legend]")).toContainText("▲ = needed");
   await expect(panel.locator("[data-status-bar='storage']")).not.toHaveAttribute("data-bad", "");
   await expect(panel.locator("[data-status-mark]")).toHaveCount(4);
   await expect(panel.locator("[data-status-summary]")).toContainText("3 online");
@@ -41,7 +43,7 @@ test("server room status: real kW and FLOPS, red Heat and Power bars with alerts
   expectClean(seen);
 });
 
-test("a healthy room has no red bars; the mine and cluster show Coming soon until reached", async ({ page }) => {
+test("a healthy room has no red bars; the mine and cluster show LOCKED until reached", async ({ page }) => {
   const seen = await open(page, "/facilities/servers", through("supercomputers", { servers: { cray1: 1, mgset: 2, freon: 2, pack3330: 1 } }));
   const panel = page.locator("[data-room-status='servers']");
   await expect(panel.locator("[data-status-bar]")).toHaveCount(4);
@@ -50,7 +52,7 @@ test("a healthy room has no red bars; the mine and cluster show Coming soon unti
   await page.goto("/facilities/mine");
   const mine = page.locator("[data-room-status='mine']");
   await expect(mine).toHaveAttribute("data-locked", "");
-  await expect(mine.locator("[data-status-summary]")).toHaveText("COMING SOON");
+  await expect(mine.locator("[data-status-summary]")).toHaveText("LOCKED");
   await expect(mine.locator("[data-status-bar]")).toHaveCount(4);
   expectClean(seen);
 });

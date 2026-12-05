@@ -41,6 +41,8 @@ export function normalizePrefs(raw) {
     monitorDisplay: src.monitorDisplay === "green" || src.monitorDisplay === "amber" || src.monitorDisplay === "color" ? src.monitorDisplay : "era",
     contrast: src.contrast === true,
     colorblind: src.colorblind === true,
+    // Room animations default on. Off holds every room at frame 0 (same as Reduce motion).
+    roomAnim: src.roomAnim !== false,
     goalsHidden: src.goalsHidden === true,
     // The game screen section last shown: "tech" (default) or "supply".
     gameSection: src.gameSection === "supply" ? "supply" : "tech",

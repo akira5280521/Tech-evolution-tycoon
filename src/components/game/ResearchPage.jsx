@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import {
   RESEARCH_TABS,
   canStartResearch,
@@ -6,6 +7,7 @@ import {
   researchItem,
   researchCost,
   researchLock,
+  researchPrereqs,
   researchRows,
   researchSpeed,
   researchUnlocks,
@@ -17,6 +19,7 @@ import {
   researchMaterials,
   inGameMonth,
   queueBlock,
+  queueStarts,
   researchSection,
   researchWhereLabel,
   serverTier,
@@ -24,9 +27,10 @@ import {
 } from "@/lib/research";
 import { monthName } from "@/lib/releaseMonths";
 import { REFINED } from "@/lib/gameConfig";
+import { isRefined, needsRefineLabel, storageHash } from "@/lib/refineHint";
 import { useGameState } from "./GameState";
 import { GoldButton, Panel, ProgressBar } from "./chrome";
-import { techProgress } from "@/lib/progress";
+import { formatLeft, techProgress } from "@/lib/progress";
 import { ItemHelp } from "./HintSheet";
 import { SearchBox } from "./SearchBox";
 import { matchesSearch, revealedHaystack } from "@/lib/searchText";
@@ -74,7 +78,20 @@ function tabsFor(section) {
 
 // The full TECH timeline, as the TECH tab of the R&D menu. focusId: a
 // project to open and scroll to (from GO TO TECH or a NEXT goal).
+// A queued row counts down to its start (running job left + the projects
+// ahead of it), not the project's own length, which stays on the cost line.
+// One fixed line so the row never changes height as it ticks.
+function QueueStart({ start }) {
+  const text = !start ? "" : typeof start.startsInMs === "number" ? `STARTS IN ${formatLeft(start.startsInMs).toUpperCase()}` : `WAITS: ${start.note}`;
+  return (
+    <p data-research-starts className="h-4 truncate font-pixel text-[0.5rem] leading-4 tabular-nums text-[var(--game-muted)]">
+      {text}
+    </p>
+  );
+}
+
 export default function TechList({ focusId = "" }) {
+  const navigate = useNavigate();
   const { state, startTech, queueTech, noteTutorialPage, markReadyView } = useGameState();
   const [section, setSection] = useState("home");
   const [tab, setTab] = useState("cpu");
@@ -117,6 +134,7 @@ export default function TechList({ focusId = "" }) {
   const jobs = techJobs(state);
   const twoSlots = secondTechSlot(state);
   const speed = researchSpeed(state);
+  const starts = queueStarts(state, speed);
   const month = inGameMonth(state);
   const mark1 = researchItem("srv-mark1");
   const needsServer = !!mark1 && playerYear(state) >= mark1.year && !(state.techDone || []).includes("srv-mark1") && !jobs.some((j) => j.id === "srv-mark1");
@@ -244,8 +262,8 @@ export default function TechList({ focusId = "" }) {
                 <div className={`min-w-0 flex-1 ${lock ? "opacity-60" : ""}`}>
                   <p className="break-words font-pixel text-[0.55rem] leading-4 text-[var(--game-fg)] [overflow-wrap:anywhere]">{entry.year >= 1000 ? `${monthName(entry.month)} ${entry.year}` : entry.year} · {entry.name}</p>
                   <p data-research-where className="font-pixel text-[0.45rem] leading-4 text-[var(--game-violet,var(--game-muted))]">USED IN: {researchWhereLabel(entry).toUpperCase()}</p>
-                  {!done && entry.prereq && researchItem(entry.prereq) && (
-                    <p data-research-after className="break-words font-term text-base leading-5 text-[var(--game-muted)]">After: {researchItem(entry.prereq).name}{(state.techDone || []).includes(entry.prereq) ? " (done)" : ""}</p>
+                  {!done && researchPrereqs(entry).some((id) => researchItem(id)) && (
+                    <p data-research-after className="break-words font-term text-base leading-5 text-[var(--game-muted)]">After: {researchPrereqs(entry).map((id) => researchItem(id)).filter(Boolean).map((prior) => `${prior.name}${(state.techDone || []).includes(prior.id) ? " (done)" : ""}`).join(", ")}</p>
                   )}
                   <p className="break-words font-term text-base leading-5 text-[var(--game-muted)]">{entry.spec}</p>
                   {opens.length > 0 && (
@@ -261,7 +279,10 @@ export default function TechList({ focusId = "" }) {
                       <ProgressBar progress={techProgress(jobs.find((j) => j.id === entry.id), speed)} label={`${entry.name} research`} dataAttr="tech" />
                     </div>
                   ) : lock && queued ? (
-                    <p data-research-queued className="mt-1 font-pixel text-[0.5rem] leading-4 text-[var(--game-accent)]">IN THE QUEUE · {lock}</p>
+                    <div className="mt-1">
+                      <p data-research-queued className="font-pixel text-[0.5rem] leading-4 text-[var(--game-accent)]">IN THE QUEUE · {lock}</p>
+                      <QueueStart start={starts[entry.id]} />
+                    </div>
                   ) : lock && qBlock === null ? (
                     <div className="mt-2">
                       <p data-research-lock className="font-pixel text-[0.5rem] leading-4 text-[var(--game-muted)]">{lock}: it can wait behind it in the queue.</p>
@@ -286,8 +307,26 @@ export default function TechList({ focusId = "" }) {
                         {" · "}
                         {formatDuration(entry.durationMs / researchSpeed(state))}
                       </p>
+                      {researchMaterials(entry) && Object.entries(researchMaterials(entry)).some(([key, n]) => isRefined(key) && (state.supply?.[key] || 0) < n) && (
+                        <div data-research-refine className="mt-1 flex flex-wrap gap-2">
+                          {Object.entries(researchMaterials(entry)).filter(([key, n]) => isRefined(key) && (state.supply?.[key] || 0) < n).map(([key]) => (
+                            <button
+                              key={key}
+                              type="button"
+                              data-research-refine={key}
+                              onClick={() => navigate({ to: "/", hash: storageHash(key) })}
+                              className="min-h-12 border-2 border-[var(--game-accent)] px-3 font-pixel text-[0.5rem] leading-4 text-[var(--game-accent)] shadow-[3px_3px_0_0_#000]"
+                            >
+                              {needsRefineLabel(key)}
+                            </button>
+                          ))}
+                        </div>
+                      )}
                       {queued ? (
-                        <p data-research-queued className="font-pixel text-[0.5rem] leading-4 text-[var(--game-accent)]">IN THE QUEUE</p>
+                        <div>
+                          <p data-research-queued className="font-pixel text-[0.5rem] leading-4 text-[var(--game-accent)]">IN THE QUEUE</p>
+                          <QueueStart start={starts[entry.id]} />
+                        </div>
                       ) : state.techJob && qBlock === null ? (
                         <GoldButton dataAttr={`queue-${entry.id}`} onClick={() => queueTech(entry.id)}>
                           <span className="font-pixel text-[0.55rem]">ADD TO QUEUE</span>

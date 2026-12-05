@@ -3,8 +3,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  QUEUE_SLOTS, advanceResearch, buyQueueSlot, canQueueResearch, queueBlock, queueResearch, queueSlotQuote, queueSlots, queueWait,
-  readTechQueue, researchCost, researchItem, researchSection, researchWhere, researchWhereLabel, serverTier, startResearch, unqueueResearch,
+  QUEUE_SLOTS, advanceResearch, buyQueueSlot, canQueueResearch, queueBlock, queueResearch, queueSlotQuote, queueSlots, queueStarts, queueWait,
+  readTechQueue, researchCost, researchItem, researchPrereqs, researchSection, researchWhere, researchWhereLabel, serverTier, startResearch, unqueueResearch,
 } from "../../src/lib/research.js";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
 import { cleanLab } from "../../src/lib/empire.js";
@@ -97,8 +97,46 @@ test("server tiers: the Chippewa 1 is a supercomputer after the 7600, the 11/780
   assert.equal(serverTier(researchItem("srv-1120")), "mini");
   assert.equal(serverTier(researchItem("srv-780")), "mini");
   assert.equal(serverTier(researchItem("srv-cray1")), "super");
-  assert.equal(researchItem("srv-cray1").prereq, "srv-7600");
+  assert.ok(researchPrereqs(researchItem("srv-cray1")).includes("srv-7600"));
+  assert.ok(researchPrereqs(researchItem("srv-cray1")).includes("cool-freon"));
   assert.equal(serverTier(researchItem("srv-7600")), "super");
   assert.equal(researchItem("srv-1120").prereq, "srv-pdp8");
   assert.equal(serverTier(researchItem("cpu-386")), null);
+});
+
+// GD-15 (Dec 2, 2026): "VDM-1 IN THE QUEUE 40s" never counted down. Queued rows
+// show time until they start: what is left of the running job, plus the
+// projects ahead of them.
+test("queued projects count down to their start, then the next one", () => {
+  const s = at("homepc", { lab: { queueSlots: 2 } });
+  const first = researchItem("srv-mark1");
+  const tape = researchItem("store-tape");
+  const second = researchItem("srv-7090");
+  startResearch(s, first.id);
+  queueResearch(s, tape.id);
+  queueResearch(s, second.id);
+  const speed = 1;
+  let st = queueStarts(s, speed);
+  assert.equal(st[tape.id].startsInMs, first.durationMs);
+  assert.equal(st[second.id].startsInMs, first.durationMs + tape.durationMs);
+  // It counts down as the running job advances.
+  s.techJob.progressMs = first.durationMs / 2;
+  st = queueStarts(s, speed);
+  assert.equal(st[tape.id].startsInMs, first.durationMs / 2);
+  // Faster research brings the start closer.
+  assert.equal(queueStarts(s, 2)[tape.id].startsInMs, first.durationMs / 4);
+});
+
+test("an idle lab whose next project is held up gives a reason, not a time", () => {
+  const s = at("homepc", { lab: { queueSlots: 2 } });
+  startResearch(s, "srv-mark1");
+  queueResearch(s, "store-tape");
+  queueResearch(s, "store-hdd");
+  s.techJob = null;
+  s.data = 0;
+  const st = queueStarts(s, 1);
+  assert.match(st["store-tape"].note, /Waiting for/);
+  assert.equal(st["store-tape"].startsInMs, undefined);
+  assert.match(st["store-hdd"].note, /^After /);
+  assert.deepEqual(queueStarts({ techQueue: [] }, 1), {});
 });

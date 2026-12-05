@@ -8,7 +8,7 @@ import { ItemHelp } from "./HintSheet";
 // The next era, still hidden ("???") until every need is met: owning enough
 // of the one before it, and earning enough this run. Each need shows its
 // progress.
-export default function LockedRow({ index, id, state, onOpen }) {
+export default function LockedRow({ index, id, state, onOpen, onNeed = null }) {
   const needs = eraNeeds(state, index);
   const navigate = useNavigate();
   // The run calendar against the real year this era arrived.
@@ -33,13 +33,30 @@ export default function LockedRow({ index, id, state, onOpen }) {
           const pct = Math.max(0, Math.min(100, (n.have / n.need) * 100));
           if (n.kind === "material") {
             const pct = Math.max(0, Math.min(100, (n.have / n.need) * 100));
+            const tap = !n.met && !n.paid && onNeed;
+            const label = (
+              <>
+                {n.met ? "✓ " : ""}
+                {n.label}
+                {n.paid ? "" : ` (${Math.floor(Math.min(n.have, n.need)).toLocaleString("en-US")}/${n.need.toLocaleString("en-US")})`}
+              </>
+            );
             return (
               <div key={`material-${n.key}`} data-era-need={n.kind} data-era-material={n.key} data-met={n.met ? "1" : "0"} className="mt-1">
-                <p className={`break-words font-term text-base leading-5 ${n.met ? "text-[var(--game-accent)]" : "text-[var(--game-muted)]"}`}>
-                  {n.met ? "✓ " : ""}
-                  {n.label}
-                  {n.paid ? "" : ` (${Math.floor(Math.min(n.have, n.need)).toLocaleString("en-US")}/${n.need.toLocaleString("en-US")})`}
-                </p>
+                {tap ? (
+                  <button
+                    type="button"
+                    data-era-material-tap={n.key}
+                    onClick={() => onNeed(n.key)}
+                    className="mt-1 min-h-12 w-full border-2 border-[var(--game-accent)] px-3 text-left font-term text-base leading-5 text-[var(--game-accent)] shadow-[3px_3px_0_0_#000]"
+                  >
+                    {label}
+                  </button>
+                ) : (
+                  <p className={`break-words font-term text-base leading-5 ${n.met ? "text-[var(--game-accent)]" : "text-[var(--game-muted)]"}`}>
+                    {label}
+                  </p>
+                )}
                 {!n.paid && (
                   <div className="mt-0.5 h-3 border-2 border-[var(--game-border)] bg-[var(--game-bg)]" aria-hidden="true">
                     <div className={`h-full ${n.met ? "bg-[var(--game-accent)]" : "bg-[var(--game-dim)]"}`} style={{ width: `${pct}%` }} />

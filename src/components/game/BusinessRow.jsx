@@ -1,3 +1,4 @@
+import { needsRefineLabel, materialName, isRefined } from "@/lib/refineHint";
 import { Fragment, memo, useEffect, useRef, useState } from "react";
 import { fullMoney } from "@/lib/fullNumber";
 import { formatLeft, stageAt } from "@/lib/stages";
@@ -290,7 +291,7 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
                 onClick={() => onNeed(key)}
                 className="min-h-12 border-2 border-[var(--game-danger)] bg-[var(--game-panel)] px-2 font-pixel text-[0.5rem] leading-4 text-[var(--game-danger)] shadow-[2px_2px_0_0_#000]"
               >
-                Needs {key} &gt;
+                {isRefined(key) ? needsRefineLabel(key) : `Needs ${materialName(key)} >`}
               </button>
             ))}
           </div>
@@ -379,12 +380,12 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
           >
             <span className="block break-words">Hire {cfg.managerName}</span>
             <span className="block break-words text-sm leading-4">
-              {hireLocked ? `Own ${hireNeed} to unlock · you have ${st.owned}` : hireCostLine}
+              {hireLocked ? `Own ${hireNeed} to unlock · you have ${st.owned}` : noBoss ? "No managers in this challenge" : commissioning ? "Hire once it opens" : hireCostLine}
             </span>
             {/* Room kept for "need more cash" while it is affordable too. */}
             {!hireLocked && (
-              <span data-hire-need={affordable ? undefined : ""} aria-hidden={affordable} className={`block truncate whitespace-nowrap font-term text-sm leading-4 ${affordable ? "invisible" : ""}`}>
-                {affordable ? "\u00a0" : `${money(hirePrice - cash)} to go`}
+              <span data-hire-need={affordable ? undefined : ""} aria-hidden={affordable || noBoss} className={`block truncate whitespace-nowrap font-term text-sm leading-4 ${affordable || noBoss ? "invisible" : ""}`}>
+                {affordable || noBoss ? "\u00a0" : `${money(hirePrice - cash)} to go`}
               </span>
             )}
           </button>

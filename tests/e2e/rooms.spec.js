@@ -74,7 +74,7 @@ const serversSave = (serverParts, year) => ({
   opts: { prefs: {} },
 });
 
-test("the bench room shows owned start parts, and mine is a coming-soon strip", async ({ page }) => {
+test("the bench room shows owned start parts, and the locked mine is a dimmed room", async ({ page }) => {
   const { save, opts } = benchSave(1, { "k-atdesk": 1, "y-5151": 1, "c-286": 1, "p-at150": 1 });
   const seen = await open(page, "/facilities/bench", save, opts);
   await tipsOff(page);
@@ -87,7 +87,7 @@ test("the bench room shows owned start parts, and mine is a coming-soon strip", 
   await expect(room.locator("[data-room-unlock='y-ms3d']")).toHaveCount(0);
   await page.goto("/facilities/mine");
   await page.locator("nav[aria-label='Main navigation']").waitFor();
-  await expect(page.locator("[data-facility-room='mine'][data-room-soon]")).toContainText("Room coming soon");
+  await expect(page.locator("[data-room-locked='mine'] [data-facility-room='mine']")).toBeVisible();
   expectClean(seen);
 });
 
@@ -151,7 +151,7 @@ const outsideBanner = (page, id) => page.evaluate((facility) => {
 
 test("buying a machine changes the room art at once, with no reopen (items 2 and 49)", async ({ page }) => {
   const { save, opts } = serversSave({ tab601: 1 }, 1977);
-  save.techDone = ["srv-mark1", "srv-7090", "srv-360"];
+  save.techDone = ["srv-mark1", "pwr-mgset", "cool-roomac", "srv-7090", "srv-360"];
   const seen = await open(page, "/facilities/servers", save, opts);
   await tipsOff(page);
   const room = page.locator("[data-facility-room='servers']");
@@ -197,8 +197,17 @@ test("every servers stage draws inside the banner, with floor shadows and no des
   const { save, opts } = serversSave({ tab601: 6 }, 1931);
   await open(page, "/facilities/servers", save, opts);
   await tipsOff(page);
-  await expect(page.locator("[data-facility-room='servers'] [data-room-shadow]")).toHaveCount(6);
+  // The 601s carry a soft shadow in their own sprite, so the room adds none on top (no double band).
+  await expect(page.locator("[data-facility-room='servers'] [data-room-shadow]")).toHaveCount(0);
   await page.close();
+  // A machine sprite with no shadow of its own (Cray-1) gets the shared floor shadow.
+  const crayPage = await browser.newPage();
+  await crayPage.setViewportSize({ width: 412, height: 915 });
+  const cray = serversSave({ cray1: 1 }, 1976);
+  await open(crayPage, "/facilities/servers", cray.save, cray.opts);
+  await tipsOff(crayPage);
+  await expect(crayPage.locator("[data-facility-room='servers'] [data-room-shadow]")).toHaveCount(1);
+  await crayPage.close();
 });
 
 test("the bench room draws inside the banner in each stage (items 28 and 55)", async ({ browser }) => {

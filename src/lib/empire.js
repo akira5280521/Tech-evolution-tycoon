@@ -5,6 +5,7 @@
 
 import { blankFacilities, facilityReport, noteFacilityNews, plantsHaveParts, readFacilities, recentNews, settleStages } from "./facilities.js";
 import { advanceResearch, awayBankCap } from "./research.js";
+import { playerYear } from "./eraYear.js";
 import { generationPayMult } from "./generations.js";
 import { anniversaryMult } from "./anniversaries.js";
 import { blankTutorial } from "./tutorial.js";
@@ -46,6 +47,8 @@ export const SINGULARITY_MAX = 4;
 // which the starter punch-card machine now stands in for (0.0.29).
 // Eras made 0.001 R&D a second each until 0.0.29; now research machines do.
 export const DATA_PER_ERA = 0;
+// The base (and the floor) of a permanent perk's price in R&D points, and what
+// a job started before the year-based price existed still costs.
 export const SPECIALTY_COST = 10;
 // Speed gate, mastery bar and badge count live on each era in BUSINESSES, so
 // the order of the rows can change without shifting these numbers.
@@ -350,6 +353,18 @@ export const SPECIALTIES = [
   { id: "velocity", name: "VELOCITY", cost: SPECIALTY_COST, blurb: "Every production cycle 8% faster, forever." },
   { id: "signal", name: "SIGNAL", cost: SPECIALTY_COST, blurb: "+10% all income, forever." },
 ];
+
+// A permanent perk (SCALE, VELOCITY, SIGNAL) costs 500 x 2^((year - 1970) / 15)
+// R&D points, doubling every 15 years, at the game year it is bought (Andrew,
+// Dec 3, 2026): 500 in 1970, 690 in 1977, 1,600 in 1995, 6,100 in 2024. The
+// price rounds to two significant figures and never drops under the old 10.
+export function specialtyCost(state) {
+  const year = playerYear(state);
+  const raw = 500 * Math.pow(2, (year - 1970) / 15);
+  if (!Number.isFinite(raw) || raw <= SPECIALTY_COST) return SPECIALTY_COST;
+  const step = Math.pow(10, Math.floor(Math.log10(raw)) - 1);
+  return Math.max(SPECIALTY_COST, Math.round(raw / step) * step);
+}
 
 export const CHALLENGES = [
   {
@@ -770,6 +785,18 @@ export function refineAmount(state, key) {
   const room = Math.floor(supplyCap(state, key) - (state?.supply?.[key] || 0));
   return Math.max(0, Math.min(REFINE_BATCH, raw, room));
 }
+// Why REFINE can't run, in the words the button shows, or null when it can.
+// The button used to say "NEED 10 COPPER PER UNIT" whenever it was off, even
+// with plenty of copper and the OF copper bins full (audit Dec 4, 2026).
+export function refineBlock(state, key) {
+  const spec = REFINED[key];
+  if (!spec) return "NOTHING TO REFINE";
+  if (!refiningOpen(state)) return "OPENS WITH INTEGRATED CIRCUITS";
+  if (timedJob(state?.refineJob)) return "THE REFINERY IS BUSY";
+  if (Math.floor(supplyCap(state, key) - (state?.supply?.[key] || 0)) <= 0) return `${(REFINED[key].short || key).toUpperCase()} BINS FULL`;
+  if (Math.floor((state?.supply?.[spec.from] || 0) / REFINE_RATIO) <= 0) return `NEED ${REFINE_RATIO} ${spec.from.toUpperCase()} PER UNIT`;
+  return null;
+}
 export function startRefine(state, key, now) {
   const amount = refineAmount(state, key);
   if (!(amount > 0)) return false;
@@ -829,6 +856,26 @@ export function swapQuote(state, from, to, amount, now = Date.now()) {
   const room = Math.max(0, Math.floor(supplyCap(state, to) - (state?.supply?.[to] || 0)));
   const get = Math.min(room, Math.floor(give * rate));
   return { give: get > 0 ? Math.min(give, Math.ceil(get / rate)) : 0, get };
+}
+// What the SWAP button shows, from one place so the label and enabled state
+// can't disagree (tester video, Dec 3, 2026: the button flickered between
+// "SWAP 9 FOR 206 WOOD" and "NOT ENOUGH TO SWAP" every half second while
+// the wood bins sat at the cap and rows took wood out and put it back).
+// Target bins that are full use the same 99% on / 98% off hold as the FULL
+// badge, so the state only changes when the bins really fill or empty.
+// { status: "ok" | "none" | "small" | "full", give, get }
+export function swapOffer(state, from, to, amount, now = Date.now()) {
+  if (from === to || !SUPPLY_KEYS.includes(from) || !SUPPLY_KEYS.includes(to)) return { status: "none", give: 0, get: 0 };
+  const give = Math.min(Math.floor(state?.supply?.[from] || 0), Math.floor(amount));
+  if (!(give > 0)) return { status: "none", give: 0, get: 0 };
+  const rate = (materialPrice(from, now) / Math.max(1e-12, materialPrice(to, now))) * (1 - SWAP_FEE);
+  if (Math.floor(give * rate) < 1) return { status: "small", give: 0, get: 0 };
+  if (supplyFullShown(state, to)) return { status: "full", give: 0, get: 0 };
+  const q = swapQuote(state, from, to, amount, now);
+  // Under the 98-99% hold there is room unless the bins are tiny; show the
+  // whole lot's worth then, and swapMaterial takes only what fits.
+  if (!(q.get > 0)) return { status: "ok", give, get: Math.floor(give * rate) };
+  return { status: "ok", give: q.give, get: q.get };
 }
 export function swapMaterial(state, from, to, amount, now = Date.now()) {
   const q = swapQuote(state, from, to, amount, now);
@@ -1291,10 +1338,13 @@ function copyTimedJob(job) {
   return clean ? { ...clean } : null;
 }
 
+// The perk's R&D points leave when the research STARTS (Andrew, Dec 3, 2026),
+// at the year's price, which the job keeps (cost) and marks paid.
 export function beginResearch(state, id, now) {
-  if (timedJob(state.researchJob)) return false;
-  if (!canCommit(state, id)) return false;
-  state.researchJob = { id, startedAt: now, readyAt: now + RESEARCH_MS };
+  if (specialtyBlock(state, id)) return false;
+  const cost = specialtyCost(state);
+  state.data -= cost;
+  state.researchJob = { id, startedAt: now, readyAt: now + RESEARCH_MS, cost, paid: true };
   state.modStamp = (state.modStamp || 0) + 1;
   return true;
 }
@@ -1308,6 +1358,13 @@ function applyUpgradeFlag(state, index, kind) {
   state.upgrades = { ...(state.upgrades || {}), [cfg.id]: up };
   state.modStamp = (state.modStamp || 0) + 1;
   return true;
+}
+
+// Whole seconds until a running upgrade install is done (0 when it is finished).
+// BOOST shows it on the other BUY buttons while one installs.
+export function installSecondsLeft(job, now = Date.now()) {
+  if (!job || !(job.readyAt > now)) return 0;
+  return Math.ceil((job.readyAt - now) / 1000);
 }
 
 // Spend now, install over a visible timer. The tick applies the flag.
@@ -1339,7 +1396,10 @@ export function finishTimedWork(state, now) {
   state.researchJob = research;
   if (research && jobDone(research, now)) {
     state.researchJob = null;
-    if (commitSpecialty(state, research.id)) notes.push({ type: "research", id: research.id });
+    // Already paid at the start. A job saved before that rule (no `paid`)
+    // was started at the old price and is never charged again.
+    if (grantSpecialty(state, research.id)) notes.push({ type: "research", id: research.id });
+    else if (research.paid && Number.isFinite(research.cost) && research.cost > 0) state.data = (state.data || 0) + research.cost;
   }
   const refine = timedJob(state.refineJob);
   state.refineJob = refine;
@@ -1453,20 +1513,39 @@ export function buyShopItem(state, id, now = Date.now()) {
   return { ok: true, cost: quote.cost, detail: "The next manager is free." };
 }
 
+// Why a perk can't start right now, in the player's words; null when it can.
+export function specialtyBlock(state, id) {
+  const spec = SPECIALTIES.find((entry) => entry.id === id);
+  if (!spec) return "That perk doesn't exist.";
+  if (timedJob(state.researchJob)) return "The lab is busy with another perk.";
+  if ((state.specialties || []).includes(id)) return `${spec.name} is already yours.`;
+  const slots = specialtySlots(state);
+  if ((state.specialties || []).length >= slots) return `All ${slots} perk ${slots === 1 ? "slot is" : "slots are"} taken.`;
+  const cost = specialtyCost(state);
+  const have = Math.floor(state.data || 0);
+  if (have < cost) return `Needs ${cost.toLocaleString("en-US")} R&D points; you have ${have.toLocaleString("en-US")}.`;
+  return null;
+}
+
 export function canCommit(state, id) {
-  if (timedJob(state.researchJob)) return false;
+  return !specialtyBlock(state, id);
+}
+
+function grantSpecialty(state, id) {
   if (!SPECIALTIES.some((entry) => entry.id === id)) return false;
   if ((state.specialties || []).includes(id)) return false;
   if ((state.specialties || []).length >= specialtySlots(state)) return false;
-  if ((state.data || 0) < SPECIALTY_COST) return false;
+  state.specialties = [...(state.specialties || []), id];
+  state.modStamp = (state.modStamp || 0) + 1;
   return true;
 }
 
-export function commitSpecialty(state, id) {
-  if (!canCommit(state, id)) return false;
-  state.data -= SPECIALTY_COST;
-  state.specialties = [...(state.specialties || []), id];
-  state.modStamp = (state.modStamp || 0) + 1;
+// Takes a perk at once for `cost` (the year's price by default). The lab's
+// research doesn't use it: beginResearch pays when it starts.
+export function commitSpecialty(state, id, cost = specialtyCost(state)) {
+  if ((state.data || 0) < cost) return false;
+  if (!grantSpecialty(state, id)) return false;
+  state.data -= cost;
   return true;
 }
 

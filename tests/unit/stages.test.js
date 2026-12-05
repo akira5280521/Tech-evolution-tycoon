@@ -10,7 +10,7 @@ import { BUSINESSES } from "../../src/lib/gameConfig.js";
 
 const part = (id) => PARTS.find((p) => p.id === id);
 const T0 = 1.8e12;
-const ALL_TECH = ["srv-mark1", "srv-7090", "srv-360", "srv-cray1", "store-tape"];
+const ALL_TECH = ["srv-mark1", "pwr-mgset", "cool-roomac", "srv-7090", "srv-360", "srv-cray1", "store-tape"];
 const at = (id) => BUSINESSES.findIndex((b) => b.id === id);
 const upTo = (id, extra = {}) => ({
   cash: 1e30, data: 1e6, techDone: ALL_TECH, lab: cleanLab({}),

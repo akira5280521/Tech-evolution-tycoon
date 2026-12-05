@@ -59,7 +59,7 @@ already in the design notes.
 | 4-bit calculator chip | 1971 | Chipwright 4004 | Intel 4004, for Calcicom | About 2,300 transistors, 740 kHz, 4-bit. Already on the Chipwright 4004 Museum card |
 | 8-bit kit chip | 1974 | Chipwright 8080 | Intel 8080, April 1974 | 8-bit, 2 MHz, NMOS, 40-pin. The chip in the first hobby kits |
 | 16-bit | 1978 | Chipwright 8086 | Intel 8086, 8 June 1978 | 16-bit, 5 to 10 MHz, about 29,000 transistors |
-| 32-bit | 1985 | Chipwright 386 | Intel 80386, 17 October 1985 | 32-bit, first sold at 16 MHz, about 275,000 transistors |
+| 32-bit | 1985 | Chipwright 386 | Intel 80386, 17 October 1985 | 32-bit, 12 MHz at launch (the first 386 PCs ran 16 MHz), about 275,000 transistors |
 | 64-bit | 2003 | Alder 64 | AMD Opteron, April 2003 | First chips to run the 64-bit PC instruction set. 130 nm. The desktop chip followed in September 2003 |
 | Dual-core | 2005 | Chipwright Dual | Intel Pentium D, May 2005 | Two cores in one package. First desktop parts at 2.8 GHz. Alder shipped a two-core chip the same month |
 | Many-core chiplets | 2017 | Alder 32 | AMD EPYC, 20 June 2017 | Up to 32 cores, four chips on one package, DDR4. The 2019 follow-on split compute chips from a separate I/O chip |

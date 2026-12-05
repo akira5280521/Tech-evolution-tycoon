@@ -8,6 +8,7 @@ import {
   queueSlotQuote,
   awayShiftQuote,
   queueSlots,
+  queueStarts,
   queueWait,
   researchCost,
   researchItem,
@@ -58,6 +59,7 @@ function QueueView({ state, onPick, onUnqueue }) {
   const queue = techQueue(state);
   const owned = queueSlots(state);
   const wait = queueWait(state);
+  const starts = queueStarts(state, speed);
   const spec = state.researchJob ? SPECIALTIES.find((s) => s.id === state.researchJob.id) : null;
   return (
     <div data-rd-queue className="space-y-3">
@@ -141,7 +143,7 @@ function QueueView({ state, onPick, onUnqueue }) {
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
-                <ProgressBar progress={{ pct: 0, done: false, leftMs: entry.durationMs / speed, waiting: true }} label={`${entry.name} waits`} dataAttr="queued" />
+                <ProgressBar progress={{ pct: 0, done: false, leftMs: entry.durationMs / speed, waiting: true, ...starts[entry.id] }} label={`${entry.name} waits`} dataAttr="queued" />
               </li>
             );
           })}
@@ -247,7 +249,7 @@ export default function RdPage() {
       (t.id === "lab" && [...ready].some((k) => k.startsWith("lab"))),
   }));
   return (
-    <ScreenShell title="R&D" subtitle="">
+    <ScreenShell title="R&D" subtitle="" floor="rd">
       <SubTabs tabs={tabs} active={tab} onPick={pick} name="rd" />
       {tab === "queue" && <QueueView state={state} onPick={pick} onUnqueue={unqueueTech} />}
       {tab === "tech" && <TechList focusId={focus} />}

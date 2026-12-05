@@ -1,7 +1,9 @@
 // Room status panel (T5 item 53): below each room scene, one bar per thing
-// the room runs on (compute, storage, heat, power, ...), each with a white
-// marker at its limit. A bar past its limit turns red with a boxed alert
-// naming what to add. Display only; mockup A (ingame_status_A_clean_v2).
+// the room runs on (compute, storage, heat, power, ...). The fill is what the
+// room makes or has; the white marker is what it needs, and it moves as the
+// need moves (Andrew, Dec 3, 2026). A fill that stops short of its marker
+// turns red with a boxed alert naming what to add. Display only; mockup A
+// (ingame_status_A_clean_v2).
 import { roomStatus } from "@/lib/roomStatus";
 
 const TONES = { blue: "#5698ec", green: "#56ce74", orange: "#ec9a4e", yellow: "#ecc84e", red: "#e24a4a" };
@@ -72,11 +74,11 @@ function StatIcon({ kind, color }) {
   );
 }
 
-function StatusBar({ b }) {
+export function StatusBar({ b, onFix }) {
   const color = b.bad ? TONES.red : TONES[b.tone] || TONES.blue;
-  const empty = b.value <= 0 && b.limit <= 0;
+  const empty = b.made <= 0 && b.need <= 0;
   return (
-    <div data-status-bar={b.id} data-bad={b.bad ? "" : undefined}>
+    <div data-status-bar={b.id} data-bad={b.bad ? "" : undefined} data-fill={(b.fill * 100).toFixed(2)} data-mark={(b.mark * 100).toFixed(2)}>
       <div className="flex items-center gap-2">
         <StatIcon kind={b.icon} color={color} />
         <span className="font-status text-base font-bold leading-5">{b.label}</span>
@@ -84,16 +86,28 @@ function StatusBar({ b }) {
       </div>
       <div className="relative mt-1 mb-3">
         <div className="status-track h-4 w-full overflow-hidden">
-          {!empty && <div className="status-fill h-full" style={{ width: `${Math.min(100, b.fill * 100)}%`, backgroundColor: color }} />}
+          {!empty && b.fill > 0 && <div data-status-fill className="status-fill h-full" style={{ width: `${Math.min(100, b.fill * 100)}%`, backgroundColor: color }} />}
         </div>
-        {!empty && b.limit > 0 && (
+        {!empty && b.need > 0 && (
           <div data-status-mark aria-hidden="true" className="pointer-events-none absolute -top-0.5" style={{ left: `calc(${(b.mark * 100).toFixed(2)}% - 1.5px)` }}>
             <div className="h-[22px] w-[3px] bg-white" />
             <div className="-ml-[4px] h-0 w-0 border-x-[5.5px] border-b-[6px] border-x-transparent border-b-white" />
           </div>
         )}
       </div>
-      {b.alert && (
+      {b.alert && b.fix && onFix ? (
+        // The alert names a part: tapping it opens that part in the shop below.
+        <button
+          type="button"
+          data-status-alert
+          data-fix-part={b.fix.partId}
+          onClick={() => onFix(b.fix)}
+          className="mb-2 block min-h-12 w-full border-2 border-[#e24a4a] bg-[#46161e] px-2 py-1 text-left font-status text-sm leading-5 text-[#ffb4b4]"
+        >
+          ! {b.alert}
+          <span className="block font-bold text-[#fff0f0]">TAP TO OPEN IT &gt;</span>
+        </button>
+      ) : b.alert && (
         <p data-status-alert role="status" className="mb-2 border-2 border-[#e24a4a] bg-[#46161e] px-2 py-1 font-status text-sm leading-5 text-[#ffb4b4]">
           ! {b.alert}
         </p>
@@ -102,19 +116,24 @@ function StatusBar({ b }) {
   );
 }
 
-export default function RoomStatus({ facilityId, state, summary, locked = false }) {
+export default function RoomStatus({ facilityId, state, summary, locked = false, onFix }) {
   const status = roomStatus(state, facilityId);
   return (
     <section data-room-status={facilityId} data-locked={locked ? "" : undefined} aria-label="Room status" className={`status-frame p-3 ${locked ? "opacity-60" : ""}`}>
       <div className="flex items-baseline gap-2 border-b border-[#7060a4] pb-2">
         <h3 className="font-status text-lg font-bold leading-6">ROOM STATUS</h3>
         <span data-status-summary className="ml-auto text-right font-status text-sm leading-5 text-[#56ce74]">
-          {locked ? "COMING SOON" : `${status.online.toLocaleString("en-US")} online${status.installing ? ` · ${status.installing} installing` : ""}${summary ? `  ${summary}` : ""}`}
+          {locked ? "LOCKED" : `${status.online.toLocaleString("en-US")} online${status.installing ? ` · ${status.installing} installing` : ""}${summary ? `  ${summary}` : ""}`}
         </span>
       </div>
-      <div className="mt-3">
+      {status.bars.length > 0 && (
+        <p data-status-legend className="mt-1 font-status text-xs leading-4 text-[#9690ac]">
+          Bar = made · ▲ = needed · figures read made / needed
+        </p>
+      )}
+      <div className="mt-2">
         {status.bars.map((b) => (
-          <StatusBar key={b.id} b={locked ? { ...b, alert: null, bad: false } : b} />
+          <StatusBar key={b.id} b={locked ? { ...b, alert: null, bad: false } : b} onFix={onFix} />
         ))}
       </div>
     </section>

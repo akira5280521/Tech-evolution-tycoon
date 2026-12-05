@@ -48,11 +48,11 @@ test("every bench and servers unlockId is a real part", () => {
   }
 });
 
-test("the bench and servers rooms are ready; mine and cluster wait on art", async () => {
+test("the bench, servers and mine rooms are ready; the cluster waits on art", async () => {
   const { ROOMS } = await import("../../src/lib/rooms/index.js");
   assert.equal(BENCH_ROOM.ready, true);
   assert.equal(SERVERS_ROOM.ready, true);
-  assert.equal(ROOMS.mine.ready, false);
+  assert.equal(ROOMS.mine.ready, true);
   assert.equal(ROOMS.cluster.ready, false);
 });
 
@@ -187,7 +187,8 @@ test("servers era bases switch at 1951, 1976 and 1999, and roomac-floor is used 
   assert.ok(cray.base.sprite.includes("base-raised"));
   assert.ok(cray.items.some((i) => i.unlockId === "cray1"));
   assert.ok(cray.items.some((i) => i.sprite.includes("roomac-floor.png")));
-  assert.ok(cray.items.some((i) => i.unlockId === "pack3330"));
+  // Tapes and disks moved to the STORAGE room (Dec 4, 2026); the machine room no longer draws them.
+  assert.equal(cray.items.some((i) => i.unlockId === "pack3330"), false);
   assert.ok(cray.items.some((i) => i.id === "cat-later"));
 
   const racks = serverShown(serverAt({ rack2u: 1, roomac: 1, "l-cat6500": 1, psu400: 1, labfan: 1 }));
@@ -202,7 +203,7 @@ test("servers era bases switch at 1951, 1976 and 1999, and roomac-floor is used 
   assert.ok(ex.base.sprite.includes("base-datacenter"));
   assert.ok(ex.items.some((i) => i.unlockId === "crayex"));
   assert.ok(ex.items.some((i) => i.unlockId === "altra"));
-  assert.ok(ex.items.some((i) => i.unlockId === "flasharray"));
+  assert.equal(ex.items.some((i) => i.unlockId === "flasharray"), false);
 });
 
 test("every room sprite, strip and base file is in public/", async () => {

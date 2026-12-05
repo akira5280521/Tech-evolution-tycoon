@@ -486,6 +486,8 @@ export default function FacilitiesPage({ facilityId }) {
   const navigate = useNavigate();
   // The bench's saved PCs (the old RIGS garage) are its SAVED BUILDS tab (T3 item 27).
   const benchView = facilityId === "bench" && (location.hash || "").replace("#", "") === "saved" ? "saved" : "build";
+  // The servers page shows the machine room or the storage room (#storage).
+  const roomView = facilityId === "servers" && (location.hash || "").replace("#", "") === "storage" ? "storage" : "room";
   const next = plantsOpen ? nextPurchase(state, business) : null;
   const [focus, setFocus] = useState(null);
   useEffect(() => {
@@ -511,7 +513,15 @@ export default function FacilitiesPage({ facilityId }) {
         <Embedded><RigsGarage /></Embedded>
       ) : (
       <>
-      <FacilityRoom facilityId={facility.id} state={state} lockedNeed={roomLocked ? facilityNeed(facility.id) : null} />
+      {facilityId === "servers" && (
+        <SubTabs
+          tabs={[{ id: "room", label: "MACHINE ROOM", short: "MACHINES" }, { id: "storage", label: "STORAGE ROOM", short: "STORAGE" }]}
+          active={roomView}
+          onPick={(id) => navigate({ to: "/facilities/$facilityId", params: { facilityId: "servers" }, hash: id === "storage" ? "storage" : "", replace: true })}
+          name="servers-room"
+        />
+      )}
+      <FacilityRoom facilityId={facility.id} state={state} view={roomView} lockedNeed={roomLocked ? facilityNeed(facility.id) : null} />
       {roomJob(state, facility.id) && (
         <div data-room-building className="status-frame p-3">
           <StageBar job={roomJob(state, facility.id)} kind="room" title={`BUILDING THE ${facility.name.toUpperCase()}`} />

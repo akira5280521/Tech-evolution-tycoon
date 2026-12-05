@@ -414,7 +414,7 @@ export const SERVERS_ROOM = {
       z: 40,
       unlockId: "cray1",
       variants: [
-        {"sprite": "/rooms/servers/sprites/cray1.png", "x": 118, "y": 94, "w": 101, "h": 87, "condition": {"stageId": "era-1976-cray1", "partId": "cray1", "minParts": 1, "facilityId": "servers", "researchId": "srv-cray1"}, "unlockId": "cray1"},
+        {"sprite": "/rooms/servers/sprites/cray1.png", "x": 116, "y": 97, "w": 106, "h": 84, "condition": {"stageId": "era-1976-cray1", "partId": "cray1", "minParts": 1, "facilityId": "servers", "researchId": "srv-cray1"}, "unlockId": "cray1"},
       ],
     },
     {
@@ -423,7 +423,7 @@ export const SERVERS_ROOM = {
       z: 40,
       unlockId: "xmp",
       variants: [
-        {"sprite": "/rooms/servers/sprites/xmp.png", "x": 118, "y": 97, "w": 101, "h": 84, "condition": {"stageId": "era-1982-xmp", "partId": "xmp", "minParts": 1, "facilityId": "servers", "researchId": "srv-xmp"}, "unlockId": "xmp"},
+        {"sprite": "/rooms/servers/sprites/xmp.png", "x": 116, "y": 101, "w": 106, "h": 80, "condition": {"stageId": "era-1982-xmp", "partId": "xmp", "minParts": 1, "facilityId": "servers", "researchId": "srv-xmp"}, "unlockId": "xmp"},
       ],
     },
     {
@@ -508,71 +508,6 @@ export const SERVERS_ROOM = {
         {"sprite": "/rooms/servers/sprites/roomac-floor.png", "x": 300, "y": 84, "w": 52, "h": 64, "condition": {"stageId": "era-2008-xt5", "partId": "roomac", "minParts": 1, "facilityId": "servers", "researchId": "cool-roomac"}, "unlockId": "roomac"},
         {"sprite": "/rooms/servers/sprites/roomac-floor.png", "x": 300, "y": 84, "w": 52, "h": 64, "condition": {"stageId": "era-2012-xc30", "partId": "roomac", "minParts": 1, "facilityId": "servers", "researchId": "cool-roomac"}, "unlockId": "roomac"},
         {"sprite": "/rooms/servers/sprites/roomac-floor.png", "x": 300, "y": 84, "w": 52, "h": 64, "condition": {"stageId": "era-2021-ex", "partId": "roomac", "minParts": 1, "facilityId": "servers", "researchId": "cool-roomac"}, "unlockId": "roomac"},
-      ],
-    },
-    {
-      id: "tape",
-      flavor: false,
-      z: 30,
-      unlockId: "tape",
-      variants: [
-        {"sprite": "/rooms/servers/sprites/tape.png", "x": 72, "y": 48, "w": 48, "h": 102, "condition": {"stageId": "era-1951-start", "partId": "tape", "minParts": 1, "facilityId": "servers", "researchId": "store-tape"}, "unlockId": "tape", "strip": "/rooms/servers/sprites/tape-strip.png", "animation": {"frames": 24, "durationMs": 70, "kind": "strip"}},
-        {"sprite": "/rooms/servers/sprites/tape.png", "x": 72, "y": 48, "w": 48, "h": 102, "condition": {"stageId": "era-1951-mid", "partId": "tape", "minParts": 1, "facilityId": "servers", "researchId": "store-tape"}, "unlockId": "tape", "strip": "/rooms/servers/sprites/tape-strip.png", "animation": {"frames": 24, "durationMs": 70, "kind": "strip"}},
-        {"sprite": "/rooms/servers/sprites/tape.png", "x": 72, "y": 48, "w": 48, "h": 102, "condition": {"stageId": "era-1951-maxed", "partId": "tape", "minParts": 1, "facilityId": "servers", "researchId": "store-tape"}, "unlockId": "tape", "strip": "/rooms/servers/sprites/tape-strip.png", "animation": {"frames": 24, "durationMs": 70, "kind": "strip"}},
-      ],
-    },
-    {
-      id: "tape-2",
-      flavor: false,
-      z: 30,
-      unlockId: "tape",
-      variants: [
-        {"sprite": "/rooms/servers/sprites/tape-2.png", "x": 252, "y": 48, "w": 48, "h": 102, "condition": {"stageId": "era-1951-mid", "partId": "tape", "minParts": 2, "facilityId": "servers", "researchId": "store-tape"}, "unlockId": "tape", "strip": "/rooms/servers/sprites/tape-2-strip.png", "animation": {"frames": 24, "durationMs": 70, "kind": "strip"}},
-        {"sprite": "/rooms/servers/sprites/tape-2.png", "x": 252, "y": 48, "w": 48, "h": 102, "condition": {"stageId": "era-1951-maxed", "partId": "tape", "minParts": 2, "facilityId": "servers", "researchId": "store-tape"}, "unlockId": "tape", "strip": "/rooms/servers/sprites/tape-2-strip.png", "animation": {"frames": 24, "durationMs": 70, "kind": "strip"}},
-      ],
-    },
-    {
-      id: "ramac",
-      flavor: false,
-      z: 28,
-      unlockId: "ramac",
-      variants: [
-        {"sprite": "/rooms/servers/sprites/ramac.png", "x": 200, "y": 80, "w": 62, "h": 101, "condition": {"stageId": "era-1951-maxed", "partId": "ramac", "minParts": 1, "facilityId": "servers", "researchId": "store-hdd"}, "unlockId": "ramac"},
-        {"sprite": "/rooms/servers/sprites/ramac.png", "x": 72, "y": 54, "w": 62, "h": 101, "condition": {"stageId": "era-1959-7090", "partId": "ramac", "minParts": 1, "facilityId": "servers", "researchId": "store-hdd"}, "unlockId": "ramac"},
-      ],
-    },
-    {
-      id: "pack2311",
-      flavor: false,
-      z: 28,
-      unlockId: "pack2311",
-      variants: [
-        {"sprite": "/rooms/servers/sprites/pack2311.png", "x": 72, "y": 94, "w": 38, "h": 61, "condition": {"stageId": "era-1965-s360", "partId": "pack2311", "minParts": 1, "facilityId": "servers", "researchId": "store-pack"}, "unlockId": "pack2311"},
-      ],
-    },
-    {
-      id: "pack3330",
-      flavor: false,
-      z: 28,
-      unlockId: "pack3330",
-      variants: [
-        {"sprite": "/rooms/servers/sprites/pack3330.png", "x": 72, "y": 86, "w": 40, "h": 69, "condition": {"stageId": "era-1970-pdp1120", "partId": "pack3330", "minParts": 1, "facilityId": "servers", "researchId": "store-3330"}, "unlockId": "pack3330"},
-        {"sprite": "/rooms/servers/sprites/pack3330.png", "x": 72, "y": 86, "w": 40, "h": 69, "condition": {"stageId": "era-1977-vax780", "partId": "pack3330", "minParts": 1, "facilityId": "servers", "researchId": "store-3330"}, "unlockId": "pack3330"},
-        {"sprite": "/rooms/servers/sprites/pack3330.png", "x": 72, "y": 86, "w": 40, "h": 69, "condition": {"stageId": "era-1976-cray1", "partId": "pack3330", "minParts": 1, "facilityId": "servers", "researchId": "store-3330"}, "unlockId": "pack3330"},
-      ],
-    },
-    {
-      id: "disk3380",
-      flavor: false,
-      z: 28,
-      unlockId: "disk3380",
-      variants: [
-        {"sprite": "/rooms/servers/sprites/disk3380.png", "x": 72, "y": 62, "w": 42, "h": 93, "condition": {"stageId": "era-1982-xmp", "partId": "disk3380", "minParts": 1, "facilityId": "servers", "researchId": "store-3380"}, "unlockId": "disk3380"},
-        {"sprite": "/rooms/servers/sprites/disk3380.png", "x": 72, "y": 62, "w": 42, "h": 93, "condition": {"stageId": "era-1985-cray2", "partId": "disk3380", "minParts": 1, "facilityId": "servers", "researchId": "store-3380"}, "unlockId": "disk3380"},
-        {"sprite": "/rooms/servers/sprites/disk3380.png", "x": 72, "y": 62, "w": 42, "h": 93, "condition": {"stageId": "era-1988-ymp", "partId": "disk3380", "minParts": 1, "facilityId": "servers", "researchId": "store-3380"}, "unlockId": "disk3380"},
-        {"sprite": "/rooms/servers/sprites/disk3380.png", "x": 72, "y": 62, "w": 42, "h": 93, "condition": {"stageId": "era-1991-c90", "partId": "disk3380", "minParts": 1, "facilityId": "servers", "researchId": "store-3380"}, "unlockId": "disk3380"},
-        {"sprite": "/rooms/servers/sprites/disk3380.png", "x": 72, "y": 62, "w": 42, "h": 93, "condition": {"stageId": "era-1989-tower", "partId": "disk3380", "minParts": 1, "facilityId": "servers", "researchId": "store-3380"}, "unlockId": "disk3380"},
-        {"sprite": "/rooms/servers/sprites/disk3380.png", "x": 72, "y": 62, "w": 42, "h": 93, "condition": {"stageId": "era-1991-cm5", "partId": "disk3380", "minParts": 1, "facilityId": "servers", "researchId": "store-3380"}, "unlockId": "disk3380"},
       ],
     },
     {
@@ -980,69 +915,6 @@ export const SERVERS_ROOM = {
       unlockId: "l-quantum",
       variants: [
         {"sprite": "/rooms/servers/sprites/l-quantum.png", "x": 220, "y": 103, "w": 56, "h": 19, "condition": {"stageId": "era-2021-ex", "partId": "l-quantum", "minParts": 1, "facilityId": "servers", "researchId": "net-ibhdr"}, "unlockId": "l-quantum"},
-      ],
-    },
-    {
-      id: "disk10k",
-      flavor: false,
-      z: 28,
-      unlockId: "disk10k",
-      variants: [
-        {"sprite": "/rooms/servers/sprites/disk10k.png", "x": 72, "y": 125, "w": 30, "h": 35, "condition": {"stageId": "era-1996-origin", "partId": "disk10k", "minParts": 1, "facilityId": "servers", "researchId": "store-10k"}, "unlockId": "disk10k"},
-      ],
-    },
-    {
-      id: "hdd1t",
-      flavor: false,
-      z: 28,
-      unlockId: "hdd1t",
-      variants: [
-        {"sprite": "/rooms/servers/sprites/hdd1t.png", "x": 262, "y": 125, "w": 30, "h": 35, "condition": {"stageId": "era-2008-xt5", "partId": "hdd1t", "minParts": 1, "facilityId": "servers", "researchId": "store-1tb"}, "unlockId": "hdd1t"},
-      ],
-    },
-    {
-      id: "symm",
-      flavor: false,
-      z: 32,
-      unlockId: "symm",
-      variants: [
-        {"sprite": "/rooms/servers/sprites/symm.png", "x": 82, "y": 89, "w": 48, "h": 97, "condition": {"stageId": "era-1993-t3d", "partId": "symm", "minParts": 1, "facilityId": "servers", "researchId": "store-symm"}, "unlockId": "symm"},
-      ],
-    },
-    {
-      id: "thumper",
-      flavor: false,
-      z: 32,
-      unlockId: "thumper",
-      variants: [
-        {"sprite": "/rooms/servers/sprites/thumper.png", "x": 214, "y": 153, "w": 56, "h": 33, "condition": {"stageId": "era-2008-xt5", "partId": "thumper", "minParts": 1, "facilityId": "servers", "researchId": "store-thumper"}, "unlockId": "thumper"},
-      ],
-    },
-    {
-      id: "pod",
-      flavor: false,
-      z: 32,
-      unlockId: "pod",
-      variants: [
-        {"sprite": "/rooms/servers/sprites/pod.png", "x": 248, "y": 127, "w": 56, "h": 33, "condition": {"stageId": "era-2012-xc30", "partId": "pod", "minParts": 1, "facilityId": "servers", "researchId": "store-pod"}, "unlockId": "pod"},
-      ],
-    },
-    {
-      id: "flasharray",
-      flavor: false,
-      z: 32,
-      unlockId: "flasharray",
-      variants: [
-        {"sprite": "/rooms/servers/sprites/flasharray.png", "x": 220, "y": 133, "w": 56, "h": 27, "condition": {"stageId": "era-2021-ex", "partId": "flasharray", "minParts": 1, "facilityId": "servers", "researchId": "store-flasharray"}, "unlockId": "flasharray"},
-      ],
-    },
-    {
-      id: "ssd2t",
-      flavor: false,
-      z: 28,
-      unlockId: "ssd2t",
-      variants: [
-        {"sprite": "/rooms/servers/sprites/ssd2t.png", "x": 262, "y": 133, "w": 24, "h": 27, "condition": {"stageId": "era-2021-ex", "partId": "ssd2t", "minParts": 1, "facilityId": "servers", "researchId": "store-ssd2t"}, "unlockId": "ssd2t"},
       ],
     },
     {

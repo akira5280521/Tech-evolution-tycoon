@@ -12,6 +12,7 @@ import {
   placeholdersFor,
   PLACEHOLDER_RACK_Z,
 } from "@/lib/rooms";
+import { STORAGE_ROOM, storageLayout, storageSummary } from "@/lib/rooms/storageRoom";
 
 const FLICKER = {
   green: [1, 0.58, 0.48],
@@ -258,10 +259,92 @@ function LayeredRoom({ room, state }) {
   );
 }
 
+// The STORAGE room (lib/rooms/storageRoom.js): the era backdrop plus the tape
+// and disk storage the player owns, each drawn once with an "xN" chip, and a
+// "+N" chip for the part types that don't fit.
+export function StorageRoom({ state }) {
+  const room = STORAGE_ROOM;
+  const layout = storageLayout(state);
+  const anim = layout.items.find((it) => it.animation)?.animation;
+  const { frame, ref, reduce } = useRoomFrame(!!anim, anim?.durationMs || 70, anim?.frames || 24);
+  return (
+    <div
+      ref={ref}
+      data-facility-room="servers"
+      data-storage-room={layout.group.id}
+      role="img"
+      aria-label={storageSummary(state)}
+      className="facility-room"
+      style={{ aspectRatio: `${room.width} / ${room.height}` }}
+    >
+      <img src={layout.base} alt="" className="facility-room-layer pixel-art" style={{ left: 0, top: 0, width: "100%", height: "100%", zIndex: 0 }} draggable={false} />
+      {layout.items.map((item) => {
+        const spin = item.animation;
+        if (spin?.kind === "strip" && item.strip) {
+          const n = spin.frames;
+          const show = (reduce ? 0 : frame) % n;
+          return (
+            <div
+              key={item.partId}
+              data-storage-item={item.partId}
+              data-storage-zone={item.zone}
+              data-storage-strip=""
+              className="facility-room-layer facility-room-strip pixel-art"
+              style={{ ...layerStyle(item.x, item.y, item.w, item.h, room), zIndex: 10, overflow: "hidden" }}
+            >
+              <img
+                src={item.strip}
+                alt=""
+                draggable={false}
+                className="pixel-art"
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  top: 0,
+                  height: "100%",
+                  width: `${n * 100}%`,
+                  maxWidth: "none",
+                  transform: `translateX(-${(show * 100) / n}%)`,
+                  imageRendering: "pixelated",
+                }}
+              />
+            </div>
+          );
+        }
+        return (
+          <img
+            key={item.partId}
+            src={item.sprite}
+            alt=""
+            data-storage-item={item.partId}
+            data-storage-zone={item.zone}
+            className="facility-room-layer pixel-art"
+            style={{ ...layerStyle(item.x, item.y, item.w, item.h, room), zIndex: 10 }}
+            draggable={false}
+          />
+        );
+      })}
+      {layout.chips.map((chip) => (
+        <span
+          key={`${chip.kind}-${chip.partId || chip.zone}-${chip.bottom}`}
+          data-storage-chip={chip.kind}
+          data-storage-chip-part={chip.partId || undefined}
+          aria-hidden="true"
+          className="absolute whitespace-nowrap border-t border-[#c8c4b4] bg-[#24201e] px-[2px] font-pixel text-[0.375rem] leading-[0.5rem] text-[#f4f0dc]"
+          style={{ left: `${(chip.cx / room.width) * 100}%`, top: `${(chip.bottom / room.height) * 100}%`, transform: "translate(-50%, -100%)", zIndex: 30 }}
+        >
+          {chip.text}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 // A room the player hasn't reached this run keeps its picture, dimmed, with a
 // lock and what opens it. Only a room whose art isn't made yet says "coming
 // soon" (the mine and the cluster).
-export default function FacilityRoom({ facilityId, state, lockedNeed = null }) {
+export default function FacilityRoom({ facilityId, state, lockedNeed = null, view = "room" }) {
+  if (facilityId === "servers" && view === "storage") return <StorageRoom state={state} />;
   const room = roomFor(facilityId);
   if (!room?.ready) {
     return (

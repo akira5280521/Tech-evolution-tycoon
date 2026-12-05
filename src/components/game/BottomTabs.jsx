@@ -4,7 +4,7 @@ import { Building2, FlaskConical, Gamepad2, Settings, Trophy, Zap } from "lucide
 import { HUB_LABEL, HUB_ROUTE, hubOpen } from "@/lib/hub";
 import { useGameState } from "./GameState";
 import { RESEARCH_MS } from "@/lib/gameConfig";
-import { techProgress, timedProgress } from "@/lib/progress";
+import { barWidth, techProgress, timedProgress } from "@/lib/progress";
 import { researchSpeed } from "@/lib/research";
 import { readyDots, tabHasDot } from "@/lib/ready";
 import { ReadyDot } from "./ReadyDot";
@@ -119,8 +119,9 @@ export default function BottomTabs() {
               </span>
             );
           }
-          // R & D: a thin bar while a specialty is being researched.
           // R & D: a thin bar while a specialty or a TECH project is researched.
+          // useGame paints on the 250 ms tick while a TECH job runs, and the
+          // fill eases between paints, so the bar visibly creeps.
           const job = tab.id !== "research" ? null : state?.researchJob?.startedAt ? timedProgress(state.researchJob.startedAt, RESEARCH_MS) : state?.techJob ? techProgress(state.techJob, researchSpeed(state)) : null;
           return (
             <button
@@ -151,7 +152,7 @@ export default function BottomTabs() {
               <ReadyDot show={tabHasDot(dots, tab.id)} testId={tab.id} />
               {job && job.pct < 100 && (
                 <span data-tab-progress data-pct={job.pct} aria-hidden="true" className="absolute inset-x-2 bottom-0.5 h-1 bg-[var(--game-border)]">
-                  <span className="block h-full bg-[var(--game-accent)]" style={{ width: `${job.pct}%` }} />
+                  <span data-tab-fill className="block h-full bg-[var(--game-accent)] transition-[width] duration-300 ease-linear motion-reduce:transition-none" style={{ width: `${barWidth(job)}%` }} />
                 </span>
               )}
             </button>

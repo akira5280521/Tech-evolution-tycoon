@@ -641,6 +641,37 @@ export function queueWait(state) {
   return null;
 }
 
+// When each queued project should start, in ms from now, at today's research
+// speed: the queue starts once every running project is done (startQueued only
+// runs with the lab free), then each one waits for the ones ahead of it.
+// { [id]: { startsInMs } }, or { [id]: { note } } while the lab is idle and the
+// head of the queue is held up (points, materials, a prereq), since then no
+// time can be promised.
+export function queueStarts(state, speed = researchSpeed(state)) {
+  const out = {};
+  const queue = techQueue(state);
+  if (!queue.length) return out;
+  const rate = Math.max(1, Number(speed) || 1);
+  const jobs = techJobs(state).map(readTechJob).filter(Boolean);
+  if (!jobs.length) {
+    const wait = queueWait(state);
+    if (wait) {
+      queue.forEach((id, i) => {
+        out[id] = { note: i === 0 ? wait : `After ${byId[queue[0]]?.name || "the project ahead"}` };
+      });
+      return out;
+    }
+  }
+  let t = jobs.reduce((m, job) => Math.max(m, (job.durationMs - job.progressMs) / rate), 0);
+  for (const id of queue) {
+    const entry = byId[id];
+    if (!entry) continue;
+    out[id] = { startsInMs: Math.max(0, t) };
+    t += (Number(entry.durationMs) || 0) / rate;
+  }
+  return out;
+}
+
 // ---- Home PC vs server room (T3 item 57) ----
 // Where a project's hardware is used: the PC Build Bench, the server room,
 // or the mine and cluster plants. Projects that open nothing go by their tab.

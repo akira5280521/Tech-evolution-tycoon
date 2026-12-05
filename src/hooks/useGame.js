@@ -778,7 +778,9 @@ export function useGame() {
         announce(notes);
         dirty = true;
       }
-      const pending = s.researchJob || s.upgradeJob || s.projectJob || s.refineJob || s.biz.some((row) => (row.commissionUntil || 0) > wall || (row.holdUntil || 0) > wall);
+      // A running TECH project (techJob) advances every tick, so the R&D nav
+      // bar, its rows and the queue countdowns paint with it (GD-15, Dec 2).
+      const pending = s.researchJob || s.techJob || s.techJob2 || s.upgradeJob || s.projectJob || s.refineJob || s.biz.some((row) => (row.commissionUntil || 0) > wall || (row.holdUntil || 0) > wall);
       if (pending) dirty = true;
       // Long stage bars (installs up to an hour, era set-up) only need a
       // once-a-second paint, not the 4 Hz one (T5 item 45, battery).

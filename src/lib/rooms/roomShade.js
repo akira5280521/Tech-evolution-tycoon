@@ -20,6 +20,7 @@ import { STORAGE_GROUPS, storageBase } from "./storageRoom.js";
 export const SHADE_BLUR = 16;
 export const FLICKER_AMP = 0.035; // ±3.5%, inside the approved ±3-4%
 export const DUST_COUNT = 6;
+export const DUST_LOOP = 120; // same period as lamp flicker / LED, so a 120-frame GIF closes
 
 function luma(r, g, b) {
   return 0.299 * r + 0.587 * g + 0.114 * b;
@@ -309,30 +310,63 @@ export function deskLampGlowPixels(lighting, flicker = 1) {
 // A few 1 px motes drifting slowly in the lit air beside a window. They stay
 // out of the glass and frame, take their colour from the wall they cross
 // warmed toward the window light, and never leave the zone.
-export function dustMotes(frame, lighting, loop = 240) {
+export function dustMotes(frame, lighting, loop = DUST_LOOP) {
   const shaft = lighting.shaft;
   if (!shaft) return [];
   const { w } = lighting;
+  const h = lighting.h;
+  const mask = shaft.mask;
+  // Prefer cells a few pixels inside the zone so a small orbit stays put.
   const cells = [];
-  for (let p = 0; p < shaft.mask.length; p++) if (shaft.mask[p]) cells.push(p);
+  for (let p = 0; p < mask.length; p++) {
+    if (!mask[p]) continue;
+    const x = p % w, y = (p / w) | 0;
+    if (x < 1 || y < 1 || x >= w - 1 || y >= h - 1) continue;
+    if (mask[p - 1] && mask[p + 1] && mask[p - w] && mask[p + w]) cells.push(p);
+  }
+  if (cells.length < 8) {
+    for (let p = 0; p < mask.length; p++) if (mask[p]) cells.push(p);
+  }
   if (cells.length < 8) return [];
   const t = ((frame % loop) + loop) % loop;
   const out = [];
   for (let i = 0; i < DUST_COUNT; i++) {
     const seed = (i + 1) * 9973;
     const base = cells[(seed * 13) % cells.length];
-    const bx = base % w, by = Math.floor(base / w);
-    const ang = (2 * Math.PI * (t + seed)) / loop + i;
+    const bx = base % w, by = (base / w) | 0;
+    // Integer harmonics only, staggered phases: last frame flows into the first.
+    const phase = (2 * Math.PI * (i * 2 + 1)) / (DUST_COUNT * 2);
+    const a1 = (2 * Math.PI * t) / loop + phase;
+    const a2 = (2 * Math.PI * 2 * t) / loop + phase * 1.7;
     const rx = 4 + (seed % 6), ry = 6 + (seed % 7);
-    let x = Math.round(bx + rx * Math.cos(ang));
-    let y = Math.round(by + ry * Math.sin(ang * 0.7));
-    if (x < 0 || y < 0 || x >= w || y >= lighting.h || !shaft.mask[y * w + x]) { x = bx; y = by; }
+    let x = Math.round(bx + rx * Math.cos(a1) + 1.2 * Math.cos(a2));
+    let y = Math.round(by + ry * Math.sin(a1) + 1.2 * Math.sin(a2));
+    let alpha = 1;
+    if (x < 0 || y < 0 || x >= w || y >= h || !mask[y * w + x]) {
+      alpha = 0;
+      x = bx;
+      y = by;
+    } else {
+      // Fade at the zone edge so a mote never pops in or out.
+      let edge = 3;
+      for (let d = 0; d <= 2; d++) {
+        let hit = false;
+        for (let dy = -d; dy <= d && !hit; dy++) {
+          for (let dx = -d; dx <= d; dx++) {
+            const xx = x + dx, yy = y + dy;
+            if (xx < 0 || yy < 0 || xx >= w || yy >= h || !mask[yy * w + xx]) { hit = true; break; }
+          }
+        }
+        if (hit) { edge = d; break; }
+      }
+      alpha = Math.min(1, edge / 2);
+    }
     const j = (y * w + x) * 4;
     const gc = shaft.color;
     const lr = shaft.data[j], lg = shaft.data[j + 1], lb = shaft.data[j + 2];
     const k = 0.5;
     out.push({
-      x, y,
+      x, y, alpha,
       color: [
         Math.min(255, Math.round(lr + (gc[0] - lr) * k + 18)),
         Math.min(255, Math.round(lg + (gc[1] - lg) * k + 14)),
@@ -352,7 +386,7 @@ export function glowSpill(rects, frame, lighting) {
   const { w, h } = lighting;
   const out = new Uint8ClampedArray(w * h * 4);
   for (const rec of rects) {
-    const pulse = rec.pulse ? 0.85 + 0.15 * Math.sin((2 * Math.PI * frame) / 48) : 1;
+    const pulse = rec.pulse ? 0.85 + 0.15 * Math.sin((2 * Math.PI * frame) / 60) : 1;
     const x0 = Math.max(0, Math.floor(rec.x - SPILL_REACH)), x1 = Math.min(w, Math.ceil(rec.x + rec.w + SPILL_REACH));
     const y0 = Math.max(0, Math.floor(rec.y - SPILL_REACH)), y1 = Math.min(h, Math.ceil(rec.y + rec.h + SPILL_REACH));
     for (let y = y0; y < y1; y++) {

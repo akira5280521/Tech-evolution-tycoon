@@ -14,6 +14,9 @@ import {
   clockActive,
   startRoomClock,
   stripFrame,
+  setRoomCovered,
+  isRoomCovered,
+  isRoomClockIdle,
 } from "../../src/lib/roomClock.js";
 import {
   LED_SITES,
@@ -44,10 +47,13 @@ import {
   FLICKER_AMP,
   dustMotes,
   DUST_COUNT,
+  DUST_LOOP,
   listShadeEras,
   shadeChannels,
 } from "../../src/lib/rooms/roomShade.js";
 import { BENCH_ROOM, SERVERS_ROOM } from "../../src/lib/rooms/index.js";
+import { PARTS } from "../../src/lib/facilities.js";
+import { normalizePrefs } from "../../src/lib/gamePrefs.js";
 import { TAPE_ANIM } from "../../src/lib/rooms/storageRoom.js";
 import { mineLayout } from "../../src/lib/rooms/mineRoom.js";
 import { monitorFlickerKind } from "../../src/lib/rooms/roomConditions.js";
@@ -222,6 +228,52 @@ test("reduced motion, an off-screen room or nothing to animate never starts the 
   assert.match(hook, /startRoomClock\(/);
   assert.match(hook, /useReducedMotion\(\)/);
   assert.match(hook, /IntersectionObserver/);
+  assert.match(hook, /isRoomClockIdle/);
+  assert.match(hook, /readPrefs/);
+});
+
+test("the clock ticks at the strip frame rate, never at the display refresh", () => {
+  // 70 ms is the approved reel (~14 fps). A 144 Hz phone must not be billed 144 times a second.
+  assert.equal(ROOM_FRAME_MS, 70);
+  const clock = src("src/lib/roomClock.js");
+  const hook = src("src/components/game/roomFrame.js");
+  const strip = src("src/components/game/RoomStrip.jsx");
+  const ambient = src("src/components/game/RoomAmbient.jsx");
+  for (const [name, body] of [["roomClock", clock], ["roomFrame", hook], ["RoomStrip", strip], ["RoomAmbient", ambient]]) {
+    assert.doesNotMatch(body, /requestAnimationFrame\s*\(/, `${name} must not use rAF`);
+  }
+  assert.match(clock, /timers\.set\(step, durationMs\)/);
+  const t = fakeTimers();
+  const seen = [];
+  const c = startRoomClock({ frames: 24, durationMs: ROOM_FRAME_MS, onFrame: (f) => seen.push(f), isHidden: () => false, visibility: null, timers: t });
+  t.advance(ROOM_FRAME_MS * 10);
+  assert.equal(seen.length, 10, "one onFrame per durationMs, no extras");
+  c.stop();
+});
+
+test("a panel over the room stops the clock and resumes when it closes", () => {
+  setRoomCovered(false);
+  const t = fakeTimers();
+  const doc = fakeDoc();
+  const seen = [];
+  const clock = startRoomClock({ frames: 24, durationMs: 70, onFrame: (f) => seen.push(f), isHidden: () => isRoomClockIdle() || doc.hidden, visibility: doc, timers: t });
+  t.advance(140);
+  const before = seen.length;
+  assert.ok(before >= 1);
+  setRoomCovered(true);
+  assert.equal(isRoomCovered(), true);
+  doc.fire();
+  t.advance(70);
+  assert.equal(t.count, 0, "no timer runs while a panel covers the room");
+  const mid = seen.length;
+  t.advance(2000);
+  assert.equal(seen.length, mid, "nothing advances under a panel");
+  setRoomCovered(false);
+  doc.fire();
+  t.advance(70);
+  assert.equal(seen.length, mid + 1, "resumes when the panel closes");
+  clock.stop();
+  setRoomCovered(false);
 });
 
 // ---- the lights ---------------------------------------------------------
@@ -381,6 +433,40 @@ test("the mine fans: open-air, vented and blower tails all have a strip, and the
   assert.equal(wallFanFor("/rooms/mine/base-2017.png"), null);
 });
 
+test("every installed mine GPU slot gets an animation overlay, and the 5870 exhaust is visible", () => {
+  const gpus = PARTS.filter((p) => p.kind === "gpu" && p.fits.includes("mine"));
+  assert.ok(gpus.length >= 8, "expected every mine card type");
+  for (const p of gpus) {
+    const url = tailStrip(p.id);
+    assert.ok(url, `${p.id} has no tail strip`);
+    assert.ok(existsSync(publicFile(url)), url);
+  }
+  const layout = mineLayout({
+    biz: [],
+    facilities: { mine: { "rack-t12": 1, alder6990: 2, artix5870: 1, raster3060: 3, raster3090: 3, raster4090: 3 } },
+  });
+  const cards = layout.frames.flatMap((f) => f.cards);
+  assert.equal(cards[0].cardId, "artix5870", "bottom-row slot 0 is the 5870 in this fill order");
+  for (const [i, c] of cards.entries()) {
+    assert.ok(tailStrip(c.cardId), `slot ${i} (${c.cardId}) has no animation overlay`);
+  }
+  const png = readPng("/rooms/mine/tail-artix5870-strip.png");
+  const fw = png.w / ROOM_FRAMES;
+  let max = 0;
+  for (let y = 0; y < png.h; y++) {
+    for (let x = 0; x < fw; x++) {
+      let lo = 255, hi = 0;
+      for (let f = 0; f < ROOM_FRAMES; f++) {
+        const i = (y * png.w + f * fw + x) * 4;
+        const L = 0.299 * png.data[i] + 0.587 * png.data[i + 1] + 0.114 * png.data[i + 2];
+        lo = Math.min(lo, L); hi = Math.max(hi, L);
+      }
+      max = Math.max(max, hi - lo);
+    }
+  }
+  assert.ok(max >= 20, `5870 exhaust range ${max} is still invisible at phone size`);
+});
+
 test("the case fans: the open AT desktop, the open tower and the HAF 932 have one", () => {
   assert.equal(fanStrip("/rooms/bench/sprites/cases/haf932.png"), "/rooms/bench/sprites/cases/haf932-strip.png");
   assert.equal(fanStrip("/rooms/bench/sprites/case-atdesk-open.png"), "/rooms/bench/sprites/case-atdesk-open-strip.png");
@@ -425,6 +511,11 @@ test("the new motion is in How to Play, with the reduced-motion note", () => {
   assert.match(text("howto-servers"), /lights blink.*Reduce motion/s);
   assert.match(text("howto-bench"), /fan that spins.*scan line.*Reduce motion/s);
   assert.match(text("howto-mine"), /fan blades.*Reduce motion/s);
+  assert.equal(normalizePrefs({}).roomAnim, true);
+  assert.equal(normalizePrefs({ roomAnim: false }).roomAnim, false);
+  const settings = src("src/components/game/SettingsControls.jsx");
+  assert.match(settings, /data-room-anim/);
+  assert.match(settings, /ROOM ANIMATIONS/);
 });
 
 
@@ -562,6 +653,19 @@ test("dust motes drift in the air beside a window: never inside the glass or fra
   for (const url of ["/rooms/mine/base-2011.png", "/rooms/mine/base-2017.png", "/rooms/mine/base-2021.png"]) {
     assert.deepEqual(dustMotes(12, litBy(url).lit), [], `${url} has no window, so no dust`);
   }
+});
+
+test("dust motes loop seamlessly: the last frame flows into the first, with no snap", () => {
+  const { lit } = litBy("/rooms/bench/base.png");
+  assert.equal(DUST_LOOP, 120);
+  const pos = (f) => dustMotes(f, lit, DUST_LOOP).map((m) => [m.x, m.y, m.alpha ?? 1]);
+  assert.deepEqual(pos(0), pos(DUST_LOOP), "frame 0 and frame loop must match");
+  const step = (a, b) => Math.max(0, ...a.map((p, i) => Math.hypot(p[0] - b[i][0], p[1] - b[i][1]) + Math.abs(p[2] - b[i][2])));
+  let typical = 0;
+  for (let f = 0; f < DUST_LOOP - 1; f++) typical = Math.max(typical, step(pos(f), pos(f + 1)));
+  const wrap = step(pos(DUST_LOOP - 1), pos(0));
+  assert.ok(typical > 0, "motes actually move");
+  assert.ok(wrap <= typical + 1e-9, `wrap step ${wrap} exceeds typical frame step ${typical}`);
 });
 
 test("lamp pool, desk glow and screen spill fall smoothly to zero: no clipped rectangles", () => {

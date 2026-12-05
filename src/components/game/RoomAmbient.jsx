@@ -95,7 +95,8 @@ export function RoomAmbient({
       if (hasShaft && !reduce) {
         const motes = dustMotes(frame, lighting);
         for (const m of motes) {
-          ctx.fillStyle = `rgba(${m.color[0]},${m.color[1]},${m.color[2]},0.9)`;
+          if ((m.alpha ?? 1) <= 0) continue;
+          ctx.fillStyle = `rgba(${m.color[0]},${m.color[1]},${m.color[2]},${(m.alpha ?? 1) * 0.9})`;
           ctx.fillRect(m.x, m.y, 1, 1);
         }
         front.dataset.dustCount = String(motes.length);

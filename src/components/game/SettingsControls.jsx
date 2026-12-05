@@ -182,6 +182,10 @@ export function DisplaySettings() {
         COLORBLIND COLORS: {prefs.colorblind ? "ON" : "OFF"}
       </button>
       <p className="mt-1 font-term text-base leading-5 text-[var(--game-muted)]">Good news shows in blue and warnings in orange, in place of green and red.</p>
+      <button type="button" data-room-anim onClick={() => set({ roomAnim: !prefs.roomAnim })} className={`${choice} mt-3 w-full ${prefs.roomAnim ? on : off}`}>
+        ROOM ANIMATIONS: {prefs.roomAnim ? "ON" : "OFF"}
+      </button>
+      <p className="mt-1 font-term text-base leading-5 text-[var(--game-muted)]">Fans, lights, the CRT roll, the desk lamp and dust. Off holds them still, like Reduce motion on your phone.</p>
     </Panel>
   );
 }

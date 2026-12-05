@@ -1,18 +1,27 @@
 // Shared room animation helpers (the layered rooms and the mine room).
 import { useEffect, useRef, useState } from "react";
-import { isPageHidden } from "@/lib/pageVisibility";
-import { ROOM_FRAMES, ROOM_FRAME_MS, clockActive, startRoomClock } from "@/lib/roomClock";
+import { ROOM_FRAMES, ROOM_FRAME_MS, clockActive, startRoomClock, isRoomClockIdle } from "@/lib/roomClock";
+import { readPrefs, PREFS_EVENT } from "@/lib/gamePrefs";
+
+function motionOff() {
+  const os = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const prefOff = typeof window !== "undefined" && readPrefs().roomAnim === false;
+  return !!(os || prefOff);
+}
 
 export function useReducedMotion() {
-  const [reduce, setReduce] = useState(() =>
-    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  // OS Reduce motion, or Room animations off in Settings, both hold frame 0.
+  const [reduce, setReduce] = useState(() => motionOff());
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const on = () => setReduce(mq.matches);
+    const on = () => setReduce(motionOff());
     on();
     mq.addEventListener?.("change", on);
-    return () => mq.removeEventListener?.("change", on);
+    window.addEventListener(PREFS_EVENT, on);
+    return () => {
+      mq.removeEventListener?.("change", on);
+      window.removeEventListener(PREFS_EVENT, on);
+    };
   }, []);
   return reduce;
 }
@@ -42,7 +51,7 @@ export function useRoomFrame(animate, durationMs = ROOM_FRAME_MS, frames = ROOM_
       frames,
       durationMs,
       onFrame: setFrame,
-      isHidden: isPageHidden,
+      isHidden: isRoomClockIdle,
       visibility: typeof document !== "undefined" ? document : null,
     });
     return () => clock.stop();

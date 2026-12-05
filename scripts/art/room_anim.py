@@ -171,7 +171,7 @@ def tail_strip(cid):
 # opening (or the rear grille slits) takes a slow shade pulse, like warm air
 # leaving the shroud. No failing-device flicker.
 BLOWERS = {
-    "artix5870": {"cells": [(x, y) for y in list(range(8, 14)) + list(range(16, 23)) for x in range(3, 8)]},
+    "artix5870": {"cells": [(x, y) for y in list(range(8, 14)) + list(range(16, 23)) for x in range(3, 8)], "sheen": 28},
     "artix5970": {"cells": [(x, y) for y in range(7, 24) for x in range(3, 8) if True]},
     "alder7970": {"cells": [(x, y) for y in list(range(6, 8)) + list(range(9, 11)) for x in range(3, 8)]},
     "raster1080": {"cells": [(x, y) for y in range(8, 23) for x in range(3, 8)]},
@@ -179,24 +179,47 @@ BLOWERS = {
 
 
 def blower_strip(cid):
-    """Subtle exhaust pulse on the closed tail: vent pixels ease +-8% over the loop."""
+    """Subtle exhaust pulse on the closed tail: vent pixels ease +-8% over the loop.
+    A card whose vents are nearly black (the 5870) also gets a wrapping sheen so
+    the motion reads at phone size; other blowers keep the original pulse."""
     base = Image.open(PUB / f"mine/tail-{cid}.png").convert("RGBA")
     cells = BLOWERS[cid]["cells"]
+    sheen = BLOWERS[cid].get("sheen", 0)
     frames = []
+    ys = [y for _, y in cells]
+    y0, y1 = (min(ys), max(ys)) if ys else (0, 0)
+    span = (y1 - y0 + 1) or 1
     for f in range(FRAMES):
         fr = base.copy()
         px = fr.load()
-        gain = 1.0 + 0.08 * math.sin(2 * math.pi * f / FRAMES)
-        for x, y in cells:
-            r, g, b, a = px[x, y]
-            if a < 16:
-                continue
-            px[x, y] = (
-                max(0, min(255, int(r * gain + 0.5))),
-                max(0, min(255, int(g * gain + 0.5))),
-                max(0, min(255, int(b * gain + 0.5))),
-                a,
-            )
+        if sheen:
+            pos = y0 + (f / FRAMES) * span
+            breathe = 7 * (0.5 + 0.5 * math.sin(2 * math.pi * f / FRAMES))
+            for x, y in cells:
+                r, g, b, a = px[x, y]
+                if a < 16:
+                    continue
+                d = abs(y - pos)
+                d = min(d, span - d)
+                add = sheen * max(0.0, 1.0 - d / 2.4) + breathe
+                px[x, y] = (
+                    min(255, int(r + add + 0.5)),
+                    min(255, int(g + add * 0.9 + 0.5)),
+                    min(255, int(b + add * 0.7 + 0.5)),
+                    a,
+                )
+        else:
+            gain = 1.0 + 0.08 * math.sin(2 * math.pi * f / FRAMES)
+            for x, y in cells:
+                r, g, b, a = px[x, y]
+                if a < 16:
+                    continue
+                px[x, y] = (
+                    max(0, min(255, int(r * gain + 0.5))),
+                    max(0, min(255, int(g * gain + 0.5))),
+                    max(0, min(255, int(b * gain + 0.5))),
+                    a,
+                )
         frames.append(fr)
     return PUB / f"mine/tail-{cid}-strip.png", strip_of(frames)
 

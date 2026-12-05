@@ -48,6 +48,7 @@ import RigsGarage from "./RigsGarage";
 import { HelpTip, ItemHelp } from "./HintSheet";
 import FacilityRoom from "./FacilityRoom";
 import RackSheet from "./RackSheet";
+import { setRoomCovered } from "@/lib/roomClock";
 import RoomStatus, { MachineSpecBars } from "./RoomStatus";
 import StageBar from "./StageBar";
 import { machineSpec, specBars } from "@/lib/machineSpecs";
@@ -503,6 +504,10 @@ export default function FacilitiesPage({ facilityId }) {
   const [focus, setFocus] = useState(null);
   const [rack, setRack] = useState(null);
   useEffect(() => setRack(null), [facilityId]);
+  useEffect(() => {
+    setRoomCovered(rack != null);
+    return () => setRoomCovered(false);
+  }, [rack]);
   useEffect(() => {
     if (facilityId === "servers") noteTutorialPage?.("servers");
   }, [facilityId, noteTutorialPage]);

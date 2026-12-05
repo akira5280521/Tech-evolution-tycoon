@@ -89,8 +89,14 @@ test("a Loom short of paper still runs its full cycle and pays nothing once pape
   await holdClock(page);
   const took = await tapRun(page, "loom", () => page.clock.runFor(20));
   expect(took).toBeGreaterThanOrEqual(2600);
-  // Paper is used up: the next run takes the same time and pays $0.
-  await expect(page.locator("[data-row='loom'] [data-short]")).toContainText("Out of paper");
+  // Paper is used up: the next run takes the same time and pays $0. The
+  // warning is smoothed (src/lib/shortHold.js): it comes on once the row has
+  // been short for a moment, so let the held clock run until it shows (at
+  // most 5 s of game time). Before Dec 5, 2026 it showed at once only because
+  // the row was not looked at during the run and the whole run was counted as
+  // short.
+  const short = page.locator("[data-row='loom'] [data-short]");
+  expect(await stepUntil(page, async () => /Out of paper/.test((await short.textContent().catch(() => "")) || ""), { step: 250, max: 20 })).toBe(true);
   const gains = await num(page, "loom", "data-gain");
   // Let the short pause after a payout pass before tapping again.
   await page.clock.runFor(300);

@@ -17,7 +17,7 @@ import {
   nextMilestone,
 } from "@/lib/gameConfig";
 import { ANNIVERSARY_MULT, anniversaryMult } from "@/lib/anniversaries";
-import { heldShort, shortShown } from "@/lib/shortHold";
+import { heldShort, shortBusy } from "@/lib/shortHold";
 import { effectiveCycleMs, empireFactors, makesOf, managerPrice, recallMult, runYield, supplyCap, supplyFactor, supplyFullShown, upgradesOf } from "@/lib/empire";
 import { amount } from "./StorageSheet";
 import { generationAt, generationPayMult } from "@/lib/generations";
@@ -445,14 +445,14 @@ function sameRowView(a, b) {
 
 // A row showing something that changes with time alone redraws every tick:
 // the opening countdown, a recall's minutes, the milestone flash, a short
-// warning that has to fade out.
+// warning that is up or still settling.
 function rowIsTimed(next, now) {
   const st = next.row;
   const id = BUSINESSES[next.index]?.id;
   return (st.commissionUntil || 0) > now
     || (st.milestoneAt || 0) > now - 1600
     || (next.state?.recall?.era === id && (next.state.recall.until || 0) > now)
-    || shortShown(id);
+    || shortBusy(id);
 }
 
 // Only re-render when this row's own slice of the game state changes: its

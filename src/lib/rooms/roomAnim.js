@@ -65,8 +65,34 @@ export function ledPattern(kind, seed) {
       on = !on;
     }
   }
+  if (kind !== "S") cyclicOnRuns(out);
   cache.set(key, out);
   return out;
+}
+
+// The pattern is a loop: its last run runs into its first. Cut off at the loop
+// end, a run can be shorter than the minimum (a 1-frame flash across the seam).
+// Read the runs cyclically and turn any on-run under 2 frames off, so the
+// pattern is strictly periodic and the seam is as calm as any other blink.
+function cyclicOnRuns(out) {
+  const n = out.length;
+  let changed = true;
+  while (changed) {
+    changed = false;
+    let start = 0;
+    while (start < n && out[start] === out[(start + n - 1) % n]) start++;
+    if (start >= n) return; // one run all the way round
+    for (let k = 0; k < n; ) {
+      const i = (start + k) % n;
+      let len = 1;
+      while (len < n - k && out[(i + len) % n] === out[i]) len++;
+      if (out[i] === 1 && len < 2) {
+        out[i] = 0;
+        changed = true;
+      }
+      k += len;
+    }
+  }
 }
 
 export function ledOn(kind, seed, frame) {

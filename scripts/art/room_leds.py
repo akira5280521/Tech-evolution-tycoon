@@ -20,6 +20,10 @@ ROOT = Path(__file__).resolve().parents[2]
 PUB = ROOT / "public"
 OUT = ROOT / "src/lib/rooms/roomLeds.js"
 BG = (12, 12, 16)
+# Explicit lamp sites (GD-54 rack art): scripts/art/leds/<id>.json = {"sprite": "/rooms/servers/sprites/<id>",
+# "sites": [[x, y, w, h, kind, litHex, darkHex], ...]}. A file here replaces whatever the detectors below find
+# (or register) for that sprite, so a new body sprite swaps its lamps by dropping its json in the folder.
+EXPLICIT = ROOT / "scripts/art/leds"
 
 
 def cls(r, g, b, a):
@@ -198,6 +202,17 @@ def storage_sites():
     return out
 
 
+def explicit_sites():
+    import json
+    out = {}
+    for f in sorted(EXPLICIT.glob("*.json")):
+        d = json.loads(f.read_text())
+        key = str(d["sprite"]).replace(".png", "")
+        sites = [[int(a[0]), int(a[1]), int(a[2]), int(a[3]), str(a[4]), str(a[5]), str(a[6])] for a in d["sites"]]
+        out[key] = sites
+    return out
+
+
 def build():
     S = PUB / "rooms/servers/sprites"
     B = PUB / "rooms/bench/sprites"
@@ -236,6 +251,7 @@ def build():
     g = [(x, y) for y in range(fl.height) for x in range(fl.width) if fl.getpixel((x, y))[1] > 180 and fl.getpixel((x, y))[0] < 100]
     table["/rooms/servers/sprites/fluorinert"] = [px_site(fl, g[0][0], g[0][1], "S")]
     table.update(storage_sites())
+    table.update(explicit_sites())
     return table
 
 

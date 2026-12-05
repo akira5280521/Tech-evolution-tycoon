@@ -904,3 +904,30 @@ test("the storage room runs on the shared clock: lights and strips, same battery
   assert.match(fn, /<LedLayer/);
   assert.doesNotMatch(fn, /requestAnimationFrame|setInterval/);
 });
+
+test("every blink pattern is periodic: read as a loop, no on-run is under 2 frames across the seam", () => {
+  for (const kind of LED_KINDS) {
+    for (let seed = 1; seed <= 300; seed++) {
+      const p = ledPattern(kind, seed);
+      const n = p.length;
+      // Rotate so the loop starts on a run boundary, then check every run, the seam included.
+      let start = 0;
+      while (start < n && p[start] === p[(start + n - 1) % n]) start++;
+      if (start >= n) continue;
+      for (let k = 0; k < n; ) {
+        const i = (start + k) % n;
+        let len = 1;
+        while (len < n - k && p[(i + len) % n] === p[i]) len++;
+        if (kind !== "S" && p[i] === 1) assert.ok(len >= 2, `${kind}#${seed}: on run of ${len} at ${i}`);
+        k += len;
+      }
+    }
+  }
+});
+
+test("explicit lamp sites: scripts/art/leds/<id>.json replaces the detected lamps (path documented)", () => {
+  const py = src("scripts/art/room_leds.py");
+  assert.match(py, /EXPLICIT = ROOT \/ "scripts\/art\/leds"/);
+  assert.match(py, /table\.update\(explicit_sites\(\)\)/);
+  assert.ok(existsSync(fileURLToPath(new URL("../../scripts/art/leds/README.md", import.meta.url))));
+});

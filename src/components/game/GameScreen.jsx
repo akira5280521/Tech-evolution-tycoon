@@ -11,7 +11,7 @@ import { currentTip } from "@/lib/tips";
 import { applyAudioPrefs } from "@/lib/sfx";
 import { useGameState } from "./GameState";
 import TopBar from "./TopBar";
-import BusinessRow from "./BusinessRow";
+import BusinessRow, { rowCashKey, rowSupplyKey } from "./BusinessRow";
 import LockedRow from "./LockedRow";
 import WelcomeBack from "./WelcomeBack";
 import PrestigeReport from "./PrestigeReport";
@@ -175,6 +175,9 @@ export default function GameScreen() {
     return () => clearInterval(iv);
   }, [scrollTo, section, chooseSection]);
   // "Needs wood" on a TECH row: open SUPPLY at the row that makes it.
+  // One callback for every row (BusinessRow passes its id), so the rows'
+  // memo isn't broken by a new function each render.
+  const toggleRow = useCallback((id) => setExpandedRows((m) => ({ ...m, [id]: !m[id] })), []);
   const showMaker = useCallback((key) => {
     const maker = makerOf(key);
     // A refined grade has no maker row: open its sheet (REFINE lives there).
@@ -256,7 +259,11 @@ export default function GameScreen() {
                     data-material={key}
                     data-full={full ? "yes" : "no"}
                     onClick={() => setStorageKey(key)}
-                    className={`relative flex min-h-12 min-w-0 flex-col items-start justify-center overflow-hidden border px-1 text-left tabular-nums ${full ? "border-[var(--game-danger)] text-[var(--game-danger)]" : "border-[var(--game-border)]"}`}
+                    // pt-2.5 keeps a strip at the top for FULL on every cell (so
+                    // nothing moves when it appears), and px-0.5 gives the name
+                    // room: "germanium" ran under FULL with XL text on a 360 px
+                    // phone (Dec 5, 2026).
+                    className={`relative flex min-h-12 min-w-0 flex-col items-start justify-center overflow-hidden border px-0.5 pb-1 pt-2.5 text-left tabular-nums ${full ? "border-[var(--game-danger)] text-[var(--game-danger)]" : "border-[var(--game-border)]"}`}
                   >
                     <span className="w-full truncate text-sm leading-4">{REFINED[key]?.short || key}</span>
                     <span data-exact={`${fullNumber(supply[key])} / ${fullNumber(supplyCap(state, key))}`} className="w-full truncate text-sm leading-4">{amount(supply[key])}/{amount(supplyCap(state, key))}</span>
@@ -332,16 +339,17 @@ export default function GameScreen() {
                 index={i}
                 row={state.biz[i]}
                 cash={state.cash}
+                cashKey={rowCashKey(i, state.biz[i], state.cash, state, buyMode)}
                 investors={state.investors}
                 modStamp={state.modStamp || 0}
                 boostUntil={state.boostUntil || 0}
-                supplyKey={SUPPLY_KEYS.map((key) => Math.floor(supply[key] || 0)).join(":")}
+                supplyKey={rowSupplyKey(i, state)}
                 state={state}
                 buyMode={buyMode}
                 compact={compact}
                 collapsed={shouldCollapseRow(state, i, { collapseMaxed }, !!expandedRows[cfg.id])}
                 canCollapse={collapseMaxed && rowFullyUpgraded(state, i)}
-                onToggleCollapse={() => setExpandedRows((m) => ({ ...m, [cfg.id]: !m[cfg.id] }))}
+                onToggleCollapse={toggleRow}
                 supplyCard={section === "supply"}
                 onNeed={showMaker}
                 tapHint={tutorialActive(state)}

@@ -17,7 +17,7 @@ import {
   nextMilestone,
 } from "@/lib/gameConfig";
 import { ANNIVERSARY_MULT, anniversaryMult } from "@/lib/anniversaries";
-import { heldShort } from "@/lib/shortHold";
+import { heldShort, shortBusy } from "@/lib/shortHold";
 import { effectiveCycleMs, empireFactors, makesOf, managerPrice, recallMult, runYield, supplyCap, supplyFactor, supplyFullShown, upgradesOf } from "@/lib/empire";
 import { amount } from "./StorageSheet";
 import { generationAt, generationPayMult } from "@/lib/generations";
@@ -166,7 +166,7 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
         data-running={managed || st.running ? "1" : "0"}
         data-manager-off={st.manager && st.managerOff ? "1" : undefined}
         aria-expanded="false"
-        onClick={() => onToggleCollapse?.()}
+        onClick={() => onToggleCollapse?.(cfg.id)}
         className="flex min-h-12 w-full items-center gap-2 border-2 border-[var(--game-border)] bg-[var(--game-card)] px-2 py-1 text-left shadow-[3px_3px_0_0_#000]"
       >
         <img src={cfg.icon} alt="" width={16} height={16} className="pixel-art box-content h-8 w-8 shrink-0 border-2 border-[var(--game-border)] bg-[var(--game-bg)]" />
@@ -213,7 +213,7 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
           <button
             type="button"
             data-row-collapse
-            onClick={() => onToggleCollapse?.()}
+            onClick={() => onToggleCollapse?.(cfg.id)}
             className="min-h-12 shrink-0 px-1 font-pixel text-[0.45rem] leading-4 text-[var(--game-muted)] underline"
           >
             COLLAPSE
@@ -396,11 +396,74 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
   );
 }
 
+// What cash changes on this row: how many BUY buys, whether BUY and HIRE are
+// lit, and their "$... to go" lines. GameScreen passes it as `cashKey`, so a
+// row redraws when one of those changes, not on every payout anywhere.
+// Uses the same maths as BusinessRow below.
+export function rowCashKey(index, row, cash, state, buyMode) {
+  const cfg = BUSINESSES[index];
+  const count = buyCount(buyMode, cfg, row.owned, cash, state);
+  const cost = costOf(cfg, row.owned, count, state);
+  const hirePrice = managerPrice(state, index);
+  const buyPart = cash >= cost ? "ok" : money(cost - cash);
+  const hirePart = row.manager ? "-" : Number.isFinite(hirePrice) && cash >= hirePrice ? "ok" : money(hirePrice - cash);
+  return `${count}|${buyPart}|${hirePart}`;
+}
+
+// The stock this row shows or depends on: the materials it uses (its short
+// warning and pay) and makes (its bins and caps on the SUPPLY card).
+export function rowSupplyKey(index, state) {
+  const cfg = BUSINESSES[index];
+  const supply = state?.supply || {};
+  const parts = [];
+  for (const key of Object.keys(cfg.uses || {})) parts.push(`${key}${Math.floor(supply[key] || 0)}`);
+  for (const key of Object.keys(cfg.makes || {})) parts.push(`${key}${Math.floor(supply[key] || 0)}/${Math.floor(supplyCap(state, key))}`);
+  return parts.join(":");
+}
+
+// The parts of a business record the row shows. The tick copies a running
+// row's record every tick (its activeMs grows), so comparing the record
+// itself redrew every running row on every tick. activeMs is never shown, and
+// a running bar's progress is a CSS animation, so neither counts here.
+function sameRowView(a, b) {
+  if (a === b) return true;
+  if (!a || !b) return false;
+  const moving = isManaged(b) || b.running;
+  return a.owned === b.owned
+    && !!a.manager === !!b.manager
+    && !!a.managerOff === !!b.managerOff
+    && !!a.running === !!b.running
+    && (a.cycleStart || 0) === (b.cycleStart || 0)
+    && (a.paidLaps || 0) === (b.paidLaps || 0)
+    && (a.commissionUntil || 0) === (b.commissionUntil || 0)
+    && (a.commissionMs || 0) === (b.commissionMs || 0)
+    && (a.holdUntil || 0) === (b.holdUntil || 0)
+    && (a.milestoneAt || 0) === (b.milestoneAt || 0)
+    && (a.lastGain?.id || 0) === (b.lastGain?.id || 0)
+    && (moving || (a.progress || 0) === (b.progress || 0));
+}
+
+// A row showing something that changes with time alone redraws every tick:
+// the opening countdown, a recall's minutes, the milestone flash, a short
+// warning that is up or still settling.
+function rowIsTimed(next, now) {
+  const st = next.row;
+  const id = BUSINESSES[next.index]?.id;
+  return (st.commissionUntil || 0) > now
+    || (st.milestoneAt || 0) > now - 1600
+    || (next.state?.recall?.era === id && (next.state.recall.until || 0) > now)
+    || shortBusy(id);
+}
+
 // Only re-render when this row's own slice of the game state changes: its
-// business record (reference identity), the cash that gates its buy/hire
-// buttons, the prestige multiplier, the buy mode, or the action callbacks.
-// Idle rows then skip the parent's per-tick re-renders.
+// business record (the parts it shows), what cash and stock change on it
+// (cashKey, supplyKey), the prestige multiplier, the buy mode, or the action
+// callbacks. Idle rows then skip the parent's per-tick re-renders. Until
+// Dec 5, 2026 every row compared raw cash and every material's stock, and was
+// given a new collapse callback each render, so all 26 rows redrew on every
+// tick (audit: ~1,300 components per commit).
 function arePropsEqual(prev, next) {
+  if (rowIsTimed(next, Date.now())) return false;
   return prev.index === next.index
     && prev.buyMode === next.buyMode
     && prev.compact === next.compact
@@ -409,8 +472,8 @@ function arePropsEqual(prev, next) {
     && prev.supplyCard === next.supplyCard
     && prev.tapHint === next.tapHint
     && prev.onNeed === next.onNeed
-    && prev.row === next.row
-    && prev.cash === next.cash
+    && sameRowView(prev.row, next.row)
+    && prev.cashKey === next.cashKey
     && prev.investors === next.investors
     && prev.modStamp === next.modStamp
     && prev.boostUntil === next.boostUntil

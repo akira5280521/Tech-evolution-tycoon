@@ -46,8 +46,11 @@ export default function CloudSync({ game }) {
       if (!alive || !s.configured || !s.signedIn || !s.auto) return;
       await checkCloud(localSummary());
     };
-    const push = async () => {
-      if (isPageHidden()) return;
+    // The 5-minute upload skips while hidden; going to the background uploads
+    // once (allowHidden). Before Dec 5, 2026 that background upload returned
+    // at once, because the page was already hidden when it ran.
+    const push = async ({ allowHidden = false } = {}) => {
+      if (isPageHidden() && !allowHidden) return;
       const s = getCloudState();
       if (!s.configured || !s.signedIn || !s.auto || s.phase !== "ready") return;
       try {
@@ -59,11 +62,11 @@ export default function CloudSync({ game }) {
     };
     startCheck();
     const onVisibility = () => {
-      if (isPageHidden()) push();
+      if (isPageHidden()) push({ allowHidden: true });
       else startCheck();
     };
     document.addEventListener("visibilitychange", onVisibility);
-    const iv = setInterval(push, UPLOAD_EVERY_MS);
+    const iv = setInterval(() => push(), UPLOAD_EVERY_MS);
     return () => {
       alive = false;
       document.removeEventListener("visibilitychange", onVisibility);

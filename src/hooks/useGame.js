@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { resetFullShown } from "@/lib/empire";
-import { resetShortHold } from "@/lib/shortHold";
+import { resetShortHold, shortBusy } from "@/lib/shortHold";
 import { toast } from "sonner";
 import { applyBriefing } from "@/lib/briefing";
 import {
@@ -878,7 +878,12 @@ export function useGame() {
       if (pending) dirty = true;
       // Long stage bars (installs up to an hour, era set-up) only need a
       // once-a-second paint, not the 4 Hz one (T5 item 45, battery).
-      const passive = plant > 0 || researchMoved === "gain" || (s.stages || []).length > 0 || !!s.eraBuild;
+      // A row whose short warning is up or still settling needs a look now
+      // and then for its smoothed level to move (shortHold.js), even when
+      // nothing else on the screen changes: a stopped manual row that just
+      // ran out of paper never painted again (Dec 5, 2026). Display only.
+      const passive = plant > 0 || researchMoved === "gain" || (s.stages || []).length > 0 || !!s.eraBuild
+        || s.biz.some((row, i) => row.owned > 0 && shortBusy(BUSINESSES[i]?.id));
       // Payouts and finished work paint on the short cadence. A plant or
       // research counter that is merely counting paints about once a second.
       if (dirty && wall - lastRender >= RENDER_MS) {

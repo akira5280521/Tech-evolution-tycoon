@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { resetFullShown } from "@/lib/empire";
 import { resetShortHold } from "@/lib/shortHold";
 import { toast } from "sonner";
@@ -582,6 +582,8 @@ function announce(notes) {
 // Writes the save and tells the player, at most every 5 minutes, when the
 // device refuses it (storage full or blocked) instead of failing silently.
 const SAVE_WARN_EVERY_MS = 5 * 60 * 1000;
+// How often a bump checks for new achievements.
+const PROGRESS_NOTE_MS = 5000;
 let saveWarnedAt = 0;
 function storeSave(data, opts) {
   const ok = writeSaveData(data, opts);
@@ -598,7 +600,7 @@ function storeSave(data, opts) {
 export function useGame() {
   const stateRef = useRef(null);
   if (!stateRef.current) stateRef.current = freshState();
-  const [, force] = useState(0);
+  const [renderTick, force] = useState(0);
   const [buyMode, setBuyModeState] = useState("x1");
   const setBuyMode = useCallback((mode) => {
     const next = normalizeBuyMode(mode);
@@ -609,6 +611,7 @@ export function useGame() {
   // False until a save is loaded, and while an unreadable save waits for the
   // player's choice: nothing is written over the slot until then.
   const restoredRef = useRef(false);
+  const progressNotedRef = useRef(0);
   // An unreadable save found on load: { backup } (the newest backup, or null).
   const [saveTrouble, setSaveTrouble] = useState(null);
   const corruptRef = useRef(null);
@@ -617,7 +620,14 @@ export function useGame() {
     // Doing the last step finishes the tutorial. There is no extra Done button.
     if (s && tutorialCleared(s)) s.tutorial = { ...s.tutorial, done: true, replay: false };
     if (s) settleGoals(s, { pay: false });
-    noteProgress(s);
+    // Achievements are worked out from the whole state, so checking every
+    // few seconds misses nothing; every bump (up to 4 a second) read the
+    // achievement book from storage each time (audit Dec 5, 2026).
+    const now = Date.now();
+    if (now - progressNotedRef.current >= PROGRESS_NOTE_MS) {
+      progressNotedRef.current = now;
+      noteProgress(s);
+    }
     force((n) => n + 1);
   }, []);
   const saveNow = useCallback(() => {
@@ -1477,7 +1487,10 @@ export function useGame() {
     }
   }, [bump, saveNow]);
 
-  return {
+  // One object per render tick (bump), so consumers of the game context see a
+  // new value only when the game has something new to show, not on every
+  // re-render of the provider (audit Dec 5, 2026).
+  return useMemo(() => ({
     ready,
     state: stateRef.current,
     saveTrouble,
@@ -1621,5 +1634,5 @@ export function useGame() {
     tipSeen,
     setTipsOff,
     setAutoUpgrades,
-  };
+  }), [renderTick, ready, saveTrouble, restoreLatestBackup, startNewAfterCorrupt, buyMode, setBuyMode, markReadyView, buy, hire, run, runAll, toggleManager, buyForeman, buyFieldEngineers, saveNow, bump, prestige, reset, dismissOffline, dismissArrivalCard, chooseStoryEvent, acceptContractOffer, skipContractOffer, purchaseUpgrade, upgradeStorage, openEraAt, sellStock, swapStock, refine, purchaseShop, chooseSpecialty, runLabProject, startChallenge, abandonChallenge, dismissPrestigeReport, chooseDilemma, cashOut, forkTimeline, touchBriefing, exportSave, importSave, tutorialNext, tipShown, tutorialSkip, tutorialReplay, noteTutorialPage, tourNext, tourSkip, tipSeen, setTipsOff, setAutoUpgrades]);
 }

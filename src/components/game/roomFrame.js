@@ -1,5 +1,5 @@
 // Shared room animation helpers (the layered rooms and the mine room).
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ROOM_FRAMES, ROOM_FRAME_MS, clockActive, startRoomClock, isRoomClockIdle } from "@/lib/roomClock";
 import { readPrefs, PREFS_EVENT } from "@/lib/gamePrefs";
 
@@ -11,8 +11,9 @@ function motionOff() {
 
 export function useReducedMotion() {
   // OS Reduce motion, or Room animations off in Settings, both hold frame 0.
-  const [reduce, setReduce] = useState(() => motionOff());
-  useEffect(() => {
+  // Read in the layout effect (before paint), never while drawing.
+  const [reduce, setReduce] = useState(false);
+  useLayoutEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const on = () => setReduce(motionOff());
     on();

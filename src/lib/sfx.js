@@ -1,4 +1,5 @@
 import { isPageHidden } from "@/lib/pageVisibility";
+import { armGestureUnlock } from "./gestureUnlock.js";
 
 // Retro audio from the Web Audio API: short square-wave effects and a quiet
 // looping chiptune. One master gain, then a music bus and an effects bus, so
@@ -98,14 +99,25 @@ function ensureMusic() {
   musicTimer = setInterval(playStep, 480);
 }
 
+// Resolves true once there is nothing left to unlock: the audio context is
+// running, or this device has no Web Audio at all.
 function unlockFromGesture() {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined") return Promise.resolve(false);
   unlocked = true;
   audible = userSound && !isPageHidden();
-  audio();
-  resumeContext().then(() => {
+  if (!audio()) return Promise.resolve(true);
+  return resumeContext().then(() => {
     if (audible && userSound && !musicMuted) ensureMusic();
+    return !!ctx && ctx.state === "running";
   });
+}
+
+
+// Listens for the first tap until audio is unlocked (gestureUnlock.js).
+let gestureArm = null;
+function armUnlock() {
+  if (typeof window === "undefined" || gestureArm?.armed()) return;
+  gestureArm = armGestureUnlock(window, unlockFromGesture);
 }
 
 function syncFromPage() {
@@ -125,7 +137,9 @@ function syncFromPage() {
   const resume = ctx.state === "suspended" ? ctx.resume() : Promise.resolve();
   resume.then(() => {
     if (audible) ensureMusic();
-  }).catch(() => {});
+    // Some WebViews only resume on a tap: listen for one again.
+    if (ctx.state !== "running") armUnlock();
+  }).catch(() => armUnlock());
 }
 
 export function setSoundEnabled(on) {
@@ -188,9 +202,7 @@ export function isAudioAudible() {
 }
 
 if (typeof window !== "undefined") {
-  const onFirstGesture = () => unlockFromGesture();
-  window.addEventListener("pointerdown", onFirstGesture, { passive: true });
-  window.addEventListener("touchstart", onFirstGesture, { passive: true });
+  armUnlock();
   document.addEventListener("visibilitychange", syncFromPage);
   window.addEventListener("pagehide", () => {
     audible = false;

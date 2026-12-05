@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { useGame } from "@/hooks/useGame";
 import { PREFS_EVENT, readPrefs } from "@/lib/gamePrefs";
 import { setNumberFormat } from "@/lib/gameConfig";
@@ -22,12 +22,13 @@ function applyDisplay(prefs) {
 }
 
 export function GameStateProvider({ children }) {
-  const api = useGame();
-  const [, setTick] = useState(0);
-  if (typeof window !== "undefined") {
-    const prefs = readPrefs();
-    setNumberFormat(prefs.numberFormat);
-  }
+  const game = useGame();
+  // Display prefs (number format, text size, contrast) are read in the
+  // effect below, never while drawing. It runs before the game screens first
+  // draw (they wait for the save to load), and a change gives the screens a
+  // new context value so they redraw at once.
+  const [prefsTick, setTick] = useState(0);
+  const api = useMemo(() => ({ ...game, prefsTick }), [game, prefsTick]);
   useEffect(() => {
     const apply = () => {
       const prefs = readPrefs();

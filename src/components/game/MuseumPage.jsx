@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import EmptyHint from "./EmptyHint";
 import MuseumIcon from "./MuseumIcon";
 import { partLock } from "@/lib/facilities";
@@ -73,7 +73,9 @@ export default function MuseumPage({ top = null, backTo } = {}) {
   const [maker, setMaker] = useState(null);
   const [sort, setSort] = useState("year");
   const [open, setOpen] = useState(null);
-  const [viewed, setViewed] = useState(() => readPrefs().museumViewed || []);
+  const [viewed, setViewed] = useState([]);
+  // Read the device in an effect, not while drawing (AGENTS.md).
+  useLayoutEffect(() => setViewed(readPrefs().museumViewed || []), []);
   const [query, setQuery] = useState("");
 
   const pickWing = (id) => {

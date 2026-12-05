@@ -91,3 +91,42 @@ test("an unreadable save with no backup offers only a new game", async ({ page }
   expect(fresh.version).toBeGreaterThanOrEqual(20);
   expect(await page.evaluate((k) => localStorage.getItem(k), CORRUPT_KEY)).toBe(corrupt);
 });
+
+// --- Performance and UI fixes (8-12) ---
+
+test("the hint bulb's touch area stays clear of the help button beside it", async ({ page }) => {
+  await open(page, "/", "late");
+  for (const route of ["/", "/tech", "/facilities/bench"]) {
+    await page.goto(route);
+    const bulb = page.locator("[data-hint-bulb]");
+    await bulb.waitFor();
+    const gap = await page.evaluate(() => {
+      const b = document.querySelector("[data-hint-bulb]").getBoundingClientRect();
+      const hit = { left: b.left + b.width / 2 - 24, right: b.left + b.width / 2 + 24, top: b.top + b.height / 2 - 24, bottom: b.top + b.height / 2 + 24 };
+      let worst = Infinity;
+      for (const el of document.querySelectorAll("button, a[href]")) {
+        if (el.matches("[data-hint-bulb]")) continue;
+        const x = el.getBoundingClientRect();
+        if (!x.width || x.bottom < hit.top || x.top > hit.bottom) continue;
+        if (x.right <= hit.left) continue;
+        worst = Math.min(worst, x.left - hit.right);
+      }
+      return worst;
+    });
+    expect(gap, `${route}: hit area overlaps a control by ${-gap}px`).toBeGreaterThanOrEqual(0);
+  }
+});
+
+test("the volume sliders have a 44 px touch row", async ({ page }) => {
+  await open(page, "/more", "mid");
+  for (const which of ["music", "effects"]) {
+    const box = await page.locator(`[data-volume='${which}']`).boundingBox();
+    expect(box.height).toBeGreaterThanOrEqual(44);
+  }
+});
+
+test("STATS reads the save after it opens, not while drawing", async ({ page }) => {
+  await open(page, "/progress#stats", "late");
+  await expect(page.locator("[data-stats-company]")).toBeVisible();
+  await expect(page.getByText("Reading your save…")).toHaveCount(0, { timeout: 3000 });
+});

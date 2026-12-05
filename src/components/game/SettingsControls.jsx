@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { WEB_VERSION_CODE, WEB_VERSION_NAME } from "@/lib/appVersion";
-import { PREFS_EVENT, readPrefs, writePrefs } from "@/lib/gamePrefs";
+import { PREFS_EVENT, PREF_DEFAULTS, readPrefs, writePrefs } from "@/lib/gamePrefs";
 import { applyAudioPrefs } from "@/lib/sfx";
 import { cancelCapNotification, notificationPermission, notifyFailReason, openNotificationSettings, requestNotifyPermission } from "@/lib/capNotify";
 import { achievementsLive, openAchievements } from "@/lib/achievements";
@@ -15,8 +15,9 @@ const on = "border-[var(--game-accent)] text-[var(--game-accent)]";
 const off = "border-[var(--game-border-strong)] text-[var(--game-muted)]";
 
 function usePrefs() {
-  const [prefs, setPrefs] = useState(() => readPrefs());
-  useEffect(() => {
+  // Defaults until the device is read in the layout effect (before paint).
+  const [prefs, setPrefs] = useState(PREF_DEFAULTS);
+  useLayoutEffect(() => {
     const on = () => {
       const next = readPrefs();
       applyAudioPrefs(next);
@@ -124,7 +125,7 @@ function Volume({ label, value, muted, onValue, onMute }) {
         aria-label={`${label} volume`}
         data-volume={label.toLowerCase()}
         onChange={(e) => onValue(Number(e.target.value))}
-        className="mt-2 w-full accent-[var(--game-accent)]"
+        className="mt-2 min-h-11 w-full accent-[var(--game-accent)]"
       />
     </div>
   );

@@ -111,8 +111,8 @@ export const RESEARCH = [
   // come with it hold 4). The 4U server is a side step, not a bigger frame.
   item({ id: "rack-4u8", tab: "cases", year: 2013, name: "Gridbay SYS-4027GR-TR", spec: "A 4U server for eight double-width cards: 8 mine slots", rd: 20, durationMs: 50_000, prereq: "mine-opencl" }),
   item({ id: "rack-t6", tab: "cases", year: 2014, name: "6-card T-slot frame", spec: "An open aluminium frame for six cards on risers: 6 mine slots", rd: 24, durationMs: 55_000, prereq: "mine-opencl" }),
-  item({ id: "rack-t8", tab: "cases", year: 2018, name: "Reedwill R2030002-0118", spec: "An open-air steel frame for eight cards and two supplies: 8 mine slots", rd: 32, durationMs: 65_000, prereq: "rack-t6" }),
-  item({ id: "rack-t12", tab: "cases", year: 2018, name: "Alpincool Mining Rig 12", spec: "An open steel frame for twelve cards on two trays: 12 mine slots", rd: 40, durationMs: 75_000, prereq: "rack-t8" }),
+  item({ id: "rack-t8", tab: "cases", year: 2018, name: "Rosewon't R2030002-0118", spec: "An open-air steel frame for eight cards and two supplies: 8 mine slots", rd: 32, durationMs: 65_000, prereq: "rack-t6" }),
+  item({ id: "rack-t12", tab: "cases", year: 2018, name: "Alphawarm Mining Rig 12", spec: "An open steel frame for twelve cards on two trays: 12 mine slots", rd: 40, durationMs: 75_000, prereq: "rack-t8" }),
 
   item({ id: "mem-dram", tab: "memory", year: 1970, name: "1K DRAM", spec: "1 kilobit dynamic RAM, the chip that replaced cores", rd: 8, durationMs: 20_000, prereq: null }),
   item({ id: "mem-simm", tab: "memory", year: 1988, name: "30-pin SIMM", spec: "8-bit module, typically 1–4 MB", rd: 16, durationMs: 40_000, prereq: "mem-dram" }),

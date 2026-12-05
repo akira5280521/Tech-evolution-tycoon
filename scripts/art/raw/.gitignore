@@ -1,0 +1,4 @@
+# Raw pictures are references, never shipped: keep them out of git.
+*
+!.gitignore
+!README.md

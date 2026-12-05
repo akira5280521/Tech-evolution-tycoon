@@ -148,3 +148,15 @@ This repo is a game, Tech Evolution Tycoon. Read [`docs/game-rules.md`](docs/gam
 ### Dec 1, 2026 — icon resize
 
 Never use an RGBA `ImageChops.difference().getbbox()` as a pixel-exact check: it only sees alpha, so opaque icons always pass. Compare the full RGBA bytes. Keep icons at their native drawn size (most are 128, `c-286` is 64, and the 10 non-exact ones stay 1024). Never batch-shrink below native. After any batch resize, spot-check icons at phone size against the originals, and keep the `filament.png` 128 canary test.
+
+### Art Pipeline Rules (Dec 5, 2026)
+
+Grok, Claude and Cursor: every new or updated icon goes through the shared pipeline.
+
+- Draw with `scripts/art/art_core.py`: `PixelCanvas(64, 64)` and its helpers (`draw_pcb`, `draw_gold_pins`, `draw_heatsink_fins`, `draw_fan`, `draw_chip_die`, `apply_outline`). Do not write a new per-script canvas or palette.
+- Use only the locked 32-colour `PALETTE` (by name, e.g. `"gold.light"`, or from `RAMPS`). `PixelCanvas` refuses any other colour. Outlines are `#141824` (`apply_outline()`); icons sit on the `#0d0e20` ground. Do not add or change palette colours without the owner's sign-off: every icon depends on them, and the palette test checks they stay distinct.
+- Bring in outside art (Resprite exports, downscaled reference photos) with `scripts/art/import_raw.py`: drop the PNG in `scripts/art/raw/` and run it. It trims, centres on the 64×64 grid, maps onto `PALETTE`, outlines and saves. Raw pictures are never committed (`scripts/art/raw/.gitignore`), and no photo pixels ship.
+- Save at the drawn size: `save_icon()` (64×64), never a 128×128 enlargement. The game shows icons with `image-rendering: pixelated`, so they look the same on screen; `tests/unit/shrinkIcons.test.js` fails on a stored exact enlargement. Use `to_display()` or `preview()` only for previews and reviews, never under `public/`.
+- Never overwrite an existing icon unless the task is to replace it (`import_raw.py` refuses without `--force`), and show the owner an 8× preview before wiring new art in.
+- This replaces the "New icons on a 32 x 32 grid" line in `docs/game-rules.md` for new work. The existing 128×128 icons stay as they are until they are deliberately redrawn.
+- Tests: `tests/unit/artCore.test.js` (runs `tests/unit/art_core_test.py`).

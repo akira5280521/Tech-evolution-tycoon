@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { FlaskConical, Gamepad2, Lock, Trophy, Zap } from "lucide-react";
 import { HUB_ITEMS, HUB_LABEL } from "@/lib/hub";
+import { setViaHq } from "@/lib/hqNav";
 import { cleanCompanyName, companyName } from "@/lib/company";
 import { investorsFor } from "@/lib/gameConfig";
 import { useGameState } from "./GameState";
@@ -37,7 +38,7 @@ function RoomTile({ id, label, to, hash, locked, dot, need }) {
     );
   }
   return (
-    <Link to={to} hash={hash || undefined} data-hub-room={id} className={`${tileBase} border-[var(--game-border-strong)] bg-[var(--game-bg)] text-[var(--game-fg)] hover:border-[var(--game-accent)]`}>
+    <Link to={to} hash={hash || undefined} data-hub-room={id} onClick={() => setViaHq(true)} className={`${tileBase} border-[var(--game-border-strong)] bg-[var(--game-bg)] text-[var(--game-fg)] hover:border-[var(--game-accent)]`}>
       <ReadyDot show={!!dot} testId={`room-${id}`} />
       <span className="font-pixel text-[0.5rem] leading-4">{label}</span>
     </Link>
@@ -49,8 +50,8 @@ function RoomTile({ id, label, to, hash, locked, dot, need }) {
 function Floor({ id, floor, title, icon: Icon, to, dot, children, headAttr }) {
   return (
     <section data-hq-floor={id} className="border-2 border-[var(--game-border-strong)] bg-[var(--game-card)] p-2 shadow-[4px_4px_0_0_#000]">
-      <Link to={to} tabIndex={-1} aria-hidden="true" className="mb-2 block"><FloorArt floor={id} /></Link>
-      <Link to={to} {...headAttr} className="relative flex min-h-12 items-center gap-2 px-1">
+      <Link to={to} tabIndex={-1} aria-hidden="true" onClick={() => setViaHq(true)} className="mb-2 block"><FloorArt floor={id} /></Link>
+      <Link to={to} {...headAttr} onClick={() => setViaHq(true)} className="relative flex min-h-12 items-center gap-2 px-1">
         <span data-floor-label className="shrink-0 border-2 border-[var(--game-violet-border)] px-1 font-pixel text-[0.5rem] leading-5 text-[var(--game-violet)]">{floor}</span>
         <Icon className="h-5 w-5 shrink-0 text-[var(--game-accent)]" aria-hidden="true" />
         <span className="min-w-0 flex-1 font-pixel text-[0.6rem] leading-5 text-[var(--game-accent)]">{title} &gt;</span>
@@ -142,6 +143,7 @@ function PlantCard({ item, state, dots }) {
       to={item.to}
       params={item.params}
       data-hub-item={item.id}
+      onClick={() => setViaHq(true)}
       className="relative flex h-20 items-center gap-3 overflow-hidden border-2 border-[var(--game-border-strong)] bg-[var(--game-bg)] p-2 hover:border-[var(--game-accent)]"
     >
       <ReadyDot show={hqCardHasDot(dots, item.id)} testId={item.id} />

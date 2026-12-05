@@ -323,15 +323,16 @@ SHELF_TOP = 94
 SURF = [126, 154]           # shelf surface lines (top shelf, bottom shelf)
 FLOOR_ZONE = (54, 200)
 SHELF_INNER = (211, 340)
-DOOR = (16, 66, 46, 132)
+DOOR = (16, 47, 46, 132)  # 85 px (~80 in); knob is 38 px (~36 in) above the sill
 
 def draw_door(im, sk):
     x0, y0, x1, y1 = DOOR
     m.fill(im, x0 - 2, y0 - 2, x1 - x0 + 4, y1 - y0 + 2, sh(sk["door"], 0.5))
     m.fill(im, x0, y0, x1 - x0, y1 - y0, sk["door"])
-    for (a, b, c, d_) in ((x0 + 3, y0 + 4, 10, 28), (x0 + 15, y0 + 4, 10, 28), (x0 + 3, y0 + 38, 10, 24), (x0 + 15, y0 + 38, 10, 24)):
+    # four panels on an 85 px door (top pair 36, bottom pair 31)
+    for (a, b, c, d_) in ((x0 + 3, y0 + 4, 10, 36), (x0 + 15, y0 + 4, 10, 36), (x0 + 3, y0 + 45, 10, 31), (x0 + 15, y0 + 45, 10, 31)):
         m.fill(im, a, b, c, d_, sh(sk["door"], 0.8)); m.hline(im, a, a + c - 1, b, sh(sk["door"], 1.25)); m.vline(im, a, b, b + d_ - 1, sh(sk["door"], 1.2))
-    m.fill(im, x1 - 5, y0 + 34, 3, 3, (226, 190, 90))
+    m.fill(im, x1 - 5, y1 - 38, 3, 3, (226, 190, 90))  # 36 in above the sill
 
 def draw_window(im, sk):
     x0, y0, x1, y1 = 112, 34, 178, 80

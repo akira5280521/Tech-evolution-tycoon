@@ -668,35 +668,11 @@ export const BENCH_ROOM = {
     ],
     "keying": "resolvedMode = (prefs.monitorDisplay === 'era') ? monitor.eraDefault : prefs.monitorDisplay",
     "flicker": {
-      "green": {
-        "bright": 1,
-        "dim": [
-          0.58,
-          0.48
-        ],
-        "kind": "phosphor"
-      },
-      "amber": {
-        "bright": 1,
-        "dim": [
-          0.58,
-          0.48
-        ],
-        "kind": "phosphor"
-      },
-      "color": {
-        "bright": 1,
-        "dim": [
-          0.46,
-          0.36
-        ],
-        "kind": "crt"
-      },
-      "lcd_oled": {
-        "bright": 1,
-        "dim": [],
-        "kind": "static"
-      }
+      "note": "Dec 4, 2026: the old 1 / 0.58 / 0.48 opacity steps strobed at about 5 Hz and are gone. A CRT now shows a fixed scan-line texture, a +-3% phosphor drift over the 1.68 s loop and one soft dark band rolling down the glass (scripts/art/room_anim.py, <screen>-strip.png). Nothing flashes.",
+      "green": { "kind": "scan-roll" },
+      "amber": { "kind": "scan-roll" },
+      "color": { "kind": "scan-roll" },
+      "lcd_oled": { "kind": "static" }
     },
     "monitors": [
       {

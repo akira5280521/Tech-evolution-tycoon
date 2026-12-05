@@ -51,6 +51,7 @@ export const WINGS = [
       { id: "rooms", name: "MACHINE ROOMS", match: (p) => (p.kind === "server" || p.kind === "tabulator") && p.group === "room" },
       { id: "racks", name: "RACK SERVERS", match: (p) => p.kind === "server" && p.group === "rack" },
       { id: "compute", name: "COMPUTE CARDS", match: (p) => p.kind === "gpu" },
+      { id: "frames", name: "MINING FRAMES", match: (p) => p.kind === "frame" },
       { id: "upgrades", name: "SERVER UPGRADES", match: (p) => ["smem", "scpu", "saccel"].includes(p.kind) },
       { id: "store", name: "SERVER STORAGE", match: (p) => p.kind === "disk" },
       { id: "links", name: "NETWORKS", match: (p) => p.kind === "link" },

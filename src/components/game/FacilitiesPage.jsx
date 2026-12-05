@@ -15,6 +15,9 @@ import {
   facilityUnlocked,
   partPlantOpen,
   fitPart,
+  MINE_FULL_REASON,
+  mineCards,
+  mineCapacity,
   nextPurchase,
   partCost,
   partLock,
@@ -44,6 +47,7 @@ import ScreenShell, { Embedded, GoldButton, Panel, SubTabs, TabLabel } from "./c
 import RigsGarage from "./RigsGarage";
 import { HelpTip, ItemHelp } from "./HintSheet";
 import FacilityRoom from "./FacilityRoom";
+import RackSheet from "./RackSheet";
 import RoomStatus, { MachineSpecBars } from "./RoomStatus";
 import StageBar from "./StageBar";
 import { machineSpec, specBars } from "@/lib/machineSpecs";
@@ -74,7 +78,9 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
   const maxed = !onBench && partMaxed(part, owned, facilityId, plantCounts);
   const affordable = open && !building && !lock && !part.soon && !maxed && !fit.reason && !short.length && Number.isFinite(cost) && cash >= cost && owned < cap;
   const boardNote = facilityId === "bench" ? cpuBoardNote(state, part, state.facilities?.bench || {}) : null;
-  const misfit = facilityId === "bench" && !(owned > 0 && part.kind !== "stick") ? misfitLabel(part, fit.reason) : null;
+  const misfit = facilityId === "bench" && !(owned > 0 && part.kind !== "stick") ? misfitLabel(part, fit.reason) : facilityId === "mine" && fit.reason === MINE_FULL_REASON ? "RACKS FULL" : null;
+  // Mine cards and frames show the frame slots in use.
+  const mineSlots = facilityId === "mine" && (part.kind === "gpu" || part.kind === "frame") ? { used: mineCards(plantCounts), cap: mineCapacity(plantCounts) } : null;
   const installs = stageJobs(state).filter((j) => j.kind === "install" && j.facilityId === facilityId && j.partId === part.id);
   return (
     <div data-part={part.id} data-best-part={best ? "" : undefined} data-help-scope className={`border-2 ${best ? "border-[var(--game-accent)]" : "border-[var(--game-border)]"} bg-[var(--game-bg)] p-2 data-[part-focus]:border-[var(--game-accent)] data-[part-focus]:shadow-[0_0_0_2px_var(--game-accent)]`}>
@@ -91,6 +97,11 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
           <p className="break-words font-term text-base leading-5 text-[var(--game-muted)]">{part.spec}</p>
           {facilityId === "bench" && part.kind === "cpu" && boardNote && (
             <p data-fits-board className="break-words font-term text-base leading-5 text-[var(--game-muted)]">{boardNote}.</p>
+          )}
+          {mineSlots && (
+            <p data-mine-slots className={`break-words font-term text-base leading-5 ${mineSlots.used >= mineSlots.cap ? "text-[var(--game-danger)]" : "text-[var(--game-muted)]"}`}>
+              Frame slots: {mineSlots.used} / {mineSlots.cap} used.{part.kind === "gpu" && mineSlots.used >= mineSlots.cap ? ` ${MINE_FULL_REASON}` : ""}
+            </p>
           )}
           {lock ? (
             <p data-part-lock className="break-words font-term text-base leading-5 text-[var(--game-muted)]">{lock}.</p>
@@ -279,7 +290,7 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
             )}
             <p data-facility-limit data-facility-needs className="flex items-start gap-1 break-words font-pixel text-[0.5rem] leading-4 text-[var(--game-dim)]">
               <Lock className="mt-px h-3 w-3 shrink-0" aria-hidden="true" />
-              <span className="min-w-0">LOCKED · {facilityNeed(facility.id)}</span>
+              <span className="min-w-0">LOCKED · {facilityNeed(facility.id, state)}</span>
             </p>
           </>
         )}
@@ -490,6 +501,8 @@ export default function FacilitiesPage({ facilityId }) {
   const roomView = facilityId === "servers" && (location.hash || "").replace("#", "") === "storage" ? "storage" : "room";
   const next = plantsOpen ? nextPurchase(state, business) : null;
   const [focus, setFocus] = useState(null);
+  const [rack, setRack] = useState(null);
+  useEffect(() => setRack(null), [facilityId]);
   useEffect(() => {
     if (facilityId === "servers") noteTutorialPage?.("servers");
   }, [facilityId, noteTutorialPage]);
@@ -521,7 +534,8 @@ export default function FacilitiesPage({ facilityId }) {
           name="servers-room"
         />
       )}
-      <FacilityRoom facilityId={facility.id} state={state} view={roomView} lockedNeed={roomLocked ? facilityNeed(facility.id) : null} />
+      <FacilityRoom facilityId={facility.id} state={state} view={roomView} lockedNeed={roomLocked ? facilityNeed(facility.id, state) : null} onRack={facility.id === "mine" && !roomLocked ? setRack : null} />
+      {rack != null && facility.id === "mine" && <RackSheet state={state} index={rack} onClose={() => setRack(null)} />}
       {roomJob(state, facility.id) && (
         <div data-room-building className="status-frame p-3">
           <StageBar job={roomJob(state, facility.id)} kind="room" title={`BUILDING THE ${facility.name.toUpperCase()}`} />

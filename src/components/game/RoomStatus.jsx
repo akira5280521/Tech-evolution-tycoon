@@ -74,7 +74,7 @@ function StatIcon({ kind, color }) {
   );
 }
 
-function StatusBar({ b, onFix }) {
+export function StatusBar({ b, onFix }) {
   const color = b.bad ? TONES.red : TONES[b.tone] || TONES.blue;
   const empty = b.made <= 0 && b.need <= 0;
   return (
@@ -86,7 +86,7 @@ function StatusBar({ b, onFix }) {
       </div>
       <div className="relative mt-1 mb-3">
         <div className="status-track h-4 w-full overflow-hidden">
-          {!empty && <div data-status-fill className="status-fill h-full" style={{ width: `${Math.min(100, b.fill * 100)}%`, backgroundColor: color }} />}
+          {!empty && b.fill > 0 && <div data-status-fill className="status-fill h-full" style={{ width: `${Math.min(100, b.fill * 100)}%`, backgroundColor: color }} />}
         </div>
         {!empty && b.need > 0 && (
           <div data-status-mark aria-hidden="true" className="pointer-events-none absolute -top-0.5" style={{ left: `calc(${(b.mark * 100).toFixed(2)}% - 1.5px)` }}>

@@ -66,7 +66,7 @@ import { blankTutorial, readTutorial, TUTORIAL_STEPS, FACILITY_TOURS, tutorialCl
 import { markReadySeen, readReadySeen, seedReadySeen } from "@/lib/ready";
 import { cashOutBubble, cleanBubble, tickBubble } from "@/lib/bubble";
 import { collectHistory, isHistoryCardId } from "@/lib/history";
-import { FACILITIES, PARTS, REBUILD_SECONDS, buyFieldEngineers as takeFieldEngineers, facilityReport, noteFacilityNews, purchasePart, readFacilities, grantMissingPsu, readNews, migrateFacilities, rebuildPlants, settleClosedParts, grantStarter } from "@/lib/facilities";
+import { FACILITIES, PARTS, REBUILD_SECONDS, buyFieldEngineers as takeFieldEngineers, facilityReport, noteFacilityNews, purchasePart, readFacilities, grantMissingPsu, readNews, migrateFacilities, migrateMineRigs, rebuildPlants, settleClosedParts, grantStarter } from "@/lib/facilities";
 import { OPENING, readStages } from "@/lib/stages";
 import { noteHubSeen } from "@/lib/hub";
 import { advanceResearch, buyAwayShift, buyQueueSlot, fillResearchGaps, grantOwnedResearch, inheritKitResearch, noteCompanyYear, queueResearch, readResearchData, readTechDone, readTechJob, readTechQueue, rescuePunchCardSave, startResearch, unqueueResearch } from "@/lib/research";
@@ -471,6 +471,21 @@ function loadSave() {
       // the matching cooling so the machine still runs.
       inheritKitResearch(state);
       fillResearchGaps(state);
+    }
+    if (prior < 20) {
+      // The Bitbark mine now opens in 2010 with the GPU miner research, and
+      // its cards need frame slots. A save that already had the mine keeps it
+      // open, with frames for the cards it owns.
+      // Its tour is for new miners: a save that already ran the mine isn't
+      // pulled into it on load (the frames and rack card are in the page tip
+      // and How to Play).
+      if (migrateMineRigs(state) && state.tutorial) {
+        state.tutorial = { ...state.tutorial, toursDone: [...new Set([...(state.tutorial.toursDone || []), "tour-mine"])] };
+      }
+      fillResearchGaps(state);
+      // The old "MINE AND CLUSTER" tip split in two; a save that saw it has seen both.
+      const tips = state.tutorial?.tips;
+      if (Array.isArray(tips) && tips.includes("facilities")) state.tutorial = { ...state.tutorial, tips: [...new Set([...tips, "mine-open", "cluster-open"])] };
     }
     noteCompanyYear(state);
     collectBadges(state);

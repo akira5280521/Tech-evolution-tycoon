@@ -48,11 +48,11 @@ test("every bench and servers unlockId is a real part", () => {
   }
 });
 
-test("the bench and servers rooms are ready; mine and cluster wait on art", async () => {
+test("the bench, servers and mine rooms are ready; the cluster waits on art", async () => {
   const { ROOMS } = await import("../../src/lib/rooms/index.js");
   assert.equal(BENCH_ROOM.ready, true);
   assert.equal(SERVERS_ROOM.ready, true);
-  assert.equal(ROOMS.mine.ready, false);
+  assert.equal(ROOMS.mine.ready, true);
   assert.equal(ROOMS.cluster.ready, false);
 });
 

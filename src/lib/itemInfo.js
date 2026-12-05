@@ -128,7 +128,7 @@ export const MATERIAL_FACTS = {
 export const FACILITY_FACTS = {
   servers: "From a 1951 machine room to racks of servers, crunching numbers for your engineers.",
   bench: "A workbench where the lab builds one PC at a time from real parts, for the engineers to work on.",
-  mine: "A rack of graphics cards that mints Bitbark, a game coin that can't be traded or taken out of the game.",
+  mine: "A plant of graphics cards, starting in milk crates, that mints Bitbark, a game coin that can't be traded or taken out of the game.",
   cluster: "A rack of graphics cards that trains a model and bills the studio for it.",
 };
 
@@ -331,7 +331,7 @@ function topBarInfo(state, { rigs }) {
     text: "Tap the buy-amount button to change how many one BUY gets: X1, X10, X25, X50, X75, X100, then MAX.",
     rows: [
       { label: "R&D", text: "The tech timeline now lives in the R&D menu (bar below): QUEUE, TECH, SPECIALTY and LAB PROJECTS." },
-      { label: HUB_LABEL, text: rigs ? "Your hardware menu. It lists every facility: RESEARCH SERVERS is open from the start (a punch-card machine, then servers from Mainframes). The PC build bench, Bitbark mine and AI training cluster stay listed as locked until their era." : LOCKED_TEXT },
+      { label: HUB_LABEL, text: rigs ? "Your hardware menu. It lists every facility: RESEARCH SERVERS is open from the start (a punch-card machine, then servers from Mainframes). The PC build bench unlocks with Home Computers. The Bitbark mine unlocks in 2010 once you research the Artix 5870 and then the GPU miner. The training cluster stays locked until AI Accelerators." : LOCKED_TEXT },
     ],
   };
 }

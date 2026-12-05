@@ -74,7 +74,7 @@ const serversSave = (serverParts, year) => ({
   opts: { prefs: {} },
 });
 
-test("the bench room shows owned start parts, and mine is a coming-soon strip", async ({ page }) => {
+test("the bench room shows owned start parts, and the locked mine is a dimmed room", async ({ page }) => {
   const { save, opts } = benchSave(1, { "k-atdesk": 1, "y-5151": 1, "c-286": 1, "p-at150": 1 });
   const seen = await open(page, "/facilities/bench", save, opts);
   await tipsOff(page);
@@ -87,7 +87,7 @@ test("the bench room shows owned start parts, and mine is a coming-soon strip", 
   await expect(room.locator("[data-room-unlock='y-ms3d']")).toHaveCount(0);
   await page.goto("/facilities/mine");
   await page.locator("nav[aria-label='Main navigation']").waitFor();
-  await expect(page.locator("[data-facility-room='mine'][data-room-soon]")).toContainText("Room coming soon");
+  await expect(page.locator("[data-room-locked='mine'] [data-facility-room='mine']")).toBeVisible();
   expectClean(seen);
 });
 

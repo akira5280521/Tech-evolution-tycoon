@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { useRoomFrame, layerStyle } from "./roomFrame";
+import MineRoom from "./MineRoom";
 import { Lock } from "lucide-react";
-import { isPageHidden } from "@/lib/pageVisibility";
 import { PREFS_EVENT, readPrefs } from "@/lib/gamePrefs";
 import {
   pickPlacements,
@@ -21,20 +22,6 @@ const FLICKER = {
   lcd_oled: [1],
 };
 
-function useReducedMotion() {
-  const [reduce, setReduce] = useState(() =>
-    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const on = () => setReduce(mq.matches);
-    on();
-    mq.addEventListener?.("change", on);
-    return () => mq.removeEventListener?.("change", on);
-  }, []);
-  return reduce;
-}
-
 function useMonitorPref() {
   const [pref, setPref] = useState(() => (typeof window !== "undefined" ? readPrefs().monitorDisplay : "era"));
   useEffect(() => {
@@ -45,50 +32,6 @@ function useMonitorPref() {
   return pref;
 }
 
-// 24-frame, 70 ms loop. Pauses when the page is hidden, the room is off-screen,
-// or the player asked for reduced motion (holds frame 0).
-function useRoomFrame(animate, durationMs, frames) {
-  const reduce = useReducedMotion();
-  const ref = useRef(null);
-  const [frame, setFrame] = useState(0);
-  const [onScreen, setOnScreen] = useState(true);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver !== "function") return undefined;
-    const io = new IntersectionObserver((entries) => setOnScreen(entries.some((e) => e.isIntersecting)), { threshold: 0 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  useEffect(() => {
-    if (!animate || reduce || frames <= 1) {
-      setFrame(0);
-      return undefined;
-    }
-    // Off-screen: no timer at all (T5 item 45, battery). On screen: wake once
-    // per frame step instead of every display frame, and stop while hidden.
-    if (!onScreen) return undefined;
-    let timer = 0;
-    let current = 0;
-    const step = () => {
-      timer = 0;
-      if (isPageHidden()) return;
-      current = (current + 1) % frames;
-      setFrame(current);
-      timer = setTimeout(step, durationMs);
-    };
-    const onVis = () => {
-      if (!isPageHidden() && !timer) timer = setTimeout(step, durationMs);
-    };
-    timer = setTimeout(step, durationMs);
-    document.addEventListener("visibilitychange", onVis);
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener("visibilitychange", onVis);
-    };
-  }, [animate, durationMs, frames, reduce, onScreen]);
-  return { frame, ref, reduce };
-}
-
 // A soft pixel shadow under the machines that stand on the server room floor,
 // so they sit on it instead of floating (item 1).
 const FLOOR_SHADOW = "/rooms/shared/floor-shadow.png";
@@ -97,15 +40,6 @@ function standsOnFloor(room, slot, variant) {
   if (/^l-/.test(variant.unlockId)) return false;
   const bottom = variant.y + variant.h;
   return bottom >= 125 && bottom <= 192 && variant.h >= 24;
-}
-
-function layerStyle(x, y, w, h, room) {
-  return {
-    left: `${(x / room.width) * 100}%`,
-    top: `${(y / room.height) * 100}%`,
-    width: `${(w / room.width) * 100}%`,
-    height: `${(h / room.height) * 100}%`,
-  };
 }
 
 function FlickerScreen({ screen, kind, frame, reduce, room, screenKey }) {
@@ -342,8 +276,8 @@ export function StorageRoom({ state }) {
 
 // A room the player hasn't reached this run keeps its picture, dimmed, with a
 // lock and what opens it. Only a room whose art isn't made yet says "coming
-// soon" (the mine and the cluster).
-export default function FacilityRoom({ facilityId, state, lockedNeed = null, view = "room" }) {
+// soon" (the cluster).
+export default function FacilityRoom({ facilityId, state, lockedNeed = null, view = "room", onRack = null }) {
   if (facilityId === "servers" && view === "storage") return <StorageRoom state={state} />;
   const room = roomFor(facilityId);
   if (!room?.ready) {
@@ -357,7 +291,7 @@ export default function FacilityRoom({ facilityId, state, lockedNeed = null, vie
     return (
       <div data-room-locked={facilityId} className="relative">
         <div className="[filter:brightness(0.4)_saturate(0.5)]" aria-hidden="true">
-          <LayeredRoom room={room} state={state} />
+          {room.facilityId === "mine" ? <MineRoom state={state} /> : <LayeredRoom room={room} state={state} />}
         </div>
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 px-3 text-center">
           <Lock className="h-8 w-8 text-[var(--game-fg)]" aria-hidden="true" />
@@ -366,5 +300,6 @@ export default function FacilityRoom({ facilityId, state, lockedNeed = null, vie
       </div>
     );
   }
+  if (room.facilityId === "mine") return <MineRoom state={state} onRack={onRack} />;
   return <LayeredRoom room={room} state={state} />;
 }

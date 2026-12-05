@@ -28,6 +28,7 @@ export const RELEASE_MONTH = {
   "vid-voodoo2": 2, "vid-obsidian": 6, "vid-voodoo3": 4, "vid-radeon": 7, "vid-voodoo5": 6, "mon-fw900": 6,
   "vid-9700": 8, "mon-2001fp": 6, "vid-6800": 4, "bridge-sli": 6, "vid-x1800": 10, "bridge-cf": 10,
   "mon-3007": 6, "add-physx": 5, "vid-gtx280": 6, "vid-5870": 9, "vid-gtx480": 3, "mon-vg236h": 6,
+  "vid-5970": 11, "vid-6990": 3, "mine-opencl": 10, "rack-4u8": 11, "rack-t6": 6, "rack-t8": 5, "rack-t12": 5,
   "vid-7970": 1, "vid-gtx680": 3, "vid-290x": 10, "vid-gtx980": 9, "mon-pg278q": 8, "mon-p2715q": 6,
   "bridge-hbsli": 5, "vid-vega64": 8, "mon-pg27uq": 6, "bridge-nvlink": 9, "vid-5700xt": 7, "vid-3080": 9,
   "vid-6800xt": 11, "vid-a770": 10, "vid-7900xtx": 12, "mon-aw3423": 3, "vid-b580": 12, "mon-pg32": 3,

@@ -47,8 +47,8 @@ test("research servers stay open with no Mainframes; later plants stay locked", 
   assert.equal(HUB_ITEMS.find((item) => item.id === "mine").open(early), false);
   assert.equal(HUB_ITEMS.find((item) => item.id === "cluster").open(early), false);
   assert.match(HUB_ITEMS.find((item) => item.id === "bench").need(), /Home Computers/);
-  assert.match(HUB_ITEMS.find((item) => item.id === "mine").need(), /AI Accelerators/);
-  const later = { biz: BUSINESSES.map((b) => ({ id: b.id, owned: 1 })) };
+  assert.match(HUB_ITEMS.find((item) => item.id === "mine").need(), /Tablets/);
+  const later = { biz: BUSINESSES.map((b) => ({ id: b.id, owned: 1 })), techDone: ["vid-5870", "mine-opencl"] };
   assert.equal(HUB_ITEMS.find((item) => item.id === "bench").open(later), true);
   assert.equal(HUB_ITEMS.find((item) => item.id === "mine").open(later), true);
   assert.equal(HUB_ITEMS.find((item) => item.id === "cluster").open(later), true);
@@ -89,7 +89,7 @@ test("old saves get hubSeen from reliable evidence only", () => {
 test("a locked plant names what it needs this run", () => {
   assert.equal(facilityNeed("servers"), "Needs Mainframes this run");
   assert.equal(facilityNeed("bench"), "Needs Home Computers this run");
-  assert.equal(facilityNeed("mine"), "Needs AI Accelerators this run");
+  assert.equal(facilityNeed("mine"), "Needs Tablets this run");
   assert.equal(facilityNeed("cluster"), "Needs AI Accelerators this run");
 });
 

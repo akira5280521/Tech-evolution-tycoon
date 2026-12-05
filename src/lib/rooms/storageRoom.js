@@ -60,6 +60,12 @@ export const SHADOW_ROWS = 2;
 // Same 24-frame, 70 ms loop as the old machine-room tape-2 strip.
 export const TAPE_ANIM = { frames: 24, durationMs: 70, kind: "strip" };
 
+// Disks that move (GD-55, scripts/art/room_anim2.py): <part>-strip.png beside the
+// sprite, same 24 frames at 70 ms. RAMAC and the packs show platters and the access
+// arm / heads; the bare drives show the spinning platter. Solid-state parts (ssd2t,
+// iodrive, flasharray, pod) never spin; cabinets keep their lamps only.
+export const STORAGE_STRIP_PARTS = ["ramac", "pack2311", "pack3330", "barracuda2", "disk10k", "cheetah15", "hdd1t", "he6"];
+
 export const STORAGE_ROOM = {
   facilityId: "servers",
   view: "storage",
@@ -165,6 +171,9 @@ export function storageLayout(state) {
     const item = { partId, zone, x, y, w: art.w, h: art.h + SHADOW_ROWS, sprite: storageSprite(group, partId), count: owned[partId] };
     if (partId === "tape") {
       item.strip = storageTapeStrip(group);
+      item.animation = TAPE_ANIM;
+    } else if (STORAGE_STRIP_PARTS.includes(partId)) {
+      item.strip = storageSprite(group, partId).replace(/\.png$/, "-strip.png");
       item.animation = TAPE_ANIM;
     }
     items.push(item);

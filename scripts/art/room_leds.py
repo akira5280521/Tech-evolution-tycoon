@@ -155,6 +155,49 @@ def xmp_sites(path):
     return sites
 
 
+def px_site(im, x, y, kind, w=1, h=1):
+    c = im.getpixel((x, y))[:3]
+    return [x, y, w, h, kind, hexc(c), hexc(dim(c))]
+
+
+def net_sites(path, kinds):
+    """Switch ports (GD-55): the lit port lights sit on one row right of the module block. Ethernet
+    ports blink with traffic (L); InfiniBand ports are steady with a few busy ones (S, L)."""
+    im = Image.open(path).convert("RGBA")
+    px = im.load()
+    pts = [(x, y) for y in range(im.height) for x in range(13, im.width)
+           if px[x, y][3] > 200 and max(px[x, y][:3]) - min(px[x, y][:3]) > 90 and max(px[x, y][:3]) > 150]
+    return [px_site(im, x, y, kinds[i % len(kinds)]) for i, (x, y) in enumerate(pts)]
+
+
+# Storage room lights (GD-55): [x, y, kind] on the sprite, same place in every era group that has the part.
+STORAGE_LEDS = {
+    "ramac": [(19, 5, "S"), (28, 5, "D")],
+    "disk3380": [(7, 7, "S"), (10, 7, "D")],
+    "disk3390": [(7, 6, "S"), (10, 6, "D"), (13, 6, "L")],
+    "nearline": [(23, 17, "S"), (25, 17, "D"), (27, 17, "L")],
+    "faserver": [(13, 14, "S"), (24, 14, "D"), (13, 20, "S"), (24, 20, "D"), (13, 26, "S"), (24, 26, "D")],
+    "thumper": [(x, 4, "D") for x in (4, 6, 8, 10, 13, 15, 17, 19, 22, 24, 26, 28)],
+    "iodrive": [(31, 6, "D")],
+}
+
+
+def storage_sites():
+    out = {}
+    base = PUB / "rooms/servers-storage"
+    for g in ("g1", "g2", "g3", "g4"):
+        for part, pts in STORAGE_LEDS.items():
+            f = base / g / f"{part}.png"
+            if f.exists():
+                im = Image.open(f).convert("RGBA")
+                out[f"/rooms/servers-storage/{g}/{part}"] = [px_site(im, x, y, k) for x, y, k in pts]
+    # nearline in the 1976-89 group also has two amber lamps up top
+    f = base / "g2/nearline.png"
+    im = Image.open(f).convert("RGBA")
+    out["/rooms/servers-storage/g2/nearline"] = [px_site(im, 22, 9, "S"), px_site(im, 25, 9, "D")] + out["/rooms/servers-storage/g2/nearline"]
+    return out
+
+
 def build():
     S = PUB / "rooms/servers/sprites"
     B = PUB / "rooms/bench/sprites"
@@ -185,6 +228,14 @@ def build():
         [84, 50, 1, 1, "S", hexc(im.getpixel((84, 50))[:3]), hexc(dim(im.getpixel((84, 50))[:3]))],
         [84, 52, 1, 1, "H", hexc(im.getpixel((84, 52))[:3]), hexc(dim(im.getpixel((84, 52))[:3]))],
     ]
+    table["/rooms/servers/sprites/l-nexus5000"] = net_sites(S / "l-nexus5000.png", ["L"])
+    for n in ("l-is4", "l-edr", "l-quantum"):
+        table[f"/rooms/servers/sprites/{n}"] = net_sites(S / f"{n}.png", ["S", "S", "L"])
+    # Fluorinert coolant unit: its green "running" lamp stays on.
+    fl = Image.open(S / "fluorinert.png").convert("RGBA")
+    g = [(x, y) for y in range(fl.height) for x in range(fl.width) if fl.getpixel((x, y))[1] > 180 and fl.getpixel((x, y))[0] < 100]
+    table["/rooms/servers/sprites/fluorinert"] = [px_site(fl, g[0][0], g[0][1], "S")]
+    table.update(storage_sites())
     return table
 
 

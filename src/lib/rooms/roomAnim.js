@@ -124,7 +124,27 @@ export const FAN_STRIPS = {
   "/rooms/bench/sprites/case-atdesk-open.png": { strip: "/rooms/bench/sprites/case-atdesk-open-strip.png", what: "PSU fan" },
   "/rooms/bench/sprites/case-mid.png": { strip: "/rooms/bench/sprites/case-mid-strip.png", what: "PSU fan" },
   "/rooms/bench/sprites/cases/haf932.png": { strip: "/rooms/bench/sprites/cases/haf932-strip.png", what: "230 mm front fan" },
+  // Machine-room PSUs (GD-55): the grille's holes show the blades turning behind
+  // them (scripts/art/room_anim2.py). Only the two PSU sprites that draw a grille.
+  "/rooms/servers/sprites/psu400.png": { strip: "/rooms/servers/sprites/psu400-strip.png", what: "PSU fan behind the grille" },
+  "/rooms/servers/sprites/psuAT.png": { strip: "/rooms/servers/sprites/psuAT-strip.png", what: "PSU fan behind the grille" },
 };
 export function fanStrip(spriteUrl) {
   return FAN_STRIPS[spriteUrl]?.strip || null;
+}
+
+// Coolant flow (GD-55): only where pipes or hoses are really drawn. The Cray EX
+// blade hoses and manifold (blue supply down, red return up) and the chiller's
+// red/blue hose stubs. The Fluorinert unit's sight window has its own strip on its
+// room slot (serversRoom.js). No CDU sprite exists yet, so a CDU has no flow.
+export const COOLANT_STRIPS = {
+  "/rooms/servers/sprites/crayex.png": { strip: "/rooms/servers/sprites/crayex-strip.png", what: "blade hoses and manifold" },
+  "/rooms/servers/sprites/chiller.png": { strip: "/rooms/servers/sprites/chiller-strip.png", what: "hose stubs" },
+};
+export function coolantStrip(spriteUrl) {
+  return COOLANT_STRIPS[spriteUrl]?.strip || null;
+}
+// Any strip a placed sprite gets from these registries (fan, then coolant).
+export function spriteStrip(spriteUrl) {
+  return fanStrip(spriteUrl) || coolantStrip(spriteUrl);
 }

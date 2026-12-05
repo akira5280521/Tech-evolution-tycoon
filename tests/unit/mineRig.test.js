@@ -47,8 +47,8 @@ test("the frames are a research line with parody makers on real model numbers", 
   assert.deepEqual(Object.keys(frames).sort(), ["rack-4u8", "rack-t12", "rack-t6", "rack-t8"]);
   assert.deepEqual([frames["rack-4u8"].name, frames["rack-4u8"].year, frames["rack-4u8"].slots], ["Gridbay SYS-4027GR-TR", 2013, 8]);
   assert.deepEqual([frames["rack-t6"].year, frames["rack-t6"].slots], [2014, 6]);
-  assert.deepEqual([frames["rack-t8"].name, frames["rack-t8"].year, frames["rack-t8"].slots], ["Reedwill R2030002-0118", 2018, 8]);
-  assert.deepEqual([frames["rack-t12"].name, frames["rack-t12"].year, frames["rack-t12"].slots], ["Alpincool Mining Rig 12", 2018, 12]);
+  assert.deepEqual([frames["rack-t8"].name, frames["rack-t8"].year, frames["rack-t8"].slots], ["Rosewon't R2030002-0118", 2018, 8]);
+  assert.deepEqual([frames["rack-t12"].name, frames["rack-t12"].year, frames["rack-t12"].slots], ["Alphawarm Mining Rig 12", 2018, 12]);
   const r = Object.fromEntries(RESEARCH.map((e) => [e.id, e]));
   assert.equal(r["rack-t8"].prereq, "rack-t6");
   assert.equal(r["rack-t12"].prereq, "rack-t8");

@@ -197,8 +197,17 @@ test("every servers stage draws inside the banner, with floor shadows and no des
   const { save, opts } = serversSave({ tab601: 6 }, 1931);
   await open(page, "/facilities/servers", save, opts);
   await tipsOff(page);
-  await expect(page.locator("[data-facility-room='servers'] [data-room-shadow]")).toHaveCount(6);
+  // The 601s carry a soft shadow in their own sprite, so the room adds none on top (no double band).
+  await expect(page.locator("[data-facility-room='servers'] [data-room-shadow]")).toHaveCount(0);
   await page.close();
+  // A machine sprite with no shadow of its own (Cray-1) gets the shared floor shadow.
+  const crayPage = await browser.newPage();
+  await crayPage.setViewportSize({ width: 412, height: 915 });
+  const cray = serversSave({ cray1: 1 }, 1976);
+  await open(crayPage, "/facilities/servers", cray.save, cray.opts);
+  await tipsOff(crayPage);
+  await expect(crayPage.locator("[data-facility-room='servers'] [data-room-shadow]")).toHaveCount(1);
+  await crayPage.close();
 });
 
 test("the bench room draws inside the banner in each stage (items 28 and 55)", async ({ browser }) => {

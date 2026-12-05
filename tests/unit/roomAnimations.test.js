@@ -29,6 +29,7 @@ import {
   TAIL_BLOWER_CARDS,
   wallFanFor,
   fanStrip,
+  NO_BAKED_SHADOW,
   hasLeds,
   ledOn,
   ledPattern,
@@ -57,7 +58,7 @@ import {
 import { BENCH_ROOM, SERVERS_ROOM } from "../../src/lib/rooms/index.js";
 import { PARTS } from "../../src/lib/facilities.js";
 import { normalizePrefs } from "../../src/lib/gamePrefs.js";
-import { TAPE_ANIM, STORAGE_STRIP_PARTS, storageLayout } from "../../src/lib/rooms/storageRoom.js";
+import { TAPE_ANIM, PACK_ANIM, PACK_STRIP_PARTS, STORAGE_STRIP_PARTS, storageLayout, storageLoopFrames } from "../../src/lib/rooms/storageRoom.js";
 import { mineLayout } from "../../src/lib/rooms/mineRoom.js";
 import { monitorFlickerKind } from "../../src/lib/rooms/roomConditions.js";
 import { HOWTO_GUIDES } from "../../src/lib/howto.js";
@@ -779,15 +780,15 @@ const diffPx = (a, b) => {
   return n;
 };
 // The loop closes: frame 23 -> 0 changes about as much as any other step.
-function assertSeamlessStrip(url, spriteUrl, { minChanging = 8 } = {}) {
+function assertSeamlessStrip(url, spriteUrl, { minChanging = 8, frames = ROOM_FRAMES } = {}) {
   const png = readPng(url);
   const still = readPng(spriteUrl);
-  assert.equal(png.w, still.w * ROOM_FRAMES, `${url}: ${ROOM_FRAMES} frames of the sprite size`);
+  assert.equal(png.w, still.w * frames, `${url}: ${frames} frames of the sprite size`);
   assert.equal(png.h, still.h);
-  const f = Array.from({ length: ROOM_FRAMES }, (_, i) => framePx(png, i, still.w));
-  const steps = f.map((_, i) => diffPx(f[i], f[(i + 1) % ROOM_FRAMES]));
-  const typical = Math.max(...steps.slice(0, ROOM_FRAMES - 1));
-  assert.ok(steps[ROOM_FRAMES - 1] <= typical + 2, `${url}: last->first step ${steps[ROOM_FRAMES - 1]} is bigger than any other step ${typical}`);
+  const f = Array.from({ length: frames }, (_, i) => framePx(png, i, still.w));
+  const steps = f.map((_, i) => diffPx(f[i], f[(i + 1) % frames]));
+  const typical = Math.max(...steps.slice(0, frames - 1));
+  assert.ok(steps[frames - 1] <= typical + 2, `${url}: last->first step ${steps[frames - 1]} is bigger than any other step ${typical}`);
   const base = framePx(still, 0, still.w);
   const moving = new Set();
   for (const fr of f) for (let i = 0; i < fr.length; i += 4) if (fr[i] !== base[i] || fr[i + 1] !== base[i + 1] || fr[i + 2] !== base[i + 2]) moving.add(i);
@@ -803,7 +804,7 @@ test("storage disks: ramac, packs and bare hard drives get a strip; solid-state 
     for (const id of STORAGE_STRIP_PARTS) {
       const sprite = `/rooms/servers-storage/${g}/${id}.png`;
       if (!existsSync(publicFile(sprite))) continue;
-      assertSeamlessStrip(sprite.replace(/\.png$/, "-strip.png"), sprite, { minChanging: 8 });
+      assertSeamlessStrip(sprite.replace(/\.png$/, "-strip.png"), sprite, { minChanging: 8, frames: PACK_STRIP_PARTS.includes(id) ? PACK_ANIM.frames : ROOM_FRAMES });
       seen++;
     }
   }
@@ -812,7 +813,7 @@ test("storage disks: ramac, packs and bare hard drives get a strip; solid-state 
   const layout = storageLayout({ biz: [], facilities: { servers: owned }, techDone: [], erasPaid: [] , erasOpened: [] });
   for (const it of layout.items) {
     if (STORAGE_STRIP_PARTS.includes(it.partId)) {
-      assert.ok(it.strip && it.animation?.frames === 24 && it.animation?.durationMs === 70, `${it.partId} plays its strip on the shared clock`);
+      assert.ok(it.strip && it.animation?.frames === (PACK_STRIP_PARTS.includes(it.partId) ? 120 : 24) && it.animation?.durationMs === 70, `${it.partId} plays its strip on the shared clock`);
       assert.ok(existsSync(publicFile(it.strip)), it.strip);
     } else if (it.partId !== "tape") {
       assert.ok(!it.strip, `${it.partId} must not spin`);
@@ -821,7 +822,7 @@ test("storage disks: ramac, packs and bare hard drives get a strip; solid-state 
 });
 
 test("storage disk art: RAMAC arm and pack heads move, platters shimmer, bare drives only turn the platter", () => {
-  const r = assertSeamlessStrip("/rooms/servers-storage/g1/ramac-strip.png", "/rooms/servers-storage/g1/ramac.png", { minChanging: 100 });
+  const r = assertSeamlessStrip("/rooms/servers-storage/g1/ramac-strip.png", "/rooms/servers-storage/g1/ramac.png", { minChanging: 100, frames: 120 });
   // The arm block travels: its old spot is window-dark again in a frame where it is up.
   assert.notDeepEqual(r.f[0], r.f[10], "the access arm moved");
   const hdd = assertSeamlessStrip("/rooms/servers-storage/g3/disk10k-strip.png", "/rooms/servers-storage/g3/disk10k.png", { minChanging: 12 });
@@ -930,4 +931,209 @@ test("explicit lamp sites: scripts/art/leds/<id>.json replaces the detected lamp
   assert.match(py, /EXPLICIT = ROOT \/ "scripts\/art\/leds"/);
   assert.match(py, /table\.update\(explicit_sites\(\)\)/);
   assert.ok(existsSync(fileURLToPath(new URL("../../scripts/art/leds/README.md", import.meta.url))));
+});
+
+
+// ---- GD-55 round 2: disk packs that really seek, moths, shadows, backdrop clean-up ------------
+const lumaOf = (fr, i) => fr[i] + fr[i + 1] + fr[i + 2];
+const runsOf = (arr) => {
+  const out = [];
+  for (const v of arr) {
+    if (out.length && out[out.length - 1].v === v) out[out.length - 1].len++;
+    else out.push({ v, len: 1 });
+  }
+  return out;
+};
+
+test("the RAMAC arm withdraws, runs the stack to a new disk, then goes back in, at irregular times", () => {
+  const sprite = "/rooms/servers-storage/g1/ramac.png";
+  const png = readPng("/rooms/servers-storage/g1/ramac-strip.png");
+  const still = readPng(sprite);
+  const base = framePx(still, 0, still.w);
+  const at = (fr, x, y) => [fr[(y * still.w + x) * 4], fr[(y * still.w + x) * 4 + 1], fr[(y * still.w + x) * 4 + 2]];
+  const blk = at(base, 34, 23);
+  const bar = at(base, 28, 23);
+  const same = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) <= 6;
+  const pose = (fr) => {
+    let top = -1;
+    for (let y = 8; y < 44; y++) if (same(at(fr, 36, y), blk)) { top = y; break; }
+    assert.ok(top >= 0, "the arm block is drawn in every frame");
+    const row = top + 2;
+    let x = 33;
+    while (x > 20 && same(at(fr, x - 1, row), bar)) x--;
+    return { top, x };
+  };
+  const poses = Array.from({ length: 120 }, (_, i) => pose(framePx(png, i, still.w)));
+  const disks = new Set(poses.map((p) => p.top));
+  assert.ok(disks.size >= 6, `the arm visits ${disks.size} disk positions`);
+  assert.ok(new Set(poses.map((p) => p.x)).size >= 6, "and several track depths");
+  for (let i = 1; i < 120; i++) {
+    if (poses[i].top !== poses[i - 1].top) assert.ok(poses[i].x >= 31 && poses[i - 1].x >= 31, `frame ${i}: the carriage moves with the arm still inside the platters`);
+  }
+  const pauses = runsOf(poses.map((p) => `${p.top},${p.x}`)).filter((r) => r.len > 1).map((r) => r.len);
+  assert.ok(new Set(pauses).size >= 5, `irregular dwell times: ${[...new Set(pauses)]}`);
+  assert.deepEqual(poses[119], poses[0], "the loop ends in the pose it starts in");
+});
+
+test("disk pack heads: one comb, same depth in every gap, many depths, irregular pauses, loop closes", () => {
+  for (const [name, gaps, left] of [["pack2311", [9, 11, 13], 5], ["pack3330", [9, 11, 13, 15, 17], 5]]) {
+    const sprite = `/rooms/servers-storage/g1/${name}.png`;
+    const png = readPng(`/rooms/servers-storage/g1/${name}-strip.png`);
+    const still = readPng(sprite);
+    const base = framePx(still, 0, still.w);
+    const depthOf = (fr, y) => {
+      let n = 0;
+      for (let x = left; x < still.w; x++) {
+        const i = (y * still.w + x) * 4;
+        if (lumaOf(fr, i) < lumaOf(base, i) - 40) n++;
+        else break;
+      }
+      return n;
+    };
+    const depths = [];
+    for (let f = 0; f < 120; f++) {
+      const fr = framePx(png, f, still.w);
+      const d = gaps.map((y) => depthOf(fr, y));
+      assert.ok(d.every((v) => v === d[0]), `${name} frame ${f}: heads at different depths ${d}`);
+      depths.push(d[0]);
+    }
+    assert.ok(new Set(depths).size >= 7, `${name}: ${new Set(depths).size} head positions`);
+    assert.equal(depths[119], depths[0], `${name}: the loop ends at the depth it starts at`);
+    const pauses = new Set(runsOf(depths).filter((r) => r.len > 1).map((r) => r.len));
+    assert.ok(pauses.size >= 5, `${name}: pauses ${[...pauses]}`);
+    assert.ok(runsOf(depths).length >= 14, `${name}: ${runsOf(depths).length} seeks`);
+  }
+});
+
+test("bare hard drives: all 24 phases of the platter glint differ, and the change is big enough to see", () => {
+  for (const id of ["barracuda2", "disk10k", "cheetah15", "hdd1t", "he6"]) {
+    const sprite = `/rooms/servers-storage/g4/${id}.png`;
+    const png = readPng(`/rooms/servers-storage/g4/${id}-strip.png`);
+    const still = readPng(sprite);
+    const f = Array.from({ length: 24 }, (_, i) => framePx(png, i, still.w));
+    assert.equal(new Set(f.map((x) => x.join(","))).size, 24, `${id}: some phases repeat`);
+    for (let i = 0; i < 24; i++) assert.ok(diffPx(f[i], f[(i + 1) % 24]) >= 8, `${id}: step ${i} changes under 8 pixels`);
+  }
+});
+
+test("the storage room loop is a whole number of every strip and of the lamp loop", () => {
+  const owned = { tape: 1, ramac: 1, pack2311: 1, pack3330: 1, he6: 1 };
+  const layout = storageLayout({ biz: [], facilities: { servers: owned }, techDone: [], erasPaid: [], erasOpened: [] });
+  for (const lf of [0, LED_FRAMES]) {
+    const n = storageLoopFrames(layout, lf);
+    assert.equal(n % 120, 0);
+    assert.equal(n % 24, 0);
+  }
+  assert.equal(storageLoopFrames({ items: [{ animation: TAPE_ANIM }] }, 0), 24);
+});
+
+test("moths are small transparent sprites: no opaque background box, wings flap, they fly loops, strip closes", () => {
+  const png = readPng("/rooms/servers/sprites/lamp-motes-strip.png");
+  const w = png.w / 24;
+  const px = (f, x, y) => {
+    const i = (y * png.w + f * w + x) * 4;
+    return [png.data[i], png.data[i + 1], png.data[i + 2], png.data[i + 3]];
+  };
+  const mothPixels = (f) => {
+    const out = [];
+    for (let y = 5; y < png.h; y++) for (let x = 0; x < 80; x++) if (px(f, x, y)[3] > 0) out.push([x, y]);
+    return out;
+  };
+  const shapes = new Set();
+  const centres = new Set();
+  for (let f = 0; f < 24; f++) {
+    const pts = mothPixels(f);
+    assert.ok(pts.length >= 14 && pts.length <= 40, `frame ${f}: ${pts.length} moth pixels (two small moths)`);
+    // No box: each moth's bounding box is at most about 55% filled, and nothing is translucent.
+    const seen = new Set();
+    for (const [x, y] of pts) {
+      if (seen.has(`${x},${y}`)) continue;
+      const stack = [[x, y]];
+      const comp = [];
+      while (stack.length) {
+        const [a, b] = stack.pop();
+        if (seen.has(`${a},${b}`)) continue;
+        if (!pts.some(([m, n]) => m === a && n === b)) continue;
+        seen.add(`${a},${b}`);
+        comp.push([a, b]);
+        for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) stack.push([a + dx, b + dy]);
+      }
+      const xs = comp.map((c) => c[0]), ys = comp.map((c) => c[1]);
+      const box = (Math.max(...xs) - Math.min(...xs) + 1) * (Math.max(...ys) - Math.min(...ys) + 1);
+      assert.ok(comp.length / box <= 0.72, `frame ${f}: a moth fills ${comp.length}/${box} of its box`);
+      assert.ok(Math.max(...xs) - Math.min(...xs) <= 7 && Math.max(...ys) - Math.min(...ys) <= 5, `frame ${f}: a moth is bigger than 7x5`);
+      centres.add(`${Math.round(xs.reduce((u, v) => u + v) / xs.length)},${Math.round(ys.reduce((u, v) => u + v) / ys.length)}`);
+    }
+    for (const [x, y] of pts) assert.equal(px(f, x, y)[3], 255);
+    shapes.add(pts.map((p) => p.join(":")).join(";"));
+  }
+  assert.ok(shapes.size >= 20, "the moths move and flap every frame");
+  assert.ok(centres.size >= 20, "they fly over many positions");
+});
+
+test("a machine sprite gets exactly one floor shadow: its own baked one, or the shared one", () => {
+  const rows = (url) => {
+    const p = readPng(url);
+    const bakedRows = [];
+    for (let y = Math.max(0, p.h - 8); y < p.h; y++) {
+      let semi = 0;
+      for (let x = 0; x < p.w; x++) {
+        const a = p.data[(y * p.w + x) * 4 + 3];
+        if (a > 0 && a < 200) semi++;
+      }
+      if (semi > p.w * 0.25) bakedRows.push(y);
+    }
+    return bakedRows.length;
+  };
+  const seen = new Set();
+  for (const slot of SERVERS_ROOM.slots) for (const v of slot.variants) {
+    if (!v.sprite || !v.unlockId || /^l-/.test(v.unlockId)) continue;
+    const bottom = v.y + v.h;
+    if (!(bottom >= 125 && bottom <= 192 && v.h >= 24) || seen.has(v.sprite)) continue;
+    seen.add(v.sprite);
+    const baked = rows(v.sprite) > 0;
+    assert.equal(NO_BAKED_SHADOW.has(v.sprite), !baked, `${v.sprite}: ${baked ? "has a baked shadow, so the room must not add one" : "has none, so the room must add one"}`);
+  }
+  assert.ok(seen.size >= 30);
+});
+
+test("the shared floor shadow is smooth: no checkerboard dither", () => {
+  const p = readPng("/rooms/shared/floor-shadow.png");
+  for (let y = 0; y < p.h; y++) {
+    for (let x = 1; x < p.w - 1; x++) {
+      const a = (dx) => p.data[(y * p.w + x + dx) * 4 + 3];
+      assert.ok(!(a(-1) === a(1) && Math.abs(a(0) - a(1)) > 30), `alpha alternates at ${x},${y}`);
+    }
+  }
+});
+
+test("server backdrops: no pole under the calendar, no ring marks, ceiling pipe runs the whole width, door has no stair", () => {
+  for (const name of ["base-1950s", "base-raised", "base-datacenter"]) {
+    const url = `/rooms/servers/${name}.png`;
+    const p = readPng(url);
+    const lum = (x, y) => lumaOf(p.data, (y * p.w + x) * p.bpp);
+    // the black pole at x57 y62-105 and the notice rectangle are gone
+    let pole = 0;
+    for (let y = 62; y <= 105; y++) if (lum(57, y) < lum(56, y) - 30 && lum(57, y) < lum(58, y) - 30) pole++;
+    assert.ok(pole <= 6, `${name}: ${pole} dark pole pixels in column 57`);
+    let rectEdge = 0;
+    for (let y = 45; y <= 60; y++) if (Math.abs(lum(53, y) - lum(52, y)) > 40) rectEdge++;
+    assert.ok(rectEdge <= 2, `${name}: the baked notice is still there`);
+    // ring marks: nothing much brighter than the wall around it
+    for (const cy of [74, 104]) {
+      let max = 0, avg = 0;
+      for (let y = cy - 5; y <= cy + 5; y++) for (let x = 85; x <= 94; x++) { max = Math.max(max, lum(x, y)); avg += lum(x, y); }
+      avg /= 121;
+      assert.ok(max < avg + 60, `${name}: ring mark at y${cy}`);
+    }
+    // the ceiling pipe: rows 6 and 7 are the pipe colours all the way across
+    for (let x = 0; x < p.w; x++) {
+      const i6 = (6 * p.w + x) * p.bpp, i7 = (7 * p.w + x) * p.bpp;
+      const c6 = [p.data[i6], p.data[i6 + 1], p.data[i6 + 2]].join();
+      assert.ok(c6 === "56,42,32" || c6 === "38,30,26", `${name}: pipe gap at x${x} row 6 (${c6})`);
+      assert.equal([p.data[i7], p.data[i7 + 1], p.data[i7 + 2]].join(), "38,30,26", `${name}: pipe gap at x${x} row 7`);
+    }
+  }
+  const doors = src("scripts/art/fix_room_doors.py");
+  assert.match(doors, /^STEPS = 0$/m, "the door stair that led to nothing stays removed");
 });

@@ -174,3 +174,14 @@ export function coolantStrip(spriteUrl) {
 export function spriteStrip(spriteUrl) {
   return fanStrip(spriteUrl) || coolantStrip(spriteUrl);
 }
+
+// Machine sprites that carry no soft shadow of their own (the bottom rows are fully opaque or empty).
+// The room draws /rooms/shared/floor-shadow.png under exactly these; every other machine sprite
+// has its shadow baked in, so a second one would double it. A unit test keeps the two sets disjoint.
+export const NO_BAKED_SHADOW = new Set([
+  "/rooms/servers/sprites/cray1.png",
+  "/rooms/servers/sprites/xmp.png",
+  "/rooms/servers/sprites/mark1.png",
+  "/rooms/servers/sprites/roomac.png",
+  "/rooms/servers/sprites/roomac-floor.png",
+]);

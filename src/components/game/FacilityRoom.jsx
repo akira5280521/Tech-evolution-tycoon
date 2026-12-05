@@ -15,8 +15,8 @@ import {
   placeholdersFor,
   PLACEHOLDER_RACK_Z,
 } from "@/lib/rooms";
-import { STORAGE_ROOM, storageLayout, storageSummary } from "@/lib/rooms/storageRoom";
-import { ledsFor, ledOn, fanStrip, spriteStrip, screenStrip, LED_FRAMES } from "@/lib/rooms/roomAnim";
+import { STORAGE_ROOM, storageLayout, storageSummary, storageLoopFrames } from "@/lib/rooms/storageRoom";
+import { ledsFor, ledOn, fanStrip, spriteStrip, screenStrip, LED_FRAMES, NO_BAKED_SHADOW } from "@/lib/rooms/roomAnim";
 import { ROOM_FRAMES, ROOM_FRAME_MS } from "@/lib/roomClock";
 
 function useMonitorPref() {
@@ -34,6 +34,9 @@ function useMonitorPref() {
 const FLOOR_SHADOW = "/rooms/shared/floor-shadow.png";
 function standsOnFloor(room, slot, variant) {
   if (room.facilityId !== "servers" || !variant.sprite || !variant.unlockId) return false;
+  // Most machine sprites carry their own soft shadow; a second one on top read as a noisy
+  // band under them. Only the sprites listed in NO_BAKED_SHADOW get this one.
+  if (!NO_BAKED_SHADOW.has(variant.sprite)) return false;
   if (/^l-/.test(variant.unlockId)) return false;
   const bottom = variant.y + variant.h;
   return bottom >= 125 && bottom <= 192 && variant.h >= 24;
@@ -236,7 +239,7 @@ export function StorageRoom({ state }) {
   // (a whole number of strip turns) when any are drawn.
   const ledMap = new Map(layout.items.map((it) => [it.partId, ledsFor(it.sprite, `storage:${it.x},${it.y}`)]));
   const anyLeds = [...ledMap.values()].some(Boolean);
-  const { frame, ref, reduce } = useRoomFrame(!!anim || anyAmbient || anyLeds, anim?.durationMs || ROOM_FRAME_MS, anyLeds ? LED_FRAMES : anim?.frames || ROOM_FRAMES);
+  const { frame, ref, reduce } = useRoomFrame(!!anim || anyAmbient || anyLeds, anim?.durationMs || ROOM_FRAME_MS, storageLoopFrames(layout, anyLeds ? LED_FRAMES : 0) || ROOM_FRAMES);
   return (
     <div
       ref={ref}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import {
   RESEARCH_TABS,
   canStartResearch,
@@ -26,6 +27,7 @@ import {
 } from "@/lib/research";
 import { monthName } from "@/lib/releaseMonths";
 import { REFINED } from "@/lib/gameConfig";
+import { isRefined, needsRefineLabel, storageHash } from "@/lib/refineHint";
 import { useGameState } from "./GameState";
 import { GoldButton, Panel, ProgressBar } from "./chrome";
 import { formatLeft, techProgress } from "@/lib/progress";
@@ -89,6 +91,7 @@ function QueueStart({ start }) {
 }
 
 export default function TechList({ focusId = "" }) {
+  const navigate = useNavigate();
   const { state, startTech, queueTech, noteTutorialPage, markReadyView } = useGameState();
   const [section, setSection] = useState("home");
   const [tab, setTab] = useState("cpu");
@@ -304,6 +307,21 @@ export default function TechList({ focusId = "" }) {
                         {" · "}
                         {formatDuration(entry.durationMs / researchSpeed(state))}
                       </p>
+                      {researchMaterials(entry) && Object.entries(researchMaterials(entry)).some(([key, n]) => isRefined(key) && (state.supply?.[key] || 0) < n) && (
+                        <div data-research-refine className="mt-1 flex flex-wrap gap-2">
+                          {Object.entries(researchMaterials(entry)).filter(([key, n]) => isRefined(key) && (state.supply?.[key] || 0) < n).map(([key]) => (
+                            <button
+                              key={key}
+                              type="button"
+                              data-research-refine={key}
+                              onClick={() => navigate({ to: "/", hash: storageHash(key) })}
+                              className="min-h-12 border-2 border-[var(--game-accent)] px-3 font-pixel text-[0.5rem] leading-4 text-[var(--game-accent)] shadow-[3px_3px_0_0_#000]"
+                            >
+                              {needsRefineLabel(key)}
+                            </button>
+                          ))}
+                        </div>
+                      )}
                       {queued ? (
                         <div>
                           <p data-research-queued className="font-pixel text-[0.5rem] leading-4 text-[var(--game-accent)]">IN THE QUEUE</p>

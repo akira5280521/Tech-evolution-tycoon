@@ -65,8 +65,34 @@ export function ledPattern(kind, seed) {
       on = !on;
     }
   }
+  if (kind !== "S") cyclicOnRuns(out);
   cache.set(key, out);
   return out;
+}
+
+// The pattern is a loop: its last run runs into its first. Cut off at the loop
+// end, a run can be shorter than the minimum (a 1-frame flash across the seam).
+// Read the runs cyclically and turn any on-run under 2 frames off, so the
+// pattern is strictly periodic and the seam is as calm as any other blink.
+function cyclicOnRuns(out) {
+  const n = out.length;
+  let changed = true;
+  while (changed) {
+    changed = false;
+    let start = 0;
+    while (start < n && out[start] === out[(start + n - 1) % n]) start++;
+    if (start >= n) return; // one run all the way round
+    for (let k = 0; k < n; ) {
+      const i = (start + k) % n;
+      let len = 1;
+      while (len < n - k && out[(i + len) % n] === out[i]) len++;
+      if (out[i] === 1 && len < 2) {
+        out[i] = 0;
+        changed = true;
+      }
+      k += len;
+    }
+  }
 }
 
 export function ledOn(kind, seed, frame) {
@@ -124,7 +150,38 @@ export const FAN_STRIPS = {
   "/rooms/bench/sprites/case-atdesk-open.png": { strip: "/rooms/bench/sprites/case-atdesk-open-strip.png", what: "PSU fan" },
   "/rooms/bench/sprites/case-mid.png": { strip: "/rooms/bench/sprites/case-mid-strip.png", what: "PSU fan" },
   "/rooms/bench/sprites/cases/haf932.png": { strip: "/rooms/bench/sprites/cases/haf932-strip.png", what: "230 mm front fan" },
+  // Machine-room PSUs (GD-55): the grille's holes show the blades turning behind
+  // them (scripts/art/room_anim2.py). Only the two PSU sprites that draw a grille.
+  "/rooms/servers/sprites/psu400.png": { strip: "/rooms/servers/sprites/psu400-strip.png", what: "PSU fan behind the grille" },
+  "/rooms/servers/sprites/psuAT.png": { strip: "/rooms/servers/sprites/psuAT-strip.png", what: "PSU fan behind the grille" },
 };
 export function fanStrip(spriteUrl) {
   return FAN_STRIPS[spriteUrl]?.strip || null;
 }
+
+// Coolant flow (GD-55): only where pipes or hoses are really drawn. The Cray EX
+// blade hoses and manifold (blue supply down, red return up) and the chiller's
+// red/blue hose stubs. The Fluorinert unit's sight window has its own strip on its
+// room slot (serversRoom.js). No CDU sprite exists yet, so a CDU has no flow.
+export const COOLANT_STRIPS = {
+  "/rooms/servers/sprites/crayex.png": { strip: "/rooms/servers/sprites/crayex-strip.png", what: "blade hoses and manifold" },
+  "/rooms/servers/sprites/chiller.png": { strip: "/rooms/servers/sprites/chiller-strip.png", what: "hose stubs" },
+};
+export function coolantStrip(spriteUrl) {
+  return COOLANT_STRIPS[spriteUrl]?.strip || null;
+}
+// Any strip a placed sprite gets from these registries (fan, then coolant).
+export function spriteStrip(spriteUrl) {
+  return fanStrip(spriteUrl) || coolantStrip(spriteUrl);
+}
+
+// Machine sprites that carry no soft shadow of their own (the bottom rows are fully opaque or empty).
+// The room draws /rooms/shared/floor-shadow.png under exactly these; every other machine sprite
+// has its shadow baked in, so a second one would double it. A unit test keeps the two sets disjoint.
+export const NO_BAKED_SHADOW = new Set([
+  "/rooms/servers/sprites/cray1.png",
+  "/rooms/servers/sprites/xmp.png",
+  "/rooms/servers/sprites/mark1.png",
+  "/rooms/servers/sprites/roomac.png",
+  "/rooms/servers/sprites/roomac-floor.png",
+]);

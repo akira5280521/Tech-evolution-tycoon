@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useRoomFrame, layerStyle } from "./roomFrame";
 import { StripLayer, LedLayer, ShadedStripLayer, useShadedSrc } from "./RoomStrip";
 import { RoomAmbient, useBackdropLighting } from "./RoomAmbient";
@@ -15,8 +15,8 @@ import {
   placeholdersFor,
   PLACEHOLDER_RACK_Z,
 } from "@/lib/rooms";
-import { STORAGE_ROOM, storageLayout, storageSummary } from "@/lib/rooms/storageRoom";
-import { ledsFor, ledOn, fanStrip, screenStrip, LED_FRAMES } from "@/lib/rooms/roomAnim";
+import { STORAGE_ROOM, storageLayout, storageSummary, storageLoopFrames } from "@/lib/rooms/storageRoom";
+import { ledsFor, ledOn, fanStrip, spriteStrip, screenStrip, LED_FRAMES, NO_BAKED_SHADOW } from "@/lib/rooms/roomAnim";
 import { ROOM_FRAMES, ROOM_FRAME_MS } from "@/lib/roomClock";
 
 function useMonitorPref() {
@@ -34,6 +34,9 @@ function useMonitorPref() {
 const FLOOR_SHADOW = "/rooms/shared/floor-shadow.png";
 function standsOnFloor(room, slot, variant) {
   if (room.facilityId !== "servers" || !variant.sprite || !variant.unlockId) return false;
+  // Most machine sprites carry their own soft shadow; a second one on top read as a noisy
+  // band under them. Only the sprites listed in NO_BAKED_SHADOW get this one.
+  if (!NO_BAKED_SHADOW.has(variant.sprite)) return false;
   if (/^l-/.test(variant.unlockId)) return false;
   const bottom = variant.y + variant.h;
   return bottom >= 125 && bottom <= 192 && variant.h >= 24;
@@ -86,7 +89,7 @@ function LayeredRoom({ room, state }) {
   const onScreen = drawn.map(({ slot, variant }) => ({
     slot,
     variant,
-    strip: variant.strip && variant.animation?.kind === "strip" ? { src: variant.strip, frames: variant.animation.frames || ROOM_FRAMES } : (variant.sprite && fanStrip(variant.sprite) ? { src: fanStrip(variant.sprite), frames: ROOM_FRAMES } : null),
+    strip: variant.strip && variant.animation?.kind === "strip" ? { src: variant.strip, frames: variant.animation.frames || ROOM_FRAMES } : (variant.sprite && spriteStrip(variant.sprite) ? { src: spriteStrip(variant.sprite), frames: ROOM_FRAMES } : null),
     leds: variant.sprite ? ledsFor(variant.sprite, `${room.facilityId}:${variant.x},${variant.y}`) : null,
   }));
   const anyLeds = onScreen.some((o) => o.leds);
@@ -232,7 +235,11 @@ export function StorageRoom({ state }) {
   const anim = layout.items.find((it) => it.animation)?.animation;
   const lighting = useBackdropLighting(layout.base);
   const anyAmbient = !!(lighting && (lighting.hangingLamp || lighting.deskLamp || lighting.shaft));
-  const { frame, ref, reduce } = useRoomFrame(!!anim || anyAmbient, anim?.durationMs || 70, anim?.frames || 24);
+  // Cabinet and drive lights (roomLeds.js) blink on the same clock; the loop is LED_FRAMES
+  // (a whole number of strip turns) when any are drawn.
+  const ledMap = new Map(layout.items.map((it) => [it.partId, ledsFor(it.sprite, `storage:${it.x},${it.y}`)]));
+  const anyLeds = [...ledMap.values()].some(Boolean);
+  const { frame, ref, reduce } = useRoomFrame(!!anim || anyAmbient || anyLeds, anim?.durationMs || ROOM_FRAME_MS, storageLoopFrames(layout, anyLeds ? LED_FRAMES : 0) || ROOM_FRAMES);
   return (
     <div
       ref={ref}
@@ -247,11 +254,27 @@ export function StorageRoom({ state }) {
       <RoomAmbient lighting={lighting} frame={frame} reduce={reduce} />
       {layout.items.map((item) => {
         const spin = item.animation;
+        const leds = ledMap.get(item.partId);
+        const ledNode = leds ? (
+          <LedLayer
+            key={`${item.partId}-leds`}
+            leds={leds}
+            frame={frame}
+            spriteW={item.w}
+            spriteH={item.h}
+            ledOn={ledOn}
+            lighting={lighting}
+            destX={item.x}
+            destY={item.y}
+            data-storage-leds={item.partId}
+            style={{ ...layerStyle(item.x, item.y, item.w, item.h, room), zIndex: 10 }}
+          />
+        ) : null;
         if (spin?.kind === "strip" && item.strip) {
           const n = spin.frames;
           return (
+            <Fragment key={item.partId}>
             <ShadedStripLayer
-              key={item.partId}
               src={item.strip}
               frames={n}
               frame={frame}
@@ -266,19 +289,23 @@ export function StorageRoom({ state }) {
               data-storage-strip=""
               style={{ ...layerStyle(item.x, item.y, item.w, item.h, room), zIndex: 10 }}
             />
+            {ledNode}
+            </Fragment>
           );
         }
         return (
-          <img
-            key={item.partId}
-            src={item.sprite}
-            alt=""
-            data-storage-item={item.partId}
-            data-storage-zone={item.zone}
-            className="facility-room-layer pixel-art"
-            style={{ ...layerStyle(item.x, item.y, item.w, item.h, room), zIndex: 10 }}
-            draggable={false}
-          />
+          <Fragment key={item.partId}>
+            <img
+              src={item.sprite}
+              alt=""
+              data-storage-item={item.partId}
+              data-storage-zone={item.zone}
+              className="facility-room-layer pixel-art"
+              style={{ ...layerStyle(item.x, item.y, item.w, item.h, room), zIndex: 10 }}
+              draggable={false}
+            />
+            {ledNode}
+          </Fragment>
         );
       })}
       {layout.chips.map((chip) => (

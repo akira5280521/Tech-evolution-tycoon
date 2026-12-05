@@ -8,9 +8,8 @@ floor tiles were painted over the bottom ~24 px. The knob was left at its
 
 This script pastes the missing lower door back (the raised base is
 pixel-identical to the 1950s door in the overlap; the datacenter door is the
-same drawing with a 1-2 value grade) and adds a short 3-step stair from the
-door landing up to the raised floor, so the door stands on the floor it
-belongs to.
+same drawing with a 1-2 value grade) and puts a dark threshold under it (the 3-step stair of
+the first fix led to nothing and was removed).
 
 Storage-room doors (g1-g4) were drawn only 66 px tall (~62 in). They are
 extended up to 85 px with the knob 38 px above the floor. The rest of each
@@ -38,6 +37,7 @@ THRESHOLD = (6, 147, 45, 148)
 FLOOR_TOP = 122
 PX_PER_IN = 85 / 80
 KNOB_FROM_SILL = round(36 * PX_PER_IN)  # 38
+STEPS = 0
 
 
 def sh(c, k):
@@ -114,7 +114,9 @@ def draw_steps(im, src_tiles, door_left, door_right, floor_top, sill):
     metal_hi = tuple(min(255, int(c * 1.18 + 8)) for c in metal)
     metal_lo = tuple(max(0, int(c * 0.65)) for c in metal)
     nose = tuple(max(0, int(c * 0.45)) for c in metal)
-    n, step_h, tread = 3, 8, 11
+    # Dec 4, 2026 (GD-55 audit): no steps. A 24 px stair up to the wall-base line led to nothing on
+    # the room's raised floor; the door now just stands on a dark threshold. STEPS=3 brings them back.
+    n, step_h, tread = STEPS, 8, 11
     x0 = door_right + 1
     # Stamp original tiles back over the work area (including the old sill stub
     # just above floor_top), then carve the landing and steps.
@@ -253,7 +255,11 @@ def all_outputs():
 def main():
     check = "--check" in sys.argv
     bad = 0
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import fix_room_clutter  # the raised / datacenter backdrops get the wall clean-up on top
     for path, im in all_outputs():
+        if path.name in ("base-raised.png", "base-datacenter.png") and path.parent.name == "servers":
+            im = fix_room_clutter.fix(im)
         if check:
             have = Image.open(path).convert("RGB") if path.exists() else None
             if have is None or have.tobytes() != im.tobytes() or have.size != im.size:

@@ -60,6 +60,16 @@ export const SHADOW_ROWS = 2;
 // Same 24-frame, 70 ms loop as the old machine-room tape-2 strip.
 export const TAPE_ANIM = { frames: 24, durationMs: 70, kind: "strip" };
 
+// Disks that move (GD-55, scripts/art/room_anim2.py): <part>-strip.png beside the
+// sprite, same 24 frames at 70 ms. RAMAC and the packs show platters and the access
+// arm / heads; the bare drives show the spinning platter. Solid-state parts (ssd2t,
+// iodrive, flasharray, pod) never spin; cabinets keep their lamps only.
+// The RAMAC arm and the pack heads seek at irregular times, so their strips are 120 frames
+// (the 120-frame light loop, 8.4 s), not 24. Everything else keeps the 24-frame turn.
+export const PACK_ANIM = { frames: 120, durationMs: 70, kind: "strip" };
+export const PACK_STRIP_PARTS = ["ramac", "pack2311", "pack3330"];
+export const STORAGE_STRIP_PARTS = ["ramac", "pack2311", "pack3330", "barracuda2", "disk10k", "cheetah15", "hdd1t", "he6"];
+
 export const STORAGE_ROOM = {
   facilityId: "servers",
   view: "storage",
@@ -166,6 +176,9 @@ export function storageLayout(state) {
     if (partId === "tape") {
       item.strip = storageTapeStrip(group);
       item.animation = TAPE_ANIM;
+    } else if (STORAGE_STRIP_PARTS.includes(partId)) {
+      item.strip = storageSprite(group, partId).replace(/\.png$/, "-strip.png");
+      item.animation = PACK_STRIP_PARTS.includes(partId) ? PACK_ANIM : TAPE_ANIM;
     }
     items.push(item);
     if (owned[partId] >= 2) chips.push({ kind: "count", partId, zone, text: `x${owned[partId]}`, cx: x + art.w - 3, bottom: line + 3 });
@@ -200,4 +213,15 @@ export function storageSummary(state) {
     .sort((a, b) => (YEAR[b] || 0) - (YEAR[a] || 0))
     .map((id) => `${owned[id]} × ${name[id] || id}`)
     .join(", ")}.`;
+}
+
+// Frames of the room's shared loop: a whole number of every strip's length (24 and 120) and of the
+// light loop, so no strip or lamp restarts mid-pattern when the counter wraps.
+export function storageLoopFrames(layout, ledFrames = 0) {
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  const lcm = (a, b) => (a / gcd(a, b)) * b;
+  let n = TAPE_ANIM.frames;
+  for (const it of layout.items) if (it.animation?.frames) n = lcm(n, it.animation.frames);
+  if (ledFrames) n = lcm(n, ledFrames);
+  return n;
 }

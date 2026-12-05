@@ -112,7 +112,7 @@ export const RELEASE_MONTH = {
   "board-vic20": 9, "board-c64": 8, "board-orchard2e": 1, "board-5160": 3, "board-deskpro86": 6, "board-mac128": 1,
   "board-amiga1000": 7, "board-520st": 6, "board-ps2m30": 4, "board-deskpro386s": 7, "board-deskpro486": 11, "board-430nx": 3, "board-820": 11,
   "cpu-6800": 6, "cpu-tms9900": 6, "cpu-68000": 9, "cpu-6510": 8, "cpu-v20": 11, "cpu-386sx": 6, "cpu-486sx": 4, "cpu-p54c": 3,
-  "pwr-altair": 1, "pwr-holt": 6, "pwr-trs80": 8, "pwr-atx12v": 2, "mem-2102": 1, "mem-4096": 6, "mem-2107": 2, "mem-tms4030": 6, "mem-4027": 6, "mem-4mcd": 2, "mem-16mcs": 4, "mem-simm256": 6, "mem-rimm800": 11, "pwr-xt130": 3, "case-xt": 3,
+  "pwr-altair": 1, "pwr-holt": 6, "pwr-trs80": 8, "pwr-atx12v": 2, "mem-2102": 1, "mem-4096": 6, "mem-2107": 2, "mem-tms4030": 6, "mem-4027": 6, "mem-4mcd": 2, "mem-16mcs": 4, "mem-simm256": 6, "mem-rimm800": 11, "mem-cpq1": 9, "mem-cpq2": 9, "mem-cpq4": 11, "mem-cpq8": 12, "mem-a310-1": 6, "mem-a310-4": 6, "mem-a1200-chip": 10, "mem-a1200-fast4": 3, "mem-a1200-fast8": 6, "pwr-xt130": 3, "case-xt": 3,
   "vid-vdm1": 12, "vid-dazzler": 1, "vid-videoterm": 3, "vid-colorplus": 6,
   "mon-adm3a": 6, "mon-trsvd": 8, "mon-supermod": 4, "mon-mon3": 11, "mon-1701": 1, "mon-multisync": 6,
   "snd-typetalk": 6, "snd-echo2": 2, "snd-mockingboard": 6, "snd-cms": 8, "snd-mt32": 6,

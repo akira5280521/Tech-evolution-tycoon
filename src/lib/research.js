@@ -300,6 +300,11 @@ function dateKey(id, year) {
 // The first part of a kind builds on a project from the main table.
 const CHAIN_START = { "board-altair": "case-s100", "case-atdesk": "case-plastic", "mod-300": "net-imp", "net-3c501": "net-eth", "drv-st506": "store-3380", "mem-4116": "mem-dram", "vid-cga": "cpu-8088", "vid-mda": "cpu-8088", "mon-5151": "cpu-8088", "snd-covox": "cpu-286", "pwr-at230": "pwr-at" };
 
+// Kinds whose research chains by maker line (see below).
+const MAKER_LINES = ["board", "stick", "video", "accel", "sound", "addin"];
+// A maker's first part of a kind builds on the part it copied.
+const CLONE_START = { "board-imsai": "board-altair", "board-portable": "board-5150", "board-deskpro86": "board-5150", "board-turbopc": "board-5150", "vid-herc": "vid-mda", "vid-colorplus": "vid-cga" };
+
 // Bench parts that need a project of their own get one: CPUs on the CPU tab
 // (each after the last chip of its maker), boards on BOARDS, sticks on MEMORY.
 {
@@ -317,14 +322,29 @@ const CHAIN_START = { "board-altair": "case-s100", "case-atdesk": "case-plastic"
       const earlier = RESEARCH.filter((e) => e.tab === "cpu" && dateKey(e.id, e.year) <= at && brand(e.name) === brand(part.name));
       prereq = earlier.sort((a, b) => dateKey(b.id, b.year) - dateKey(a.id, a.year))[0]?.id || null;
     } else {
-      // Every other part follows the last earlier part of its kind, so a
-      // 5.25-inch drive comes after the 8-inch one, never before it.
+      // Boards, memory and cards follow the last earlier part of their OWN
+      // maker line (an Inland board after the Inland board before it, never
+      // after a rival's), so the Inland CGA card follows no other maker's card
+      // and the Altair 680 isn't the step before the IMSANE 8080. A line's
+      // first part follows the part it copied (CLONE_START: the IMSANE 8080 is
+      // an Altair 8800 clone), or the project it builds on (CHAIN_START), and
+      // memory otherwise follows the last earlier memory of its own kind of
+      // slot. Technology lines (drives, supplies, cases...) still follow the
+      // last earlier part of their kind, so a 5.25-inch drive comes after the
+      // 8-inch one, never before it.
       // Same-month parts go in name order so the chain never loops.
       const order = (q) => [dateKey(q.research, q.year), q.research];
       const before = (a, b) => order(a)[0] - order(b)[0] || (order(a)[1] < order(b)[1] ? -1 : order(a)[1] > order(b)[1] ? 1 : 0);
+      const maker = (q) => (/^[A-Za-z]/.test(q.name) ? brand(q.name) : null);
       const earlier = PARTS.filter((q) => q.kind === part.kind && q.fits.includes("bench") && q.research && q.research !== part.research && before(q, part) < 0)
         .sort((a, b) => before(b, a));
-      prereq = earlier[0]?.research || CHAIN_START[part.research] || null;
+      if (MAKER_LINES.includes(part.kind)) {
+        const sameMaker = maker(part) ? earlier.find((q) => maker(q) === maker(part)) : null;
+        const sameSlot = part.kind === "stick" ? earlier.find((q) => q.mem === part.mem) : null;
+        prereq = sameMaker?.research || CLONE_START[part.research] || CHAIN_START[part.research] || sameSlot?.research || null;
+      } else {
+        prereq = earlier[0]?.research || CHAIN_START[part.research] || null;
+      }
     }
     RESEARCH.push(item({
       id: part.research,

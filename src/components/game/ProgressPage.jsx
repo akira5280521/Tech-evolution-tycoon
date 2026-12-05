@@ -24,7 +24,7 @@ export default function ProgressPage() {
   const tab = PROGRESS_TABS.some((t) => t.id === hash) ? hash : "runs";
   const pick = (id) => navigate({ to: "/progress", hash: id, replace: true });
   return (
-    <ScreenShell title="PROGRESS" subtitle="">
+    <ScreenShell title="PROGRESS" subtitle="" floor="progress">
       <SubTabs tabs={PROGRESS_TABS} active={tab} onPick={pick} name="progress" />
       <Embedded>
         {tab === "runs" && <RunsPage />}

@@ -14,6 +14,7 @@ import BottomTabs from "./BottomTabs";
 import { ItemHelp, TipCard } from "./HintSheet";
 import NewsTicker from "./NewsTicker";
 import { useGameState } from "./GameState";
+import FloorArt from "./FloorArt";
 
 export function BackButton({ to = "/" }) {
   return (
@@ -171,7 +172,7 @@ function Breadcrumb({ title, via }) {
   );
 }
 
-export default function ScreenShell({ title, subtitle, children, backTo = "/", titleIcon, crumbVia } = {}) {
+export default function ScreenShell({ title, subtitle, children, backTo = "/", titleIcon, crumbVia, floor } = {}) {
   const embedded = useContext(EmbedCtx);
   const { state } = useGameState();
   if (embedded) return <div data-embedded className="space-y-3">{children}</div>;
@@ -205,7 +206,10 @@ export default function ScreenShell({ title, subtitle, children, backTo = "/", t
           </div>
         </div>
       </header>
-      <main className="safe-x mx-auto max-w-4xl space-y-3 px-3 py-4">{children}</main>
+      <main className="safe-x mx-auto max-w-4xl space-y-3 px-3 py-4">
+        {floor && <FloorArt floor={floor} className="h-28" />}
+        {children}
+      </main>
       <BottomTabs />
       <TipCard />
     </div>

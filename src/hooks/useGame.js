@@ -26,6 +26,7 @@ import {
   PROJECTS,
   scaledChallengeGoal,
   beginResearch,
+  specialtyBlock,
   collectBadges,
   legacyBadgeIds,
   buyShopItem,
@@ -1055,8 +1056,12 @@ export function useGame() {
 
   const chooseSpecialty = useCallback(
     (id) => {
-      if (!beginResearch(stateRef.current, id, Date.now())) return;
-      toast("Researching", { description: "The lab needs 20 seconds to finish." });
+      const why = specialtyBlock(stateRef.current, id);
+      if (why || !beginResearch(stateRef.current, id, Date.now())) {
+        if (why) toast("Can't start that research", { description: why });
+        return;
+      }
+      toast("Researching", { description: "The R&D points are spent; the lab needs 20 seconds to finish." });
       saveNow();
       bump();
     },

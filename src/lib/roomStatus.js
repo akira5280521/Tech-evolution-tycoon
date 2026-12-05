@@ -6,7 +6,7 @@
 // (which is also the heat the room must remove), compute in FLOPS. The
 // limits keep the game's own rules: a room with half the generators it needs
 // can supply half its machines' real draw.
-import { MINE_RAM_GB, PARTS, TIERS, partMax, benchJob, benchStock, liveCounts, memSize, plantShort, plantStock, readFacilities, stageJobs } from "./facilities.js";
+import { MINE_RAM_GB, PARTS, benchMemoryFix, TIERS, partMax, benchJob, benchStock, liveCounts, memSize, plantShort, plantStock, readFacilities, stageJobs } from "./facilities.js";
 import { MACHINE_SPECS, fmtBytes, fmtFlops, fmtKw } from "./machineSpecs.js";
 
 const EPS = 1e-6;
@@ -202,7 +202,7 @@ function benchStatus(state, counts) {
   const mem = bar("memory", "MEMORY", "ram", b.ramMb * 1e6, b.needMb * 1e6, b.cpu ? `${memSize(b.ramMb)} / ${memSize(b.needMb)}` : `${memSize(b.ramMb)} · no CPU yet`, { tone: "green" });
   if (b.cpu && b.ramMb < b.needMb) {
     mem.bad = true;
-    mem.alert = "Memory short: add memory sticks";
+    mem.alert = benchMemoryFix(state, counts, b)?.alert || "Memory short";
   }
   bars.push(mem);
   const heat = bar("heat", "HEAT", "heat", b.coolCap, b.heat, `${Math.round(b.coolCap)} / ${Math.round(b.heat)} W`, { tone: "orange" });

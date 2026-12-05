@@ -76,7 +76,7 @@ export const BENCH_BOARDS = [
   board("b-trs80", "Radio Shed Model I board", 1977, "z80", ["z80"], "dip", 2, 0, [], "none", 0, "1977: the Z80 board under the Model I's keyboard."),
   board("b-5150", "Inland PC board", 1981, "8088", ["8088"], "dip", 4, 0, [], "isa8", 0, "1981: the Inland PC's board, five 8-bit ISA slots, four banks of memory chips."),
   board("b-at", "Inland PC/AT board", 1984, "286", ["286"], "dip", 2, 0, [], "isa16", 0, "1984: 16-bit ISA slots and 512 KB on the board."),
-  board("b-deskpro", "Compass Deskpro 386 board", 1986, "386", ["386"], "dip", 4, 0, [], "isa16", 0, "1986: the first 386 PC, beating Inland to the chip."),
+  board("b-deskpro", "Compass Deskpro 386 board", 1986, "386", ["386"], "dip", 4, 0, [], "isa16", 0, "1986: the first 386 PC, beating Inland to the chip; 10 MB at most, 2 MB on the board and 8 MB on a 32-bit expansion board."),
   board("b-vlb", "486 VL-Bus board", 1992, "486", ["486"], "simm30", 8, 0, [], "vlb", 0, "1992: a 486 socket, eight 30-pin SIMM slots and the VESA local bus."),
   board("b-430lx", "Chipwright 430LX board", 1993, "socket4", ["p5"], "simm72", 4, 0, [], "pci", 0, "1993: the first 586 boards, PCI slots and 72-pin SIMMs."),
   board("b-nxvl", "NexGenesis NxVL board", 1994, "nx586", ["nx586"], "simm72", 4, 0, [], "vlb", 0, "1994: NexGenesis's own chipset, because the Nx586 fit no other board."),
@@ -190,10 +190,10 @@ export const BENCH_BOARDS = [
   board("b-a500", "Commodious Amiga 500", 1987, "68000", ["68000"], "dip", 1, 0, [], "none", 0, "1987: a 7.09 MHz 68000, 512 KB and a trapdoor for 512 KB more; the best-selling Amiga."),
   board("b-mac2", "Orchard Macintosh II", 1987, "68020", ["68020"], "simm30", 8, 0, [], "none", 0, "1987: a 16 MHz 68020, a 68881 math chip and six NuBus slots; the first color Mac."),
   board("b-ps2m50", "Inland PS/2 Model 50", 1987, "286", ["286"], "simm30", 2, 0, [], "none", 0, "1987: a 10 MHz 286, 1 MB, VGA on the board and four Micro Channel slots."),
-  board("b-a310", "Oaken Archimedes A310", 1987, "arm2", ["arm2"], "dip", 1, 0, [], "none", 0, "1987: an 8 MHz ARM2, 1 MB and 256 colors; the first home computer on an ARM chip."),
+  board("b-a310", "Oaken Archimedes A310", 1987, "arm2", ["arm2"], "dip", 1, 0, [], "none", 0, "1987: an 8 MHz ARM2, 1 MB (4 MB with an upgrade board) and 256 colors; the first home computer on an ARM chip."),
   board("b-4dx2", "Getaway 4DX2-66V board", 1992, "486", ["486"], "simm30", 8, 0, [], "vlb", 0, "1992: a 66 MHz 486DX2 with VL-Bus graphics, sold by mail in a cow-spotted box."),
   board("b-420tx", "Chipwright 420TX board", 1992, "486", ["486"], "simm30", 8, 0, [], "pci", 0, "1992: the first PCI chipset, for 486 boards, with ISA slots beside the new ones."),
-  board("b-a1200", "Commodious Amiga 1200", 1992, "68ec020", ["68020", "68030", "68040"], "dip", 1, 0, [], "none", 0, "1992: a 14 MHz 68EC020, 2 MB and AGA graphics with 256 colors; a trapdoor for faster CPU cards."),
+  board("b-a1200", "Commodious Amiga 1200", 1992, "68ec020", ["68020", "68030", "68040"], "dip", 2, 0, [], "none", 0, "1992: a 14 MHz 68EC020, 2 MB Chip RAM and AGA graphics with 256 colors; a trapdoor takes Fast RAM and faster CPU cards, 10 MB in all on a plain card."),
   board("b-pm6100", "Orchard Power Macintosh 6100", 1994, "ppc601", ["ppc601"], "simm72", 2, 0, [], "none", 0, "1994: a 60 MHz PowerPC 601, 8 MB and two 72-pin slots; the Mac moves to PowerPC."),
   board("b-imac", "Orchard iMac", 1998, "ppc750", ["ppc750"], "sdram", 2, 66, [], "none", 0, "1998: a 233 MHz PowerPC 750, 32 MB, a 15-inch screen and USB only, no floppy, in Bondi Blue."),
   board("b-bp6", "Bitty BP6 board", 1999, "s370", ["p2"], "sdram", 3, 100, ["oc"], "agp-3.3", 0, "1999: two Socket 370 sockets on a 440BX board, for a cheap dual-CPU PC."),
@@ -347,6 +347,20 @@ export const BENCH_STICKS = [
   stick("m-4027", "4 KB of 4027 chips", 1976, "mem-4027", "dip", 0.004, 0, "1976: the silicon-gate successor to the 4096, same 16 pins, faster and cooler."),
   Object.assign(stick("m-4mcd", "Mighty Systems 88-4MCD 4K board", 1975, "mem-4mcd", "dip", 0.004, 0, "1975: an S-100 card of 4 KB dynamic RAM on TMS4030 chips, with its own refresh logic."), { bus: "s100" }),
   Object.assign(stick("m-16mcs", "Mighty Systems 88-16MCS 16K board", 1976, "mem-16mcs", "dip", 0.016, 0, "1976: an S-100 card of 16 KB static RAM; four of them fill the 8080's 64 KB."), { bus: "s100" }),
+  // Memory that only one board took, at the sizes that board really had
+  // (`only`; `maxOwn` is how many of one a board holds). The Deskpro 386,
+  // the A310 and the A1200 each need more memory for their CPUs than the
+  // generic banks give; these are their real upgrade parts (sources in
+  // docs/hardware/board-memory-2026-12-03.md).
+  Object.assign(stick("m-cpq1", "Compass 1 MB 32-bit memory board", 1986, "mem-cpq1", "dip", 1, 0, "1986: the Deskpro 386's own 32-bit board of 1 Mbit chips, 1 MB; the system board carried 1 to 2 MB."), { only: ["b-deskpro"], maxOwn: 1, icon: icon("m-41256") }),
+  Object.assign(stick("m-cpq2", "Compass 2 MB 32-bit memory board", 1986, "mem-cpq2", "dip", 2, 0, "1986: the same board full, 2 MB, the Deskpro 386's standard top for its system memory."), { only: ["b-deskpro"], maxOwn: 1, icon: icon("m-41256") }),
+  Object.assign(stick("m-cpq4", "Compass 4 MB 32-bit memory board", 1986, "mem-cpq4", "dip", 4, 0, "1986: the 32-bit expansion board half full; it came in 4 and 8 MB."), { only: ["b-deskpro"], maxOwn: 1, icon: icon("m-41256") }),
+  Object.assign(stick("m-cpq8", "Compass 8 MB 32-bit memory board", 1986, "mem-cpq8", "dip", 8, 0, "1986: the 32-bit expansion board full, 8 MB; with 2 MB on the system board the Deskpro 386 tops out at 10 MB."), { only: ["b-deskpro"], maxOwn: 1, icon: icon("m-41256") }),
+  Object.assign(stick("m-a310-1", "Archimedes 1 MB of DRAM", 1987, "mem-a310-1", "dip", 1, 0, "1987: the A310's own 1 MB (the A305 had 512 KB)."), { only: ["b-a310"], maxOwn: 1, icon: icon("m-41256") }),
+  Object.assign(stick("m-a310-4", "Archimedes 4 MB RAM upgrade", 1990, "mem-a310-4", "dip", 4, 0, "1990: third-party boards (Simtec, CJE, AVIE) took an A310 to 4 MB, its limit; they replace the stock 1 MB."), { only: ["b-a310"], maxOwn: 1, icon: icon("m-41256") }),
+  Object.assign(stick("m-a1200-chip", "Amiga 1200 2 MB Chip RAM", 1992, "mem-a1200-chip", "dip", 2, 0, "1992: the A1200's own 2 MB, shared with the graphics chips."), { only: ["b-a1200"], maxOwn: 1, icon: icon("m-41256") }),
+  Object.assign(stick("m-a1200-fast4", "4 MB trapdoor Fast RAM card", 1993, "mem-a1200-fast4", "dip", 4, 0, "1993: Fast RAM on a card in the A1200's trapdoor, 4 MB."), { only: ["b-a1200"], maxOwn: 1, icon: icon("m-41256") }),
+  Object.assign(stick("m-a1200-fast8", "8 MB trapdoor Fast RAM card", 1993, "mem-a1200-fast8", "dip", 8, 0, "1993: 8 MB, the most a plain 68EC020 card could address (24-bit addressing); accelerator cards for the 68030 and 68040 went higher."), { only: ["b-a1200"], maxOwn: 1, icon: icon("m-41256") }),
   stick("m-simm256", "256 KB 30-pin SIMM", 1986, "mem-simm256", "simm30", 0.256, 0, "1986: nine chips on a small card, with a parity bit."),
   stick("m-rimm800", "128 MB PC800 RIMM", 1999, "mem-rimm800", "rdram", 128, 800, "1999: RDRAM at 800 MT/s on a narrow 16-bit channel, for the 820 board."),
 ];
@@ -1053,6 +1067,9 @@ for (const b of BENCH_BOARDS) b.ports = b.year >= 2017 ? ["hdmi", "dp"] : b.year
 const LOST_TO = { "r-hddvd": "med-bd", "n-tokenring": "net-100", "b-915btx": "case-haf932", "k-btx": "case-haf932" };
 
 export const BENCH_PARTS = [...BENCH_BOARDS, ...BENCH_CPUS, ...BENCH_STICKS, ...BENCH_CACHES, ...BENCH_CARDS, ...BENCH_MONITORS, ...BENCH_BRIDGES, ...BENCH_ACCELS, ...BENCH_ADDINS, ...BENCH_SOUND, ...BENCH_PSUS, ...BENCH_CASES, ...BENCH_FPUS, ...BENCH_DRIVES, ...BENCH_MEDIA, ...BENCH_NET, ...BENCH_MODEMS, ...BENCH_COOLERS];
+// The most memory these boards really took, in MB, however it is split.
+const MEM_CAP = { "b-deskpro": 10, "b-a310": 4, "b-a1200": 10 };
+for (const b of BENCH_BOARDS) if (MEM_CAP[b.id]) b.memCap = MEM_CAP[b.id];
 for (const part of BENCH_PARTS) if (LOST_TO[part.id]) part.retiredBy = LOST_TO[part.id];
 // Parts added from the 2026 hardware audit. Their icons are first drafts
 // (placeholders until a reference-photo detail pass); any part still without

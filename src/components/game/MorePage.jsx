@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { FlaskConical } from "lucide-react";
 import { BUSINESSES, RESEARCH_MS, count, investorsFor, money } from "@/lib/gameConfig";
-import { SPECIALTIES, canCommit, specialtySlots } from "@/lib/empire";
+import { SPECIALTIES, specialtyBlock, specialtyCost, specialtySlots } from "@/lib/empire";
 import { serverOutput } from "@/lib/research";
 import { getSaveData } from "@/lib/gameSave";
 import { eraNameAt, eraReachedIndex, formatDuration, longestRun, runLengthMs } from "@/lib/records";
@@ -428,14 +428,15 @@ export function SpecialtyList({ state, onCommit }) {
         {SPECIALTIES.map((spec) => {
           const owned = picked.includes(spec.id);
           const job = state.researchJob && state.researchJob.id === spec.id ? state.researchJob : null;
-          const open = canCommit(state, spec.id);
+          const why = specialtyBlock(state, spec.id);
+          const open = !why;
           const live = job ? timedProgress(job.startedAt, RESEARCH_MS) : null;
           return (
             <div key={spec.id} data-help-scope className="mt-3 border-2 border-[var(--game-border)] p-3">
               <div className="flex items-start gap-2">
                 <div className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-2">
                   <h3 className="font-pixel text-[0.65rem]">{spec.name}</h3>
-                  <span className="font-term text-lg text-[var(--game-muted)]">{spec.cost} R&amp;D</span>
+                  <span className="font-term text-lg text-[var(--game-muted)]">{specialtyCost(state).toLocaleString("en-US")} R&amp;D</span>
                 </div>
                 <ItemHelp kind="specialty" id={spec.id} state={state} name={spec.name} className="-mr-2 -mt-2.5" />
               </div>
@@ -452,6 +453,7 @@ export function SpecialtyList({ state, onCommit }) {
                   <GoldButton disabled={!open} onClick={() => onCommit(spec.id)} dataAttr={spec.id}>
                     <span className="font-pixel text-[0.6rem]">PICK {spec.name}</span>
                   </GoldButton>
+                  {why ? <p data-specialty-why={spec.id} className="mt-1 font-term text-lg leading-5 text-[var(--game-muted)]">{why}</p> : <p className="mt-1 font-term text-lg leading-5 text-[var(--game-muted)]">The points are spent when the research starts.</p>}
                 </div>
               )}
             </div>

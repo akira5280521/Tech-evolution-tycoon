@@ -65,3 +65,13 @@ Times are America/Chicago (CT).
   - Casual: first prestige 1d 11h, Quantum 10d 22h, fork not reached in the 21-day cap.
 - The Dec 1 fixes in that branch (notifications, the Model I floppy needing the Expansion Interface, FULL shown at 99% / cleared below 98%, number rollover, market decimals) don't touch the pace: the sim still uses the real storage cap (`supplyFull`), not the display buffer.
 - Treat 3d 4h nonstop and 10d 22h casual as the baseline for later pacing checks.
+
+## 2026-12-03, CT — permanent perk prices by year (priority batch 2)
+
+- Andrew decided (Dec 3, 2026, 3:43 PM CT): SCALE, VELOCITY and SIGNAL cost 500 x 2^((year - 1970) / 15) R&D points at the game year they are bought (rounded to two significant figures, never under 10). Was a flat 10.
+- The pace sim never buys specialties, so the numbers did not move. Rerun on `fix/priority-batch-2` (sim wall time about 350s): nonstop first prestige 6h 5m, Quantum 3d 4h, first fork 6d 10h; casual first prestige 1d 11h, Quantum 10d 22h, fork not reached in the 21-day cap. Same as the Dec 1 baseline.
+- The price is saved on the research job when it begins; a job started before this change finishes at the old 10.
+
+## 2026-12-03, CT — perk points paid at the start, board memory data (priority batch 2 follow-up)
+
+- Perk R&D points are now deducted when the research starts (Andrew, 4:32 PM CT), and the three boards (Deskpro 386, A310, A1200) got their real memory parts. The sim never buys perks and its bench build is unchanged, so the pace did not move. Rerun on the rebased tip (sim wall time 331s): nonstop first prestige 6h 5m, Quantum 3d 4h, first fork 6d 10h; casual first prestige 1d 11h, Quantum 10d 22h, fork not reached in the 21-day cap.

@@ -249,7 +249,7 @@ export default function RdPage() {
       (t.id === "lab" && [...ready].some((k) => k.startsWith("lab"))),
   }));
   return (
-    <ScreenShell title="R&D" subtitle="">
+    <ScreenShell title="R&D" subtitle="" floor="rd">
       <SubTabs tabs={tabs} active={tab} onPick={pick} name="rd" />
       {tab === "queue" && <QueueView state={state} onPick={pick} onUnqueue={unqueueTech} />}
       {tab === "tech" && <TechList focusId={focus} />}

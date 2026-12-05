@@ -95,8 +95,8 @@ test("a Loom short of paper still runs its full cycle and pays nothing once pape
   // most 5 s of game time). Before Dec 5, 2026 it showed at once only because
   // the row was not looked at during the run and the whole run was counted as
   // short.
-  const short = page.locator("[data-row='loom'] [data-short]");
-  expect(await stepUntil(page, async () => /Out of paper/.test((await short.textContent().catch(() => "")) || ""), { step: 250, max: 20 })).toBe(true);
+  const shortText = () => page.evaluate(() => document.querySelector("[data-row='loom'] [data-short]")?.textContent || "");
+  expect(await stepUntil(page, async () => /Out of paper/.test(await shortText()), { step: 250, max: 20 })).toBe(true);
   const gains = await num(page, "loom", "data-gain");
   // Let the short pause after a payout pass before tapping again.
   await page.clock.runFor(300);

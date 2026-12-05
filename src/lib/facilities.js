@@ -1277,6 +1277,51 @@ function benchHas(counts, kind) {
   return PARTS.filter((p) => p.kind === kind && p.fits.includes("bench") && (counts[p.id] || 0) > 0);
 }
 
+// After a board swap: what on the bench no longer has a place on `board`.
+// `next` is the bench as it stands after the CPU, memory, cards and supply
+// were sorted out. `takeOut(part, why)` sells a part back; `unpair(card)`
+// sells back the second of two matching cards.
+function takeOrphans(next, board, takeOut, unpair) {
+  // Disks, removable drives, network cards and modems need their port.
+  for (const kind of ["drive", "media", "net", "modem"]) {
+    for (const x of benchHas(next, kind)) {
+      const misfit = portMisfit(x, board);
+      // The Model I's floppy controller lives in the Expansion Interface.
+      const noEi = board.id === "b-trs80" && x.kind === "media" && x.iface === "floppy" && !(next["x-trsei"] > 0);
+      if (misfit || noEi) takeOut(x, `takes out the ${x.name} (no port for it)`);
+    }
+  }
+  // Add-in cards need their slot, and a RAID card a disk to run.
+  for (const x of benchHas(next, "addin")) {
+    if (busMisfit(x, board)) takeOut(x, `takes out the ${x.name} (no slot for it)`);
+    else if (x.job === "raid" && !benchHas(next, "drive").length) takeOut(x, `takes out the ${x.name} (no disk left to run)`);
+  }
+  // A MIDI synthesizer plugs into a MIDI card.
+  for (const x of benchHas(next, "sound")) {
+    if (x.bus === "midi" && !benchHas(next, "addin").some((a) => a.job === "midi")) takeOut(x, `takes out the ${x.name} (no MIDI card for it)`);
+  }
+  // A cache card needs a COAST slot, or the Orchard IIe's auxiliary slot.
+  for (const x of benchHas(next, "cache")) {
+    if (x.slot === "aux" ? !board.auxSlot : !board.coast) takeOut(x, `takes out the ${x.name} (no slot for it)`);
+  }
+  // Two matching cards only on a board that runs them together.
+  const [card] = benchHas(next, "video");
+  if (card && (next[card.id] || 0) >= 2 && !board.multi?.includes(MULTI_FAMILY[card.multi])) unpair(card);
+  // A bridge only joins a pair it fits.
+  const pair = card && (next[card.id] || 0) >= 2 ? card : null;
+  for (const x of benchHas(next, "bridge")) {
+    if (!pair || pair.multi === "xdma" || !x.links.includes(pair.multi)) takeOut(x, `takes out the ${x.name} (no pair of cards to join)`);
+  }
+  // A monitor needs a port on the card, the CPU's graphics or the
+  // computer's own video, and none at all on a computer with its own screen.
+  const [chip] = benchHas(next, "cpu");
+  const source = card ? card.ports : chip?.igpu ? board.ports : board.ownVideo ? board.videoPorts : null;
+  for (const x of benchHas(next, "monitor")) {
+    const fits = !(board.ownScreen && !card) && !!source && x.ports.some((p) => source.includes(p));
+    if (!fits) takeOut(x, `takes out the ${x.name} (no port for it)`);
+  }
+}
+
 // The bench's rules, as on real PCs: a CPU goes only in a board with its
 // socket, memory only in a board with its kind of slot. A new board takes out
 // the CPU and memory that don't fit it, and a new CPU replaces the old one;
@@ -1333,6 +1378,15 @@ function fitBench(counts, part) {
     for (const k of benchHas(counts, "cooler")) if (!k.sockets.includes(part.socket)) takeOut(k, `takes out the ${k.name} (no mount for this socket)`);
     for (const k of benchHas(counts, "case")) if (part.builtin || !k.boards.includes(part.form)) takeOut(k, `takes out the ${k.name} (the board doesn't fit it)`);
     for (const ps of benchHas(counts, "psu")) if (psuMisfit(ps, part)) takeOut(ps, `takes out the ${ps.name} (it doesn't have the board's plugs)`);
+    // Everything else that plugs into the board comes out too when the new
+    // board has nothing for it, sold back the same way. Before Dec 5, 2026
+    // these stayed on the bench doing nothing (benchStock already ignored
+    // them), with no refund: an M.2 drive on a board with no M.2 slot.
+    takeOrphans(next, part, takeOut, (card) => {
+      refund += soldBack(card, next[card.id], 1);
+      next[card.id] = 1;
+      notes.push(`sells back the second ${card.name} (the board can't run two cards)`);
+    });
     next[part.id] = 1;
     return { counts: next, refund, note: notes.join("; ") || null };
   }

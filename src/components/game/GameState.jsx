@@ -7,6 +7,7 @@ import CloudSync from "./CloudSync";
 import LoadingScreen from "./LoadingScreen";
 import { WhatsNewGate } from "./WhatsNew";
 import { RestartOfferGate } from "./RestartOffer";
+import { SaveTroubleGate } from "./SaveTrouble";
 import TapFeedback from "./TapFeedback";
 
 const GameContext = createContext(null);
@@ -45,6 +46,7 @@ export function GameStateProvider({ children }) {
       <CloudSync game={api} />
       <WhatsNewGate />
       <RestartOfferGate game={api} />
+      <SaveTroubleGate game={api} />
       <TapFeedback />
     </GameContext.Provider>
   );

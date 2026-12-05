@@ -1300,11 +1300,32 @@ function fitBench(counts, part) {
     for (const c of benchHas(counts, "cpu")) if (cpuFitsBoard(c, part)) takeOut(c, `takes out the ${c.name} (it doesn't fit)`);
     let sticks = 0;
     for (const m of benchHas(counts, "stick")) {
-      if (m.mem === part.mem && (!m.only || m.only.includes(part.id))) continue;
+      // S-100 memory cards go only in an S-100 computer's slots.
+      const s100Ok = m.bus !== "s100" || (part.buses || []).includes("s100");
+      if (m.mem === part.mem && (!m.only || m.only.includes(part.id)) && s100Ok) continue;
       sticks += counts[m.id];
       takeOut(m, null);
     }
     if (sticks) notes.push(`takes out ${sticks} memory ${sticks === 1 ? "stick" : "sticks"} that don't fit`);
+    // What is left must fit the new board: no more sticks than its slots and
+    // no more than its memory cap. The smallest go first, sold back at half,
+    // as when a new stick fills the last slot. Before this a smaller board
+    // kept every stick of its kind, and benchStock counted them all
+    // (audit Dec 5, 2026: 8 SIMMs stayed on a 4-slot Macintosh Plus).
+    let over = 0;
+    const kept = () => benchHas(next, "stick");
+    const keptCount = () => kept().reduce((n, m) => n + next[m.id], 0);
+    const keptMb = () => kept().reduce((n, m) => n + m.mb * next[m.id], 0);
+    const sellSmallest = () => {
+      const smallest = kept().sort((a, b) => a.mb - b.mb)[0];
+      refund += soldBack(smallest, next[smallest.id], next[smallest.id] - 1);
+      next[smallest.id] -= 1;
+      if (!next[smallest.id]) delete next[smallest.id];
+      over += 1;
+    };
+    while (keptCount() > part.slots) sellSmallest();
+    if (part.memCap) while (keptCount() > 0 && keptMb() > part.memCap + 1e-9) sellSmallest();
+    if (over) notes.push(`sells back ${over} memory ${over === 1 ? "stick" : "sticks"} the board has no room for`);
     for (const k of ["video", "accel", "sound"]) {
       for (const x of benchHas(counts, k)) if (busMisfit(x, part)) takeOut(x, `takes out the ${x.name} (no slot for it)`);
     }

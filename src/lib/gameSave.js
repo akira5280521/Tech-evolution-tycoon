@@ -248,17 +248,47 @@ export function remapBestEra(index, version) {
   return at >= 0 ? at : index;
 }
 
-export function getSaveData() {
+// The save slot as it stands: { status: "empty" } when there is no save,
+// { status: "ok", data, raw } for one that loads, and { status: "corrupt", raw }
+// for text that is there but can't be read (cut short, edited, or not a
+// save). A corrupt slot is left alone: the game used to treat it like no save
+// and the next autosave wrote a new game over it (audit Dec 5, 2026).
+export function readSaveSlot(storage = typeof window !== "undefined" ? window.localStorage : null) {
+  let raw = null;
   try {
-    const raw = window.localStorage.getItem(SAVE_KEY);
-    if (!raw) return null;
-    const migrated = migrateSave(JSON.parse(raw));
-    return migrated;
+    raw = storage ? storage.getItem(SAVE_KEY) : null;
   } catch {
-    return null;
+    return { status: "empty" };
+  }
+  if (!raw) return { status: "empty" };
+  try {
+    const data = migrateSave(JSON.parse(raw));
+    return data ? { status: "ok", data, raw } : { status: "corrupt", raw };
+  } catch {
+    return { status: "corrupt", raw };
   }
 }
 
+export function getSaveData() {
+  const slot = readSaveSlot();
+  return slot.status === "ok" ? slot.data : null;
+}
+
+// A copy of an unreadable save, kept before the player replaces it with a
+// backup or a new game, so it can still be sent in or recovered by hand.
+export const CORRUPT_KEY = "pc-tycoon-save-corrupt-v1";
+export function keepCorruptSave(raw, storage = typeof window !== "undefined" ? window.localStorage : null) {
+  if (typeof raw !== "string" || !raw || !storage) return false;
+  try {
+    storage.setItem(CORRUPT_KEY, raw);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// Writes the save. Returns false when storage refused it (full or blocked),
+// so the game can tell the player instead of failing silently.
 export function writeSaveData(data, { backup = "auto" } = {}) {
   // Snapshot what is about to be replaced: forced before a restore or reset,
   // otherwise at most every 10 minutes.
@@ -272,8 +302,9 @@ export function writeSaveData(data, { backup = "auto" } = {}) {
   }
   try {
     window.localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+    return true;
   } catch {
-    /* storage unavailable — this session simply won't persist */
+    return false;
   }
 }
 

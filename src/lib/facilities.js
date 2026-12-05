@@ -152,6 +152,7 @@ export const PARTS = [
   { id: "origin2000", kind: "server", group: "room", name: "Silicon Pictures Origin 2000", icon: "/icons/parts/origin2000.png", fits: ["servers"], year: 1996, research: "srv-origin", cost: 2_000_000_000_000, coef: 5, watts: 2, work: 1100, diskGb: 9, spec: "1996: modules joined into one big shared-memory machine." },
   { id: "e10k", kind: "server", group: "room", name: "Sunrise Enterprise 10000", icon: "/icons/parts/e10k.png", fits: ["servers"], year: 1997, research: "srv-e10k", cost: 4_000_000_000_000, coef: 5, watts: 2, work: 1600, diskGb: 9, spec: "1997: up to 64 processors in one cabinet, the 'Starfire'." },
   { id: "mgset", kind: "power", group: "room", name: "Motor-generator set", icon: "/icons/parts/mgset.png", fits: ["servers"], year: 1951, research: "pwr-mgset", cost: 10_000, coef: 1.35, power: 1, spec: "A motor turning a generator: steady power for one machine-room computer." },
+  { id: "cdu", kind: "cool", group: "room", coolant: "water", name: "Glacier Works CHx650 coolant unit", icon: "/icons/parts/chiller.png", fits: ["servers"], year: 2015, research: "cool-cdu", cost: 50_000_000_000, coef: 1.35, cool: 5, spec: "2015: a liquid-to-liquid coolant distribution unit, rated for 650 kW of warm-water cooling. Worth five chilled-water loops." },
   { id: "roomac", kind: "cool", group: "room", name: "Room air conditioner", icon: "/icons/parts/roomac.png", fits: ["servers"], year: 1951, research: "cool-roomac", cost: 10_000, coef: 1.35, cool: 1, spec: "Chilled air under the raised floor, enough for one machine-room computer." },
   { id: "ups", kind: "power", group: "room", name: "Battery UPS", icon: "/icons/parts/mgset.png", fits: ["servers"], year: 1967, research: "pwr-ups", cost: 2_000_000, coef: 1.35, power: 3, spec: "1967: batteries and an inverter. Clean power for three machine-room computers, even through a power cut." },
   { id: "crac", kind: "cool", group: "room", name: "Computer-room air unit", icon: "/icons/parts/roomac.png", fits: ["servers"], year: 1970, research: "cool-crac", cost: 5_000_000, coef: 1.35, cool: 3, spec: "1970: a floor-standing air unit made for machine rooms. Cools three machine-room computers." },
@@ -349,12 +350,71 @@ export function blankFacilities() {
 // refund what's over a board's slots.)
 // The most of one part a plant can hold: a memory stick is limited by the
 // board's slots (32 on a server board), anything else by MAX_PART.
-export function partMax(part, facilityId) {
+// At the cap: the same rule fitPart uses (memory in a server or card plant
+// goes by the board, so it never reads MAXED there; bench sticks stop at 8).
+export function partMaxed(part, owned, facilityId, counts = null) {
+  if (!part) return false;
+  if (part.kind === "ram" && facilityId !== "bench") return false;
+  return (owned || 0) >= partMax(part, facilityId, counts);
+}
+
+// What the machine-room computers ask of one supply, in the same units a
+// cooling or power part provides. Cooling is per coolant; power is shared
+// across every machine in the room.
+export function roomCoolNeed(counts, coolant) {
+  return roomMachineNeed(counts, (part) => (part.coolant || "air") === coolant);
+}
+
+export function roomPowerNeed(counts) {
+  return roomMachineNeed(counts, () => true);
+}
+
+function roomMachineNeed(counts, ok) {
+  let need = 0;
+  for (const part of PARTS) {
+    if (part.group !== "room" || (part.kind !== "server" && part.kind !== "gpu")) continue;
+    if (!ok(part)) continue;
+    need += (part.watts || 0) * (counts?.[part.id] || 0);
+  }
+  return need;
+}
+
+// Floor of ROOM_UNITS, then enough of any one part to carry every machine
+// that uses it (that coolant, or all of them for power).
+export function roomCoolCap(part, counts) {
+  return roomSupplyCap(part, counts);
+}
+
+export function roomPowerCap(part, counts) {
+  return roomSupplyCap(part, counts);
+}
+
+export function roomSupplyCap(part, counts) {
+  const unit = part.kind === "cool" ? (part.cool || 1) : (part.power || 1);
+  const need = part.kind === "cool" ? roomCoolNeed(counts, part.coolant || "air") : roomPowerNeed(counts);
+  return Math.max(ROOM_UNITS, Math.ceil(need / Math.max(1, unit)));
+}
+
+export function isRoomCool(part) {
+  return part?.group === "room" && part.kind === "cool";
+}
+
+export function isRoomPower(part) {
+  return part?.group === "room" && part.kind === "power";
+}
+
+export function isRoomSupply(part) {
+  return isRoomCool(part) || isRoomPower(part);
+}
+
+// Pass the plant's part counts to get the live cap for room cooling or
+// power; without them it is the floor.
+export function partMax(part, facilityId, counts = null) {
   if (part?.starter) return part.max || 1;
   if (part?.kind === "ram") return facilityId === "mine" ? 2 : 32;
   // One generator and one air conditioner per machine-room computer, and
-  // there can be more machines than 24.
-  if (part?.group === "room" && (part.kind === "power" || part.kind === "cool")) return ROOM_UNITS;
+  // there can be more machines than 24: the cap grows with them.
+  if (isRoomSupply(part)) return counts ? roomSupplyCap(part, counts) : ROOM_UNITS;
   // One board and one CPU on the bench; sticks are limited by the board.
   if (TWIN_ADDINS.includes(part?.id)) return 2;
   if (part?.kind === "video" && part.multi) return 2;
@@ -363,6 +423,13 @@ export function partMax(part, facilityId) {
   if (part?.kind === "board" || part?.kind === "cpu") return 1;
   if (part?.kind === "stick") return 8;
   return MAX_PART;
+}
+
+// What a save may hold of a part, whatever the room's machines ask for: the
+// room's cooling and power caps grow, so loading must not clamp them to the floor.
+const ROOM_SUPPLY_LOAD_MAX = 100_000;
+function loadMax(part, facilityId) {
+  return isRoomSupply(part) ? ROOM_SUPPLY_LOAD_MAX : partMax(part, facilityId);
 }
 
 export function readFacilities(raw) {
@@ -374,7 +441,7 @@ export function readFacilities(raw) {
     for (const part of PARTS) {
       if (!part.fits.includes(facilityId)) continue;
       const n = Math.floor(Number(src[part.id]));
-      if (Number.isFinite(n) && n > 0) out[facilityId][part.id] = Math.min(partMax(part, "cluster"), n);
+      if (Number.isFinite(n) && n > 0) out[facilityId][part.id] = Math.min(loadMax(part, "cluster"), n);
     }
   }
   return out;
@@ -391,7 +458,7 @@ export function unfitRefund(raw) {
     if (!src || typeof src !== "object") continue;
     for (const part of PARTS) {
       if (part.fits.includes(facilityId)) continue;
-      const n = Math.min(partMax(part, "cluster"), Math.floor(Number(src[part.id])) || 0);
+      const n = Math.min(loadMax(part, "cluster"), Math.floor(Number(src[part.id])) || 0);
       for (let i = 0; i < n; i++) refund += partCost(part, i);
     }
   }
@@ -859,7 +926,7 @@ function cheapest(facilityId, kind, counts, open = null, group = null, coolant =
     if (group && part.group !== group) continue;
     if (coolant && (part.coolant || "air") !== coolant) continue;
     const owned = counts[part.id] || 0;
-    if (owned >= partMax(part, facilityId)) continue;
+    if (owned >= partMax(part, facilityId, counts)) continue;
     if (fitPart(counts, facilityId, part.id).reason) continue;
     const cost = partCost(part, owned);
     if (!best || cost < best.cost) best = { part, cost };
@@ -878,7 +945,7 @@ function diskFor(facilityId, counts, open) {
     if (part.soon || part.kind !== "disk" || !part.fits.includes(facilityId)) continue;
     if (open && !open.has(part.id)) continue;
     const owned = counts[part.id] || 0;
-    if (owned >= partMax(part, facilityId)) continue;
+    if (owned >= partMax(part, facilityId, counts)) continue;
     const cost = partCost(part, owned);
     if (part.gb >= gap && (!best || cost < best.cost)) best = { part, cost };
     if (!biggest || part.gb > biggest.part.gb) biggest = { part, cost };
@@ -1005,7 +1072,13 @@ export function fitPart(counts, facilityId, partId) {
   const owned = counts?.[partId] || 0;
   if (!part) return { reason: "Unknown part." };
   if (facilityId === "bench") return fitBench(counts || {}, part);
-  if (part.kind !== "ram" && owned >= partMax(part, facilityId)) return { reason: "At the most you can own." };
+  if (part.kind !== "ram" && owned >= partMax(part, facilityId, counts)) {
+    if (isRoomSupply(part)) {
+      const what = part.kind === "cool" ? "cooling" : "power";
+      return { reason: `At the most you can own right now (${partMax(part, facilityId, counts)}). The limit grows with the machines that need this ${what}.` };
+    }
+    return { reason: "At the most you can own." };
+  }
   if (SERVER_UPGRADE_KINDS.includes(part.kind)) {
     const next = { ...counts };
     let refund = 0;

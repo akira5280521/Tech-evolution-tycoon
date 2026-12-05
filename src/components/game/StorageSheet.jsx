@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { commas } from "@/lib/fullNumber";
 import { useArm } from "./useArm";
-import { MARKET_LOT, STORAGE_STEP, SWAP_FEE, materialPrice, refineAmount, refiningOpen, storageCost, storageLevel, supplyCap, supplyFullShown, swapQuote } from "@/lib/empire";
+import { MARKET_LOT, STORAGE_STEP, SWAP_FEE, materialPrice, refineAmount, refiningOpen, storageCost, storageLevel, supplyCap, supplyFullShown, swapOffer } from "@/lib/empire";
 import { REFINED, REFINE_MS, REFINE_RATIO, SUPPLY_KEYS, fmt, money, unitPrice } from "@/lib/gameConfig";
 
 // Whole numbers up to a million read best with commas: "840 / 1,000".
@@ -123,7 +123,7 @@ function MarketPanel({ state, materialKey, shown, onSell, onSwap }) {
   const price = materialPrice(materialKey, now);
   const have = Math.floor(state.supply?.[materialKey] || 0);
   const lot = Math.min(MARKET_LOT, have);
-  const quote = target ? swapQuote(state, materialKey, target, MARKET_LOT, now) : { give: 0, get: 0 };
+  const offer = target ? swapOffer(state, materialKey, target, MARKET_LOT, now) : { status: "none", give: 0, get: 0 };
   const name = (k) => REFINED[k]?.short || k;
   return (
     <div data-market={materialKey} className="mt-2 border-2 border-[var(--game-border)] p-2">
@@ -164,11 +164,20 @@ function MarketPanel({ state, materialKey, shown, onSell, onSwap }) {
           <button
             type="button"
             data-swap={materialKey}
-            disabled={!(quote.get > 0)}
+            data-swap-status={offer.status}
+            disabled={offer.status !== "ok"}
             onClick={() => onSwap?.(materialKey, target, MARKET_LOT)}
             className="min-h-12 w-full border-2 border-[var(--game-accent)] px-3 font-pixel text-[0.5rem] text-[var(--game-accent)] shadow-[3px_3px_0_0_#000] disabled:border-[var(--game-border)] disabled:text-[var(--game-dim)]"
           >
-            {quote.get > 0 ? `SWAP ${quote.give} FOR ${quote.get} ${name(target).toUpperCase()}` : "NOT ENOUGH TO SWAP"}
+            <span className="tabular-nums">
+              {offer.status === "ok"
+                ? `SWAP ${offer.give} FOR ${offer.get} ${name(target).toUpperCase()}`
+                : offer.status === "full"
+                  ? `${name(target).toUpperCase()} BINS FULL`
+                  : offer.status === "small"
+                    ? "NOT ENOUGH TO SWAP"
+                    : "NOTHING TO SWAP"}
+            </span>
             <span className="block font-term text-base leading-5">a {Math.round(SWAP_FEE * 100)}% fee</span>
           </button>
         </div>

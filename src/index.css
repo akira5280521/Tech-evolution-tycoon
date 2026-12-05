@@ -517,6 +517,10 @@ img[src*="/icons/"] {
   bottom: calc(var(--tabbar-h, 8rem) + 0.5rem);
   /* Stay in the space above the tab bar (60vh was too tall on a short
      phone and clipped CLOSE when the sheet had no scroll body). */
+  /* 100vh first: an Android System WebView older than Chrome 108 has no dvh
+     and would drop the whole rule, leaving the sheet as tall as its content:
+     its top ran off the screen and nothing scrolled (tester video, Dec 3). */
+  max-height: calc(100vh - var(--tabbar-h, 8rem) - 1rem - var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
   max-height: calc(100dvh - var(--tabbar-h, 8rem) - 1rem - var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
   /* Only the words scroll; the buttons stay in view at any text size. */
   display: flex;
@@ -528,10 +532,22 @@ img[src*="/icons/"] {
   flex: 0 1 auto;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  /* A little room under the last line so it never sits against the footer. */
+  padding-bottom: 0.25rem;
 }
 
 .hint-sheet-actions {
   flex: none;
+}
+
+/* Storage sheet (tester video, Dec 3): the bins/CLOSE footer is its own row
+   under the scrolling panels, with a rule above it, so content scrolls out
+   of view above the line instead of looking tucked behind the buttons. */
+[data-storage-sheet] .hint-sheet-actions {
+  border-top: 2px solid var(--game-border);
+  padding-top: 0.5rem;
 }
 
 @media (orientation: landscape) {

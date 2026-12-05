@@ -87,12 +87,24 @@ export default function CoachMark({ state, onNext, onSkip }) {
     };
     update();
     const iv = setInterval(update, 250);
-    window.addEventListener("scroll", update, { passive: true });
+    // Scroll fires many times a frame on a phone, and each update reads the
+    // target's box (a forced layout) and sets state. Do it at most once per
+    // frame (audit Dec 5, 2026).
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        update();
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", update);
     return () => {
       alive = false;
       clearInterval(iv);
-      window.removeEventListener("scroll", update);
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", update);
     };
   }, [step, selector]);

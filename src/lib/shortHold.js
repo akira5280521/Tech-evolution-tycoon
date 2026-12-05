@@ -41,6 +41,13 @@ export function heldShort(id, shortNow, fed, cycleMs, now = Date.now()) {
   return h.shown ? { list: h.list, fed: h.fed } : { list: [], fed };
 }
 
+// Whether a row's warning is up right now. A row showing one keeps redrawing
+// every tick (BusinessRow's memo), so the smoothed level can fall and take the
+// warning down even when nothing else on the row changes.
+export function shortShown(id) {
+  return !!held.get(id)?.shown;
+}
+
 export function resetShortHold() {
   held.clear();
 }

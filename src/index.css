@@ -215,17 +215,28 @@
   animation: gain-pop 0.9s ease-out forwards;
 }
 
+/* A tile that can be tapped glows. The glow is a ring on its own layer that
+   fades and grows (opacity + transform, run by the GPU). Animating the
+   tile's box-shadow repainted it every frame (audit Dec 5, 2026). */
 @keyframes tile-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(245, 180, 0, 0.5);
+    opacity: 0;
+    transform: scale(1);
   }
   50% {
-    box-shadow: 0 0 0 8px rgba(245, 180, 0, 0);
+    opacity: 0.6;
+    transform: scale(1.12);
   }
 }
 
-.tile-run {
+.tile-run::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  box-shadow: 0 0 0 4px rgba(245, 180, 0, 0.5);
+  opacity: 0;
   animation: tile-pulse 1.6s ease-in-out infinite;
 }
 
@@ -302,19 +313,47 @@
   transform-origin: left center;
 }
 
+/* Bars are a CSS animation (ProgressTrack sets the duration and a negative
+   delay from the cycle clock), so the GPU moves them with no script per
+   frame. A JS loop writing scaleX ~30 times a second used to cost the main
+   thread layer updates every frame (audit Dec 5, 2026). */
 .cycle-fill {
   animation-name: cycle-fill;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
 
-/* Cycles under half a second stay a full bar with a moving highlight. */
+/* A single run (a tap, an opening) stops full. */
+.cycle-fill.cycle-once {
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+}
+
+/* Off-screen bars stop (ProgressTrack resyncs them when they come back). */
+.cycle-fill.is-offscreen {
+  animation-play-state: paused;
+}
+
+/* Cycles under half a second stay a full bar with a moving highlight. The
+   striped strip slides (transform, run by the GPU); animating
+   background-position repainted the bar every frame. */
 @keyframes cycle-shimmer {
-  from { background-position: 0 0; }
-  to { background-position: 32px 0; }
+  from { transform: translateX(0); }
+  to { transform: translateX(32px); }
 }
 
 .cycle-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.cycle-shimmer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -32px;
+  width: calc(100% + 32px);
   background-image: linear-gradient(
     90deg,
     var(--game-accent) 0%,
@@ -327,15 +366,17 @@
 
 @media (prefers-reduced-motion: reduce) {
   .news-ticker-track { animation: none; display: none; }
-  .cycle-fill,
-  .cycle-shimmer { animation: none; }
+  /* Bars still fill, in coarse steps instead of a smooth sweep. */
+  .cycle-fill { animation-timing-function: steps(12, jump-end); }
+  .cycle-shimmer::before { animation: none; }
 }
 
 /* The page sets this while the app is backgrounded or the screen is off. */
 html[data-paused] .news-ticker-track,
-html[data-paused] .cycle-shimmer,
+html[data-paused] .cycle-shimmer::before,
 html[data-paused] .cycle-fill,
-html[data-paused] .tile-run {
+html[data-paused] .tile-run::after,
+html[data-paused] .coach-spot::after {
   animation-play-state: paused;
 }
 
@@ -498,15 +539,27 @@ img[src*="/icons/"] {
     width: auto;
   }
 }
-/* Tutorial spotlight: a gentle pulse, off when motion is reduced. */
+/* Tutorial spotlight: a gentle pulse, off when motion is reduced. The light
+   border fades in and out on its own layer over the accent border (opacity,
+   run by the GPU). Animating border-color repainted the spot every frame,
+   and with its full-screen dimming shadow that was the whole screen, about
+   100 times a second (audit Dec 5, 2026). */
+.coach-spot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 4px solid var(--game-fg);
+  opacity: 0;
+  pointer-events: none;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .coach-spot {
+  .coach-spot::after {
     animation: coach-pulse 1.6s ease-in-out infinite;
   }
 }
 @keyframes coach-pulse {
-  0%, 100% { border-color: var(--game-accent); }
-  50% { border-color: var(--game-fg); }
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
 }
 
 /* Tips and "?" explanations: a card just above the tab bar, or beside it in

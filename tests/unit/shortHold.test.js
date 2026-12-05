@@ -61,3 +61,18 @@ test("while shown, the percentage climbs as a shortage eases", () => {
   // A moment fully fed keeps the last short value, not 100%.
   assert.equal(heldShort("relay", [], 1, 2600, 750).fed, 0.6);
 });
+
+// BusinessRow's memo redraws a row every tick while its warning is up, so the
+// smoothed level can take it down (Dec 5, 2026).
+test("shortShown reports whether a row's warning is up", async () => {
+  const { heldShort, resetShortHold, shortShown } = await import("../../src/lib/shortHold.js");
+  resetShortHold();
+  assert.equal(shortShown("loom"), false, "never looked at");
+  heldShort("loom", ["paper"], 0.2, 3000, 1000);
+  assert.equal(shortShown("loom"), true);
+  // Fed again for a long while: the level falls and the warning goes.
+  heldShort("loom", [], 1, 3000, 60000);
+  assert.equal(shortShown("loom"), false);
+  resetShortHold();
+  assert.equal(shortShown("loom"), false);
+});

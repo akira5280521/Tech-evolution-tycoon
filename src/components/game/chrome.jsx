@@ -9,6 +9,7 @@ import { inGameMonth } from "@/lib/research";
 import { monthName } from "@/lib/releaseMonths";
 import { PREFS_EVENT } from "@/lib/gamePrefs";
 import { HUB_LABEL, HUB_ROUTE } from "@/lib/hub";
+import { backTarget, parseDest } from "@/lib/hqNav";
 import { barWidth, progressLabel } from "@/lib/progress";
 import BottomTabs from "./BottomTabs";
 import { ItemHelp, TipCard } from "./HintSheet";
@@ -17,9 +18,12 @@ import { useGameState } from "./GameState";
 import FloorArt from "./FloorArt";
 
 export function BackButton({ to = "/" }) {
+  const dest = parseDest(to);
   return (
     <Link
-      to={to}
+      to={dest.to}
+      hash={dest.hash || undefined}
+      data-back=""
       className="inline-flex min-h-12 shrink-0 items-center border-2 border-[var(--game-border-strong)] bg-[var(--game-panel)] px-3 font-pixel text-[0.55rem] text-[var(--game-fg)] shadow-[3px_3px_0_0_#000]"
     >
       &lt; BACK
@@ -172,11 +176,13 @@ function Breadcrumb({ title, via }) {
   );
 }
 
-export default function ScreenShell({ title, subtitle, children, backTo = "/", titleIcon, crumbVia, floor } = {}) {
+export default function ScreenShell({ title, subtitle, children, backTo, titleIcon, crumbVia, floor } = {}) {
   const embedded = useContext(EmbedCtx);
   const { state } = useGameState();
+  const location = useLocation();
   if (embedded) return <div data-embedded className="space-y-3">{children}</div>;
   const cps = incomePerSecond(state, Date.now());
+  const backDest = backTo ?? backTarget(location.pathname) ?? "/";
   return (
     <div className="screen-shell game-clip-x min-h-screen bg-[var(--game-bg)] text-[var(--game-fg)]">
       <div className="crt-scanlines pointer-events-none fixed inset-0 z-50 opacity-30" />
@@ -202,7 +208,7 @@ export default function ScreenShell({ title, subtitle, children, backTo = "/", t
                 {subtitle && <p className="mt-2 font-term text-lg leading-6 text-[var(--game-muted)]">{subtitle}</p>}
               </div>
             </div>
-            <BackButton to={backTo} />
+            <BackButton to={backDest} />
           </div>
         </div>
       </header>

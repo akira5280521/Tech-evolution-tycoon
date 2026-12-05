@@ -4,6 +4,7 @@ import { buyModeLabel, nextBuyMode } from "@/lib/gameConfig";
 import StarterGoal from "./StarterGoal";
 import { NextGoalChip } from "./NextGoalChip";
 import { HUB_LABEL, HUB_ROUTE, hubOpen } from "@/lib/hub";
+import { noteHqOpenFrom, setViaHq } from "@/lib/hqNav";
 import { ItemHelp } from "./HintSheet";
 import { readyDots } from "@/lib/ready";
 import { ReadyDot } from "./ReadyDot";
@@ -24,6 +25,7 @@ function SideLink({ to, open, data, label, progress = null, dot = false }) {
       to={to}
       {...{ [`data-open-${data}`]: "" }}
       aria-label={progress ? `${label}, research ${progress.pct}% done` : undefined}
+      onClick={() => { setViaHq(false); noteHqOpenFrom("/"); }}
       className={`${SIDE} border-[var(--game-border-strong)] bg-[var(--game-panel)] text-[var(--game-fg)]`}
     >
       {label}

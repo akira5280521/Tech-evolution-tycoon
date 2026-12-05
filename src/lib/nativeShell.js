@@ -1,30 +1,23 @@
 import { setNativeHidden } from "@/lib/pageVisibility";
+import { handleBackButton } from "@/lib/hqNav";
 
-function handleBackButton(App, canGoBack) {
-  const notes = document.querySelector("[data-notes-close]");
-  if (notes) {
-    notes.click();
-    return;
-  }
-  const defer = document.querySelector("[data-dilemma='defer']");
-  if (defer) {
-    defer.click();
-    return;
-  }
-  const path = window.location.pathname.replace(/\/$/, "") || "/";
-  if (path !== "/") {
-    if (canGoBack) window.history.back();
-    else window.location.assign("/");
-    return;
-  }
-  App.exitApp();
-}
+export { handleBackButton };
 
 // On the installed app, Capacitor reports background/foreground and the
 // hardware back button. The web build has no native bridge, so this stays a
 // no-op and the tab's own visibility events keep driving audio and the
-// offline budget.
+// offline budget. The same handler is exposed as window.__tetNativeBack so
+// e2e can fire the phone-back path in the browser.
+function attachE2eBackHook() {
+  if (typeof window === "undefined") return;
+  window.__tetNativeBack = (canGoBack = window.history.length > 1) => {
+    handleBackButton({ exitApp() { /* web / e2e: stay on the shop floor */ } }, !!canGoBack);
+  };
+}
+attachE2eBackHook();
+
 export function installNativeLifecycle() {
+  attachE2eBackHook();
   const cap = typeof window !== "undefined" ? window.Capacitor : undefined;
   if (!cap || typeof cap.isNativePlatform !== "function" || !cap.isNativePlatform()) return;
   import("@capacitor/app")

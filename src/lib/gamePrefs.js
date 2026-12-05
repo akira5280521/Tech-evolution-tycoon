@@ -54,6 +54,10 @@ export function normalizePrefs(raw) {
   };
 }
 
+// The settings with nothing stored: what a screen shows before it has read
+// the device (storage is read in effects only, never while drawing).
+export const PREF_DEFAULTS = Object.freeze(normalizePrefs({}));
+
 export function readPrefs() {
   try {
     return normalizePrefs(JSON.parse(window.localStorage.getItem(KEY) || "{}"));

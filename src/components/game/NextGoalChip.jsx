@@ -1,20 +1,14 @@
-import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { currentGoal } from "@/lib/goals";
-import { PREFS_EVENT, readPrefs, writePrefs } from "@/lib/gamePrefs";
+import { writePrefs } from "@/lib/gamePrefs";
+import { usePrefs } from "@/hooks/usePrefs";
 import { nextGoal, nextGoalLabel } from "@/lib/nextGoal";
 import { focusRowLater } from "@/lib/sections";
 import { tutorialActive } from "@/lib/tutorial";
 
 export function NextGoalChip({ state }) {
   const navigate = useNavigate();
-  const [goalsHidden, setGoalsHidden] = useState(() => !!readPrefs().goalsHidden);
-  useEffect(() => {
-    const apply = () => setGoalsHidden(!!readPrefs().goalsHidden);
-    apply();
-    window.addEventListener(PREFS_EVENT, apply);
-    return () => window.removeEventListener(PREFS_EVENT, apply);
-  }, []);
+  const goalsHidden = !!usePrefs().goalsHidden;
   if (tutorialActive(state)) return null;
   // The starter-goal card already sits under cash; don't stack a second line.
   if (!goalsHidden && currentGoal(state)) return null;

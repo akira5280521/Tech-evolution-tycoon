@@ -1,10 +1,10 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment } from "react";
 import { useRoomFrame, layerStyle } from "./roomFrame";
 import { StripLayer, LedLayer, ShadedStripLayer, useShadedSrc } from "./RoomStrip";
 import { RoomAmbient, useBackdropLighting } from "./RoomAmbient";
 import MineRoom from "./MineRoom";
 import { Lock } from "lucide-react";
-import { PREFS_EVENT, readPrefs } from "@/lib/gamePrefs";
+import { usePrefs } from "@/hooks/usePrefs";
 import {
   pickPlacements,
   pickBase,
@@ -20,13 +20,7 @@ import { ledsFor, ledOn, fanStrip, spriteStrip, screenStrip, LED_FRAMES, NO_BAKE
 import { ROOM_FRAMES, ROOM_FRAME_MS } from "@/lib/roomClock";
 
 function useMonitorPref() {
-  const [pref, setPref] = useState(() => (typeof window !== "undefined" ? readPrefs().monitorDisplay : "era"));
-  useEffect(() => {
-    const on = () => setPref(readPrefs().monitorDisplay);
-    window.addEventListener(PREFS_EVENT, on);
-    return () => window.removeEventListener(PREFS_EVENT, on);
-  }, []);
-  return pref;
+  return usePrefs().monitorDisplay;
 }
 
 // A soft pixel shadow under the machines that stand on the server room floor,

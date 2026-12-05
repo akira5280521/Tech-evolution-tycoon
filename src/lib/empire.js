@@ -826,16 +826,21 @@ function countMade(state, key, n) {
 // material for another. Prices are tiny and set by the era that makes the
 // material (a twentieth of one cycle of that row's pay), and drift slowly,
 // ±15% over a six-hour swing that's the same for everyone. Swaps lose 10%.
+// Every material drifts in step (one phase for the whole market). Until
+// Dec 5, 2026 each had its own phase, so the ratio between two materials
+// swung and a swap there and back could gain: filament -> copper -> filament
+// returned up to +47% every six hours after both fees. In step, the ratio is
+// fixed and a round trip always returns (1 - SWAP_FEE)^2 = 81%.
 export const MARKET_LOT = 100;
 export const SWAP_FEE = 0.1;
 const DRIFT_MS = 6 * 60 * 60 * 1000;
+const DRIFT_PHASE = 1.7;
 export function materialPrice(key, now = Date.now()) {
   const made = REFINED[key]?.from || key;
   const maker = BUSINESSES.find((cfg) => cfg.makes?.[made]);
   if (!maker) return 0;
   const base = (maker.revenue || 1) * 0.05 * (REFINED[key] ? REFINE_RATIO * 1.2 : 1);
-  const phase = (SUPPLY_KEYS.indexOf(key) + 1) * 1.7;
-  return base * (1 + 0.15 * Math.sin((2 * Math.PI * now) / DRIFT_MS + phase));
+  return base * (1 + 0.15 * Math.sin((2 * Math.PI * now) / DRIFT_MS + DRIFT_PHASE));
 }
 export function sellMaterial(state, key, amount, now = Date.now()) {
   const have = Math.floor(state?.supply?.[key] || 0);
@@ -1406,10 +1411,17 @@ export function finishTimedWork(state, now) {
   if (refine && jobDone(refine, now)) {
     state.refineJob = null;
     if (REFINED[refine.id]) {
+      // The batch fills the bins up to their cap, as a row's output does in
+      // moveSupply; what doesn't fit is lost (FULL). Room was checked when
+      // the batch started, but rows can fill the bins while it runs; before
+      // Dec 5, 2026 the whole batch went in and the bins sat over the cap.
       const supply = ensureSupply(state);
-      supply[refine.id] = (supply[refine.id] || 0) + (Number(refine.amount) || 0);
-      countMade(state, refine.id, Number(refine.amount) || 0);
-      notes.push({ type: "refined", id: refine.id, amount: refine.amount });
+      const have = supply[refine.id] || 0;
+      const room = Math.max(have, supplyCap(state, refine.id));
+      const next = Math.min(SUPPLY_CAP, room, have + (Number(refine.amount) || 0));
+      supply[refine.id] = next;
+      countMade(state, refine.id, next - have);
+      notes.push({ type: "refined", id: refine.id, amount: Math.max(0, Math.round(next - have)) });
     }
   }
   const upgrade = timedJob(state.upgradeJob);

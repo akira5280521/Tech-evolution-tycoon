@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { fullNumber } from "@/lib/fullNumber";
 import { Loader2 } from "lucide-react";
 import { BUSINESSES, ERA_GATE, REFINED, SUPPLY_KEYS, blockedByGlass, eraOpen, frontierEra, isManaged, money, pluralName } from "@/lib/gameConfig";
 import { activeChallengeGoal, incomePerSecond, refiningOpen, shortageOn, supplyCap, supplyFullShown } from "@/lib/empire";
 import StorageSheet, { amount } from "./StorageSheet";
-import { PREFS_EVENT, readPrefs, writePrefs } from "@/lib/gamePrefs";
+import { PREFS_EVENT, PREF_DEFAULTS, readPrefs, writePrefs } from "@/lib/gamePrefs";
 import { SECTIONS, makerOf, rowSection, sectionOfId, sectionOfTarget, shownSection, supplyAlerts, pendingRowId, focusRowLater } from "@/lib/sections";
 import { currentTip } from "@/lib/tips";
 import { applyAudioPrefs } from "@/lib/sfx";
@@ -62,7 +62,8 @@ export default function GameScreen() {
   const [storageHighlight, setStorageHighlight] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const [savedSection, setSavedSection] = useState(() => readPrefs().gameSection);
+  // Read with the other prefs in the layout effect below, not while drawing.
+  const [savedSection, setSavedSection] = useState(PREF_DEFAULTS.gameSection);
   // A dilemma or shortage event takes the screen: close the material sheet
   // so the two never stack.
   useEffect(() => {
@@ -80,7 +81,7 @@ export default function GameScreen() {
   const startYRef = useRef(null);
   const pullRef = useRef(0);
   const refreshingRef = useRef(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const apply = () => {
       const prefs = readPrefs();
       setCompact(prefs.compact);

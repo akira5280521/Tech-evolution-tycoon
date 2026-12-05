@@ -4,7 +4,6 @@ import { FlaskConical, Lock } from "lucide-react";
 import { BUSINESSES, RESEARCH_MS, count, investorsFor, money } from "@/lib/gameConfig";
 import { SPECIALTIES, specialtyBlock, specialtyCost, specialtySlots } from "@/lib/empire";
 import { serverOutput } from "@/lib/research";
-import { getSaveData } from "@/lib/gameSave";
 import { eraNameAt, eraReachedIndex, formatDuration, longestRun, runLengthMs } from "@/lib/records";
 import { useGameState } from "./GameState";
 import AnalyticsPanel from "./AnalyticsPanel";
@@ -57,7 +56,6 @@ export default function MorePage() {
   const tab = TABS.some((entry) => entry.id === hash) ? hash : "settings";
   const { state, reset, setOrientation, touchBriefing, exportSave, importSave, tutorialReplay, setTipsOff, nameCompany } = useGameState();
   const navigate = useNavigate();
-  const data = getSaveData();
 
 
   return (

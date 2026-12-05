@@ -1233,17 +1233,32 @@ export const AWAY_GRACE_MS = 30 * 1000;
 // A live tick longer than this is a stalled or suspended timer, not a frame.
 export const NORMAL_TICK_MS = 2000;
 
-// `budget` is the milliseconds still payable for the current absence.
-// Visible play refills it. A hidden streak draws it down to zero and stops.
+// `budget` is the milliseconds still payable as catch-up. Normal ticks earn
+// it back one millisecond per millisecond played (up to the 24 hour cap);
+// a catch-up tick draws it down and never refills it. Before the audit of
+// Dec 5, 2026 a visible catch-up refilled the whole budget at once, so moving
+// the device clock forward with the game on screen paid up to 24 hours at the
+// full rate, again and again.
 export function cappedTick(raw, hidden, budget) {
   const safeRaw = Number.isFinite(raw) && raw > 0 ? raw : 0;
   const safeBudget = Number.isFinite(budget) && budget > 0 ? Math.min(budget, OFFLINE_CAP_MS) : 0;
   const catchup = !!hidden || safeRaw > NORMAL_TICK_MS;
-  if (!catchup) return { dt: safeRaw, budget: OFFLINE_CAP_MS };
+  if (!catchup) return { dt: safeRaw, budget: Math.min(OFFLINE_CAP_MS, safeBudget + safeRaw) };
   const dt = Math.min(safeRaw, safeBudget);
-  let nextBudget = Math.max(0, safeBudget - dt);
-  if (!hidden) nextBudget = OFFLINE_CAP_MS;
-  return { dt, budget: nextBudget };
+  return { dt, budget: Math.max(0, safeBudget - dt) };
+}
+
+// A visible tick longer than NORMAL_TICK_MS is a stalled timer or a clock
+// that jumped: it is paid as time away (OFFLINE_RATE, the replay, the
+// welcome-back report), not as live play. Null for an ordinary tick.
+// `away` is what may be paid, out of the catch-up budget; `budget` is what
+// is left of it afterwards.
+export function visibleCatchup(raw, budget) {
+  const safeRaw = Number.isFinite(raw) && raw > 0 ? raw : 0;
+  if (!(safeRaw > NORMAL_TICK_MS)) return null;
+  const safeBudget = Number.isFinite(budget) && budget > 0 ? Math.min(budget, OFFLINE_CAP_MS) : 0;
+  const away = Math.min(safeRaw, safeBudget);
+  return { away, budget: safeBudget - away };
 }
 
 // --- Prestige: reset your empire to recruit a capped profit bonus ---

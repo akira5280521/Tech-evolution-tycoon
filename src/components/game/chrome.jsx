@@ -58,7 +58,7 @@ function HintBulb({ state }) {
         aria-label="Hint for this screen"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className={`hit48 absolute right-9 top-0.5 flex h-6 w-7 items-center justify-center border-2 ${open ? "border-[var(--game-accent)] text-[var(--game-accent)]" : "border-[var(--game-border-strong)] text-[var(--game-muted)]"} ${hint.stuck && !open ? "hint-glow" : ""}`}
+        className={`hit48 absolute right-[60px] top-0.5 flex h-6 w-7 items-center justify-center border-2 ${open ? "border-[var(--game-accent)] text-[var(--game-accent)]" : "border-[var(--game-border-strong)] text-[var(--game-muted)]"} ${hint.stuck && !open ? "hint-glow" : ""}`}
       >
         <Lightbulb className="h-4 w-4" aria-hidden="true" />
       </button>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { resetFullShown } from "@/lib/empire";
 import { resetShortHold } from "@/lib/shortHold";
 import { toast } from "sonner";
@@ -16,6 +16,7 @@ import {
   OFFLINE_CAP_MS,
   OFFLINE_RATE,
   cappedTick,
+  visibleCatchup,
   normalizeBuyMode,
   investorsFor,
   isManaged,
@@ -73,7 +74,8 @@ import { advanceResearch, buyAwayShift, buyQueueSlot, fillResearchGaps, grantOwn
 import { readGoalsDone, settleGoals } from "@/lib/goals";
 import { applyOrientation } from "@/lib/orientation";
 import { notesUnseen } from "@/lib/releaseNotes";
-import { SAVE_VERSION, clearSaveData, getSaveData, remapBestEra, writeSaveData } from "@/lib/gameSave";
+import { SAVE_VERSION, clearSaveData, keepCorruptSave, readSaveSlot, remapBestEra, writeSaveData } from "@/lib/gameSave";
+import { readBackups } from "@/lib/saveBackups";
 import { deleteRig, readRigs, saveRig } from "@/lib/rigs";
 import { applyFork, applyPrestige, applyStoryChoice, buyBusiness, buyForeman as takeForeman, freshBiz, freshState, hireManager, playHistory, startAllRuns, startRun } from "@/lib/playState";
 import { acceptContract, skipContract } from "@/lib/contracts";
@@ -343,13 +345,17 @@ function pack(s) {
   };
 }
 
+// `corrupt` is the unreadable save text when the slot holds one (or a save
+// whose load threw): the caller pauses autosave and asks the player what to
+// do, instead of a fresh game quietly saving over it.
 function loadSave() {
-  const data = getSaveData();
+  const slot = readSaveSlot();
+  const data = slot.status === "ok" ? slot.data : null;
   const state = freshState();
   if (!data) {
     applyBriefing(state);
     applyOrientation(state.orientation);
-    return { state, offlineReport: null };
+    return { state, offlineReport: null, corrupt: slot.status === "corrupt" ? slot.raw : null };
   }
   try {
     if (Number.isFinite(data.cash) && data.cash >= 0) state.cash = data.cash;
@@ -519,7 +525,7 @@ function loadSave() {
   } catch {
     const fallback = freshState();
     applyBriefing(fallback);
-    return { state: fallback, offlineReport: null };
+    return { state: fallback, offlineReport: null, corrupt: slot.raw };
   }
 }
 
@@ -573,10 +579,28 @@ function announce(notes) {
   }
 }
 
+// Writes the save and tells the player, at most every 5 minutes, when the
+// device refuses it (storage full or blocked) instead of failing silently.
+const SAVE_WARN_EVERY_MS = 5 * 60 * 1000;
+// How often a bump checks for new achievements.
+const PROGRESS_NOTE_MS = 5000;
+let saveWarnedAt = 0;
+function storeSave(data, opts) {
+  const ok = writeSaveData(data, opts);
+  if (!ok) {
+    const now = Date.now();
+    if (now - saveWarnedAt >= SAVE_WARN_EVERY_MS) {
+      saveWarnedAt = now;
+      toast("Couldn't save your game", { description: "Device storage is full or blocked. Your progress stays while the game is open; free some space so it can save." });
+    }
+  }
+  return ok;
+}
+
 export function useGame() {
   const stateRef = useRef(null);
   if (!stateRef.current) stateRef.current = freshState();
-  const [, force] = useState(0);
+  const [renderTick, force] = useState(0);
   const [buyMode, setBuyModeState] = useState("x1");
   const setBuyMode = useCallback((mode) => {
     const next = normalizeBuyMode(mode);
@@ -584,28 +608,49 @@ export function useGame() {
     setBuyModeState(next);
   }, []);
   const [ready, setReady] = useState(false);
+  // False until a save is loaded, and while an unreadable save waits for the
+  // player's choice: nothing is written over the slot until then.
   const restoredRef = useRef(false);
+  const progressNotedRef = useRef(0);
+  // An unreadable save found on load: { backup } (the newest backup, or null).
+  const [saveTrouble, setSaveTrouble] = useState(null);
+  const corruptRef = useRef(null);
   const bump = useCallback(() => {
     const s = stateRef.current;
     // Doing the last step finishes the tutorial. There is no extra Done button.
     if (s && tutorialCleared(s)) s.tutorial = { ...s.tutorial, done: true, replay: false };
     if (s) settleGoals(s, { pay: false });
-    noteProgress(s);
+    // Achievements are worked out from the whole state, so checking every
+    // few seconds misses nothing; every bump (up to 4 a second) read the
+    // achievement book from storage each time (audit Dec 5, 2026).
+    const now = Date.now();
+    if (now - progressNotedRef.current >= PROGRESS_NOTE_MS) {
+      progressNotedRef.current = now;
+      noteProgress(s);
+    }
     force((n) => n + 1);
   }, []);
   const saveNow = useCallback(() => {
     if (!restoredRef.current) return;
     const s = stateRef.current;
     if (s && tutorialCleared(s)) s.tutorial = { ...s.tutorial, done: true, replay: false };
-    writeSaveData(pack(s));
+    storeSave(pack(s));
   }, []);
 
   useEffect(() => {
-    const { state } = loadSave();
+    const { state, corrupt } = loadSave();
     resetDisplayHolds();
     stateRef.current = state;
     setBuyModeState(normalizeBuyMode(state.buyMode));
-    restoredRef.current = true;
+    if (corrupt != null) {
+      // Leave the unreadable save where it is and pause autosave until the
+      // player picks a backup or a new game.
+      corruptRef.current = corrupt;
+      restoredRef.current = false;
+      setSaveTrouble({ backup: readBackups()[0] || null });
+    } else {
+      restoredRef.current = true;
+    }
     setReady(true);
     void cancelCapNotification();
     bump();
@@ -714,20 +759,13 @@ export function useGame() {
     // In the background the game stops paying live. Coming back pays the
     // time away like a closed app: at OFFLINE_RATE (full for a quick look),
     // up to the 24 hour cap, with the welcome-back report for long absences.
-    const onVisibility = () => {
-      const s = stateRef.current;
-      if (isPageHidden()) {
-        if (!s.hiddenAt) s.hiddenAt = Date.now();
-        void scheduleCapNotification(s);
-        return;
-      }
-      void cancelCapNotification();
-      if (!s.hiddenAt) return;
-      const now = Date.now();
-      const rawAway = Math.max(0, now - s.hiddenAt);
-      const away = Math.min(rawAway, offlineCapMs(s));
-      s.hiddenAt = 0;
-      // Start every row's clock from where the replay leaves it.
+    // Pay `away` ms of time away (`rawAway` is how long it really was) the
+    // way a closed app is paid, and restart every managed row's clock from
+    // where the replay leaves it, so settleIndex does not pay the gap again
+    // from the wall clock. Then save at once: until the next autosave the
+    // stored save still points at the old moment, and a kill or crash in that
+    // window paid the same absence twice (audit Dec 5, 2026).
+    const payAway = (s, rawAway, away, now) => {
       s.biz = s.biz.map((st) => {
         if (!isManaged(st) || !st.cycleStart) return st;
         const cycle = st.cycleAt || effectiveCycleMs(BUSINESSES[s.biz.indexOf(st)], s);
@@ -744,6 +782,21 @@ export function useGame() {
         if (gain > 0 && away >= AWAY_MODAL_MS) s.offlineReport = { amount: gain, awayMs: away, rawAwayMs: rawAway, data: dataGain, rows, short, full };
       }
       lastWall = now;
+      saveNow();
+    };
+    const onVisibility = () => {
+      const s = stateRef.current;
+      if (isPageHidden()) {
+        if (!s.hiddenAt) s.hiddenAt = Date.now();
+        void scheduleCapNotification(s);
+        return;
+      }
+      void cancelCapNotification();
+      if (!s.hiddenAt) return;
+      const now = Date.now();
+      const rawAway = Math.max(0, now - s.hiddenAt);
+      s.hiddenAt = 0;
+      payAway(s, rawAway, Math.min(rawAway, offlineCapMs(s)), now);
       awayBudget = OFFLINE_CAP_MS;
       bump();
     };
@@ -761,6 +814,16 @@ export function useGame() {
       collectBadges(stateRef.current);
       const raw = Math.max(0, wall - lastWall);
       lastWall = wall;
+      // A stalled timer or a clock moved forward while the game is on screen
+      // is paid like time away: OFFLINE_RATE, out of the catch-up budget.
+      const jump = isPageHidden() ? null : visibleCatchup(raw, awayBudget);
+      if (jump) {
+        const s = stateRef.current;
+        awayBudget = jump.budget;
+        payAway(s, raw, Math.min(jump.away, offlineCapMs(s)), wall);
+        bump();
+        return;
+      }
       const slice = cappedTick(raw, isPageHidden(), awayBudget);
       awayBudget = slice.budget;
       const dt = slice.dt;
@@ -857,13 +920,13 @@ export function useGame() {
       delete document.documentElement.dataset.paused;
       stopTick();
     };
-  }, [bump]);
+  }, [bump, saveNow]);
 
   useEffect(() => {
     const save = () => {
       const s = stateRef.current;
       if (!restoredRef.current) return;
-      writeSaveData(pack(s));
+      storeSave(pack(s));
     };
     const iv = setInterval(save, SAVE_INTERVAL_MS);
     const onHide = () => {
@@ -1351,6 +1414,7 @@ export function useGame() {
   }, [bump]);
 
   const reset = useCallback(() => {
+    if (corruptRef.current != null) return;
     clearSaveData();
     const next = freshState();
     applyBriefing(next);
@@ -1362,7 +1426,7 @@ export function useGame() {
   // Backup code for the current empire. Saves first so the code is up to date.
   const exportSave = useCallback(async () => {
     const packed = pack(stateRef.current);
-    writeSaveData(packed);
+    if (restoredRef.current) storeSave(packed);
     return encodeSave(packed);
   }, []);
 
@@ -1372,16 +1436,45 @@ export function useGame() {
   const importSave = useCallback(
     (data) => {
       if (!data || typeof data !== "object") return false;
-      writeSaveData(data, { backup: "force" });
-      const { state } = loadSave();
+      // An unreadable save being replaced is copied aside first.
+      if (corruptRef.current != null) keepCorruptSave(corruptRef.current);
+      if (!storeSave(data, { backup: "force" })) return false;
+      const { state, corrupt } = loadSave();
+      if (corrupt != null) return false;
       resetDisplayHolds();
       stateRef.current = state;
+      corruptRef.current = null;
+      restoredRef.current = true;
+      setSaveTrouble(null);
       saveNow();
       bump();
       return true;
     },
     [bump, saveNow]
   );
+
+  // The two ways out of an unreadable save (Save Data Corrupted prompt).
+  // Both copy the unreadable text aside (CORRUPT_KEY) before replacing it.
+  const restoreLatestBackup = useCallback(() => {
+    const latest = readBackups()[0];
+    if (!latest) return false;
+    const ok = importSave(latest.data);
+    if (ok) toast("Backup restored", { description: "Autosave is back on." });
+    return ok;
+  }, [importSave]);
+  const startNewAfterCorrupt = useCallback(() => {
+    if (corruptRef.current != null) keepCorruptSave(corruptRef.current);
+    clearSaveData();
+    const next = freshState();
+    applyBriefing(next);
+    resetDisplayHolds();
+    stateRef.current = next;
+    corruptRef.current = null;
+    restoredRef.current = true;
+    setSaveTrouble(null);
+    saveNow();
+    bump();
+  }, [bump, saveNow]);
 
   const touchBriefing = useCallback(() => {
     if (applyBriefing(stateRef.current)) bump();
@@ -1394,9 +1487,15 @@ export function useGame() {
     }
   }, [bump, saveNow]);
 
-  return {
+  // One object per render tick (bump), so consumers of the game context see a
+  // new value only when the game has something new to show, not on every
+  // re-render of the provider (audit Dec 5, 2026).
+  return useMemo(() => ({
     ready,
     state: stateRef.current,
+    saveTrouble,
+    restoreLatestBackup,
+    startNewAfterCorrupt,
 
     buyMode,
     setBuyMode,
@@ -1535,5 +1634,5 @@ export function useGame() {
     tipSeen,
     setTipsOff,
     setAutoUpgrades,
-  };
+  }), [renderTick, ready, saveTrouble, restoreLatestBackup, startNewAfterCorrupt, buyMode, setBuyMode, markReadyView, buy, hire, run, runAll, toggleManager, buyForeman, buyFieldEngineers, saveNow, bump, prestige, reset, dismissOffline, dismissArrivalCard, chooseStoryEvent, acceptContractOffer, skipContractOffer, purchaseUpgrade, upgradeStorage, openEraAt, sellStock, swapStock, refine, purchaseShop, chooseSpecialty, runLabProject, startChallenge, abandonChallenge, dismissPrestigeReport, chooseDilemma, cashOut, forkTimeline, touchBriefing, exportSave, importSave, tutorialNext, tipShown, tutorialSkip, tutorialReplay, noteTutorialPage, tourNext, tourSkip, tipSeen, setTipsOff, setAutoUpgrades]);
 }

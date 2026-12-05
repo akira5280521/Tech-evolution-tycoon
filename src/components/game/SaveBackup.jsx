@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { toast } from "sonner";
 import { count, money } from "@/lib/gameConfig";
 import { decodeSave } from "@/lib/saveCode";
@@ -28,7 +28,9 @@ export default function SaveBackup({ state, onExport, onImport }) {
   const [checking, setChecking] = useState(false);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(null);
-  const [backups, setBackups] = useState(() => readBackups());
+  const [backups, setBackups] = useState([]);
+  // Read the device in an effect, not while drawing (AGENTS.md).
+  useLayoutEffect(() => setBackups(readBackups()), []);
   const [restoreAt, setRestoreAt] = useState(null);
 
   const restoreBackup = (b) => {

@@ -55,6 +55,9 @@ test("the room draws the case the bench PC was built with, flat from the front",
   assert.equal(pick({ "k-attower": 1 }, 60), null);
   assert.equal(pick({ "k-babyat": 1 }, 50), "k-babyat");
   assert.equal(pick({ "k-babyat": 1 }, 120), null);
+  // Whole computers with a built-in case show their own front.
+  assert.equal(pick({ "b-imac": 1 }), "b-imac");
+  assert.equal(pick({ "b-pm6100": 1 }), "b-pm6100");
 });
 
 test("owned machines with no room picture stand in as a plain rack, and say so in code", () => {

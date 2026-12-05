@@ -909,7 +909,7 @@ export const BENCH_COOLERS = [
   cooler("h-clip", "Clip-on heatsink", 1989, "cool-sink", ["386", "486"], 10, 20, "1989: an aluminium block clipped to the chip, no fan."),
   cooler("h-586fan", "586 heatsink and fan", 1993, "cool-586fan", ["486", "socket4", "nx586", "socket7", "socket8"], 35, 40, "1993: a small fan on a heatsink, which the 586 needed."),
   cooler("h-slot", "Slot cartridge cooler", 1997, "cool-slot", ["slot1", "slota"], 60, 40, "1997: a heatsink and fans bolted to the CPU cartridge."),
-  cooler("h-orb", "Thermalbake Golden Orb", 1999, "cool-orb", ["socket7", "socketa"], 70, 45, "1999: a round gold heatsink with a fan sunk in the middle."),
+  cooler("h-orb", "Thermalbake Golden Orb", 1999, "cool-orb", ["socket7", "s370", "socketa"], 70, 45, "1999: a round gold heatsink with a fan sunk in the middle."),
   cooler("h-pal8045", "Beta Nova PAL8045", 2000, "cool-pal8045", ["socketa", "s478"], 95, 60, "2000: a tall copper-based heatsink for Socket A, from a maker long gone."),
   cooler("h-cnps7000", "Zillman CNPS7000", 2003, "cool-cnps7000", ["socketa", "s478", "s754", "s939", "lga775"], 115, 105, "2003: a copper flower of fins, from a maker that went bankrupt in 2014."),
   cooler("h-ninja", "Sickle Ninja", 2005, "cool-ninja", ["s754", "s939", "lga775", "am2"], 130, 155, "2005: a heatpipe tower quiet enough to run with no fan."),

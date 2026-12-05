@@ -953,6 +953,16 @@ function diskFor(facilityId, counts, open) {
   return best || biggest;
 }
 
+// The disk to add when a plant is short of storage, whatever else is short
+// too. plantShort() only reports the first shortage (power, then cooling, then
+// network, then disk), so a room short of both power and storage used to say a
+// bare "add a disk" (audit follow-up, Dec 4, 2026). { part, cost } or null.
+export function diskToAdd(state, facilityId = "servers", counts = countsOf(state, facilityId)) {
+  const stocked = stock(counts, facilityId);
+  if (!(stocked.need > 0 && stocked.storage < stocked.need)) return null;
+  return diskFor(facilityId, counts, openParts(state));
+}
+
 // The cheapest network that carries all of the plant's work, or the biggest.
 function linkFor(facilityId, counts, open) {
   const stocked = stock(counts, facilityId);
@@ -1486,7 +1496,12 @@ export function benchStock(counts, opts = {}) {
   const heatStock = chip?.watts || 0;
   // A case moves more or less air than open air; that scales the cooler.
   const [caseHere] = benchHas(c, "case");
-  const coolCap = mounted ? Math.round(mounted.cap * (caseHere?.airflow || 1)) : heatStock <= 5 ? heatStock : 0;
+  // A whole computer (Power Macintosh 6100, iMac) came with its own heat sink
+  // and fan, and no CPU cooler on sale fits its board: it cools its own CPU.
+  // Without this the 9 W PowerPC 601 and 6 W G3 ran at half speed forever
+  // under "add a CPU cooler that fits" (audit Dec 4, 2026).
+  const ownCooling = !!board?.builtin && fits;
+  const coolCap = mounted ? Math.max(Math.round(mounted.cap * (caseHere?.airflow || 1)), ownCooling ? heatStock : 0) : heatStock <= 5 || ownCooling ? heatStock : 0;
   const canOc = fits && board.oc && chip.unlocked;
   const ocOn = canOc && wantOc && coolCap >= heatStock * 1.35;
   const thermal = !fits || heatStock <= 0 ? 1 : coolCap >= heatStock ? 1 : coolCap <= 0 ? 0.5 : Math.max(0.5, coolCap / heatStock);

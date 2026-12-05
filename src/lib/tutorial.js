@@ -236,9 +236,9 @@ export const FACILITY_TOURS = [
     route: "/facilities/servers",
     steps: [
       { id: "servers-room", title: "MACHINE ROOM", text: "Mainframes opened the rest of this room. Research a computer in R&D > TECH, then come back here to buy it. A new computer takes a few minutes to deliver and install before it comes online, even with the app closed.", target: "[data-facility='servers']", manual: true },
-      { id: "servers-kit", title: "POWER AND COOLING", text: "Each machine-room computer needs its own motor-generator and air conditioner. Research those under POWER and COOLING, then a tape or disk once you have researched one.", target: "[data-facility='servers']", manual: true },
+      { id: "servers-kit", title: "POWER AND COOLING", text: "Each machine-room computer needs power and cooling: 1 to 5 units of each, as its card says. A motor-generator or room air conditioner gives 1 unit; later Chippewas need the cooling their maker used (Freon, Fluorinert, chilled water). Research those under POWER and COOLING, then a tape or disk once you have researched one.", target: "[data-facility='servers']", manual: true },
       { id: "servers-upgrades", title: "SERVER UPGRADES", text: "Later, the SERVER UPGRADES tab adds memory, CPUs and accelerators that make every room or rack machine a little faster. One of each kind; a newer one replaces the old.", target: "[data-facility='servers']", manual: true },
-      { id: "servers-status", title: "ROOM STATUS", text: "Under the room, ROOM STATUS shows compute, storage, heat and power. Each bar is what the room makes; the white marker is what it needs. A bar that stops short of its marker turns red and says what to add.", target: "[data-room-status='servers']", manual: true, button: "DONE" },
+      { id: "servers-status", title: "ROOM STATUS", text: "Under the room, ROOM STATUS shows compute, storage, heat and power. Each bar is what the room makes; the white marker is what it needs. A bar that stops short of its marker turns red and says what to add; when it names a part, tap it to jump to that part below.", target: "[data-room-status='servers']", manual: true, button: "DONE" },
     ],
   },
   {
@@ -259,7 +259,7 @@ export const FACILITY_TOURS = [
     route: "/facilities/mine",
     steps: [
       { id: "mine-intro", title: "BITBARK MINE", text: "Graphics cards here mint Bitbark, a game coin that stays in the game. It adds a little extra income.", target: "[data-facility='mine']", manual: true },
-      { id: "mine-run", title: "POWER AND COOLING", text: "Buy a card, then enough power and cooling. The plant runs slower if either can't keep up: ROOM STATUS under the room turns that bar red and says what to add.", target: "[data-room-status='mine']", manual: true, button: "DONE" },
+      { id: "mine-run", title: "POWER AND COOLING", text: "Buy a card, then enough power and cooling. The plant runs slower if either can't keep up: ROOM STATUS under the room turns that bar red and says what to add; tap it to jump to that part.", target: "[data-room-status='mine']", manual: true, button: "DONE" },
     ],
   },
   {
@@ -269,7 +269,7 @@ export const FACILITY_TOURS = [
     route: "/facilities/cluster",
     steps: [
       { id: "cluster-intro", title: "TRAINING CLUSTER", text: "The cluster trains a model and bills the studio. A bigger model needs more memory.", target: "[data-facility='cluster']", manual: true },
-      { id: "cluster-run", title: "CARDS AND MEMORY", text: "Buy graphics cards, memory, power and cooling. ROOM STATUS under the room shows each one against its limit and says what to add, including RAM for the next model size.", target: "[data-room-status='cluster']", manual: true, button: "DONE" },
+      { id: "cluster-run", title: "CARDS AND MEMORY", text: "Buy graphics cards, memory, power and cooling. ROOM STATUS under the room shows each one against its limit and says what to add, including RAM for the next model size; tap the red box to jump to that part.", target: "[data-room-status='cluster']", manual: true, button: "DONE" },
     ],
   },
 ];

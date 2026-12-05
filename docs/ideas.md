@@ -814,3 +814,5 @@ chance.
   bar on room upgrades, but rooms have no tier upgrade yet. If one is added,
   give it the same staged bar (Clearing the floor → Framing → Wiring →
   Fitting out) as the first room build.
+- **Real-model room sprites for machines drawn as a grey rack (Dec 4, 2026):** 35 machine-room and rack computers (IBM 701/650/704/1401, PDP-1, CDC 6600/7600, IBM 3081/3090, z16, Earth Simulator, Fugaku, DL380, R710 and others) have no room picture yet. They stand in as one generic grey rack, marked PLACEHOLDER ART in src/lib/rooms/placeholderRacks.js. Wanted: a real-model sprite for each, then drop it from the placeholder list.
+- **Bench room: whole computers with no case:** iMac, Power Mac and similar machines have no case part, so the bench desk shows nothing for them. Wanted: a flat front sprite for each.

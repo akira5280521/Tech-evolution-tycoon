@@ -74,7 +74,7 @@ function StatIcon({ kind, color }) {
   );
 }
 
-function StatusBar({ b }) {
+function StatusBar({ b, onFix }) {
   const color = b.bad ? TONES.red : TONES[b.tone] || TONES.blue;
   const empty = b.made <= 0 && b.need <= 0;
   return (
@@ -95,7 +95,19 @@ function StatusBar({ b }) {
           </div>
         )}
       </div>
-      {b.alert && (
+      {b.alert && b.fix && onFix ? (
+        // The alert names a part: tapping it opens that part in the shop below.
+        <button
+          type="button"
+          data-status-alert
+          data-fix-part={b.fix.partId}
+          onClick={() => onFix(b.fix)}
+          className="mb-2 block min-h-12 w-full border-2 border-[#e24a4a] bg-[#46161e] px-2 py-1 text-left font-status text-sm leading-5 text-[#ffb4b4]"
+        >
+          ! {b.alert}
+          <span className="block font-bold text-[#fff0f0]">TAP TO OPEN IT &gt;</span>
+        </button>
+      ) : b.alert && (
         <p data-status-alert role="status" className="mb-2 border-2 border-[#e24a4a] bg-[#46161e] px-2 py-1 font-status text-sm leading-5 text-[#ffb4b4]">
           ! {b.alert}
         </p>
@@ -104,14 +116,14 @@ function StatusBar({ b }) {
   );
 }
 
-export default function RoomStatus({ facilityId, state, summary, locked = false }) {
+export default function RoomStatus({ facilityId, state, summary, locked = false, onFix }) {
   const status = roomStatus(state, facilityId);
   return (
     <section data-room-status={facilityId} data-locked={locked ? "" : undefined} aria-label="Room status" className={`status-frame p-3 ${locked ? "opacity-60" : ""}`}>
       <div className="flex items-baseline gap-2 border-b border-[#7060a4] pb-2">
         <h3 className="font-status text-lg font-bold leading-6">ROOM STATUS</h3>
         <span data-status-summary className="ml-auto text-right font-status text-sm leading-5 text-[#56ce74]">
-          {locked ? "COMING SOON" : `${status.online.toLocaleString("en-US")} online${status.installing ? ` · ${status.installing} installing` : ""}${summary ? `  ${summary}` : ""}`}
+          {locked ? "LOCKED" : `${status.online.toLocaleString("en-US")} online${status.installing ? ` · ${status.installing} installing` : ""}${summary ? `  ${summary}` : ""}`}
         </span>
       </div>
       {status.bars.length > 0 && (
@@ -121,7 +133,7 @@ export default function RoomStatus({ facilityId, state, summary, locked = false 
       )}
       <div className="mt-2">
         {status.bars.map((b) => (
-          <StatusBar key={b.id} b={locked ? { ...b, alert: null, bad: false } : b} />
+          <StatusBar key={b.id} b={locked ? { ...b, alert: null, bad: false } : b} onFix={onFix} />
         ))}
       </div>
     </section>

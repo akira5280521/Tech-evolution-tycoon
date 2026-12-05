@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Lock } from "lucide-react";
 import { isPageHidden } from "@/lib/pageVisibility";
 import { PREFS_EVENT, readPrefs } from "@/lib/gamePrefs";
 import {
@@ -8,6 +9,8 @@ import {
   monitorFlickerKind,
   resolveServersStage,
   roomFor,
+  placeholdersFor,
+  PLACEHOLDER_RACK_Z,
 } from "@/lib/rooms";
 
 const FLICKER = {
@@ -139,6 +142,10 @@ function LayeredRoom({ room, state }) {
   }
 
   const base = pickBase(room, state);
+  // PLACEHOLDER ART (lib/rooms/placeholderRacks.js): owned computers with no
+  // picture of their own stand in the room as a generic rack, behind the
+  // machines that do have art. To be replaced by real-model sprites.
+  const stand = placeholdersFor(room, state);
 
   return (
     <div ref={ref} data-facility-room={room.facilityId} className="facility-room" style={{ aspectRatio: `${room.width} / ${room.height}` }}>
@@ -149,6 +156,17 @@ function LayeredRoom({ room, state }) {
         style={{ left: 0, top: 0, width: "100%", height: "100%", zIndex: 0 }}
         draggable={false}
       />
+      {stand.map((rack) => (
+        <img
+          key={`placeholder-${rack.partId}`}
+          src={rack.sprite}
+          alt=""
+          data-room-placeholder={rack.partId}
+          className="facility-room-layer pixel-art"
+          style={{ ...layerStyle(rack.x, rack.y, rack.w, rack.h, room), zIndex: PLACEHOLDER_RACK_Z }}
+          draggable={false}
+        />
+      ))}
       {drawn.map(({ slot, variant }) => {
         const z = slot.z || variant.z || 1;
         const anim = variant.animation;
@@ -240,12 +258,28 @@ function LayeredRoom({ room, state }) {
   );
 }
 
-export default function FacilityRoom({ facilityId, state }) {
+// A room the player hasn't reached this run keeps its picture, dimmed, with a
+// lock and what opens it. Only a room whose art isn't made yet says "coming
+// soon" (the mine and the cluster).
+export default function FacilityRoom({ facilityId, state, lockedNeed = null }) {
   const room = roomFor(facilityId);
   if (!room?.ready) {
     return (
       <div data-facility-room={facilityId} data-room-soon="" className="facility-room-soon">
         Room coming soon
+      </div>
+    );
+  }
+  if (lockedNeed) {
+    return (
+      <div data-room-locked={facilityId} className="relative">
+        <div className="[filter:brightness(0.4)_saturate(0.5)]" aria-hidden="true">
+          <LayeredRoom room={room} state={state} />
+        </div>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 px-3 text-center">
+          <Lock className="h-8 w-8 text-[var(--game-fg)]" aria-hidden="true" />
+          <p data-room-locked-need className="font-pixel text-[0.55rem] leading-4 text-[var(--game-fg)] [text-shadow:1px_1px_0_#000]">LOCKED · {lockedNeed}</p>
+        </div>
       </div>
     );
   }

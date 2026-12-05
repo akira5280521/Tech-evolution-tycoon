@@ -785,6 +785,18 @@ export function refineAmount(state, key) {
   const room = Math.floor(supplyCap(state, key) - (state?.supply?.[key] || 0));
   return Math.max(0, Math.min(REFINE_BATCH, raw, room));
 }
+// Why REFINE can't run, in the words the button shows, or null when it can.
+// The button used to say "NEED 10 COPPER PER UNIT" whenever it was off, even
+// with plenty of copper and the OF copper bins full (audit Dec 4, 2026).
+export function refineBlock(state, key) {
+  const spec = REFINED[key];
+  if (!spec) return "NOTHING TO REFINE";
+  if (!refiningOpen(state)) return "OPENS WITH INTEGRATED CIRCUITS";
+  if (timedJob(state?.refineJob)) return "THE REFINERY IS BUSY";
+  if (Math.floor(supplyCap(state, key) - (state?.supply?.[key] || 0)) <= 0) return `${(REFINED[key].short || key).toUpperCase()} BINS FULL`;
+  if (Math.floor((state?.supply?.[spec.from] || 0) / REFINE_RATIO) <= 0) return `NEED ${REFINE_RATIO} ${spec.from.toUpperCase()} PER UNIT`;
+  return null;
+}
 export function startRefine(state, key, now) {
   const amount = refineAmount(state, key);
   if (!(amount > 0)) return false;
@@ -1346,6 +1358,13 @@ function applyUpgradeFlag(state, index, kind) {
   state.upgrades = { ...(state.upgrades || {}), [cfg.id]: up };
   state.modStamp = (state.modStamp || 0) + 1;
   return true;
+}
+
+// Whole seconds until a running upgrade install is done (0 when it is finished).
+// BOOST shows it on the other BUY buttons while one installs.
+export function installSecondsLeft(job, now = Date.now()) {
+  if (!job || !(job.readyAt > now)) return 0;
+  return Math.ceil((job.readyAt - now) / 1000);
 }
 
 // Spend now, install over a visible timer. The tick applies the flag.

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Lock } from "lucide-react";
 import { Link, Navigate, useLocation, useNavigate } from "@tanstack/react-router";
 import { REFINED, money } from "@/lib/gameConfig";
 import { businessIncomePerSecond, incomePerSecond } from "@/lib/empire";
@@ -76,7 +77,7 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
   const misfit = facilityId === "bench" && !(owned > 0 && part.kind !== "stick") ? misfitLabel(part, fit.reason) : null;
   const installs = stageJobs(state).filter((j) => j.kind === "install" && j.facilityId === facilityId && j.partId === part.id);
   return (
-    <div data-part={part.id} data-best-part={best ? "" : undefined} data-help-scope className={`border-2 ${best ? "border-[var(--game-accent)]" : "border-[var(--game-border)]"} bg-[var(--game-bg)] p-2`}>
+    <div data-part={part.id} data-best-part={best ? "" : undefined} data-help-scope className={`border-2 ${best ? "border-[var(--game-accent)]" : "border-[var(--game-border)]"} bg-[var(--game-bg)] p-2 data-[part-focus]:border-[var(--game-accent)] data-[part-focus]:shadow-[0_0_0_2px_var(--game-accent)]`}>
       {best && <p className="mb-1 font-pixel text-[0.5rem] leading-4 text-[var(--game-accent)]">BEST NEXT PART</p>}
       <div className="flex items-start justify-between gap-2">
         {part.icon && (
@@ -172,7 +173,7 @@ function PartValue({ state, facilityId, part, business }) {
   );
 }
 
-function Plant({ facility, state, report, business, cash, onBuy, next, onToggleOc }) {
+function Plant({ facility, state, report, business, cash, onBuy, next, onToggleOc, focus }) {
   const open = facilityUnlocked(state, facility.id);
   const row = report[facility.id];
   const research = facility.id === "servers";
@@ -186,6 +187,21 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
   // the Home PC parts on the bench.
   const [serverTab, setServerTab] = useState("machines");
   const [showAll, setShowAll] = useState(false);
+  // A status alert was tapped (RoomStatus onFix): open the tab that lists the
+  // part it names, then bring that part's row into view.
+  useEffect(() => {
+    if (!focus || focus.facilityId !== facility.id) return undefined;
+    const part = PARTS.find((p) => p.id === focus.partId);
+    if (facility.id === "servers") setServerTab(SERVER_TABS.find((t) => t.kinds.includes(part?.kind))?.id || "room");
+    const timer = setTimeout(() => {
+      const row = document.querySelector(`[data-facility='${facility.id}'] [data-part='${focus.partId}']`);
+      document.querySelectorAll("[data-part-focus]").forEach((el) => el.removeAttribute("data-part-focus"));
+      row?.scrollIntoView({ block: "center" });
+      row?.setAttribute("data-part-focus", "");
+    }, 60);
+    const clear = setTimeout(() => document.querySelectorAll("[data-part-focus]").forEach((el) => el.removeAttribute("data-part-focus")), 4000);
+    return () => { clearTimeout(timer); clearTimeout(clear); };
+  }, [focus, facility.id]);
   let parts = PARTS.filter((part) => part.fits.includes(facility.id));
   // The bench has close to a hundred parts across 50 years: show one kind at a
   // time, only what the company's year has reached: the newest few, listed
@@ -261,9 +277,9 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
                 TABULATING ROOM OPEN: the punch-card machine works from the start. The other machines:
               </p>
             )}
-            <p data-facility-limit data-facility-needs className="break-words font-pixel text-[0.5rem] leading-4 text-[var(--game-dim)]">
-              {facilityNeed(facility.id)}
-              {!open ? " · COMING SOON" : ""}
+            <p data-facility-limit data-facility-needs className="flex items-start gap-1 break-words font-pixel text-[0.5rem] leading-4 text-[var(--game-dim)]">
+              <Lock className="mt-px h-3 w-3 shrink-0" aria-hidden="true" />
+              <span className="min-w-0">LOCKED · {facilityNeed(facility.id)}</span>
             </p>
           </>
         )}
@@ -277,7 +293,7 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
             {row.board ? ` · Graphics: ${row.card?.name || (row.cpu?.igpu ? "on the CPU" : row.board.ownVideo ? "the computer's own" : "none")}` : ""}
             {row.board && (!row.board.builtin || row.board.builtinWatts > 0) ? ` · Power: ${Math.round(row.draw)} W of ${row.supply || 0} W` : row.board ? " · Power: the computer's own supply" : ""}
             {row.link ? ` · PCIe ${row.link}.0` : ""}
-            {row.cpu && row.cpu.watts > 5 ? ` · Cooling: ${row.cooler ? `${row.cooler.name}, ${row.coolCap} W for ${Math.round(row.heat)} W` : "none"}` : ""}
+            {row.cpu && row.cpu.watts > 5 ? ` · Cooling: ${row.cooler ? `${row.cooler.name}, ${row.coolCap} W for ${Math.round(row.heat)} W` : row.board?.builtin ? "the computer's own" : "none"}` : ""}
             {row.board ? ` · Drive: ${row.drive ? `${row.drive.name}, ${row.driveText}, ${Number(row.driveMbs.toFixed(1))} MB/s` : "none"}` : ""}
           </p>
         )}
@@ -348,8 +364,9 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
                 PC BUILD BENCH &gt;
               </Link>
             ) : (
-              <p aria-disabled="true" data-server-bench-locked className="border-2 border-[var(--game-border)] p-2 font-pixel text-[0.5rem] leading-4 text-[var(--game-dim)] opacity-60">
-                PC BUILD BENCH · {facilityNeed("bench")} · COMING SOON
+              <p aria-disabled="true" data-server-bench-locked className="flex items-start gap-1 border-2 border-[var(--game-border)] p-2 font-pixel text-[0.5rem] leading-4 text-[var(--game-dim)] opacity-60">
+                <Lock className="mt-px h-3 w-3 shrink-0" aria-hidden="true" />
+                <span className="min-w-0">PC BUILD BENCH · LOCKED · {facilityNeed("bench")}</span>
               </p>
             )}
           </div>
@@ -470,11 +487,14 @@ export default function FacilitiesPage({ facilityId }) {
   // The bench's saved PCs (the old RIGS garage) are its SAVED BUILDS tab (T3 item 27).
   const benchView = facilityId === "bench" && (location.hash || "").replace("#", "") === "saved" ? "saved" : "build";
   const next = plantsOpen ? nextPurchase(state, business) : null;
+  const [focus, setFocus] = useState(null);
   useEffect(() => {
     if (facilityId === "servers") noteTutorialPage?.("servers");
   }, [facilityId, noteTutorialPage]);
   useEffect(() => { markReadyView?.("hq", `${facilityId}:`); }, [markReadyView, facilityId, state.techDone]);
   if (!facility) return <Navigate to={HUB_ROUTE} replace />;
+  // Not reached this run (the servers' starter corner is always open).
+  const roomLocked = !facilityUnlocked(state, facility.id) && facility.id !== "servers";
   const showRebuild = facilityId === "mine" || facilityId === "cluster";
   const showNext = showRebuild && plantsOpen && next;
   return (
@@ -491,7 +511,7 @@ export default function FacilitiesPage({ facilityId }) {
         <Embedded><RigsGarage /></Embedded>
       ) : (
       <>
-      <FacilityRoom facilityId={facility.id} state={state} />
+      <FacilityRoom facilityId={facility.id} state={state} lockedNeed={roomLocked ? facilityNeed(facility.id) : null} />
       {roomJob(state, facility.id) && (
         <div data-room-building className="status-frame p-3">
           <StageBar job={roomJob(state, facility.id)} kind="room" title={`BUILDING THE ${facility.name.toUpperCase()}`} />
@@ -501,7 +521,8 @@ export default function FacilitiesPage({ facilityId }) {
       <RoomStatus
         facilityId={facility.id}
         state={state}
-        locked={!facilityUnlocked(state, facility.id) && facility.id !== "servers"}
+        locked={roomLocked}
+        onFix={(fix) => setFocus({ ...fix, n: Date.now() })}
         summary={facility.id === "servers" ? `+${rate(serverOutput(state).perSecond - serverOutput(state).bench)} R&D/s` : facility.id === "bench" ? `+${rate(report.bench.perSecond)} R&D/s` : `${money(report[facility.id]?.perSecond || 0)}/s`}
       />
       {facilityId === "servers" && (
@@ -521,7 +542,7 @@ export default function FacilitiesPage({ facilityId }) {
         </p>
       )}
       {showRebuild && <RebuildPanel state={state} onRebuild={rebuildFacilities} />}
-      <Plant facility={facility} state={state} report={report} business={business} cash={state.cash || 0} onBuy={buyFacilityPart} next={next} onToggleOc={toggleBenchOc} />
+      <Plant facility={facility} state={state} report={report} business={business} cash={state.cash || 0} onBuy={buyFacilityPart} next={next} onToggleOc={toggleBenchOc} focus={focus} />
       </>
       )}
     </ScreenShell>

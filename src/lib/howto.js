@@ -1,5 +1,6 @@
 // How to Play guides for research and each facility. Locked entries stay
-// hidden as Coming soon until that plant has unlocked this career.
+// shown locked (a padlock and what opens them) until that plant has unlocked
+// this career.
 import { facilityEverUnlocked } from "./facilities.js";
 import { HUB_LABEL } from "./hub.js";
 
@@ -10,7 +11,7 @@ export const HOWTO_GUIDES = [
     always: true,
     lines: [
       "The bottom bar has six buttons: GAME, HQ, R&D, BOOST, PROGRESS and MORE. The cash box on top shows cash, income, R&D points, your era and the month. Tap the lightbulb beside it for one line on what to do next on the screen you are on.",
-      "HQ is your company building, floor by floor: tap a room to go there, and use the HQ link at the top of any menu to come back. R&D has QUEUE, TECH, SPECIALTY and LAB tabs. BOOST has NOW, UPGRADES (with the Foreman), BONUSES and PRESTIGE. PROGRESS has RUNS, BADGES, MUSEUM and STATS. MORE is just SETTINGS and HOW TO PLAY. A red dot on a button or tab means something there is ready; grey rooms say Coming soon.",
+      "HQ is your company building, floor by floor: tap a room to go there, and use the HQ link at the top of any menu to come back. R&D has QUEUE, TECH, SPECIALTY and LAB tabs. BOOST has NOW, UPGRADES (with the Foreman), BONUSES and PRESTIGE. PROGRESS has RUNS, BADGES, MUSEUM and STATS. MORE is just SETTINGS and HOW TO PLAY. A red dot on a button or tab means something there is ready; a room with a padlock is still locked and says what opens it.",
       "A business's first opening in a run (hiring, stocking, grand opening) and a new era (retooling) each show a bar with what is happening. Later eras take longer, up to a few minutes. Ordinary buys are instant. Numbers are short (1.20B). Press and hold cash, income or an amount to see the exact figure. In MORE > SETTINGS you can turn on a tick or a buzz for every tap, pick one of three text sizes, and switch on colorblind colors. Settings come in groups: GAME, SOUND, NOTIFICATIONS, DISPLAY, SAVE (export and import a save code) and ABOUT.",
       "Only PRESTIGE and selling materials ask you to tap twice; everything else happens on one tap. Time away pays for up to 24 hours at first: investor milestones and the AWAY SHIFTS projects in R&D > LAB (bought with R&D points) make it longer.",
     ],
@@ -22,6 +23,7 @@ export const HOWTO_GUIDES = [
     lines: [
       `Open ${HUB_LABEL} (beside BUY AMOUNT) and tap RESEARCH SERVERS. Buy the Inland 601 Multiplying Punch: it is cheap, and it starts making R&D points at once.`,
       "R&D > TECH lists real inventions. Use the search box to filter by name or model. Spend R&D points to research one at a time; the timer keeps going while the app is closed. \"Requires 1985\" means your company hasn't reached that year yet. Finished research is kept when you prestige.",
+      "Once you have a queue slot, ADD TO QUEUE puts a project behind the one that is running. A queued row counts down to when it will start, or says why it is waiting (points, materials, or a project it needs first).",
     ],
   },
   {
@@ -30,10 +32,10 @@ export const HOWTO_GUIDES = [
     facilityId: "servers",
     unlocks: "Mainframes",
     lines: [
-      "Mainframes open the rest of the machine room. Research a computer in R&D > TECH, and its motor-generator and air conditioner under POWER and COOLING, then buy them here. The Chippewa machines need their cooling researched first: Freon before the Chippewa 1, Fluorinert before the Chippewa 2, and the chilled-water loop before the Y-MP.",
+      "Mainframes open the rest of the machine room. Research a computer in R&D > TECH, and its power and cooling under POWER and COOLING, then buy them here. Each computer needs 1 to 5 units of power and of cooling, as its card says: a motor-generator or room air conditioner gives 1 unit, a UPS 3, a computer-room air unit 3, a standby generator 6 and a coolant unit 5. The Chippewa machines need their cooling researched first: Freon before the Chippewa 1, Fluorinert before the Chippewa 2, and the chilled-water loop before the Y-MP.",
       "Big things take a while and keep going while the app is closed. A new HQ room is built first, a few minutes at most. A new computer is delivered, installed and configured before it comes online: a couple of minutes for an early mainframe, up to an hour for the biggest supercomputers. Several can install at once, and nothing skips the wait. A repeat of something you did in an earlier run takes about half as long. The FIELD ENGINEERS perk in BOOST > UPGRADES (R&D points) halves install times.",
       "Tape drives and disks also need their TECH project before you can buy them. Machines make far more R&D points than the punch-card starter.",
-      "ROOM STATUS, under the room, has a bar each for compute, storage, heat and power (and network once you have racks). The bar is what the room makes or has (compute running, disk space, cooling, power supplied) and the white marker is what it needs, so the marker moves as you add machines. Power and heat are the real machines' kilowatts: every watt a computer draws comes out as heat, and each coolant cools only its own machines. A bar that stops short of its marker turns red, with a box saying what to add, or that you already own the most you can.",
+      "ROOM STATUS, under the room, has a bar each for compute, storage, heat and power (and network once you have racks). The bar is what the room makes or has (compute running, disk space, cooling, power supplied) and the white marker is what it needs, so the marker moves as you add machines. Power and heat are the real machines' kilowatts: every watt a computer draws comes out as heat, and each coolant cools only its own machines. A bar that stops short of its marker turns red, with a box saying what to add, or that you already own the most you can. When the box names a part (a disk, a power or cooling unit, a network switch), tap it to jump to that part in the shop below. A computer that has no room picture of its own yet stands in the room as a plain grey rack.",
       "After the first mainframes come the PDP-10, NonStop, MicroVAX, AS/400 and zSeries for the machine room, the supercomputers from the CM-2 to Fugaku, and rack servers from a Beowulf of PCs to the PowerEdge R710. Generators, smart UPSes, hot-aisle, free-air and direct liquid cooling keep them running.",
       "Each machine card has spec bars from the real computer it is modeled on: SPEED, MEMORY, STORAGE, POWER and HEAT. They use a log scale so a 1951 machine and a 2021 one fit on the same bar. Its heat is its power draw and adds to the room's HEAT bar.",
       "The SERVER UPGRADES tab holds memory, CPU and accelerator upgrades: core planes and the 2361 for the machine room, then RDIMMs, FB-DIMMs, Zeon, Optimon and Epic chips, Raster compute cards and later Instinct and Cerebral accelerators for the racks. Each lifts every machine of its kind (room or rack) by the percent it shows. One of each kind per room or rack row; a newer one replaces the old.",
@@ -48,7 +50,7 @@ export const HOWTO_GUIDES = [
       "The bench builds one PC at a time from parts that fit: a board, a CPU for that board's socket, memory for its slots, and a power supply. Every PC has one: a whole computer's own supply shows greyed on the POWER tab as INCLUDED WITH THIS BOARD; other boards need one that matches their form (XT, AT, ATX).",
       "The bench tells you if a part doesn't fit. The finished PC makes R&D points. TECH runs one project at a time.",
       "Each tab lists the parts that fit first, oldest to newest and then cheapest, with the newest few shown and SHOW OLDER for the rest. A part that won't fit says DOESN'T FIT, or the socket it needs, instead of a price.",
-      "ROOM STATUS under the bench shows the PC's speed, memory, CPU heat against the cooler, and power against the supply. A red bar says what to add.",
+      "ROOM STATUS under the bench shows the PC's speed, memory, CPU heat against the cooler, and power against the supply. A red bar says what to add. The room picture shows the case you built the PC with.",
       "The first computers (Altair, Orchard II, Model I, Inland PC) came whole: their case and supply show greyed as INCLUDED WITH THIS BOARD. They still take the cards, displays, drives and modems they really could. The Inland PC has no video of its own and needs a display card; the others play on a TV until you add a display.",
       "A tab with nothing for your year yet says COMING SOON. A part that adds nothing says why.",
       "Home computers from 1975 to 1989 are boards too: the PET, Atomari 800, Commodious 64, Orchard IIe, Macintosh, Amiga and more, each with the CPU it really used (6510, 68000, 8086, 386SX). Tape decks fit only the computers that took them: a Datasette only a Commodious, the 410 only an Atomari.",
@@ -65,7 +67,7 @@ export const HOWTO_GUIDES = [
     unlocks: "AI Accelerators",
     lines: [
       "Graphics cards in the mine mint Bitbark, a game coin that cannot be traded or taken out of the game. It adds a little extra income.",
-      "Buy a card, then enough power and cooling. The plant runs slower if either can't keep up: ROOM STATUS under the room shows hash, power, heat and memory, and a red bar says what to add. Parts are lost when you prestige.",
+      "Buy a card, then enough power and cooling. The plant runs slower if either can't keep up: ROOM STATUS under the room shows hash, power, heat and memory, and a red bar says what to add; tap it to jump to that part. Parts are lost when you prestige.",
     ],
   },
   {
@@ -75,7 +77,7 @@ export const HOWTO_GUIDES = [
     unlocks: "AI Accelerators",
     lines: [
       "The cluster trains a model and bills the studio. A bigger model needs more memory.",
-      "Buy graphics cards, memory, power and cooling. ROOM STATUS under the room shows compute, power, heat, memory and the card network; a red bar says what to add, including RAM for the next model size. Parts are lost when you prestige.",
+      "Buy graphics cards, memory, power and cooling. ROOM STATUS under the room shows compute, power, heat, memory and the card network; a red bar says what to add, including RAM for the next model size; tap it to jump to that part. Parts are lost when you prestige.",
     ],
   },
   {

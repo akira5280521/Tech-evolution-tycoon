@@ -62,7 +62,7 @@ import {
 } from "./empire.js";
 import { GENERATIONS, GENERATION_BONUS, generationAt, generationIndex, generationPayMult } from "./generations.js";
 import { RESEARCH, RESEARCH_TABS, awayBankCap, awayBankHours, playerYear, researchCost, researchItem, researchLock, researchPrereqs, researchSpeed, researchUnlocks, serverOutput } from "./research.js";
-import { FACILITIES, MEM_NAMES, PARTS, SHARE_CAP, SOCKET_NAMES, diskSize, facilityReport, facilityUnlocked, partPlantOpen, FORM_NAMES, memSize, partCost, partLock, PORT_NAMES } from "./facilities.js";
+import { FACILITIES, MEM_NAMES, PARTS, SHARE_CAP, SOCKET_NAMES, diskSize, facilityReport, facilityUnlocked, isRoomSupply, partPlantOpen, FORM_NAMES, memSize, partCost, partLock, partMax, partMaxed, PORT_NAMES } from "./facilities.js";
 import { HUB_LABEL } from "./hub.js";
 
 export const LOCKED_TEXT = "Unlocks later in the timeline.";
@@ -194,7 +194,11 @@ function nextChip(cfg, state, owned) {
   const next = list[at + 1];
   if (!next) return { label: "CHIPS", text: `All ${list.length} chips reached: +${Math.round((list.length - 1) * GENERATION_BONUS * 100)}% pay.` };
   const researched = (state?.techDone || []).includes(next.id);
-  const need = researched ? `own ${next.need}` : `own ${next.need} and research it in R&D > TECH`;
+  // A chip's research opens in its real year: say so, or "own 25 and research
+  // it" reads as doable while TECH says "Requires 1974" (audit Dec 4, 2026).
+  const year = researchItem(next.id)?.year || 0;
+  const later = !researched && playerYear(state) < year ? ` once your newest era reaches ${year}` : "";
+  const need = researched ? `own ${next.need}` : `own ${next.need} and research it in R&D > TECH${later}`;
   return { label: "NEXT CHIP", text: `${next.name}: ${need}. Each chip adds +${Math.round(GENERATION_BONUS * 100)}% pay.` };
 }
 
@@ -407,7 +411,6 @@ function researchInfo(state, id) {
   return { title, text: `${what} ${effect}`, rows };
 }
 
-const COOLER_NAMES = { air: "room air conditioner", freon: "Freon cooling unit", fluorinert: "Fluorinert exchanger", water: "chilled-water loop" };
 
 function tabName(tab) {
   return (RESEARCH_TABS.find((t) => t.id === tab)?.label || tab).toUpperCase();
@@ -475,10 +478,10 @@ function partInfo(state, facilityId, partId) {
   else if (part.kind === "fpu") effect = `It fits a board with a ${part.fpu} socket and speeds up a CPU with no math unit of its own by 15%.`;
   else if (part.kind === "stick") effect = `Each adds ${memSize(part.mb)}${part.speed ? ` at up to ${part.speed} MT/s` : ""}; it fits only a board with ${MEM_NAMES[part.mem]} slots.`;
   else if (part.kind === "tabulator") effect = `Each makes ${part.rd} R&D points a second with no generator, air conditioner or disk (up to ${part.max}), far less than the servers from Mainframes.`;
-  else if (part.kind === "server" && room) effect = `Each adds ${part.work} work and needs ${part.watts === 1 ? "its own generator" : `${part.watts} generators`} and ${part.watts === 1 ? "a" : part.watts} ${COOLER_NAMES[part.coolant || "air"]}${part.watts === 1 ? "" : "s"}, and ${diskSize(part.diskGb)} of disk for full speed.`;
+  else if (part.kind === "server" && room) effect = `Each adds ${part.work} work and needs ${unitsText(part.watts)} of power and ${unitsText(part.watts)} of ${COOLANT_WORD[part.coolant || "air"]} cooling, and ${diskSize(part.diskGb)} of disk for full speed.`;
   else if (part.kind === "server") effect = `Each adds ${part.work} work and draws ${part.watts} W from the rack supplies and fans, and needs ${diskSize(part.diskGb)} of disk for full speed.`;
-  else if (part.kind === "power" && room) effect = "Each powers one machine-room computer.";
-  else if (part.kind === "cool" && room) effect = part.coolant ? `Each cools one generator's worth of ${part.coolant === "water" ? "water-cooled" : `${part.coolant[0].toUpperCase()}${part.coolant.slice(1)}-cooled`} machines.` : "Each cools one machine-room computer.";
+  else if (part.kind === "power" && room) effect = roomSupplyText("power", part.power, null);
+  else if (part.kind === "cool" && room) effect = roomSupplyText("cool", part.cool, part.coolant);
   else if (part.kind === "gpu") effect = `Each adds ${part.work} work and ${part.vram} GB of card memory, and draws ${part.watts} W.`;
   else if (part.kind === "power") effect = `Each supplies ${part.power} W; ${who} slow down when they draw more than the supplies give.`;
   else if (part.kind === "cool") effect = `Each removes ${part.cool} W of heat; ${who} slow down when they make more than the fans remove.`;
@@ -486,14 +489,34 @@ function partInfo(state, facilityId, partId) {
   else if (part.kind === "ram") effect = `Each adds ${part.gb} GB of RAM; ${facilityId === "mine" ? "the mine needs 16 GB" : "the cluster needs enough memory for its model"}.`;
   else effect = "";
   const lock = plantOpen ? partLock(state, part, researchItem(part.research)?.name) : null;
+  // At its cap the row reads MAXED with no price, so this box must not offer
+  // "the next" one either (audit Dec 4, 2026).
+  const counts = state?.facilities?.[facilityId] || {};
+  const maxed = facilityId !== "bench" && partMaxed(part, owned, facilityId, counts);
   const status = !plantOpen
     ? servers ? "Opens with your first Mainframe." : facilityId === "bench" ? "Opens with your first Home Computer." : LOCKED_TEXT
     : lock
       ? `${lock}.`
-      : `You have ${owned}; the next costs ${money(partCost(part, owned))}.`;
+      : maxed
+        ? `MAXED: you have ${owned} of ${partMax(part, facilityId, counts)}, the most you can own${isRoomSupply(part) ? " right now; the limit grows with the machines that need it" : ""}.`
+        : `You have ${owned}; the next costs ${money(partCost(part, owned))}.`;
   const rows = [{ label: "NOW", text: status }];
   if (part.kind === "ram") rows.push({ label: "BOARD", text: boardText(facilityId, part) });
   return { title, text: `${firstSentence(part.spec)} ${effect}`, rows };
+}
+
+// Machine-room power and cooling come in units: a computer needs as many
+// units of each as its card says (1 to 5), a motor-generator or room air
+// conditioner gives 1, a UPS 3, a standby generator 6, a CRAC 3, a CDU 5
+// (audit Dec 4, 2026: the box said "one computer" for all of them).
+const COOLANT_WORD = { air: "room-air", freon: "Freon", fluorinert: "Fluorinert", water: "chilled-water" };
+function unitsText(n) {
+  return `${n} ${n === 1 ? "unit" : "units"}`;
+}
+function roomSupplyText(kind, units, coolant) {
+  const n = Math.max(1, Number(units) || 1);
+  if (kind === "power") return `Each gives ${unitsText(n)} of power; each machine-room computer needs 1 to 5 units, as its card says.`;
+  return `Each gives ${unitsText(n)} of ${COOLANT_WORD[coolant || "air"]} cooling, for ${coolant ? `${COOLANT_WORD[coolant]}-cooled` : "air-cooled"} machines only; each computer needs 1 to 5 units, as its card says.`;
 }
 
 // The memory board's rules, as on the real hardware: a 2017 mining board took

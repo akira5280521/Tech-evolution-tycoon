@@ -123,7 +123,8 @@ test("an early HQ lists every facility, and locked cards say what they need", as
     const card = page.locator(`[data-hub-item='${id}']`);
     await expect(card).toHaveAttribute("data-locked", "");
     await expect(card).toContainText("???");
-    await expect(card).toContainText("COMING SOON");
+    await expect(card).not.toContainText("COMING SOON");
+    await expect(card.locator("[data-lock-icon]")).toBeVisible();
     await expect(card.locator("[data-hub-need]")).toBeVisible();
   }
   await expect(page.locator("[data-hub-item='bench'] [data-hub-need]")).toContainText("Needs Home Computers this run");
@@ -164,7 +165,8 @@ test("after a prestige HQ still opens and RIGS says what each plant needs", asyn
   await expect(page.locator("[data-hub-item='bench']")).toHaveAttribute("data-locked", "");
   await expect(page.locator("[data-hub-item='bench'] [data-hub-need]")).toContainText("Needs Home Computers this run");
   await expect(page.locator("[data-hub-item='mine'] [data-hub-need]")).toContainText("Needs AI Accelerators this run");
-  await expect(page.locator("[data-hub-item='cluster']")).toContainText("COMING SOON");
+  await expect(page.locator("[data-hub-item='cluster']")).not.toContainText("COMING SOON");
+  await expect(page.locator("[data-hub-item='cluster'] [data-hub-need]")).toContainText("Needs");
   await page.click("[data-hub-item='servers']");
   await expect(page).toHaveURL(/\/facilities\/servers$/);
   await expect(page.locator("[data-facility='servers'] [data-facility-needs]")).toContainText("Needs Mainframes this run");

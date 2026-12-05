@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
-import { FlaskConical } from "lucide-react";
+import { FlaskConical, Lock } from "lucide-react";
 import { BUSINESSES, RESEARCH_MS, count, investorsFor, money } from "@/lib/gameConfig";
 import { SPECIALTIES, specialtyBlock, specialtyCost, specialtySlots } from "@/lib/empire";
 import { serverOutput } from "@/lib/research";
@@ -251,6 +251,7 @@ const HOW_TO = [
     title: "THE TECH TIMELINE",
     lines: [
       "R&D > TECH lists the chips, memory, storage, cooling, power and networking of the eras you have reached, in the order they came out. Later eras stay hidden as ??? and will not match a name search. One project runs at a time and keeps going while the app is closed.",
+      "Once you have a queue slot, ADD TO QUEUE puts a project behind the one that is running. A queued row counts down to when it will start, or says why it is waiting.",
       "\"Requires 1985\" means your company hasn't reached that year yet. \"Research X first\" means finish the project before it. Processor and graphics projects unlock each chip generation's extra pay. Finished research is kept when you prestige.",
     ],
   },
@@ -309,7 +310,7 @@ function HowTo({ state, tipsOff, onTips }) {
               <span aria-hidden="true" className="howto-caret shrink-0 text-[var(--game-muted)]">+</span>
             </summary>
             {locked ? (
-              <p data-howto-need className="px-3 pb-3 font-pixel text-[0.5rem] leading-4 text-[var(--game-dim)]">Unlocks with {guide.unlocks}. COMING SOON</p>
+              <p data-howto-need className="flex items-start gap-1 px-3 pb-3 font-pixel text-[0.5rem] leading-4 text-[var(--game-dim)]"><Lock className="mt-px h-3 w-3 shrink-0" aria-hidden="true" /><span className="min-w-0">LOCKED · Unlocks with {guide.unlocks}.</span></p>
             ) : (
               <ul className="space-y-2 px-3 pb-3">
                 {guide.lines.map((line) => (

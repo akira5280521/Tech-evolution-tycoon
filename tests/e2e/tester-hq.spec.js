@@ -21,15 +21,15 @@ const fill = (page, id) => page.locator(`[data-room-status='servers'] [data-stat
 
 test("the demand marker moves with the machines while the supply fill stays", async ({ page, browser }) => {
   const seen = await open(page, "/facilities/servers", late({ cray1: 1, mgset: 6, freon: 6, pack3330: 1 }));
-  const heat1 = await mark(page, "heat");
+  const heat1 = await mark(page, "cooling");
   const power1 = await mark(page, "power");
-  expect(await fill(page, "heat")).toBeGreaterThan(heat1);
+  expect(await fill(page, "cooling")).toBeGreaterThan(heat1);
   await expect(page.locator("[data-room-status='servers'] [data-status-bar][data-bad]")).toHaveCount(0);
   // A second machine in a fresh tab: more heat and draw, same coolers and sets.
   const ctx = await browser.newContext();
   const two = await ctx.newPage();
   const seen2 = await open(two, "/facilities/servers", late({ cray1: 2, mgset: 6, freon: 6, pack3330: 1 }));
-  expect(await mark(two, "heat")).toBeGreaterThan(heat1);
+  expect(await mark(two, "cooling")).toBeGreaterThan(heat1);
   expect(await mark(two, "power")).toBeGreaterThan(power1);
   expectClean(seen);
   expectClean(seen2);
@@ -38,9 +38,9 @@ test("the demand marker moves with the machines while the supply fill stays", as
 
 test("a chilled-water room past 60 loops: bar and alert agree, and the cap has grown so more can be bought", async ({ page }) => {
   const seen = await open(page, "/facilities/servers", late({ crayex: 13, chiller: 60, generator: 60, r710: 2, dlc: 10, smartups: 4, hdd1t: 1 }));
-  const heat = page.locator("[data-room-status='servers'] [data-status-bar='heat']");
+  const heat = page.locator("[data-room-status='servers'] [data-status-bar='cooling']");
   await expect(heat).toHaveAttribute("data-bad", "");
-  expect(await fill(page, "heat")).toBeLessThan(await mark(page, "heat"));
+  expect(await fill(page, "cooling")).toBeLessThan(await mark(page, "cooling"));
   await expect(heat.locator("[data-status-alert]")).toContainText("Chilled-water cooling short in the machine room");
   await expect(heat.locator("[data-status-alert]")).not.toContainText("most you can own");
   // 13 Chippewa EX need 65 loops, so the 60-loop floor has moved up: BUY, not MAXED.
@@ -59,12 +59,12 @@ test("loops at the live cap read MAXED with that number; a full room is cooled w
   await expect(loop.locator("[data-part-maxed]")).toContainText("MAXED · 65 OF 65");
   await expect(loop.locator("[data-maxed-note]")).toContainText("grows with the machines");
   await expect(loop.locator("[data-action='buy-chiller']")).toHaveCount(0);
-  await expect(page.locator("[data-room-status='servers'] [data-status-bar='heat']")).not.toHaveAttribute("data-bad", "");
+  await expect(page.locator("[data-room-status='servers'] [data-status-bar='cooling']")).not.toHaveAttribute("data-bad", "");
   // 24 EX need 120 loops; 24 coolant units (5 loops each) carry them too.
   const ctx = await browser.newContext();
   const full = await ctx.newPage();
   const seen2 = await open(full, "/facilities/servers", late({ crayex: 24, cdu: 24, generator: 60, r710: 2, dlc: 10, smartups: 4, hdd1t: 1 }));
-  await expect(full.locator("[data-room-status='servers'] [data-status-bar='heat']")).not.toHaveAttribute("data-bad", "");
+  await expect(full.locator("[data-room-status='servers'] [data-status-bar='cooling']")).not.toHaveAttribute("data-bad", "");
   expectClean(seen);
   expectClean(seen2);
   await ctx.close();

@@ -19,17 +19,17 @@ test("server room status: real kW and FLOPS, red Heat and Power bars with alerts
   const seen = await open(page, "/facilities/servers", through("supercomputers", { servers: { tab601: 1, cray1: 2, mgset: 3, freon: 1, pack3330: 1 } }));
   const panel = page.locator("[data-room-status='servers']");
   await expect(panel).toBeVisible();
-  await expect(panel.locator("[data-status-bar]")).toHaveCount(6);
+  await expect(panel.locator("[data-status-bar]")).toHaveCount(4);
   await expect(panel.locator("[data-status-bar='compute']")).toContainText("COMPUTE");
   await expect(panel.locator("[data-status-bar='compute'] [data-status-value]")).toContainText("/ 320 MFLOPS");
   // Figures read made / needed: cooling / heat, supply / draw.
-  await expect(panel.locator("[data-status-bar='cooling'] [data-status-value]")).toContainText("/ 230 kW");
-  await expect(panel.locator("[data-status-bar='cooling']")).toHaveAttribute("data-bad", "");
-  await expect(panel.locator("[data-status-bar='cooling'] [data-status-alert]")).toContainText("Freon cooling short in the machine room");
+  await expect(panel.locator("[data-status-bar='heat'] [data-status-value]")).toContainText("/ 230 kW");
+  await expect(panel.locator("[data-status-bar='heat']")).toHaveAttribute("data-bad", "");
+  await expect(panel.locator("[data-status-bar='heat'] [data-status-alert]")).toContainText("Freon cooling short in the machine room");
   await expect(panel.locator("[data-status-bar='power'] [data-status-alert]")).toContainText("Power short in the machine room");
   await expect(panel.locator("[data-status-legend]")).toContainText("▲ = needed");
   await expect(panel.locator("[data-status-bar='storage']")).not.toHaveAttribute("data-bad", "");
-  await expect(panel.locator("[data-status-mark]")).toHaveCount(5); // HEAT, the by-product, has no marker
+  await expect(panel.locator("[data-status-mark]")).toHaveCount(4);
   await expect(panel.locator("[data-status-summary]")).toContainText("3 online");
   // The panel sits between the room scene and the machine list.
   const order = await page.evaluate(() => {
@@ -46,7 +46,7 @@ test("server room status: real kW and FLOPS, red Heat and Power bars with alerts
 test("a healthy room has no red bars; the mine and cluster show LOCKED until reached", async ({ page }) => {
   const seen = await open(page, "/facilities/servers", through("supercomputers", { servers: { cray1: 1, mgset: 2, freon: 2, pack3330: 1 } }));
   const panel = page.locator("[data-room-status='servers']");
-  await expect(panel.locator("[data-status-bar]")).toHaveCount(6);
+  await expect(panel.locator("[data-status-bar]")).toHaveCount(4);
   await expect(panel.locator("[data-status-bar][data-bad]")).toHaveCount(0);
   await expect(panel.locator("[data-status-alert]")).toHaveCount(0);
   await page.goto("/facilities/mine");

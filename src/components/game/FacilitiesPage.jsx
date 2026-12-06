@@ -175,7 +175,10 @@ function PartValue({ state, facilityId, part, business }) {
       : `+${money(v.added)}/s (+${(v.share * 100).toFixed(2)}%)`;
     const extras = v.extras?.length ? ` with ${extrasText(v.extras)} (${money(v.cost)} in all)` : "";
     const payback = v.payback ? ` · pays back in ${Math.max(1, Math.round(v.payback / 60)).toLocaleString("en-US")} min` : "";
-    text = `${gain}${extras}${payback}`;
+    // A room too many units short for one plan: this is what one more adds on
+    // its own, and how many more of it the room still lacks.
+    const alone = v.alone ? ` for one more${v.more > 0 ? `; the room needs about ${v.more.toLocaleString("en-US")} more` : ""}` : "";
+    text = `${gain}${alone}${extras}${payback}`;
   }
   if (!v.maxed && note) text += note;
   return (
@@ -551,7 +554,7 @@ export default function FacilitiesPage({ facilityId }) {
         facilityId={facility.id}
         state={state}
         locked={roomLocked}
-        onFix={(fix) => setFocus({ ...fix, n: Date.now() })}
+        onFix={(fix) => (fix.techId ? navigate({ to: "/research", hash: `tech-${fix.techId}` }) : setFocus({ ...fix, n: Date.now() }))}
         summary={facility.id === "servers" ? `+${rate(serverOutput(state).perSecond - serverOutput(state).bench)} R&D/s` : facility.id === "bench" ? `+${rate(report.bench.perSecond)} R&D/s` : `${money(report[facility.id]?.perSecond || 0)}/s`}
       />
       {facilityId === "servers" && (

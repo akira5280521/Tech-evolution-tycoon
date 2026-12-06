@@ -2303,6 +2303,63 @@ export function supportPlan(state, facilityId, partId) {
   return withSupport(state, facilityId, partId);
 }
 
+// One unit of a part on its own, with nothing else bought: the new state and
+// what it costs, or null when it can't go in. supportPlan gives up after 16
+// extra buys, so a room that is still dozens of loops short of cooling has no
+// plan at all; the shop then values the single unit instead of calling it
+// useless (tester clip, Dec 5, 2026).
+export function unitPlan(state, facilityId, partId) {
+  const first = applyPart(state, facilityId, partId);
+  if (!first) return null;
+  const cost = partCost(byId[partId], countsOf(state, facilityId)[partId] || 0) - first.refund;
+  return { state: first.state, cost, extras: [], notes: first.note ? [first.note] : [], frameId: null };
+}
+
+// How many more of a room power or cooling part its own pool still lacks:
+// each coolant cools only its own machines, power is shared inside a room.
+// 0 for any other part, or when the pool is covered.
+export function roomSupplyShortfall(counts, part) {
+  if (!isRoomSupply(part)) return 0;
+  const g = stock(counts || {}, "servers").groups[part.group];
+  if (!g) return 0;
+  const gap = part.kind === "cool" ? (g.by[part.coolant || "air"]?.watts || 0) - (g.by[part.coolant || "air"]?.cool || 0) : g.watts - g.power;
+  const unit = part.kind === "cool" ? (part.cool || 1) : (part.power || 1);
+  return gap > 0 ? Math.ceil(gap / unit) : 0;
+}
+
+// The cheapest cooling part you can buy now for one room pool (null when none
+// is open or every one is at its cap).
+export function coolPick(state, group, coolant) {
+  return cheapest("servers", "cool", countsOf(state, "servers"), openParts(state), group, coolant);
+}
+
+// A part of the same pool that is the better buy but not researched yet: it
+// opens in a year the company has reached, still needs its TECH project, and
+// its first unit costs less than the cheapest part you can buy now (`pick`,
+// null when nothing can be bought). Room cooling only: the chilled-water loop
+// gets dearer with every loop owned (x1.35 each), while the Glacier Works
+// CHx650 starts at $50B and is worth five. `researched` is the part's TECH
+// project check (`canResearch(part)`), done by the caller because research.js
+// imports this file.
+export function lockedBetterCool(state, short, pick, canResearch = () => true) {
+  if (short?.kind !== "cool") return null;
+  const counts = countsOf(state, "servers");
+  const done = state?.techDone || [];
+  const year = playerYear(state);
+  const price = pick ? pick.cost : Infinity;
+  let best = null;
+  for (const part of PARTS) {
+    if (part.soon || part.kind !== "cool" || !part.fits.includes("servers") || !part.research) continue;
+    if (part.group !== short.group || (part.coolant || "air") !== (short.coolant || "air")) continue;
+    if (done.includes(part.research) || year < (part.year || 0) || partRetired(state, part)) continue;
+    if (!canResearch(part)) continue;
+    if (counts[part.id] >= partMax(part, "servers", counts)) continue;
+    const cost = partCost(part, counts[part.id] || 0);
+    if (cost < price && (!best || cost < best.cost)) best = { part, cost };
+  }
+  return best;
+}
+
 function withSupport(state, facilityId, partId, open = openParts(state)) {
   // A card for a full mine is judged with the cheapest frame it needs.
   let frame = null;

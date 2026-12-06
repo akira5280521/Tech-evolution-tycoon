@@ -3,7 +3,7 @@
 // is judged with the cheapest power, cooling, memory and disk it needs to run,
 // the same way the best-next-part suggestion judges it.
 
-import { PARTS, SHARE_CAP, benchStock, facilityReport, fitPart, memSize, partMax, partPlantOpen, supportPlan } from "./facilities.js";
+import { PARTS, SHARE_CAP, benchStock, facilityReport, fitPart, memSize, partMax, partPlantOpen, plantShort, roomSupplyShortfall, supportPlan, unitPlan } from "./facilities.js";
 import { awayBankHours, serverOutput } from "./research.js";
 
 // The page asks for every row's value on every tick; the answer only moves
@@ -36,8 +36,15 @@ function computePartValue(state, facilityId, partId, businessPerSecond) {
   if (facilityId !== "servers" && facilityReport(state, businessPerSecond).share >= SHARE_CAP - 1e-12) {
     return { added: 0, why: `The plants are at the ${Math.round(SHARE_CAP * 100)}% cap.` };
   }
-  const plan = supportPlan(state, facilityId, partId);
+  // supportPlan buys the part plus whatever else the plant needs, in at most
+  // 16 extra buys. A room still dozens of loops short has no such plan, but
+  // one more unit can still help: value that unit on its own instead of
+  // saying there is nothing left to buy (tester clip, Dec 5, 2026).
+  let plan = supportPlan(state, facilityId, partId);
+  const alone = !plan;
+  if (alone) plan = unitPlan(state, facilityId, partId);
   if (!plan) return { added: 0, why: "There are no more parts to power or cool it." };
+  const more = alone ? roomSupplyShortfall(plan.state?.facilities?.[facilityId] || {}, part) : 0;
   if (facilityId === "servers" || facilityId === "bench") {
     const added = serverOutput(plan.state).perSecond - serverOutput(state).perSecond;
     const awayHours = awayBankHours(plan.state) - awayBankHours(state);
@@ -47,7 +54,9 @@ function computePartValue(state, facilityId, partId, businessPerSecond) {
       awayHours: Math.max(0, awayHours),
       cost: plan.cost,
       extras: plan.extras,
-      why: added > 0 || awayHours > 0 ? null : facilityId === "bench" ? benchNotNeeded(part, state) : notNeeded(part, facilityId),
+      alone,
+      more,
+      why: added > 0 || awayHours > 0 ? null : alone ? aloneWhy(part, state, facilityId) : facilityId === "bench" ? benchNotNeeded(part, state) : notNeeded(part, facilityId),
     };
   }
   const before = facilityReport(state, businessPerSecond);
@@ -62,7 +71,9 @@ function computePartValue(state, facilityId, partId, businessPerSecond) {
     extras: plan.extras,
     notes: plan.notes || [],
     payback: added > 0 ? plan.cost / added : null,
-    why: added > 0 ? null : capped ? `The plants are at the ${Math.round(SHARE_CAP * 100)}% cap.` : notNeeded(part, facilityId),
+    alone,
+    more,
+    why: added > 0 ? null : capped ? `The plants are at the ${Math.round(SHARE_CAP * 100)}% cap.` : alone ? aloneWhy(part, state, facilityId) : notNeeded(part, facilityId),
   };
 }
 
@@ -107,6 +118,15 @@ export function benchNotNeeded(part, state) {
   if (part.kind === "case") return cur ? `Adds nothing over the ${cur.name}: the same airflow and the same fit.` : "Adds nothing: the board doesn't fit it.";
   if (cur) return `Adds nothing over the ${cur.name} already on the bench.`;
   return `Adds nothing to this PC: the ${b.board.name} can't use it.`;
+}
+
+// Why one unit bought on its own adds nothing yet, when the whole plan of
+// extras is too long to buy in one go: another need comes first.
+const KIND_WORD = { power: "power", cool: "cooling", disk: "storage", link: "network", ram: "memory" };
+function aloneWhy(part, state, facilityId) {
+  const first = facilityId === "servers" ? plantShort(state, facilityId) : null;
+  if (first && first.kind !== part.kind) return `One more adds nothing yet: the room is short of ${KIND_WORD[first.kind] || first.kind} first.`;
+  return "One more adds nothing on its own yet: the parts it needs come first.";
 }
 
 function notNeeded(part, facilityId) {

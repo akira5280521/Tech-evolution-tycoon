@@ -6,7 +6,7 @@
 // (ingame_status_A_clean_v2).
 import { roomStatus } from "@/lib/roomStatus";
 
-const TONES = { blue: "#5698ec", green: "#56ce74", orange: "#ec9a4e", yellow: "#ecc84e", red: "#e24a4a" };
+const TONES = { blue: "#5698ec", green: "#56ce74", orange: "#ec9a4e", yellow: "#ecc84e", red: "#e24a4a", ice: "#7fd8f0" };
 
 // 10x10 pixel icons, drawn after the mockup's (a chip, a disk platter, a
 // flame, a lightning bolt, a memory stick, a network plug).
@@ -42,6 +42,17 @@ function StatIcon({ kind, color }) {
           <rect x="2" y="4" width="6" height="4" {...p} />
           <rect x="3" y="8" width="4" height="2" {...p} />
           <rect x="4" y="5" width="2" height="3" fill="#f0c45a" />
+        </>
+      )}
+      {kind === "cool" && (
+        // A snowflake: the room's cooling, measured against its heat.
+        <>
+          <rect x="4" y="0" width="2" height="10" {...p} />
+          <rect x="0" y="4" width="10" height="2" {...p} />
+          <rect x="1" y="1" width="2" height="2" {...p} />
+          <rect x="7" y="1" width="2" height="2" {...p} />
+          <rect x="1" y="7" width="2" height="2" {...p} />
+          <rect x="7" y="7" width="2" height="2" {...p} />
         </>
       )}
       {kind === "bolt" && (
@@ -95,6 +106,11 @@ export function StatusBar({ b, onFix }) {
           </div>
         )}
       </div>
+      {b.hint && (
+        <p data-status-hint className="-mt-2 mb-2 font-status text-sm leading-5 text-[#ffb4b4]">
+          {b.hint}
+        </p>
+      )}
       {b.alert && b.fix && onFix ? (
         // The alert names a part: tapping it opens that part in the shop below.
         <button
@@ -133,7 +149,7 @@ export default function RoomStatus({ facilityId, state, summary, locked = false,
       )}
       <div className="mt-2">
         {status.bars.map((b) => (
-          <StatusBar key={b.id} b={locked ? { ...b, alert: null, bad: false } : b} onFix={onFix} />
+          <StatusBar key={b.id} b={locked ? { ...b, alert: null, hint: null, bad: false } : b} onFix={onFix} />
         ))}
       </div>
     </section>

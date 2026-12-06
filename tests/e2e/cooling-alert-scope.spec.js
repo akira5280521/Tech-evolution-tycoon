@@ -21,7 +21,7 @@ const late = (without = []) => ({
 
 test("the HEAT bar shows the short pool, the same numbers as the alert, and the alert opens the TECH row", async ({ page }) => {
   const seen = await open(page, "/facilities/servers", late(["cool-cdu"]));
-  const heat = page.locator("[data-room-status='servers'] [data-status-bar='heat']");
+  const heat = page.locator("[data-room-status='servers'] [data-status-bar='cooling']");
   await expect(heat).toHaveAttribute("data-bad", "");
   const alert = heat.locator("[data-status-alert]");
   await expect(alert).toContainText("research Coolant distribution unit in TECH for the Glacier Works CHx650 coolant unit");
@@ -29,7 +29,7 @@ test("the HEAT bar shows the short pool, the same numbers as the alert, and the 
   const text = (await alert.innerText()).replace(/\s+/g, " ");
   const pair = text.match(/\((.+?) for (.+?) of heat\)/);
   expect(pair).not.toBeNull();
-  await expect(heat.locator("[data-status-value]")).toHaveText(`${pair[1]} / ${pair[2]}`);
+  await expect(heat.locator("[data-status-value]")).toHaveText(`${pair[1]} / ${pair[2]} chilled-water`);
   await alert.click();
   await expect(page).toHaveURL(/\/research#tech-cool-cdu$/);
   await expect(page.locator("[data-research-item='cool-cdu']")).toBeVisible();
@@ -48,7 +48,7 @@ test("a loop that still helps never says there is nothing left to buy; the card 
 
 test("once the CHx650 is researched the alert names it and a tap opens its shop row", async ({ page }) => {
   const seen = await open(page, "/facilities/servers", late());
-  const alert = page.locator("[data-room-status='servers'] [data-status-bar='heat'] [data-status-alert]");
+  const alert = page.locator("[data-room-status='servers'] [data-status-bar='cooling'] [data-status-alert]");
   await expect(alert).toContainText("add a Glacier Works CHx650 coolant unit");
   await expect(alert).toContainText("TAP TO OPEN IT");
   await alert.click();

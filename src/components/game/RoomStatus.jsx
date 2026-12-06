@@ -105,7 +105,7 @@ export function StatusBar({ b, onFix }) {
           className="mb-2 block min-h-12 w-full border-2 border-[#e24a4a] bg-[#46161e] px-2 py-1 text-left font-status text-sm leading-5 text-[#ffb4b4]"
         >
           ! {b.alert}
-          <span className="block font-bold text-[#fff0f0]">TAP TO OPEN IT &gt;</span>
+          <span className="block font-bold text-[#fff0f0]">{b.fix.techId ? "TAP TO OPEN TECH" : "TAP TO OPEN IT"} &gt;</span>
         </button>
       ) : b.alert && (
         <p data-status-alert role="status" className="mb-2 border-2 border-[#e24a4a] bg-[#46161e] px-2 py-1 font-status text-sm leading-5 text-[#ffb4b4]">

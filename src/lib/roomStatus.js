@@ -6,7 +6,8 @@
 // (which is also the heat the room must remove), compute in FLOPS. The
 // limits keep the game's own rules: a room with half the generators it needs
 // can supply half its machines' real draw.
-import { mineRamNeed, PARTS, benchMemoryFix, diskToAdd, TIERS, partMax, benchJob, benchStock, liveCounts, memSize, plantShort, plantStock, readFacilities, stageJobs } from "./facilities.js";
+import { mineRamNeed, PARTS, benchMemoryFix, coolPick, diskToAdd, lockedBetterCool, TIERS, partMax, benchJob, benchStock, liveCounts, memSize, plantShort, plantStock, readFacilities, stageJobs } from "./facilities.js";
+import { researchItem, researchLock, techJobs, techQueue } from "./research.js";
 import { MACHINE_SPECS, fmtBytes, fmtFlops, fmtKw } from "./machineSpecs.js";
 
 const EPS = 1e-6;
@@ -109,15 +110,15 @@ function serverStatus(state, counts) {
   // cooling in the racks can't cool a chilled-water machine. The bar used to
   // add every coolant's capacity together (Dec 2022 tester save: 15.3 MW of
   // cooling for 6.12 MW of heat) while the alert looked at chilled water
-  // alone. Now, while any room or coolant is short, the fill counts only the
-  // supply or cooling that reaches machines, so it ends left of the marker
-  // and agrees with the alert; with nothing short it shows the full capacity.
+  // alone. Now, while a room is short of power its fill counts only the
+  // supply that reaches machines, and while a coolant is short the HEAT bar
+  // is that coolant's pool (see below), so each ends left of its marker and
+  // agrees with its alert; with nothing short it shows the full capacity.
   let draw = 0;
   let supplyAll = 0;
   let supplyUsable = 0;
   let heat = 0;
   let coolAll = 0;
-  let coolUsable = 0;
   let powerShort = null;
   let coolShort = null;
   for (const [id, g] of Object.entries(s.groups)) {
@@ -134,12 +135,10 @@ function serverStatus(state, counts) {
       const cooled = kw * (c.cool / c.watts);
       heat += kw;
       coolAll += cooled;
-      coolUsable += Math.min(cooled, kw);
       if (c.cool + EPS < c.watts && !coolShort) coolShort = { group: id, coolant, made: cooled, need: kw };
     }
   }
   const supply = powerShort ? supplyUsable : supplyAll;
-  const cooling = coolShort ? coolUsable : coolAll;
   const bars = [];
   // Compute: running FLOPS against what the installed machines could run.
   const compute = belowInstalled(bar("compute", "COMPUTE", "cpu", running, flops, `${fmtFlops(running)} / ${fmtFlops(flops)}`, { tone: "blue" }));
@@ -152,14 +151,38 @@ function serverStatus(state, counts) {
     short(storage, disk ? alertText("Storage", disk.name, "") : "Storage short: no disk to add yet; research a bigger one in R&D", disk, "servers");
   }
   bars.push(storage);
-  // Heat: cooling is what's made, the machines' heat is what's needed.
-  const heatBar = bar("heat", "HEAT", "heat", cooling, heat, `${fmtKw(cooling)} / ${fmtKw(heat)}`, { tone: "orange" });
+  // Heat: cooling is what's made, the machines' heat is what's needed. While a
+  // coolant is short the bar is that pool (the same made and needed the alert
+  // prints), not the room total: each coolant cools only its own machines, and
+  // the total (8.96 / 10.9 MW on the Dec 2022 tester save) beside an alert
+  // reading 4 / 6.33 MW looked like two different answers. With nothing short
+  // it is every coolant together.
+  const heatMade = coolShort ? coolShort.made : coolAll;
+  const heatNeed = coolShort ? coolShort.need : heat;
+  const heatBar = bar("heat", "HEAT", "heat", heatMade, heatNeed, `${fmtKw(heatMade)} / ${fmtKw(heatNeed)}`, { tone: "orange" });
   if (coolShort) {
     const what = `${COOLANT[coolShort.coolant] || coolShort.coolant} cooling`;
     const name = partName(shortPart, "cool");
-    // Name the real shortfall: which coolant, which room, and by how much.
-    const capped = name ? null : cappedOut(counts, "cool", coolShort.group, coolShort.coolant);
-    short(heatBar, `${what[0].toUpperCase()}${what.slice(1)} short in the ${GROUP[coolShort.group]} (${fmtKw(coolShort.made)} for ${fmtKw(coolShort.need)} of heat): ${addText(name, `more ${what}`, capped)}`, partOf(shortPart, "cool"), "servers");
+    const lead = `${what[0].toUpperCase()}${what.slice(1)} short in the ${GROUP[coolShort.group]} (${fmtKw(coolShort.made)} for ${fmtKw(coolShort.need)} of heat): `;
+    // A bigger part that isn't researched yet can be the better buy: the
+    // chilled-water loop costs 1.35x more with every loop, the coolant unit
+    // starts at $50B and is worth five. Point at its TECH row.
+    const pick = coolPick(state, coolShort.group, coolShort.coolant);
+    const locked = lockedBetterCool(state, { kind: "cool", group: coolShort.group, coolant: coolShort.coolant }, pick, (part) => {
+      const entry = researchItem(part.research);
+      return !!entry && !entry.soon && researchLock(state, entry) === null;
+    });
+    if (locked) {
+      const entry = researchItem(locked.part.research);
+      const running = techJobs(state).some((j) => j.id === entry.id) || techQueue(state).includes(entry.id);
+      const loops = `${locked.part.cool} ${pick?.part.name.toLowerCase() || `${COOLANT[coolShort.coolant]} loop`}s`;
+      short(heatBar, `${lead}${running ? `${entry.name} is on its way in TECH` : `research ${entry.name} in TECH`} for the ${locked.part.name}, which cools as much as ${loops}`, null, null);
+      heatBar.fix = { facilityId: "servers", partId: locked.part.id, kind: "cool", techId: entry.id };
+    } else {
+      // Name the real shortfall: which coolant, which room, and by how much.
+      const capped = name ? null : cappedOut(counts, "cool", coolShort.group, coolShort.coolant);
+      short(heatBar, `${lead}${addText(name, `more ${what}`, capped)}`, partOf(shortPart, "cool"), "servers");
+    }
   }
   bars.push(heatBar);
   const power = bar("power", "POWER", "bolt", supply, draw, `${fmtKw(supply)} / ${fmtKw(draw)}`, { tone: "yellow" });

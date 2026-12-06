@@ -385,6 +385,15 @@ img[src*="/icons/"] {
   image-rendering: crisp-edges;
 }
 
+/* HQ lobby: the floor you tapped lights up while the lobby grows. */
+[data-hq-floors][data-picked="boost"] > [data-hq-floor="boost"],
+[data-hq-floors][data-picked="rd"] > [data-hq-floor="rd"],
+[data-hq-floors][data-picked="plants"] > [data-hq-floor="plants"],
+[data-hq-floors][data-picked="game"] > [data-hq-floor="game"],
+[data-hq-floors][data-picked="progress"] > [data-hq-floor="progress"] {
+  border-color: var(--game-accent);
+}
+
 /* An opaque strip behind the status bar, so page text never scrolls under
    the clock and battery icons (most visible in the landscape list column,
    which has no sticky header of its own). */

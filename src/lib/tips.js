@@ -227,7 +227,7 @@ export const TIPS = [
     id: "page-hq",
     page: "rigs",
     title: "HQ",
-    text: "Your company, floor by floor. Each card is a department; tap a room to go there. A red dot means something is ready; a room with a padlock isn't open yet and says what opens it. The HQ link at the top of every menu brings you back.",
+    text: "Your company, floor by floor. The lobby changes with your era; tap it, or a floor, and it grows. Each card is a department with Archives in the basement (B1); tap a room to go there. A red dot means something is ready; a padlock says what opens a room. The HQ link at the top brings you back.",
   },
   {
     id: "page-prestige",

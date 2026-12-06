@@ -110,14 +110,14 @@ export const TUTORIAL_STEPS = [
   {
     id: "hq",
     title: "HEADQUARTERS",
-    text: `Tap ${HUB_LABEL} (beside BUY AMOUNT, or in the bar below). ${HUB_LABEL} is your company building: one card per department, floor by floor.`,
+    text: `Tap ${HUB_LABEL} (beside BUY AMOUNT, or in the bar below). ${HUB_LABEL} is your company building: a lobby picture on top, then one card per department, floor by floor, with the Archives in the basement (B1).`,
     target: "[data-open-facilities]",
     done: (s) => !!(s.tutorial?.opened || []).includes("hq"),
   },
   {
     id: "hq-go",
     title: "GO",
-    text: "Each card is a floor. The HARDWARE floor holds your plants. Tap GO on RESEARCH SERVERS.",
+    text: "Each card is a floor, and the lobby grows as you head in. The HARDWARE floor holds your plants. Tap GO on RESEARCH SERVERS.",
     target: "[data-action='go-servers']",
     done: (s) => !!(s.tutorial?.opened || []).includes("servers"),
   },

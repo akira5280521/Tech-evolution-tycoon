@@ -19,12 +19,12 @@ test("every research machine has a real spec with power, compute and memory", ()
   for (const part of PARTS.filter((p) => p.kind === "server" && p.group === "rack")) assert.equal(MACHINE_SPECS[part.id].kw, part.watts / 1000, part.id);
 });
 
-test("server room: compute, memory, storage, power, cooling and heat; a network bar only with racks", () => {
+test("server room: compute, storage, heat and power; a network bar only with racks", () => {
   const s = roomStatus({ facilities: { servers: { cray1: 1, mgset: 2, freon: 2, pack3330: 1 } } }, "servers");
-  assert.deepEqual(ids(s), ["compute", "memory", "storage", "power", "cooling", "heat"]);
+  assert.deepEqual(ids(s), ["compute", "storage", "heat", "power"]);
   assert.equal(s.online, 1);
   assert.equal(byId(s, "power").need, 115);
-  assert.equal(byId(s, "cooling").need, 115, "the heat to remove is the real draw");
+  assert.equal(byId(s, "heat").need, 115, "the heat to remove is the real draw");
   assert.ok(s.bars.every((b) => !b.bad && !b.alert));
   assert.equal(byId(s, "compute").text, "160 MFLOPS / 160 MFLOPS");
   const racks = roomStatus({ facilities: { servers: { rack1: 2, psu400: 2, labfan: 3, hdd1t: 1 } } }, "servers");
@@ -35,7 +35,7 @@ test("server room: compute, memory, storage, power, cooling and heat; a network 
 
 test("server room short of cooling and power: those bars go red with an alert", () => {
   const s = roomStatus({ facilities: { servers: { cray1: 2, mgset: 3, roomac: 0, freon: 1 } } }, "servers");
-  const heat = byId(s, "cooling");
+  const heat = byId(s, "heat");
   const power = byId(s, "power");
   assert.equal(heat.bad, true);
   assert.match(heat.alert, /^Freon cooling short in the machine room \(57\.5 kW for 230 kW of heat\): add /);
@@ -107,7 +107,7 @@ test("a short coolant shows on the bar, not hidden by spare cooling of another k
   // 13 Chippewa EX need 65 units of chilled water; 60 loops give 60.
   // The air-cooled rack has far more cooling than it needs.
   const s = roomStatus({ facilities: { servers: { crayex: 13, chiller: 60, generator: 60, r710: 2, dlc: 10, smartups: 4 } } }, "servers");
-  const heat = byId(s, "cooling");
+  const heat = byId(s, "heat");
   assert.equal(heat.bad, true);
   assert.ok(heat.made < heat.need, `cooling that reaches machines ${heat.made} < heat ${heat.need}`);
   assert.ok(heat.fill < heat.mark, "the fill ends left of the marker, matching the alert");
@@ -117,7 +117,7 @@ test("a short coolant shows on the bar, not hidden by spare cooling of another k
   assert.doesNotMatch(heat.alert, /most you can own/);
   // With every coolant covered the bar shows full capacity, spare included.
   const ok = roomStatus({ facilities: { servers: { crayex: 10, chiller: 60, generator: 60, r710: 2, dlc: 10, smartups: 4 } } }, "servers");
-  const okHeat = byId(ok, "cooling");
+  const okHeat = byId(ok, "heat");
   assert.equal(okHeat.bad, false);
   assert.ok(okHeat.made > okHeat.need && okHeat.fill > okHeat.mark);
 });
@@ -127,7 +127,7 @@ test("a short coolant shows on the bar, not hidden by spare cooling of another k
 test("status bars: fill is what's made, marker is what's needed and moves with it", () => {
   const few = roomStatus({ facilities: { servers: { cray1: 1, mgset: 6, freon: 6, pack3330: 1 } } }, "servers");
   const more = roomStatus({ facilities: { servers: { cray1: 2, mgset: 6, freon: 6, pack3330: 1 } } }, "servers");
-  for (const id of ["cooling", "power"]) {
+  for (const id of ["heat", "power"]) {
     const a = byId(few, id);
     const b = byId(more, id);
     assert.equal(a.made, b.made, `${id}: same supply`);

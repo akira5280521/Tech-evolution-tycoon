@@ -79,12 +79,12 @@ test("saves keep more than the old 60 loops or sets when loaded", () => {
 
 test("a room with 24 Chippewa EX is cooled by loops past 60, or by 24 coolant units", () => {
   const loops = roomStatus({ facilities: { servers: { crayex: 24, chiller: 120, generator: 60 } } }, "servers");
-  assert.equal(byId(loops, "cooling").bad, false);
+  assert.equal(byId(loops, "heat").bad, false);
   const cdus = roomStatus({ facilities: { servers: { crayex: 24, cdu: 24, generator: 60 } } }, "servers");
-  assert.equal(byId(cdus, "cooling").bad, false);
+  assert.equal(byId(cdus, "heat").bad, false);
   const short = roomStatus({ facilities: { servers: { crayex: 24, chiller: 60, generator: 60 } } }, "servers");
-  assert.equal(byId(short, "cooling").bad, true);
-  assert.doesNotMatch(byId(short, "cooling").alert, /most you can own/, "more can still be bought");
+  assert.equal(byId(short, "heat").bad, true);
+  assert.doesNotMatch(byId(short, "heat").alert, /most you can own/, "more can still be bought");
 });
 
 test("room power cap: floor of 60, then enough of any one part to carry every machine in the room", () => {

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Lock } from "lucide-react";
-import MuseumIcon from "./MuseumIcon";
 import { Link, Navigate, useLocation, useNavigate } from "@tanstack/react-router";
 import { REFINED, money } from "@/lib/gameConfig";
 import { businessIncomePerSecond, incomePerSecond } from "@/lib/empire";
@@ -51,7 +50,6 @@ import FacilityRoom from "./FacilityRoom";
 import RackSheet from "./RackSheet";
 import { setRoomCovered } from "@/lib/roomClock";
 import RoomStatus, { MachineSpecBars } from "./RoomStatus";
-import { supplyReadout } from "@/lib/roomStatus";
 import StageBar from "./StageBar";
 import { machineSpec, specBars } from "@/lib/machineSpecs";
 
@@ -62,31 +60,6 @@ function percent(share) {
 }
 
 function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, business }) {
-  // Machine-room hardware from a year the company hasn't reached stays a
-  // mystery: the museum's dark silhouette, no name or specs, just the year
-  // (tester, Dec 6, 2026).
-  if (facilityId === "servers" && open && !part.soon && !part.starter && !owned && playerYear(state) < (part.year || 0)) {
-    return (
-      <div data-part={part.id} data-part-future className="border-2 border-[var(--game-border)] bg-[var(--game-bg)] p-2" aria-label={`Unknown part from ${part.year}`}>
-        <div className="flex items-start gap-2">
-          <div className="relative h-14 w-14 shrink-0 overflow-hidden border-2 border-[var(--game-border-strong)] bg-[var(--game-card)]">
-            {part.icon && <MuseumIcon src={part.icon} shade="museum-sil" className="pixel-art h-full w-full scale-[1.4] object-contain" />}
-            <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center font-pixel text-base text-[var(--game-muted)]">?</span>
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="font-pixel text-[0.55rem] leading-4 text-[var(--game-muted)]">{part.year}: ???</p>
-            <p data-part-lock className="font-term text-base leading-5 text-[var(--game-muted)]">Requires {part.year}.</p>
-          </div>
-        </div>
-        <div className="mt-2">
-          <GoldButton dataAttr={`buy-${part.id}`} disabled onClick={() => {}}>
-            <span className="font-pixel text-[0.55rem]">Requires {part.year}</span>
-          </GoldButton>
-        </div>
-      </div>
-    );
-  }
-  const output = facilityId === "servers" ? supplyReadout(state, part) : null;
   const cost = partCost(part, owned);
   // Memory goes in the board's slots: the board can refuse a stick (full, or
   // the wrong DDR generation), or a stick can replace others.
@@ -123,7 +96,6 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
         <div className={`min-w-0 flex-1 ${dim ? "opacity-60" : ""}`}>
           <p className="break-words font-pixel text-[0.55rem] leading-4 text-[var(--game-fg)] [overflow-wrap:anywhere]">{part.name}</p>
           <p className="break-words font-term text-base leading-5 text-[var(--game-muted)]">{part.spec}</p>
-          {output && <p data-part-output className="break-words font-term text-base leading-5 text-[var(--game-fg)]">{output}</p>}
           {facilityId === "bench" && part.kind === "cpu" && boardNote && (
             <p data-fits-board className="break-words font-term text-base leading-5 text-[var(--game-muted)]">{boardNote}.</p>
           )}
@@ -270,14 +242,6 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
   if (research && open) {
     const kinds = SERVER_TABS.find((t) => t.id === serverTab)?.kinds || [];
     parts = parts.filter((part) => kinds.includes(part.kind));
-  }
-  // The machine room lists every tab strictly by year, oldest first; parts of
-  // one year keep their order (tester, Dec 6, 2026).
-  if (facility.id === "servers") {
-    parts = parts
-      .map((part, i) => ({ part, i }))
-      .sort((a, b) => (a.part.year || 0) - (b.part.year || 0) || a.i - b.i)
-      .map(({ part }) => part);
   }
   const limited = research && open && /^(Power|Cooling) limited$/.test(row.limit || "");
   const showRoomTab = () => {

@@ -3,7 +3,7 @@
 // is judged with the cheapest power, cooling, memory and disk it needs to run,
 // the same way the best-next-part suggestion judges it.
 
-import { PARTS, SHARE_CAP, benchStock, facilityReport, fitPart, memSize, partMax, partPlantOpen, plantShort, roomSupplyShortfall, serverStock, supportPlan, unitPlan } from "./facilities.js";
+import { PARTS, SHARE_CAP, benchStock, facilityReport, fitPart, memSize, partMax, partPlantOpen, plantShort, roomSupplyShortfall, supportPlan, unitPlan } from "./facilities.js";
 import { awayBankHours, serverOutput } from "./research.js";
 
 // The page asks for every row's value on every tick; the answer only moves
@@ -35,32 +35,6 @@ function computePartValue(state, facilityId, partId, businessPerSecond) {
   if (fit.reason) return { added: 0, why: fit.reason };
   if (facilityId !== "servers" && facilityReport(state, businessPerSecond).share >= SHARE_CAP - 1e-12) {
     return { added: 0, why: `The plants are at the ${Math.round(SHARE_CAP * 100)}% cap.` };
-  }
-  // A machine room already short of something: judge each card on its own.
-  // A part that fills one of the shortages shows what one more adds; any
-  // other part says what has to come first. Before, every card carried the
-  // whole room's fix (tester, Dec 6, 2026: a $13.5K part showed a $118M bundle).
-  if (facilityId === "servers") {
-    const shorts = roomShortages(state);
-    if (shorts.length) {
-      const fixes = shorts.some((sh) => fillsShortage(part, sh));
-      if (!fixes) return { kind: "rd", added: 0, awayHours: 0, why: `Adds nothing yet: the room is short of ${shortList(shorts)} first.` };
-      const one = unitPlan(state, facilityId, partId);
-      if (!one) return { added: 0, why: "There are no more parts to power or cool it." };
-      const added = serverOutput(one.state).perSecond - serverOutput(state).perSecond;
-      const awayHours = awayBankHours(one.state) - awayBankHours(state);
-      const others = shorts.filter((sh) => !fillsShortage(part, sh));
-      return {
-        kind: "rd",
-        added: Math.max(0, added),
-        awayHours: Math.max(0, awayHours),
-        cost: one.cost,
-        extras: [],
-        alone: true,
-        more: roomSupplyShortfall(one.state?.facilities?.servers || {}, part),
-        why: added > 0 || awayHours > 0 ? null : others.length ? `One more adds nothing yet: the room is short of ${shortList(others)} first.` : "One more adds nothing on its own yet.",
-      };
-    }
   }
   // supportPlan buys the part plus whatever else the plant needs, in at most
   // 16 extra buys. A room still dozens of loops short has no such plan, but
@@ -168,31 +142,4 @@ function notNeeded(part, facilityId) {
   }
   if (part.kind === "link") return "Adds nothing now: the network already carries all the servers' work.";
   return "Adds nothing right now.";
-}
-
-// Every shortage in the machine room, not just the first: power per room,
-// cooling per coolant, then network and storage.
-const COOLANT_NAME = { air: "air", freon: "Freon", fluorinert: "Fluorinert", water: "chilled-water" };
-function roomShortages(state) {
-  const stocked = serverStock(state?.facilities?.servers || {});
-  const out = [];
-  for (const [group, g] of Object.entries(stocked.groups)) {
-    if (g.watts <= 0) continue;
-    if (g.power < g.watts) out.push({ kind: "power", group });
-    for (const [coolant, c] of Object.entries(g.by)) if (c.watts > 0 && c.cool < c.watts) out.push({ kind: "cool", group, coolant });
-  }
-  if (stocked.netFactor < 0.999) out.push({ kind: "link", group: null });
-  if (stocked.need > 0 && stocked.storage < stocked.need) out.push({ kind: "disk", group: null });
-  return out;
-}
-
-function fillsShortage(part, sh) {
-  if (part.kind !== sh.kind) return false;
-  if (sh.group && part.group !== sh.group) return false;
-  return sh.kind !== "cool" || (part.coolant || "air") === sh.coolant;
-}
-
-function shortList(shorts) {
-  const words = [...new Set(shorts.map((sh) => (sh.kind === "cool" ? `${COOLANT_NAME[sh.coolant] || sh.coolant} cooling` : KIND_WORD[sh.kind] || sh.kind)))];
-  return words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words.at(-1)}` : words[0];
 }

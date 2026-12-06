@@ -69,11 +69,14 @@ export default function HqLobby({ lobby }) {
         onClick={lobby.toggle}
         aria-expanded={lobby.open}
         aria-label={`Company lobby, ${era} style. Tap to look up at the ceiling and the sign.`}
-        className="block w-full border-2 border-[var(--game-border-strong)] bg-[#0d0b1e] p-0 shadow-[4px_4px_0_0_#000]"
+        className="mx-auto block w-[364px] max-w-full border-2 border-[var(--game-border-strong)] bg-[#0d0b1e] p-0 shadow-[4px_4px_0_0_#000]"
       >
-        {/* A box as wide as the art, as tall as the window: percent padding is
-            rows / 360 of the width, so the pixels stay square and the art stays
-            pinned to the floor while the ceiling slides in. */}
+        {/* The frame is 360 px of picture + the border, so the art draws at 1x
+            on a phone (whole device pixels at 2x and 3x) and never at the
+            1.07x of a full-width strip. The window box is as wide as the art
+            and as tall as the rows showing: percent padding is rows / 360 of
+            the width, so the pixels stay square and the art stays pinned to
+            the floor while the ceiling slides in. */}
         <span
           data-lobby-window
           data-lobby-rows={rows}

@@ -29,6 +29,8 @@ for (const [era, decade] of [["timber", "1930s"], ["radios", "1930s"], ["relay",
     await expect(art).toBeVisible();
     expect(await art.evaluate((img) => img.complete && [img.naturalWidth, img.naturalHeight])).toEqual([360, 240]);
     expect(await ratio(page)).toBeCloseTo(200 / 360, 2);
+    // 1x: 360 CSS px wide on a 412 px phone, so the pixels stay on the grid
+    expect(await art.evaluate((img) => img.getBoundingClientRect().width)).toBe(360);
     await expect(lobby).not.toHaveAttribute("data-lobby-open", "");
     expectClean(seen);
   });

@@ -5433,5 +5433,2082 @@
     "commissionUntil": 0
    }
   ]
+ },
+ "v0.0.35-early": {
+  "version": 20,
+  "cash": 1.6,
+  "lifetime": 1.6,
+  "investors": 0,
+  "investorPeak": 0,
+  "autoUpgrades": false,
+  "briefingDay": "2026-12-05",
+  "streak": 1,
+  "careerEarnings": 1.6,
+  "singularities": 0,
+  "tokens": 0,
+  "grants": [],
+  "data": 0,
+  "specialties": [],
+  "upgrades": {},
+  "challengesDone": [],
+  "projectsDone": [],
+  "shop": {
+   "freeManager": false,
+   "cashBuys": 0,
+   "samples": 0,
+   "crateDay": null
+  },
+  "boostUntil": 0,
+  "lab": {
+   "overclockUntil": 0,
+   "coolUntil": 0,
+   "patentDay": null,
+   "patents": 0,
+   "crew": false,
+   "fabDay": null,
+   "fabs": 0,
+   "cleanUntil": 0,
+   "queueSlots": 0,
+   "awayShifts": 0,
+   "fieldEngineers": false,
+   "stagesSeen": []
+  },
+  "dilemmaDeferUntil": 0,
+  "nextDilemmaAt": 1796530953206,
+  "lastDilemma": null,
+  "nextWindfallAt": 1796530918456,
+  "prestiged": false,
+  "badgesEarned": [],
+  "museum": [],
+  "rigs": [],
+  "eventsDone": [
+   "moore",
+   "moth"
+  ],
+  "contractsDone": [
+   "census",
+   "codebreak",
+   "ballistics"
+  ],
+  "contract": null,
+  "contractDeferUntil": 0,
+  "storyEvent": null,
+  "storyDeferUntil": 0,
+  "bubble": null,
+  "nextBubbleAt": 0,
+  "supply": {
+   "wood": 4,
+   "paper": 0,
+   "sand": 0,
+   "copper": 0,
+   "glass": 0,
+   "filament": 0,
+   "germanium": 0,
+   "silicon": 0,
+   "wafers": 0,
+   "polysilicon": 0,
+   "ofcopper": 0,
+   "hpge": 0
+  },
+  "storage": {},
+  "materialsMade": {
+   "wood": 4
+  },
+  "materialsSold": 0,
+  "erasOpened": [],
+  "eraBuild": null,
+  "stages": [],
+  "roomsBuilt": [],
+  "shortage": null,
+  "recall": null,
+  "erasPaid": [],
+  "foreman": false,
+  "sawPit": true,
+  "goalsDone": [],
+  "boughtX10": false,
+  "hubSeen": false,
+  "starterGranted": true,
+  "readySeen": {
+   "seeded": true,
+   "boost": [],
+   "research": [],
+   "tech": [],
+   "hq": []
+  },
+  "benchOc": true,
+  "restartSeen": true,
+  "tutorial": {
+   "seen": [],
+   "done": false,
+   "skipped": false,
+   "replay": false,
+   "tips": [],
+   "tipsOff": false,
+   "tipsShown": [],
+   "opened": [],
+   "toursSeen": [],
+   "toursSkipped": [],
+   "toursDone": [],
+   "toursReady": true
+  },
+  "orientation": "auto",
+  "buyMode": "x1",
+  "lastSeen": 1796530893208,
+  "researchJob": null,
+  "upgradeJob": null,
+  "projectJob": null,
+  "refineJob": null,
+  "challenge": null,
+  "dilemma": null,
+  "businessesBought": 0,
+  "managersHired": 0,
+  "prestigeCount": 0,
+  "playMs": 20001,
+  "playMsChecked": true,
+  "runStartedAt": 1796530872828,
+  "bestEra": 0,
+  "runs": [],
+  "milestones": {
+   "era:timber": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   }
+  },
+  "companyName": null,
+  "companyAsked": true,
+  "psuRule": true,
+  "computeRecords": [],
+  "calendar": {
+   "timber": null
+  },
+  "historyBest": {},
+  "calendarTokens": 0,
+  "lastPlants": {
+   "mine": {},
+   "cluster": {},
+   "servers": {},
+   "bench": {}
+  },
+  "trackedSince": 1796530872828,
+  "trackedFromStart": false,
+  "facilities": {
+   "mine": {},
+   "cluster": {},
+   "servers": {},
+   "bench": {}
+  },
+  "news": [],
+  "techDone": [],
+  "techJob": null,
+  "techJob2": null,
+  "techQueue": [],
+  "companyYear": {
+   "year": 1,
+   "at": 0
+  },
+  "biz": [
+   {
+    "id": "timber",
+    "owned": 1,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 8748,
+    "commissionUntil": 0
+   },
+   {
+    "id": "paper",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "loom",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "punchcards",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "sand",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "copper",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "glass",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "filament",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "radios",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "relay",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "tubes",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "mainframes",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "germanium",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "transistors",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "silicon",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "wafers",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "ics",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "minis",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "cpu",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "homepc",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "consoles",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "supercomputers",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "workstations",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "laptops",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "dialup",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "multimedia",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "accel3d",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "gpu",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "cloud",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "phones",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "tablets",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "rgb",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "ai",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "quantum",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "vr",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "chatbots",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "supercluster",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   }
+  ]
+ },
+ "v0.0.35-late": {
+  "version": 20,
+  "cash": 5056575411239636,
+  "lifetime": 5056575411239636,
+  "investors": 50,
+  "investorPeak": 50,
+  "autoUpgrades": false,
+  "briefingDay": "2026-12-05",
+  "streak": 1,
+  "careerEarnings": 5056575411239636,
+  "singularities": 0,
+  "tokens": 85,
+  "grants": [
+   "ladder:prestige1",
+   "project:cable",
+   "project:mainframe",
+   "project:y2k",
+   "project:orbital"
+  ],
+  "data": 200.77667500000044,
+  "specialties": [],
+  "upgrades": {},
+  "challengesDone": [],
+  "projectsDone": [
+   "cable",
+   "mainframe",
+   "y2k",
+   "orbital"
+  ],
+  "shop": {
+   "freeManager": false,
+   "cashBuys": 0,
+   "samples": 0,
+   "crateDay": null
+  },
+  "boostUntil": 0,
+  "lab": {
+   "overclockUntil": 0,
+   "coolUntil": 0,
+   "patentDay": null,
+   "patents": 0,
+   "crew": false,
+   "fabDay": null,
+   "fabs": 0,
+   "cleanUntil": 0,
+   "queueSlots": 0,
+   "awayShifts": 0,
+   "fieldEngineers": false,
+   "stagesSeen": []
+  },
+  "dilemmaDeferUntil": 0,
+  "nextDilemmaAt": 1796130932319,
+  "lastDilemma": null,
+  "nextWindfallAt": 1796531139178,
+  "prestiged": true,
+  "badgesEarned": [
+   "era-timber",
+   "era-paper",
+   "era-loom",
+   "era-punchcards",
+   "era-sand",
+   "era-copper",
+   "era-glass",
+   "era-filament",
+   "era-relay",
+   "era-tubes",
+   "era-mainframes",
+   "era-germanium",
+   "era-transistors",
+   "era-silicon",
+   "era-wafers",
+   "era-ics",
+   "era-minis",
+   "life-1",
+   "life-2",
+   "life-3",
+   "life-4",
+   "pr-cable",
+   "pr-mainframe",
+   "time-prestige"
+  ],
+  "museum": [
+   "sand-1",
+   "copper-1",
+   "timber-1",
+   "paper-1",
+   "glass-1",
+   "filament-1",
+   "germanium-1",
+   "silicon-1",
+   "wafers-1",
+   "tubes-1",
+   "loom-1",
+   "punchcards-1",
+   "transistors-1",
+   "ics-1",
+   "cpu-1",
+   "homepc-1",
+   "gpu-1",
+   "rgb-1",
+   "quantum-1",
+   "relay-1",
+   "mainframes-1",
+   "minis-1",
+   "consoles-1",
+   "dialup-1",
+   "cloud-1",
+   "phones-1",
+   "ai-1",
+   "cpu-4bit",
+   "cpu-8080",
+   "gpu-2d",
+   "gpu-3d"
+  ],
+  "rigs": [],
+  "eventsDone": [
+   "moore",
+   "moth"
+  ],
+  "contractsDone": [
+   "census",
+   "codebreak",
+   "ballistics"
+  ],
+  "contract": null,
+  "contractDeferUntil": 0,
+  "storyEvent": null,
+  "storyDeferUntil": 0,
+  "bubble": null,
+  "nextBubbleAt": 0,
+  "supply": {
+   "wood": 1880,
+   "paper": 0,
+   "sand": 30,
+   "copper": 5000,
+   "glass": 0,
+   "filament": 3465,
+   "germanium": 4000,
+   "silicon": 0,
+   "wafers": 14220,
+   "polysilicon": 0,
+   "ofcopper": 0,
+   "hpge": 0
+  },
+  "storage": {},
+  "materialsMade": {
+   "wood": 16620,
+   "paper": 15240,
+   "sand": 16620,
+   "copper": 12965,
+   "glass": 7965,
+   "filament": 11430,
+   "germanium": 10090,
+   "silicon": 8625,
+   "wafers": 17250
+  },
+  "materialsSold": 0,
+  "erasOpened": [
+   "vr"
+  ],
+  "eraBuild": null,
+  "stages": [],
+  "roomsBuilt": [
+   "servers",
+   "bench",
+   "mine",
+   "cluster"
+  ],
+  "shortage": null,
+  "recall": null,
+  "erasPaid": [
+   "paper",
+   "loom",
+   "punchcards",
+   "sand",
+   "copper",
+   "glass",
+   "filament",
+   "radios",
+   "relay",
+   "tubes",
+   "mainframes",
+   "germanium",
+   "transistors",
+   "silicon",
+   "wafers",
+   "ics",
+   "minis",
+   "cpu",
+   "homepc",
+   "consoles",
+   "supercomputers",
+   "workstations",
+   "laptops",
+   "dialup",
+   "multimedia",
+   "accel3d",
+   "gpu",
+   "cloud",
+   "phones",
+   "tablets",
+   "rgb",
+   "ai",
+   "quantum",
+   "vr"
+  ],
+  "foreman": false,
+  "sawPit": false,
+  "goalsDone": [
+   "tap",
+   "timber5",
+   "hire",
+   "timber10",
+   "paper",
+   "punch"
+  ],
+  "boughtX10": false,
+  "hubSeen": true,
+  "starterGranted": true,
+  "readySeen": {
+   "seeded": true,
+   "boost": [
+    "timber:rev",
+    "timber:spd",
+    "paper:rev",
+    "loom:rev",
+    "punchcards:rev",
+    "sand:rev",
+    "sand:spd",
+    "copper:rev",
+    "copper:spd",
+    "glass:rev",
+    "filament:rev",
+    "radios:rev",
+    "relay:rev",
+    "tubes:rev",
+    "mainframes:rev",
+    "germanium:rev",
+    "transistors:rev",
+    "silicon:rev",
+    "wafers:rev",
+    "ics:rev",
+    "minis:rev",
+    "cpu:rev",
+    "homepc:rev",
+    "consoles:rev",
+    "supercomputers:rev",
+    "workstations:rev",
+    "laptops:rev",
+    "dialup:rev",
+    "multimedia:rev",
+    "accel3d:rev",
+    "gpu:rev",
+    "cloud:rev",
+    "phones:rev",
+    "tablets:rev",
+    "rgb:rev",
+    "ai:rev",
+    "quantum:rev"
+   ],
+   "research": [
+    "specialty:scale",
+    "specialty:velocity",
+    "specialty:signal",
+    "lab:overclock",
+    "lab:patent",
+    "lab:crew",
+    "lab:queue-notebook"
+   ],
+   "tech": [
+    "cpu-4bit"
+   ],
+   "hq": []
+  },
+  "benchOc": true,
+  "restartSeen": true,
+  "tutorial": {
+   "seen": [],
+   "done": true,
+   "skipped": false,
+   "replay": false,
+   "tips": [
+    "bubble",
+    "prestige",
+    "fork",
+    "running-low",
+    "foreman",
+    "buy-modes",
+    "upgrades",
+    "speedups",
+    "tokens",
+    "research",
+    "challenges",
+    "contract"
+   ],
+   "tipsOff": false,
+   "tipsShown": [],
+   "opened": [],
+   "toursSeen": [],
+   "toursSkipped": [],
+   "toursDone": [
+    "tour-servers",
+    "tour-bench",
+    "tour-mine",
+    "tour-cluster"
+   ],
+   "toursReady": true
+  },
+  "orientation": "auto",
+  "buyMode": "x1",
+  "lastSeen": 1796530903933,
+  "researchJob": null,
+  "upgradeJob": null,
+  "projectJob": null,
+  "refineJob": null,
+  "challenge": null,
+  "dilemma": null,
+  "businessesBought": 849,
+  "managersHired": 34,
+  "prestigeCount": 1,
+  "playMs": 10001,
+  "playMsChecked": true,
+  "runStartedAt": 1796130871814,
+  "bestEra": 33,
+  "runs": [],
+  "milestones": {
+   "era:timber": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:paper": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:loom": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:punchcards": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:sand": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:copper": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:glass": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:filament": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:radios": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:relay": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:tubes": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:mainframes": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:germanium": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:transistors": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:silicon": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:wafers": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:ics": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:minis": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:cpu": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:homepc": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:consoles": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:supercomputers": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:workstations": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:laptops": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:dialup": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:multimedia": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:accel3d": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:gpu": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:cloud": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:phones": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:tablets": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:rgb": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:ai": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "era:quantum": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   },
+   "prestige:1": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   }
+  },
+  "companyName": null,
+  "companyAsked": true,
+  "psuRule": true,
+  "computeRecords": [],
+  "calendar": {
+   "timber": null,
+   "paper": null,
+   "loom": null,
+   "punchcards": null,
+   "sand": null,
+   "copper": null,
+   "glass": null,
+   "filament": null,
+   "radios": null,
+   "relay": null,
+   "tubes": null,
+   "mainframes": null,
+   "germanium": null,
+   "transistors": null,
+   "silicon": null,
+   "wafers": null,
+   "ics": null,
+   "minis": null,
+   "cpu": null,
+   "homepc": null,
+   "consoles": null,
+   "supercomputers": null,
+   "workstations": null,
+   "laptops": null,
+   "dialup": null,
+   "multimedia": null,
+   "accel3d": null,
+   "gpu": null,
+   "cloud": null,
+   "phones": null,
+   "tablets": null,
+   "rgb": null,
+   "ai": null,
+   "quantum": null
+  },
+  "historyBest": {},
+  "calendarTokens": 0,
+  "lastPlants": {
+   "mine": {},
+   "cluster": {},
+   "servers": {},
+   "bench": {}
+  },
+  "trackedSince": 1796130871814,
+  "trackedFromStart": false,
+  "facilities": {
+   "mine": {},
+   "cluster": {},
+   "servers": {
+    "mark1": 1,
+    "mgset": 1,
+    "roomac": 1
+   },
+   "bench": {}
+  },
+  "news": [
+   {
+    "id": "rescue-mark1",
+    "text": "R&D: YOUR FIRST RESEARCH SERVER, AN IRWELL MARK 1, IS RUNNING"
+   },
+   {
+    "id": "plant-open",
+    "text": "SIDE PLANT CLEARED BESIDE THE AI ACCELERATORS"
+   },
+   {
+    "id": "servers-open",
+    "text": "RESEARCH MACHINE ROOM CLEARED BESIDE THE MAINFRAMES"
+   },
+   {
+    "id": "servers-live",
+    "text": "RESEARCH SERVERS START MAKING R&D POINTS"
+   },
+   {
+    "id": "part-servers-mark1",
+    "text": "IRWELL MARK 1 WARMS ITS VALVES FOR THE LAB · RESEARCH SERVERS"
+   },
+   {
+    "id": "cluster-open",
+    "text": "TRAINING CLUSTER CLEARED BESIDE THE AI ACCELERATORS"
+   }
+  ],
+  "techDone": [
+   "cpu-4bit",
+   "cpu-8080",
+   "gpu-2d",
+   "gpu-3d",
+   "tab-hollerith",
+   "srv-mark1",
+   "pwr-mgset",
+   "cool-roomac",
+   "vid-5870",
+   "mine-opencl",
+   "vid-4870",
+   "vid-x1800",
+   "vid-9700",
+   "vid-radeon",
+   "vid-ragepro"
+  ],
+  "techJob": null,
+  "techJob2": null,
+  "techQueue": [],
+  "companyYear": {
+   "year": 2019,
+   "at": 0
+  },
+  "biz": [
+   {
+    "id": "timber",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 933,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "paper",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 733,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "loom",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 633,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "punchcards",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 1333,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "sand",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 933,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "copper",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 733,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "glass",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 1333,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "filament",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 733,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "radios",
+    "owned": 10,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 1332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "relay",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 732,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "tubes",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 1332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "mainframes",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 582,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "germanium",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 32,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "transistors",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 1332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "silicon",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 1332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "wafers",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 132,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "ics",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 4332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "minis",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 2332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "cpu",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 10332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "homepc",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 10332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "consoles",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 10332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "supercomputers",
+    "owned": 5,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 43332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "workstations",
+    "owned": 5,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 16332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "laptops",
+    "owned": 5,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 58332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "dialup",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 34332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "multimedia",
+    "owned": 5,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 50332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "accel3d",
+    "owned": 5,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 82332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "gpu",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 34332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "cloud",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 10332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "phones",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 10332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "tablets",
+    "owned": 5,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 100332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "rgb",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 34332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "ai",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 90332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "quantum",
+    "owned": 30,
+    "manager": true,
+    "managerOff": false,
+    "running": false,
+    "progress": 34332,
+    "activeMs": 610836.0000000115,
+    "commissionUntil": 0
+   },
+   {
+    "id": "vr",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "chatbots",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "supercluster",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   }
+  ]
+ },
+ "v0.0.35-newrich": {
+  "version": 20,
+  "cash": 200000,
+  "lifetime": 0,
+  "investors": 0,
+  "investorPeak": 0,
+  "autoUpgrades": false,
+  "briefingDay": "2026-12-05",
+  "streak": 1,
+  "careerEarnings": 0,
+  "singularities": 0,
+  "tokens": 0,
+  "grants": [],
+  "data": 0,
+  "specialties": [],
+  "upgrades": {},
+  "challengesDone": [],
+  "projectsDone": [],
+  "shop": {
+   "freeManager": false,
+   "cashBuys": 0,
+   "samples": 0,
+   "crateDay": null
+  },
+  "boostUntil": 0,
+  "lab": {
+   "overclockUntil": 0,
+   "coolUntil": 0,
+   "patentDay": null,
+   "patents": 0,
+   "crew": false,
+   "fabDay": null,
+   "fabs": 0,
+   "cleanUntil": 0,
+   "queueSlots": 0,
+   "awayShifts": 0,
+   "fieldEngineers": false,
+   "stagesSeen": []
+  },
+  "dilemmaDeferUntil": 0,
+  "nextDilemmaAt": 1796530972944,
+  "lastDilemma": null,
+  "nextWindfallAt": 1796130923325,
+  "prestiged": false,
+  "badgesEarned": [],
+  "museum": [],
+  "rigs": [],
+  "eventsDone": [
+   "moore",
+   "moth"
+  ],
+  "contractsDone": [
+   "census",
+   "codebreak",
+   "ballistics"
+  ],
+  "contract": null,
+  "contractDeferUntil": 0,
+  "storyEvent": null,
+  "storyDeferUntil": 0,
+  "bubble": null,
+  "nextBubbleAt": 0,
+  "supply": {
+   "wood": 0,
+   "paper": 0,
+   "sand": 0,
+   "copper": 0,
+   "glass": 0,
+   "filament": 0,
+   "germanium": 0,
+   "silicon": 0,
+   "wafers": 0,
+   "polysilicon": 0,
+   "ofcopper": 0,
+   "hpge": 0
+  },
+  "storage": {},
+  "materialsMade": {},
+  "materialsSold": 0,
+  "erasOpened": [],
+  "eraBuild": null,
+  "stages": [],
+  "roomsBuilt": [],
+  "shortage": null,
+  "recall": null,
+  "erasPaid": [],
+  "foreman": false,
+  "sawPit": false,
+  "goalsDone": [],
+  "boughtX10": false,
+  "hubSeen": true,
+  "starterGranted": true,
+  "readySeen": {
+   "seeded": true,
+   "boost": [
+    "timber:rev"
+   ],
+   "research": [],
+   "tech": [],
+   "hq": []
+  },
+  "benchOc": true,
+  "restartSeen": true,
+  "tutorial": {
+   "seen": [],
+   "done": false,
+   "skipped": false,
+   "replay": false,
+   "tips": [],
+   "tipsOff": false,
+   "tipsShown": [],
+   "opened": [],
+   "toursSeen": [],
+   "toursSkipped": [],
+   "toursDone": [],
+   "toursReady": true
+  },
+  "orientation": "auto",
+  "buyMode": "x1",
+  "lastSeen": 1796530912947,
+  "researchJob": null,
+  "upgradeJob": null,
+  "projectJob": null,
+  "refineJob": null,
+  "challenge": null,
+  "dilemma": null,
+  "businessesBought": 0,
+  "managersHired": 0,
+  "prestigeCount": 0,
+  "playMs": 10000,
+  "playMsChecked": true,
+  "runStartedAt": 1796130877876,
+  "bestEra": 0,
+  "runs": [],
+  "milestones": {
+   "era:timber": {
+    "at": 0,
+    "play": 0,
+    "before": true
+   }
+  },
+  "companyName": null,
+  "companyAsked": true,
+  "psuRule": true,
+  "computeRecords": [],
+  "calendar": {
+   "timber": null
+  },
+  "historyBest": {},
+  "calendarTokens": 0,
+  "lastPlants": {
+   "mine": {},
+   "cluster": {},
+   "servers": {},
+   "bench": {}
+  },
+  "trackedSince": 1796130877876,
+  "trackedFromStart": false,
+  "facilities": {
+   "mine": {},
+   "cluster": {},
+   "servers": {},
+   "bench": {}
+  },
+  "news": [],
+  "techDone": [],
+  "techJob": null,
+  "techJob2": null,
+  "techQueue": [],
+  "companyYear": {
+   "year": 1,
+   "at": 0
+  },
+  "biz": [
+   {
+    "id": "timber",
+    "owned": 1,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "paper",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "loom",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "punchcards",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "sand",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "copper",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "glass",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "filament",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "radios",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "relay",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "tubes",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "mainframes",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "germanium",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "transistors",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "silicon",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "wafers",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "ics",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "minis",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "cpu",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "homepc",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "consoles",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "supercomputers",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "workstations",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "laptops",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "dialup",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "multimedia",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "accel3d",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "gpu",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "cloud",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "phones",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "tablets",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "rgb",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "ai",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "quantum",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "vr",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "chatbots",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   },
+   {
+    "id": "supercluster",
+    "owned": 0,
+    "manager": false,
+    "managerOff": false,
+    "running": false,
+    "progress": 0,
+    "activeMs": 0,
+    "commissionUntil": 0
+   }
+  ]
  }
 }

@@ -323,15 +323,18 @@ test("the PC bench: a board, then a CPU for its socket and memory for its slots"
   await expect(bench.locator('[data-part="m-ddr4a"] [data-part-value]')).toContainText("SDRAM DIMM");
 });
 
-test("bench tabs read oldest to newest, fitting parts first; a misfit says why instead of a price", async ({ page }) => {
+// Owner, Dec 6, 2026: strictly by year; a part that fits gets a badge instead of moving up.
+test("bench tabs read strictly oldest to newest, fitting parts badged; a misfit says why instead of a price", async ({ page }) => {
   await open(page, "/facilities/bench", { ...LATE, cash: 1e40, facilities: { mine: {}, cluster: {}, servers: {}, bench: { "b-orchard2": 1 } } });
   await tipsOff(page);
   const bench = page.locator('[data-facility="bench"]');
   await bench.locator('[data-bench-tab="cpu"]').click();
   await bench.locator('[data-action="bench-show-all"]').click();
   const ids = await bench.locator("[data-part]").evaluateAll((els) => els.map((e) => e.getAttribute("data-part")));
-  expect(ids[0]).toBe("c-6502");
-  expect(ids.indexOf("c-8080")).toBeLessThan(ids.indexOf("c-z80"));
+  expect(ids.indexOf("c-8080")).toBeLessThan(ids.indexOf("c-6502"));
+  expect(ids.indexOf("c-6502")).toBeLessThan(ids.indexOf("c-z80"));
+  await expect(bench.locator('[data-part="c-6502"] [data-fits-build]')).toHaveText("FITS CURRENT BUILD");
+  await expect(bench.locator('[data-part="c-8080"] [data-fits-build]')).toHaveCount(0);
   const buy8080 = bench.locator('[data-action="buy-c-8080"]');
   await expect(buy8080).toContainText("NEEDS 8080 SOCKET");
   await expect(buy8080).not.toContainText("$");

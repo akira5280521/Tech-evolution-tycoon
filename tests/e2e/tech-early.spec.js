@@ -59,7 +59,7 @@ test("an early save opens R&D > TECH from the bar and shows year-locked hardware
   await expect(page.locator("[data-research-hidden]").first()).toBeVisible();
   await expect(page.locator("[data-research-hidden]").first()).toContainText("???");
   // A hidden card still says its year and what it needs (#56).
-  await expect(page.locator("[data-research-hidden]").first()).toContainText("1951 · ???");
+  await expect(page.locator("[data-research-hidden]").first()).toContainText("1951: ???");
   await expect(page.locator("[data-research-hidden]").first()).toContainText("Requires 1951");
   await expect(page.locator("body")).not.toContainText("5 MB disk");
   expectClean(seen);
@@ -94,13 +94,16 @@ test("TECH shows this era's projects, hides the next era, and search does not le
   expectClean(seen);
 });
 
-test("an era already reached stays revealed after prestige", async ({ page }) => {
+// Owner, Dec 6, 2026: nothing past this run's year shows, even if an earlier
+// run reached it.
+test("after prestige, projects past this run's year are hidden again", async ({ page }) => {
   const save = earlySave("timber");
   save.bestEra = BUSINESSES.findIndex((b) => b.id === "mainframes");
   const seen = await open(page, "/tech", save);
   await tipsOff(page);
   await page.locator("[data-research-tab='servers']").click();
-  await expect(page.locator("[data-research-item='srv-mark1']")).toBeVisible();
+  await expect(page.locator("[data-research-item='srv-mark1']")).toHaveCount(0);
+  await expect(page.locator("[data-research-hidden]").first()).toContainText("1951: ???");
   await expect(page.locator("[data-research-item='srv-7090']")).toHaveCount(0);
   await expect(page.locator("body")).not.toContainText("Inland 7090");
   expectClean(seen);

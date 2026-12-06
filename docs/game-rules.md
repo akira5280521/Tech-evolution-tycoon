@@ -23,6 +23,82 @@ of `AGENTS.md`. When a change would break one, stop and ask the owner.
   or two letters off a real brand. `tests/unit/parodyNames.test.js` checks.
 - New maker names get a web check for real companies using them, and the owner
   signs off every name.
+- **Homage names, real history.** Every machine, part and project keeps its
+  real year, real specs and real story; only the maker's name is a homage
+  (Chippewa 1 for the 1976 supercomputer). A real person in a history note
+  is fine ("designed by Seymour Cray"); a real company or brand on a part
+  name or spec line is not ("a 12-inch black-and-white CRT television", not
+  a branded TV).
+
+## Timeline integrity (no future spoilers)
+
+- Hardware, research and museum items are listed strictly by their real
+  year, oldest first.
+- Anything from a year the player hasn't reached (`playerYear(state)` in
+  `src/lib/eraYear.js`) shows only its year, "???", the museum's dark
+  silhouette with a "?" and "Requires YEAR": never its name, specs,
+  description or full art. A 1977 save never sees a 2009 part anywhere.
+- Every hardware description starts with its year: `"YYYY: ..."`.
+
+## Blueprint: where the game is going
+
+The sections below are the owner's locked-in **target** design (Dec 6,
+2026). Each says what is built today. Build toward the target in small,
+approved steps; never present a target feature as finished.
+
+### HQ building directory
+
+Target, top to bottom:
+
+- **Floor 5: Executive Suite & Contracts**: boosts, perks, client
+  contracts.
+- **Floor 4: Machine Room & Data Center**, with the Crypto (mine) and AI
+  (cluster) wings opening late.
+- **Floor 3: Workbench & Assembly**: the bench PC.
+- **Floor 2: R&D Lab**: the research queue and TECH timeline.
+- **Floor 1: Materials & Refining**.
+- **Ground: Lobby**: the decade lobby picture.
+- **B1: Archives & Museum**: progress and the Hardware Museum.
+- **B2: Warehouse & Supply Vault**: stock and storage.
+
+Built today (`src/components/game/RigsHub.jsx`, `src/lib/hqLobby.js`): 4F
+Boardroom (Boost), 3F R&D Lab, 2F Hardware (machine room, bench, mine and
+cluster together), G Shop Floor (businesses), B1 Archives (progress), above
+the decade lobby. No B2, Floor 1 or Floor 5 yet.
+
+### Progressive single-floor expansion
+
+Target: the building grows one floor at a time. Only the **next available
+expansion** shows, behind caution tape, with a short renovation timer and
+construction flavour text from its era. Floors two or more steps ahead stay
+hidden.
+
+Built today: rooms and plants open with their era and are built once with
+a timer (`ROOM_BUILD_MS` in `src/lib/stages.js`); the HQ floors themselves
+are all present from the start.
+
+### Evolving supply chain
+
+Target: no resource goes dead after its era. Raw materials become refined
+materials, then components, then devices and infrastructure, which feed
+client contracts and museum prestige.
+
+Built today: raw materials and refinery businesses (Germanium Refinery and
+others), refined materials that parts are built from, and the storage room
+(a tab of the machine room); contracts are an idea in `docs/ideas.md`.
+
+### Pacing and shift-friendly design
+
+- **Offline window (built today)**: 24 hours of time away pays, 36 hours with
+  the Night Shift perk and 48 with the next (`offlineCapMs` in
+  `src/lib/empire.js`), so a player can leave the game across an 8 to 16
+  hour work shift and come back to a full day's progress.
+- **Target: soft era caps**, so idle time never skips a classic decade: away
+  progress slows near the next era instead of jumping past it.
+- **Target: safety caps** on away time for the warehouse (full bins) and
+  heat (rooms short of cooling), so nothing is lost or wrecked while away.
+- Tone: dry, light tech-workplace humour; perks named for real workplace
+  life (Night Shift, Night Operator).
 
 ## Interface
 

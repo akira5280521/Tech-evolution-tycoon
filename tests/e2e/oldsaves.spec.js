@@ -1,4 +1,4 @@
-// Saves written by earlier builds (0.0.24, 0.0.25, 0.0.26, 0.0.30) load in this one
+// Saves written by earlier builds (0.0.24, 0.0.25, 0.0.26, 0.0.30, 0.0.35) load in this one
 // with nothing lost. These are real saves those builds wrote, kept in
 // tests/fixtures/old-saves.json; add the current build's when it ships.
 import { readFileSync } from "node:fs";

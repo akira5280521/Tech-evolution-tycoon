@@ -84,6 +84,10 @@ test("1977: the Museum shows no name past 1977", async ({ browser }) => {
     await page.locator(`[data-wing='${wing}']`).click();
     await expectNoFuture(page, names, `museum ${wing}`);
   }
+  // RECORDS: later records keep their FLOPS goal but not their name or story.
+  await page.locator("[data-wing='records']").click();
+  await expect(page.locator("[data-compute-next]")).toHaveText("Next record: 1985: ???, 1.41 GFLOPS");
+  await expect(page.locator("[data-record-future]").first()).toContainText(/Requires \d{4}\./);
   expectClean(seen);
 });
 

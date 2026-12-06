@@ -62,10 +62,11 @@ function percent(share) {
 }
 
 function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, business }) {
-  // Machine-room hardware from a year the company hasn't reached stays a
-  // mystery: the museum's dark silhouette, no name or specs, just the year
-  // (tester, Dec 6, 2026).
-  if (facilityId === "servers" && open && !part.soon && !part.starter && !owned && playerYear(state) < (part.year || 0)) {
+  // Hardware from a year the company hasn't reached stays a mystery in every
+  // room: the museum's dark silhouette, no name or specs, just the year
+  // (docs/game-rules.md, timeline integrity). The bench lists only reached
+  // parts, so this is the machine room, the mine and the cluster.
+  if (facilityId !== "bench" && open && !part.soon && !part.starter && !owned && playerYear(state) < (part.year || 0)) {
     return (
       <div data-part={part.id} data-part-future className="border-2 border-[var(--game-border)] bg-[var(--game-bg)] p-2" aria-label={`Unknown part from ${part.year}`}>
         <div className="flex items-start gap-2">
@@ -113,6 +114,9 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
   return (
     <div data-part={part.id} data-best-part={best ? "" : undefined} data-help-scope className={`border-2 ${best ? "border-[var(--game-accent)]" : "border-[var(--game-border)]"} bg-[var(--game-bg)] p-2 data-[part-focus]:border-[var(--game-accent)] data-[part-focus]:shadow-[0_0_0_2px_var(--game-accent)]`}>
       {best && <p className="mb-1 font-pixel text-[0.5rem] leading-4 text-[var(--game-accent)]">BEST NEXT PART</p>}
+      {facilityId === "bench" && !owned && !lock && !part.soon && !fit.reason && (
+        <p data-fits-build className="mb-1 font-pixel text-[0.5rem] leading-4 text-[var(--game-success)]">FITS CURRENT BUILD</p>
+      )}
       <div className="flex items-start justify-between gap-2">
         {part.icon && (
           // The art leaves a wide empty border; zoom in so the part fills the box.
@@ -247,8 +251,9 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
   }, [focus, facility.id]);
   let parts = PARTS.filter((part) => part.fits.includes(facility.id));
   // The bench has close to a hundred parts across 50 years: show one kind at a
-  // time, only what the company's year has reached: the newest few, listed
-  // fitting parts first and oldest to newest, and the older ones on request.
+  // time, only what the company's year has reached: the newest few, oldest to
+  // newest (parts that fit the PC carry a FITS CURRENT BUILD badge), and the
+  // older ones on request.
   let hiddenOld = 0;
   let hiddenLater = 0;
   let tabSoon = null;
@@ -271,9 +276,9 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
     const kinds = SERVER_TABS.find((t) => t.id === serverTab)?.kinds || [];
     parts = parts.filter((part) => kinds.includes(part.kind));
   }
-  // The machine room lists every tab strictly by year, oldest first; parts of
-  // one year keep their order (tester, Dec 6, 2026).
-  if (facility.id === "servers") {
+  // Every room lists its parts strictly by year, oldest first; parts of one
+  // year keep their order (docs/game-rules.md). The bench orders its own.
+  if (!bench) {
     parts = parts
       .map((part, i) => ({ part, i }))
       .sort((a, b) => (a.part.year || 0) - (b.part.year || 0) || a.i - b.i)

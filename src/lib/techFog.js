@@ -1,10 +1,11 @@
-// TECH fog of war: only this era and earlier ones are visible. A later-era
-// project is a greyed ??? until the player has reached that era (kept after
-// prestige via bestEra). There is no peek at the next era — in the 1950s they
-// did not know what a Pentium would be.
+// TECH fog of war: a project shows only once the company's current year has
+// reached its year (docs/game-rules.md, timeline integrity). Before that it
+// is "YYYY: ???" with a silhouette. It follows this run's year, not the best
+// era ever reached, so after a prestige a 1977 run doesn't see 2009 projects
+// again (owner, Dec 6, 2026). In the 1950s they did not know what a Pentium
+// would be.
 import { BUSINESSES } from "./gameConfig.js";
-import { ERA_YEAR } from "./eraYear.js";
-import { eraReachedIndex } from "./records.js";
+import { ERA_YEAR, playerYear } from "./eraYear.js";
 
 // The company year once every era up to `index` has been owned: the max of
 // those eras' years (they are not strictly increasing on the ladder).
@@ -27,5 +28,5 @@ export function eraIndexForYear(year) {
 
 export function techRevealed(state, entry) {
   if (!entry) return false;
-  return eraIndexForYear(entry.year || 0) <= eraReachedIndex(state);
+  return (entry.year || 0) <= playerYear(state);
 }

@@ -35,6 +35,7 @@ import { ItemHelp } from "./HintSheet";
 import { SearchBox } from "./SearchBox";
 import { matchesSearch, revealedHaystack } from "@/lib/searchText";
 import { techRevealed } from "@/lib/techFog";
+import MuseumIcon from "./MuseumIcon";
 
 function PixelMark({ id }) {
   const cells = [];
@@ -126,9 +127,10 @@ export default function TechList({ focusId = "" }) {
   useEffect(() => { markReadyView?.("tech"); }, [markReadyView, state.techDone]);
   const sectionTabs = tabsFor(section);
   const shownTab = sectionTabs.some((entry) => entry.id === tab) ? tab : sectionTabs[0]?.id;
-  const allRows = RESEARCH_TABS.flatMap((entry) => researchRows(entry.id));
-  const tierIndex = (entry) => SERVER_TIERS.findIndex((t) => t.id === serverTier(entry));
-  const tabRowsSorted = shownTab === "servers" ? researchRows(shownTab).slice().sort((a, b) => tierIndex(a) - tierIndex(b)) : researchRows(shownTab);
+  const allRows = RESEARCH_TABS.flatMap((entry) => researchRows(entry.id)).sort((a, b) => a.year - b.year);
+  // Every tab is strictly by year, oldest first (researchRows), servers too:
+  // their tiers show as a legend and a tag on each row instead of groups.
+  const tabRowsSorted = researchRows(shownTab);
   const rows = (query.trim() ? allRows : tabRowsSorted.filter((entry) => researchSection(entry, section))).filter((entry) => matchesSearch(query, revealedHaystack(techRevealed(state, entry), entry.name, entry.spec, entry.year)));
 
   const jobs = techJobs(state);
@@ -210,18 +212,17 @@ export default function TechList({ focusId = "" }) {
           <p data-tab-opens className="font-term text-base leading-5 text-[var(--game-muted)]">Nothing to research here yet. The first project on this tab opens in {firstInTab.year}.</p>
         )}
         {rows.length === 0 && <p data-search-empty="tech" className="font-term text-lg text-[var(--game-muted)]">No matches. Try a name, a model or a year, or clear the search.</p>}
-        {rows.map((entry, i) => {
-          const tier = !query.trim() && shownTab === "servers" ? serverTier(entry) : null;
-          const prevTier = i > 0 && tier ? serverTier(rows[i - 1]) : null;
-          const tierInfo = tier && tier !== prevTier ? SERVER_TIERS.find((t) => t.id === tier) : null;
-          const header = tierInfo ? (
-            <div key={`tier-${tier}`} data-server-tier={tier} className="pt-2">
-              <p className="font-pixel text-[0.55rem] leading-4 text-[var(--game-accent)]">{tierInfo.label}</p>
-              <p className="font-term text-base leading-5 text-[var(--game-muted)]">{tierInfo.note}</p>
-            </div>
-          ) : null;
-          return [header, renderRow(entry)];
-        })}
+        {!query.trim() && shownTab === "servers" && rows.length > 0 && (
+          <div data-server-tiers className="space-y-1 pt-1">
+            {SERVER_TIERS.map((t) => (
+              <div key={t.id} data-server-tier={t.id}>
+                <p className="font-pixel text-[0.55rem] leading-4 text-[var(--game-accent)]">{t.label}</p>
+                <p className="font-term text-base leading-5 text-[var(--game-muted)]">{t.note}</p>
+              </div>
+            ))}
+          </div>
+        )}
+        {rows.map((entry) => renderRow(entry))}
       </div>
     </div>
   );
@@ -231,10 +232,13 @@ export default function TechList({ focusId = "" }) {
           if (!revealed) {
             return (
               <Panel key={entry.id}>
-                <div data-research-hidden aria-label="Unknown future project" className="flex items-start gap-2 opacity-60">
-                  <div className="h-8 w-8 shrink-0 border-2 border-[var(--game-border-strong)] bg-[var(--game-bg)]" aria-hidden="true" />
+                <div data-research-hidden aria-label={`Unknown project from ${entry.year}`} className="flex items-start gap-2">
+                  <div className="relative h-8 w-8 shrink-0 overflow-hidden border-2 border-[var(--game-border-strong)] bg-[var(--game-card)]" aria-hidden="true">
+                    {researchUnlocks(entry.id)[0]?.icon && <MuseumIcon src={researchUnlocks(entry.id)[0].icon} shade="museum-sil" className="pixel-art h-full w-full scale-[1.4] object-contain" />}
+                    <span className="absolute inset-0 flex items-center justify-center font-pixel text-[0.55rem] text-[var(--game-muted)]">?</span>
+                  </div>
                   <div className="min-w-0 flex-1">
-                    <p className="font-pixel text-[0.55rem] leading-4 text-[var(--game-muted)]">{entry.year} · ???</p>
+                    <p className="font-pixel text-[0.55rem] leading-4 text-[var(--game-muted)]">{entry.year}: ???</p>
                     <p data-research-hidden-need className="font-pixel text-[0.5rem] leading-4 text-[var(--game-muted)]">{researchLock(state, entry) || `Requires ${entry.year}`}</p>
                   </div>
                 </div>
@@ -262,6 +266,9 @@ export default function TechList({ focusId = "" }) {
                 <div className={`min-w-0 flex-1 ${lock ? "opacity-60" : ""}`}>
                   <p className="break-words font-pixel text-[0.55rem] leading-4 text-[var(--game-fg)] [overflow-wrap:anywhere]">{entry.year >= 1000 ? `${monthName(entry.month)} ${entry.year}` : entry.year} · {entry.name}</p>
                   <p data-research-where className="font-pixel text-[0.45rem] leading-4 text-[var(--game-violet,var(--game-muted))]">USED IN: {researchWhereLabel(entry).toUpperCase()}</p>
+                  {shownTab === "servers" && serverTier(entry) && (
+                    <p data-row-tier={serverTier(entry)} className="font-pixel text-[0.45rem] leading-4 text-[var(--game-accent)]">{SERVER_TIERS.find((t) => t.id === serverTier(entry))?.label}</p>
+                  )}
                   {!done && researchPrereqs(entry).some((id) => researchItem(id)) && (
                     <p data-research-after className="break-words font-term text-base leading-5 text-[var(--game-muted)]">After: {researchPrereqs(entry).map((id) => researchItem(id)).filter(Boolean).map((prior) => `${prior.name}${(state.techDone || []).includes(prior.id) ? " (done)" : ""}`).join(", ")}</p>
                   )}

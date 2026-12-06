@@ -9,6 +9,7 @@ import ScreenShell from "./chrome";
 import { hqCardHasDot, readyDots } from "@/lib/ready";
 import { ReadyDot } from "./ReadyDot";
 import FloorArt from "./FloorArt";
+import HqLobby, { useHqLobby } from "./HqLobby";
 
 function GoButton({ id, disabled }) {
   const cls = `inline-flex min-h-12 min-w-14 shrink-0 self-center items-center justify-center border-2 px-3 font-pixel text-[0.55rem] shadow-[3px_3px_0_0_#000] ${
@@ -71,9 +72,11 @@ export default function RigsHub() {
   const research = dots.research || [];
   const prestigeOpen = (state.investors || 0) > 0 || !!state.prestiged || (state.lifetime || 0) >= 1e8 || investorsFor(state.lifetime) > 0;
   const plantDot = HUB_ITEMS.some((item) => item.open(state) && hqCardHasDot(dots, item.id));
+  const lobby = useHqLobby();
   return (
     <ScreenShell title={HUB_LABEL} subtitle={cleanCompanyName(state.companyName) ? `${companyName(state)}: your company, floor by floor.` : "Your company, floor by floor."}>
-      <div data-hq-floors className="space-y-3">
+      <HqLobby lobby={lobby} />
+      <div data-hq-floors data-picked={lobby.picked || undefined} onClickCapture={lobby.onClickCapture} className="space-y-3">
         <Floor id="boost" floor="4F" title="BOARDROOM · BOOST" icon={Zap} to="/boost" dot={(dots.boost || []).length > 0}>
           <RoomTile id="boost-now" label="NOW" to="/boost" hash="now" />
           <RoomTile id="boost-upgrades" label="UPGRADES" to="/boost" hash="upgrades" dot={(dots.boost || []).length > 0} />
@@ -97,14 +100,14 @@ export default function RigsHub() {
             {HUB_ITEMS.map((item) => <PlantCard key={item.id} item={item} state={state} dots={dots} />)}
           </div>
         </section>
-        <Floor id="progress" floor="1F" title="ARCHIVES · PROGRESS" icon={Trophy} to="/progress">
+        <Floor id="game" floor="G" title="SHOP FLOOR · GAME" icon={Gamepad2} to="/">
+          <RoomTile id="game-businesses" label="BUSINESSES" to="/" />
+        </Floor>
+        <Floor id="progress" floor="B1" title="ARCHIVES · PROGRESS" icon={Trophy} to="/progress">
           <RoomTile id="progress-runs" label="RUNS" to="/progress" hash="runs" />
           <RoomTile id="progress-badges" label="BADGES" to="/progress" hash="badges" />
           <RoomTile id="progress-museum" label="MUSEUM" to="/progress" hash="museum" />
           <RoomTile id="progress-stats" label="STATS" to="/progress" hash="stats" />
-        </Floor>
-        <Floor id="game" floor="G" title="SHOP FLOOR · GAME" icon={Gamepad2} to="/">
-          <RoomTile id="game-businesses" label="BUSINESSES" to="/" />
         </Floor>
       </div>
     </ScreenShell>

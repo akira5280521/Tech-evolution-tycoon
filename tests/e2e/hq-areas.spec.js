@@ -79,8 +79,8 @@ test("HQ is a building of department cards with room tiles, and every menu has a
   const floors = page.locator("[data-hq-floor]");
   await expect(floors).toHaveCount(5);
   const ids = await floors.evaluateAll((els) => els.map((el) => el.getAttribute("data-hq-floor")));
-  expect(ids).toEqual(["boost", "rd", "plants", "progress", "game"]);
-  await expect(page.locator("[data-hq-floor] [data-floor-label]").first()).toHaveText("4F");
+  expect(ids).toEqual(["boost", "rd", "plants", "game", "progress"]);
+  await expect(page.locator("[data-hq-floor] [data-floor-label]")).toHaveText(["4F", "3F", "2F", "G", "B1"]);
   await expect(page.locator("[data-breadcrumb]")).toHaveCount(0);
   await page.locator("[data-hub-room='rd-tech']").click();
   await expect(page).toHaveURL(/\/research#tech/);

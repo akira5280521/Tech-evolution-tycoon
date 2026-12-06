@@ -278,27 +278,25 @@
   padding-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
 }
 
+/* Each headline is its own small layer, moved by el.animate in whole device
+   pixels (NewsTicker.jsx, src/lib/tickerMotion.js). No wide track, no
+   keyframes tied to the line's length. */
 .news-ticker-track {
+  position: absolute;
+  inset: 0;
+}
+
+.news-item {
   position: absolute;
   top: 0;
   left: 0;
-  display: flex;
-  width: max-content;
-  animation: news-ticker 126s linear infinite;
+  white-space: nowrap;
+  will-change: transform;
 }
 
-.news-ticker.is-paused .news-ticker-track,
-.news-ticker:hover .news-ticker-track {
-  animation-play-state: paused;
-}
-
-.news-ticker-track span {
-  padding-right: 4rem;
-}
-
-@keyframes news-ticker {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+.news-item::after {
+  content: "\00b7";
+  padding: 0 2rem;
 }
 
 /* Manager bars sweep 0 → 100% once per cycle, then restart. */
@@ -365,14 +363,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .news-ticker-track { animation: none; display: none; }
+  .news-ticker-track { display: none; }
   /* Bars still fill, in coarse steps instead of a smooth sweep. */
   .cycle-fill { animation-timing-function: steps(12, jump-end); }
   .cycle-shimmer::before { animation: none; }
 }
 
-/* The page sets this while the app is backgrounded or the screen is off. */
-html[data-paused] .news-ticker-track,
+/* The page sets this while the app is backgrounded or the screen is off.
+   The news ticker watches the attribute itself (its animations are el.animate). */
 html[data-paused] .cycle-shimmer::before,
 html[data-paused] .cycle-fill,
 html[data-paused] .tile-run::after,

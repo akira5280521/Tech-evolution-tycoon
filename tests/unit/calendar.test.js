@@ -56,7 +56,7 @@ test("the calendar starts at its start year and reaches each era's year at its p
   assert.equal(yearsAhead(s, "cpu", T0 + HISTORY_PACE_MS.cpu), 0);
 });
 
-test("the calendar never goes backwards and keeps going past the last era", () => {
+test("the calendar never goes backwards and stops at the last era's year", () => {
   const s = run();
   let prev = -Infinity;
   for (let h = 0; h <= 600; h += 0.5) {
@@ -64,7 +64,9 @@ test("the calendar never goes backwards and keeps going past the last era", () =
     assert.ok(y >= prev, `hour ${h}`);
     prev = y;
   }
-  assert.ok(prev > ERA_YEAR.supercluster);
+  // History ends at the last era: no "Calendar 2077" (beta report, Dec 5, 2026).
+  assert.equal(prev, Math.max(...Object.values(ERA_YEAR)));
+  assert.equal(calendarYear(s, T0 + 100_000 * 3600e3), ERA_YEAR.supercluster);
 });
 
 test("opening early is years ahead, late is behind", () => {

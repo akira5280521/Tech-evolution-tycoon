@@ -565,7 +565,7 @@ function announce(notes) {
       const cfg = BUSINESSES.find((b) => b.id === note.id);
       const year = ERA_YEAR[note.id];
       toast(`${cfg?.name || note.id}: ${aheadLabel(note.ahead).toLowerCase()}`, {
-        description: `Your calendar: ${year - note.ahead}. History got there in ${year}.${note.newBest ? " A new best." : ` Best: ${aheadLabel(note.best).toLowerCase()}.`}${note.tokens ? ` +${note.tokens} era token.` : ""}`,
+        description: `Run calendar: ${year - note.ahead}. History got there in ${year}.${note.newBest ? " A new best." : ` Best: ${aheadLabel(note.best).toLowerCase()}.`}${note.tokens ? ` +${note.tokens} era token.` : ""}`,
       });
     }
     if (note.type === "era-open") {

@@ -101,11 +101,12 @@ export function calendarYearAt(state, now = Date.now()) {
     const b = ANCHORS[i];
     if (ms <= b.ms) return a.year + ((b.year - a.year) * (ms - a.ms)) / Math.max(1, b.ms - a.ms);
   }
-  // Past the last era the calendar keeps going at the last stretch's pace.
-  const a = ANCHORS[ANCHORS.length - 2];
-  const b = ANCHORS[ANCHORS.length - 1];
-  const perMs = (b.year - a.year) / Math.max(1, b.ms - a.ms);
-  return b.year + (ms - b.ms) * perMs;
+  // Past the last era the calendar stops at that era's year: history has
+  // nothing after it to measure against. (It used to keep counting at the last
+  // stretch's pace; on a strong run that read "Calendar 2077" or 6068 and
+  // "4,052 years behind", and players took it for their own year going
+  // back when an era opened. Beta report, Dec 5, 2026.)
+  return ANCHORS[ANCHORS.length - 1].year;
 }
 
 export function calendarYear(state, now = Date.now()) {

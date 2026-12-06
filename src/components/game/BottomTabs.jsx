@@ -1,7 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { Building2, FlaskConical, Gamepad2, Settings, Trophy, Zap } from "lucide-react";
 import { HUB_LABEL, HUB_ROUTE, hubOpen } from "@/lib/hub";
+import { isHqHub, isViaHq, noteHqOpenFrom, setViaHq, subscribeHqNav, tabIsActive } from "@/lib/hqNav";
 import { useGameState } from "./GameState";
 import { RESEARCH_MS } from "@/lib/gameConfig";
 import { barWidth, techProgress, timedProgress } from "@/lib/progress";
@@ -54,41 +55,53 @@ function useTabBarHeight(ref) {
 }
 
 export default function BottomTabs() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const navigate = useNavigate();
   const navRef = useRef(null);
   const { state } = useGameState();
+  const [fromHq, setFromHq] = useState(isViaHq);
+  useEffect(() => subscribeHqNav(() => setFromHq(isViaHq())), []);
   useTabBarHeight(navRef);
   const dots = readyDots(state);
 
   // When a tab's route becomes active, restore the position it left off at.
   // The small delay lets the 200ms screen transition finish rendering first.
   useEffect(() => {
-    const tab = TABS.find((t) => t.isActive(pathname));
+    const tab = TABS.find((t) => tabIsActive(t, pathname, fromHq));
     if (!tab) return undefined;
     const id = setTimeout(() => window.scrollTo(0, tabScroll[tab.id]), 250);
     return () => clearTimeout(id);
-  }, [pathname]);
+  }, [pathname, fromHq]);
 
   const select = (tab) => {
-    const active = TABS.find((t) => t.isActive(pathname));
+    const active = TABS.find((t) => tabIsActive(t, pathname, fromHq));
     if (active && active.id !== tab.id) {
       tabScroll[active.id] = window.scrollY; // save the leaving tab's position
       // Save the leaving tab's deepest route so it can be restored later.
       const stack = tabStacks[active.id];
       if (pathname !== active.to && stack[stack.length - 1] !== pathname) stack.push(pathname);
     }
+    if (tab.id === "hq") {
+      // Opening HQ from its own tab: remember this screen as the parent,
+      // unless we are already inside HQ (a floor opened from the hub).
+      if (!isHqHub(pathname) && !isViaHq()) noteHqOpenFrom(pathname, hash);
+    } else {
+      setViaHq(false);
+    }
     if (active && active.id === tab.id) {
       // Re-selecting the active tab resets it to its root route and top.
       tabStacks[tab.id] = [];
       tabScroll[tab.id] = 0;
+      if (tab.id === "hq") setViaHq(false);
       navigate({ to: tab.to });
       window.scrollTo(0, 0);
       return;
     }
     // Returning to a tab resumes its saved nested route, if it has one.
     const stack = tabStacks[tab.id];
-    navigate({ to: stack.length > 0 ? stack[stack.length - 1] : tab.to });
+    const next = stack.length > 0 ? stack[stack.length - 1] : tab.to;
+    if (tab.id === "hq") setViaHq(false);
+    navigate({ to: next });
   };
 
   return (
@@ -101,7 +114,7 @@ export default function BottomTabs() {
     >
       <div className="tab-bar mx-auto flex max-w-4xl">
         {TABS.map((tab) => {
-          const active = tab.isActive(pathname);
+          const active = tabIsActive(tab, pathname, fromHq);
           const Icon = tab.icon;
           // Locked until reached: greyed out, "???", and not tappable.
           if (tab.open && !tab.open(state) && !active) {

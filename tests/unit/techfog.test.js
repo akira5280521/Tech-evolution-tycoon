@@ -44,12 +44,16 @@ test("Mainframes reveals that era's projects, not Silicon's or later", () => {
   }
 });
 
-test("reaching an era keeps those projects revealed after prestige", () => {
+// Owner, Dec 6, 2026: nothing past this run's year shows, even if an earlier
+// run reached it (a 1977 run never sees a 2009 project).
+test("after prestige, projects past this run's year are hidden again", () => {
   const s = at("timber", { bestEra: BUSINESSES.findIndex((b) => b.id === "mainframes") });
   assert.ok(eraReachedIndex(s) >= BUSINESSES.findIndex((b) => b.id === "mainframes"));
-  assert.equal(techRevealed(s, researchItem("srv-mark1")), true);
-  assert.equal(techRevealed(s, researchItem("store-tape")), true);
+  assert.equal(techRevealed(s, researchItem("srv-mark1")), false, "1951 is past a Timber Camp run's year");
   assert.equal(techRevealed(s, researchItem("srv-7090")), false);
+  const late = at("mainframes", { bestEra: BUSINESSES.findIndex((b) => b.id === "mainframes") });
+  assert.equal(techRevealed(late, researchItem("srv-mark1")), true);
+  assert.equal(techRevealed(late, researchItem("store-tape")), true);
 });
 
 test("search matches a revealed name and never a hidden one", () => {

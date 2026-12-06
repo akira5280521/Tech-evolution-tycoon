@@ -12,14 +12,17 @@ test("a tab lists oldest to newest, then cheapest first", () => {
   assert.deepEqual(benchListOrder(list).parts.map((p) => p.id), ["d", "b", "c", "a"]);
 });
 
-test("the Orchard II CPU tab: 8080, then 6502, then Z80 by year, with the 6502 first because it fits", () => {
+// Owner, Dec 6, 2026: strict year order everywhere; a part that fits the PC
+// gets a FITS CURRENT BUILD badge instead of moving to the top.
+test("the Orchard II CPU tab: 8080, then 6502, then Z80 by year, even though the 6502 fits", () => {
   const counts = { "b-orchard2": 1 };
   const cpus = ["c-8080", "c-6502", "c-z80"].map(part).filter(Boolean);
   assert.equal(cpus.length, 3);
   const byYear = benchListOrder(cpus).parts.map((p) => p.id);
   assert.deepEqual(byYear, ["c-8080", "c-6502", "c-z80"]);
   const fits = (p) => !fitPart(counts, "bench", p.id).reason;
-  assert.deepEqual(benchListOrder(cpus, { counts, fits }).parts.map((p) => p.id), ["c-6502", "c-8080", "c-z80"]);
+  assert.ok(fits(part("c-6502")) && !fits(part("c-8080")), "the 6502 is the one that fits the Orchard II");
+  assert.deepEqual(benchListOrder(cpus, { counts, fits }).parts.map((p) => p.id), ["c-8080", "c-6502", "c-z80"]);
 });
 
 test("only the newest few stay on screen until SHOW OLDER; what is on the bench always shows", () => {

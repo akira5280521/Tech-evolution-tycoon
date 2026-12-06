@@ -2056,14 +2056,15 @@ export function benchTabSoon(reached, later) {
 
 // The order of a bench tab: the newest few the company's year has reached
 // (plus anything on the bench) stay on screen, older ones behind SHOW OLDER.
-// What shows is listed parts-that-fit first, each group oldest to newest,
-// then cheapest first, so the next part in history reads in order.
+// What shows is listed strictly oldest to newest, then cheapest first
+// (docs/game-rules.md, timeline integrity); parts that fit the PC carry a
+// FITS CURRENT BUILD badge instead of jumping the queue. `fits` stays in the
+// signature for callers that pass it.
 export const BENCH_SHOWN = 6;
-export function benchListOrder(reached, { counts = {}, showAll = false, fits = () => true, shown = BENCH_SHOWN } = {}) {
+export function benchListOrder(reached, { counts = {}, showAll = false, shown = BENCH_SHOWN } = {}) {
   const newest = reached.slice().sort((a, b) => b.year - a.year || b.cost - a.cost);
   const keep = newest.filter((part, i) => showAll || i < shown || (counts[part.id] || 0) > 0);
-  const fitting = new Map(keep.map((p) => [p.id, !!fits(p)]));
-  keep.sort((a, b) => Number(fitting.get(b.id)) - Number(fitting.get(a.id)) || a.year - b.year || a.cost - b.cost || a.name.localeCompare(b.name));
+  keep.sort((a, b) => a.year - b.year || a.cost - b.cost || a.name.localeCompare(b.name));
   return { parts: keep, hiddenOld: reached.length - keep.length };
 }
 

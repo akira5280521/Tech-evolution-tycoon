@@ -1033,7 +1033,7 @@ export const BENCH_MONITORS = [
   monitor("y-aw3423", "Martianware AW3423DW", 2022, "mon-aw3423", ["hdmi", "dp"], 42, "2022: a curved quantum-dot OLED at 175 Hz."),
   monitor("y-pg32", "Abacus ROG Swift PG32UCDM", 2024, "mon-pg32", ["hdmi", "dp"], 48, "2024: 4K OLED at 240 Hz."),
   monitor("y-adm3a", "Leer Seagull ADM-3A", 1976, "mon-adm3a", ["serial"], 0.6, "1976: a 12-inch video terminal, 80 by 24, $995 built; how an Altair got a screen."),
-  monitor("y-trsvd", "Radio Shed Video Display", 1977, "mon-trsvd", ["composite"], 0.6, "1977: a 12-inch black-and-white monitor rebuilt from an RCA TV."),
+  monitor("y-trsvd", "Radio Shed Video Display", 1977, "mon-trsvd", ["composite"], 0.6, "1977: a monitor rebuilt from a 12-inch black-and-white CRT television."),
   monitor("y-supermod", "Mod Squad Sup'R'Mod II", 1978, "mon-supermod", ["composite"], 0.5, "1978: turns composite video into TV channel 33, $29.95; most homes' first screen."),
   monitor("y-mon3", "Orchard Monitor III", 1980, "mon-mon3", ["composite"], 0.7, "1980: a 12-inch green-phosphor monitor for crisp text."),
   monitor("y-1701", "Commodious 1701", 1983, "mon-1701", ["composite"], 0.75, "1983: a 13-inch color monitor with composite and luma/chroma inputs."),

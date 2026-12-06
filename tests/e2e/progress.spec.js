@@ -11,7 +11,9 @@ const tutorial = { seen: [], done: true, skipped: false, replay: false, tips: []
 const save = (extra = {}) => ({
   version: 7, cash: 1e6, lifetime: 1e6, investors: 0, lastSeen: Date.now(), supply: {}, sawPit: true, tutorial,
   nextWindfallAt: Date.now() + 9e9, nextDilemmaAt: Date.now() + 9e9, nextBubbleAt: Date.now() + 9e9,
-  biz: BUSINESSES.slice(0, CPU + 1).map((cfg, i) => row(cfg.id, i < 4 || i === CPU ? 10 : 0)),
+  // The Home PC era is owned: the 8080 (1974) only shows once the company's
+  // year has reached it (timeline integrity, Dec 6, 2026).
+  biz: BUSINESSES.slice(0, Math.max(CPU, HOMEPC) + 1).map((cfg, i) => row(cfg.id, i < 4 || i === CPU || i === HOMEPC ? 10 : 0)),
   data: 5,
   ...extra,
 });

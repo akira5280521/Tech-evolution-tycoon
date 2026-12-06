@@ -1,5 +1,6 @@
 import { COMPUTE_RECORDS, COMPUTE_RECORD_TOKENS, EXAFLOP_NOTE, MOORE_START, computePower, flopsLabel, mooreLine, moorePoints } from "@/lib/compute";
 import { exhibitStatus } from "@/lib/museum";
+import { playerYear } from "@/lib/eraYear";
 
 // The museum's RECORDS wing: your compute power against the real record
 // holders, and the PC chips against Moore's Law.
@@ -7,6 +8,10 @@ export default function RecordsSection({ state }) {
   const have = computePower(state);
   const passed = new Set(state.computeRecords || []);
   const next = COMPUTE_RECORDS.find((r) => !passed.has(r.id) && have < r.flops);
+  // A record from a year the company hasn't reached keeps its FLOPS target
+  // (the goal) but not its machine's name or story (docs/game-rules.md).
+  const year = playerYear(state);
+  const future = (r) => r.year > year;
   return (
     <section data-records className="space-y-3">
       <div className="border-2 border-[var(--game-border)] bg-[var(--game-card)] p-2">
@@ -17,7 +22,7 @@ export default function RecordsSection({ state }) {
         </p>
         {next && (
           <p data-compute-next={next.id} className="mt-1 font-term text-lg leading-6 text-[var(--game-fg)]">
-            Next: {next.name}, {flopsLabel(next.flops)} ({next.year})
+            {future(next) ? `Next record: ${next.year}: ???, ${flopsLabel(next.flops)}` : `Next: ${next.name}, ${flopsLabel(next.flops)} (${next.year})`}
           </p>
         )}
       </div>
@@ -27,9 +32,13 @@ export default function RecordsSection({ state }) {
           <article key={r.id} data-record={r.id} data-passed={done ? "1" : "0"} className={`border-2 p-2 ${done ? "border-[var(--game-accent)] bg-[var(--game-card)]" : "border-[var(--game-border)] opacity-80"}`}>
             <h3 className={`break-words font-pixel text-[0.5rem] leading-4 ${done ? "text-[var(--game-accent)]" : "text-[var(--game-muted)]"}`}>
               {done ? "✓ " : ""}
-              {r.name.toUpperCase()} · {r.year} · {flopsLabel(r.flops)}
+              {future(r) ? `${r.year}: ??? · ${flopsLabel(r.flops)}` : `${r.name.toUpperCase()} · ${r.year} · ${flopsLabel(r.flops)}`}
             </h3>
-            <p className="mt-1 break-words font-term text-lg leading-6 text-[var(--game-fg)]">{r.text}</p>
+            {future(r) ? (
+              <p data-record-future className="mt-1 break-words font-term text-lg leading-6 text-[var(--game-muted)]">Requires {r.year}.</p>
+            ) : (
+              <p className="mt-1 break-words font-term text-lg leading-6 text-[var(--game-fg)]">{r.text}</p>
+            )}
           </article>
         );
       })}

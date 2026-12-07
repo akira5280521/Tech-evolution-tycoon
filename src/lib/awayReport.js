@@ -1,7 +1,6 @@
 // The Welcome Back card's text (T4 items 47, 36, 42): one summary, the bins
 // that were FULL folded into a single line, and the away-time cap.
-import { AWAY_SHIFTS, INVESTOR_MILESTONES, SOFT_ERA_RATE, awayShifts, hasPerk, offlineCapMs } from "./empire.js";
-import { BUSINESSES } from "./gameConfig.js";
+import { AWAY_SHIFTS, INVESTOR_MILESTONES, awayShifts, hasPerk, offlineCapMs } from "./empire.js";
 import { playerYear } from "./eraYear.js";
 
 export function awayLabel(ms) {
@@ -31,15 +30,6 @@ export function awayCap(state, rawAwayMs) {
   const next = INVESTOR_MILESTONES.find((m) => (m.id === "away-36" || m.id === "away-48") && !hasPerk(state, m.id)) || null;
   const shift = AWAY_SHIFTS[awayShifts(state)] || null;
   return { capMs, capped, next, shift };
-}
-
-// The soft era cap's line (empire.js replayAway): how long away pay ran slowed
-// because this run had earned enough for the next era. "" when it didn't.
-export function softLine(soft) {
-  if (!soft || !(Number(soft.ms) >= 60_000)) return "";
-  const era = BUSINESSES.find((cfg) => cfg.id === soft.era)?.name;
-  if (!era) return "";
-  return `Away pay ran at ${Math.round(SOFT_ERA_RATE * 100)}% for ${awayLabel(soft.ms)} once you had earned enough for ${era}: open it to get full pay again.`;
 }
 
 // End-of-shift briefing (owner, Dec 7, 2026): one dry line from the office,

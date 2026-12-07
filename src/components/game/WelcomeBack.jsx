@@ -1,6 +1,6 @@
 import { money } from "@/lib/gameConfig";
 import { fullMoney } from "@/lib/fullNumber";
-import { awayCap, awayLabel, binsLine, shiftBriefing, softLine } from "@/lib/awayReport";
+import { awayCap, awayLabel, binsLine, shiftBriefing } from "@/lib/awayReport";
 
 const cap = (s) => `${s[0].toUpperCase()}${s.slice(1)}`;
 const rd = (n) => (n >= 100 ? Math.round(n).toLocaleString("en-US") : n.toFixed(1));
@@ -11,7 +11,6 @@ export default function WelcomeBack({ report, onDismiss, state }) {
   if (!report) return null;
   const bins = binsLine(report.full);
   const briefing = shiftBriefing(state, report.rawAwayMs ?? report.awayMs);
-  const slowed = softLine(report.soft);
   const { capMs, capped, next, shift } = awayCap(state, report.rawAwayMs ?? report.awayMs);
   return (
     <div
@@ -55,9 +54,6 @@ export default function WelcomeBack({ report, onDismiss, state }) {
             {bins && <li data-offline-bins>{bins}</li>}
           </ul>
         )}
-        {slowed ? (
-          <p data-offline-soft className="mt-2 shrink-0 font-term text-base leading-5 text-[var(--game-accent)]">{slowed}</p>
-        ) : null}
         <p data-offline-cap className="mt-2 shrink-0 font-term text-sm leading-5 text-[var(--game-muted)]">
           {capped ? `Away time pays for up to ${Math.round(capMs / 3600e3)}h, and you hit it.` : `Away time pays for up to ${Math.round(capMs / 3600e3)}h.`}
           {next ? ` ${next.title} (${next.at.toLocaleString("en-US")} investors) raises it.` : ""}

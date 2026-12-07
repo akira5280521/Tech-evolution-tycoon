@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
-import { SHIFT_BRIEFINGS, briefingBand, shiftBriefing, softLine } from "../../src/lib/awayReport.js";
+import { SHIFT_BRIEFINGS, briefingBand, shiftBriefing } from "../../src/lib/awayReport.js";
 
 const H = 3600e3;
 const at = (id) => {
@@ -37,11 +37,4 @@ test("ten decades, three lines each, short and plain", () => {
     assert.match(line, /[.!]$/, line);
     assert.doesNotMatch(line, /IBM|Intel|Microsoft|Apple|Cisco|Nvidia|AOL|Slack/i, line);
   }
-});
-
-test("the slowdown line names the era and the time; nothing for under a minute", () => {
-  assert.equal(softLine(null), "");
-  assert.equal(softLine({ era: "ics", ms: 30e3 }), "");
-  assert.equal(softLine({ era: "nope", ms: 2 * H }), "");
-  assert.equal(softLine({ era: "ics", ms: 6 * H + 10 * 60e3 }), "Away pay ran at 25% for 6h 10m once you had earned enough for Integrated Circuits: open it to get full pay again.");
 });

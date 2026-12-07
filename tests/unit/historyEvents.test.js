@@ -165,7 +165,8 @@ test("mega-projects are in historical order and the cable is first and cheapest"
   assert.equal(PROJECTS[1].check({ careerEarnings: 1e8 }), true);
   assert.ok(CABLE_NEED < MAINFRAME_NEED);
   assert.match(PROJECTS[0].blurb, /\$5\.00M/);
-  assert.ok(CONTRACTS.map((row) => row.id).join() === "census,codebreak,ballistics");
+  // Slice 2 (Dec 7, 2026) added four material contracts after the first three.
+  assert.ok(CONTRACTS.map((row) => row.id).join() === "census,codebreak,ballistics,airline,bankpcs,y2k,renderfarm");
 });
 
 test("a finished contract pays tokens and is not offered again", () => {

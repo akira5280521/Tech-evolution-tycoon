@@ -1,5 +1,11 @@
-// Early-era historical contracts, step 1. One at a time, fixed order, offered
-// when that era is reached. The deadline only runs while the app is open.
+// Historical contracts. One at a time, fixed order, offered when that era is
+// reached. The deadline only runs while the app is open.
+//
+// From the 1960s on (HQ slice 2, owner, Dec 7, 2026: the evolving supply
+// chain) a contract also asks for materials from the warehouse, so the early
+// eras' copper, glass and wood stay useful. They are taken from stock only
+// when the contract is handed in, never on accept: failing or skipping costs
+// nothing, and the contract waits for the materials if they run short.
 
 import { indexOfBusiness } from "./gameConfig.js";
 
@@ -31,7 +37,64 @@ export const CONTRACTS = [
     minutes: 10,
     reward: { tokens: 2, cash: 150 },
   },
+  // SABRE, the first big airline booking system, went live in 1964 on a pair
+  // of mainframes with terminals wired in over phone lines.
+  {
+    id: "airline",
+    era: "mainframes",
+    title: "AIRLINE RESERVATIONS",
+    text: "An airline wants its seats booked by computer: 150 mainframe runs in 10 minutes, plus copper for the terminal lines and glass for the screens.",
+    need: 150,
+    minutes: 10,
+    materials: [{ key: "copper", amount: 400 }, { key: "glass", amount: 200 }],
+    reward: { tokens: 3, cash: 180 },
+  },
+  // Banks put PCs on every desk through the 1980s.
+  {
+    id: "bankpcs",
+    era: "homepc",
+    title: "OFFICE PCS FOR A BANK",
+    text: "A bank is putting a computer on every desk: 60 home computer runs in 15 minutes, plus glass for the screens, copper for the wiring and wood for the desks.",
+    need: 60,
+    minutes: 15,
+    materials: [{ key: "glass", amount: 300 }, { key: "copper", amount: 200 }, { key: "wood", amount: 200 }],
+    reward: { tokens: 3, cash: 240 },
+  },
+  // The year 2000 date fix: offices checked and patched every PC through 1999,
+  // with backup power ready for New Year's Eve.
+  {
+    id: "y2k",
+    era: "multimedia",
+    title: "Y2K PATCHING",
+    text: "Every PC in the head office needs its date fixed before New Year's Eve 1999: 40 multimedia PC runs in 15 minutes, plus copper to wire the backup generators.",
+    need: 40,
+    minutes: 15,
+    materials: [{ key: "copper", amount: 600 }],
+    reward: { tokens: 4, cash: 300 },
+  },
+  // Film studios rendered on racks of graphics workstations from the late
+  // 1990s on.
+  {
+    id: "renderfarm",
+    era: "gpu",
+    title: "A RENDER FARM",
+    text: "A film studio needs a render farm for its next feature: 30 graphics card runs in 15 minutes, plus copper for power and glass for the review screens.",
+    need: 30,
+    minutes: 15,
+    materials: [{ key: "copper", amount: 1000 }, { key: "glass", amount: 500 }],
+    reward: { tokens: 4, cash: 300 },
+  },
 ];
+
+// The materials a contract asks for, each with what the warehouse holds now.
+export function contractMaterials(state, spec) {
+  return (spec?.materials || []).map((m) => ({ ...m, have: Math.floor(state?.supply?.[m.key] || 0) }));
+}
+
+// True when the warehouse holds everything the contract asks for.
+export function materialsReady(state, spec) {
+  return contractMaterials(state, spec).every((m) => m.have >= m.amount);
+}
 
 function eraReached(state, eraId) {
   const i = indexOfBusiness(eraId);
@@ -111,6 +174,12 @@ export function finishContract(state) {
   const live = readContract(state.contract);
   const spec = live && contractSpec(live.id);
   if (!live || !spec) return null;
+  if (!materialsReady(state, spec)) return null;
+  if (spec.materials?.length) {
+    const supply = { ...(state.supply || {}) };
+    for (const m of spec.materials) supply[m.key] = Math.max(0, (supply[m.key] || 0) - m.amount);
+    state.supply = supply;
+  }
   state.contractsDone = [...new Set([...(state.contractsDone || []), spec.id])];
   state.contract = null;
   if (spec.reward.tokens) state.tokens = (state.tokens || 0) + spec.reward.tokens;
@@ -142,11 +211,14 @@ export function tickContracts(state, now, { hidden = false } = {}) {
     return notes;
   }
   if (live.status === "active") {
-    if (live.progress >= spec.need) {
+    // Runs done: hand it in once the warehouse holds the materials.
+    if (live.progress >= spec.need && materialsReady(state, spec)) {
       notes.push({ type: "contract-done", id: spec.id, spec });
       return notes;
     }
-    if (live.deadlineAt && now >= live.deadlineAt) {
+    // Runs done and waiting only for materials: the clock stops, so a short
+    // shelf never fails a finished job.
+    if (live.progress < spec.need && live.deadlineAt && now >= live.deadlineAt) {
       failContract(state, now);
       notes.push({ type: "contract-fail", id: spec.id, spec });
     }

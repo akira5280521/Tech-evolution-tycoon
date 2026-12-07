@@ -45,7 +45,7 @@ export function isHqTabPage(pathname) {
 // Any screen reached from an HQ floor card, room tile or plant card.
 export function isHqSubPage(pathname) {
   const path = normPath(pathname);
-  return isHqTabPage(path) || path.startsWith("/facilities") || path.startsWith("/garage");
+  return isHqTabPage(path) || path.startsWith("/facilities") || path.startsWith("/garage") || path.startsWith("/warehouse");
 }
 
 let viaHq = false;
@@ -108,6 +108,8 @@ export function backTarget(pathname) {
 export function tabIsActive(tab, pathname, fromHq = viaHq) {
   const path = normPath(pathname);
   if (fromHq && isHqTabPage(path)) return tab.id === "hq";
+  // B2 Warehouse has no bottom-bar tab of its own: it is an HQ floor.
+  if (path.startsWith("/warehouse")) return tab.id === "hq";
   return typeof tab.isActive === "function" ? !!tab.isActive(path) : false;
 }
 

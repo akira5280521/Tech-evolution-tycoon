@@ -1,5 +1,5 @@
 import { BUSINESSES, FOREMAN_COST, UPGRADE_MS, eraOpen, investorsFor, money } from "@/lib/gameConfig";
-import { LAB_CLEAN, empireFactors, installSecondsLeft, hasPerk, isMastered, masteryNeed, overclockOn, upgradeOffer, upgradesOf } from "@/lib/empire";
+import { LAB_CLEAN, empireFactors, incomePerSecond, installSecondsLeft, hasPerk, isMastered, masteryNeed, overclockOn, upgradeOffer, upgradesOf } from "@/lib/empire";
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { useGameState } from "./GameState";
@@ -11,12 +11,15 @@ import { FIELD_ENGINEERS } from "@/lib/stages";
 import PrestigeBar from "./PrestigeBar";
 import PrestigeReport from "./PrestigeReport";
 import BoardPage, { forkIsReady } from "./BoardPage";
+import { CONTRACTS, contractSpec, readContract } from "@/lib/contracts";
+import { ContractMaterials } from "./ContractCard";
 
 // BOOST (T3 items 10, 12, 17, 25): NOW (boosts on a timer), UPGRADES (the
 // Foreman perk, then upgrades you can afford first, owned ones folded away),
 // BONUSES (the old BOARD: permanent bonuses, the fork and the token shop) and
-// PRESTIGE (investors and starting over, moved off the GAME screen).
-export const BOOST_TABS = ["now", "upgrades", "bonuses", "prestige"];
+// PRESTIGE (investors and starting over, moved off the GAME screen) and
+// CONTRACTS (5F Executive Suite & Contracts, HQ slice 2, Dec 7, 2026).
+export const BOOST_TABS = ["now", "upgrades", "bonuses", "prestige", "contracts"];
 
 function boostTimers(state, now) {
   const out = [];
@@ -63,6 +66,7 @@ export default function BoostPage() {
     { id: "upgrades", label: "UPGRADES", short: "UPGRADE", dot: anyUpgrade || (!state.foreman && state.cash >= FOREMAN_COST) },
     { id: "bonuses", label: "BONUSES", dot: forkIsReady(state) },
     { id: "prestige", label: "PRESTIGE", dot: prestigeReady(state) },
+    { id: "contracts", label: "CONTRACTS", short: "DEALS", dot: state.contract?.status === "offered" },
   ];
   return (
     <ScreenShell title="BOOST" subtitle="" floor="boost">
@@ -75,6 +79,7 @@ export default function BoostPage() {
       {tab === "upgrades" && <UpgradesTab />}
       {tab === "bonuses" && <Embedded><BoardPage /></Embedded>}
       {tab === "prestige" && <PrestigeTab />}
+      {tab === "contracts" && <ContractsTab now={now} />}
     </ScreenShell>
   );
 }
@@ -102,6 +107,62 @@ function NowTab({ timers, now }) {
           </div>
         </Panel>
       ))}
+    </div>
+  );
+}
+
+// The contract desk: the one on offer or running, what's next, and what's
+// done. The GAME screen's pop-up and chip stay as they were.
+function ContractsTab({ now }) {
+  const { state, acceptContractOffer, skipContractOffer } = useGameState();
+  const live = readContract(state.contract);
+  const spec = live && contractSpec(live.id);
+  const done = new Set(state.contractsDone || []);
+  const next = CONTRACTS.find((c) => !done.has(c.id) && c.id !== live?.id);
+  const eraName = (id) => BUSINESSES.find((b) => b.id === id)?.name || id;
+  const pay = (c) => {
+    const cash = c.reward?.cash ? Math.max(100, incomePerSecond(state, now) * c.reward.cash) : 0;
+    return [c.reward?.tokens ? `+${c.reward.tokens} era tokens` : null, cash ? `${money(cash)} (cash)` : null].filter(Boolean).join(", ");
+  };
+  return (
+    <div data-boost-contracts className="space-y-2">
+      {spec ? (
+        <Panel>
+          <div data-contract-desk={spec.id} data-contract-status={live.status}>
+            <p className="font-pixel text-[0.5rem] text-[var(--game-violet)]">{live.status === "offered" ? "ON OFFER" : "UNDER WAY"}</p>
+            <h2 className="mt-1 font-pixel text-[0.6rem] leading-5 text-[var(--game-fg)]">{spec.title}</h2>
+            <p className="mt-1 break-words font-term text-lg leading-6">{spec.text}</p>
+            {live.status === "active" ? (
+              <p data-contract-progress className="mt-1 font-term text-lg leading-6 text-[var(--game-accent)] tabular-nums">
+                {Math.min(spec.need, Math.floor(live.progress || 0))}/{spec.need} runs ·{" "}
+                {live.progress >= spec.need ? "waiting for materials" : left(Math.max(0, (live.deadlineAt || 0) - now))}
+              </p>
+            ) : null}
+            <ContractMaterials state={state} spec={spec} />
+            <p className="mt-2 font-term text-base text-[var(--game-muted)]">Pay: {pay(spec)}</p>
+            {live.status === "offered" ? (
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <button type="button" data-desk-accept onClick={acceptContractOffer} className="min-h-12 border-2 border-[var(--game-border-strong)] bg-[var(--game-panel)] px-2 font-pixel text-[0.5rem] text-[var(--game-fg)]">ACCEPT</button>
+                <button type="button" data-desk-skip onClick={skipContractOffer} className="min-h-12 border-2 border-[var(--game-violet-border)] px-2 font-pixel text-[0.5rem] text-[var(--game-violet)]">SKIP FOR NOW</button>
+              </div>
+            ) : null}
+          </div>
+        </Panel>
+      ) : (
+        <Panel>
+          <p data-contract-none className="font-term text-lg leading-6 text-[var(--game-muted)]">
+            {next ? `No contract on the desk. Next: ${next.title}, with ${eraName(next.era)}.` : "Every contract is done."}
+          </p>
+        </Panel>
+      )}
+      {done.size > 0 ? (
+        <Panel>
+          <h2 className="font-pixel text-[0.55rem] text-[var(--game-accent)]">DONE</h2>
+          <ul data-contracts-done className="mt-1 font-term text-base leading-5 text-[var(--game-fg)]">
+            {CONTRACTS.filter((c) => done.has(c.id)).map((c) => <li key={c.id} data-contract-done={c.id}>{c.title}</li>)}
+          </ul>
+        </Panel>
+      ) : null}
     </div>
   );
 }

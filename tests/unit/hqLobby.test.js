@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { HQ_DIRECTORY } from "../../src/lib/hqFloors.js";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
 import { playerYear } from "../../src/lib/eraYear.js";
 import {
@@ -20,9 +21,11 @@ test("there are ten decade lobbies, each a 360x240 PNG in public/", () => {
   }
 });
 
-test("the 1970s lobby is the one Andrew approved, unchanged (lobby_1970s_b1.png)", () => {
+// The approved Dec 5 picture (was 54c72f24a309e2e2) with only its directory
+// board repainted for the new HQ floors (owner approved, Dec 6, 2026).
+test("the 1970s lobby is the one Andrew approved, with the Dec 6 directory board", () => {
   const bytes = readFileSync(new URL(`../../public${HQ_LOBBY_ART[1970]}`, import.meta.url));
-  assert.equal(createHash("sha256").update(bytes).digest("hex").slice(0, 16), "54c72f24a309e2e2");
+  assert.equal(createHash("sha256").update(bytes).digest("hex").slice(0, 16), "f40d7b2902a2faf7");
 });
 
 test("the lobby follows the decade of the newest era: everything before the 1940s is the 1930s", () => {
@@ -74,12 +77,15 @@ test("at rest the window is the lower 200 rows; a tap grows it to the full 240 (
 });
 
 test("the directory board painted in every lobby matches the HQ floors", () => {
-  assert.deepEqual(LOBBY_DIRECTORY, ["4F BOARDROOM", "3F RD LAB", "2F HARDWARE", "G SHOP FLOOR", "B1 ARCHIVES"]);
-  const hub = readFileSync(new URL("../../src/components/game/RigsHub.jsx", import.meta.url), "utf8");
-  const order = [...hub.matchAll(/<Floor id="(\w+)" floor="(\w+)"/g)].map((m) => `${m[2]}:${m[1]}`);
-  assert.deepEqual(order, ["4F:boost", "3F:rd", "G:game", "B1:progress"]); // 2F is the plants section
-  assert.ok(hub.indexOf('floor="G"') > hub.indexOf("HARDWARE"), "G Shop Floor sits below 2F");
-  assert.ok(hub.indexOf('floor="B1"') > hub.indexOf('floor="G"'), "B1 Archives is the basement");
+  assert.deepEqual(LOBBY_DIRECTORY, ["5F EXEC", "4F MACHINES", "3F WORKBENCH", "2F R&D LAB", "1F MATERIALS", "B1 ARCHIVES", "B2 WAREHOUSE"]);
+  // Every floor on the HQ screen except the lobby itself, in the same order
+  // and with the same floor numbers.
+  const floors = HQ_DIRECTORY.filter((f) => f.floor !== "G");
+  assert.deepEqual(LOBBY_DIRECTORY.map((line) => line.split(" ")[0]), floors.map((f) => f.floor));
+  for (const [i, line] of LOBBY_DIRECTORY.entries()) {
+    const word = line.split(" ").slice(1).join(" ");
+    assert.ok(floors[i].title.includes(word === "EXEC" ? "EXECUTIVE" : word === "MACHINES" ? "MACHINE" : word), `${line} / ${floors[i].title}`);
+  }
 });
 
 test("the lobby grows only when motion is on, and a floor tap replays the click", () => {

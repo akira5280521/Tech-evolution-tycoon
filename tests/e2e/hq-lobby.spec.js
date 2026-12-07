@@ -105,11 +105,12 @@ test("ROOM ANIMATIONS off in Settings also holds the lobby still", async ({ page
   expectClean(seen);
 });
 
-test("the directory floors match the HQ cards: 4F, 3F, 2F, G, then B1 Archives", async ({ page }) => {
+test("the directory floors match the HQ cards: 5F down to B2", async ({ page }) => {
   const seen = await open(page, "/rigs", at("homepc"));
   await tipsOff(page);
-  await expect(page.locator("[data-hq-floor] [data-floor-label]")).toHaveText(["4F", "3F", "2F", "G", "B1"]);
-  await expect(page.locator("[data-hq-floor='progress']")).toContainText("ARCHIVES");
-  await expect(page.locator("[data-hq-floor='game']")).toContainText("SHOP FLOOR");
+  await expect(page.locator("[data-hq-floor] [data-floor-label]")).toHaveText(["5F", "4F", "3F", "2F", "1F", "B1", "B2"]);
+  await expect(page.locator("[data-hq-floor='progress']")).toContainText("ARCHIVES & MUSEUM");
+  await expect(page.locator("[data-hq-floor='game']")).toContainText("MATERIALS & REFINING");
+  await expect(page.locator("[data-hq-floor='storage']")).toContainText("WAREHOUSE & SUPPLY VAULT");
   expectClean(seen);
 });

@@ -912,3 +912,14 @@ html[data-contrast="high"][data-colorblind="on"] {
 @media (prefers-reduced-motion: reduce) {
   .era-card-in { animation: none; }
 }
+
+/* HQ: the strip on the NEXT AVAILABLE EXPANSION card (src/lib/hqFloors.js).
+   A 16x8 pixel tile (scripts/art/caution_tape.py) shown at 2x, repeated
+   sideways; pixelated, so the stripes stay hard-edged. */
+.caution-tape {
+  height: 16px;
+  background-image: url("/rooms/hq/caution-tape.png");
+  background-repeat: repeat-x;
+  background-size: 32px 16px;
+  image-rendering: pixelated;
+}

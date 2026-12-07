@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
-import { FlaskConical, Gamepad2, Lock, Trophy, Zap } from "lucide-react";
+import { FlaskConical, Gamepad2, Lock, Package, Trophy, Zap } from "lucide-react";
 import { HUB_ITEMS, HUB_LABEL } from "@/lib/hub";
 import { setViaHq } from "@/lib/hqNav";
 import { cleanCompanyName, companyName } from "@/lib/company";
@@ -11,6 +11,9 @@ import { hqCardHasDot, readyDots } from "@/lib/ready";
 import { ReadyDot } from "./ReadyDot";
 import FloorArt from "./FloorArt";
 import HqLobby, { useHqLobby } from "./HqLobby";
+import StageBar from "./StageBar";
+import { roomJob } from "@/lib/facilities";
+import { expansionNeed, floorInfo, hqExpansions, stateFlavor } from "@/lib/hqFloors";
 
 function GoButton({ id, disabled }) {
   const cls = `inline-flex min-h-12 min-w-14 shrink-0 self-center items-center justify-center border-2 px-3 font-pixel text-[0.55rem] shadow-[3px_3px_0_0_#000] ${
@@ -48,11 +51,11 @@ function RoomTile({ id, label, to, hash, locked, dot, need }) {
 
 // A department: a card labelled with its floor, a heading that opens the
 // department, and its rooms as tiles.
-function Floor({ id, floor, title, icon: Icon, to, dot, children, headAttr }) {
+function Floor({ id, floor, title, icon: Icon, to, hash, dot, children, headAttr, art = true }) {
   return (
     <section data-hq-floor={id} className="border-2 border-[var(--game-border-strong)] bg-[var(--game-card)] p-2 shadow-[4px_4px_0_0_#000]">
-      <Link to={to} tabIndex={-1} aria-hidden="true" onClick={() => setViaHq(true)} className="mb-2 block"><FloorArt floor={id} /></Link>
-      <Link to={to} {...headAttr} onClick={() => setViaHq(true)} className="relative flex min-h-12 items-center gap-2 px-1">
+      {art && <Link to={to} hash={hash} tabIndex={-1} aria-hidden="true" onClick={() => setViaHq(true)} className="mb-2 block"><FloorArt floor={id} /></Link>}
+      <Link to={to} hash={hash} {...headAttr} onClick={() => setViaHq(true)} className="relative flex min-h-12 items-center gap-2 px-1">
         <span data-floor-label className="shrink-0 border-2 border-[var(--game-violet-border)] px-1 font-pixel text-[0.5rem] leading-5 text-[var(--game-violet)]">{floor}</span>
         <Icon className="h-5 w-5 shrink-0 text-[var(--game-accent)]" aria-hidden="true" />
         <span className="min-w-0 flex-1 font-pixel text-[0.6rem] leading-5 text-[var(--game-accent)]">{title} &gt;</span>
@@ -63,9 +66,53 @@ function Floor({ id, floor, title, icon: Icon, to, dot, children, headAttr }) {
   );
 }
 
+// The building's one NEXT AVAILABLE EXPANSION (src/lib/hqFloors.js): caution
+// tape and what opens it, or, while its room is being built, the renovation
+// bar and a line of construction news from the company's decade.
+function ExpansionCard({ exp, state }) {
+  const job = roomJob(state, exp.facilityId);
+  const renovating = exp.status === "renovating";
+  const body = (
+    <>
+      <div className="caution-tape" aria-hidden="true" />
+      <div className="px-1 py-2">
+        <p className="font-pixel text-[0.5rem] leading-4 text-[var(--game-accent)]">NEXT AVAILABLE EXPANSION</p>
+        <p data-expansion-label className="mt-1 font-pixel text-[0.55rem] leading-5 text-[var(--game-fg)]">{exp.label}</p>
+        {renovating ? (
+          <>
+            {job ? <StageBar job={job} kind="room" title={`RENOVATING ${exp.label}`} className="mt-1" /> : <p className="mt-1 font-term text-base leading-5 text-[var(--game-muted)]">The crew is on its way.</p>}
+            <p data-expansion-flavor className="mt-1 break-words font-term text-base leading-5 text-[var(--game-muted)]">{stateFlavor(state)}</p>
+          </>
+        ) : (
+          <p data-hub-need className="mt-1 flex items-start gap-1 font-pixel text-[0.5rem] leading-4 text-[var(--game-dim)]">
+            <Lock data-lock-icon className="mt-px h-3 w-3 shrink-0" aria-hidden="true" />
+            <span className="min-w-0 break-words">{expansionNeed(state, exp)}</span>
+          </p>
+        )}
+      </div>
+      <div className="caution-tape" aria-hidden="true" />
+    </>
+  );
+  const cls = "block overflow-hidden border-2 border-[var(--game-accent)] bg-[var(--game-panel)] shadow-[3px_3px_0_0_#000]";
+  if (renovating) {
+    return (
+      <Link to="/facilities/$facilityId" params={{ facilityId: exp.facilityId }} data-hq-expansion={exp.id} data-expansion-status="renovating" data-hub-item={exp.facilityId} onClick={() => setViaHq(true)} className={cls}>
+        {body}
+      </Link>
+    );
+  }
+  return (
+    <div data-hq-expansion={exp.id} data-expansion-status="locked" data-hub-item={exp.facilityId} data-locked="" aria-label={`${exp.label}, next available expansion`} className={cls}>
+      {body}
+    </div>
+  );
+}
+
 // HQ (T3 item 32): the company building, one card per department, top floor
-// first. Each card lists its rooms; a red dot means something is ready there,
-// a grey tile is a room not open yet.
+// first (the B2-to-5F directory in src/lib/hqFloors.js). Each card lists its
+// rooms; a red dot means something is ready there. Rooms that open later
+// appear one at a time as the NEXT AVAILABLE EXPANSION; anything further
+// ahead stays hidden.
 export default function RigsHub() {
   const { state, noteTutorialPage } = useGameState();
   useEffect(() => { noteTutorialPage?.("hq"); }, [noteTutorialPage]);
@@ -74,41 +121,65 @@ export default function RigsHub() {
   const prestigeOpen = (state.investors || 0) > 0 || !!state.prestiged || (state.lifetime || 0) >= 1e8 || investorsFor(state.lifetime) > 0;
   const plantDot = HUB_ITEMS.some((item) => item.open(state) && hqCardHasDot(dots, item.id));
   const lobby = useHqLobby();
+  const exps = hqExpansions(state);
+  const exp = (id) => exps.find((e) => e.id === id);
+  const plant = (id) => HUB_ITEMS.find((item) => item.id === id);
   return (
     <ScreenShell title={HUB_LABEL} subtitle={cleanCompanyName(state.companyName) ? `${companyName(state)}: your company, floor by floor.` : "Your company, floor by floor."}>
       <HqLobby lobby={lobby} />
       <div data-hq-floors data-picked={lobby.picked || undefined} onClickCapture={lobby.onClickCapture} className="space-y-3">
-        <Floor id="boost" floor="4F" title="BOARDROOM · BOOST" icon={Zap} to="/boost" dot={(dots.boost || []).length > 0}>
+        <Floor id="boost" floor={floorInfo("boost").floor} title={floorInfo("boost").title} icon={Zap} to="/boost" dot={(dots.boost || []).length > 0}>
           <RoomTile id="boost-now" label="NOW" to="/boost" hash="now" />
           <RoomTile id="boost-upgrades" label="UPGRADES" to="/boost" hash="upgrades" dot={(dots.boost || []).length > 0} />
           <RoomTile id="boost-bonuses" label="BONUSES" to="/boost" hash="bonuses" />
           <RoomTile id="boost-prestige" label="PRESTIGE" to="/boost" hash="prestige" locked={!prestigeOpen} need="Later" />
         </Floor>
-        <Floor id="rd" floor="3F" title="R&D LAB" icon={FlaskConical} to="/research" headAttr={{ "data-hub-rd": "" }} dot={research.length > 0 || (dots.tech || []).length > 0}>
+        <section data-hq-floor="plants" className="border-2 border-[var(--game-border-strong)] bg-[var(--game-card)] p-2 shadow-[4px_4px_0_0_#000]">
+          <div className="mb-2"><FloorArt floor="plants" /></div>
+          <div className="relative flex min-h-12 items-center gap-2 px-1">
+            <span data-floor-label className="shrink-0 border-2 border-[var(--game-violet-border)] px-1 font-pixel text-[0.5rem] leading-5 text-[var(--game-violet)]">{floorInfo("plants").floor}</span>
+            <span className="min-w-0 flex-1 font-pixel text-[0.6rem] leading-5 text-[var(--game-accent)]">{floorInfo("plants").title}</span>
+            <ReadyDot show={plantDot} testId="floor-plants" />
+          </div>
+          <div data-hub-menu className="mt-2 grid grid-cols-1 gap-2 min-[480px]:grid-cols-2">
+            <PlantCard item={plant("servers")} state={state} dots={dots} />
+            {["mine", "cluster"].map((id) => {
+              const e = exp(id);
+              if (!e.show) return null;
+              return e.status === "built" ? <PlantCard key={id} item={plant(id)} state={state} dots={dots} /> : <ExpansionCard key={id} exp={e} state={state} />;
+            })}
+          </div>
+        </section>
+        {exp("bench").show && (exp("bench").status === "built" ? (
+          <section data-hq-floor="bench" className="border-2 border-[var(--game-border-strong)] bg-[var(--game-card)] p-2 shadow-[4px_4px_0_0_#000]">
+            <div className="relative flex min-h-12 items-center gap-2 px-1">
+              <span data-floor-label className="shrink-0 border-2 border-[var(--game-violet-border)] px-1 font-pixel text-[0.5rem] leading-5 text-[var(--game-violet)]">{floorInfo("bench").floor}</span>
+              <span className="min-w-0 flex-1 font-pixel text-[0.6rem] leading-5 text-[var(--game-accent)]">{floorInfo("bench").title}</span>
+            </div>
+            <div className="mt-2 grid grid-cols-1 gap-2">
+              <PlantCard item={plant("bench")} state={state} dots={dots} />
+            </div>
+          </section>
+        ) : (
+          <ExpansionCard exp={exp("bench")} state={state} />
+        ))}
+        <Floor id="rd" floor={floorInfo("rd").floor} title={floorInfo("rd").title} icon={FlaskConical} to="/research" headAttr={{ "data-hub-rd": "" }} dot={research.length > 0 || (dots.tech || []).length > 0}>
           <RoomTile id="rd-queue" label="QUEUE" to="/research" hash="" />
           <RoomTile id="rd-tech" label="TECH" to="/research" hash="tech" dot={(dots.tech || []).length > 0} />
           <RoomTile id="rd-specialty" label="SPECIALTY" to="/research" hash="specialty" dot={research.some((k) => k.startsWith("specialty:"))} />
           <RoomTile id="rd-lab" label="LAB" to="/research" hash="lab" dot={research.some((k) => k.startsWith("lab:"))} />
         </Floor>
-        <section data-hq-floor="plants" className="border-2 border-[var(--game-border-strong)] bg-[var(--game-card)] p-2 shadow-[4px_4px_0_0_#000]">
-          <div className="mb-2"><FloorArt floor="plants" /></div>
-          <div className="relative flex min-h-12 items-center gap-2 px-1">
-            <span data-floor-label className="shrink-0 border-2 border-[var(--game-violet-border)] px-1 font-pixel text-[0.5rem] leading-5 text-[var(--game-violet)]">2F</span>
-            <span className="min-w-0 flex-1 font-pixel text-[0.6rem] leading-5 text-[var(--game-accent)]">HARDWARE · PLANTS</span>
-            <ReadyDot show={plantDot} testId="floor-plants" />
-          </div>
-          <div data-hub-menu className="mt-2 grid grid-cols-1 gap-2 min-[480px]:grid-cols-2">
-            {HUB_ITEMS.map((item) => <PlantCard key={item.id} item={item} state={state} dots={dots} />)}
-          </div>
-        </section>
-        <Floor id="game" floor="G" title="SHOP FLOOR · GAME" icon={Gamepad2} to="/">
+        <Floor id="game" floor={floorInfo("game").floor} title={floorInfo("game").title} icon={Gamepad2} to="/">
           <RoomTile id="game-businesses" label="BUSINESSES" to="/" />
         </Floor>
-        <Floor id="progress" floor="B1" title="ARCHIVES · PROGRESS" icon={Trophy} to="/progress">
+        <Floor id="progress" floor={floorInfo("progress").floor} title={floorInfo("progress").title} icon={Trophy} to="/progress">
           <RoomTile id="progress-runs" label="RUNS" to="/progress" hash="runs" />
           <RoomTile id="progress-badges" label="BADGES" to="/progress" hash="badges" />
           <RoomTile id="progress-museum" label="MUSEUM" to="/progress" hash="museum" />
           <RoomTile id="progress-stats" label="STATS" to="/progress" hash="stats" />
+        </Floor>
+        <Floor id="storage" floor={floorInfo("storage").floor} title={floorInfo("storage").title} icon={Package} to="/facilities/servers" hash="storage" art={false}>
+          <RoomTile id="storage-room" label="STORAGE" to="/facilities/servers" hash="storage" />
         </Floor>
       </div>
     </ScreenShell>

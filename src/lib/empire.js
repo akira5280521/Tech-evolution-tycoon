@@ -30,7 +30,11 @@ import {
   UPGRADE_MS,
   blankSupply,
   blockedByGlass,
+  activeGateHold,
+  eraEarnNeed,
   eraOpen,
+  eraStarted,
+  gateEarnings,
   indexOfBusiness,
   isManaged,
   managerNeed,
@@ -1178,6 +1182,26 @@ export function creditBatch(state, due, now, rate = 1, stats = null) {
 // moment. Pays `rate` of the normal amount. Returns the total and per-row
 // earnings for the welcome-back report.
 const AWAY_SLICES = 720;
+// The era whose earn gate a shift away may clear (Design B, gameConfig.js):
+// the era already holding earnings, if not yet opened; otherwise the first
+// unopened era with an earn gate not yet met. Null when there is none.
+export function gateHoldTarget(state) {
+  const hold = activeGateHold(state);
+  if (hold) {
+    const i = BUSINESSES.findIndex((cfg) => cfg.id === hold.era);
+    return { id: hold.era, index: i, need: eraEarnNeed(state, i) };
+  }
+  const have = gateEarnings(state);
+  for (let i = 1; i < BUSINESSES.length; i++) {
+    const id = BUSINESSES[i].id;
+    if (eraStarted(state, id)) continue;
+    const need = eraEarnNeed(state, i);
+    if (!(need > 0) || have >= need) continue;
+    return { id, index: i, need };
+  }
+  return null;
+}
+
 export function replayAway(state, elapsed, end, rate = 1, options = {}) {
   const gains = new Array(BUSINESSES.length).fill(0);
   let facilityGain = 0;
@@ -1197,6 +1221,9 @@ export function replayAway(state, elapsed, end, rate = 1, options = {}) {
   const shortMs = {};
   const fullMs = {};
   const shortRows = {};
+  // Design B: real away time only (the pace sim's active sessions play).
+  const target = alsoManual ? null : gateHoldTarget(state);
+  const gateBefore = gateEarnings(state);
   for (let k = 0; k < slices; k++) {
     const mid = start + step * (k + 0.5);
     finishTimedWork(state, mid);
@@ -1256,7 +1283,20 @@ export function replayAway(state, elapsed, end, rate = 1, options = {}) {
     .sort((a, b) => b[1] - a[1])
     .map(([key, ms]) => ({ key, ms }));
   state.awayReplay = prevAway;
-  return { gain, rows, short, full };
+  // Earnings past the target's gate wait until that era is opened. Pay is
+  // untouched: only what the earn gates count.
+  let held = null;
+  if (target) {
+    const extra = gateEarnings(state) - Math.max(gateBefore, target.need);
+    if (extra > 0) {
+      const prior = activeGateHold(state);
+      // A hair under, so rounding can never leave the target's own gate unmet.
+      const amount = Math.max(0, (prior && prior.era === target.id ? prior.amount : 0) + extra - target.need * 1e-9);
+      state.gateHold = amount > 0 ? { era: target.id, amount } : null;
+      held = { era: target.id, amount: extra };
+    }
+  }
+  return { gain, rows, short, full, held };
 }
 
 export function creditAmount(state, amount, now = 0) {

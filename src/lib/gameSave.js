@@ -1,7 +1,7 @@
 // Shared access to the game's localStorage save slot, used by the game screen
 // (read/write) and the settings screen (read-only analytics).
 
-import { BUSINESSES, ERA_GATE, blankSupply, managerNeed, normalizeBuyMode, readEraBuild } from "./gameConfig.js";
+import { BUSINESSES, ERA_GATE, blankSupply, managerNeed, normalizeBuyMode, readEraBuild, readGateHold } from "./gameConfig.js";
 import { readStages } from "./stages.js";
 import { readRigs } from "./rigs.js";
 import { backupDue, backupSave } from "./saveBackups.js";
@@ -204,6 +204,8 @@ export function migrateSave(data) {
       : BUSINESSES.filter((cfg, i) => i > 0 && (biz[i]?.owned || 0) === 0 && (biz[i - 1]?.owned || 0) >= ERA_GATE).map((cfg) => cfg.id),
     // An era being set up after OPEN ERA: { id, startedAt, readyAt }, or none.
     eraBuild: readEraBuild(data.eraBuild),
+    // Earnings a shift away set aside from the era earn gates (Design B).
+    gateHold: readGateHold(data.gateHold),
     // Servers being installed, rooms being built, the bench PC being set up
     // (T5 items 61 and 62). Older saves have none, and every open room built.
     stages: readStages(data.stages),

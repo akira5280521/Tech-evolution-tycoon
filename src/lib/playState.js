@@ -198,6 +198,7 @@ export function applyPrestige(state, now = Date.now()) {
   ensureManagersHired(next);
   next.cash = 0;
   next.lifetime = 0;
+  next.gateHold = null; // per run, like lifetime (Design B)
   next.prestiged = true;
   next.runStartedAt = now;
   next.dilemma = null;
@@ -234,6 +235,7 @@ export function applyFork(state, now = Date.now()) {
   ensureManagersHired(next);
   next.cash = 0;
   next.lifetime = 0;
+  next.gateHold = null; // per run, like lifetime (Design B)
   next.singularities = (state.singularities || 0) + 1;
   next.runStartedAt = now;
   next.dilemma = null;

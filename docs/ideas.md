@@ -1,7 +1,9 @@
 # Ideas
 
-Designs that are worked out but not built yet. Each one links back to its
-item in [`roadmap.md`](roadmap.md). Rules that apply to all of them: parody or
+Open ideas first: designs that are worked out but not built yet. Each one
+links back to its item in [`roadmap.md`](roadmap.md). What has shipped is
+listed under [Built](#built) at the end, with the original design notes kept
+for reference. Rules that apply to all of them: parody or
 generic names only (no real company or product names), no gambling or
 chance-based rewards, and new content stays hidden ("???") until discovered.
 
@@ -11,22 +13,11 @@ chance-based rewards, and new content stays hidden ("???") until discovered.
 and feedback. The era arrival card ships with chip generations, in closed
 testing.
 
-- **Company name:** asked once at the start, editable in More. Length limit
-  and a simple word filter; it is only stored on the device. Used in ticker
-  headlines and the later HQ picture.
-- **Starter goals:** 3-5 fixed goals shown in a small card above the rows
-  until done; each pays a small fixed amount, the last one a token. Teaches
-  tap, buy, manager, next era.
 - **Tabs appear when needed:** hide a tab until it has something in it, with
   a one-line "new tab" note when it appears. Dots on tabs when something is
   affordable or finished.
 - **Quicker first manager:** check with the pacing sim that a new player
   can hire one within a few minutes.
-- **First prestige screen:** "You keep: ... You lose: ... You gain: N
-  investors (+X% income)". Shown before the first prestige only, then
-  available from a help link.
-- **Era arrival card:** year, era name, one history line and a sting; tap to
-  close; skipped during fast offline catch-up.
 - **Feedback:** floating "+$" numbers on manual payouts (capped so they
   don't flood), short vibration on buy through the device's haptics,
   hold-to-preview on Buy.
@@ -62,49 +53,10 @@ early styles can be generated in code (Web Audio), so no recordings needed.
 
 **Roadmap:** closed testing for the prestige guide, investor milestones and
 early-era contracts (history events, step 1). Later contracts are in item 2.
-Focus era is item 4. Best times per era moved to the stats page in closed
-testing.
+Focus era is item 4. The prestige guide, investor milestones and contracts
+are built (see [Built](#built)); best times per era (Run records) are not yet.
 The mid game runs from the first prestige (about 3 hours) to the first
 timeline fork (about 4 days nonstop, 11 days casual). No chance anywhere.
-
-### Prestige guide
-
-- The prestige button shows the gain now: investors you'd get, and the
-  income multiplier before and after.
-- It lights up (and the NEXT hint mentions it) once the prestige would at
-  least double your investors, a common idle-game rule of thumb. Before
-  that it says how far off that point is.
-
-### Investor milestones
-
-A fixed ladder, shown in full with locked rungs as "???" until the one
-before is reached. Example rungs to tune with the pacing sim:
-
-| Investors | Unlock |
-|---|---|
-| 10 | Start each run with 25 Sand Quarries |
-| 50 | Material-row managers stay hired through prestige |
-| 250 | Offline cap 36 hours |
-| 1,000 | Auto-buy for upgrades (toggle) |
-| 5,000 | Offline cap 48 hours |
-| 10,000 | Start runs at Integrated Circuits with one of each earlier row |
-
-- Unlocks are kept for good once reached, so a fork resetting investors
-  doesn't take them away.
-- This replaces the earlier "investor upgrade shop" idea: unlocks are
-  earned, not bought, so investors keep their single job (income).
-
-### Historical contracts
-
-- Each era has one or two contracts in a fixed order, offered when the era
-  is reached: a kind of customer, an order, a deadline, a reward (cash
-  minutes or tokens). Generic names like "census office", "moon program"
-  or "bank"; parody names where a real company would be needed.
-- One contract at a time; it waits until accepted, so it never runs while
-  the player is away. Fail or skip: nothing lost, it comes back later.
-- Examples: census tabulation (1890), wartime ballistics tables (1940s),
-  airline reservations (1960s), moon program guidance (1960s), office PCs
-  for a bank (1980s), Y2K patching (1999), a render farm (2000s).
 
 ### Mega-projects in order
 
@@ -128,7 +80,9 @@ LAN parties (2000s), Orbital Array last. Rewards stay the same.
 
 ## Chip generations
 
-**Roadmap:** closed testing.
+**Roadmap:** closed testing. **Built** for the Microprocessors and Graphics
+Cards rows (`src/lib/generations.js`); other rows are in
+[More row generations](#more-row-generations).
 
 ### Idea
 
@@ -252,85 +206,6 @@ Market.
 - Remember the last switcher choice per tab (localStorage, as a convenience).
 - Update the How to Play text and any "go to More" hints.
 - Re-run the layout test (every screen, 26 sizes, text 85-200%) after.
-
-## PC workbench
-
-**Roadmap:** item 5.
-
-### Idea
-
-A Workbench view on the Boost tab (see [Tab layout](#tab-layout)) where the player assembles a PC from parts. Each part
-slot upgrades through generations, and a complete build gives an empire-wide
-revenue bonus that grows as the parts get better. It's the most "PC" feature
-in the game and a long-term goal across runs.
-
-### Slots and generations
-
-The simple version that ships first (item 5). The [parts catalog](#parts-catalog)
-(item 6 on) replaces these tiers with real parts, adds the Motherboard,
-Power Supply and Case slots, and replaces the build bonus below with the
-Bench Score. Generic names with real dates (check each against a source
-before shipping):
-
-| Slot | Generations |
-|---|---|
-| Processor | follows the Microprocessors generations |
-| Graphics | follows the Graphics Cards generations |
-| Memory | magnetic core memory (1950s), DRAM chips (1970), DDR modules (2000) |
-| Storage | magnetic tape (1951), floppy disk (1971), hard drive in a PC (1980s), CD-ROM (mid-1980s), solid-state drive (2000s) |
-| Display | CRT monitor, flat LCD panel (2000s), OLED (2010s) |
-| Cooling | heatsink, fan, liquid cooling |
-
-### How it works
-
-- A slot's next generation unlocks when the player reaches the matching era
-  or generation, then costs tokens or data to install. Cash would reset on
-  prestige; tokens and data don't, which fits a long-term goal.
-- The build bonus is the product of the slot levels, kept inside the
-  existing soft income ceiling (for example up to +25% at a full top-tier
-  build).
-- The build survives prestige and forks.
-- Locked generations show as "???" like other locked content.
-- The screen shows the build as a pixel-art PC that changes as parts are
-  added, a good spot for the new art.
-
-### How it grows as hardware is added
-
-- **Slots open with the eras.** The Processor slot appears with
-  Microprocessors, Graphics with Graphics Cards, and Memory, Storage,
-  Display and Cooling with Home Computers. Slots for eras not discovered yet
-  show as "???".
-- **Part tiers come from generations.** Reaching a generation on an era row
-  makes that part installable: hitting the 64-bit generation on
-  Microprocessors unlocks the 64-bit processor part. Memory, Storage,
-  Display and Cooling tiers come from the Home Computers and RGB
-  Battlestations generations (more row generations).
-- **Install, don't buy.** Installing a part costs tokens or data, which
-  survive prestige, so the build is a long-term project across runs.
-- **Bottleneck rule.** As with a real PC, the build is held back by its
-  weakest part: the bonus grows with the average tier but can't go more than
-  two tiers above the weakest slot. That nudges balanced upgrades and
-  teaches a real idea.
-- **Period builds.** A small extra bonus when every part is from the same
-  decade (a "1984 build", a "2006 build"), with a Museum entry for each one
-  completed. Fits the history theme and rewards collecting.
-- **Events plug in.** Hardware history events can affect it: the memory
-  price spike doubles Memory install costs for a while, and the floppies to
-  CDs switch unlocks the CD drive part.
-- **Later, parts as materials.** If parts as materials ships, parts could be
-  assembled from items made by the era rows instead of bought with tokens.
-
-### Notes
-
-- Needs new saved state (`state.workbench`), kept in `snapshotMeta`.
-- Re-run the pacing simulation: the first fork should stay around 5-7 days
-  of nonstop play.
-- Art: the full sprite list, with years and priorities, is in
-  [`docs/art/pc-build-sprites.md`](art/pc-build-sprites.md) (45 for a first
-  Workbench, 141 in all).
-- **Rigs (HQ button):** a garage of custom PCs built at the PC Build Bench.
-  Each saved build shows its parts and stats so you can browse or show it
-  off. Andrew's idea, Nov 24, 2026; shipped in 0.0.30.
 
 ## Parts catalog
 
@@ -596,7 +471,9 @@ without adding rows or a save migration.
 
 **Roadmap:** closed testing (step 1, the early eras) and item 2 (the rest).
 The event system (eras each event fits, one-time events once a game) shipped
-in 0.0.19.
+in 0.0.19. The system is listed under [Built](#built); the
+events below are the designs, check `src/lib/storyEvents.js` and
+`src/lib/history.js` for which are in the game.
 
 Short timed events in the style of the Dot-com Bubble, each tied to one era
 and shown with a countdown. All effects are fixed and shown up front; no
@@ -773,14 +650,6 @@ chance.
   shown up front ("reaches Microprocessors at 2h 00m of run time"). Beat it
   for a bonus and a card about the kind of company it parodies. Schedules
   get tighter on later runs. Never random, never a penalty for losing.
-- **Anniversaries:** a fixed list of real dates checked against sources
-  (for example the first microprocessor in November 1971, the first PC in
-  August 1981, the first web page in 1991). The event lasts a day or two;
-  missed rewards come back next year, so nothing is lost for good.
-- **Stats page** (closed testing): lifetime earnings, prestige count, best time
-  to each era (as a simple chart, with a small token reward for beating it;
-  these records move here from the Runs tab), parts and cards collected, play
-  time.
 - **Museum completion:** the Museum becomes a timeline wall with one shelf
   per era; filling a shelf pays tokens and a permanent small bonus.
 - **Third prestige layer:** earned from singularity resets; buys permanent
@@ -791,7 +660,6 @@ chance.
   and the other way round. Biggest content item; plan it as its own world.
 - **Free-build mode:** after the last era, a sandbox Workbench with every
   collected part and lighting, any period, for screenshots and collection.
-
 
 ## From GD-10 T5 (noted, not built)
 
@@ -816,3 +684,178 @@ chance.
   Fitting out) as the first room build.
 - **Real-model room sprites for machines drawn as a grey rack (Dec 4, 2026):** 35 machine-room and rack computers (IBM 701/650/704/1401, PDP-1, CDC 6600/7600, IBM 3081/3090, z16, Earth Simulator, Fugaku, DL380, R710 and others) have no room picture yet. They stand in as one generic grey rack, marked PLACEHOLDER ART in src/lib/rooms/placeholderRacks.js. Wanted: a real-model sprite for each, then drop it from the placeholder list.
 - **Bench room: whole computers with no case:** iMac, Power Mac and similar machines have no case part, so the bench desk shows nothing for them. Wanted: a flat front sprite for each.
+
+## Built
+
+Shipped features, newest last where known. The design notes they came from
+are kept below the list.
+
+- **Company name:** asked at the start, editable in More (`src/lib/company.js`).
+- **Starter goals** (`src/lib/goals.js`).
+- **Era arrival card** (`src/lib/arrivals.js`).
+- **First prestige screen and prestige guide:** gain shown on the button, lit
+  once a prestige would double investors.
+- **Investor milestones:** the fixed ladder, kept through forks.
+- **Historical contracts:** seven, in history's order: census, code-breaking,
+  ballistics, then (HQ slice 2, #205) airline reservations, office PCs for a
+  bank, Y2K patching and a render farm, which also take older materials from
+  the warehouse when handed in. Moon program guidance is still an idea.
+- **Hardware history events:** the event system (0.0.19).
+- **Stats page** (`src/lib/statsText.js`). Best times per era (Run records)
+  are still open.
+- **Anniversaries** (`src/lib/anniversaries.js`).
+- **PC workbench and Rigs:** the 3F bench and the Rigs garage (0.0.30).
+- **Chip generations** for Microprocessors and Graphics Cards.
+- **0.0.36 batch (Dec 6-7, 2026):** HQ floor directory, 5F to B2, and the
+  next-expansion card (#203); smoother Android ticks with 1 s sliding bars
+  (#204); B2 warehouse, 1F refinery, 4F disk storage and the 5F contract desk
+  (#205); end-of-shift briefings and one-row BOOST tabs (#207); soft era caps,
+  Design B: full away pay, earnings past the next era's gate held until it is
+  opened (#208).
+
+### Design notes for built features
+
+#### First minutes
+
+- **Company name:** asked once at the start, editable in More. Length limit
+  and a simple word filter; it is only stored on the device. Used in ticker
+  headlines and the later HQ picture.
+- **Starter goals:** 3-5 fixed goals shown in a small card above the rows
+  until done; each pays a small fixed amount, the last one a token. Teaches
+  tap, buy, manager, next era.
+- **First prestige screen:** "You keep: ... You lose: ... You gain: N
+  investors (+X% income)". Shown before the first prestige only, then
+  available from a help link.
+- **Era arrival card:** year, era name, one history line and a sting; tap to
+  close; skipped during fast offline catch-up.
+
+#### Mid game
+
+##### Prestige guide
+
+- The prestige button shows the gain now: investors you'd get, and the
+  income multiplier before and after.
+- It lights up (and the NEXT hint mentions it) once the prestige would at
+  least double your investors, a common idle-game rule of thumb. Before
+  that it says how far off that point is.
+
+##### Investor milestones
+
+A fixed ladder, shown in full with locked rungs as "???" until the one
+before is reached. Example rungs to tune with the pacing sim:
+
+| Investors | Unlock |
+|---|---|
+| 10 | Start each run with 25 Sand Quarries |
+| 50 | Material-row managers stay hired through prestige |
+| 250 | Offline cap 36 hours |
+| 1,000 | Auto-buy for upgrades (toggle) |
+| 5,000 | Offline cap 48 hours |
+| 10,000 | Start runs at Integrated Circuits with one of each earlier row |
+
+- Unlocks are kept for good once reached, so a fork resetting investors
+  doesn't take them away.
+- This replaces the earlier "investor upgrade shop" idea: unlocks are
+  earned, not bought, so investors keep their single job (income).
+
+##### Historical contracts
+
+- Each era has one or two contracts in a fixed order, offered when the era
+  is reached: a kind of customer, an order, a deadline, a reward (cash
+  minutes or tokens). Generic names like "census office", "moon program"
+  or "bank"; parody names where a real company would be needed.
+- One contract at a time; it waits until accepted, so it never runs while
+  the player is away. Fail or skip: nothing lost, it comes back later.
+- Examples: census tabulation (1890), wartime ballistics tables (1940s),
+  airline reservations (1960s), moon program guidance (1960s), office PCs
+  for a bank (1980s), Y2K patching (1999), a render farm (2000s).
+
+#### Long term
+
+- **Stats page** (closed testing): lifetime earnings, prestige count, best time
+  to each era (as a simple chart, with a small token reward for beating it;
+  these records move here from the Runs tab), parts and cards collected, play
+  time.
+- **Anniversaries:** a fixed list of real dates checked against sources
+  (for example the first microprocessor in November 1971, the first PC in
+  August 1981, the first web page in 1991). The event lasts a day or two;
+  missed rewards come back next year, so nothing is lost for good.
+
+#### PC workbench
+
+**Roadmap:** item 5.
+
+##### Idea
+
+A Workbench view on the Boost tab (see [Tab layout](#tab-layout)) where the player assembles a PC from parts. Each part
+slot upgrades through generations, and a complete build gives an empire-wide
+revenue bonus that grows as the parts get better. It's the most "PC" feature
+in the game and a long-term goal across runs.
+
+##### Slots and generations
+
+The simple version that ships first (item 5). The [parts catalog](#parts-catalog)
+(item 6 on) replaces these tiers with real parts, adds the Motherboard,
+Power Supply and Case slots, and replaces the build bonus below with the
+Bench Score. Generic names with real dates (check each against a source
+before shipping):
+
+| Slot | Generations |
+|---|---|
+| Processor | follows the Microprocessors generations |
+| Graphics | follows the Graphics Cards generations |
+| Memory | magnetic core memory (1950s), DRAM chips (1970), DDR modules (2000) |
+| Storage | magnetic tape (1951), floppy disk (1971), hard drive in a PC (1980s), CD-ROM (mid-1980s), solid-state drive (2000s) |
+| Display | CRT monitor, flat LCD panel (2000s), OLED (2010s) |
+| Cooling | heatsink, fan, liquid cooling |
+
+##### How it works
+
+- A slot's next generation unlocks when the player reaches the matching era
+  or generation, then costs tokens or data to install. Cash would reset on
+  prestige; tokens and data don't, which fits a long-term goal.
+- The build bonus is the product of the slot levels, kept inside the
+  existing soft income ceiling (for example up to +25% at a full top-tier
+  build).
+- The build survives prestige and forks.
+- Locked generations show as "???" like other locked content.
+- The screen shows the build as a pixel-art PC that changes as parts are
+  added, a good spot for the new art.
+
+##### How it grows as hardware is added
+
+- **Slots open with the eras.** The Processor slot appears with
+  Microprocessors, Graphics with Graphics Cards, and Memory, Storage,
+  Display and Cooling with Home Computers. Slots for eras not discovered yet
+  show as "???".
+- **Part tiers come from generations.** Reaching a generation on an era row
+  makes that part installable: hitting the 64-bit generation on
+  Microprocessors unlocks the 64-bit processor part. Memory, Storage,
+  Display and Cooling tiers come from the Home Computers and RGB
+  Battlestations generations (more row generations).
+- **Install, don't buy.** Installing a part costs tokens or data, which
+  survive prestige, so the build is a long-term project across runs.
+- **Bottleneck rule.** As with a real PC, the build is held back by its
+  weakest part: the bonus grows with the average tier but can't go more than
+  two tiers above the weakest slot. That nudges balanced upgrades and
+  teaches a real idea.
+- **Period builds.** A small extra bonus when every part is from the same
+  decade (a "1984 build", a "2006 build"), with a Museum entry for each one
+  completed. Fits the history theme and rewards collecting.
+- **Events plug in.** Hardware history events can affect it: the memory
+  price spike doubles Memory install costs for a while, and the floppies to
+  CDs switch unlocks the CD drive part.
+- **Later, parts as materials.** If parts as materials ships, parts could be
+  assembled from items made by the era rows instead of bought with tokens.
+
+##### Notes
+
+- Needs new saved state (`state.workbench`), kept in `snapshotMeta`.
+- Re-run the pacing simulation: the first fork should stay around 5-7 days
+  of nonstop play.
+- Art: the full sprite list, with years and priorities, is in
+  [`docs/art/pc-build-sprites.md`](art/pc-build-sprites.md) (45 for a first
+  Workbench, 141 in all).
+- **Rigs (HQ button):** a garage of custom PCs built at the PC Build Bench.
+  Each saved build shows its parts and stats so you can browse or show it
+  off. Andrew's idea, Nov 24, 2026; shipped in 0.0.30.

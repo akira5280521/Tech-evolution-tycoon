@@ -1,6 +1,7 @@
 // The Welcome Back card's text (T4 items 47, 36, 42): one summary, the bins
 // that were FULL folded into a single line, and the away-time cap.
 import { AWAY_SHIFTS, INVESTOR_MILESTONES, awayShifts, hasPerk, offlineCapMs } from "./empire.js";
+import { BUSINESSES, money } from "./gameConfig.js";
 import { playerYear } from "./eraYear.js";
 
 export function awayLabel(ms) {
@@ -107,4 +108,14 @@ export function shiftBriefing(state, awayMs) {
   const year = playerYear(state) || 1930;
   const decade = Math.min(2020, Math.max(1930, Math.floor(year / 10) * 10));
   return SHIFT_BRIEFINGS[decade]?.[band] || "";
+}
+
+// Design B (gameConfig.js gateHold): what this shift set aside from the era
+// earn gates, and which era to open to count it. "" when nothing was held.
+export function heldLine(held) {
+  const amount = Number(held?.amount);
+  if (!(amount > 0)) return "";
+  const era = BUSINESSES.find((cfg) => cfg.id === held.era)?.name;
+  if (!era) return "";
+  return `${money(amount)} of this shift counts toward later eras once you open ${era}. All of it is yours to spend now.`;
 }

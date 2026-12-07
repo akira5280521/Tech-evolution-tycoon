@@ -226,7 +226,7 @@ function shouldDelayPrestige(state) {
   const needs = eraNeeds(state, front);
   if (needs.some((n) => n.kind === "research" && !n.met)) return true;
   const earn = needs.find((n) => n.kind === "earn");
-  if (earn && !earn.met && earn.need <= (state.lifetime || 0) * 1.5) return true;
+  if (earn && !earn.met && earn.need <= earn.have * 1.5) return true;
   return false;
 }
 

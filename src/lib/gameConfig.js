@@ -840,6 +840,41 @@ export function runBonus(state) {
   const forks = Math.max(0, Math.floor(Number(state?.singularities) || 0));
   return prestigeMult(state?.investors || 0) * Math.min(4, 1 + forks * 0.2);
 }
+// Soft era cap, Design B (owner, Dec 7, 2026). Time away never slows pay, but
+// earnings past the next unopened era's "Earn $X this run" gate during a shift
+// away are held: they don't count toward later eras' earn gates until you open
+// that era yourself (OPEN ERA, or its first buy). Then they count in full. One
+// absence clears at most one new era's gate. Cash, lifetime, investors and
+// records always get the full amount. Set by replayAway in empire.js.
+
+// Save reader: { era, amount } for a known era and a positive amount, or null.
+export function readGateHold(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  if (!BUSINESSES.some((cfg) => cfg.id === raw.era)) return null;
+  const amount = Number(raw.amount);
+  return Number.isFinite(amount) && amount > 0 ? { era: raw.era, amount } : null;
+}
+
+// Has the player opened this era: owned, opened this run, or OPEN ERA tapped.
+export function eraStarted(state, id) {
+  const i = BUSINESSES.findIndex((cfg) => cfg.id === id);
+  if (i < 0) return true;
+  return (state?.biz?.[i]?.owned || 0) > 0 || (state?.erasOpened || []).includes(id) || state?.eraBuild?.id === id;
+}
+
+// The hold still in force (its era not opened yet), or null.
+export function activeGateHold(state) {
+  const hold = readGateHold(state?.gateHold);
+  return hold && !eraStarted(state, hold.era) ? hold : null;
+}
+
+// This run's earnings as the era earn gates count them.
+export function gateEarnings(state) {
+  const life = Number(state?.lifetime) || 0;
+  const hold = activeGateHold(state);
+  return hold ? Math.max(0, life - hold.amount) : life;
+}
+
 export function eraEarnNeed(state, index) {
   const base = ERA_EARN[BUSINESSES[index]?.id] || 0;
   if (!(base > 0)) return 0;
@@ -934,8 +969,10 @@ export function eraNeeds(state, index) {
   }
   const earn = eraEarnNeed(state, index);
   if (earn > 0) {
-    const have = state?.lifetime || 0;
-    needs.push({ kind: "earn", have, need: earn, met: have >= earn, label: `Earn ${money(earn)} this run` });
+    const have = gateEarnings(state);
+    const hold = activeGateHold(state);
+    const held = hold ? ` (+${money(hold.amount)} counts once you open ${BUSINESSES.find((c) => c.id === hold.era)?.name})` : "";
+    needs.push({ kind: "earn", have, need: earn, met: have >= earn, held: hold ? hold.amount : 0, label: `Earn ${money(earn)} this run${held}` });
   }
   const project = ERA_RESEARCH[BUSINESSES[index]?.id];
   if (project) {
@@ -1407,8 +1444,8 @@ export function nextMove(state) {
       return `Tap OPEN ERA on the locked row${bill ? ` to use ${materialList(bill)} and open the next era` : " to open the next era"}.`;
     }
     const earn = eraEarnNeed(state, front);
-    if (have >= ERA_GATE && (state?.lifetime || 0) < earn) {
-      return `The next era opens once you've earned ${money(earn)} this run (${money(state?.lifetime || 0)} so far). Keep growing what you have.`;
+    if (have >= ERA_GATE && gateEarnings(state) < earn) {
+      return `The next era opens once you've earned ${money(earn)} this run (${money(gateEarnings(state))} so far). Keep growing what you have.`;
     }
   }
 

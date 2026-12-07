@@ -32,7 +32,8 @@ const through = (id, extra = {}) => {
 test("HQ opens each plant on its own page, and the Museum card leaves More", async ({ page }) => {
   const seen = await open(page, "/rigs", through("tubes"));
   await tipsOff(page);
-  await expect(page.locator("[data-hub-item]")).toHaveCount(4);
+  // The machine room, and the workbench as the one next expansion.
+  await expect(page.locator("[data-hub-item]")).toHaveCount(2);
   await page.locator("[data-hub-item='servers']").click();
   await expect(page).toHaveURL(/\/facilities\/servers$/);
   await expect(page.locator("[data-facility='servers']")).toBeVisible();
@@ -77,10 +78,11 @@ test("HQ is a building of department cards with room tiles, and every menu has a
   const seen = await open(page, "/rigs", "late");
   await tipsOff(page);
   const floors = page.locator("[data-hq-floor]");
-  await expect(floors).toHaveCount(5);
+  // The B2-to-5F directory (src/lib/hqFloors.js); the lobby picture is G.
+  await expect(floors).toHaveCount(7);
   const ids = await floors.evaluateAll((els) => els.map((el) => el.getAttribute("data-hq-floor")));
-  expect(ids).toEqual(["boost", "rd", "plants", "game", "progress"]);
-  await expect(page.locator("[data-hq-floor] [data-floor-label]")).toHaveText(["4F", "3F", "2F", "G", "B1"]);
+  expect(ids).toEqual(["boost", "plants", "bench", "rd", "game", "progress", "storage"]);
+  await expect(page.locator("[data-hq-floor] [data-floor-label]")).toHaveText(["5F", "4F", "3F", "2F", "1F", "B1", "B2"]);
   await expect(page.locator("[data-breadcrumb]")).toHaveCount(0);
   await page.locator("[data-hub-room='rd-tech']").click();
   await expect(page).toHaveURL(/\/research#tech/);

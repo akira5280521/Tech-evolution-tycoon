@@ -18,8 +18,10 @@ export const LOBBY_DECADES = [1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 20
 
 export const HQ_LOBBY_ART = Object.fromEntries(LOBBY_DECADES.map((d) => [d, `/rooms/hq/lobby/lobby-${d}s.png`]));
 
-// The directory board painted in every lobby, top floor first.
-export const LOBBY_DIRECTORY = ["4F BOARDROOM", "3F RD LAB", "2F HARDWARE", "G SHOP FLOOR", "B1 ARCHIVES"];
+// The directory board painted in every lobby, top floor first: the HQ
+// directory in src/lib/hqFloors.js (repainted Dec 6, 2026 with
+// scripts/art/lobby_directory.py).
+export const LOBBY_DIRECTORY = ["5F EXEC", "4F MACHINES", "3F WORKBENCH", "2F R&D LAB", "1F MATERIALS", "B1 ARCHIVES", "B2 WAREHOUSE"];
 
 // The decade of the newest era reached: 1941 Relay -> 1940s, 1951 Mainframes
 // -> 1950s, 1971 Microprocessors -> 1970s. Before 1940 (the loom, punch cards,

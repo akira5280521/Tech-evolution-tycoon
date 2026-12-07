@@ -7,7 +7,8 @@ Logic: `src/lib/hqLobby.js` (decade by the newest era reached, by its real year 
 The 1970s lobby is the one Andrew approved on Dec 5, 2026 (`lobby_1970s_b1.png`, unchanged). The others were drawn to match
 it with the 5:42-5:44 PM MT art standard (dithered 4-6 step ramps, tinted outlines, one pixel grid, front-3/4 props).
 Everything before the 1940s (Timber Camp ... Radio Valves) shares the 1930s lobby. The company sign says FERRITE LABS in
-every lobby (Andrew kept the placeholder); the directory lists 4F Boardroom, 3F RD Lab, 2F Hardware, G Shop Floor, B1 Archives.
+every lobby (Andrew kept the placeholder); the directory lists 5F Exec, 4F Machines, 3F Workbench, 2F R&D Lab, 1F Materials, B1 Archives, B2 Warehouse (repainted Dec 6, 2026 with
+`scripts/art/lobby_directory.py`, which rewrites only the board; it was 4F Boardroom, 3F RD Lab, 2F Hardware, G Shop Floor, B1 Archives).
 The elevator indicators show G and 3; the orange boardroom cat sits on the desk in every era.
 
 | Lobby | Style | Real-item references (Wikimedia Commons and public-domain photos) |

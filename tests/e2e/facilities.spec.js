@@ -112,24 +112,23 @@ test("an era-9 save can open HQ and buy the Inland 601 before Mainframes", async
   await buyStarterFromGame(page, earlySave({ throughId: "radios", cash: 1e6, wood: 50 }));
 });
 
-test("an early HQ lists every facility, and locked cards say what they need", async ({ page }) => {
+// Owner, Dec 6, 2026: only the next expansion shows, with what opens it;
+// anything further ahead is hidden.
+test("an early HQ shows the machine room and the one next expansion, which says what it needs", async ({ page }) => {
   const seen = await open(page, "/rigs", earlySave({ throughId: "timber" }));
   await tipsOff(page);
   const items = page.locator("[data-hub-item]");
-  await expect(items).toHaveCount(4);
+  await expect(items).toHaveCount(2);
   await expect(page.locator("[data-hub-item='servers']")).not.toHaveAttribute("data-locked", "");
   await expect(page.locator("[data-hub-item='servers']")).toContainText("RESEARCH SERVERS");
-  for (const id of ["bench", "mine", "cluster"]) {
-    const card = page.locator(`[data-hub-item='${id}']`);
-    await expect(card).toHaveAttribute("data-locked", "");
-    await expect(card).toContainText("???");
-    await expect(card).not.toContainText("COMING SOON");
-    await expect(card.locator("[data-lock-icon]")).toBeVisible();
-    await expect(card.locator("[data-hub-need]")).toBeVisible();
-  }
-  await expect(page.locator("[data-hub-item='bench'] [data-hub-need]")).toContainText("Needs Home Computers this run");
-  await expect(page.locator("[data-hub-item='mine'] [data-hub-need]")).toContainText("Needs Tablets this run");
-  await expect(page.locator("[data-hub-item='cluster'] [data-hub-need]")).toContainText("Needs AI Accelerators this run");
+  const card = page.locator("[data-hub-item='bench']");
+  await expect(card).toHaveAttribute("data-locked", "");
+  await expect(card).toContainText("NEXT AVAILABLE EXPANSION");
+  await expect(card).not.toContainText("COMING SOON");
+  await expect(card.locator("[data-lock-icon]")).toBeVisible();
+  await expect(card.locator("[data-hub-need]")).toContainText("Needs Home Computers this run");
+  await expect(page.locator("[data-hub-item='mine']")).toHaveCount(0);
+  await expect(page.locator("[data-hub-item='cluster']")).toHaveCount(0);
   expectClean(seen);
 });
 
@@ -160,13 +159,12 @@ test("after a prestige HQ still opens and RIGS says what each plant needs", asyn
   await expect(top).not.toHaveAttribute("data-locked", "");
   await top.click();
   await expect(page).toHaveURL(/\/rigs$/);
-  await expect(page.locator("[data-hub-item]")).toHaveCount(4);
+  await expect(page.locator("[data-hub-item]")).toHaveCount(2);
   await expect(page.locator("[data-hub-item='servers']")).not.toHaveAttribute("data-locked", "");
   await expect(page.locator("[data-hub-item='bench']")).toHaveAttribute("data-locked", "");
   await expect(page.locator("[data-hub-item='bench'] [data-hub-need]")).toContainText("Needs Home Computers this run");
-  await expect(page.locator("[data-hub-item='mine'] [data-hub-need]")).toContainText("Needs Tablets this run");
-  await expect(page.locator("[data-hub-item='cluster']")).not.toContainText("COMING SOON");
-  await expect(page.locator("[data-hub-item='cluster'] [data-hub-need]")).toContainText("Needs");
+  await expect(page.locator("[data-hub-item='mine']")).toHaveCount(0);
+  await expect(page.locator("[data-hub-item='cluster']")).toHaveCount(0);
   await page.click("[data-hub-item='servers']");
   await expect(page).toHaveURL(/\/facilities\/servers$/);
   await expect(page.locator("[data-facility='servers'] [data-facility-needs]")).toContainText("Needs Mainframes this run");

@@ -31,7 +31,8 @@ export async function seed(page, save, { seenNotes = true, extra = {}, restartOf
     data = {
       ...data,
       eventsDone: [...new Set([...(data.eventsDone || []), "moore", "moth"])],
-      contractsDone: [...new Set([...(data.contractsDone || []), "census", "codebreak", "ballistics"])],
+      // ...and the slice 2 material contracts (Dec 7, 2026) on later eras.
+      contractsDone: [...new Set([...(data.contractsDone || []), "census", "codebreak", "ballistics", "airline", "bankpcs", "y2k", "renderfarm"])],
     };
   }
   if (typeof save === "string" && !SAVES[save]) throw new Error(`no fixture ${save}`);

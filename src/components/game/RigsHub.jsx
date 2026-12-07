@@ -5,6 +5,7 @@ import { HUB_ITEMS, HUB_LABEL } from "@/lib/hub";
 import { setViaHq } from "@/lib/hqNav";
 import { cleanCompanyName, companyName } from "@/lib/company";
 import { investorsFor } from "@/lib/gameConfig";
+import { refiningOpen } from "@/lib/empire";
 import { useGameState } from "./GameState";
 import ScreenShell from "./chrome";
 import { hqCardHasDot, readyDots } from "@/lib/ready";
@@ -133,6 +134,7 @@ export default function RigsHub() {
           <RoomTile id="boost-upgrades" label="UPGRADES" to="/boost" hash="upgrades" dot={(dots.boost || []).length > 0} />
           <RoomTile id="boost-bonuses" label="BONUSES" to="/boost" hash="bonuses" />
           <RoomTile id="boost-prestige" label="PRESTIGE" to="/boost" hash="prestige" locked={!prestigeOpen} need="Later" />
+          <RoomTile id="boost-contracts" label="CONTRACTS" to="/boost" hash="contracts" dot={state.contract?.status === "offered"} />
         </Floor>
         <section data-hq-floor="plants" className="border-2 border-[var(--game-border-strong)] bg-[var(--game-card)] p-2 shadow-[4px_4px_0_0_#000]">
           <div className="mb-2"><FloorArt floor="plants" /></div>
@@ -148,6 +150,11 @@ export default function RigsHub() {
               if (!e.show) return null;
               return e.status === "built" ? <PlantCard key={id} item={plant(id)} state={state} dots={dots} /> : <ExpansionCard key={id} exp={e} state={state} />;
             })}
+          </div>
+          {/* The machine room's disk storage (data, not materials): moved up
+              from B2 when B2 became the material warehouse (Dec 7, 2026). */}
+          <div className="mt-2 grid grid-cols-2 gap-2 min-[480px]:grid-cols-4">
+            <RoomTile id="storage-room" label="DISK STORAGE" to="/facilities/servers" hash="storage" />
           </div>
         </section>
         {exp("bench").show && (exp("bench").status === "built" ? (
@@ -171,6 +178,7 @@ export default function RigsHub() {
         </Floor>
         <Floor id="game" floor={floorInfo("game").floor} title={floorInfo("game").title} icon={Gamepad2} to="/">
           <RoomTile id="game-businesses" label="BUSINESSES" to="/" />
+          <RoomTile id="game-refinery" label="REFINERY" to="/warehouse" hash="refinery" locked={!refiningOpen(state)} need="Integrated Circuits" />
         </Floor>
         <Floor id="progress" floor={floorInfo("progress").floor} title={floorInfo("progress").title} icon={Trophy} to="/progress">
           <RoomTile id="progress-runs" label="RUNS" to="/progress" hash="runs" />
@@ -178,8 +186,9 @@ export default function RigsHub() {
           <RoomTile id="progress-museum" label="MUSEUM" to="/progress" hash="museum" />
           <RoomTile id="progress-stats" label="STATS" to="/progress" hash="stats" />
         </Floor>
-        <Floor id="storage" floor={floorInfo("storage").floor} title={floorInfo("storage").title} icon={Package} to="/facilities/servers" hash="storage" art={false}>
-          <RoomTile id="storage-room" label="STORAGE" to="/facilities/servers" hash="storage" />
+        <Floor id="storage" floor={floorInfo("storage").floor} title={floorInfo("storage").title} icon={Package} to="/warehouse" art={false}>
+          <RoomTile id="warehouse-shelves" label="SHELVES" to="/warehouse" />
+          <RoomTile id="warehouse-refinery" label="REFINERY" to="/warehouse" hash="refinery" locked={!refiningOpen(state)} need="Integrated Circuits" />
         </Floor>
       </div>
     </ScreenShell>

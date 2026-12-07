@@ -1,5 +1,5 @@
-import { contractSpec, readContract } from "@/lib/contracts";
-import { money } from "@/lib/gameConfig";
+import { contractMaterials, contractSpec, readContract } from "@/lib/contracts";
+import { REFINED, money } from "@/lib/gameConfig";
 import { incomePerSecond } from "@/lib/empire";
 
 export default function ContractCard({ contract, state, onAccept, onSkip }) {
@@ -19,6 +19,7 @@ export default function ContractCard({ contract, state, onAccept, onSkip }) {
           <p className="font-pixel text-[0.55rem] text-[var(--game-violet)]">HISTORICAL CONTRACT</p>
           <h2 data-contract-title className="mt-2 font-pixel text-sm leading-5 text-[var(--game-fg)]">{spec.title}</h2>
           <p data-contract-text className="mt-3 font-term text-lg leading-6">{spec.text}</p>
+          <ContractMaterials state={state} spec={spec} />
           {pay ? <p className="mt-3 font-term text-base text-[var(--game-muted)]">Pay: {pay}</p> : null}
         </div>
         <div className="hint-sheet-actions mt-4">
@@ -30,6 +31,25 @@ export default function ContractCard({ contract, state, onAccept, onSkip }) {
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+// What a contract takes from the warehouse when it is handed in, with what
+// the shelves hold now (HQ slice 2).
+export function ContractMaterials({ state, spec }) {
+  const rows = contractMaterials(state, spec);
+  if (!rows.length) return null;
+  return (
+    <div data-contract-materials className="mt-3">
+      <p className="font-term text-base leading-5 text-[var(--game-muted)]">From the warehouse, when handed in:</p>
+      <ul className="font-term text-base leading-5">
+        {rows.map((m) => (
+          <li key={m.key} data-contract-material={m.key} data-short={m.have < m.amount ? "" : undefined} className={`tabular-nums ${m.have < m.amount ? "text-[var(--game-danger)]" : "text-[var(--game-fg)]"}`}>
+            {m.amount.toLocaleString("en-US")} {REFINED[m.key]?.short || m.key} (have {m.have.toLocaleString("en-US")})
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -47,7 +67,8 @@ export function ContractChip({ contract, now = Date.now() }) {
   return (
     <p data-contract-chip={spec.id} className="mt-2 border-2 border-[var(--game-violet-border)] bg-[var(--game-card)] px-2 py-1 font-term text-base leading-5 text-[var(--game-fg)]">
       <span className="font-pixel text-[0.5rem] text-[var(--game-violet)]">{spec.title}</span>
-      {" "}{have}/{spec.need} · {mm}:{ss} left
+      {" "}{have}/{spec.need} · {/* runs done but not yet handed in: the warehouse is short */}
+      {have >= spec.need ? "waiting for materials" : `${mm}:${ss} left`}
     </p>
   );
 }

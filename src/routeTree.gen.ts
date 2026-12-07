@@ -23,6 +23,7 @@ import { Route as RigsRouteImport } from './routes/rigs'
 import { Route as RunsRouteImport } from './routes/runs'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TechRouteImport } from './routes/tech'
+import { Route as WarehouseRouteImport } from './routes/warehouse'
 import { Route as ApiSwRouteImport } from './routes/api/sw'
 import { Route as ApiTimeRouteImport } from './routes/api/time'
 import { Route as FacilitiesFacilityIdRouteImport } from './routes/facilities.$facilityId'
@@ -97,6 +98,11 @@ const TechRoute = TechRouteImport.update({
   path: '/tech',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WarehouseRoute = WarehouseRouteImport.update({
+  id: '/warehouse',
+  path: '/warehouse',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiSwRoute = ApiSwRouteImport.update({
   id: '/api/sw',
   path: '/api/sw',
@@ -128,6 +134,7 @@ export interface FileRoutesByFullPath {
   '/runs': typeof RunsRoute
   '/settings': typeof SettingsRoute
   '/tech': typeof TechRoute
+  '/warehouse': typeof WarehouseRoute
   '/api/sw': typeof ApiSwRoute
   '/api/time': typeof ApiTimeRoute
   '/facilities/$facilityId': typeof FacilitiesFacilityIdRoute
@@ -147,6 +154,7 @@ export interface FileRoutesByTo {
   '/runs': typeof RunsRoute
   '/settings': typeof SettingsRoute
   '/tech': typeof TechRoute
+  '/warehouse': typeof WarehouseRoute
   '/api/sw': typeof ApiSwRoute
   '/api/time': typeof ApiTimeRoute
   '/facilities/$facilityId': typeof FacilitiesFacilityIdRoute
@@ -167,6 +175,7 @@ export interface FileRoutesById {
   '/runs': typeof RunsRoute
   '/settings': typeof SettingsRoute
   '/tech': typeof TechRoute
+  '/warehouse': typeof WarehouseRoute
   '/api/sw': typeof ApiSwRoute
   '/api/time': typeof ApiTimeRoute
   '/facilities/$facilityId': typeof FacilitiesFacilityIdRoute
@@ -188,6 +197,7 @@ export interface FileRouteTypes {
     | '/runs'
     | '/settings'
     | '/tech'
+    | '/warehouse'
     | '/api/sw'
     | '/api/time'
     | '/facilities/$facilityId'
@@ -207,6 +217,7 @@ export interface FileRouteTypes {
     | '/runs'
     | '/settings'
     | '/tech'
+    | '/warehouse'
     | '/api/sw'
     | '/api/time'
     | '/facilities/$facilityId'
@@ -226,6 +237,7 @@ export interface FileRouteTypes {
     | '/runs'
     | '/settings'
     | '/tech'
+    | '/warehouse'
     | '/api/sw'
     | '/api/time'
     | '/facilities/$facilityId'
@@ -246,6 +258,7 @@ export interface RootRouteChildren {
   RunsRoute: typeof RunsRoute
   SettingsRoute: typeof SettingsRoute
   TechRoute: typeof TechRoute
+  WarehouseRoute: typeof WarehouseRoute
   ApiSwRoute: typeof ApiSwRoute
   ApiTimeRoute: typeof ApiTimeRoute
 }
@@ -350,6 +363,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TechRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/warehouse': {
+      id: '/warehouse'
+      path: '/warehouse'
+      fullPath: '/warehouse'
+      preLoaderRoute: typeof WarehouseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/sw': {
       id: '/api/sw'
       path: '/api/sw'
@@ -401,6 +421,7 @@ const rootRouteChildren: RootRouteChildren = {
   RunsRoute: RunsRoute,
   SettingsRoute: SettingsRoute,
   TechRoute: TechRoute,
+  WarehouseRoute: WarehouseRoute,
   ApiSwRoute: ApiSwRoute,
   ApiTimeRoute: ApiTimeRoute,
 }

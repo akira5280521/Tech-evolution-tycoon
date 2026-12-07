@@ -59,8 +59,10 @@ test("tapping the lobby looks up (+20%, rows 0-239) and tapping again lowers it"
 test("tapping a floor grows the lobby, lights the floor, then opens it", async ({ page }) => {
   // The lit floor lasts only the grow (LOBBY_GROW_MS); on a busy machine the
   // floor could open before the test looked. Time is held during the tap so
-  // the lit, growing state is checked for certain, then let run.
-  await page.clock.install({ time: Date.now() });
+  // the lit, growing state is checked for certain, then let run. The test
+  // clock goes in only for that tap: installed from the start, it also ran
+  // the first tap's grow and that could lag past 10 s on a busy machine
+  // (Dec 7, 2026).
   const seen = await open(page, "/rigs", at("homepc"));
   await tipsOff(page);
   await page.locator("[data-hub-room='rd-tech']").click();
@@ -72,6 +74,15 @@ test("tapping a floor grows the lobby, lights the floor, then opens it", async (
   await expect.poll(() => ratio(page)).toBeCloseTo(200 / 360, 2);
   // press with time held: the picked floor is lit and the lobby is opening,
   // and the floor has not opened yet
+  // Wait for the page slide (__root.jsx, 0.2 s) to finish first: frozen
+  // mid-slide, the tap lands on the outgoing copy of HQ and nothing shows.
+  await expect.poll(() => page.evaluate(() => {
+    let n = document.querySelector("[data-hq-floors]");
+    while (n && !(n.style && n.style.opacity !== "")) n = n.parentElement;
+    return n ? `${n.style.opacity}|${n.style.transform || "none"}` : "none";
+  })).toMatch(/^(1\|(none|translateX\(0px\))|none)$/);
+  await expect(page.locator("[data-hq-floors]")).toHaveCount(1);
+  await page.clock.install();
   // (pausing in the past is an error on a busy machine: try further ahead)
   for (const ahead of [200, 2000, 10000]) {
     try {

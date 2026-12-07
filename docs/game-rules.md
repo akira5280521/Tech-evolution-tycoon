@@ -61,10 +61,12 @@ Target, top to bottom:
 - **B1: Archives & Museum**: progress and the Hardware Museum.
 - **B2: Warehouse & Supply Vault**: stock and storage.
 
-Built today (`src/components/game/RigsHub.jsx`, `src/lib/hqLobby.js`): 4F
-Boardroom (Boost), 3F R&D Lab, 2F Hardware (machine room, bench, mine and
-cluster together), G Shop Floor (businesses), B1 Archives (progress), above
-the decade lobby. No B2, Floor 1 or Floor 5 yet.
+Built today (`src/lib/hqFloors.js`, `src/components/game/RigsHub.jsx`): the
+whole directory, 5F to B2, above the decade lobby, whose painted board lists
+it (slice 1, Dec 6, 2026). 5F is the Boost page with a CONTRACTS tab; 4F holds
+the machine room (with its DISK STORAGE), mine and cluster; 1F is the GAME
+screen's businesses plus a REFINERY tile; B2 is the material warehouse
+(`/warehouse`, slice 2, Dec 7, 2026).
 
 ### Progressive single-floor expansion
 
@@ -73,9 +75,10 @@ expansion** shows, behind caution tape, with a short renovation timer and
 construction flavour text from its era. Floors two or more steps ahead stay
 hidden.
 
-Built today: rooms and plants open with their era and are built once with
-a timer (`ROOM_BUILD_MS` in `src/lib/stages.js`); the HQ floors themselves
-are all present from the start.
+Built today (slice 1): one NEXT AVAILABLE EXPANSION card behind caution tape
+for the workbench, then the Crypto and AI wings, with the renovation bar
+(`ROOM_BUILD_MS` in `src/lib/stages.js`) and decade flavour text
+(`src/lib/hqFloors.js`). The other floors are present from the start.
 
 ### Evolving supply chain
 
@@ -83,9 +86,15 @@ Target: no resource goes dead after its era. Raw materials become refined
 materials, then components, then devices and infrastructure, which feed
 client contracts and museum prestige.
 
-Built today: raw materials and refinery businesses (Germanium Refinery and
-others), refined materials that parts are built from, and the storage room
-(a tab of the machine room); contracts are an idea in `docs/ideas.md`.
+Built today: raw materials and the rows that make them; the refinery (ten
+raw make one refined grade); refined grades and raw materials that eras and
+RIGS parts are built from; the B2 warehouse, one shelf per material with its
+bins (`src/lib/warehouse.js`, display only over `src/lib/empire.js`); and
+historical contracts on 5F (`src/lib/contracts.js`). From the 1960s on a
+contract also takes older materials (copper, glass, wood) from the warehouse
+when handed in, never on accept, so failing or skipping costs nothing (slice
+2, Dec 7, 2026). Next (slice 3): a components step between refined materials
+and devices, with its own pacing check.
 
 ### Pacing and shift-friendly design
 

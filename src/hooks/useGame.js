@@ -70,7 +70,7 @@ import { collectHistory, isHistoryCardId } from "@/lib/history";
 import { FACILITIES, PARTS, REBUILD_SECONDS, buyFieldEngineers as takeFieldEngineers, facilityReport, noteFacilityNews, purchasePart, readFacilities, grantMissingPsu, readNews, migrateFacilities, migrateMineRigs, rebuildPlants, settleClosedParts, grantStarter } from "@/lib/facilities";
 import { OPENING, readStages } from "@/lib/stages";
 import { noteHubSeen } from "@/lib/hub";
-import { advanceResearch, buyAwayShift, buyQueueSlot, fillResearchGaps, grantOwnedResearch, inheritKitResearch, noteCompanyYear, queueResearch, readResearchData, readTechDone, readTechJob, readTechQueue, rescuePunchCardSave, startResearch, unqueueResearch } from "@/lib/research";
+import { advanceResearch, researchSpeed, buyAwayShift, buyQueueSlot, fillResearchGaps, grantOwnedResearch, inheritKitResearch, noteCompanyYear, queueResearch, readResearchData, readTechDone, readTechJob, readTechQueue, rescuePunchCardSave, startResearch, unqueueResearch } from "@/lib/research";
 import { readGoalsDone, settleGoals } from "@/lib/goals";
 import { applyOrientation } from "@/lib/orientation";
 import { notesUnseen } from "@/lib/releaseNotes";
@@ -101,6 +101,25 @@ const RENDER_MS = 250;
 // Cash and R&D points move every tick, but the screen only needs a fresh
 // number about once a second. Payouts and finished projects still paint immediately.
 const DISPLAY_MS = 1000;
+// A running job (R&D, tech, upgrade, refining, lab project) only needs the
+// fast paint in its last moments, so its bar lands on time; before that its
+// countdown and bar paint once a second and the bars slide between paints
+// (CSS, 1 s linear). Finishing still paints at once (Dec 6, 2026, Android).
+const JOB_FINISH_MS = 2000;
+
+// Display only: does a running job finish within JOB_FINISH_MS of wall?
+function jobFinishingSoon(s, wall) {
+  for (const key of ["researchJob", "upgradeJob", "projectJob", "refineJob"]) {
+    const job = s[key];
+    if (job && Number.isFinite(job.readyAt) && job.readyAt - wall <= JOB_FINISH_MS) return true;
+  }
+  const speed = s.techJob || s.techJob2 ? Math.max(0.25, researchSpeed(s, wall) || 1) : 1;
+  for (const key of ["techJob", "techJob2"]) {
+    const job = s[key];
+    if (job && (job.durationMs - job.progressMs) / speed <= JOB_FINISH_MS) return true;
+  }
+  return false;
+}
 // 24 hours / 720 = 2 minute slices at the cap; shorter absences slice finer.
 
 
@@ -873,16 +892,19 @@ export function useGame() {
         dirty = true;
       }
       // A running TECH project (techJob) advances every tick, so the R&D nav
-      // bar, its rows and the queue countdowns paint with it (GD-15, Dec 2).
-      const pending = s.researchJob || s.techJob || s.techJob2 || s.upgradeJob || s.projectJob || s.refineJob || s.biz.some((row) => (row.commissionUntil || 0) > wall || (row.holdUntil || 0) > wall);
-      if (pending) dirty = true;
+      // bar, its rows and the queue countdowns paint with it (GD-15, Dec 2):
+      // once a second while it runs, on the fast cadence near the end
+      // (JOB_FINISH_MS). Short row timers (commission, hold) stay fast.
+      const jobRunning = !!(s.researchJob || s.techJob || s.techJob2 || s.upgradeJob || s.projectJob || s.refineJob);
+      if (s.biz.some((row) => (row.commissionUntil || 0) > wall || (row.holdUntil || 0) > wall)) dirty = true;
+      else if (jobRunning && jobFinishingSoon(s, wall)) dirty = true;
       // Long stage bars (installs up to an hour, era set-up) only need a
       // once-a-second paint, not the 4 Hz one (T5 item 45, battery).
       // A row whose short warning is up or still settling needs a look now
       // and then for its smoothed level to move (shortHold.js), even when
       // nothing else on the screen changes: a stopped manual row that just
       // ran out of paper never painted again (Dec 5, 2026). Display only.
-      const passive = plant > 0 || researchMoved === "gain" || (s.stages || []).length > 0 || !!s.eraBuild
+      const passive = plant > 0 || jobRunning || researchMoved === "gain" || (s.stages || []).length > 0 || !!s.eraBuild
         || s.biz.some((row, i) => row.owned > 0 && shortBusy(BUSINESSES[i]?.id));
       // Payouts and finished work paint on the short cadence. A plant or
       // research counter that is merely counting paints about once a second.

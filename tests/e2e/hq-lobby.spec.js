@@ -4,6 +4,7 @@ import { test, expect } from "@playwright/test";
 import { expectClean, open, tipsOff, PREFS_KEY } from "./helpers.js";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
 import { RESEARCH } from "../../src/lib/research.js";
+import { LOBBY_GROW_MS } from "../../src/lib/hqLobby.js";
 
 const far = Date.now() + 9e9;
 const quiet = { lastSeen: Date.now(), nextWindfallAt: far, nextDilemmaAt: far, nextBubbleAt: far, nextShortageAt: far };
@@ -56,6 +57,10 @@ test("tapping the lobby looks up (+20%, rows 0-239) and tapping again lowers it"
 });
 
 test("tapping a floor grows the lobby, lights the floor, then opens it", async ({ page }) => {
+  // The lit floor lasts only the grow (LOBBY_GROW_MS); on a busy machine the
+  // floor could open before the test looked. Time is held during the tap so
+  // the lit, growing state is checked for certain, then let run.
+  await page.clock.install({ time: Date.now() });
   const seen = await open(page, "/rigs", at("homepc"));
   await tipsOff(page);
   await page.locator("[data-hub-room='rd-tech']").click();
@@ -65,10 +70,24 @@ test("tapping a floor grows the lobby, lights the floor, then opens it", async (
   // back on HQ the lobby is at rest again
   await expect(page.locator("[data-hq-lobby]")).not.toHaveAttribute("data-lobby-open", "");
   await expect.poll(() => ratio(page)).toBeCloseTo(200 / 360, 2);
-  // press without waiting: the picked floor is lit and the lobby is opening
+  // press with time held: the picked floor is lit and the lobby is opening,
+  // and the floor has not opened yet
+  // (pausing in the past is an error on a busy machine: try further ahead)
+  for (const ahead of [200, 2000, 10000]) {
+    try {
+      await page.clock.pauseAt((await page.evaluate(() => Date.now())) + ahead);
+      break;
+    } catch (e) {
+      if (!/to the past/.test(String(e?.message || e)) || ahead === 10000) throw e;
+    }
+  }
   await page.evaluate(() => document.querySelector("[data-hq-floor='boost'] a[href]").click());
   await expect(page.locator("[data-hq-floors]")).toHaveAttribute("data-picked", "boost");
   await expect(page.locator("[data-hq-lobby]")).toHaveAttribute("data-lobby-open", "");
+  await expect(page).toHaveURL(/\/rigs$/);
+  // once the grow has run its course, the floor opens
+  await page.clock.runFor(LOBBY_GROW_MS);
+  await page.clock.resume();
   await expect(page).toHaveURL(/\/boost/);
   expectClean(seen);
 });

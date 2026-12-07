@@ -165,7 +165,7 @@ export default function BottomTabs() {
               <ReadyDot show={tabHasDot(dots, tab.id)} testId={tab.id} />
               {job && job.pct < 100 && (
                 <span data-tab-progress data-pct={job.pct} aria-hidden="true" className="absolute inset-x-2 bottom-0.5 h-1 bg-[var(--game-border)]">
-                  <span data-tab-fill className="block h-full bg-[var(--game-accent)] transition-[width] duration-300 ease-linear motion-reduce:transition-none" style={{ width: `${barWidth(job)}%` }} />
+                  <span data-tab-fill className="block h-full bg-[var(--game-accent)] transition-[width] duration-1000 ease-linear motion-reduce:transition-none" style={{ width: `${barWidth(job)}%` }} />
                 </span>
               )}
             </button>

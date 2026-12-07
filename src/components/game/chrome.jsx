@@ -348,7 +348,7 @@ export function ProgressBar({ progress, label, dataAttr = "" }) {
         className="h-4 border-2 border-[var(--game-border-strong)] bg-[var(--game-bg)] p-px shadow-[2px_2px_0_0_#000]"
       >
         <div
-          className="h-full bg-[var(--game-accent)] transition-[width] duration-700 ease-linear"
+          className="h-full bg-[var(--game-accent)] transition-[width] duration-1000 ease-linear motion-reduce:transition-none"
           style={{
             width: `${barWidth(progress)}%`,
             backgroundImage: "repeating-linear-gradient(90deg, transparent 0 6px, rgba(0,0,0,0.35) 6px 8px)",

@@ -4,14 +4,17 @@ import { test, expect } from "@playwright/test";
 import { expectClean, open, tipsOff, SAVES } from "./helpers.js";
 
 const far = () => Date.now() + 9e9;
-const quietLate = {
+// Built fresh for each test: a "last seen" fixed when the file loads is a
+// minute old by the time a full run reaches these tests, and the Welcome Back
+// window then covers every button (Dec 6, 2026).
+const quietLate = () => ({
   ...SAVES.late,
   lastSeen: Date.now(),
   nextWindfallAt: far(),
   nextDilemmaAt: far(),
   nextBubbleAt: far(),
   nextShortageAt: far(),
-};
+});
 
 function tab(page, id) {
   return page.locator(`[data-tab='${id}']`);
@@ -30,7 +33,10 @@ async function goHqFromGame(page) {
 }
 
 test("BACK from every HQ floor and room returns to HQ, then BACK on HQ returns to GAME", async ({ page }) => {
-  const seen = await open(page, "/", quietLate);
+  // 12 rooms and back: about 56 s alone, so the default 90 s ran out under a
+  // full run's load (Dec 6, 2026). Same checks, more time.
+  test.setTimeout(240_000);
+  const seen = await open(page, "/", quietLate());
   await tipsOff(page);
 
   const rooms = [
@@ -88,7 +94,7 @@ test("BACK from every HQ floor and room returns to HQ, then BACK on HQ returns t
 });
 
 test("hardware back from an HQ floor follows the same path as the BACK button", async ({ page }) => {
-  const seen = await open(page, "/", quietLate);
+  const seen = await open(page, "/", quietLate());
   await tipsOff(page);
   await goHqFromGame(page);
   await page.locator("[data-hub-room='rd-lab']").click();
@@ -104,7 +110,7 @@ test("hardware back from an HQ floor follows the same path as the BACK button", 
 });
 
 test("a department opened from its own tab still sends BACK to HQ, and keeps its own tab lit", async ({ page }) => {
-  const seen = await open(page, "/", quietLate);
+  const seen = await open(page, "/", quietLate());
   await tipsOff(page);
   await tab(page, "boost").click();
   await expect(page).toHaveURL(/\/boost/);
@@ -128,7 +134,7 @@ test("a department opened from its own tab still sends BACK to HQ, and keeps its
 });
 
 test("BACK on HQ opened from MORE returns to MORE, not the shop floor", async ({ page }) => {
-  const seen = await open(page, "/", quietLate);
+  const seen = await open(page, "/", quietLate());
   await tipsOff(page);
   await tab(page, "more").click();
   await expect(page).toHaveURL(/\/more/);
@@ -142,7 +148,7 @@ test("BACK on HQ opened from MORE returns to MORE, not the shop floor", async ({
 });
 
 test("How to Play describes BACK from an HQ floor", async ({ page }) => {
-  const seen = await open(page, "/more#howto", quietLate);
+  const seen = await open(page, "/more#howto", quietLate());
   await tipsOff(page);
   const nav = page.locator("[data-howto='howto-nav']");
   await expect(nav).toContainText("BACK, or the HQ link at the top of a menu, returns you to HQ");

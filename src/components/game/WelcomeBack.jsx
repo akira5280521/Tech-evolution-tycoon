@@ -1,6 +1,6 @@
 import { money } from "@/lib/gameConfig";
 import { fullMoney } from "@/lib/fullNumber";
-import { awayCap, awayLabel, binsLine } from "@/lib/awayReport";
+import { awayCap, awayLabel, binsLine, shiftBriefing } from "@/lib/awayReport";
 
 const cap = (s) => `${s[0].toUpperCase()}${s.slice(1)}`;
 const rd = (n) => (n >= 100 ? Math.round(n).toLocaleString("en-US") : n.toFixed(1));
@@ -10,6 +10,7 @@ const rd = (n) => (n >= 100 ? Math.round(n).toLocaleString("en-US") : n.toFixed(
 export default function WelcomeBack({ report, onDismiss, state }) {
   if (!report) return null;
   const bins = binsLine(report.full);
+  const briefing = shiftBriefing(state, report.rawAwayMs ?? report.awayMs);
   const { capMs, capped, next, shift } = awayCap(state, report.rawAwayMs ?? report.awayMs);
   return (
     <div
@@ -19,6 +20,9 @@ export default function WelcomeBack({ report, onDismiss, state }) {
     >
       <div data-welcome-card className="game-modal flex max-h-[90vh] w-full max-w-md flex-col border-4 border-[var(--game-accent)] bg-[var(--game-card)] p-4 shadow-[6px_6px_0_0_#000] sm:p-5">
         <h2 className="title-glow font-pixel text-sm text-[var(--game-accent)]">WELCOME BACK!</h2>
+        {briefing ? (
+          <p data-offline-briefing className="mt-2 font-term text-base italic leading-5 text-[var(--game-violet)]">{briefing}</p>
+        ) : null}
         <p className="mt-3 font-term text-lg leading-6 text-[var(--game-fg)]">
           You were away for {awayLabel(report.rawAwayMs ?? report.awayMs)}. Your managers kept the businesses running at half speed and made
         </p>

@@ -23,6 +23,26 @@ test("BOOST has four tabs with a one-line total; prestige and the Foreman left G
   expectClean(seen);
 });
 
+// Five tabs with CONTRACTS (Dec 7, 2026): one row at phone width, every label
+// on one line, the tabs all the same height.
+test("BOOST's five tabs share one row at phone width", async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  const seen = await open(page, "/boost#upgrades", "late");
+  await tipsOff(page);
+  const tabs = page.locator("[data-sub-tabs='boost'] [data-sub-tab]");
+  await expect(tabs).toHaveCount(5);
+  const boxes = await tabs.evaluateAll((els) => els.map((el) => {
+    const r = el.getBoundingClientRect();
+    const label = el.firstElementChild;
+    return { top: Math.round(r.top), height: Math.round(r.height), right: r.right, over: label ? label.scrollWidth - label.clientWidth : 0 };
+  }));
+  expect(new Set(boxes.map((b) => b.top)).size).toBe(1);
+  expect(new Set(boxes.map((b) => b.height)).size).toBe(1);
+  expect(Math.max(...boxes.map((b) => b.right))).toBeLessThanOrEqual(412);
+  for (const b of boxes) expect(b.over).toBeLessThanOrEqual(0.5);
+  expectClean(seen);
+});
+
 test("the Foreman is hired from BOOST > UPGRADES and RUN ALL shows on GAME", async ({ page }) => {
   const seen = await open(page, "/boost#upgrades", { version: 7, cash: 1e6, lifetime: 1e6, investors: 0, lastSeen: Date.now(), supply: {}, sawPit: true,
     tutorial: { seen: [], done: true, skipped: false, replay: false, tips: [], tipsOff: true },

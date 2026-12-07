@@ -103,7 +103,14 @@ and devices, with its own pacing check.
   `src/lib/empire.js`), so a player can leave the game across an 8 to 16
   hour work shift and come back to a full day's progress.
 - **Target: soft era caps**, so idle time never skips a classic decade: away
-  progress slows near the next era instead of jumping past it.
+  progress slows near the next era instead of jumping past it. A first try
+  (away pay at 25% past the next era's earn gate) slowed casual players to
+  Quantum by 3.5 days in the pacing sim and was left out of 0.0.36 (Dec 7,
+  2026). Next design to test: away cash paid in full, but past the next gate
+  it stops counting toward later eras' earn gates.
+- **End-of-shift briefing (built Dec 7, 2026)**: one dry line on Welcome Back
+  from an hour away, by decade and length of absence (`shiftBriefing` in
+  `src/lib/awayReport.js`).
 - **Target: safety caps** on away time for the warehouse (full bins) and
   heat (rooms short of cooling), so nothing is lost or wrecked while away.
 - Tone: dry, light tech-workplace humour; perks named for real workplace

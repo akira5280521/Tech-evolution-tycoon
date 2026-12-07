@@ -30,6 +30,10 @@ async function load(page, save, section) {
 // fastForward), so a busy machine can slow the test down but can't stretch or
 // shrink a game cycle. Install before the page loads, hold once it has.
 async function holdClock(page) {
+  // Hold only once the game has loaded: held during LOADING… it never
+  // finishes, and the first tap waits out the whole test (Dec 6, 2026).
+  await page.locator("nav[aria-label='Main navigation']").waitFor();
+  await page.locator("[data-section]").first().waitFor();
   // On a busy machine more than a second can pass between reading the clock
   // and pausing it, and pausing in the past is an error: try further ahead.
   for (const ahead of [1000, 5000, 20000]) {
@@ -116,13 +120,15 @@ test("a Loom short of paper still runs its full cycle and pays nothing once pape
   expect(await num(page, "loom", "data-gain")).toBe(gains);
 });
 
-test("every row (fake clock): manual runs take the shown cycle, and the label matches", async ({ page }) => {
-  // Every row in turn on a held clock: slow when the machine is busy.
-  test.setTimeout(600_000);
-  await page.clock.install({ time: Date.now() });
-  await load(page, build("timber", { all: true }), "tech");
-  await holdClock(page);
-  for (const section of ["tech", "supply"]) {
+// One test per section (Dec 6, 2026): both sections in one test ran past its
+// time budget under a full run's load. Same rows, same exact limits.
+for (const section of ["tech", "supply"]) {
+  test(`every ${section} row (fake clock): manual runs take the shown cycle, and the label matches`, async ({ page }) => {
+    // Every row in turn on a held clock: slow when the machine is busy.
+    test.setTimeout(600_000);
+    await page.clock.install({ time: Date.now() });
+    await load(page, build("timber", { all: true }), section);
+    await holdClock(page);
     await page.locator(`[data-section='${section}']`).click();
     for (const [i, cfg] of BUSINESSES.entries()) {
       if (rowSection(i) !== section) continue;
@@ -150,5 +156,5 @@ test("every row (fake clock): manual runs take the shown cycle, and the label ma
       // the test moves it, so this doesn't depend on how busy the machine is.
       expect(took, cfg.id).toBeLessThan(cycle + 250);
     }
-  }
-});
+  });
+}

@@ -895,6 +895,11 @@ html[data-contrast="high"][data-colorblind="on"] {
     linear-gradient(to bottom, rgba(255, 255, 255, 0.35) 0 2px, transparent 2px calc(100% - 3px), rgba(0, 0, 0, 0.35) calc(100% - 3px));
   transition: width 0.4s steps(6);
 }
+/* Stage bars paint about once a second while counting (useGame.js), so they
+   slide between paints instead of stepping (owner, Dec 6, 2026). */
+.stage-fill {
+  transition: width 1s linear;
+}
 @media (prefers-reduced-motion: reduce) {
   .status-fill {
     transition: none;

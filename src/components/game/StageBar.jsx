@@ -13,7 +13,7 @@ export default function StageBar({ job, title, kind, now = Date.now(), className
         <span data-stage-left className="shrink-0 tabular-nums">{formatLeft(at.leftMs)}</span>
       </p>
       <div className="status-track mt-0.5 h-3 overflow-hidden">
-        <div className="status-fill h-full bg-[var(--game-accent)]" style={{ width: `${pct}%` }} />
+        <div className="status-fill stage-fill h-full bg-[var(--game-accent)]" style={{ width: `${pct}%` }} />
       </div>
     </div>
   );

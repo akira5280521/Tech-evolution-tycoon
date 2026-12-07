@@ -30,6 +30,7 @@ import {
   UPGRADE_MS,
   blankSupply,
   blockedByGlass,
+  eraEarnNeed,
   eraOpen,
   indexOfBusiness,
   isManaged,
@@ -1178,6 +1179,30 @@ export function creditBatch(state, due, now, rate = 1, stats = null) {
 // moment. Pays `rate` of the normal amount. Returns the total and per-row
 // earnings for the welcome-back report.
 const AWAY_SLICES = 720;
+// Soft era cap (owner, Dec 7, 2026): a long shift away never runs the company
+// through several decades unattended. Away earnings pay in full until this
+// run's earnings reach the "Earn $X this run" gate of the next era you haven't
+// opened (and whose gate wasn't already met when you left); past it, the rest
+// of the shift pays SOFT_ERA_RATE of the away rate. Away time only: playing,
+// gates, prices and the offline window are unchanged.
+export const SOFT_ERA_RATE = 0.25;
+
+// The era whose earnings gate this shift may reach at full pay: the first one
+// not yet opened (or being set up) that has an earn gate this run's earnings
+// haven't met. Null when there is none.
+export function softEraTarget(state) {
+  const have = Number(state?.lifetime) || 0;
+  for (let i = 1; i < BUSINESSES.length; i++) {
+    const id = BUSINESSES[i].id;
+    if ((state?.biz?.[i]?.owned || 0) > 0) continue;
+    if ((state?.erasOpened || []).includes(id) || state?.eraBuild?.id === id) continue;
+    const need = eraEarnNeed(state, i);
+    if (!(need > 0) || have >= need) continue;
+    return { id, index: i, need };
+  }
+  return null;
+}
+
 export function replayAway(state, elapsed, end, rate = 1, options = {}) {
   const gains = new Array(BUSINESSES.length).fill(0);
   let facilityGain = 0;
@@ -1197,8 +1222,14 @@ export function replayAway(state, elapsed, end, rate = 1, options = {}) {
   const shortMs = {};
   const fullMs = {};
   const shortRows = {};
+  // Real away time only: an active session (the pace sim's alsoManual) plays.
+  const soft = alsoManual || options.softCap === false ? null : softEraTarget(state);
+  let softMs = 0;
   for (let k = 0; k < slices; k++) {
     const mid = start + step * (k + 0.5);
+    const slowed = !!soft && (Number(state.lifetime) || 0) >= soft.need;
+    const sliceRate = slowed ? rate * SOFT_ERA_RATE : rate;
+    if (slowed) softMs += step;
     finishTimedWork(state, mid);
     const due = state.biz.map((st, i) => {
       const tapping = alsoManual && st.owned > 0 && !st.managerOff;
@@ -1213,7 +1244,7 @@ export function replayAway(state, elapsed, end, rate = 1, options = {}) {
       return cycles;
     });
     const stats = { short: {}, full: {} };
-    creditBatch(state, due, mid, rate, stats).forEach((amount, i) => {
+    creditBatch(state, due, mid, sliceRate, stats).forEach((amount, i) => {
       gains[i] += amount;
     });
     for (const key of Object.keys(stats.short)) {
@@ -1225,7 +1256,7 @@ export function replayAway(state, elapsed, end, rate = 1, options = {}) {
     }
     for (const key of Object.keys(stats.full)) fullMs[key] = (fullMs[key] || 0) + step;
     // Plants earn at the same away rate as the business rows.
-    const plant = facilityReport(state, businessIncomePerSecond(state, mid)).perSecond * (step / 1000) * rate;
+    const plant = facilityReport(state, businessIncomePerSecond(state, mid)).perSecond * (step / 1000) * sliceRate;
     if (plant > 0) {
       creditAmount(state, plant, mid);
       facilityGain += plant;
@@ -1256,7 +1287,9 @@ export function replayAway(state, elapsed, end, rate = 1, options = {}) {
     .sort((a, b) => b[1] - a[1])
     .map(([key, ms]) => ({ key, ms }));
   state.awayReplay = prevAway;
-  return { gain, rows, short, full };
+  // Only a slowdown of at least a minute is worth a line on Welcome Back.
+  const softLine = soft && softMs >= 60_000 ? { era: soft.id, ms: softMs } : null;
+  return { gain, rows, short, full, soft: softLine };
 }
 
 export function creditAmount(state, amount, now = 0) {

@@ -278,7 +278,10 @@ export function TabLabel({ text, short }) {
 // tabs: [{ id, label, short?, dot?, locked? }]. A locked tab is greyed with "Coming soon".
 export function SubTabs({ tabs, active, onPick, name = "menu" }) {
   return (
-    <div data-sub-tabs={name} role="tablist" className={`grid gap-2 ${tabs.length >= 4 ? "grid-cols-4" : tabs.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+    // Five tabs (BOOST with CONTRACTS, Dec 7, 2026) share one row at phone
+    // width: five columns, a tighter gap and padding; TabLabel shrinks or
+    // shortens any label that still doesn't fit. Other menus are unchanged.
+    <div data-sub-tabs={name} role="tablist" className={`grid ${tabs.length === 5 ? "grid-cols-5 gap-1.5" : `gap-2 ${tabs.length >= 4 ? "grid-cols-4" : tabs.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}`}>
       {tabs.map((tab) => (
         <button
           key={tab.id}
@@ -289,7 +292,7 @@ export function SubTabs({ tabs, active, onPick, name = "menu" }) {
           aria-disabled={tab.locked ? "true" : undefined}
           data-sub-tab={tab.id}
           onClick={() => !tab.locked && onPick(tab.id)}
-          className={`relative min-h-12 min-w-0 border-2 px-1.5 py-1 text-center font-pixel text-[0.5rem] leading-4 shadow-[3px_3px_0_0_#000] ${
+          className={`relative min-h-12 min-w-0 border-2 ${tabs.length === 5 ? "px-1" : "px-1.5"} py-1 text-center font-pixel text-[0.5rem] leading-4 shadow-[3px_3px_0_0_#000] ${
             tab.locked
               ? "cursor-not-allowed border-[var(--game-border)] text-[var(--game-dim)]"
               : active === tab.id

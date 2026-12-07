@@ -102,8 +102,16 @@ and devices, with its own pacing check.
   the Night Shift perk and 48 with the next (`offlineCapMs` in
   `src/lib/empire.js`), so a player can leave the game across an 8 to 16
   hour work shift and come back to a full day's progress.
-- **Target: soft era caps**, so idle time never skips a classic decade: away
-  progress slows near the next era instead of jumping past it.
+- **Soft era caps (built Dec 7, 2026)**, so idle time never runs through
+  several decades unattended: away pay is full until this run's earnings
+  reach the "Earn $X this run" gate of the next era not yet opened (whose gate
+  wasn't already met when you left), then `SOFT_ERA_RATE` (25%) of the away
+  rate for the rest of the shift (`replayAway` in `src/lib/empire.js`).
+  Welcome Back says how long it ran slowed. Away time only. Eras never open by
+  themselves: OPEN ERA and the first buy are always the player's taps.
+- **End-of-shift briefing (built Dec 7, 2026)**: one dry line on Welcome Back
+  from an hour away, by decade and length of absence (`shiftBriefing` in
+  `src/lib/awayReport.js`).
 - **Target: safety caps** on away time for the warehouse (full bins) and
   heat (rooms short of cooling), so nothing is lost or wrecked while away.
 - Tone: dry, light tech-workplace humour; perks named for real workplace

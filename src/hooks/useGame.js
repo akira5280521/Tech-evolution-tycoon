@@ -524,6 +524,7 @@ function loadSave() {
     let rows = [];
     let short = [];
     let full = [];
+    let soft = null;
     let dataGain = 0;
     if (elapsed > 0) {
       // Managers, plants and R&D earn at OFFLINE_RATE while the app is closed.
@@ -531,11 +532,11 @@ function loadSave() {
       dataGain = dataPerSecond(state) * (elapsed / 1000) * rate;
       state.data = (state.data || 0) + dataGain;
       beginArrivalCatchup(state);
-      ({ gain: offlineGain, rows, short, full } = replayAway(state, elapsed, Date.now(), rate));
+      ({ gain: offlineGain, rows, short, full, soft } = replayAway(state, elapsed, Date.now(), rate));
       endArrivalCatchup(state, elapsed);
     }
     if (offlineGain > 0 && elapsed >= AWAY_MODAL_MS) {
-      state.offlineReport = { amount: offlineGain, awayMs: elapsed, rawAwayMs: rawAway, data: dataGain, rows, short, full };
+      state.offlineReport = { amount: offlineGain, awayMs: elapsed, rawAwayMs: rawAway, data: dataGain, rows, short, full, soft };
     }
     applyBriefing(state);
     finishTimedWork(state, Date.now());
@@ -796,9 +797,9 @@ export function useGame() {
         const dataGain = dataPerSecond(s) * (away / 1000) * rate;
         s.data = (s.data || 0) + dataGain;
         beginArrivalCatchup(s);
-        const { gain, rows, short, full } = replayAway(s, away, now, rate);
+        const { gain, rows, short, full, soft } = replayAway(s, away, now, rate);
         endArrivalCatchup(s, away);
-        if (gain > 0 && away >= AWAY_MODAL_MS) s.offlineReport = { amount: gain, awayMs: away, rawAwayMs: rawAway, data: dataGain, rows, short, full };
+        if (gain > 0 && away >= AWAY_MODAL_MS) s.offlineReport = { amount: gain, awayMs: away, rawAwayMs: rawAway, data: dataGain, rows, short, full, soft };
       }
       lastWall = now;
       saveNow();

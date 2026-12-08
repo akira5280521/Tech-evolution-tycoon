@@ -345,6 +345,25 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
     Order (owner, Dec 8): CPUs first, then boards, memory, graphics,
     sound, drives, power, cases, cooling, monitors, network, server parts,
     museum. Each PR has its own old-vs-new sheet on Drive.
+    - CPUs (one PR, reviewed in three sheets): part A done Dec 8, the
+      1974-1992 chips and the four coprocessors (29 icons,
+      `scripts/art/icon_batch3b_cpus.py`): every chip in its real
+      package (DIP40, DIP64, CERDIP, PLCC, PQFP, ceramic PGA), no text,
+      48-64 colours. Part B done Dec 8 (1993-2000, 24 icons: Socket 4/5/7
+      PGAs with nickel slugs or copper spreaders, the Pentium Pro, Slot 1
+      and Slot A cartridges, the bare Celeron card, Socket A, PowerPC).
+      Part C done Dec 8 (2001-2024, 36 icons: mPGA478, Socket A organic,
+      754/939, LGA775/1366/115x/1700/1851, AM2-AM5 including the AM5
+      octopus spreader and Threadripper's orange carrier). Boards next.
+    - Memory and boards (owner, Dec 8): every part id gets its own real
+      counterpart, checked one to one: for RAM, the exact module or kit
+      for that speed and capacity (heatspreader fin profile, anodised
+      finish, board height, DDR generation); for boards, the exact board
+      class for that chipset tier (single-socket, value, mainstream,
+      enthusiast, flagship: VRM heatsinks, chipset cover, slot counts,
+      board and shroud colours). Parts that shared one picture get
+      their own silhouettes. Anything a photo could not confirm is
+      flagged on the sheet and in the PR.
   - Nov 30 mockups to bring in with their category batch (approved Nov 30,
     never merged; the Dark Hero museum art is also the visual quality
     target above; colours from photos of the real X570 Dark Hero; the drafts were 32x32 at about 31 colours, so each is
@@ -387,7 +406,7 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
 - Never use an RGBA `ImageChops.difference().getbbox()` as a pixel-exact
   check: it only sees alpha, so opaque icons always pass. Compare the full
   RGBA bytes (`native_size()` in `scripts/art/shrink_icons.py`).
-- Keep icons at their native drawn size. Most are 128×128; `c-286` is 64×64;
+- Keep icons at their native drawn size. Most are 128×128 (`c-286` was 64×64 until batch 3b, Dec 8);
   ten files that are not an exact enlargement stay 1024×1024. Never
   batch-shrink below native.
 - After any batch resize, spot-check icons at phone size against the

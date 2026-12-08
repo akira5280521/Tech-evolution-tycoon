@@ -24,7 +24,7 @@ export const PERIPHERALS = [
   { id: "ms-green", kind: "mouse", name: "Microsquish Mouse", year: 1983, spec: "1983: two green buttons, sold on a card for the PC." },
   { id: "ms-mouseman", kind: "mouse", name: "Logiclick MouseMarshal", year: 1990, spec: "1990: shaped to the right hand, three buttons." },
   { id: "ms-intellimouse", kind: "mouse", name: "Microsquish WiseMouse", year: 1996, spec: "1996: put a scroll wheel between the buttons." },
-  { id: "ms-optical", kind: "mouse", name: "Microsquish WiseMouse Optical", year: 1999, spec: "1999: a red light and a tiny camera instead of a ball to clean." },
+  { id: "ms-optical", kind: "mouse", name: "Microsquish WiseMouse Optical", year: 2000, spec: "2000: a red light and a tiny camera instead of a ball to clean." },
   { id: "ms-mx518", kind: "mouse", name: "Logiclick MX518", year: 2005, spec: "2005: a gaming mouse with a button to change its speed." },
   { id: "ms-deathadder", kind: "mouse", name: "Lazer DoomAdder", year: 2006, spec: "2006: a shape so well liked it was sold for well over a decade." },
   { id: "ms-superlight", kind: "mouse", name: "Logiclick G Pro X Featherweight", year: 2020, spec: "2020: wireless and only 63 grams." },

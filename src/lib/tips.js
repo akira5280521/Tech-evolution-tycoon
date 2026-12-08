@@ -154,7 +154,7 @@ export const TIPS = [
     id: "mine-open",
     page: "game",
     title: "BITBARK MINE",
-    text: `The Bitbark mine opened under ${HUB_LABEL}. Milk crates came with it. Buy an Artix 5870, then enough power and cooling. It adds a little extra income, and runs slower if power or cooling can't keep up.`,
+    text: `The Bitbark mine opened under ${HUB_LABEL}. Milk crates came with it. Buy an Artix 5870 mining card, then enough power and cooling. It adds a little extra income, and runs slower if power or cooling can't keep up.`,
     target: '[data-open-facilities]',
     when: (s) => facilityUnlocked(s, "mine"),
   },

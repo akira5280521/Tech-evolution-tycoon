@@ -197,7 +197,7 @@ export default function RigsHub() {
           <RoomTile id="progress-museum" label="MUSEUM" to="/progress" hash="museum" />
           <RoomTile id="progress-stats" label="STATS" to="/progress" hash="stats" />
         </Floor>
-        <Floor id="storage" floor={floorInfo("storage").floor} title={floorInfo("storage").title} icon={Package} to="/warehouse" art={false}>
+        <Floor id="storage" floor={floorInfo("storage").floor} title={floorInfo("storage").title} icon={Package} to="/warehouse">
           <RoomTile id="warehouse-shelves" label="SHELVES" to="/warehouse" />
           <RoomTile id="warehouse-refinery" label="REFINERY" to="/warehouse" hash="refinery" locked={!refiningOpen(state)} need="Integrated Circuits" />
         </Floor>

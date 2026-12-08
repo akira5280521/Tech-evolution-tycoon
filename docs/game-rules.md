@@ -221,7 +221,9 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
 - **Pipeline**: each prop and figure is its own palette-locked sprite,
   placed onto the 360 x 200 scene by the art script, not the whole room
   drawn from rectangles.
-- **Dynamic room fill (target, not built)**: each room is one static 360 x
+- **Dynamic room fill** (built for B2 and 1F, Dec 7, 2026: `src/lib/hqFill.js`,
+  `src/lib/hqLayers.js` from `scripts/art/hq_rooms_v5.py`; server floors are
+  the target): each room is one static 360 x
   200 shell (walls, dado, windows, beams, floor, empty racks and benches)
   plus transparent prop sprites at fixed anchors inside the phone crop,
   drawn back to front and chosen by live game state:
@@ -246,8 +248,9 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
   `scripts/art/shrink_icons.py`). Icons are 128 x 128 like their neighbours.
 - **Shared Drive**: uploads to the "Tech evolution tycoon project" folder
   start with the contributor's name and a version (`Claude - ... v5 SotN`).
-- **Status**: B2 and 1F stay on placeholders for 0.0.36. The v4 floor art
-  (FF6-scale figures) is not wired in.
+- **Status**: 0.0.36 shipped B2 and 1F on placeholders. The v5 SotN rooms
+  (owner approved Dec 7, 2026) are wired in after it; the v4 floor art
+  (FF6-scale figures) never was.
 
 ### Dec 1, 2026 — icon resize
 

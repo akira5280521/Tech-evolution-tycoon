@@ -1,0 +1,70 @@
+// Layered HQ rooms (owner, Dec 7, 2026): B2 fills in four tiers with the
+// warehouse, and 1F swaps to a roaring kiln while a refining batch runs.
+import { test, expect } from "@playwright/test";
+import { expectClean, open, tipsOff } from "./helpers.js";
+import { BUSINESSES } from "../../src/lib/gameConfig.js";
+import { RESEARCH } from "../../src/lib/research.js";
+
+const far = Date.now() + 9e9;
+const at = (era, over = {}) => ({
+  version: 19, cash: 1e12, lifetime: 1e12, investors: 0, sawPit: true, starterGranted: true, hubSeen: true,
+  tutorial: { seen: [], tips: [], tipsOff: true, done: true, skipped: false, replay: false },
+  data: 1e6, techDone: RESEARCH.filter((r) => !r.soon).map((r) => r.id),
+  biz: BUSINESSES.map((b, i) => ({ id: b.id, owned: i <= BUSINESSES.findIndex((x) => x.id === era) ? 8 : 0, manager: false, running: false, progress: 0 })),
+  facilities: { servers: {}, bench: {}, mine: {}, cluster: {} },
+  lastSeen: Date.now(), nextWindfallAt: far, nextDilemmaAt: far, nextBubbleAt: far, nextShortageAt: far,
+  ...over,
+});
+
+const loaded = (loc) => loc.evaluateAll((imgs) => imgs.every((i) => i.complete && i.naturalWidth > 0));
+
+test("an empty warehouse shows B2 at tier 0: bare racks, the cat and the clipboard worker", async ({ page }) => {
+  const seen = await open(page, "/rigs", at("tubes", { supply: {} }));
+  await tipsOff(page);
+  const room = page.locator("[data-hq-floor='storage'] [data-room-layers='b2']");
+  await expect(room).toHaveAttribute("data-fill-tier", "0");
+  await expect(room.locator("[data-room-layer='worker']")).toHaveCount(1);
+  await expect(room.locator("[data-room-layer='cat-crate']")).toHaveCount(1);
+  await expect(room.locator("[data-room-layer^='shelf-']")).toHaveCount(0);
+  await expect(room.locator("[data-floor-art='storage']")).toBeVisible();
+  await expect.poll(() => loaded(room.locator("img"))).toBe(true);
+  expectClean(seen);
+});
+
+test("a full warehouse shows B2 at tier 3 with every bay stocked and the overflow", async ({ page }) => {
+  const full = Object.fromEntries(["wood", "paper", "sand", "copper", "glass", "filament"].map((k) => [k, 1e30]));
+  const seen = await open(page, "/rigs", at("tubes", { supply: full }));
+  await tipsOff(page);
+  const room = page.locator("[data-room-layers='b2']");
+  await expect(room).toHaveAttribute("data-fill-tier", "3");
+  for (const n of ["shelf-low", "shelf-mid", "shelf-top", "bay-floor", "overflow", "forklift-double"]) {
+    await expect(room.locator(`[data-room-layer='${n}']`)).toHaveCount(1);
+  }
+  await expect(room.locator("[data-room-layer='forklift']")).toHaveCount(0);
+  expectClean(seen);
+});
+
+test("1F swaps to the roaring kiln and firelit worker while a batch refines", async ({ page }) => {
+  const seen = await open(page, "/rigs", at("cpu", { supply: { copper: 5000 }, refineJob: { id: "ofcopper", amount: 100, startedAt: Date.now(), readyAt: far } }));
+  await tipsOff(page);
+  const room = page.locator("[data-hq-floor='game'] [data-room-layers='1f']");
+  await expect(room).toHaveAttribute("data-refining", "1");
+  for (const n of ["firebox-hot", "moulds-glow", "firelight", "worker-firelit"]) await expect(room.locator(`[data-room-layer='${n}']`)).toHaveCount(1);
+  await expect(room.locator("[data-room-layer='firebox-cold'], [data-room-layer='worker']")).toHaveCount(0);
+  await expect.poll(() => loaded(room.locator("img"))).toBe(true);
+  expectClean(seen);
+});
+
+test("1F is cold with no batch running, and the room strip keeps the old card height", async ({ page }) => {
+  const seen = await open(page, "/rigs", at("cpu", { supply: {} }));
+  await tipsOff(page);
+  const room = page.locator("[data-room-layers='1f']");
+  await expect(room).toHaveAttribute("data-refining", "0");
+  await expect(room.locator("[data-room-layer='firebox-cold']")).toHaveCount(1);
+  const box = await room.boundingBox();
+  expect(Math.round(box.height)).toBe(96);
+  // the shell fills the strip's width, like the single pictures (object-cover)
+  const shell = await room.locator("[data-floor-art='game']").boundingBox();
+  expect(Math.abs(shell.width - box.width)).toBeLessThan(5);
+  expectClean(seen);
+});

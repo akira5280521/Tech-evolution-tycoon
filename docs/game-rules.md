@@ -21,7 +21,10 @@ of `AGENTS.md`. When a change would break one, stop and ask the owner.
 
 - **Brand names are parodies; models may stay close to real.** A maker is a
   pun the player recognises (Rotorola, Taxes Instruments, Limb for ARM). A
-  model number or product line (Amiga 500, PowerEdge 2950) may stay.
+  model number (Amiga 500, PowerEdge 2950) may stay. A trademarked product
+  line gets a parody too (owner, Dec 8, 2026): Blare for Blaster, Rayon for
+  Radeon, Raster Link for NVLink, ROC Swift for ROG Swift, WiseMouse for
+  IntelliMouse. Real machine names in history stay (Titan, ASCI Red).
 - No real company names on parts, makers or spec lines, and no near-copies one
   or two letters off a real brand. `tests/unit/parodyNames.test.js` checks.
 - New maker names get a web check for real companies using them, and the owner
@@ -277,6 +280,27 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
   string, a glass header seal), never with noise. In
   `scripts/art/icon_batch1.py`, `richen()` does the shading pass and
   `cap_colours()` folds anything past 64 into the nearest kept colour.
+- **Visual quality target** (owner, Dec 8, 2026): the Nov 30 Dark Hero
+  board art, `museum_x570dh_art_noROG.png` (owner's mockups folder,
+  `museum-detail/`), sets the depth, shading and detail every icon is held
+  to from the five museum mouse and keyboard icons and batch 3b on:
+  - deep multi-step value ramps: rich darks, mid-tones, crisp top-left
+    specular highlights and a cool bounce light; never flat or
+    low-contrast;
+  - intricate, true-to-the-hardware parts (heatsink fins, capacitors,
+    sockets, traces, connectors, ports, a game emblem such as ">_")
+    drawn cleanly at 128 x 128, 48-64 colours, dither-only shading;
+  - no letters, text or real logos (the target's own "ROC" letters are
+    left out; the ">_" emblem stays).
+  A copy of the target goes beside the new icons on every batch sheet.
+- **Colours come from a real photo** (owner, Dec 8, 2026): before drawing
+  or editing any icon, look up a real photo of that exact model first and
+  take its colours from it: plastics and surface finishes, PCB shade,
+  heatsink and shroud anodizing, connector accents, LED and indicator
+  hues. Never guess colours from memory. The script's docstring names the
+  model and where the photo came from, and the batch PR lists it. This
+  goes with the quality target above (128 x 128, 48-64 colours, dither
+  only, top-left key light and cool bounce) and no text or real logos.
 - Save at the drawn size, never enlarged (`save_small` in
   `scripts/art/shrink_icons.py`). Icons are 128 x 128 like their neighbours.
 - **Shared Drive**: uploads to the "Tech evolution tycoon project" folder
@@ -303,8 +327,46 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
   - Cursor's parked PR #67 touches eight era icons (ai, cloud, consoles,
     dialup, mainframes, minis, phones, relay), copper and eight material
     icons; its pre-launch rebase keeps main's versions of all of them.
-  - Batch 3: parody product lines in display names first (save ids kept),
-    then parts and bench icons by category, keeping real specs.
+  - Batch 3a, done Dec 8: parody product lines in the display names (ids
+    kept) and the nine icons that carried them redrawn to the benchmark
+    (`scripts/art/icon_batch3.py`): every icon now reads 0 BLOCK, 0 WARN.
+    `docs/closed-testing-names.md` synced (Raster, ROC Swift).
+  - Batch 3b: the remaining parts, bench and museum icons (about 700, flat
+    diagrams, many with spec labels) redrawn from real hardware to the
+    benchmark, one category per PR (boards, CPUs, memory, graphics, sound,
+    drives, power, cases, cooling, monitors, network, server parts, museum).
+    Real specs ("DDR4", "8 GB") may stay as labels only where the owner
+    keeps them.
+    Order (owner, Dec 8): CPUs first, then boards, memory, graphics,
+    sound, drives, power, cases, cooling, monitors, network, server parts,
+    museum. Each PR has its own old-vs-new sheet on Drive.
+  - Nov 30 mockups to bring in with their category batch (approved Nov 30,
+    never merged; the Dark Hero museum art is also the visual quality
+    target above; colours from photos of the real X570 Dark Hero; the drafts were 32x32 at about 31 colours, so each is
+    redrawn at 128x128 and 48-64 colours to the Dec 7 standard):
+    - Boards: `b-x570` becomes "Abacus ROC Bullseye VIII Shadow Hero"
+      (now "Alder X570 board"; the owner's Dec 8 parody of the real
+      product line, web check due in the boards batch). Keep the Dark Hero silhouette and the
+      ">_" mark where the real board has its eye logo; no "ROC" or other
+      letters in the art. The name lives in the display name only.
+      Reference drafts: `museum_x570dh_art_noROG.png`,
+      `v-x570dh_sotn_32_noROG.png`.
+    - Memory: the Vengeance kit, as "Vendetta" (owner, Dec 8), on
+      `m-ddr4c`, the top DDR4 kit.
+    - Graphics: the 4090 (`v-4090`), the Zaffre 280X Venom ("Toxic"
+      parodied, Dec 8) and the Zaffre 6900 XT Noxic (already a parody).
+      The two Zaffre cards are new parts: Grok adds their ids, specs and
+      slots first; their icons are drawn once the ids are in main.
+    - Web-check Bullseye VIII Shadow Hero, Vendetta and Venom when their
+      batch comes up. References on Drive: "Grok - x570dh_museum_noROG_v1"
+      (104x128) and "Grok - x570dh_icon32_noROG_v1" (32x32).
+  - Next naming PR (signed off Dec 8, after #219 merges): Lazer Redback,
+    Lazer DoomAdder, Orchard Wonder Keyboard, Logiclick MouseMarshal,
+    G Pro X Featherweight, Raster Duet, Artix CrossFlame; Model M stays.
+    The five museum icons for them (kb-blackwidow, ms-deathadder, kb-magic,
+    ms-mouseman, ms-superlight) are redrawn with no text in the same PR,
+    following the Dec 8 mouse standard (ms-intellimouse for ball mice,
+    ms-optical for optical ones).
   - Batch 4: tech and tech/placeholder icons, after checking nothing in
     `src/` uses them.
   - Then the 3F bench and 4F crypto and AI wing rooms (concepts on Drive).

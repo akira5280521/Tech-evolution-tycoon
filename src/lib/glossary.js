@@ -15,7 +15,7 @@ export const GLOSSARY = {
   },
   network: {
     term: "NETWORK",
-    text: "Racks of research servers, and the training cluster's cards, share their work over a network: a hub or switch, later InfiniBand or NVLink. Without one, or with one too slow for the work, the plant shows Network-limited.",
+    text: "Racks of research servers, and the training cluster's cards, share their work over a network: a hub or switch, later InfiniBand or Raster Link. Without one, or with one too slow for the work, the plant shows Network-limited.",
   },
   serverUpgrades: {
     term: "SERVER UPGRADES",

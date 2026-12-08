@@ -179,7 +179,7 @@ export const RESEARCH = [
   item({ id: "net-n", tab: "network", year: 2009, name: "Wi-Fi 4", spec: "802.11n, up to 600 Mbit/s", rd: 30, durationMs: 60_000, prereq: "net-gige" }),
   item({ id: "net-ac", tab: "network", year: 2013, name: "Wi-Fi 5", spec: "802.11ac, gigabit wireless", rd: 36, durationMs: 70_000, prereq: "net-n" }),
   item({ id: "net-ibedr", tab: "network", year: 2014, name: "InfiniBand EDR", spec: "100 Gbit/s", rd: 38, durationMs: 75_000, prereq: "net-ibqdr" }),
-  item({ id: "net-nvlink", tab: "network", year: 2016, name: "NVLink", spec: "Cards linked directly, 160 GB/s", rd: 40, durationMs: 80_000, prereq: "net-ibedr" }),
+  item({ id: "net-nvlink", tab: "network", year: 2016, name: "Raster Link", spec: "Cards linked directly, 160 GB/s", rd: 40, durationMs: 80_000, prereq: "net-ibedr" }),
   item({ id: "net-ibhdr", tab: "network", year: 2018, name: "InfiniBand HDR", spec: "200 Gbit/s", rd: 42, durationMs: 80_000, prereq: "net-ibedr" }),
   item({ id: "net-nvswitch", tab: "network", year: 2018, name: "NVSwitch", spec: "Every card linked to every other", rd: 44, durationMs: 85_000, prereq: "net-nvlink" }),
   item({ id: "net-ax", tab: "network", year: 2019, name: "Wi-Fi 6", spec: "802.11ax, OFDMA", rd: 44, durationMs: 80_000, prereq: "net-ac" }),

@@ -266,7 +266,7 @@ def richen(ic):
         ic.p[(x, y)] = c
 
 
-def finish(ic, rim=True):
+def finish(ic, rim=True, ground=(13, 14, 32)):
     """Floor shadow apart, richness pass, outline the object, add the rim
     light, then paint: ground, shadow, object."""
     from PIL import Image
@@ -277,7 +277,7 @@ def finish(ic, rim=True):
     ic.outline()
     if rim:
         rim_right(ic, [(x - 1, y) for x, y in edge_cells(ic) if (x - 1, y) in ic.p])
-    im = Image.new("RGB", (N, N), (13, 14, 32))
+    im = Image.new("RGB", (N, N), ground)
     px = im.load()
     for (x, y) in shadow:
         if 0 <= x < N and 0 <= y < N:

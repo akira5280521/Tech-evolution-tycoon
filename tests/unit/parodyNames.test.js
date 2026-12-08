@@ -1,6 +1,8 @@
 // Maker names are parodies: no real company names on parts or machine spec
 // lines, and none of the old near-copy spellings left anywhere players read.
-// Product lines and model numbers (Amiga 500, PowerEdge 2950) may stay.
+// Model numbers may stay (Amiga 500, PowerEdge 2950); trademarked product
+// lines get parody names too (owner, Dec 8, 2026: Blare, Rayon, Raster Link,
+// ROC Swift, WiseMouse).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
@@ -17,7 +19,9 @@ const OLD_NEAR_COPIES = ["Creatix", "Corsar", "Motorala", "Samsong", "NEZ", "Mit
   // Swapped after a name check found real companies with these names.
   "4Com", "R&M", "Videon", "Eastern Digital", "Adaptix", "SynapTix", "Viaduct", "Quantro", "S-Cubed", "Vast Research", "Voxtra", "APX Power", "Relax Technologies",
   // Dec 5, 2026: one letter off Alpicool (a registered trademark), and close to Rosewill.
-  "Alpincool", "Reedwill"];
+  "Alpincool", "Reedwill",
+  // Dec 8, 2026: real product lines replaced by parody ones (icon batch 3).
+  "ROG Swift", "Blaster", "Radeon", "NVLink", "IntelliMouse"];
 
 const words = (list) => new RegExp(`(?<![A-Za-z0-9])(${list.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![A-Za-z0-9])`);
 const REAL = words(REAL_COMPANIES);

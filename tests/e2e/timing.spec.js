@@ -70,17 +70,21 @@ async function tapRun(page, id, step = (ms) => page.waitForTimeout(ms)) {
   return null;
 }
 
+// On the test clock (Dec 7, 2026): on the real clock a busy machine could
+// make a run look up to 80 ms late. Same limits; time now moves in 10 ms steps.
 test("Jacquard Loom: 1st, 2nd and 3rd manual runs each take the shown 2.6s, with a managed Timber Camp and its bin FULL", async ({ page }) => {
   test.setTimeout(180_000);
+  await page.clock.install({ time: Date.now() });
   await load(page, build("loom", { extraRows: { timber: { owned: 30, manager: true, running: true } }, stock: 1e9 }), "tech");
+  await holdClock(page);
   const row = page.locator("[data-row='loom']");
   await expect(row).toContainText("/ 2.6s cycle");
   expect(await num(page, "loom", "data-cycle-ms")).toBe(2600);
   for (let k = 0; k < 3; k++) {
-    const took = await tapRun(page, "loom", () => page.waitForTimeout(10));
+    const took = await tapRun(page, "loom", () => page.clock.runFor(10));
     expect(took, `run ${k + 1}`).toBeGreaterThanOrEqual(2600);
     expect(took, `run ${k + 1}`).toBeLessThan(2600 + 80);
-    await expect.poll(() => num(page, "loom", "data-running")).toBe(0);
+    expect(await stepUntil(page, async () => (await num(page, "loom", "data-running")) === 0)).toBe(true);
   }
 });
 

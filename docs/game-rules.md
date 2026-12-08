@@ -11,8 +11,11 @@ of `AGENTS.md`. When a change would break one, stop and ask the owner.
   comment beside each new figure. One source per fact: if a figure already
   exists (FLOPS, kW and years in `src/lib/machineSpecs.js`, `eraYear.js`),
   read it instead of copying it into a second table.
-- Versions stay 0.0.x. No APK, AAB or GitHub release unless the owner asks.
-  Signing keys and passwords are never shared, committed or mentioned.
+- Versions stay 0.0.x. Releases go out only as the Play AAB, which the owner
+  builds and uploads to Play Console (Closed Testing first). Sideloading is
+  retired from 0.0.36 (Dec 8, 2026): no sideload APK and no GitHub release.
+  The AIs never build an APK or AAB. Signing keys and passwords are never
+  shared, committed or mentioned.
 
 ## Names
 
@@ -23,6 +26,13 @@ of `AGENTS.md`. When a change would break one, stop and ask the owner.
   or two letters off a real brand. `tests/unit/parodyNames.test.js` checks.
 - New maker names get a web check for real companies using them, and the owner
   signs off every name.
+- **Pictures too.** Icons and sprites carry no real company name or near-copy
+  either (the test above only reads code: "ATARI 800", "SINCLARE" and
+  "OSBOURNE 1" sat in bench icons until Dec 8, 2026). Before any PR that adds
+  or changes icons, run `python3 scripts/art/icon_text_check.py` (OCR, by
+  hand, not in CI): fix every BLOCK line. WARN lines are real product lines
+  baked into icons, queued for parody names (icon batch 3); don't add new
+  ones. Real specs ("DDR4", "8 GB") may stay.
 - **Homage names, real history.** Every machine, part and project keeps its
   real year, real specs and real story; only the maker's name is a homage
   (Chippewa 1 for the 1976 supercomputer). A real person in a history note
@@ -252,9 +262,22 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
   `scripts/art/shrink_icons.py`). Icons are 128 x 128 like their neighbours.
 - **Shared Drive**: uploads to the "Tech evolution tycoon project" folder
   start with the contributor's name and a version (`Claude - ... v5 SotN`).
-- **Status**: 0.0.36 shipped B2 and 1F on placeholders. The v5 SotN rooms
-  (owner approved Dec 7, 2026) are wired in after it; the v4 floor art
-  (FF6-scale figures) never was.
+- **Status**: 0.0.36 (built from main at 56eed68) ships the v5 SotN B2, 1F
+  and 4F rooms. The v4 floor art (FF6-scale figures) never shipped.
+- **Icon queue** (from the Dec 8, 2026 icon audit):
+  - Batch 0, done Dec 8: brand text off `b-atari800`, `r-atari410`,
+    `b-zx80` and `b-osborne` (redrawn in SotN style, no text;
+    `scripts/art/icon_batch0.py`), plus `scripts/art/icon_text_check.py`.
+  - Batch 1: the 10 painted GAME-row icons (transistors, tubes, cpu, ics,
+    homepc, gpu, rgb, quantum, punchcards, copper).
+  - Batch 2: the 11 flat era icons (phones, tablets, vr, multimedia,
+    supercomputers, accel3d, laptops, workstations, chatbots, radios,
+    supercluster), with made-up phone and tablet shapes.
+  - Batch 3: parody product lines in display names first (save ids kept),
+    then parts and bench icons by category, keeping real specs.
+  - Batch 4: tech and tech/placeholder icons, after checking nothing in
+    `src/` uses them.
+  - Then the 3F bench and 4F crypto and AI wing rooms (concepts on Drive).
 
 ### Dec 1, 2026 — icon resize
 
@@ -272,3 +295,6 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
 
 - Plain player-facing lines in `docs/releases/v0.0.N.md`. The Play Console
   part stays under 500 characters.
+- Anything merged after the version bump that goes into the same build gets
+  its line before the build. 0.0.36 was built after the v5 rooms merged, and
+  its notes don't mention them.

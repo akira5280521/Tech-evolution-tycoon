@@ -24,8 +24,8 @@ against photos and reviews of that model:
   with a connector at each end that came with 2004 two-card boards.
 - bench/br-cf: "Artix CrossFlame bridge" (2006): the X1950 Pro's internal
   bridge, a flexible strip between two connectors, a little wider than the
-  2004 one. Its exact colour was not confirmed from photos: drawn as a dark
-  flex strip with copper lines.
+  2004 one: a copper-amber flexible ribbon (owner's confirmation, Dec 8)
+  with gold contacts.
 - bench/br-hbsli: "Raster Duet HB bridge" (2016): the rigid high-bandwidth
   bridge: black metal case with a bright trim and a green light that comes
   on with two cards linked.
@@ -47,7 +47,7 @@ R.update({
     "black": [(6, 6, 10), (14, 14, 20), (24, 24, 32), (38, 38, 50), (58, 58, 74), (90, 92, 110)],
     "blueglow": [(10, 30, 90), (24, 70, 190), (60, 130, 245), (150, 200, 255), (220, 240, 255)],
     "keycap": [(12, 12, 18), (26, 26, 36), (42, 42, 56), (62, 62, 80), (90, 90, 110), (132, 134, 154)],
-    "flex": [(20, 16, 18), (36, 30, 30), (58, 48, 44), (92, 74, 58), (150, 118, 76)],
+    "flex": [(46, 20, 8), (100, 50, 14), (156, 86, 28), (204, 128, 50), (240, 178, 98)],
 })
 
 

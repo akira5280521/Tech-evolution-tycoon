@@ -280,6 +280,19 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
   string, a glass header seal), never with noise. In
   `scripts/art/icon_batch1.py`, `richen()` does the shading pass and
   `cap_colours()` folds anything past 64 into the nearest kept colour.
+- **Visual quality target** (owner, Dec 8, 2026): the Nov 30 Dark Hero
+  board art, `museum_x570dh_art_noROG.png` (owner's mockups folder,
+  `museum-detail/`), sets the depth, shading and detail every icon is held
+  to from the five museum mouse and keyboard icons and batch 3b on:
+  - deep multi-step value ramps: rich darks, mid-tones, crisp top-left
+    specular highlights and a cool bounce light; never flat or
+    low-contrast;
+  - intricate, true-to-the-hardware parts (heatsink fins, capacitors,
+    sockets, traces, connectors, ports, a game emblem such as ">_")
+    drawn cleanly at 128 x 128, 48-64 colours, dither-only shading;
+  - no letters, text or real logos (the target's own "ROC" letters are
+    left out; the ">_" emblem stays).
+  A copy of the target goes beside the new icons on every batch sheet.
 - Save at the drawn size, never enlarged (`save_small` in
   `scripts/art/shrink_icons.py`). Icons are 128 x 128 like their neighbours.
 - **Shared Drive**: uploads to the "Tech evolution tycoon project" folder
@@ -320,7 +333,8 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
     sound, drives, power, cases, cooling, monitors, network, server parts,
     museum. Each PR has its own old-vs-new sheet on Drive.
   - Nov 30 mockups to bring in with their category batch (approved Nov 30,
-    never merged; the drafts were 32x32 at about 31 colours, so each is
+    never merged; the Dark Hero museum art is also the visual quality
+    target above; the drafts were 32x32 at about 31 colours, so each is
     redrawn at 128x128 and 48-64 colours to the Dec 7 standard):
     - Boards: `b-x570` becomes "Abacus ROC Crosshair VIII Dark Hero"
       (now "Alder X570 board"). Keep the Dark Hero silhouette and the

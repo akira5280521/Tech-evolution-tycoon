@@ -62,6 +62,9 @@ export const HOWTO_GUIDES = [
       "More whole computers run to 1998: the Sunclare ZX80 and Spectrum, Broadcast Micro B, Commodious 128, Amiga 500 and 1200, Orchard IIGS, Mac Plus and Mac II, PS/2 Model 50, Archimedes and the iMac. The 1541 disk drive and the VICModem need a Commodious; the 810 drive needs an Atomari's SIO port; a USB key needs a USB port, from 1998 on.",
       "Memory runs from 1972's 2102 and 2107 chips through the 4 Kbit TMS4030, 4096 and 4027 to 16 and 64 Kbit banks. The Altair and IMSANE take S-100 memory cards (the 88-4MCD and 88-16MCS); the Orchard II's Language Card adds its last 16 KB.",
       "The Amiga 1200 takes a 68020, 68030 or 68040 on a trapdoor card. The Mac II's NuBus slots and the PS/2's Micro Channel slots have no cards in the game yet, so those boards use their own video.",
+      "Three 68k workstations come whole too: the Amiga 2000 (a 68000), the Amiga 4000 and the Sequel Cube (each a 68040 of its own). The Amiga 4000 fills four 72-pin SIMM slots, the Cube sixteen 30-pin ones; their own card slots have no cards in the game yet.",
+      "A socket can span boards and years: Socket 370 takes the 300A and the P-III 1000 on the single-socket 815E and Pro133A boards; LGA1200 (2020) takes the 10900K and 11900K, but a B460 board runs only the 10900K. Each board's ? box names its chipset.",
+      "Memory costs what its year costs, and a little more when it is faster or bigger than the first stick of its kind: at most a quarter more, and never under 85%. Chip banks and a computer's own memory keep the plain year price.",
     ],
   },
   {
@@ -105,6 +108,7 @@ export const HOWTO_GUIDES = [
     lines: [
       "The Hardware Museum is in PROGRESS > MUSEUM. It shows every piece of hardware in the game, room by room and decade by decade.",
       "Tap an exhibit to read about it. Dark ones are still to find. Use the search box to filter by name or model; locked pieces stay hidden as ??? and will not match. Finish a room for its badge.",
+      "Some pieces are only exhibits: the keyboards and mice, and three workstations in MOTHERBOARDS (the SPARCstation 1, Indigo2 and Indy). They go on display when your year reaches theirs. A piece whose picture isn't drawn yet shows a placeholder.",
     ],
   },
 ];

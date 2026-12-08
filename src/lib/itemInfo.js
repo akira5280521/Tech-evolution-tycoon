@@ -63,6 +63,7 @@ import {
 import { GENERATIONS, GENERATION_BONUS, generationAt, generationIndex, generationPayMult } from "./generations.js";
 import { RESEARCH, RESEARCH_TABS, awayBankCap, awayBankHours, playerYear, researchCost, researchItem, researchLock, researchPrereqs, researchSpeed, researchUnlocks, serverOutput } from "./research.js";
 import { FACILITIES, MEM_NAMES, PARTS, SHARE_CAP, SOCKET_NAMES, diskSize, facilityReport, facilityUnlocked, isRoomSupply, partPlantOpen, FORM_NAMES, memSize, partCost, partLock, partMax, partMaxed, PORT_NAMES } from "./facilities.js";
+import { stickPriceMult } from "./benchParts.js";
 import { HUB_LABEL } from "./hub.js";
 
 export const LOCKED_TEXT = "Unlocks later in the timeline.";
@@ -458,7 +459,7 @@ function partInfo(state, facilityId, partId) {
   const who = servers ? "racks" : "cards";
   const room = part.group === "room";
   let effect;
-  if (part.kind === "board") effect = `${SOCKET_NAMES[part.socket]} socket, ${part.slots} ${MEM_NAMES[part.mem]} ${part.slots === 1 ? "slot" : "slots"}${part.memMax ? ` up to ${part.memMax} MT/s` : ""}${part.oc ? ", overclocking" : part.memLock ? ", memory held to the CPU's rating" : ""}; a new board sells back what doesn't fit at half price.`;
+  if (part.kind === "board") effect = `${part.chipset ? `${part.chipset} chipset, ` : ""}${SOCKET_NAMES[part.socket]} socket, ${part.slots} ${MEM_NAMES[part.mem]} ${part.slots === 1 ? "slot" : "slots"}${part.memMax ? ` up to ${part.memMax} MT/s` : ""}${part.oc ? ", overclocking" : part.memLock ? ", memory held to the CPU's rating" : ""}; a new board sells back what doesn't fit at half price.`;
   else if (part.kind === "cpu") effect = `It needs a ${SOCKET_NAMES[part.socket]} board whose chipset supports it, and ${memSize(part.ramMb)} of memory to run at full speed${part.unlocked ? "; unlocked, so an overclocking board adds 10%" : ""}.`;
   else if (part.kind === "video") effect = `A ${part.bus === "agp" ? `${part.agpKey === "universal" ? "universal" : `${part.agpKey} V`} AGP` : part.bus === "pcie" ? `PCI Express ${part.pcie}.0` : part.bus.toUpperCase()} card, ${part.length} mm, ${part.watts} W${part.plug !== "none" ? ", with its own power plug" : ""}; the PC goes no faster than its CPU can feed it${part.multi ? `; two of them pair up on a board with ${MULTI_NAME[part.multi]}` : ""}.`;
   else if (part.kind === "cache") effect = `It fits a board with a COAST slot and adds ${Math.round(part.bonus * 100)}% to the PC.`;
@@ -476,7 +477,7 @@ function partInfo(state, facilityId, partId) {
   else if (part.kind === "link") effect = `${part.mbps >= 1000 ? `${part.mbps / 1000} Gbit/s` : `${part.mbps} Mbit/s`}; it carries ${part.cap.toLocaleString("en-US")} work, and a plant with more than that is network-limited.`;
   else if (part.kind === "cooler") effect = `${part.aio ? `A sealed water loop with a ${part.radiator} mm radiator` : `An air cooler, ${part.height} mm tall`}; it moves ${part.cap} W of heat and mounts on ${part.sockets.map((x) => SOCKET_NAMES[x]).join(", ")}.`;
   else if (part.kind === "fpu") effect = `It fits a board with a ${part.fpu} socket and speeds up a CPU with no math unit of its own by 15%.`;
-  else if (part.kind === "stick") effect = `Each adds ${memSize(part.mb)}${part.speed ? ` at up to ${part.speed} MT/s` : ""}; it fits only a board with ${MEM_NAMES[part.mem]} slots.`;
+  else if (part.kind === "stick") effect = `Each adds ${memSize(part.mb)}${part.speed ? ` at up to ${part.speed} MT/s` : ""}; it fits only a board with ${MEM_NAMES[part.mem]} slots${stickPriceMult(part.mem, part.mb, part.speed, !!part.only) > 1.005 ? ", and it costs a little more than its year alone for being faster or bigger than the first of its kind" : ""}.`;
   else if (part.kind === "tabulator") effect = `Each makes ${part.rd} R&D points a second with no generator, air conditioner or disk (up to ${part.max}), far less than the servers from Mainframes.`;
   else if (part.kind === "server" && room) effect = `Each adds ${part.work} work and needs ${unitsText(part.watts)} of power and ${unitsText(part.watts)} of ${COOLANT_WORD[part.coolant || "air"]} cooling, and ${diskSize(part.diskGb)} of disk for full speed.`;
   else if (part.kind === "server") effect = `Each adds ${part.work} work and draws ${part.watts} W from the rack supplies and fans, and needs ${diskSize(part.diskGb)} of disk for full speed.`;

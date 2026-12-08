@@ -65,7 +65,8 @@ test("every picture the game shows exists", () => {
     "/icons/facilities/museum.png",
     "/icons/facilities/museum-32.png",
     ...HUB_ITEMS.map((item) => item.icon),
-    ...PARTS.map((p) => p.icon),
+    // Parts whose art is queued (iconSoon) show the placeholder instead.
+    ...PARTS.filter((p) => !p.iconSoon).map((p) => p.icon),
     "/icons/placeholder-era.svg",
   ].filter(Boolean);
   const missing = paths.filter((p) => !existsSync(publicFile(p)));

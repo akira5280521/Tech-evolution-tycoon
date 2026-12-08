@@ -13,7 +13,14 @@ const REAL_COMPANIES = [
   "Motorola", "Samsung", "Corsair", "Cisco", "Microsoft", "Atari", "Sony", "Apple", "Commodore", "Seagate", "Western Digital",
   "Logitech", "Razer", "Creative Labs", "Calxeda", "Hewlett", "HPE", "Sun Microsystems", "Tandem", "NetApp", "Cerebras",
   "RCA", "Mellanox", "Rosewill", "Alphacool", "Super Micro", "Supermicro", "CoolIT", "Vertiv", "Motivair", "Texas Instruments", "Zilog", "Cyrix", "Ampere", "Thinking Machines", "Control Data", "CDC", "Ferranti",
+  // Dec 8, 2026 (RAM and chipset pass): the Sequel Cube's real maker, and the
+  // real company once named Sequel.
+  "NeXT", "Sequent",
 ];
+// Real product lines behind parts of the RAM and chipset pass: none may
+// show anywhere players read (the kit is "Vendetta"; the Cube's screen is a
+// plain grayscale display).
+const REAL_LINES = ["Vengeance", "NeXTcube", "NeXTstation", "NeXTbus", "MegaPixel"];
 // Earlier parody spellings, too close to the real names (renamed Nov 2026).
 const OLD_NEAR_COPIES = ["Creatix", "Corsar", "Motorala", "Samsong", "NEZ", "Mitts", "Cyrus", "Atarri", "Macrohard", "Lyan Lee", "Hays", "Fujitsa", "Fractel", "Western Data", "Tsang", "Rowland", "Noctuo", "NZXZ", "Logitek", "Arem", "Akorn", "Abyte", "TriCom", "Texan Instruments", "Sinclare", "Moss", "Melanox", "Happaug", "Diamant", "Ensonix", "Amstrid", "VideoLogique", "Viatek", "Thermaltech", "Sonee", "Razor", "Quantim", "Purely", "NextGen", "Matrix", "Ioma", "Ess Three", "Elgatto", "EMZ", "Backblayz", "Arktik", "Antek", "Adapto", "Zalmon", "Xerux", "Wootin", "Votrix", "Vidix", "Teletipe", "SynOptix", "SyQuist", "Sugart", "Stanfield", "Silverstoner", "Scythie", "Rodima", "Promys", "Plantronix", "Osbourne", "Orchis", "OXZ", "Novel", "Novacion", "M&Arr", "Maxtel", "Linksis", "Leer Siegel", "Imsy", "Imagin", "Hite", "Herakles", "Gravitas", "Gatewey", "EVGO", "DFX", "Cromecco", "Covax", "Connor", "Centaurus", "Bigfeet", "Auzentek", "Asetech", "Aquanta", "Alienwhere", "Agea", "AdLab", "ASD", "Calxedon", "Amperion", "Sysco", "Kalpanna", "Cerebrus", "Tandum", "Fusionio", "NetApt", "ClearSpead", "RLZ", "APZ", "StorageTec", "Caterpiller", "Open Compute", "US Robots", "Chips & Technix", "Rendix", "Processor Techne", "Media Visia", "Danger Din", "Alpha Novatek",
   // Swapped after a name check found real companies with these names.
@@ -50,5 +57,11 @@ test("part names and machine spec lines name no real company", async () => {
 
 test("none of the old near-copy maker names is left", async () => {
   const bad = (await strings()).filter((s) => OLD.test(s.text));
+  assert.deepEqual(bad.map((s) => `${s.path}: ${s.text}`), []);
+});
+
+test("the RAM and chipset pass names no real product line", async () => {
+  const LINES = words(REAL_LINES);
+  const bad = (await strings()).filter((s) => LINES.test(s.text));
   assert.deepEqual(bad.map((s) => `${s.path}: ${s.text}`), []);
 });

@@ -316,9 +316,28 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
     drives, power, cases, cooling, monitors, network, server parts, museum).
     Real specs ("DDR4", "8 GB") may stay as labels only where the owner
     keeps them.
-  - Open for the owner: more real product lines still in names and museum
-    icons (BlackWidow, DeathAdder, Magic Keyboard, Model M, MouseMan, G Pro
-    X Superlight, SLI, CrossFire); the same parody pass when wanted.
+    Order (owner, Dec 8): CPUs first, then boards, memory, graphics,
+    sound, drives, power, cases, cooling, monitors, network, server parts,
+    museum. Each PR has its own old-vs-new sheet on Drive.
+  - Nov 30 mockups to bring in with their category batch (approved Nov 30,
+    never merged; the drafts were 32x32 at about 31 colours, so each is
+    redrawn at 128x128 and 48-64 colours to the Dec 7 standard):
+    - Boards: `b-x570` becomes "Abacus ROC Crosshair VIII Dark Hero"
+      (now "Alder X570 board"). Keep the Dark Hero silhouette and the
+      ">_" mark where the real board has its eye logo; no "ROC" or other
+      letters in the art. The name lives in the display name only.
+      Reference drafts: `museum_x570dh_art_noROG.png`,
+      `v-x570dh_sotn_32_noROG.png`.
+    - Memory: the Vengeance kit.
+    - Graphics: the 4090 (`v-4090`), the Zaffre 280X Toxic and the Zaffre
+      6900 XT Noxic.
+  - Next naming PR (signed off Dec 8, after #219 merges): Lazer Redback,
+    Lazer DoomAdder, Orchard Wonder Keyboard, Logiclick MouseMarshal,
+    G Pro X Featherweight, Raster Duet, Artix CrossFlame; Model M stays.
+    The five museum icons for them (kb-blackwidow, ms-deathadder, kb-magic,
+    ms-mouseman, ms-superlight) are redrawn with no text in the same PR,
+    following the Dec 8 mouse standard (ms-intellimouse for ball mice,
+    ms-optical for optical ones).
   - Batch 4: tech and tech/placeholder icons, after checking nothing in
     `src/` uses them.
   - Then the 3F bench and 4F crypto and AI wing rooms (concepts on Drive).

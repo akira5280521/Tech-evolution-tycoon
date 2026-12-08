@@ -43,7 +43,8 @@ univac hewlett
 # Real product lines: allowed in names for now, queued for parody (batch 3).
 PRODUCT_LINES = """
 radeon geforce nvlink blaster pentium athlon ryzen xeon celeron thinkpad iphone ipad macintosh playstation
-xbox voodoo epyc threadripper quadro titan intellimouse
+xbox voodoo epyc threadripper quadro titan intellimouse blackwidow deathadder mouseman
+superlight crossfire
 """.split()
 
 

@@ -982,9 +982,9 @@ export const BENCH_ADDINS = [
 // graphics cards.
 BENCH_ADDINS.find((x) => x.id === "x-physx").retiredBy = "vid-gtx280";
 
-// --- Two graphics cards: SLI and CrossFire ------------------------------------
-// From 2004 two matching cards could share the work: Raster's SLI, then
-// Raster Link on the 2018 cards, and Artix's CrossFire, which from 2013 ran over
+// --- Two graphics cards: Duet and CrossFlame ---------------------------------
+// From 2004 two matching cards could share the work: Raster's Duet, then
+// Raster Link on the 2018 cards, and Artix's CrossFlame, which from 2013 ran over
 // PCI Express with no bridge (XDMA). The board had to support it, and the
 // gain shrank as games and drivers stopped caring; the 2020 cards dropped it.
 const MULTI = {
@@ -1002,9 +1002,9 @@ function bridge(id, name, year, research, links, retiredBy, spec) {
   return { ...base, id, kind: "bridge", name, year, research, links, retiredBy, icon: icon2(id), cost: price(year, 0.01), spec };
 }
 export const BENCH_BRIDGES = [
-  bridge("br-sli", "Raster SLI bridge", 2004, "bridge-sli", ["sli"], "bridge-nvlink", "2004: a little board across the tops of two cards so they can split each frame."),
-  bridge("br-cf", "Artix CrossFire bridge", 2006, "bridge-cf", ["cf"], "vid-290x", "2006: the ribbon bridge that came with the X1950 Pro; the 2005 cards needed a master card and an outside cable, and from 2013 the cards talked over PCI Express instead."),
-  bridge("br-hbsli", "Raster SLI HB bridge", 2016, "bridge-hbsli", ["sli"], "bridge-nvlink", "2016: a stiffer, faster SLI bridge for the 1080; the old one held it back at high resolutions."),
+  bridge("br-sli", "Raster Duet bridge", 2004, "bridge-sli", ["sli"], "bridge-nvlink", "2004: a little board across the tops of two cards so they can split each frame."),
+  bridge("br-cf", "Artix CrossFlame bridge", 2006, "bridge-cf", ["cf"], "vid-290x", "2006: the ribbon bridge that came with the X1950 Pro; the 2005 cards needed a master card and an outside cable, and from 2013 the cards talked over PCI Express instead."),
+  bridge("br-hbsli", "Raster Duet HB bridge", 2016, "bridge-hbsli", ["sli"], "bridge-nvlink", "2016: a stiffer, faster Duet bridge for the 1080; the old one held it back at high resolutions."),
   bridge("br-nvlink", "Raster Link bridge", 2018, "bridge-nvlink", ["nvlink"], "vid-4090", "2018: a much faster link for the 2080; the 2022 cards dropped two-card play altogether."),
 ];
 

@@ -297,8 +297,13 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
   or editing any icon, look up a real photo of that exact model first and
   take its colours from it: plastics and surface finishes, PCB shade,
   heatsink and shroud anodizing, connector accents, LED and indicator
-  hues. Never guess colours from memory. The script's docstring names the
-  model and where the photo came from, and the batch PR lists it. This
+  hues. Never guess colours from memory. The check is per item, one to
+  one: the exact model and version the icon stands for (for the Vendetta
+  kit, the exact Vengeance DDR4 kit, such as the LPX or the RGB Pro: its
+  heatspreader fins, anodised colour, board height and DDR4 spec), never
+  just the brand or the category. The script's docstring names the model
+  and where the photo came from, and the batch PR lists it; anything a
+  photo could not confirm is said so in the PR. This
   goes with the quality target above (128 x 128, 48-64 colours, dither
   only, top-left key light and cool bounce) and no text or real logos.
 - Save at the drawn size, never enlarged (`save_small` in
@@ -360,7 +365,13 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
     - Web-check Bullseye VIII Shadow Hero, Vendetta and Venom when their
       batch comes up. References on Drive: "Grok - x570dh_museum_noROG_v1"
       (104x128) and "Grok - x570dh_icon32_noROG_v1" (32x32).
-  - Next naming PR (signed off Dec 8, after #219 merges): Lazer Redback,
+  - Batch 3c, Dec 8 (after #219): the second product-line pass in the
+    display names, ids kept: Lazer Redback, Lazer DoomAdder, Orchard Wonder
+    Keyboard, Logiclick MouseMarshal, Logiclick G Pro X Featherweight,
+    Raster Duet (SLI) and Artix CrossFlame (CrossFire); Model M stays. The
+    five museum icons and the three bridge icons that carried those names
+    redrawn with no text (`scripts/art/icon_batch3c.py`).
+  - Signed-off list for that pass (Dec 8): Lazer Redback,
     Lazer DoomAdder, Orchard Wonder Keyboard, Logiclick MouseMarshal,
     G Pro X Featherweight, Raster Duet, Artix CrossFlame; Model M stays.
     The five museum icons for them (kb-blackwidow, ms-deathadder, kb-magic,

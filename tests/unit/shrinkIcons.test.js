@@ -22,7 +22,8 @@ test("shrink_icons exactness: opaque 128-native stays 128; non-exact is left alo
 
 test("part icons stay at their native pixel size (Filament Forge is 128)", () => {
   assert.deepEqual(pngSize(join(root, "public/icons/filament.png")), { w: 128, h: 128 });
-  assert.deepEqual(pngSize(join(root, "public/icons/bench/c-286.png")), { w: 64, h: 64 });
+  // c-286 was the one 64 px bench icon until batch 3b redrew it at 128 (Dec 8, 2026).
+  assert.deepEqual(pngSize(join(root, "public/icons/bench/c-286.png")), { w: 128, h: 128 });
   assert.deepEqual(pngSize(join(root, "public/icons/facilities/museum.png")), { w: 16, h: 16 });
   assert.deepEqual(pngSize(join(root, "public/icons/facilities/museum-32.png")), { w: 32, h: 32 });
   // Straight-on Cray-1 and X-MP part icons, approved Dec 4, 2026 and drawn at 128.

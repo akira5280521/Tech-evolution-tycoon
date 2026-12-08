@@ -222,8 +222,8 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
   placed onto the 360 x 200 scene by the art script, not the whole room
   drawn from rectangles.
 - **Dynamic room fill** (built for B2 and 1F, Dec 7, 2026: `src/lib/hqFill.js`,
-  `src/lib/hqLayers.js` from `scripts/art/hq_rooms_v5.py`; server floors are
-  the target): each room is one static 360 x
+  `src/lib/hqLayers.js` from `scripts/art/hq_rooms_v5.py`; the 4F machine
+  room Dec 8, 2026; the 3F bench and the 4F wings are still the target): each room is one static 360 x
   200 shell (walls, dado, windows, beams, floor, empty racks and benches)
   plus transparent prop sprites at fixed anchors inside the phone crop,
   drawn back to front and chosen by live game state:
@@ -233,9 +233,13 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
   - 1F: the hopper's sand mound follows raw sand, the copper pallet shows 1
     to 3 coils, the glass rack 1 to 4 panes; the firebox is cold when idle
     and roaring, with glowing ingot moulds, while a refining batch runs.
-  - Server and compute floors: 1-2 era machines at first, filling bays with
-    full cabinets as capacity grows; blinking LEDs and dithered CRT light on
-    powered units.
+  - 4F machine room: the look follows the newest machine installed, by its
+    year (punch-card tabulators before 1951, machine-room computers to 1988,
+    racks from 1989; the "room" group runs to the 2020s supercomputers, so
+    the group alone can't pick it). Density by machines installed: 1, 2,
+    3-7, 8+ (bench, then the mid bays with cable bundles, then every bay).
+    Lamps: green while running, amber while power or cooling is short
+    (clears only at 3% over the need), dark when idle.
   Prop sprites are exported at the room's 1:1 scale, palette-locked, with
   their cast shadows.
 - **Phone crop**: the HQ card shows rows 76 to 167 of the 360 x 200 picture

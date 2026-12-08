@@ -68,3 +68,42 @@ test("1F is cold with no batch running, and the room strip keeps the old card he
   expect(Math.abs(shell.width - box.width)).toBeLessThan(5);
   expectClean(seen);
 });
+
+const servers = (era, fac) => at(era, { supply: {}, facilities: { servers: fac, bench: {}, mine: {}, cluster: {} } });
+
+test("4F starts with the punch-card room: two tabulators on the bench, lamps green", async ({ page }) => {
+  const seen = await open(page, "/rigs", servers("tubes", { tab601: 2 }));
+  await tipsOff(page);
+  const room = page.locator("[data-hq-floor='plants'] [data-room-layers='4f']");
+  await expect(room).toHaveAttribute("data-machine-family", "tab");
+  await expect(room).toHaveAttribute("data-room-state", /tier:2/);
+  await expect(room).toHaveAttribute("data-machine-lamps", "green");
+  for (const n of ["tab-bench1", "tab-bench2", "tab-bench1-green", "tab-bench2-green", "operator"]) await expect(room.locator(`[data-room-layer='${n}']`)).toHaveCount(1);
+  await expect(room.locator("[data-floor-art='plants']")).toBeVisible();
+  await expect.poll(() => loaded(room.locator("img"))).toBe(true);
+  expectClean(seen);
+});
+
+test("4F turns to the machine-room era with its first computer, amber while it has no power", async ({ page }) => {
+  const seen = await open(page, "/rigs", servers("mainframes", { tab601: 6, mark1: 1 }));
+  await tipsOff(page);
+  const room = page.locator("[data-room-layers='4f']");
+  await expect(room).toHaveAttribute("data-machine-family", "room");
+  await expect(room).toHaveAttribute("data-machine-lamps", "amber");
+  await expect(room.locator("[data-room-layer$='-amber']")).toHaveCount(5);
+  await expect(room.locator("[data-room-layer='room-b2']")).toHaveCount(1);
+  await expect(room.locator("[data-room-layer^='tab-']")).toHaveCount(0);
+  expectClean(seen);
+});
+
+test("a full rack-era 4F fills every bay and keeps the card height", async ({ page }) => {
+  const seen = await open(page, "/rigs", servers("cloud", { tab601: 6, towerT4: 4 }));
+  await tipsOff(page);
+  const room = page.locator("[data-room-layers='4f']");
+  await expect(room).toHaveAttribute("data-machine-family", "rack");
+  await expect(room).toHaveAttribute("data-room-state", /tier:4/);
+  for (const b of ["bench1", "bench2", "b1", "b2", "b3", "b4", "b5", "b6"]) await expect(room.locator(`[data-room-layer='rack-${b}']`)).toHaveCount(1);
+  await expect(room.locator("[data-room-layer='cables-high']")).toHaveCount(1);
+  expect(Math.round((await room.boundingBox()).height)).toBe(96);
+  expectClean(seen);
+});

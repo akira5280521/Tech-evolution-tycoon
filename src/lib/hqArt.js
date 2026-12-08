@@ -5,9 +5,9 @@
 // the 1970s room until that set exists: add a decade under a floor and
 // hqFloorArt picks the newest decade not past the company's year.
 //
-// B2 (storage) and 1F (game) now draw the layered v5 rooms instead
+// B2 (storage), 1F (game) and 4F (plants) now draw the layered v5 rooms instead
 // (src/lib/hqFill.js, src/lib/hqLayers.js); the 1F shop floor below stays as
-// the record of the approved 1970s set.
+// the record of the approved 1970s set (the 4F picture too).
 export const HQ_FLOOR_ART = {
   boost: { 1970: "/rooms/hq/4f-boardroom.png" },
   rd: { 1970: "/rooms/hq/3f-rd-lab.png" },

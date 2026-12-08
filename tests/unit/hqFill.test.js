@@ -4,7 +4,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { HQ_ROOM_LAYERS } from "../../src/lib/hqLayers.js";
-import { FILL_EDGES, LEVEL_HOLD, THIRDS, heldLevel, layeredRoom, roomLayers, roomSelection, selectionKey, warehouseFill } from "../../src/lib/hqFill.js";
+import { FILL_EDGES, LEVEL_HOLD, SHORT_CLEAR, THIRDS, heldLevel, layeredRoom, machineDensity, machineFamily, machineLamps, roomLayers, roomSelection, selectionKey, warehouseFill } from "../../src/lib/hqFill.js";
+import { PARTS } from "../../src/lib/facilities.js";
 import { supplyCap } from "../../src/lib/empire.js";
 
 const names = (layers) => layers.map((l) => l.src.split("/").pop().replace(".png", ""));
@@ -12,6 +13,7 @@ const names = (layers) => layers.map((l) => l.src.split("/").pop().replace(".png
 test("B2 and 1F are layered rooms; other floors keep their single picture", () => {
   assert.equal(layeredRoom("storage"), "b2");
   assert.equal(layeredRoom("game"), "1f");
+  assert.equal(layeredRoom("plants"), "4f");
   assert.equal(layeredRoom("boost"), null);
 });
 
@@ -80,6 +82,56 @@ test("every layer's PNG exists at its listed size and sits inside the phone crop
       if (l.src === info.shell) continue;
       assert.ok(l.y >= 76 && l.y + l.h <= 168, `${room} ${l.src} rows ${l.y}-${l.y + l.h}`);
       assert.ok(l.x >= 0 && l.x + l.w <= 360, `${l.src} columns`);
+    }
+  }
+});
+
+const servers = (f) => ({ facilities: { servers: f, bench: {}, mine: {}, cluster: {} }, biz: [], techDone: [] });
+
+test("4F picks its look by the newest machine's year, not its group", () => {
+  assert.equal(machineFamily(0), "tab");
+  assert.equal(machineFamily(1931), "tab");
+  assert.equal(machineFamily(1951), "room");
+  assert.equal(machineFamily(1988), "room");
+  assert.equal(machineFamily(1989), "rack");
+  // a 2020s supercomputer is in the "room" group but shows the rack era
+  const ex = PARTS.find((p) => p.id === "crayex");
+  assert.equal(ex.group, "room");
+  assert.equal(roomSelection("4f", servers({ tab601: 6, crayex: 1 })).family, "rack");
+  assert.equal(roomSelection("4f", servers({ tab601: 6, mark1: 1 })).family, "room");
+  assert.equal(roomSelection("4f", servers({ tab601: 2 })).family, "tab");
+});
+
+test("4F density: none, one, two, a few (3-7), many (8+)", () => {
+  assert.deepEqual([0, 1, 2, 3, 7, 8, 40].map(machineDensity), [0, 1, 2, 3, 3, 4, 4]);
+  assert.equal(roomSelection("4f", servers({})).tier, 0);
+  assert.equal(roomSelection("4f", servers({ tab601: 6, mark1: 2 })).tier, 4);
+});
+
+test("4F lamps: green while running, amber while power or cooling is short, held until clear", () => {
+  assert.equal(roomSelection("4f", servers({})).led, "off");
+  assert.equal(roomSelection("4f", servers({ tab601: 3 })).led, "green", "tabulators need no power and always run");
+  assert.equal(roomSelection("4f", servers({ mark1: 1 })).led, "amber", "a mainframe with no generator is short");
+  const fake = (made) => ({ bars: [{ id: "compute", made: 1, need: 1 }, { id: "power", made, need: 100 }, { id: "cooling", made: 200, need: 100 }] });
+  const room = { n: 2, tabs: 0 };
+  const lamps = (made, prev) => machineLamps(servers({}), room, prev, fake(made));
+  assert.equal(lamps(99, "green"), "amber");
+  assert.equal(lamps(101, "amber"), "amber", "just over the need keeps amber");
+  assert.equal(lamps(100 * SHORT_CLEAR, "amber"), "green");
+  assert.equal(lamps(101, "green"), "green");
+});
+
+test("every 4F family draws 1, 2, 5 and 8 machines for its tiers, each with green and amber lamps", () => {
+  for (const family of ["tab", "room", "rack"]) {
+    for (const [tier, units] of [[0, 0], [1, 1], [2, 2], [3, 5], [4, 8]]) {
+      for (const led of ["off", "green", "amber"]) {
+        const list = names(roomLayers("4f", { family, tier, led }));
+        const base = list.filter((n) => n.startsWith(`${family}-`) && !/-(green|amber)$/.test(n));
+        assert.equal(base.length, units, `${family} tier ${tier}`);
+        assert.equal(list.filter((n) => n.endsWith(`-${led}`)).length, led === "off" ? 0 : units);
+        assert.ok(list.includes("operator"));
+        assert.ok(!list.some((n) => /^(tab|room|rack)-/.test(n) && !n.startsWith(`${family}-`)), "one family at a time");
+      }
     }
   }
 });

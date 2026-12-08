@@ -7,7 +7,7 @@ import { useGameState } from "./GameState";
 
 const frame = "border-2 border-[var(--game-border-strong)]";
 
-// A layered room (B2, 1F): the 360x200 shell with its prop layers on top,
+// A layered room (B2, 1F, 4F): the 360x200 shell with its prop layers on top,
 // cropped like the single pictures (object-cover, 50% 70%). The layers only
 // change when the fill tier or room state changes, and the box has a fixed
 // height, so nothing below it moves.
@@ -25,6 +25,8 @@ function LayeredRoom({ floor, room, state, className }) {
       data-room-layers={room}
       data-fill-tier={sel.tier ?? undefined}
       data-refining={sel.refining === undefined ? undefined : sel.refining ? "1" : "0"}
+      data-machine-family={sel.family}
+      data-machine-lamps={sel.led}
       data-room-state={key}
       className={`relative w-full overflow-hidden ${frame} ${className}`}
     >

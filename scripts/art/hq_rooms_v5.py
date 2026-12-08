@@ -60,6 +60,9 @@ R = {
     "leather": [(30, 16, 14), (60, 34, 24), (94, 58, 36), (130, 88, 54), (166, 120, 76)],
     "sand":   [(58, 44, 32), (100, 80, 54), (146, 120, 82), (188, 160, 114), (220, 198, 152)],
     "brass":  [(46, 26, 12), (96, 62, 20), (150, 108, 34), (198, 156, 58), (236, 206, 110), (252, 240, 180)],
+    "beige":  [(38, 32, 34), (80, 70, 64), (128, 116, 100), (172, 160, 138), (208, 198, 174), (234, 228, 206)],
+    "phos":   [(6, 26, 16), (16, 64, 34), (34, 124, 58), (84, 196, 96), (176, 248, 166)],
+    "panel":  [(14, 18, 30), (26, 34, 54), (42, 54, 82), (64, 80, 112), (96, 112, 140), (140, 152, 172)],
     "daylit": [(40, 52, 66), (70, 88, 104), (110, 128, 140), (156, 170, 176), (204, 212, 210)],
 }
 COLOR = {}
@@ -290,7 +293,7 @@ def figure(kind, facing=1):
     tongs). Local origin: feet on row 46, body centred near x=12."""
     c = Cells()
     cx = 12
-    if kind == "clipboard":
+    if kind in ("clipboard", "tech"):
         shirt, legs = ("navy", 2), ("trou", 2)
         # back arm (holding the board's lower edge)
         thick(c, (cx + 4.5, 13), (cx + 5.5, 20), 3.2, *shirt)
@@ -307,37 +310,63 @@ def figure(kind, facing=1):
             for x in range(int(cx - half), int(cx + half) + 1):
                 nx = (x + 0.5 - cx) / half
                 c.put(x, y, "navy", 2 + (1 if nx < -0.45 else (-1 if nx > 0.5 else 0)))
-        # hi-vis vest over the torso, open at the front
-        for y in range(11, 26):
-            t = (y - 11) / 14
-            half = 5.6 - 1.4 * t
-            for x in range(int(cx - half), int(cx + half) + 1):
-                if abs(x + 0.5 - cx) < 1.0 and y > 13:
-                    continue
-                nx = (x + 0.5 - cx) / half
-                c.put(x, y, "vest", 2 + (1 if nx < -0.4 else (-1 if nx > 0.5 else 0)))
-        for y in (18, 19, 23):
-            for x in range(cx - 5, cx + 6):
-                p = c.get(x, y)
-                if p and p[0] == "vest":
-                    c.put(x, y, "refl", 2 if x < cx else 1)
-        # belt
-        for x in range(cx - 5, cx + 5):
-            c.put(x, 26, "leather", 1 if x > cx + 1 else 2)
-        c.put(cx - 1, 26, "brass", 3)
+        if kind == "clipboard":
+            # hi-vis vest over the torso, open at the front
+            for y in range(11, 26):
+                t = (y - 11) / 14
+                half = 5.6 - 1.4 * t
+                for x in range(int(cx - half), int(cx + half) + 1):
+                    if abs(x + 0.5 - cx) < 1.0 and y > 13:
+                        continue
+                    nx = (x + 0.5 - cx) / half
+                    c.put(x, y, "vest", 2 + (1 if nx < -0.4 else (-1 if nx > 0.5 else 0)))
+            for y in (18, 19, 23):
+                for x in range(cx - 5, cx + 6):
+                    p = c.get(x, y)
+                    if p and p[0] == "vest":
+                        c.put(x, y, "refl", 2 if x < cx else 1)
+            # belt
+            for x in range(cx - 5, cx + 5):
+                c.put(x, 26, "leather", 1 if x > cx + 1 else 2)
+            c.put(cx - 1, 26, "brass", 3)
+        else:
+            # grey lab coat to the knees, open over a dark tie
+            for y in range(11, 35):
+                t = (y - 11) / 23
+                half = 6.0 - 0.6 * t if y < 27 else 5.6 + (y - 27) * 0.12
+                for x in range(int(cx - half), int(cx + half) + 1):
+                    nx = (x + 0.5 - cx) / half
+                    if abs(x + 0.5 - cx) < 1.0 and 12 < y < 27:
+                        c.put(x, y, "navy", 1)
+                        continue
+                    st = 2 + (1 if nx < -0.4 else (-1 if nx > 0.5 else 0))
+                    if y == 34 or (abs(x + 0.5 - cx) < 1.5 and y >= 27):
+                        st = 1
+                    c.put(x, y, "paper", st)
+            c.put(cx - 4, 16, "paper", 1)        # breast pocket and a pen
+            c.put(cx - 3, 16, "paper", 1)
+            c.put(cx - 3, 15, "navy", 3)
         # head, looking down at the board
         oval(c, cx - 0.2, 6.2, 3.3, 3.9, "skin", 3)
         for x in range(cx - 3, cx + 3):      # neck
             c.put(x, 10, "skin", 2)
-        # hard hat
-        for y, (a, b) in zip(range(0, 5), [(-2, 2), (-3, 3), (-4, 4), (-4, 4), (-5, 5)]):
-            for x in range(cx + a, cx + b + 1):
-                nx = (x - cx) / max(1, b)
-                step = 4 if (nx < -0.3 and y < 3) else (3 if nx < 0.4 else 2)
-                if y == 4:
-                    step = 2 if x < cx + 3 else 1
-                c.put(x, y, "yellow", step)
-        c.put(cx - 2, 1, "yellow", 5)
+        if kind == "clipboard":
+            # hard hat
+            for y, (a, b) in zip(range(0, 5), [(-2, 2), (-3, 3), (-4, 4), (-4, 4), (-5, 5)]):
+                for x in range(cx + a, cx + b + 1):
+                    nx = (x - cx) / max(1, b)
+                    step = 4 if (nx < -0.3 and y < 3) else (3 if nx < 0.4 else 2)
+                    if y == 4:
+                        step = 2 if x < cx + 3 else 1
+                    c.put(x, y, "yellow", step)
+            c.put(cx - 2, 1, "yellow", 5)
+        else:
+            # short side-parted hair
+            for y, (a, b) in zip(range(2, 6), [(-2, 2), (-3, 3), (-4, 4), (-4, -2)]):
+                for x in range(cx + a, cx + b + 1):
+                    c.put(x, y, "hair", 3 if x < cx - 1 and y < 4 else 2)
+            c.put(cx + 3, 5, "hair", 1)
+            c.put(cx + 3, 4, "hair", 1)
         # face: brow shadow, lowered eyes, ear, mouth
         for x in range(cx - 3, cx + 3):
             c.put(x, 5, "skin", 2)
@@ -1380,6 +1409,421 @@ def f1_shows(r, st):
     return all(st.get(k) == v for k, v in r.get("state", {}).items())
 
 
+# ---------------------------------------------------------------- 4F machine room
+# Two families, picked by the newest machine installed: the machine-room era
+# (consoles, card readers, tape drives, mainframe cabinets) and the rack era
+# (towers, open 42U racks, closed cabinets). Each unit has its dark base
+# sprite plus two overlays: green lamps and lit screens while running, amber
+# while power or cooling is short. Units appear by density tier:
+# 0 none, 1 one machine, 2 two, 3 mid (3-7), 4 high (8+).
+F4_BENCH = (288, 336)                     # the bench by the door, top at y 140
+F4_BAYS = {"b1": 22, "b2": 60, "b3": 98, "b4": 184, "b5": 222, "b6": 260}
+F4_MID, F4_HIGH = ("b2", "b4", "b5"), ("b1", "b3", "b6")
+
+
+def lamps(c, pts, on, color):
+    """Indicator lamps: off they are dark glass; on, a lit pixel (fixed)."""
+    for x, y in pts:
+        if on:
+            ramp, st = ("phos", 4) if color == "green" else ("amber", 3)
+            c.put(x, y, ramp, st, True)
+        else:
+            c.put(x, y, "ink", 2, True)
+
+
+def screen(c, x0, y0, w, h, on, color):
+    for y in range(y0, y0 + h):
+        for x in range(x0, x0 + w):
+            if on:
+                ramp = "phos" if color == "green" else "amber"
+                st = (2 if (y - y0) % 2 else 3) if ramp == "phos" else (1 if (y - y0) % 2 else 2)
+                if (y - y0) % 2 == 0 and h32(x, y, 5) < 0.35:
+                    st += 1                       # scan lines with blocks of glyph-like light, no readable text
+                c.put(x, y, ramp, st, True)
+            else:
+                c.put(x, y, "glass", 1 if (x + y) % 3 else 2, True)
+
+
+def unit(kind, mode="off"):
+    """mode: off (base sprite), green or amber (overlay pixels only)."""
+    c = Cells()
+    on = mode != "off"
+    base = mode == "off"
+    pts = []
+    scr = None
+    if kind == "tower":                     # 1990s beige tower and CRT
+        if base:
+            c.box(0, 6, 10, 21, "beige", 3)
+            for y in (9, 12):
+                c.rect(2, y, 8, y + 2, "beige", 1)
+                c.put(2, y, "beige", 4)
+            for y in range(15, 20, 2):
+                for x in range(2, 8):
+                    c.put(x, y, "beige", 2)
+            c.box(12, 0, 26, 13, "beige", 3)
+            c.rect(14, 2, 24, 10, "ink", 1, True)
+            c.rect(16, 13, 22, 15, "beige", 2)
+            c.rect(13, 15, 26, 17, "beige", 2)
+            for x in range(14, 25, 2):
+                c.put(x, 16, "beige", 4)
+        pts = [(8, 18)]
+        scr = (15, 3, 8, 6)
+    elif kind == "tower2":
+        if base:
+            c.box(0, 0, 10, 21, "beige", 3)
+            for y in (3, 6, 9):
+                c.rect(2, y, 8, y + 2, "beige", 1)
+                c.put(2, y, "beige", 4)
+            for y in range(13, 20, 2):
+                for x in range(2, 8):
+                    c.put(x, y, "beige", 2)
+        pts = [(8, 18), (8, 17)]
+    elif kind == "rack":                    # open 42U frame, half full
+        if base:
+            for y in range(0, 52):
+                for x in (0, 1, 16, 17):
+                    c.put(x, y, "steel", 4 if x in (0, 16) else 2)
+            for x in range(0, 18):
+                c.put(x, 0, "steel", 4)
+                c.put(x, 51, "steel", 1)
+            for i, h in enumerate((3, 3, 5, 3, 5, 3, 3, 5)):
+                y0 = 50 - sum((3, 3, 5, 3, 5, 3, 3, 5)[:i + 1]) - i
+                for y in range(y0, y0 + h):
+                    for x in range(2, 16):
+                        st = 2
+                        if y == y0:
+                            st = 3
+                        elif y == y0 + h - 1:
+                            st = 1
+                        elif x > 11 and (x + y) % 2 == 0:
+                            st = 1                   # vent holes
+                        c.put(x, y, "steel", st)
+            for y in range(2, 14, 3):               # empty U positions: rails
+                c.put(2, y, "steel", 3)
+                c.put(15, y, "steel", 1)
+        ys = []
+        acc = 0
+        for i, h in enumerate((3, 3, 5, 3, 5, 3, 3, 5)):
+            acc += h
+            ys.append(50 - acc - i + 1)
+        pts = [(4, y) for y in ys] + [(6, y) for y in ys[::2]]
+    elif kind == "cabinet":                 # closed cabinet, perforated door
+        if base:
+            c.box(0, 0, 22, 54, "panel", 2)
+            for y in range(3, 51):
+                for x in range(3, 19):
+                    if (x + y) % 2 == 0:
+                        c.put(x, y, "ink", 1, True)
+                    else:
+                        c.put(x, y, "panel", 3 if x < 7 else 2)
+            for y in range(6, 50, 4):
+                c.put(4, y, "steel", 4)
+            c.rect(18, 24, 20, 30, "steel", 4)        # handle
+            for x in range(2, 20, 3):
+                c.put(x, 1, "ink", 1, True)           # roof vents
+        pts = [(x, y) for y in range(6, 49, 4) for x in (9, 13) if (x + y) % 2 == 1]
+    elif kind == "console":                 # operator console with lamp panel
+        if base:
+            c.box(0, 12, 30, 24, "panel", 3)
+            for y in range(0, 12):              # sloped lamp panel
+                for x in range(2 + (12 - y) // 3, 28 - (12 - y) // 3):
+                    c.put(x, y, "panel", 4 if y < 2 else 3)
+            c.rect(4, 14, 26, 16, "steel", 4)    # desk edge
+            for x in range(6, 25, 3):
+                c.put(x, 18, "steel", 3)        # switches
+                c.put(x, 19, "steel", 1)
+        pts = [(x, y) for y in (3, 6, 9) for x in range(7, 24, 3)]
+    elif kind == "cardreader":
+        if base:
+            c.box(0, 4, 22, 24, "panel", 3)
+            c.rect(4, 0, 12, 5, "steel", 3)      # card hopper
+            for y in range(1, 5):
+                c.put(5, y, "paper", 3)
+                c.put(6, y, "paper", 2)
+            c.rect(14, 2, 20, 5, "steel", 2)     # stacker
+            c.rect(2, 9, 20, 11, "ink", 1, True)
+        pts = [(4, 14), (7, 14), (10, 14)]
+    elif kind == "tape":                    # tape drive: two reels, vacuum column
+        if base:
+            c.box(0, 0, 20, 48, "panel", 3)
+            c.rect(2, 3, 18, 28, "ink", 2, True)        # window
+            for cy in (9, 21):
+                for y in range(cy - 5, cy + 6):
+                    for x in range(4, 16):
+                        d = math.hypot(x + 0.5 - 10, y + 0.5 - cy)
+                        if d <= 5:
+                            st = 1 if d < 1.5 else (3 if d > 4 else 2)
+                            if d <= 4 and int(math.atan2(y - cy, x - 10) * 3 / math.pi) % 2 == 0:
+                                st = 4                   # reel spokes
+                            c.put(x, y, "steel", st)
+            c.rect(3, 31, 17, 44, "panel", 2)
+            for y in range(32, 44):
+                c.put(9, y, "ink", 1, True)               # vacuum column
+                c.put(10, y, "ink", 1, True)
+        pts = [(4, 30), (7, 30), (13, 30), (16, 30)]
+    elif kind == "mainframe":               # CPU cabinet with a lamp grid
+        if base:
+            c.box(0, 0, 30, 48, "panel", 3)
+            c.rect(3, 4, 27, 20, "panel", 1)
+            for y in range(24, 46, 2):
+                c.put(2, y, "panel", 2)
+                for x in range(4, 26):
+                    if y % 4 == 0:
+                        c.put(x, y, "panel", 2)
+            for x in range(0, 30):
+                c.put(x, 22, "steel", 4)
+        pts = [(x, y) for y in range(6, 19, 3) for x in range(5, 26, 3)]
+    elif kind == "keypunch":                # 1930s card punch on the bench
+        if base:
+            c.box(0, 8, 24, 22, "iron", 3)
+            c.rect(2, 10, 22, 12, "iron", 5)
+            for x in range(3, 22, 2):            # keys
+                c.put(x, 14, "paper", 2)
+                c.put(x, 16, "paper", 2)
+            c.rect(3, 0, 11, 8, "iron", 2)       # card hopper with cards
+            for y in range(1, 8):
+                c.put(4, y, "paper", 3)
+                c.put(5, y, "paper", 2)
+            c.rect(15, 4, 22, 8, "iron", 4)      # stacker
+            c.put(19, 18, "brass", 4)
+        pts = [(18, 18), (21, 18)]
+    elif kind == "sorter":                  # card sorter: row of pockets
+        if base:
+            c.box(0, 6, 30, 22, "iron", 3)
+            for i in range(9):
+                x = 2 + i * 3
+                c.rect(x, 12, x + 2, 18, "ink", 1, True)
+                c.put(x, 12, "paper", 2)
+            c.rect(22, 0, 29, 6, "iron", 2)      # feed hopper
+            for y in range(1, 6):
+                c.put(24, y, "paper", 3)
+            c.rect(1, 8, 29, 10, "brass", 3)
+        pts = [(4, 20), (27, 20)]
+    elif kind == "tabcab":                  # floor tabulator with plugboard
+        if base:
+            c.box(0, 6, 30, 36, "iron", 3)
+            c.rect(4, 0, 26, 6, "iron", 2)       # printing carriage
+            for x in range(4, 26):
+                c.put(x, 2, "paper", 3 if x % 3 else 2)
+            c.rect(4, 10, 26, 24, "iron", 1)     # plugboard
+            for y in range(11, 24, 2):
+                for x in range(5, 26, 2):
+                    c.put(x, y, "brass", 3 if (x * y) % 7 else 4)
+            for i, x in enumerate(range(6, 26, 5)):  # wires on the board
+                for y in range(12, 22):
+                    if (y + i) % 4 < 2:
+                        c.put(x + (y % 3), y, "rust", 3)
+            c.rect(2, 27, 28, 29, "iron", 5)
+        pts = [(6, 32), (10, 32), (14, 32)]
+    if not base:
+        # running: lamps on (some off, so it doesn't read as a solid block)
+        for i, (x, y) in enumerate(pts):
+            lit = mode == "amber" or h32(x, y, len(kind)) < 0.72
+            lamps(c, [(x, y)], lit, "green" if mode == "green" else "amber")
+        if scr:
+            screen(c, *scr, True, mode)
+        return c
+    lamps(c, pts, False, "")
+    if scr:
+        screen(c, *scr, False, "")
+    c.outline()
+    return c
+
+
+def f4_shell():
+    c = Cells()
+    # painted block wall, cold
+    for y in range(0, FL):
+        row = y // 8
+        off = 8 if row % 2 else 0
+        for x in range(W):
+            lx, ly = (x + off) % 16, y % 8
+            if ly == 7 or lx == 15:
+                c.put(x, y, "block", 2)
+                continue
+            s = 3 + (1 if ly == 0 else 0) - (1 if ly == 6 else 0)
+            if h32(x // 3, y, 51) < 0.04:
+                s -= 1
+            c.put(x, y, "block", s)
+    # ceiling beam and a cable tray with drops
+    for x in range(W):
+        for y in range(0, 12):
+            c.put(x, y, "steel", 2 if y < 9 else 1)
+        c.put(x, 4, "steel", 3)
+        c.put(x, 80, "steel", 4)
+        c.put(x, 81, "steel", 2)
+        c.put(x, 84, "steel", 1)
+        if x % 6 == 0:
+            for y in (82, 83):
+                c.put(x, y, "steel", 3)
+        if x % 24 == 3:
+            for y in range(12, 80):
+                c.put(x, y, "steel", 2)
+    # air handler on the wall and a door by the bench
+    for y in range(84, 104):                    # air handler grille, louvres lit on top
+        for x in range(146, 180):
+            fr = y in (84, 103) or x in (146, 179)
+            if fr:
+                st = 5 if (y == 84 or x == 146) else 1
+            else:
+                st = (4 if (y - 85) % 3 == 0 else (2 if (y - 85) % 3 == 1 else 1))
+            c.put(x, y, "steel", st)
+    for x in range(150, 176, 6):
+        c.put(x, 104, "ink", 2, True)
+    for y in range(96, FL):
+        for x in range(338, 358):
+            fr = x in (338, 339, 357) or y == 96
+            c.put(x, y, "panel", 4 if fr and x == 338 else (1 if fr else 2))
+    c.put(342, 130, "brass", 4)
+    c.put(343, 130, "brass", 3)
+    for y in range(100, 112):
+        for x in range(344, 354):
+            c.put(x, y, "glass", 2 if (x + y) % 4 else 3)
+    # teal dado
+    for x in range(W):
+        if 338 <= x < 358:
+            continue
+        c.put(x, 138, "teal", 4)
+        c.put(x, 139, "teal", 3)
+        for y in range(140, 143):
+            c.put(x, y, "teal", 2)
+        c.put(x, 143, "teal", 1)
+    # raised floor: plinth edge, then tiles with perforated ones by the bays
+    for x in range(W):
+        c.put(x, FL - 2, "steel", 4)
+        c.put(x, FL - 1, "steel", 2)
+    for y in range(FL, H):
+        for x in range(W):
+            tx, ty = x % 20, (y - FL) % 12
+            st = 3
+            if tx == 0 or ty == 0:
+                st = 1
+            elif tx == 1 or ty == 1:
+                st = 4
+            if any(bx - 4 <= x < bx + 34 for bx in F4_BAYS.values()) and y < FL + 12 and (x + y) % 3 == 0 and 2 < tx < 18 and ty > 2:
+                st = 1
+            c.put(x, y, "floor", st)
+    # bay plinths: darker footprints where machines stand
+    for bx in F4_BAYS.values():
+        for x in range(bx - 2, bx + 32):
+            c.put(x, FL - 2, "steel", 3)
+    # the bench by the door
+    x0, x1 = F4_BENCH
+    for x in range(x0, x1):
+        c.put(x, 140, "wood", 5)
+        c.put(x, 141, "wood", 3)
+        c.put(x, 142, "wood", 2)
+        c.put(x, 143, "wood", 1)
+    for lx in (x0 + 1, x1 - 4):
+        for y in range(144, FL - 2):
+            for x in range(lx, lx + 3):
+                c.put(x, y, "steel", 3 if x == lx else 1)
+    # caged lamps
+    for lx, ly in ((80, 84), (238, 84)):
+        for y in range(12, ly):
+            c.put(lx, y, "ink", 2, True)
+        for x in range(lx - 4, lx + 5):
+            c.put(x, ly, "steel", 3, True)
+        for y in range(ly + 1, ly + 7):
+            for x in range(lx - 3, lx + 4):
+                if x in (lx - 3, lx + 3) or y == ly + 6 or x == lx:
+                    c.put(x, y, "steel", 2, True)
+                else:
+                    c.put(x, y, "amber", 4 if abs(x - lx) < 2 else 3, True)
+    return c
+
+
+def f4_light():
+    L = Light(ambient=-0.02)
+    L.cone(80, 90, 60, 90, 1.05)
+    L.cone(238, 90, 60, 90, 1.05)
+    return L
+
+
+def f4_layers():
+    L = []
+
+    def add(name, sprite, ax, ay, family, tiers, state, note):
+        e = {"name": name, "cells": sprite, "x": ax, "y": ay, "tiers": tiers, "note": note, "state": state}
+        if family:
+            e["family"] = family
+        L.append(e)
+
+    fam = {
+        "tab": {"bench1": "keypunch", "bench2": "sorter", "mid": "tabcab", "high": "tabcab"},
+        "room": {"bench1": "console", "bench2": "cardreader", "mid": "tape", "high": "mainframe"},
+        "rack": {"bench1": "tower", "bench2": "tower2", "mid": "rack", "high": "cabinet"},
+    }
+    size = {"console": (30, 24), "cardreader": (22, 24), "tower": (26, 21), "tower2": (10, 21),
+            "rack": (18, 52), "cabinet": (22, 54), "tape": (20, 48), "mainframe": (30, 48),
+            "keypunch": (24, 22), "sorter": (30, 22), "tabcab": (30, 36)}
+    for f, kinds in fam.items():
+        slots = []
+        k = kinds["bench1"]
+        slots.append(("bench1", k, F4_BENCH[0] + (-2 if f == "tab" else 4), 140 - size[k][1], [1, 2, 3, 4]))
+        k = kinds["bench2"]
+        slots.append(("bench2", k, F4_BENCH[0] + {"rack": 34, "room": 26, "tab": 22}[f], 140 - size[k][1], [2, 3, 4]))
+        for b in F4_MID:
+            k = kinds["mid"]
+            slots.append((b, k, F4_BAYS[b] + (30 - size[k][0]) // 2, FL - 2 - size[k][1], [3, 4]))
+        for b in F4_HIGH:
+            k = kinds["high"]
+            slots.append((b, k, F4_BAYS[b] + (30 - size[k][0]) // 2, FL - 2 - size[k][1], [4]))
+        for slot, k, ax, ay, tiers in slots:
+            base = unit(k, "off")
+            if slot.startswith("b"):
+                base.drop_shadow(size[k][1] + 2, 4)
+            add(f"{f}-{slot}", base, ax, ay, f, tiers, {}, f"{k}, dark")
+            add(f"{f}-{slot}-green", unit(k, "green"), ax, ay, f, tiers, {"led": "green"}, f"{k}: running lamps and screen")
+            add(f"{f}-{slot}-amber", unit(k, "amber"), ax, ay, f, tiers, {"led": "amber"}, f"{k}: amber, power or cooling short")
+    # cable bundles laid in the tray over the occupied bays, with drops
+    cables = []
+    for name, bays, tiers in (("cables-mid", F4_MID, [3, 4]), ("cables-high", F4_HIGH, [4])):
+        c = Cells()
+        for b in bays:
+            x0 = F4_BAYS[b] - 6
+            for x in range(x0, x0 + 42):
+                c.put(x, 76, "teal", 5)
+                c.put(x, 77, "navy", 4 if x % 2 else 3)
+                c.put(x, 78, "teal", 3)
+                c.put(x, 79, "ink", 2)
+                if (x - x0) % 8 == 0:
+                    for y in range(76, 80):
+                        c.put(x, y, "steel", 4 if y == 76 else 3)
+            xd = F4_BAYS[b] + 13
+            for y in range(80, FL - 54):
+                c.put(xd, y, "teal", 4 if y % 6 else 5)
+                c.put(xd + 1, y, "navy", 4)
+                c.put(xd + 2, y, "teal", 2)
+        cables.append((name, c, tiers))
+    L[:0] = [{"name": n, "cells": c, "x": 0, "y": 0, "tiers": t, "note": "cable bundles in the tray and drops to the bays", "state": {}} for n, c, t in cables]
+    add("operator", figure("tech", 1).drop_shadow(47, 5), 136, FL - 49, None, [0, 1, 2, 3, 4], {}, "operator in a lab coat with a clipboard")
+    return L
+
+
+F4_MOCK_STATES = {
+    "tab-d1-green": {"family": "tab", "tier": 1, "led": "green"},
+    "tab-d3-green": {"family": "tab", "tier": 3, "led": "green"},
+    "room-d1-green": {"family": "room", "tier": 1, "led": "green"},
+    "room-d3-off": {"family": "room", "tier": 3, "led": "off"},
+    "room-d4-green": {"family": "room", "tier": 4, "led": "green"},
+    "room-d4-amber": {"family": "room", "tier": 4, "led": "amber"},
+    "rack-d0": {"family": "rack", "tier": 0, "led": "off"},
+    "rack-d2-green": {"family": "rack", "tier": 2, "led": "green"},
+    "rack-d3-green": {"family": "rack", "tier": 3, "led": "green"},
+    "rack-d4-green": {"family": "rack", "tier": 4, "led": "green"},
+    "rack-d4-amber": {"family": "rack", "tier": 4, "led": "amber"},
+}
+
+
+def f4_shows(r, st):
+    if "family" in r and r["family"] != st["family"]:
+        return False
+    if "tiers" in r and st["tier"] not in r["tiers"]:
+        return False
+    return all(st.get(k) == v for k, v in r.get("state", {}).items())
+
+
 # ---------------------------------------------------------------- export
 def export_room(room, shell, layers, light, outdir, fire=None):
     os.makedirs(os.path.join(outdir, "kit", room), exist_ok=True)
@@ -1420,7 +1864,7 @@ def export_room(room, shell, layers, light, outdir, fire=None):
         fn = f"{L['name']}.png"
         crop.save(os.path.join(outdir, "kit", room, fn))
         rec = {"file": f"{room}/{fn}", "x": bb[0], "y": bb[1], "w": bb[2] - bb[0], "h": bb[3] - bb[1], "note": L["note"]}
-        for k in ("tiers", "state"):
+        for k in ("tiers", "state", "family"):
             if k in L:
                 rec[k] = L[k]
         if bb[1] < CROP[0] or bb[3] > CROP[1] + 1:
@@ -1446,6 +1890,8 @@ def main(outdir):
     if "f1_shell" in globals():
         f1 = export_room("1f", f1_shell(), f1_layers(), f1_light(), outdir, fire=f1_fire())
         manifest["rooms"]["1f"] = {"shell": "1f/shell.png", "state": "refining on/off; sand, coil and glass levels", "layers": f1}
+    f4 = export_room("4f", f4_shell(), f4_layers(), f4_light(), outdir)
+    manifest["rooms"]["4f"] = {"shell": "4f/shell.png", "state": "family room/rack; density 0-4; led off/green/amber", "layers": f4}
     with open(os.path.join(outdir, "kit", "manifest.json"), "w") as f:
         json.dump(manifest, f, indent=1)
     # composites straight from the exported PNGs (proves the kit works)
@@ -1455,6 +1901,8 @@ def main(outdir):
         f1 = manifest["rooms"]["1f"]["layers"]
         for name, st in F1_MOCK_STATES.items():
             compose(outdir, "1f", f1, lambda r, st=st: f1_shows(r, st)).save(os.path.join(outdir, f"1f-{name}.png"))
+    for name, st in F4_MOCK_STATES.items():
+        compose(outdir, "4f", f4, lambda r, st=st: f4_shows(r, st)).save(os.path.join(outdir, f"4f-{name}.png"))
     return manifest
 
 
@@ -1472,6 +1920,8 @@ def install(repo, outdir="/tmp/hq-rooms-v5"):
         layers = []
         for r in info["layers"]:
             e = {"src": f"/rooms/hq/v5/{r['file']}", "x": r["x"], "y": r["y"], "w": r["w"], "h": r["h"]}
+            if "family" in r:
+                e["family"] = r["family"]
             if "tiers" in r:
                 e["tiers"] = r["tiers"]
             if r.get("state"):
@@ -1494,7 +1944,8 @@ def install(repo, outdir="/tmp/hq-rooms-v5"):
                 "// approved Dec 7, 2026). Don't edit by hand: rerun the script.\n"
                 "// Each room: one 360x200 shell plus prop layers at fixed x/y (room\n"
                 "// pixels), drawn in this order. B2 layers list the warehouse fill tiers\n"
-                "// (0-3) that show them; 1F layers list the state they need.\n"
+                "// (0-3) that show them; 1F layers list the state they need; 4F layers\n"
+                "// list their machine family, density tiers (0-4) and lamp state.\n"
                 f"export const HQ_ROOM_LAYERS = {body};\n")
 
 

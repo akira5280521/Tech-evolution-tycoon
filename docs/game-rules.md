@@ -221,6 +221,21 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
 - **Pipeline**: each prop and figure is its own palette-locked sprite,
   placed onto the 360 x 200 scene by the art script, not the whole room
   drawn from rectangles.
+- **Dynamic room fill (target, not built)**: each room is one static 360 x
+  200 shell (walls, dado, windows, beams, floor, empty racks and benches)
+  plus transparent prop sprites at fixed anchors inside the phone crop,
+  drawn back to front and chosen by live game state:
+  - B2: four fill tiers by warehouse fill (0-25, 25-50, 50-75, 75-100%),
+    from empty bays with one pallet, the cat and the clipboard worker, up to
+    full bays, overflow crates by the hand truck and double-stacked pallets.
+  - 1F: the hopper's sand mound follows raw sand, the copper pallet shows 1
+    to 3 coils, the glass rack 1 to 4 panes; the firebox is cold when idle
+    and roaring, with glowing ingot moulds, while a refining batch runs.
+  - Server and compute floors: 1-2 era machines at first, filling bays with
+    full cabinets as capacity grows; blinking LEDs and dithered CRT light on
+    powered units.
+  Prop sprites are exported at the room's 1:1 scale, palette-locked, with
+  their cast shadows.
 - **Phone crop**: the HQ card shows rows 76 to 167 of the 360 x 200 picture
   (`object-position: 50% 70%`); all workers, focal machines and action sit
   inside it.

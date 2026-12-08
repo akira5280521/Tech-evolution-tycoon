@@ -670,7 +670,7 @@ const KINDS = {
   rd: rdInfo,
 };
 
-const MULTI_NAME = { sli: "SLI and a bridge", nvlink: "SLI and a Raster Link bridge", cf: "CrossFire and a bridge", xdma: "CrossFire, no bridge needed" };
+const MULTI_NAME = { sli: "Duet and a bridge", nvlink: "Duet and a Raster Link bridge", cf: "CrossFlame and a bridge", xdma: "CrossFlame, no bridge needed" };
 export function itemInfo(kind, id, state) {
   const fn = KINDS[kind];
   if (!fn) return null;

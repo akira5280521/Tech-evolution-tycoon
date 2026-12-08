@@ -287,13 +287,13 @@ test("COAST cache: only on boards with the slot, adds a little, gone once cache 
   assert.match(partLock(s, part("q-coast512")) || "", /onto the CPU/);
 });
 
-test("SLI and CrossFire: matching pair, a board that supports it, the right bridge", () => {
+test("Duet and CrossFlame: matching pair, a board that supports it, the right bridge", () => {
   const pc = { "b-z97": 1, "c-4790k": 1, "m-ddr3b": 2, "p-1000": 1, "k-atxfull": 1, "y-pg32": 1 };
   const one = { ...pc, "v-gtx980": 1 };
   const two = fitPart(one, "bench", "v-gtx980");
   assert.equal(two.counts["v-gtx980"], 2);
-  assert.match(two.note, /SLI bridge/);
-  // Not linked without a bridge; the CrossFire bridge doesn't fit.
+  assert.match(two.note, /Duet bridge/);
+  // Not linked without a bridge; the CrossFlame bridge doesn't fit.
   assert.ok(!benchStock(two.counts).linked);
   assert.match(fitPart(two.counts, "bench", "br-cf").reason, /Doesn't fit/);
   const linked = fitPart(two.counts, "bench", "br-sli").counts;
@@ -303,14 +303,14 @@ test("SLI and CrossFire: matching pair, a board that supports it, the right brid
   // A card that can't pair, and a board without two-card support.
   assert.match(fitPart({ ...pc, "v-4090": 1 }, "bench", "v-4090").reason, /can't pair/);
   assert.match(fitPart({ "b-h87": 1, "v-gtx980": 1 }, "bench", "v-gtx980").reason, /can't run two cards/);
-  // CrossFire on the 290X needs no bridge; the 2018 cards need Raster Link.
+  // CrossFlame on the 290X needs no bridge; the 2018 cards need Raster Link.
   const xdma = fitPart({ "b-z97": 1, "v-290x": 1 }, "bench", "v-290x").counts;
   assert.match(fitPart(xdma, "bench", "br-cf").reason, /no bridge needed/);
   assert.match(fitPart({ "b-z390": 1, "v-2080": 2 }, "bench", "br-sli").reason, /Doesn't fit/);
 });
 
 test("the upgrade plan can pair a second card with its bridge", () => {
-  // Before Raster Link, while the plain SLI bridge is still made.
+  // Before Raster Link, while the plain Duet bridge is still made.
   const s = upTo("supercluster", RESEARCH.map((e) => e.id).filter((id) => id !== "bridge-nvlink"));
   s.facilities.bench = { "b-z97": 1, "c-4790k": 1, "m-ddr3b": 2, "p-1000": 1, "k-atxfull": 1, "y-pg32": 1, "v-gtx480": 1, "h-d15": 1 };
   const plan = benchPlans(s).find((p) => p.pair);

@@ -21,7 +21,9 @@ const OLD_NEAR_COPIES = ["Creatix", "Corsar", "Motorala", "Samsong", "NEZ", "Mit
   // Dec 5, 2026: one letter off Alpicool (a registered trademark), and close to Rosewill.
   "Alpincool", "Reedwill",
   // Dec 8, 2026: real product lines replaced by parody ones (icon batch 3).
-  "ROG Swift", "Blaster", "Radeon", "NVLink", "IntelliMouse"];
+  "ROG Swift", "Blaster", "Radeon", "NVLink", "IntelliMouse",
+  // Dec 8, 2026: the second product-line pass (Model M stays: a generic model name).
+  "BlackWidow", "DeathAdder", "Magic Keyboard", "MouseMan", "Superlight", "SLI", "CrossFire"];
 
 const words = (list) => new RegExp(`(?<![A-Za-z0-9])(${list.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![A-Za-z0-9])`);
 const REAL = words(REAL_COMPANIES);

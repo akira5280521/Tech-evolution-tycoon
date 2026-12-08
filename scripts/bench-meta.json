@@ -229,7 +229,7 @@
       "slots": 3,
       "gpuSlot": "agp-1.5",
       "pcie": 0,
-      "spec": "2002: nForce2, dual-channel DDR for Socket A."
+      "spec": "2002: nFuse2, dual-channel DDR for Socket A."
     },
     {
       "id": "b-875p",
@@ -266,7 +266,7 @@
     },
     {
       "id": "b-nf3",
-      "name": "Raster nForce3 Ultra board",
+      "name": "Raster nFuse3 Ultra board",
       "year": 2004,
       "socket": "s939",
       "mem": "ddr",
@@ -277,7 +277,7 @@
     },
     {
       "id": "b-nf4",
-      "name": "Raster nForce4 board",
+      "name": "Raster nFuse4 board",
       "year": 2004,
       "socket": "s939",
       "mem": "ddr",
@@ -288,14 +288,14 @@
     },
     {
       "id": "b-lanparty",
-      "name": "DFY LanParty nF4 board",
+      "name": "DFY LanFiesta nF4 board",
       "year": 2005,
       "socket": "s939",
       "mem": "ddr",
       "slots": 4,
       "gpuSlot": "pcie",
       "pcie": 1,
-      "spec": "2005: a glowing nForce4 board for overclockers."
+      "spec": "2005: a glowing nFuse4 board for overclockers."
     },
     {
       "id": "b-915btx",
@@ -376,7 +376,7 @@
     },
     {
       "id": "b-x58c",
-      "name": "EVBA X58 Classified",
+      "name": "EVBA X58 Redacted",
       "year": 2009,
       "socket": "lga1366",
       "mem": "ddr3",
@@ -585,7 +585,7 @@
     },
     {
       "id": "b-zenith",
-      "name": "Abacus Zenith Extreme",
+      "name": "Abacus Summit Extreme",
       "year": 2017,
       "socket": "tr4",
       "mem": "ddr4",
@@ -651,14 +651,14 @@
     },
     {
       "id": "b-x570",
-      "name": "Alder X570 board",
+      "name": "Abacus ROC Bullseye VIII Shadow Hero",
       "year": 2019,
       "socket": "am4",
       "mem": "ddr4",
       "slots": 4,
       "gpuSlot": "pcie",
       "pcie": 4,
-      "spec": "2019: PCI Express 4.0; no 1000-series chips."
+      "spec": "2019: an X570 board with PCI Express 4.0; no 1000-series chips."
     },
     {
       "id": "b-b550",

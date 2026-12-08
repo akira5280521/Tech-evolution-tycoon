@@ -368,21 +368,26 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
     never merged; the Dark Hero museum art is also the visual quality
     target above; colours from photos of the real X570 Dark Hero; the drafts were 32x32 at about 31 colours, so each is
     redrawn at 128x128 and 48-64 colours to the Dec 7 standard):
-    - Boards: `b-x570` becomes "Abacus ROC Bullseye VIII Shadow Hero"
-      (now "Alder X570 board"; the owner's Dec 8 parody of the real
-      product line, web check due in the boards batch). Keep the Dark Hero silhouette and the
+    - Boards: `b-x570` is now "Abacus ROC Bullseye VIII Shadow Hero"
+      (was "Alder X570 board"; web-checked and signed off Dec 8, "Hero"
+      kept from the real line). Its siblings, signed off the same day:
+      Abacus Summit Extreme (`b-zenith`), EVBA X58 Redacted (`b-x58c`),
+      DFY LanFiesta nF4 (`b-lanparty`), Raster nFuse3 Ultra / nFuse4
+      (`b-nf3`, `b-nf4`; "nFuse2" in the 8RDA+ spec line). Keep the Dark Hero silhouette and the
       ">_" mark where the real board has its eye logo; no "ROC" or other
       letters in the art. The name lives in the display name only.
       Reference drafts: `museum_x570dh_art_noROG.png`,
       `v-x570dh_sotn_32_noROG.png`.
-    - Memory: the Vengeance kit, as "Vendetta" (owner, Dec 8), on
-      `m-ddr4c`, the top DDR4 kit.
-    - Graphics: the 4090 (`v-4090`), the Zaffre 280X Venom ("Toxic"
-      parodied, Dec 8) and the Zaffre 6900 XT Noxic (already a parody).
+    - Memory: the Vengeance kit, as "Vendetta" (owner, Dec 8, web-checked),
+      on `m-ddr4c`, the top DDR4 kit. Photo reference: the Vengeance LPX
+      16 GB (2 x 8 GB) DDR4-3600 C18 kit, black anodised aluminium.
+    - Graphics: the 4090 (`v-4090`), the Zaffre 280X Toxin ("Toxic"
+      parodied; "Venom" dropped Dec 8 after the web check found Patriot's
+      Viper Venom memory) and the Zaffre 6900 XT Noxic (already a parody).
       The two Zaffre cards are new parts: Grok adds their ids, specs and
       slots first; their icons are drawn once the ids are in main.
-    - Web-check Bullseye VIII Shadow Hero, Vendetta and Venom when their
-      batch comes up. References on Drive: "Grok - x570dh_museum_noROG_v1"
+    - Web check done Dec 8: Bullseye VIII Shadow Hero, Vendetta, Toxin
+      clear (web check only, not a trademark search). References on Drive: "Grok - x570dh_museum_noROG_v1"
       (104x128) and "Grok - x570dh_icon32_noROG_v1" (32x32).
   - Batch 3c, Dec 8 (after #219): the second product-line pass in the
     display names, ids kept: Lazer Redback, Lazer DoomAdder, Orchard Wonder

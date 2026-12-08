@@ -25,12 +25,15 @@ so they read apart at tile size.
   contacts underneath.
 - parts/xk7: "Chippewa XK7" (2012): tall liquid-cooled cabinets with a
   printed mural on the doors (abstract, no words), cable trays above.
-- museum/ms-intellimouse: "Microsquish WiseMouse" (1996): warm beige
-  ergonomic shell, two broad buttons, dark grey wheel, the ball's shadow,
-  no glow. The standard for museum ball mice.
-- museum/ms-optical: "Microsquish WiseMouse Optical" (1999): sleeker silver
-  top on charcoal sides, thumb buttons, a translucent ruby tail and the
-  crimson sensor light cast on the ground. The standard for optical mice.
+- museum/ms-intellimouse: "Microsquish WiseMouse" (1996): off-white shell,
+  two broad buttons, grey wheel, the ball's shadow, no glow. The standard
+  for museum ball mice.
+- museum/ms-optical: "Microsquish WiseMouse Optical": white symmetrical
+  shell with silver detailing, a side button each side, the red tail light
+  and the red sensor glow cast on the ground. The standard for optical mice.
+Photo colour check (Dec 8): sound-card jacks are plain black in chrome rings
+(colour-coded jacks came with PC 99, 1999); the bridge is dark metal with
+silver edges and a green light.
 
 Usage: python3 scripts/art/icon_batch3.py [public/icons]
 """
@@ -48,6 +51,7 @@ R.update({
     "silver": [(40, 42, 52), (76, 80, 94), (118, 122, 134), (160, 164, 172), (200, 202, 206), (234, 234, 232)],
     "cloth": [(14, 18, 34), (24, 32, 56), (36, 48, 78), (52, 66, 100)],
     "mural": [(10, 30, 40), (16, 60, 74), (24, 98, 104), (60, 140, 120), (130, 190, 150)],
+    "offwhite": [(62, 60, 70), (112, 110, 116), (160, 158, 160), (198, 196, 192), (224, 222, 214), (244, 242, 234)],
     "ruby": [(44, 6, 24), (104, 14, 40), (172, 30, 54), (228, 84, 92), (255, 176, 168)],
 })
 ROUGH.update({"cloth"})
@@ -107,6 +111,14 @@ def jack(ic, x, y, ramp):
     ic.put(x, y, "ink", 0)
 
 
+def plain_jack(ic, x, y):
+    """A pre-1999 jack: chrome ring, black socket, no colour code (colour
+    codes came with PC 99)."""
+    ellipse(ic, x, y, 2.5, 2.5, "steel", 4, shade=False)
+    ic.put(x, y, "ink", 0)
+    ic.put(x + 1, y, "case", 0)
+
+
 def qfp(ic, cx, cy, w, h):
     """A square quad flat pack: legs on all four sides."""
     chip(ic, cx, cy, w, h, legs=False)
@@ -156,8 +168,8 @@ def sound_card(kind):
         ellipse(ic, bx, y0 - 2, 3, 5, "chip", 3)  # volume wheel
         for y in range(y0 - 5, y0 + 2, 2):
             ic.put(bx + 1, y, "chip", 1)
-        jack(ic, bx, y0 + 10, "lime")
-        port_de15(ic, bx, y0 + 18, "pblue")
+        plain_jack(ic, bx, y0 + 10)
+        port_de15(ic, bx, y0 + 18, "steel")
     elif kind == "sbpro":
         chip(ic, 36, 52, 18, 9)                   # FM 1
         chip(ic, 58, 52, 18, 9)                   # FM 2
@@ -175,9 +187,9 @@ def sound_card(kind):
         ellipse(ic, bx, y0 - 3, 3, 5, "chip", 3)
         for y in range(y0 - 6, y0 + 1, 2):
             ic.put(bx + 1, y, "chip", 1)
-        for k, hue in enumerate(["lime", "magenta", "cyan"]):
-            jack(ic, bx, y0 + 8 + k * 7, hue)
-        port_de15(ic, bx, y0 + 30, "pblue")
+        for k in range(3):
+            plain_jack(ic, bx, y0 + 8 + k * 7)
+        port_de15(ic, bx, y0 + 30, "steel")
     else:
         pin_header(ic, 34, 37, 13, 2)             # wavetable daughterboard header
         qfp(ic, 58, 48, 24, 24)                   # the big square DSP
@@ -189,9 +201,9 @@ def sound_card(kind):
         ellipse(ic, bx, y0 - 3, 3, 5, "chip", 3)
         for y in range(y0 - 6, y0 + 1, 2):
             ic.put(bx + 1, y, "chip", 1)
-        for k, hue in enumerate(["lime", "magenta", "cyan"]):
-            jack(ic, bx, y0 + 10 + k * 7, hue)
-        port_de15(ic, bx, y0 + 34, "pblue")
+        for k in range(3):
+            plain_jack(ic, bx, y0 + 10 + k * 7)
+        port_de15(ic, bx, y0 + 34, "steel")
     return finish(ic)
 
 
@@ -257,30 +269,35 @@ def radeon():
 
 
 def nvlink_bridge():
-    """The bridge alone as the hero, three-quarter view: brushed metal shroud,
-    the PCB under it and the two connectors with gold contacts."""
+    """The bridge alone as the hero, three-quarter view. Colours from photos
+    of the 2016 reference high-bandwidth bridge: a dark metal shroud with
+    machined silver edges and a green light that comes on with two cards
+    linked, on a PCB with the two connectors and their gold contacts."""
     ic = Icon()
     floor_shadow(ic, 66, 112, 58, 6)
     x, y, w, h, d = 4, 56, 96, 22, 26
-    box3(ic, x, y, w, h, d, "silver", 3)
+    box3(ic, x, y, w, h, d, "case", 2)
     for yy in range(y + 2, y + h - 2):            # brushed lines on the front face
         for xx in range(x + 2, x + w - 2):
             if (yy % 3 == 0 and (xx * 7 + yy) % 11 < 7):
-                ic.put(xx, yy, "silver", 4 if yy < y + h // 2 else 2)
+                ic.put(xx, yy, "case", 3 if yy < y + h // 2 else 1)
     for k in range(1, d - 1):                     # brushed grain along the top face
         for xx in range(x + k + 1, x + w + k - 1):
             if k % 3 == 1 and (xx * 5 + k) % 9 < 5:
-                ic.put(xx, y - 1 - k, "silver", 4)
+                ic.put(xx, y - 1 - k, "case", 5)
             elif k % 3 == 2 and (xx * 3 + k) % 13 < 3:
-                ic.put(xx, y - 1 - k, "silver", 3)
-    for xx in range(x, x + w):                    # chamfered front-top edge catches the light
+                ic.put(xx, y - 1 - k, "case", 3)
+    for xx in range(x, x + w):                    # machined silver chamfer on the front-top edge
         ic.put(xx, y, "silver", 5)
+        ic.put(xx, y + 1, "silver", 3)
+    for k in range(d):                            # and up the front-right corner
+        ic.put(x + w + k, y - k, "silver", 4)
     for k in range(d - 2):                        # specular band across the top face
         for t in (0, 1):
-            ic.put(x + 34 + k + t, y - 1 - k, "silver", 5)
+            ic.put(x + 34 + k + t, y - 1 - k, "silver", 2)
     for yy in range(y + 6, y + 15):               # recessed plain centre plate (no logo)
         for xx in range(x + 22, x + w - 22):
-            ic.put(xx, yy, "case", 1 if yy == y + 6 else 2)
+            ic.put(xx, yy, "case", 0 if yy == y + 6 else 1)
     for xx in range(x + 24, x + w - 24):          # thin light strip in the plate
         ic.put(xx, y + 10, "lime", 3 if xx % 2 else 2)
     for sx in (x + 6, x + w - 8):                 # corner screws
@@ -347,10 +364,12 @@ def underglow(im, cx, cy, rx, ry, body, colour=(240, 36, 48)):
 
 
 def mouse(optical):
-    """ms-intellimouse (1996): warm beige ergonomic shell, two broad buttons,
-    dark grey wheel, the ball's shadow under it, no glow.
-    ms-optical (1999): sleeker silver top on charcoal sides, a translucent ruby
-    tail, and the crimson sensor light on the ground beneath it."""
+    """Colours from photos and the maker's notes:
+    ms-intellimouse (1996): off-white shell (pale warm grey), two broad
+    buttons, grey wheel, grey cord, the ball's shadow under it, no glow.
+    ms-optical: white symmetrical shell with silver detailing, a side button
+    on each flank, the red tail light and the red glow of the sensor
+    underneath (the maker's Jan 2000 launch notes)."""
     ic = Icon()
     floor_shadow(ic, 64, 104, 46, 7)
     for y in range(86, 112):                       # mouse pad (cloth)
@@ -363,14 +382,14 @@ def mouse(optical):
         t = i / 60
         cx = 64 + math.sin(t * 3.2) * 10
         cy = 30 - t * 26
-        ic.put(cx, cy, "foam" if optical else "case", 3)
-        ic.put(cx + 1, cy, "foam" if optical else "case", 2)
+        ic.put(cx, cy, "white" if optical else "offwhite", 1)
+        ic.put(cx + 1, cy, "white" if optical else "offwhite", 0)
     body = set()
     for y in range(30, 100):
         t = (y - 30) / 70
         if optical:                                 # narrow nose, waist, wide flared tail
-            half = 17 + 9 * math.sin(min(1.0, t * 1.2) * math.pi / 2) + 5 * max(0, t - 0.45) - 7 * max(0, t - 0.85) / 0.15
-            lean = -2 * t
+            half = 18 + 8 * math.sin(min(1.0, t * 1.2) * math.pi / 2) + 3 * max(0, t - 0.45) - 6 * max(0, t - 0.85) / 0.15
+            lean = 0                                # symmetrical, for either hand
         else:                                       # fuller, slightly asymmetric hump
             half = 23 + 8 * math.sin(min(1.0, t * 1.4) * math.pi / 2) - 6 * max(0, t - 0.8) / 0.2
             lean = 2 * math.sin(t * math.pi)
@@ -379,20 +398,20 @@ def mouse(optical):
             u = (x - c) / half
             s = 4 if u < -0.45 else (3 if u < 0.1 else (2 if u < 0.6 else 1))
             if optical:
-                m = "case" if abs(u) > 0.62 else "silver"
-                if m == "case":
-                    s = 3 if u < 0 else 1
+                m = "white"                         # white shell, silver band down the top
+                if abs(u) < 0.22 and 58 < y < 86:
+                    m = "silver"
                 if y >= 86 and abs(u) < 0.5:
                     m, s = "ruby", 3 if u < -0.15 else (2 if u < 0.2 else 1)
                     if y == 86:
                         s = 4
             else:
-                m = "beige"
+                m = "offwhite"
             if y < 34:
                 s += 1
             ic.put(x, y, m, s)
             body.add((x, y))
-    top = "silver" if optical else "beige"
+    top = "white" if optical else "offwhite"
     for y in range(32, 60):                         # button split
         ic.put(64, y, top, 0)
     for x in range(40, 90):                         # rear edge of the two broad buttons
@@ -403,9 +422,11 @@ def mouse(optical):
             ic.put(x, y, "case", 3 if y % 3 else 1)
     ic.put(62, 37, "case", 5)
     if optical:
-        for y in range(62, 76):                     # thumb buttons on the left flank
-            ic.put(44, y, "silver", 4)
-            ic.put(45, y, "silver", 2)
+        for y in range(62, 76):                     # a side button on each flank
+            ic.put(42, y, "silver", 4)
+            ic.put(43, y, "silver", 2)
+            ic.put(85, y, "silver", 3)
+            ic.put(86, y, "silver", 1)
         for x in range(56, 72):                     # glint on the ruby tail
             ic.put(x, 88, "ruby", 4)
     im = finish(ic)

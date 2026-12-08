@@ -258,6 +258,13 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
 - **No text, labels, logos or brands** in any art (plain barrels and drums).
   Real objects keep their period look and true proportions; sprites drawn
   from a real product name the exact model.
+- **Hardware icons follow the real thing** (owner, Dec 8, 2026): every
+  hardware icon is drawn from the real item of its year: its silhouette,
+  layout, ports and signature parts (the 800's board with its modules
+  standing in metal cases, the octal valve's eight-pin base and getter flash,
+  the AGP card's gold fingers and 15-pin port). Pure 32-bit SotN style at
+  128 px, dither-only shading, no baked text or logos. The script's docstring
+  names the real model each icon follows.
 - Save at the drawn size, never enlarged (`save_small` in
   `scripts/art/shrink_icons.py`). Icons are 128 x 128 like their neighbours.
 - **Shared Drive**: uploads to the "Tech evolution tycoon project" folder
@@ -268,8 +275,12 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
   - Batch 0, done Dec 8: brand text off `b-atari800`, `r-atari410`,
     `b-zx80` and `b-osborne` (redrawn in SotN style, no text;
     `scripts/art/icon_batch0.py`), plus `scripts/art/icon_text_check.py`.
-  - Batch 1: the 10 painted GAME-row icons (transistors, tubes, cpu, ics,
-    homepc, gpu, rgb, quantum, punchcards, copper).
+  - Batch 1, done Dec 8: the 10 GAME-row icons (punchcards, copper, tubes,
+    transistors, ics, cpu, homepc, gpu, rgb, quantum) redrawn from real
+    hardware (`scripts/art/icon_batch1.py`). The Graphics Cards row keeps
+    one icon, a 1999 AGP card for the row's era, although its first
+    generation is a 1990 ISA card: per-generation icons would follow
+    `src/lib/generations.js` (open).
   - Batch 2: the 11 flat era icons (phones, tablets, vr, multimedia,
     supercomputers, accel3d, laptops, workstations, chatbots, radios,
     supercluster), with made-up phone and tablet shapes.

@@ -1,6 +1,8 @@
 # Closed testing: era names for approval
 
-Names only. No game code, no icons, version stays 0.0.22.
+Names only. Written for 0.0.22; synced to the names the live game shows as of
+0.0.36 (Dec 8, 2026): Raster for the graphics maker, ROC Swift for the
+monitors, and the parody product lines Blare, Rayon, Raster Link and WiseMouse.
 
 Row titles stay technology names, the way Microprocessors and Graphics Cards
 already do. Company and product names inside the history are parody. Model
@@ -8,7 +10,7 @@ numbers and the specs below are the real ones. Real people stay real when a
 card credits an inventor. Managers stay fictional job titles.
 
 Makers already in the Museum, reused here: Inland Business Machines (the
-tabulator company), Chipwright, Novidia, Orchard, Calcicom.
+tabulator company), Chipwright, Raster, Orchard, Calcicom.
 
 ## New eras, in ladder order
 
@@ -76,11 +78,11 @@ uses.
 | --- | --- | --- | --- | --- |
 | 2D display card | 1990 | Zeng Labs ET4000AX | Tseng Labs ET4000 | SVGA, ISA bus, up to 1024×768 |
 | 3D add-in | 1996 | Threefold Add-in | 3dfx Voodoo Graphics | 3D only, PCI, 4 MB. It sat beside a separate 2D card |
-| Geometry on the card | 1999 | Novidia 256 | Nvidia GeForce 256, October 1999 | Hardware transform and lighting. Already the Novidia 256 Museum card |
-| Programmable shaders | 2001 | Novidia 3 | Nvidia GeForce 3, February 2001 | Programmable vertex and pixel shaders |
-| Unified shaders | 2006 | Novidia 8800 | Nvidia GeForce 8800 GTX, November 2006 | Unified shaders, 128 processors, 768 MB, and general computing on the card |
-| Tensor cores | 2017 | Novidia 100 | Nvidia Tesla V100, May 2017 | Tensor cores for matrix math, 16 GB of stacked memory. A data-center card; consumer cards with tensor cores came in 2018 |
-| Ray tracing | 2018 | Novidia 2080 | Nvidia GeForce RTX 2080, on sale 20 September 2018 | First consumer cards with hardware ray-tracing cores |
+| Geometry on the card | 1999 | Raster 256 | Nvidia GeForce 256, October 1999 | Hardware transform and lighting. Already the Raster 256 Museum card |
+| Programmable shaders | 2001 | Raster 3 | Nvidia GeForce 3, February 2001 | Programmable vertex and pixel shaders |
+| Unified shaders | 2006 | Raster 8800 | Nvidia GeForce 8800 GTX, November 2006 | Unified shaders, 128 processors, 768 MB, and general computing on the card |
+| Tensor cores | 2017 | Raster 100 | Nvidia Tesla V100, May 2017 | Tensor cores for matrix math, 16 GB of stacked memory. A data-center card; consumer cards with tensor cores came in 2018 |
+| Ray tracing | 2018 | Raster 2080 | Nvidia GeForce RTX 2080, on sale 20 September 2018 | First consumer cards with hardware ray-tracing cores |
 
 ## Not in this list
 

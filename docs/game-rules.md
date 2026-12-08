@@ -21,7 +21,10 @@ of `AGENTS.md`. When a change would break one, stop and ask the owner.
 
 - **Brand names are parodies; models may stay close to real.** A maker is a
   pun the player recognises (Rotorola, Taxes Instruments, Limb for ARM). A
-  model number or product line (Amiga 500, PowerEdge 2950) may stay.
+  model number (Amiga 500, PowerEdge 2950) may stay. A trademarked product
+  line gets a parody too (owner, Dec 8, 2026): Blare for Blaster, Rayon for
+  Radeon, Raster Link for NVLink, ROC Swift for ROG Swift, WiseMouse for
+  IntelliMouse. Real machine names in history stay (Titan, ASCI Red).
 - No real company names on parts, makers or spec lines, and no near-copies one
   or two letters off a real brand. `tests/unit/parodyNames.test.js` checks.
 - New maker names get a web check for real companies using them, and the owner
@@ -303,8 +306,19 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
   - Cursor's parked PR #67 touches eight era icons (ai, cloud, consoles,
     dialup, mainframes, minis, phones, relay), copper and eight material
     icons; its pre-launch rebase keeps main's versions of all of them.
-  - Batch 3: parody product lines in display names first (save ids kept),
-    then parts and bench icons by category, keeping real specs.
+  - Batch 3a, done Dec 8: parody product lines in the display names (ids
+    kept) and the nine icons that carried them redrawn to the benchmark
+    (`scripts/art/icon_batch3.py`): every icon now reads 0 BLOCK, 0 WARN.
+    `docs/closed-testing-names.md` synced (Raster, ROC Swift).
+  - Batch 3b: the remaining parts, bench and museum icons (about 700, flat
+    diagrams, many with spec labels) redrawn from real hardware to the
+    benchmark, one category per PR (boards, CPUs, memory, graphics, sound,
+    drives, power, cases, cooling, monitors, network, server parts, museum).
+    Real specs ("DDR4", "8 GB") may stay as labels only where the owner
+    keeps them.
+  - Open for the owner: more real product lines still in names and museum
+    icons (BlackWidow, DeathAdder, Magic Keyboard, Model M, MouseMan, G Pro
+    X Superlight, SLI, CrossFire); the same parody pass when wanted.
   - Batch 4: tech and tech/placeholder icons, after checking nothing in
     `src/` uses them.
   - Then the 3F bench and 4F crypto and AI wing rooms (concepts on Drive).

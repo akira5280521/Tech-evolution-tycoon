@@ -61,7 +61,9 @@ def game_words():
 
 
 def near(word, target):
-    if len(word) < 4 or len(target) < 4:
+    # four letters or fewer: OCR noise matches too much ("acon" from an
+    # abstract pattern reads as "acorn"), so only an exact hit counts
+    if len(word) < 5 or len(target) < 4:
         return word == target
     return word == target or difflib.SequenceMatcher(None, word, target).ratio() >= 0.8
 

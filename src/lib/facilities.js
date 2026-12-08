@@ -200,7 +200,7 @@ export const PARTS = [
   { id: "l-nexus5000", kind: "link", group: "rack", name: "Frisco Systems Nexus 5000", icon: "/icons/parts/l-nexus5000.png", fits: ["servers"], year: 2008, research: "net-10g", cost: price(2008, 0.1), coef: 1, cap: 3000, mbps: 10000, spec: "2008: 10 Gbit/s Ethernet at every port." },
   { id: "l-is4", kind: "link", group: "rack", name: "Melonox InfiniScale IV", icon: "/icons/parts/l-is4.png", fits: ["servers"], year: 2008, research: "net-ibqdr", cost: price(2008, 0.14), coef: 1, cap: 5000, mbps: 40000, spec: "2008: 40 Gbit/s InfiniBand with very low delay, from a maker bought in 2020." },
   { id: "l-edr", kind: "link", name: "Melonox Switch-IB", icon: "/icons/parts/l-edr.png", fits: ["servers", "cluster"], year: 2014, research: "net-ibedr", cost: price(2014, 0.1), coef: 1, cap: 12000, mbps: 100000, spec: "2014: 100 Gbit/s InfiniBand." },
-  { id: "l-nvlink", kind: "link", name: "Raster NVLink bridge", icon: "/icons/parts/l-nvlink.png", fits: ["cluster"], year: 2016, research: "net-nvlink", cost: price(2016, 0.05), coef: 1, cap: 4000, mbps: 160000, spec: "2016: cards talk to each other directly at 160 GB/s." },
+  { id: "l-nvlink", kind: "link", name: "Raster Link bridge", icon: "/icons/parts/l-nvlink.png", fits: ["cluster"], year: 2016, research: "net-nvlink", cost: price(2016, 0.05), coef: 1, cap: 4000, mbps: 160000, spec: "2016: cards talk to each other directly at 160 GB/s." },
   { id: "l-quantum", kind: "link", name: "Melonox Quantum", icon: "/icons/parts/l-quantum.png", fits: ["servers", "cluster"], year: 2018, research: "net-ibhdr", cost: price(2018, 0.1), coef: 1, cap: 40000, mbps: 200000, spec: "2018: 200 Gbit/s InfiniBand." },
   { id: "l-nvswitch", kind: "link", name: "Raster NVSwitch", icon: "/icons/parts/l-nvswitch.png", fits: ["cluster"], year: 2018, research: "net-nvswitch", cost: price(2018, 0.15), coef: 1, cap: 100000, mbps: 2400000, spec: "2018: every card in the box linked to every other." },
 
@@ -1430,7 +1430,7 @@ function fitBench(counts, part) {
     const family = MULTI_FAMILY[part.multi];
     if (!boardNow?.multi?.includes(family)) return { reason: `The ${boardNow?.name || "board"} can't run two cards together (${family === "sli" ? "SLI" : "CrossFire"}).` };
     const [psuPair] = benchHas(counts, "psu");
-    const note = part.multi === "xdma" ? "pairs with the first over PCI Express (CrossFire)" : `pairs with the first; it needs a ${part.multi === "nvlink" ? "NVLink" : family === "sli" ? "SLI" : "CrossFire"} bridge`;
+    const note = part.multi === "xdma" ? "pairs with the first over PCI Express (CrossFire)" : `pairs with the first; it needs a ${part.multi === "nvlink" ? "Raster Link" : family === "sli" ? "SLI" : "CrossFire"} bridge`;
     return { counts: { ...counts, [part.id]: 2 }, refund: 0, note: psuPair && benchStock({ ...counts, [part.id]: 2 }).draw > psuPair.supply ? `${note}; the supply is too small for both` : note };
   }
   if ((counts[part.id] || 0) > 0 && part.kind !== "stick") return { reason: "Already on the bench." };
@@ -2028,7 +2028,7 @@ export function benchHint(state) {
   if (b.thermal < 0.999) return `Next: a cooler for ${SOCKET_NAMES[b.board.socket]} that moves ${Math.round(b.cpu.watts)} W; the CPU is slowing down from heat.`;
   if (b.ocBlocked) return `Overclock is off: the cooler moves ${b.coolCap} W and an overclocked ${b.cpu.name} makes ${Math.round(b.cpu.watts * 1.35)} W.`;
   if (b.cardPair && !b.twoCards) return `Next: a board that runs two cards; the ${b.board.name} uses only one ${b.card.name}.`;
-  if (b.twoCards && !b.linked) return `Next: a ${b.card.multi === "nvlink" ? "NVLink" : MULTI_FAMILY[b.card.multi] === "sli" ? "SLI" : "CrossFire"} bridge to link the two ${b.card.name} cards.`;
+  if (b.twoCards && !b.linked) return `Next: a ${b.card.multi === "nvlink" ? "Raster Link" : MULTI_FAMILY[b.card.multi] === "sli" ? "SLI" : "CrossFire"} bridge to link the two ${b.card.name} cards.`;
   if (b.monitor && !b.screenOn && !b.ownScreen) return `Next: a monitor with a port the graphics has; the ${b.monitor.name} doesn't plug in.`;
   if (b.screenCapped) return `Next: a better monitor; the ${b.monitor.name} can't show all the ${b.card?.name || "graphics"} draws.`;
   if (!b.monitor && !b.ownScreen && b.gfx > 0) return "Next: a monitor of your own; a borrowed old screen shows 90% of the graphics.";

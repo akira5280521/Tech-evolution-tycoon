@@ -581,7 +581,7 @@ export const BENCH_CARDS = [
   card("v-tnt", "Raster TNT", 1998, "vid-tnt", "agp", "3.3", 0, 4.6, 15, "none", 200, "1998: two pixels per clock, 16 MB."),
   card("v-voodoo3", "Threefold 3000", 1999, "vid-voodoo3", "agp", "3.3", 0, 5.6, 20, "none", 200, "1999: Threefold's own 2D and 3D card."),
   card("v-gf256", "Raster 256", 1999, "gpu-256", "agp", "universal", 0, 6, 25, "none", 210, "1999: transform and lighting on the card, sold as the first GPU."),
-  card("v-radeon", "Artix Radeon DDR", 2000, "vid-radeon", "agp", "universal", 0, 6.4, 25, "none", 210, "2000: 32 MB of DDR."),
+  card("v-radeon", "Artix Rayon DDR", 2000, "vid-radeon", "agp", "universal", 0, 6.4, 25, "none", 210, "2000: 32 MB of DDR."),
   card("v-voodoo5", "Threefold 5500", 2000, "vid-voodoo5", "agp", "universal", 0, 6.2, 60, "molex", 240, "2000: two chips and its own power plug; Threefold's last card."),
   card("v-gf3", "Raster 3", 2001, "gpu-3", "agp", "1.5", 0, 7.5, 35, "none", 210, "2001: programmable shaders."),
   card("v-9700", "Artix 9700 Pro", 2002, "vid-9700", "agp", "1.5", 0, 9, 50, "molex", 220, "2002: DirectX 9 a few months early, with a power plug on the card."),
@@ -629,7 +629,7 @@ export const BENCH_ACCELS = [
   accel("a-apocalypse", "VideoMagic Apocalypse 3Dx", 1997, "vid-apocalypse", 2.6, "1997: the second, faster chip of the same kind."),
   accel("a-m3d", "Matrocks m3D", 1997, "vid-apocalypse", 2.6, "1997: the same 3D-only chip on another maker's board."),
   accel("a-voodoo2", "Rhinestone Monster 3D II", 1998, "vid-voodoo2", 3.2, "1998: 3D only; two could split the work over a ribbon cable."),
-  accel("a-blaster2", "Creativox 3D Blaster V2", 1998, "vid-voodoo2", 3.2, "1998: the same chip set, 12 MB; two could also be linked."),
+  accel("a-blaster2", "Creativox 3D Blare V2", 1998, "vid-voodoo2", 3.2, "1998: the same chip set, 12 MB; two could also be linked."),
   accel("a-obsidian", "Spectral 3D Obsidian2 X-24", 1998, "vid-obsidian", 5.4, "1998: two linked 3D chip sets on one card, from a maker long gone."),
 ];
 const RETIRED_BY = {
@@ -645,11 +645,11 @@ export const BENCH_SOUND = [
   sound("s-covox", "Covoice Speech Thing", 1987, "snd-covox", "lpt", 0.015, "1987: a resistor ladder on the printer port that played digital sound."),
   sound("s-adlib", "Ad Libitum Music Card", 1987, "snd-adlib", "isa8", 0.02, "1987: FM music on an 8-bit card, from a maker gone by 1992."),
   sound("s-lapc", "Rolando LAPC-I", 1989, "snd-lapc", "isa8", 0.03, "1989: a studio synthesizer's sound on a card, for games that supported it."),
-  sound("s-sb", "Creativox Blaster 1.0", 1989, "snd-sb", "isa8", 0.03, "1989: FM music plus digital sound effects."),
+  sound("s-sb", "Creativox Blare 1.0", 1989, "snd-sb", "isa8", 0.03, "1989: FM music plus digital sound effects."),
   sound("s-dss", "Castle Sound Source", 1990, "snd-dss", "lpt", 0.02, "1990: a little speaker box on the printer port."),
   sound("s-pas", "Media Mirage Pro Audio Spectrum", 1991, "snd-pas", "isa16", 0.035, "1991: from a maker that collapsed in 1994."),
-  sound("s-sbpro", "Creativox Blaster Pro", 1991, "snd-sbpro", "isa8", 0.035, "1991: stereo, two FM chips; an 8-bit card whose longer edge only adds IRQ 10, so it fits an XT slot too."),
-  sound("s-sb16", "Creativox Blaster 16", 1992, "snd-sb16", "isa16", 0.04, "1992: 16-bit CD-quality sound."),
+  sound("s-sbpro", "Creativox Blare Pro", 1991, "snd-sbpro", "isa8", 0.035, "1991: stereo, two FM chips; an 8-bit card whose longer edge only adds IRQ 10, so it fits an XT slot too."),
+  sound("s-sb16", "Creativox Blare 16", 1992, "snd-sb16", "isa16", 0.04, "1992: 16-bit CD-quality sound."),
   sound("s-gus", "Gravy UltraSound", 1992, "snd-gus", "isa16", 0.045, "1992: real instrument samples on the card; the company is long gone."),
   sound("s-awe32", "Creativox AWE32", 1994, "snd-awe32", "isa16", 0.05, "1994: 32 voices of sampled instruments."),
   sound("s-soundscape", "Unsoniq Soundscape", 1994, "snd-soundscape", "isa16", 0.05, "1994: sampled instruments from a synthesizer maker."),
@@ -984,7 +984,7 @@ BENCH_ADDINS.find((x) => x.id === "x-physx").retiredBy = "vid-gtx280";
 
 // --- Two graphics cards: SLI and CrossFire ------------------------------------
 // From 2004 two matching cards could share the work: Raster's SLI, then
-// NVLink on the 2018 cards, and Artix's CrossFire, which from 2013 ran over
+// Raster Link on the 2018 cards, and Artix's CrossFire, which from 2013 ran over
 // PCI Express with no bridge (XDMA). The board had to support it, and the
 // gain shrank as games and drivers stopped caring; the 2020 cards dropped it.
 const MULTI = {
@@ -1005,7 +1005,7 @@ export const BENCH_BRIDGES = [
   bridge("br-sli", "Raster SLI bridge", 2004, "bridge-sli", ["sli"], "bridge-nvlink", "2004: a little board across the tops of two cards so they can split each frame."),
   bridge("br-cf", "Artix CrossFire bridge", 2006, "bridge-cf", ["cf"], "vid-290x", "2006: the ribbon bridge that came with the X1950 Pro; the 2005 cards needed a master card and an outside cable, and from 2013 the cards talked over PCI Express instead."),
   bridge("br-hbsli", "Raster SLI HB bridge", 2016, "bridge-hbsli", ["sli"], "bridge-nvlink", "2016: a stiffer, faster SLI bridge for the 1080; the old one held it back at high resolutions."),
-  bridge("br-nvlink", "Raster NVLink bridge", 2018, "bridge-nvlink", ["nvlink"], "vid-4090", "2018: a much faster link for the 2080; the 2022 cards dropped two-card play altogether."),
+  bridge("br-nvlink", "Raster Link bridge", 2018, "bridge-nvlink", ["nvlink"], "vid-4090", "2018: a much faster link for the 2080; the 2022 cards dropped two-card play altogether."),
 ];
 
 // --- Stage 5: monitors ----------------------------------------------------
@@ -1027,11 +1027,11 @@ export const BENCH_MONITORS = [
   monitor("y-2001fp", "Dellwood 2001FP", 2003, "mon-2001fp", ["vga", "dvi"], 10, "2003: a 20-inch flat panel at 1600 by 1200."),
   monitor("y-3007", "Dellwood 3007WFP", 2006, "mon-3007", ["dvi"], 17, "2006: 30 inches at 2560 by 1600, over a dual-link DVI cable only."),
   monitor("y-vg236h", "Abacus VG236H", 2010, "mon-vg236h", ["dvi", "hdmi"], 20, "2010: 120 Hz, sold with 3D glasses."),
-  monitor("y-pg278q", "Abacus ROG Swift PG278Q", 2014, "mon-pg278q", ["dp"], 26, "2014: 1440p at 144 Hz with G-Sync, DisplayPort only."),
+  monitor("y-pg278q", "Abacus ROC Swift PG278Q", 2014, "mon-pg278q", ["dp"], 26, "2014: 1440p at 144 Hz with G-Sync, DisplayPort only."),
   monitor("y-p2715q", "Dellwood P2715Q", 2015, "mon-p2715q", ["hdmi", "dp"], 28, "2015: a cheap 27-inch 4K screen at 60 Hz."),
-  monitor("y-pg27uq", "Abacus ROG Swift PG27UQ", 2018, "mon-pg27uq", ["hdmi", "dp"], 34, "2018: 4K at 144 Hz with HDR, and a fan inside."),
+  monitor("y-pg27uq", "Abacus ROC Swift PG27UQ", 2018, "mon-pg27uq", ["hdmi", "dp"], 34, "2018: 4K at 144 Hz with HDR, and a fan inside."),
   monitor("y-aw3423", "Martianware AW3423DW", 2022, "mon-aw3423", ["hdmi", "dp"], 42, "2022: a curved quantum-dot OLED at 175 Hz."),
-  monitor("y-pg32", "Abacus ROG Swift PG32UCDM", 2024, "mon-pg32", ["hdmi", "dp"], 48, "2024: 4K OLED at 240 Hz."),
+  monitor("y-pg32", "Abacus ROC Swift PG32UCDM", 2024, "mon-pg32", ["hdmi", "dp"], 48, "2024: 4K OLED at 240 Hz."),
   monitor("y-adm3a", "Leer Seagull ADM-3A", 1976, "mon-adm3a", ["serial"], 0.6, "1976: a 12-inch video terminal, 80 by 24, $995 built; how an Altair got a screen."),
   monitor("y-trsvd", "Radio Shed Video Display", 1977, "mon-trsvd", ["composite"], 0.6, "1977: a monitor rebuilt from a 12-inch black-and-white CRT television."),
   monitor("y-supermod", "Mod Squad Sup'R'Mod II", 1978, "mon-supermod", ["composite"], 0.5, "1978: turns composite video into TV channel 33, $29.95; most homes' first screen."),

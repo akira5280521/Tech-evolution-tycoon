@@ -294,9 +294,15 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
   - Backlog (not scheduled): per-generation row icons following
     `src/lib/generations.js`. The Graphics Cards row keeps one 1999 AGP
     icon although its first generation is a 1990 ISA card.
-  - Batch 2: the 11 flat era icons (phones, tablets, vr, multimedia,
-    supercomputers, accel3d, laptops, workstations, chatbots, radios,
-    supercluster), with made-up phone and tablet shapes.
+  - Batch 2, done Dec 8: the 11 era icons (radios, supercomputers,
+    workstations, multimedia, accel3d, laptops, phones, tablets, vr,
+    chatbots, supercluster) redrawn from the real hardware of each era to
+    the richness benchmark from the first pass, 49-64 colours each
+    (`scripts/art/icon_batch2.py`). Phones and tablets follow the real
+    slab form of 2007 and 2010 with no maker mark.
+  - Cursor's parked PR #67 touches eight era icons (ai, cloud, consoles,
+    dialup, mainframes, minis, phones, relay), copper and eight material
+    icons; its pre-launch rebase keeps main's versions of all of them.
   - Batch 3: parody product lines in display names first (save ids kept),
     then parts and bench icons by category, keeping real specs.
   - Batch 4: tech and tech/placeholder icons, after checking nothing in

@@ -35,11 +35,11 @@ Save fixtures live in `tests/fixtures/`. `old-saves.json` holds real saves writt
 
 The installable app is a Capacitor wrapper around a static build of the same game. Package id `tech.evolution.tycoon`, display name Tech Evolution Tycoon, version 0.0.36 (versionCode 36). It targets Android SDK 36 (minimum 24), ships the icons, fonts, and JavaScript inside the package, keeps the save in `localStorage`, and follows the device rotation unless Settings locks portrait or landscape. Backgrounding the activity mutes audio and pauses the WebView; the existing hidden-page tick still applies the 24 hour offline budget when it wakes. The hardware back button closes a boardroom dilemma, returns from a tab to the previous screen, and leaves the app only from the game screen.
 
-Sideloaded copies look at the public GitHub release at most once a day, and from More → Settings. The request is anonymous. Play Store installs skip it. There is no ad SDK, no analytics script, and no billing library.
+The app ships only through Google Play: the owner builds the Play AAB and uploads it to Play Console (Closed Testing first). Sideloaded APKs and GitHub releases are retired from 0.0.36 (Dec 8, 2026), and Play delivers every update. There is no ad SDK, no analytics script, and no billing library.
 
-### Release notes for the in-app updater
+### Release notes
 
-The update banner reads the latest GitHub release. It must not be a draft or pre-release, must have an `.apk` attached, and its notes need a `versionCode:` line higher than the installed build. Bullet points in the notes show on the WHAT'S NEW screen. Bullets under a heading that says "Coming soon" (or Planned, Next up, Roadmap) show in a separate COMING SOON list. See `docs/release-notes-template.md`.
+The WHAT'S NEW screen reads `docs/releases/v0.0.N.md` from the build itself (`src/lib/releaseNotes.js`). The part of that file below its `---` line is pasted into the Play Console listing and stays under 500 characters. Anything merged after the version bump that goes into the same build gets its line before the build.
 
 Play listing copy, the privacy policy, and the Data safety / content-rating notes are in `docs/`.
 
@@ -51,16 +51,9 @@ export ANDROID_SDK_ROOT="$ANDROID_HOME"
 npm run android:release
 ```
 
-Outputs:
-
-- `android/app/build/outputs/apk/sideload/release/app-sideload-release.apk`: attach this to the GitHub release (it has the in-app updater)
-- `android/app/build/outputs/bundle/playRelease/app-play-release.aab`: upload this to Play Console
-
-The **play** build leaves out the install-packages permission and the self-updater, because Google Play doesn't allow apps to update themselves; Play delivers its updates. Don't upload the sideload build to Play.
+Upload `android/app/build/outputs/bundle/playRelease/app-play-release.aab` to Play Console. The **play** build leaves out the install-packages permission and the self-updater, because Google Play doesn't allow apps to update themselves. The build script still makes a sideload APK until the old updater code is removed; don't publish it.
 
 The release signing key is **not** in the repo. Keep it somewhere private and give it to the build in `android/keystore.properties` (git-ignored) or as `TET_*` environment variables. A release build stops with a message if neither is set. Setup, key rotation and history cleanup are in [`docs/signing.md`](docs/signing.md).
-
-The in-app updater only installs an APK that is this app, newer than the installed version, and signed with the same key as the installed copy.
 
 ## Build and publish
 

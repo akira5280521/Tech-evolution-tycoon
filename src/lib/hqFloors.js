@@ -98,6 +98,47 @@ export function stateFlavor(state) {
   return renovationFlavor(playerYear(state));
 }
 
+// One line of everyday life on the machine-room (4F) and workbench (3F)
+// floors, by the decade the company has reached (owner, Dec 7, 2026). Only
+// that decade's kit or older is named, so nothing from the future leaks
+// (docs/game-rules.md, Timeline integrity). The workbench opens with Home
+// Computers, so its lines start in the 1970s.
+export const FLOOR_FLAVOR = {
+  plants: {
+    1930: "Tabulators clatter through punched cards. The sorter jams on a bent one.",
+    1940: "Relays click in long rows while a technician walks the racks with a spare valve.",
+    1950: "Vacuum tubes glow behind glass doors and the room runs warm all year.",
+    1960: "Tape reels spin in the raised floor's cold air; the operator logs every mount.",
+    1970: "Disk packs are swapped by hand, and the console prints a page whenever anything sneezes.",
+    1980: "Minicomputers hum in a row, each with its own logbook and its own grudge.",
+    1990: "Rack servers share one keyboard through a switch box. The network closet keeps growing.",
+    2000: "Blade chassis and hot aisles over a floor full of old cables nobody dares pull.",
+    2010: "Hundreds of virtual machines on a handful of hosts. The dashboards are green, mostly.",
+    2020: "Liquid-cooled racks and a power bill the accountants read standing up.",
+  },
+  bench: {
+    1970: "Hobby kits, a soldering iron on its stand and a box of spare chips nobody labelled.",
+    1980: "Beige cases lie open, expansion cards fanned out beside them like a hand of cards.",
+    1990: "Wrist straps, a drawer of jumpers and a stack of driver floppies.",
+    2000: "Tool-free cases at last. The screwdriver drawer is still full.",
+    2010: "A thermal paste argument, a bag of cable ties and an LED strip someone insisted on.",
+    2020: "Graphics cards longer than the bench ruler, each with its own support bracket.",
+  },
+};
+
+export function floorFlavor(floorId, year) {
+  const lines = FLOOR_FLAVOR[floorId];
+  if (!lines) return null;
+  const decades = Object.keys(lines).map(Number);
+  const d = Math.floor((Number(year) || 0) / 10) * 10;
+  const at = Math.min(decades[decades.length - 1], Math.max(decades[0], d));
+  return lines[at];
+}
+
+export function stateFloorFlavor(state, floorId) {
+  return floorFlavor(floorId, playerYear(state));
+}
+
 // The business whose era opens an expansion (for tests and copy).
 export function expansionEra(exp) {
   return FACILITY_UNLOCK[exp.facilityId] || null;

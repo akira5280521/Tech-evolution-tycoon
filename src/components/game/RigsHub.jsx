@@ -14,7 +14,7 @@ import FloorArt from "./FloorArt";
 import HqLobby, { useHqLobby } from "./HqLobby";
 import StageBar from "./StageBar";
 import { roomJob } from "@/lib/facilities";
-import { expansionNeed, floorInfo, hqExpansions, stateFlavor } from "@/lib/hqFloors";
+import { expansionNeed, floorInfo, hqExpansions, stateFlavor, stateFloorFlavor } from "@/lib/hqFloors";
 
 function GoButton({ id, disabled }) {
   const cls = `inline-flex min-h-12 min-w-14 shrink-0 self-center items-center justify-center border-2 px-3 font-pixel text-[0.55rem] shadow-[3px_3px_0_0_#000] ${
@@ -65,6 +65,15 @@ function Floor({ id, floor, title, icon: Icon, to, hash, dot, children, headAttr
       <div className="mt-2 grid grid-cols-2 gap-2 min-[480px]:grid-cols-4">{children}</div>
     </section>
   );
+}
+
+// A line of everyday life on the floor, from the company's decade
+// (FLOOR_FLAVOR in src/lib/hqFloors.js). It changes only when the decade
+// does, so it never moves the rows below while the game runs.
+function FloorFlavor({ id, state }) {
+  const line = stateFloorFlavor(state, id);
+  if (!line) return null;
+  return <p data-floor-flavor={id} className="mt-1 break-words px-1 font-term text-base leading-5 text-[var(--game-muted)]">{line}</p>;
 }
 
 // The building's one NEXT AVAILABLE EXPANSION (src/lib/hqFloors.js): caution
@@ -143,6 +152,7 @@ export default function RigsHub() {
             <span className="min-w-0 flex-1 font-pixel text-[0.6rem] leading-5 text-[var(--game-accent)]">{floorInfo("plants").title}</span>
             <ReadyDot show={plantDot} testId="floor-plants" />
           </div>
+          <FloorFlavor id="plants" state={state} />
           <div data-hub-menu className="mt-2 grid grid-cols-1 gap-2 min-[480px]:grid-cols-2">
             <PlantCard item={plant("servers")} state={state} dots={dots} />
             {["mine", "cluster"].map((id) => {
@@ -163,6 +173,7 @@ export default function RigsHub() {
               <span data-floor-label className="shrink-0 border-2 border-[var(--game-violet-border)] px-1 font-pixel text-[0.5rem] leading-5 text-[var(--game-violet)]">{floorInfo("bench").floor}</span>
               <span className="min-w-0 flex-1 font-pixel text-[0.6rem] leading-5 text-[var(--game-accent)]">{floorInfo("bench").title}</span>
             </div>
+            <FloorFlavor id="bench" state={state} />
             <div className="mt-2 grid grid-cols-1 gap-2">
               <PlantCard item={plant("bench")} state={state} dots={dots} />
             </div>

@@ -56,5 +56,7 @@ test("with the workbench built, 3F opens and the Crypto wing becomes the next ex
   await expect(next).toHaveAttribute("data-hq-expansion", "mine");
   await expect(next).toContainText("4F CRYPTO WING");
   await expect(page.locator("[data-hub-item='cluster']")).toHaveCount(0);
+  await expect(page.locator("[data-floor-flavor='bench']")).toContainText("soldering iron");
+  await expect(page.locator("[data-floor-flavor='plants']")).toContainText("Disk packs");
   expectClean(seen);
 });

@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
 import { FACILITY_UNLOCK } from "../../src/lib/facilities.js";
-import { HQ_DIRECTORY, HQ_EXPANSIONS, expansionStatus, hqExpansions, nextExpansion, renovationFlavor, RENOVATION_FLAVOR } from "../../src/lib/hqFloors.js";
+import { HQ_DIRECTORY, HQ_EXPANSIONS, expansionStatus, hqExpansions, nextExpansion, renovationFlavor, RENOVATION_FLAVOR, FLOOR_FLAVOR, floorFlavor } from "../../src/lib/hqFloors.js";
 
 const upTo = (id) => {
   const last = BUSINESSES.findIndex((b) => b.id === id);
@@ -69,4 +69,21 @@ test("construction news follows the company's decade", () => {
   assert.equal(renovationFlavor(1890), RENOVATION_FLAVOR[1930]);
   assert.equal(renovationFlavor(2031), RENOVATION_FLAVOR[2020]);
   for (const line of Object.values(RENOVATION_FLAVOR)) assert.ok(line.length > 20 && line.length < 120, line);
+});
+
+test("4F and 3F each have a line for every decade they can be seen in", () => {
+  for (let d = 1930; d <= 2020; d += 10) assert.ok(FLOOR_FLAVOR.plants[d], `4F ${d}`);
+  for (let d = 1970; d <= 2020; d += 10) assert.ok(FLOOR_FLAVOR.bench[d], `3F ${d}`);
+});
+
+test("floor lines follow the decade and clamp at both ends", () => {
+  assert.equal(floorFlavor("plants", 1957), FLOOR_FLAVOR.plants[1950]);
+  assert.equal(floorFlavor("plants", 1901), FLOOR_FLAVOR.plants[1930]);
+  assert.equal(floorFlavor("plants", 2041), FLOOR_FLAVOR.plants[2020]);
+  assert.equal(floorFlavor("bench", 1965), FLOOR_FLAVOR.bench[1970]);
+  assert.equal(floorFlavor("lobby", 1990), null);
+});
+
+test("floor lines are short enough for a phone card", () => {
+  for (const lines of Object.values(FLOOR_FLAVOR)) for (const l of Object.values(lines)) assert.ok(l.length <= 100, l);
 });

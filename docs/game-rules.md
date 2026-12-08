@@ -94,7 +94,38 @@ historical contracts on 5F (`src/lib/contracts.js`). From the 1960s on a
 contract also takes older materials (copper, glass, wood) from the warehouse
 when handed in, never on accept, so failing or skipping costs nothing (slice
 2, Dec 7, 2026). Next (slice 3): a components step between refined materials
-and devices, with its own pacing check.
+and devices, with its own pacing check (design below, not built).
+
+#### Slice 3 design: components (not built; owner signs off before code)
+
+What the player gets: an ASSEMBLY room that turns materials into a few real
+components, which later contracts ask for. Materials from every era keep a
+use after their era ends.
+
+- **Components** (real years, a source comment beside each when built):
+  - vacuum tube: glass + filament + copper (1940s on);
+  - germanium transistor: HP germanium + copper (1950s on);
+  - printed circuit board: copper + paper, the paper-phenolic boards of the
+    1950s and 60s;
+  - IC die: wafers + polysilicon (1960s on).
+- **How it works**: the refinery's pattern. A batch on a timer, a set number
+  of inputs per component, one row per component, opening with the era that
+  first made it. Timers take `now` and finish in `finishTimedWork`, so time
+  away and the pacing sim handle them.
+- **Where components go**: contracts from the 1960s on ask for components
+  instead of some raw materials, taken on hand-in as today. A badge for the
+  first of each. Era gates and RIGS parts don't use them in slice 3, so era
+  pacing can't move; a later slice may, with a before and after pacing run.
+- **Save**: `state.components` (`{ id: count }`) with a reader that accepts
+  `undefined` and bad values; per run (cleared on prestige, like `supply`).
+- **Screens**: a components shelf row on the B2 warehouse, and the ASSEMBLY
+  tile on its floor card. No new bottom-bar or top-bar buttons.
+- **Owner decides**:
+  - which floor: 3F (Workbench & Assembly, the name fits, but the floor opens
+    only with Home Computers, after tubes and transistors) or 1F (Materials
+    & Refining, open from the start, beside the refinery). Recommended: 1F.
+  - the component list above;
+  - whether a later slice lets era gates ask for components.
 
 ### Pacing and shift-friendly design
 
@@ -161,14 +192,47 @@ and devices, with its own pacing check.
 
 ## Art
 
-- 32-bit console pixel art in the spirit of Final Fantasy and Symphony of the
-  Night: hand-placed pixels, hue-shifted ramps, dark tinted outlines, one
-  top-left light. Style only: never copy or trace sprites from any game.
-- No real logos, wordmarks or emblems; the real object's period look and
-  true proportions. Sprites drawn from a real product name the exact model.
+The master style (owner, Dec 7, 2026; Drive: "MASTER ART STYLE RULES - Pure
+32-Bit SotN Direction" and "Master Art Style Guide - Pure 32-Bit SotN
+Standard"). It replaces the earlier Final Fantasy and SotN mix.
+
+- **Pure 32-bit PlayStation look, in the spirit of Castlevania: Symphony of
+  the Night** (1997): hand-placed pixels, dark gothic-industrial mood, high
+  contrast. Style only: never copy or trace sprites from any game.
+- **Ship standard**: finished room art has rich multi-tone shading, ordered
+  dithering, bevelled edges, cast shadows, weathered textures and lived-in
+  detail. Anything simpler is a placeholder and is labelled as one.
+- **Figures**: 40 to 52 px tall on the 360 x 200 room canvas, 5 to 6 heads,
+  grounded build, period workwear, a contact shadow. No chibi or big-head
+  figures.
+- **Camera**: a flat, straight-on side-scroller cross-section. Floor lines
+  and beams run level; no isometric or angled rooms, so floors stack.
+- **Light**: deep shadows from `#0B0D14` to `#1A2030` with cold slate-indigo,
+  cut by warm amber light from real sources in the room (fireboxes, caged
+  bulbs, CRT glow, soldering arcs). Falloff uses ordered (Bayer) or
+  checkerboard dither only: no smooth gradients, no soft glow and no
+  vignette.
+- **Pixels**: 3 to 6 hue-shifted steps per material (cool violet shadows,
+  warm highlights); outlines are tinted darks, not pure black; a 1 px rim
+  highlight on lit metal and stone edges; no anti-aliasing blur.
+- **Palette**: aged brick, sooty cinderblock, oxidised copper, tarnished
+  brass, heavy steel and a dark teal dado band (`#1D3B3A`). No bright toy
+  colours.
+- **Pipeline**: each prop and figure is its own palette-locked sprite,
+  placed onto the 360 x 200 scene by the art script, not the whole room
+  drawn from rectangles.
+- **Phone crop**: the HQ card shows rows 76 to 167 of the 360 x 200 picture
+  (`object-position: 50% 70%`); all workers, focal machines and action sit
+  inside it.
+- **No text, labels, logos or brands** in any art (plain barrels and drums).
+  Real objects keep their period look and true proportions; sprites drawn
+  from a real product name the exact model.
 - Save at the drawn size, never enlarged (`save_small` in
-  `scripts/art/shrink_icons.py`). New icons on a 32 x 32 grid. Details in
-  `docs/art/pc-build-sprites.md`.
+  `scripts/art/shrink_icons.py`). Icons are 128 x 128 like their neighbours.
+- **Shared Drive**: uploads to the "Tech evolution tycoon project" folder
+  start with the contributor's name and a version (`Claude - ... v5 SotN`).
+- **Status**: B2 and 1F stay on placeholders for 0.0.36. The v4 floor art
+  (FF6-scale figures) is not wired in.
 
 ### Dec 1, 2026 — icon resize
 

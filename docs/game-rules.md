@@ -293,6 +293,14 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
   - no letters, text or real logos (the target's own "ROC" letters are
     left out; the ">_" emblem stays).
   A copy of the target goes beside the new icons on every batch sheet.
+- **Colours come from a real photo** (owner, Dec 8, 2026): before drawing
+  or editing any icon, look up a real photo of that exact model first and
+  take its colours from it: plastics and surface finishes, PCB shade,
+  heatsink and shroud anodizing, connector accents, LED and indicator
+  hues. Never guess colours from memory. The script's docstring names the
+  model and where the photo came from, and the batch PR lists it. This
+  goes with the quality target above (128 x 128, 48-64 colours, dither
+  only, top-left key light and cool bounce) and no text or real logos.
 - Save at the drawn size, never enlarged (`save_small` in
   `scripts/art/shrink_icons.py`). Icons are 128 x 128 like their neighbours.
 - **Shared Drive**: uploads to the "Tech evolution tycoon project" folder

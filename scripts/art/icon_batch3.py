@@ -4,26 +4,33 @@ hardware with no text, to the 32-bit PS1 SotN richness benchmark of
 docs/game-rules.md (Art). Their names in the game went parody the same day
 (Blare, Rayon, Raster Link, WiseMouse).
 
-- bench/s-sb: "Creativox Blare 1.0" (1989): an 8-bit ISA sound card: green
-  board, the FM synth chip and the DSP, a volume thumbwheel, two jacks and
-  the 15-pin joystick/MIDI port on the bracket.
-- bench/s-sbpro: "Creativox Blare Pro" (1991): longer 8-bit card with two FM
-  chips side by side and the CD-ROM interface header.
-- bench/s-sb16: "Creativox Blare 16" (1992): 16-bit ISA fingers in two runs,
-  the FM chip, a big DSP and mixer, the 40-pin CD-ROM header, three jacks.
+Rework (owner, Dec 8): s-sb, s-sbpro, s-sb16, l-nvlink and both mice redrawn
+so they read apart at tile size.
+- bench/s-sb: "Creativox Blare 1.0" (1989): a short 8-bit ISA card: one
+  synth chip, a short run of edge fingers, volume wheel, one jack and the
+  15-pin joystick/MIDI port on a plain bracket.
+- bench/s-sbpro: "Creativox Blare Pro" (1991): full-length 8-bit card, two
+  FM chips and the mixer, the CD-ROM interface header, the white 4-pin
+  CD-audio header, three jacks on a fuller bracket.
+- bench/s-sb16: "Creativox Blare 16" (1992): full-length card with 16-bit
+  ISA fingers in two runs, a big square QFP DSP, the wavetable daughterboard
+  header along the top, the shrouded IDE block, three jacks.
 - bench/a-blaster2: "Creativox 3D Blare V2" (1998): a 3D-only PCI card with
   three big chips and twelve memory chips, no fan, monitor in and out on
   the bracket and the link header on its top edge for a second card.
 - bench/v-radeon: "Artix Rayon DDR" (2000): an AGP card with a small fan
   heatsink, four DDR chips, and monitor, digital and video ports.
-- parts/l-nvlink: "Raster Link bridge" (2016): a rigid metal bridge spanning
-  the tops of two cards.
+- parts/l-nvlink: "Raster Link bridge" (2016): the rigid bridge alone, three-
+  quarter view: brushed metal shroud on a PCB, two connectors with gold
+  contacts underneath.
 - parts/xk7: "Chippewa XK7" (2012): tall liquid-cooled cabinets with a
   printed mural on the doors (abstract, no words), cable trays above.
-- museum/ms-intellimouse: "Microsquish WiseMouse" (1996): a symmetrical pale
-  grey mouse, two buttons, the grey scroll wheel between them, the cord.
-- museum/ms-optical: "Microsquish WiseMouse Optical" (1999): a silver top on
-  a pale shell, side thumb buttons, the red glow of the sensor underneath.
+- museum/ms-intellimouse: "Microsquish WiseMouse" (1996): warm beige
+  ergonomic shell, two broad buttons, dark grey wheel, the ball's shadow,
+  no glow. The standard for museum ball mice.
+- museum/ms-optical: "Microsquish WiseMouse Optical" (1999): sleeker silver
+  top on charcoal sides, thumb buttons, a translucent ruby tail and the
+  crimson sensor light cast on the ground. The standard for optical mice.
 
 Usage: python3 scripts/art/icon_batch3.py [public/icons]
 """
@@ -41,6 +48,7 @@ R.update({
     "silver": [(40, 42, 52), (76, 80, 94), (118, 122, 134), (160, 164, 172), (200, 202, 206), (234, 234, 232)],
     "cloth": [(14, 18, 34), (24, 32, 56), (36, 48, 78), (52, 66, 100)],
     "mural": [(10, 30, 40), (16, 60, 74), (24, 98, 104), (60, 140, 120), (130, 190, 150)],
+    "ruby": [(44, 6, 24), (104, 14, 40), (172, 30, 54), (228, 84, 92), (255, 176, 168)],
 })
 ROUGH.update({"cloth"})
 PARTS_GROUND = (18, 16, 20)
@@ -99,51 +107,91 @@ def jack(ic, x, y, ramp):
     ic.put(x, y, "ink", 0)
 
 
+def qfp(ic, cx, cy, w, h):
+    """A square quad flat pack: legs on all four sides."""
+    chip(ic, cx, cy, w, h, legs=False)
+    for x in range(cx + 2, cx + w - 2, 2):
+        ic.put(x, cy - 1, "steel", 4)
+        ic.put(x, cy + h, "steel", 3)
+    for y in range(cy + 2, cy + h - 2, 2):
+        ic.put(cx - 1, y, "steel", 4)
+        ic.put(cx + w, y, "steel", 3)
+    ic.put(cx + 3, cy + 3, "chip", 3)            # pin-1 dot
+
+
+def pin_header(ic, x0, y0, cols, rows, shroud=True):
+    """Black plastic header block with gold pins in rows."""
+    w, h = cols * 3 + 2, rows * 3 + 2
+    for y in range(y0, y0 + h):
+        for x in range(x0, x0 + w):
+            edge = shroud and (y in (y0, y0 + h - 1) or x in (x0, x0 + w - 1))
+            ic.put(x, y, "chip", 3 if (edge and y == y0) else (2 if edge else 0))
+    for r in range(rows):
+        for c in range(cols):
+            ic.put(x0 + 2 + c * 3, y0 + 2 + r * 3, "gold", 4 if r == 0 else 3)
+
+
 def sound_card(kind):
+    """Three silhouettes that read apart at tile size (owner, Dec 8):
+    sb = short 8-bit card, one synth chip, plain bracket;
+    sbpro = full length 8-bit, two FM chips + mixer, CD-audio header, fuller bracket;
+    sb16 = full length 16-bit (split fingers), big square DSP, wavetable header, IDE block."""
     ic = Icon()
-    floor_shadow(ic, 66, 104, 56, 6)
     if kind == "sb":
-        x1, fingers = 104, [(40, 96)]
+        x0, x1, y0, y1, fingers = 34, 88, 46, 84, [(44, 80)]
+        floor_shadow(ic, 60, 100, 40, 5)
     elif kind == "sbpro":
-        x1, fingers = 118, [(40, 96), (100, 112)]
+        x0, x1, y0, y1, fingers = 24, 122, 40, 88, [(36, 112)]
+        floor_shadow(ic, 70, 104, 56, 6)
     else:
-        x1, fingers = 118, [(36, 76), (80, 112)]
-    card(ic, 26, x1, 40, 88, fingers)
+        x0, x1, y0, y1, fingers = 24, 122, 34, 88, [(32, 70), (76, 116)]
+        floor_shadow(ic, 70, 104, 56, 6)
+    card(ic, x0, x1, y0, y1, fingers)
+    bx = x0 - 6                                   # bracket centre line
     if kind == "sb":
-        chip(ic, 40, 52, 18, 8)                 # FM synth
-        chip(ic, 66, 50, 26, 10)                # DSP
-        for k in range(4):
-            chip(ic, 38 + k * 14, 72, 10, 5)
+        chip(ic, 46, 56, 24, 12)                  # the one synth chip
+        chip(ic, 44, 74, 10, 5)
+        chip(ic, 60, 74, 10, 5)
+        cylinder(ic, 78, 54, 60, 3, 1.5, "pblue", 2)
+        ellipse(ic, bx, y0 - 2, 3, 5, "chip", 3)  # volume wheel
+        for y in range(y0 - 5, y0 + 2, 2):
+            ic.put(bx + 1, y, "chip", 1)
+        jack(ic, bx, y0 + 10, "lime")
+        port_de15(ic, bx, y0 + 18, "pblue")
     elif kind == "sbpro":
-        chip(ic, 40, 52, 18, 8)                 # two FM chips
-        chip(ic, 62, 52, 18, 8)
-        chip(ic, 86, 50, 26, 10)
-        for k in range(17):                     # CD-ROM interface header
-            ic.put(48 + k * 3, 76, "gold", 4)
-            ic.put(48 + k * 3, 78, "gold", 3)
-        for x in range(46, 100):
-            ic.put(x, 74, "chip", 2)
+        chip(ic, 36, 52, 18, 9)                   # FM 1
+        chip(ic, 58, 52, 18, 9)                   # FM 2
+        chip(ic, 82, 50, 22, 12)                  # mixer
+        for k in range(4):                        # CD-audio in: white 4-pin header at the top edge
+            for y in (42, 43):
+                ic.put(108 + k * 3, y, "white", 4 if y == 42 else 3)
+        for x in range(106, 119):
+            ic.put(x, 45, "white", 2)
+        pin_header(ic, 40, 70, 17, 2)             # CD-ROM interface header
+        for k in range(3):
+            chip(ic, 36 + k * 16, 80, 10, 4)
+        cylinder(ic, 112, 60, 68, 3, 1.5, "pblue", 2)
+        cylinder(ic, 112, 72, 80, 3, 1.5, "pblue", 2)
+        ellipse(ic, bx, y0 - 3, 3, 5, "chip", 3)
+        for y in range(y0 - 6, y0 + 1, 2):
+            ic.put(bx + 1, y, "chip", 1)
+        for k, hue in enumerate(["lime", "magenta", "cyan"]):
+            jack(ic, bx, y0 + 8 + k * 7, hue)
+        port_de15(ic, bx, y0 + 30, "pblue")
     else:
-        chip(ic, 38, 52, 18, 8)                 # FM
-        chip(ic, 60, 48, 22, 14)                # DSP
-        chip(ic, 88, 50, 16, 12)                # mixer
-        for k in range(20):                     # 40-pin CD-ROM header
-            ic.put(42 + k * 3, 74, "gold", 4)
-            ic.put(42 + k * 3, 76, "gold", 3)
-        for x in range(40, 102):
-            ic.put(x, 72, "chip", 2)
-            ic.put(x, 78, "chip", 2)
-    # capacitors
-    for cx in (34, x1 - 10):
-        cylinder(ic, cx, 46, 52, 3, 1.5, "pblue", 2)
-    # bracket: volume wheel, jacks, the 15-pin joystick/MIDI port
-    ellipse(ic, 20, 42, 3, 5, "chip", 3)
-    for y in range(39, 46, 2):
-        ic.put(21, y, "chip", 1)
-    jacks = ["lime", "magenta"] if kind != "sb16" else ["lime", "magenta", "cyan"]
-    for k, hue in enumerate(jacks):
-        jack(ic, 20, 54 + k * 7, hue)
-    port_de15(ic, 20, 76 if kind != "sb16" else 80, "pblue")
+        pin_header(ic, 34, 37, 13, 2)             # wavetable daughterboard header
+        qfp(ic, 58, 48, 24, 24)                   # the big square DSP
+        chip(ic, 36, 52, 14, 8)                   # FM
+        chip(ic, 90, 46, 18, 10)                  # mixer
+        pin_header(ic, 34, 76, 20, 2)             # IDE connector block, shrouded
+        cylinder(ic, 100, 62, 70, 3, 1.5, "pblue", 2)
+        cylinder(ic, 110, 62, 70, 3, 1.5, "pblue", 2)
+        ellipse(ic, bx, y0 - 3, 3, 5, "chip", 3)
+        for y in range(y0 - 6, y0 + 1, 2):
+            ic.put(bx + 1, y, "chip", 1)
+        for k, hue in enumerate(["lime", "magenta", "cyan"]):
+            jack(ic, bx, y0 + 10 + k * 7, hue)
+        port_de15(ic, bx, y0 + 34, "pblue")
     return finish(ic)
 
 
@@ -209,25 +257,46 @@ def radeon():
 
 
 def nvlink_bridge():
+    """The bridge alone as the hero, three-quarter view: brushed metal shroud,
+    the PCB under it and the two connectors with gold contacts."""
     ic = Icon()
-    floor_shadow(ic, 64, 110, 56, 6)
-    # the tops of two cards below
-    for k, x0 in enumerate((10, 70)):
-        box3(ic, x0, 74, 48, 30, 10, "case", 2)
-        for x in range(x0 + 4, x0 + 44, 4):
-            ic.put(x, 80, "steel", 3)
-    # the bridge: a rigid metal bar spanning both
-    box3(ic, 18, 52, 92, 14, 12, "silver", 3)
-    for x in range(22, 106, 4):
-        ic.put(x, 58, "silver", 2)                # machined grooves
-    for x0 in (28, 88):                           # connectors under it
-        for y in range(66, 76):
-            for x in range(x0, x0 + 14):
-                ic.put(x, y, "foam", 2 if x < x0 + 10 else 1)
-        for x in range(x0 + 1, x0 + 13, 2):
-            ic.put(x, 75, "gold", 4)
-    for x in range(24, 104):                      # a plain light strip, no logo
-        ic.put(x, 62, "lime", 2 if x % 3 else 3)
+    floor_shadow(ic, 66, 112, 58, 6)
+    x, y, w, h, d = 4, 56, 96, 22, 26
+    box3(ic, x, y, w, h, d, "silver", 3)
+    for yy in range(y + 2, y + h - 2):            # brushed lines on the front face
+        for xx in range(x + 2, x + w - 2):
+            if (yy % 3 == 0 and (xx * 7 + yy) % 11 < 7):
+                ic.put(xx, yy, "silver", 4 if yy < y + h // 2 else 2)
+    for k in range(1, d - 1):                     # brushed grain along the top face
+        for xx in range(x + k + 1, x + w + k - 1):
+            if k % 3 == 1 and (xx * 5 + k) % 9 < 5:
+                ic.put(xx, y - 1 - k, "silver", 4)
+            elif k % 3 == 2 and (xx * 3 + k) % 13 < 3:
+                ic.put(xx, y - 1 - k, "silver", 3)
+    for xx in range(x, x + w):                    # chamfered front-top edge catches the light
+        ic.put(xx, y, "silver", 5)
+    for k in range(d - 2):                        # specular band across the top face
+        for t in (0, 1):
+            ic.put(x + 34 + k + t, y - 1 - k, "silver", 5)
+    for yy in range(y + 6, y + 15):               # recessed plain centre plate (no logo)
+        for xx in range(x + 22, x + w - 22):
+            ic.put(xx, yy, "case", 1 if yy == y + 6 else 2)
+    for xx in range(x + 24, x + w - 24):          # thin light strip in the plate
+        ic.put(xx, y + 10, "lime", 3 if xx % 2 else 2)
+    for sx in (x + 6, x + w - 8):                 # corner screws
+        for sy in (y + 4, y + h - 6):
+            ic.put(sx, sy, "steel", 5)
+            ic.put(sx + 1, sy + 1, "steel", 1)
+    for yy in range(y + h, y + h + 5):            # the PCB the shroud sits on
+        for xx in range(x + 2, x + w + 2):
+            ic.put(xx, yy, "pcbg", 2 if yy < y + h + 4 else 1)
+    for cx0 in (x + 6, x + w - 30):               # the two connectors under it
+        for yy in range(y + h + 5, y + h + 18):
+            for xx in range(cx0, cx0 + 26):
+                ic.put(xx, yy, "chip", 2 if xx < cx0 + 2 else (1 if xx > cx0 + 23 else 0))
+        for xx in range(cx0 + 2, cx0 + 24):       # gold contacts
+            for yy in range(y + h + 18, y + h + 23):
+                ic.put(xx, yy, "gold", 4 if xx % 2 else 2)
     return finish(ic, ground=PARTS_GROUND)
 
 
@@ -257,55 +326,92 @@ def xk7():
     return finish(ic, ground=PARTS_GROUND)
 
 
+def underglow(im, cx, cy, rx, ry, body, colour=(240, 36, 48)):
+    """Red sensor light cast on the ground and pad round the mouse's base,
+    stepped with a 4x4 Bayer dither (body pixels are left alone)."""
+    bayer = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
+    px = im.load()
+    for y in range(int(cy - ry), int(cy + ry) + 1):
+        for x in range(int(cx - rx), int(cx + rx) + 1):
+            if not (0 <= x < im.width and 0 <= y < im.height) or (x, y) in body:
+                continue
+            d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2
+            if d >= 1:
+                continue
+            f = (1 - d) ** 1.6 * 0.8
+            q = math.floor(f * 4 + (bayer[y % 4][x % 4] + 0.5) / 16) / 4
+            if q <= 0:
+                continue
+            r, g, b = px[x, y]
+            px[x, y] = tuple(round(c + (t - c) * q) for c, t in zip((r, g, b), colour))
+
+
 def mouse(optical):
+    """ms-intellimouse (1996): warm beige ergonomic shell, two broad buttons,
+    dark grey wheel, the ball's shadow under it, no glow.
+    ms-optical (1999): sleeker silver top on charcoal sides, a translucent ruby
+    tail, and the crimson sensor light on the ground beneath it."""
     ic = Icon()
-    floor_shadow(ic, 64, 112, 50, 6)
-    # a mouse pad under it (cloth, stitched edge)
-    for y in range(84, 112):
-        for k in range(y - 84):
-            pass
-    for y in range(86, 112):
+    floor_shadow(ic, 64, 104, 46, 7)
+    for y in range(86, 112):                       # mouse pad (cloth)
         off = (112 - y) // 2
         for x in range(14 + off, 116 - off // 2):
             ic.put(x, y, "cloth", 2 if y > 87 else 3)
-    # the cord curving away to the top
-    for i in range(60):
+    if not optical:                                 # the ball's shadow on the pad
+        ellipse(ic, 64, 101, 9, 3, "cloth", 0, shade=False)
+    for i in range(60):                             # the cord curving away
         t = i / 60
-        x = 64 + math.sin(t * 3.2) * 10
-        y = 30 - t * 26
-        ic.put(x, y, "foam", 3)
-        ic.put(x + 1, y, "foam", 2)
-    # body: a rounded shell seen from above and behind
-    top = "silver" if optical else "white"
+        cx = 64 + math.sin(t * 3.2) * 10
+        cy = 30 - t * 26
+        ic.put(cx, cy, "foam" if optical else "case", 3)
+        ic.put(cx + 1, cy, "foam" if optical else "case", 2)
+    body = set()
     for y in range(30, 100):
         t = (y - 30) / 70
-        half = 22 + 8 * math.sin(min(1.0, t * 1.4) * math.pi / 2) - (6 * max(0, t - 0.8) / 0.2)
-        if optical:
-            half += 3 * math.sin(t * math.pi) * (1 if y > 60 else 0.3)
-        for x in range(int(64 - half), int(64 + half) + 1):
-            u = (x - 64) / half
-            s = 3 if u < -0.3 else (2 if u < 0.5 else 1)
-            m = top
-            if optical and (abs(u) > 0.78 or y > 90):
-                m = "white"                            # pale sides under a silver top
+        if optical:                                 # narrow nose, waist, wide flared tail
+            half = 17 + 9 * math.sin(min(1.0, t * 1.2) * math.pi / 2) + 5 * max(0, t - 0.45) - 7 * max(0, t - 0.85) / 0.15
+            lean = -2 * t
+        else:                                       # fuller, slightly asymmetric hump
+            half = 23 + 8 * math.sin(min(1.0, t * 1.4) * math.pi / 2) - 6 * max(0, t - 0.8) / 0.2
+            lean = 2 * math.sin(t * math.pi)
+        c = 64 + lean
+        for x in range(int(c - half), int(c + half) + 1):
+            u = (x - c) / half
+            s = 4 if u < -0.45 else (3 if u < 0.1 else (2 if u < 0.6 else 1))
+            if optical:
+                m = "case" if abs(u) > 0.62 else "silver"
+                if m == "case":
+                    s = 3 if u < 0 else 1
+                if y >= 86 and abs(u) < 0.5:
+                    m, s = "ruby", 3 if u < -0.15 else (2 if u < 0.2 else 1)
+                    if y == 86:
+                        s = 4
+            else:
+                m = "beige"
             if y < 34:
                 s += 1
             ic.put(x, y, m, s)
-    # button split and the wheel
-    for y in range(32, 58):
-        ic.put(64, y, top, 1)
-    for y in range(36, 50):
+            body.add((x, y))
+    top = "silver" if optical else "beige"
+    for y in range(32, 60):                         # button split
+        ic.put(64, y, top, 0)
+    for x in range(40, 90):                         # rear edge of the two broad buttons
+        yb = 60 + int(((x - 64) / 26) ** 2 * 4)
+        ic.put(x, yb, top, 1)
+    for y in range(36, 52):                         # dark grey wheel
         for x in range(61, 68):
-            ic.put(x, y, "case", 3 if (y % 3) else 2)
-    ic.put(62, 37, "case", 4)
+            ic.put(x, y, "case", 3 if y % 3 else 1)
+    ic.put(62, 37, "case", 5)
     if optical:
-        for y in range(62, 74):                         # thumb buttons on the left
-            ic.put(36, y, "silver", 2)
-            ic.put(37, y, "silver", 3)
-        for x in range(46, 84):                         # the sensor's red glow underneath
-            ic.put(x, 100, "red", 3 if x % 2 else 2)
-            ic.put(x, 101, "red", 1)
-    return finish(ic)
+        for y in range(62, 76):                     # thumb buttons on the left flank
+            ic.put(44, y, "silver", 4)
+            ic.put(45, y, "silver", 2)
+        for x in range(56, 72):                     # glint on the ruby tail
+            ic.put(x, 88, "ruby", 4)
+    im = finish(ic)
+    if optical:
+        underglow(im, 64, 101, 48, 9, body)
+    return im
 
 
 ICONS = {

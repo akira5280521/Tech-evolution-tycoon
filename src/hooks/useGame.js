@@ -68,14 +68,15 @@ import { blankTutorial, readTutorial, TUTORIAL_STEPS, FACILITY_TOURS, tutorialCl
 import { markReadySeen, readReadySeen, seedReadySeen } from "@/lib/ready";
 import { cashOutBubble, cleanBubble, tickBubble } from "@/lib/bubble";
 import { collectHistory, isHistoryCardId } from "@/lib/history";
-import { FACILITIES, PARTS, REBUILD_SECONDS, buyFieldEngineers as takeFieldEngineers, facilityReport, noteFacilityNews, purchasePart, readFacilities, grantMissingPsu, readNews, migrateFacilities, migrateMineRigs, rebuildPlants, settleClosedParts, grantStarter } from "@/lib/facilities";
+import { FACILITIES, PARTS, REBUILD_SECONDS, buyFieldEngineers as takeFieldEngineers, facilityReport, noteFacilityNews, purchasePart, readFacilities, grantMissingPsu, readNews, migrateFacilities, rebuildPlants, settleClosedParts, grantStarter } from "@/lib/facilities";
 import { OPENING, readStages } from "@/lib/stages";
 import { noteHubSeen } from "@/lib/hub";
-import { advanceResearch, researchSpeed, buyAwayShift, buyQueueSlot, fillResearchGaps, grantOwnedResearch, inheritKitResearch, noteCompanyYear, queueResearch, readResearchData, readTechDone, readTechJob, readTechQueue, rescuePunchCardSave, startResearch, unqueueResearch } from "@/lib/research";
+import { upgradeSaveResearch } from "@/lib/saveUpgrades";
+import { advanceResearch, researchSpeed, buyAwayShift, buyQueueSlot, noteCompanyYear, queueResearch, readResearchData, readTechDone, readTechJob, readTechQueue, startResearch, unqueueResearch } from "@/lib/research";
 import { readGoalsDone, settleGoals } from "@/lib/goals";
 import { applyOrientation } from "@/lib/orientation";
 import { notesUnseen } from "@/lib/releaseNotes";
-import { SAVE_VERSION, clearSaveData, keepCorruptSave, readSaveSlot, remapBestEra, writeSaveData } from "@/lib/gameSave";
+import { SAVE_VERSION, clearSaveData, keepCorruptSave, keepNewerSave, readSaveSlot, remapBestEra, stampNewerSave, writeSaveData } from "@/lib/gameSave";
 import { readBackups } from "@/lib/saveBackups";
 import { deleteRig, readRigs, saveRig } from "@/lib/rigs";
 import { applyFork, applyPrestige, applyStoryChoice, buyBusiness, buyForeman as takeForeman, freshBiz, freshState, hireManager, playHistory, startAllRuns, startRun } from "@/lib/playState";
@@ -248,12 +249,22 @@ function readChallenge(raw) {
   return { id: raw.id, startedAt: num(raw.startedAt), earnings: num(raw.earnings), goal };
 }
 
+// A save from a newer build loaded this session ({ version, extra }), or none.
+// Every write keeps its version and the fields this build doesn't know
+// (gameSave.js stampNewerSave), across prestige and forks too. Cleared when
+// the save is reset or replaced.
+let newerLoaded = null;
+
 function pack(s) {
   collectBadges(s);
   settleRunRecords(s);
   ensureRunStartedAt(s);
   settleCareerEarnings(s);
   ensureManagersHired(s);
+  return stampNewerSave(packFields(s), newerLoaded);
+}
+
+function packFields(s) {
   return {
     version: SAVE_VERSION,
     cash: Number.isFinite(s.cash) && s.cash >= 0 ? s.cash : 0,
@@ -372,6 +383,10 @@ function pack(s) {
 function loadSave() {
   const slot = readSaveSlot();
   const data = slot.status === "ok" ? slot.data : null;
+  // A newer build's save: keep its untouched text once, and its version and
+  // unknown fields on every write (see migrateSave / stampNewerSave).
+  newerLoaded = data?.newerVersion ? { version: data.newerVersion, extra: data.meta } : null;
+  if (newerLoaded) keepNewerSave(slot.raw, newerLoaded.version);
   const state = freshState();
   if (!data) {
     applyBriefing(state);
@@ -469,52 +484,9 @@ function loadSave() {
       for (const id of legacyBadgeIds(state)) held.add(id);
       state.badgesEarned = [...held];
     }
-    if (prior < 11) {
-      grantOwnedResearch(state);
-      fillResearchGaps(state);
-    }
-    if (prior < 16) {
-      // 0.0.31 put every TECH line in date order; a project already done
-      // keeps the ones now before it.
-      fillResearchGaps(state);
-      rescuePunchCardSave(state);
-    }
-    if (prior < 17) {
-      // 0.0.32 (T3): the research queue. Old saves start with no queue and
-      // no queue slots; the slots are earned in LAB PROJECTS.
-      state.techQueue = [];
-      state.lab = { ...(state.lab || {}), queueSlots: 0 };
-    }
-    if (prior < 18) {
-      // Room air conditioner, motor-generator, Freon, Fluorinert and the
-      // chilled-water loop used to unlock with a server project. Keep those
-      // parts open on older saves, and fill any new prerequisite behind a
-      // project they already finished.
-      inheritKitResearch(state);
-      fillResearchGaps(state);
-    }
-    if (prior < 19) {
-      // Chippewa 1, Chippewa 2 and the Y-MP now require their cooling first.
-      // A save that already researched the computer keeps it, and is granted
-      // the matching cooling so the machine still runs.
-      inheritKitResearch(state);
-      fillResearchGaps(state);
-    }
-    if (prior < 20) {
-      // The Bitbark mine now opens in 2010 with the GPU miner research, and
-      // its cards need frame slots. A save that already had the mine keeps it
-      // open, with frames for the cards it owns.
-      // Its tour is for new miners: a save that already ran the mine isn't
-      // pulled into it on load (the frames and rack card are in the page tip
-      // and How to Play).
-      if (migrateMineRigs(state) && state.tutorial) {
-        state.tutorial = { ...state.tutorial, toursDone: [...new Set([...(state.tutorial.toursDone || []), "tour-mine"])] };
-      }
-      fillResearchGaps(state);
-      // The old "MINE AND CLUSTER" tip split in two; a save that saw it has seen both.
-      const tips = state.tutorial?.tips;
-      if (Array.isArray(tips) && tips.includes("facilities")) state.tutorial = { ...state.tutorial, tips: [...new Set([...tips, "mine-open", "cluster-open"])] };
-    }
+    // Research and plant upgrades for saves from older builds (v11-v20);
+    // none run on a save from a newer build (src/lib/saveUpgrades.js).
+    upgradeSaveResearch(state, prior);
     noteCompanyYear(state);
     collectBadges(state);
     if (state.goalsDone == null || prior < 9) {
@@ -532,10 +504,9 @@ function loadSave() {
     if (elapsed > 0) {
       // Managers, plants and R&D earn at OFFLINE_RATE while the app is closed.
       const rate = elapsed < AWAY_GRACE_MS ? 1 : OFFLINE_RATE;
-      dataGain = dataPerSecond(state) * (elapsed / 1000) * rate;
-      state.data = (state.data || 0) + dataGain;
       beginArrivalCatchup(state);
-      ({ gain: offlineGain, rows, short, full, held } = replayAway(state, elapsed, Date.now(), rate));
+      // R&D comes from the research servers inside the replay (data).
+      ({ gain: offlineGain, rows, short, full, held, data: dataGain } = replayAway(state, elapsed, Date.now(), rate));
       endArrivalCatchup(state, elapsed);
     }
     if (offlineGain > 0 && elapsed >= AWAY_MODAL_MS) {
@@ -797,10 +768,8 @@ export function useGame() {
       });
       if (away > 0) {
         const rate = away < AWAY_GRACE_MS ? 1 : OFFLINE_RATE;
-        const dataGain = dataPerSecond(s) * (away / 1000) * rate;
-        s.data = (s.data || 0) + dataGain;
         beginArrivalCatchup(s);
-        const { gain, rows, short, full, held } = replayAway(s, away, now, rate);
+        const { gain, rows, short, full, held, data: dataGain } = replayAway(s, away, now, rate);
         endArrivalCatchup(s, away);
         if (gain > 0 && away >= AWAY_MODAL_MS) s.offlineReport = { amount: gain, awayMs: away, rawAwayMs: rawAway, data: dataGain, rows, short, full, held };
       }
@@ -1447,6 +1416,7 @@ export function useGame() {
   const reset = useCallback(() => {
     if (corruptRef.current != null) return;
     clearSaveData();
+    newerLoaded = null;
     const next = freshState();
     applyBriefing(next);
     resetDisplayHolds();
@@ -1496,6 +1466,7 @@ export function useGame() {
   const startNewAfterCorrupt = useCallback(() => {
     if (corruptRef.current != null) keepCorruptSave(corruptRef.current);
     clearSaveData();
+    newerLoaded = null;
     const next = freshState();
     applyBriefing(next);
     resetDisplayHolds();

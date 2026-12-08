@@ -265,6 +265,18 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
   the AGP card's gold fingers and 15-pin port). Pure 32-bit SotN style at
   128 px, dither-only shading, no baked text or logos. The script's docstring
   names the real model each icon follows.
+- **Icon richness benchmark** (owner, Dec 8, 2026): the 32-bit PS1 SotN
+  look, not flat 16-bit shading. Every hardware and era icon (batches 2-4
+  and on) sits beside filament and glass without looking flat: about 48-64
+  colours (`len(Image.open(p).getcolors(4096))`), from hand-picked 5-7 step
+  ramps plus two hue-shifted in-between steps; form shading on every face,
+  a specular step on metal and glass, a cold rim light and a cool bounce
+  light on faces turned down, fine surface texture (grain, brushed lines),
+  deep shadows and a dithered floor shadow. A single-material object earns
+  its colours with a period-true second material (a card tray and its
+  string, a glass header seal), never with noise. In
+  `scripts/art/icon_batch1.py`, `richen()` does the shading pass and
+  `cap_colours()` folds anything past 64 into the nearest kept colour.
 - Save at the drawn size, never enlarged (`save_small` in
   `scripts/art/shrink_icons.py`). Icons are 128 x 128 like their neighbours.
 - **Shared Drive**: uploads to the "Tech evolution tycoon project" folder
@@ -277,10 +289,11 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
     `scripts/art/icon_batch0.py`), plus `scripts/art/icon_text_check.py`.
   - Batch 1, done Dec 8: the 10 GAME-row icons (punchcards, copper, tubes,
     transistors, ics, cpu, homepc, gpu, rgb, quantum) redrawn from real
-    hardware (`scripts/art/icon_batch1.py`). The Graphics Cards row keeps
-    one icon, a 1999 AGP card for the row's era, although its first
-    generation is a 1990 ISA card: per-generation icons would follow
-    `src/lib/generations.js` (open).
+    hardware (`scripts/art/icon_batch1.py`), then a richness pass to 47-64
+    colours each.
+  - Backlog (not scheduled): per-generation row icons following
+    `src/lib/generations.js`. The Graphics Cards row keeps one 1999 AGP
+    icon although its first generation is a 1990 ISA card.
   - Batch 2: the 11 flat era icons (phones, tablets, vr, multimedia,
     supercomputers, accel3d, laptops, workstations, chatbots, radios,
     supercluster), with made-up phone and tablet shapes.

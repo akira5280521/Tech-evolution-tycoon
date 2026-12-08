@@ -45,6 +45,7 @@ from icon_batch0 import N, R, RIM, Icon  # noqa: E402
 from shrink_icons import save_small  # noqa: E402
 
 R.update({
+    "wood": [(30, 16, 14), (58, 34, 24), (92, 58, 36), (130, 88, 52), (170, 124, 76), (206, 166, 108)],
     "manila": [(70, 52, 34), (120, 94, 62), (168, 140, 98), (206, 182, 136), (232, 214, 172), (246, 236, 206)],
     "rock": [(20, 18, 24), (40, 34, 40), (62, 54, 58), (88, 78, 76), (118, 106, 98), (150, 138, 124)],
     "mala": [(10, 36, 30), (18, 70, 52), (34, 110, 74), (70, 152, 100), (130, 196, 138)],
@@ -157,13 +158,122 @@ def edge_cells(ic, side="right"):
     return [(min(xs), y) for y, xs in rows.items()]
 
 
+# ---------------------------------------------------------------- richness pass
+# Owner, Dec 8, 2026: row icons match the richness of filament and glass
+# (about 48-64 colours). Every ramp gets in-between steps (hue-shifted: the
+# upper ones lean warm, the lower ones cool); the drawing above uses the main
+# steps and this pass moves pixels by half a step for form, light falloff and
+# surface texture. Shapes don't change; emitters (screens, LEDs, glow) don't
+# take it.
+EMITTERS = {"phos", "glow", "magenta", "cyan", "blue", "lime", "red", "amber", "fire"}
+ROUGH = {"wood", "rock", "bake", "manila", "pcbg", "pcbb", "case", "ceram", "petg", "chip", "mala", "beige", "brown"}
+METAL = {"steel", "alu", "gold", "cu", "copper"}
+BOUNCE = {"steel", "alu", "gold", "glassb", "ceram", "chip", "case"}
+
+
+def _shift(c, toward, amount):
+    import colorsys
+    h, s_, v = colorsys.rgb_to_hsv(*(k / 255 for k in c))
+    d = ((toward - h + 0.5) % 1.0) - 0.5
+    h = (h + d * amount) % 1.0
+    r, g, b = colorsys.hsv_to_rgb(h, s_, v)
+    return (round(r * 255), round(g * 255), round(b * 255))
+
+
+def half_ramp(ramp):
+    """3n-2 colours: the ramp's own steps at every third place and two
+    hue-shifted in-between steps (upper ones lean warm, lower ones cool)."""
+    out = []
+    n = len(ramp)
+    for i, c in enumerate(ramp):
+        out.append(c)
+        if i < n - 1:
+            nxt = ramp[i + 1]
+            warm = i >= (n - 1) / 2
+            for f in (1 / 3, 2 / 3):
+                mid = tuple(round(a + (b - a) * f) for a, b in zip(c, nxt))
+                out.append(_shift(mid, 0.12 if warm else 0.66, 0.05))
+    return out
+
+
+def richen(ic):
+    """Half-step shading: each material region gets a soft height (its
+    distance from the region's edge, capped), a normal from that height, and
+    is lit from the top left and front; the result moves pixels up to three
+    half-steps along the material's own ramp, with ordered dither between
+    levels. Metal and glass get a specular step at the brightest spot. A
+    light speckle on rough surfaces, brushed lines on metal."""
+    from collections import deque
+    lookup = {}
+    for m, r in R.items():
+        for i, c in enumerate(r):
+            lookup.setdefault(c, (m, i))
+    halves = {m: half_ramp(r) for m, r in R.items()}
+    bayer = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
+    src = {q: lookup[c] for q, c in ic.p.items() if c != SHADOW and c in lookup}
+    mat = {q: v[0] for q, v in src.items()}
+    # distance from the edge of each material region (4-neighbour BFS)
+    h = {}
+    dq = deque()
+    for (x, y), m in mat.items():
+        if any(mat.get((x + dx, y + dy)) != m for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            h[(x, y)] = 0
+            dq.append((x, y))
+    while dq:
+        x, y = dq.popleft()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            q = (x + dx, y + dy)
+            if q in mat and q not in h and mat[q] == mat[(x, y)]:
+                h[q] = h[(x, y)] + 1
+                dq.append(q)
+    cap = 5.0
+    L = (-0.55, -0.65, 0.52)
+
+    def H(x, y, m):
+        if mat.get((x, y)) != m:
+            return 0.0
+        return min(cap, h.get((x, y), 0)) / cap
+
+    for (x, y), (m, s) in src.items():
+        if m in EMITTERS or m == "ink":
+            continue
+        gx = H(x + 1, y, m) - H(x - 1, y, m)
+        gy = H(x, y + 1, m) - H(x, y - 1, m)
+        nz = 0.9
+        ln = (gx * gx + gy * gy + nz * nz) ** 0.5
+        dot = (-gx * L[0] - gy * L[1] + nz * L[2]) / ln
+        t = (bayer[y & 3][x & 3] + 0.5) / 16 - 0.5
+        off = (dot - 0.52) * 7.5 + t * (0.6 if m == "gold" else 1.1)
+        # broad key-light falloff across the whole icon
+        off += 1.3 - ((x / N) * 0.6 + (y / N) * 0.8) * 2.6
+        k = (x * 73856093 ^ y * 19349663) & 1023
+        if m in ROUGH and m not in ("manila", "ceram", "petg"):
+            off += -1.2 if k < 20 else (1.2 if k > 1010 else 0)
+        elif m in ("steel", "alu") and ((x * 3 + y * 7) // 5) % 7 == 0:
+            off += 0.8
+        d = int(round(off))
+        d = max(-5, min(5, d))
+        hs = halves[m]
+        i = s * 3 + d
+        if m in METAL or m in ("glassb", "ceram"):
+            if dot > 0.9 and s >= len(R[m]) - 3:
+                i = len(hs) - 1          # specular
+        c = hs[max(0, min(len(hs) - 1, i))]
+        # cool bounce light from the floor on faces turned down (hard,
+        # shiny materials only): the SotN rim/bounce look
+        if m in BOUNCE and gy < -0.15 and d <= 0:
+            c = tuple(round(a + (b - a) * 0.24) for a, b in zip(c, RIM[0]))
+        ic.p[(x, y)] = c
+
+
 def finish(ic, rim=True):
-    """Floor shadow apart, outline the object, add the rim light, then paint:
-    ground, shadow, object."""
+    """Floor shadow apart, richness pass, outline the object, add the rim
+    light, then paint: ground, shadow, object."""
     from PIL import Image
     shadow = {q for q, c in ic.p.items() if c == SHADOW}
     for q in shadow:
         del ic.p[q]
+    richen(ic)
     ic.outline()
     if rim:
         rim_right(ic, [(x - 1, y) for x, y in edge_cells(ic) if (x - 1, y) in ic.p])
@@ -181,17 +291,21 @@ def finish(ic, rim=True):
 # ---------------------------------------------------------------- the icons
 def punchcards():
     ic = Icon()
-    floor_shadow(ic, 64, 100, 50, 8)
+    floor_shadow(ic, 64, 106, 54, 8)
+    # a shallow wooden card tray the stack sits in
+    box3(ic, 10, 92, 104, 10, 10, "wood", 3)
+    for x in range(12, 112, 13):
+        ic.put(x, 96, "wood", 2)                    # board joints
     # a stack of cards, about 2:1, in a three-quarter view, a little fanned
     for k in range(12):
-        oy = 92 - k * 2
+        oy = 90 - k * 2
         ox = 14 + (k % 3)
         for yy in range(oy, oy + 2):
             for xx in range(ox, ox + 96):
                 ic.put(xx, yy, "manila", 1 if yy == oy + 1 else 2)
         ic.put(ox, oy, "manila", 3)
     # top card face (parallelogram going back)
-    top = 70
+    top = 68
     for k in range(34):
         x0 = 16 + k // 2
         for xx in range(x0, x0 + 96):
@@ -216,6 +330,20 @@ def punchcards():
                 ic.put(xx, yy + 1, "manila", 2)
             else:
                 ic.put(xx, yy, "manila", 3)
+    # a kraft paper band and string tied round the bundle, as stored
+    for y in range(68, 92):
+        for x in range(74, 84):
+            if (x, y) in ic.p:
+                ic.put(x, y, "brown", 4 if x < 77 else (3 if x < 82 else 2))
+    for k in range(34):
+        x = 78 + k // 2
+        ic.put(x, 68 - k, "brown", 4)
+        ic.put(x + 1, 68 - k, "brown", 3)
+    for y in range(66, 92, 1):
+        ic.put(70, y, "red", 2 if y % 2 else 3)
+    for k in range(34):
+        ic.put(70 + k // 2, 66 - k, "red", 3)
+    ellipse(ic, 71, 64, 3, 2, "red", 2, shade=False)
     # a printed field line (no letters): faint rules across the card
     for k in (12, 24):
         for xx in range(18 + k // 2, 110 + k // 2):
@@ -278,6 +406,13 @@ def copper():
     branch(28, 86, -0.55, 30, 2, 2)
     branch(58, 96, -1.4, 26, 2, 2)
     branch(84, 82, -2.3, 24, 2, 2)
+    # milky quartz crystals in the matrix, lit faces up-left
+    for (qx, qy) in ((40, 58), (44, 60), (92, 68), (95, 70)):
+        for k in range(4):
+            for j in range(-(k // 2), k // 2 + 1):
+                if (qx + j, qy + k) in ic.p:
+                    ic.put(qx + j, qy + k, "ceram", 3 if j < 0 else (2 if j == 0 else 1))
+        ic.put(qx, qy, "ceram", 4)
     # green malachite crust, dithered
     for y in range(34, 106):
         for x in range(12, 116):
@@ -360,8 +495,10 @@ def transistors():
             x = 64 + dx + (dx // 4 if i > 28 else 0)
             ic.put(x, y, "steel", 5 if k == 0 else 4)
             ic.put(x + 1, y, "steel", 3 if k < 2 else 2)
-    # glass-sealed header with three eyelets
-    cylinder(ic, 64, 64, 70, 24, 6, "steel", 2, cap=False)
+    # glass-sealed header: green-grey glass with three metal eyelets
+    cylinder(ic, 64, 64, 70, 24, 6, "glassb", 2, cap=False)
+    for dx in (-8, 0, 8):
+        ellipse(ic, 64 + dx, 69, 2, 1.2, "steel", 4, shade=False)
     # rim flange
     cylinder(ic, 64, 60, 64, 27, 7, "steel", 3, cap=True, cap_step=1)
     # the can
@@ -416,8 +553,11 @@ def ics():
         ic.put(x, y0 + 3, "glassb", 3)
     for k in range(D):
         ic.put(x0 + L + k, y0 + 3 - k, "glassb", 2)
-    # the top: matte, a faint dither, a lid outline
-    dither_mix(ic, x0 + 30, y0 - D + 4, x0 + L, y0 - 3, "case", 3, 4)
+    # where the leads leave the body: the lead frame shows a little
+    for p in range(7):
+        lx = int(x0 + 5 + p * ((L - 10) / 6))
+        for x in range(lx, lx + 3):
+            ic.put(x, y0 + 6, "gold", 2)
     return finish(ic)
 
 
@@ -446,6 +586,10 @@ def cpu():
                     ic2.put(xx, y0 - 1 - k, "ceram", 2)
 
     dip_package(ic, x0, y0, L, D, 16, "ceram", 3, lid)
+    for x in range(x0, x0 + L):                   # the two ceramic layers' seal
+        ic.put(x, y0 + 4, "case", 3)
+    for k in range(D):
+        ic.put(x0 + L + k, y0 + 4 - k, "case", 2)
     # gold-plated leads instead of tinned
     for (x, y), c in list(ic.p.items()):
         if c in R["steel"] and y > y0 - D:
@@ -698,6 +842,15 @@ def quantum():
             a = j / 10 * 2 * math.pi
             if math.sin(a) > 0:
                 ic.put(64 + math.cos(a) * r * 0.8, y + 1, "steel", 2)
+    # copper attenuators and silver filters on the lines at each stage
+    for y, r in stages[1:]:
+        for j in range(5):
+            a = j / 5 * 2 * math.pi + 0.4
+            if math.sin(a) > 0:
+                ax = int(64 + math.cos(a) * r * 0.8)
+                for yy in range(y - 4, y):
+                    for xx in range(ax - 1, ax + 2):
+                        ic.put(xx, yy, "cu" if j % 2 else "steel", 4 if xx == ax - 1 else 3)
     # the mixing chamber and the chip mount at the bottom
     cylinder(ic, 64, 96, 108, 9, 2, "gold", 2)
     for y in range(108, 116):
@@ -723,9 +876,31 @@ ICONS = {
 }
 
 
+MAX_COLOURS = 64
+
+
+def cap_colours(im, limit=MAX_COLOURS):
+    """Keep an icon inside the richness benchmark's top end: the rarest
+    colours fold into the nearest kept one (no new colours are made)."""
+    cols = sorted(im.getcolors(4096), reverse=True)
+    if len(cols) <= limit:
+        return im
+    keep = [c for _, c in cols[:limit]]
+    fold = {}
+    for _, c in cols[limit:]:
+        fold[c] = min(keep, key=lambda k: sum((a - b) ** 2 for a, b in zip(k, c)))
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            c = px[x, y]
+            if c in fold:
+                px[x, y] = fold[c]
+    return im
+
+
 def main(outdir):
     for name, fn in ICONS.items():
-        save_small(fn(), os.path.join(outdir, f"{name}.png"))
+        save_small(cap_colours(fn()), os.path.join(outdir, f"{name}.png"))
 
 
 if __name__ == "__main__":

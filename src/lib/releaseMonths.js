@@ -43,7 +43,7 @@ export const RELEASE_MONTH = {
   // RAM and chipset pass (Dec 8, 2026).
   "mem-simm72-4": 6, "mem-ddr333": 6, "mem-ddr2-533": 6, "mem-ddr3-1066": 6, "mem-ddr3-1866": 6, "mem-ddr3-2400": 12,
   "mem-ddr4-2400": 1, "mem-ddr4-3000": 10, "mem-ddr5-5200": 1, "mem-ddr5-5600": 3, "mem-ddr5-6400": 9,
-  "cpu-10900k": 5, "cpu-11900k": 3,
+  "cpu-10900k": 5, "cpu-11900k": 3, "cpu-ph2-955": 4,
   "board-815e": 6, "board-pro133a": 6, "board-nf3gb": 3, "board-p45": 6, "board-790fx-am3": 4, "board-h55": 1,
   "board-b460": 5, "board-z490": 5, "board-b560": 3, "board-z590": 3, "board-x870e": 9,
   "board-a2000": 3, "board-a4000": 10, "board-nextcube": 9,

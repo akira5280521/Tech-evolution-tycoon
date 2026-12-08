@@ -74,4 +74,19 @@ not change board prices.
   entry AM4 for every Zen), b-b650e (X670E and B650 cover AM5 PCIe 5.0 and
   4.0), b-b760 (B660 twin), b-x570s (fanless X570 twin).
 - Held: HEDT (X79, X99, X299, TRX40, WRX80), the 2025 boards (B860, H810,
-  B850), the five extra sticks, and c-ph2-955 (the AM3 board's 2009 chip).
+  B850), the five extra sticks.
+
+## c-ph2-955 added (Andrew, Dec 8, 2026, 5:36 PM CT)
+- Alder X4 955 (AMD Phenom II X4 955 Black Edition), launched April 23, 2009
+  (Wikipedia list of AMD Phenom processors; Tom's Hardware, SlashGear and
+  Silent PC Review reviews dated April 23, 2009). Release month April 2009,
+  not February 2009.
+- am3 only, gen ph2-am3, 4 cores / 4 threads, 3.2 GHz, 125 W, unlocked,
+  DDR2-1066 / DDR3-1333, perf 15 (between the X4 940 at 14.5 and the X6 1100T
+  at 16), 2009 year price $57B like the X4 940.
+- Research row cpu-ph2-955 (April 2009) follows cpu-ph2; cpu-1100t now
+  follows cpu-ph2-955.
+- b-790fx-am3 (April 2009) has a CPU from its own month.
+- Icon: hook public/icons/bench/c-ph2-955.png, queued for Claude's art lane.
+- Museum names Sunrise SPARCstation 1, Silicon Pictures Indigo2 and Silicon
+  Pictures Indy stay as they are; Sequel Cube is approved.

@@ -16,7 +16,7 @@ const sticksFor = (b) => BENCH_STICKS.filter((s) => s.mem === b.mem && (!s.only 
 const cpusFor = (b) => BENCH_CPUS.filter((c) => cpuFitsBoard(c, b) === null);
 
 const NEW_BOARDS = ["b-815e", "b-pro133a", "b-nf3gb", "b-p45", "b-790fx-am3", "b-h55", "b-b460", "b-z490", "b-b560", "b-z590", "b-x870e", "b-a2000", "b-a4000", "b-nextcube"];
-const NEW_CPUS = ["c-10900k", "c-11900k"];
+const NEW_CPUS = ["c-10900k", "c-11900k", "c-ph2-955"];
 const NEW_STICKS = ["m-simm72-4", "m-ddr333", "m-ddr2-533", "m-ddr3-1066", "m-ddr3-1866", "m-ddr3-2400", "m-ddr4-2400", "m-ddr4-3000", "m-ddr5-5200", "m-ddr5-5600", "m-ddr5-6400"];
 
 test("every board's socket has a CPU that fits and its slots a stick, and every socket has a name", () => {
@@ -32,8 +32,9 @@ test("the new boards get a CPU and a stick within a year of their own month", ()
     const b = part(id);
     const cpu = Math.min(...cpusFor(b).map(when));
     const stick = Math.min(...sticksFor(b).map(when));
-    // The 790FX AM3 board (Apr 2009) waits for the X6 1100T (Apr 2010); its
-    // 2009 partner chip, the X4 955, is held for Andrew.
+    // The 790FX AM3 board (Apr 2009) gets the X4 955 in the same month
+    // (Andrew, Dec 8, 2026), so no new board waits for its CPU any more.
+    assert.ok(cpu - when(b) <= 0, `${id}: first CPU ${cpu - when(b)} months later`);
     assert.ok(cpu - when(b) <= 12, `${id}: first CPU ${(cpu - when(b)) / 12} years later`);
     assert.ok(stick - when(b) <= 0, `${id}: first stick ${(stick - when(b)) / 12} years later`);
   }
@@ -95,7 +96,7 @@ test("new parts open in their real year and month", () => {
   const months = {
     "m-simm72-4": [1992, 6], "m-ddr333": [2002, 6], "m-ddr2-533": [2004, 6], "m-ddr3-1066": [2007, 6], "m-ddr3-1866": [2011, 6], "m-ddr3-2400": [2013, 12],
     "m-ddr4-2400": [2016, 1], "m-ddr4-3000": [2016, 10], "m-ddr5-5200": [2022, 1], "m-ddr5-5600": [2022, 3], "m-ddr5-6400": [2022, 9], "m-ddr5a": [2021, 11],
-    "c-10900k": [2020, 5], "c-11900k": [2021, 3],
+    "c-10900k": [2020, 5], "c-11900k": [2021, 3], "c-ph2-955": [2009, 4],
     "b-815e": [2000, 6], "b-pro133a": [2000, 6], "b-nf3gb": [2004, 3], "b-p45": [2008, 6], "b-790fx-am3": [2009, 4], "b-h55": [2010, 1],
     "b-b460": [2020, 5], "b-z490": [2020, 5], "b-b560": [2021, 3], "b-z590": [2021, 3], "b-x870e": [2024, 9],
     "b-a2000": [1987, 3], "b-a4000": [1992, 10], "b-nextcube": [1990, 9],
@@ -186,9 +187,28 @@ test("How to Play and the ? boxes describe the new parts and the stick price", a
   const { itemInfo } = await import("../../src/lib/itemInfo.js");
   const text = (id) => HOWTO_GUIDES.find((g) => g.id === id).lines.join(" ");
   const bench = text("howto-bench");
+  for (const words of ["AM3 board", "X4 955"]) assert.ok(bench.includes(words), words);
   for (const words of ["Socket 370", "LGA1200", "B460", "Amiga 4000", "Sequel Cube", "at most a quarter more"]) assert.ok(bench.includes(words), words);
   assert.ok(text("howto-museum").includes("SPARCstation 1"));
   assert.ok(itemInfo("part", "bench:b-z490", {}).text.includes("Z490 chipset"));
   assert.ok(itemInfo("part", "bench:m-ddr4c", {}).text.includes("a little more than its year"));
   assert.ok(!itemInfo("part", "bench:m-ddr4a", {}).text.includes("a little more"), "the first DDR4 stick is the base");
+});
+
+test("the Alder X4 955 (Apr 2009) fits the 790FX AM3 board from its own month", () => {
+  const c = part("c-ph2-955");
+  assert.equal(c.name, "Alder X4 955");
+  assert.deepEqual(c.sockets, ["am3"]);
+  assert.equal(c.gen, "ph2-am3");
+  assert.equal(c.cores, 4);
+  assert.equal(c.watts, 125);
+  assert.ok(c.unlocked);
+  assert.ok(c.perf > part("c-ph2").perf && c.perf < part("c-1100t").perf, "between the X4 940 and the X6 1100T");
+  assert.equal(c.cost, part("c-ph2").cost, "the 2009 year price, like the X4 940");
+  assert.equal(cpuFitsBoard(c, part("b-790fx-am3")), null);
+  assert.equal(when(c), when(part("b-790fx-am3")), "same month as the board");
+  const fits = cpusFor(part("b-790fx-am3")).filter((x) => when(x) <= when(part("b-790fx-am3")));
+  assert.ok(fits.some((x) => x.id === "c-ph2-955"));
+  assert.equal(researchItem("cpu-ph2-955").prereq, "cpu-ph2");
+  assert.equal(researchItem("cpu-1100t").prereq, "cpu-ph2-955", "the Alder line now steps through the X4 955");
 });

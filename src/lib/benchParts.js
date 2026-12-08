@@ -314,6 +314,7 @@ export const BENCH_CPUS = [
   cpu("c-i7920", "Chipwright i7-920", 2008, "cpu-i7920", "lga1366", "nehalem", 15, 3072, { ddr3: 1066 }, false, 2, "2008: four cores, eight threads, memory controller on the chip."),
   cpu("c-ph2", "Alder X4 940", 2009, "cpu-ph2", "am2", "ph2", 14.5, 4096, { ddr2: 1066 }, true, 2, "2009: four cores at 3 GHz; an AM2+ chip only."),
   cpu("c-i7860", "Chipwright i7-860", 2009, "cpu-i7860", "lga1156", "lynnfield", 15.5, 4096, { ddr3: 1333 }, false, 2, "2009: PCI Express on the chip itself."),
+  cpu("c-ph2-955", "Alder X4 955", 2009, "cpu-ph2-955", "am3", "ph2-am3", 15, 4096, { ddr2: 1066, ddr3: 1333 }, true, 2, "2009: four cores at 3.2 GHz, unlocked; the first of its line on the AM3 socket, with DDR3."),
   cpu("c-1100t", "Alder X6 1100T", 2010, "cpu-1100t", ["am3", "am2"], "ph2-am3", 16, 4096, { ddr2: 1066, ddr3: 1333 }, true, 2, "2010: six cores; fits AM2+ and AM3 boards, with DDR2 or DDR3."),
   cpu("c-2600k", "Chipwright i7-2600K", 2011, "cpu-2600k", "lga1155", "snb", 17, 8192, { ddr3: 1333 }, true, 2, "2011: graphics on the chip, 3.4 GHz, unlocked."),
   cpu("c-fx8150", "Alder FX-8150", 2011, "cpu-fx8150", "am3", "bulldozer", 17, 8192, { ddr3: 1866 }, true, 2, "2011: eight cores in four pairs."),
@@ -437,7 +438,7 @@ const CPU_WATTS = {
   "c-am486": 5, "c-586": 15, "c-nx586": 12, "c-cx5x86": 6, "c-586pro": 35, "c-k5": 15, "c-6x86": 20, "c-586mmx": 17,
   "c-k6": 20, "c-6x86mx": 20, "c-c6": 12, "c-p2": 43, "c-300a": 20, "c-k62": 17, "c-mii": 20, "c-mp6": 20, "c-k7": 50,
   "c-p3": 28, "c-tbird": 54, "c-p4a": 75, "c-xp": 66, "c-p4": 82, "c-p4560": 115, "c-a64": 89, "c-x2": 110, "c-dual": 95, "c-e6600": 65,
-  "c-q6600": 105, "c-phenom": 95, "c-q9650": 95, "c-i7920": 130, "c-ph2": 125, "c-i7860": 95, "c-1100t": 125,
+  "c-q6600": 105, "c-phenom": 95, "c-q9650": 95, "c-i7920": 130, "c-ph2": 125, "c-i7860": 95, "c-ph2-955": 125, "c-1100t": 125,
   "c-2600k": 95, "c-fx8150": 125, "c-3770k": 77, "c-4770k": 84, "c-4790k": 88, "c-6700k": 91, "c-7700k": 91,
   "c-1800x": 95, "c-1950x": 180, "c-8700k": 95, "c-2700x": 105, "c-2990wx": 250, "c-9900k": 95, "c-3950x": 105,
   "c-5950x": 105, "c-12900k": 241, "c-7950x": 170, "c-13900k": 253, "c-14900k": 253, "c-9950x": 170, "c-285k": 250,
@@ -445,7 +446,7 @@ const CPU_WATTS = {
 };
 // Cores (the real count; 1 for every chip before 2005).
 const CORES = {
-  "c-x2": 2, "c-dual": 2, "c-e6600": 2, "c-q6600": 4, "c-phenom": 4, "c-q9650": 4, "c-i7920": 4, "c-ph2": 4, "c-i7860": 4,
+  "c-x2": 2, "c-dual": 2, "c-e6600": 2, "c-q6600": 4, "c-phenom": 4, "c-q9650": 4, "c-i7920": 4, "c-ph2": 4, "c-i7860": 4, "c-ph2-955": 4,
   "c-1100t": 6, "c-2600k": 4, "c-fx8150": 8, "c-3770k": 4, "c-4770k": 4, "c-4790k": 4, "c-6700k": 4, "c-7700k": 4,
   "c-1800x": 8, "c-1950x": 16, "c-8700k": 6, "c-2700x": 8, "c-2990wx": 32, "c-9900k": 8, "c-3950x": 16, "c-5950x": 16,
   "c-10900k": 10, "c-11900k": 8, "c-12900k": 16, "c-7950x": 16, "c-13900k": 24, "c-14900k": 24, "c-9950x": 16, "c-285k": 24,
@@ -1155,7 +1156,7 @@ export const AUDIT_PARTS = new Set([
 // lane, and shows the greyed ICON SOON tile (the placeholder picture) until
 // that file exists. The Museum-only workstations are in museum.js.
 export const ICON_QUEUE = new Set([
-  "b-815e", "b-pro133a", "b-nf3gb", "b-p45", "b-790fx-am3", "b-h55", "b-b460", "b-z490", "b-b560", "b-z590", "b-x870e", "b-a2000", "b-a4000", "b-nextcube", "c-10900k", "c-11900k", "m-simm72-4", "m-ddr333", "m-ddr2-533", "m-ddr3-1066", "m-ddr3-1866", "m-ddr3-2400", "m-ddr4-2400", "m-ddr4-3000", "m-ddr5-5200", "m-ddr5-5600", "m-ddr5-6400",
+  "b-815e", "b-pro133a", "b-nf3gb", "b-p45", "b-790fx-am3", "b-h55", "b-b460", "b-z490", "b-b560", "b-z590", "b-x870e", "b-a2000", "b-a4000", "b-nextcube", "c-10900k", "c-11900k", "c-ph2-955", "m-simm72-4", "m-ddr333", "m-ddr2-533", "m-ddr3-1066", "m-ddr3-1866", "m-ddr3-2400", "m-ddr4-2400", "m-ddr4-3000", "m-ddr5-5200", "m-ddr5-5600", "m-ddr5-6400",
 ]);
 for (const part of BENCH_PARTS) if (ICON_QUEUE.has(part.id)) part.iconSoon = true;
 

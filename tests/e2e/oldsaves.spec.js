@@ -1,6 +1,10 @@
 // Saves written by earlier builds (0.0.24, 0.0.25, 0.0.26, 0.0.30, 0.0.35) load in this one
 // with nothing lost. These are real saves those builds wrote, kept in
 // tests/fixtures/old-saves.json; add the current build's when it ships.
+// The v12-v16, v18 and v19 entries (keys with "-v1N-") are built from shipped
+// saves, conformed to the schema of the last commit that wrote that save
+// version (see tests/unit/oldSaveUpgrades.test.js), so every version's
+// research upgrades are loaded in the real game too.
 import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 import { coachStep, expectClean, open, saved } from "./helpers.js";

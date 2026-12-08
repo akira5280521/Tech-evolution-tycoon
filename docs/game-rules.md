@@ -352,7 +352,9 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
       48-64 colours. Part B done Dec 8 (1993-2000, 24 icons: Socket 4/5/7
       PGAs with nickel slugs or copper spreaders, the Pentium Pro, Slot 1
       and Slot A cartridges, the bare Celeron card, Socket A, PowerPC).
-      Part C (2001-2024) next; then boards.
+      Part C done Dec 8 (2001-2024, 36 icons: mPGA478, Socket A organic,
+      754/939, LGA775/1366/115x/1700/1851, AM2-AM5 including the AM5
+      octopus spreader and Threadripper's orange carrier). Boards next.
     - Memory and boards (owner, Dec 8): every part id gets its own real
       counterpart, checked one to one: for RAM, the exact module or kit
       for that speed and capacity (heatspreader fin profile, anodised

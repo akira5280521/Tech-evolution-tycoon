@@ -65,8 +65,8 @@ NXP (PowerPC 750 360-ball ceramic grid array, 25 mm), Tom's Hardware and
 Wikipedia (SECC black anodised front plate; SEPP bare card; SECC2 with the
 cooler on the card; Coppermine in SECC2 with an exposed die; early
 Socket A packages brown ceramic).
-- c-586 (1993): P5 60/66, 273-pin ceramic PGA with nickel heat slug, in the
-  cream zero-force Socket 4. Flag: slug finish (nickel vs gold) on P5.
+- c-586 (1993): P5 60/66, 273-pin ceramic PGA with a gold-toned heat slug
+  (owner, Dec 8), in the cream zero-force Socket 4.
 - c-p54c (1994): P54C 100, 296-pin staggered ceramic PGA, nickel slug.
 - c-586mmx (1997): P55C 166, ceramic 296-pin with nickel slug, black Socket 7
   on a green board, a finned heatsink half on.
@@ -78,10 +78,11 @@ Socket A packages brown ceramic).
 - c-am486 (1993): Am486DX2-66, ceramic 168-pin PGA, plain grey top. Flag:
   exact grey.
 - c-cx5x86 (1995): Cyrix 5x86-100, 168-pin PGA with copper heat spreader.
-- c-am5x86 (1995): Am5x86-133 under a fan heatsink. Flag: boxed cooler.
+- c-am5x86 (1995): Am5x86-133 under the boxed cooler: bare aluminium fins,
+  black fan shroud (owner, Dec 8). Flag: exact cooler model.
 - c-k5 (1996): K5 PR100, 296-pin ceramic with metal lid. Flag: lid colour.
 - c-6x86 (1996): 6x86, 296-pin ceramic with copper spreader, cream socket.
-- c-6x86mx (1997): 6x86MX, same family, its fan heatsink beside it.
+- c-6x86mx (1997): 6x86MX, same family, its aluminium fan heatsink beside it.
 - c-k6 (1997): K6-200, 321-pin ceramic with large nickel heat spreader.
 - c-k62 (1998): K6-2 300, the same package in a cream Super Socket 7.
 - c-c6 (1997): WinChip C6, plain ceramic, small lid. Flag: top finish.
@@ -91,7 +92,8 @@ Socket A packages brown ceramic).
   the cooler and the plain hologram sticker (no mark).
 - c-300a (1998): Celeron 300A SEPP, bare green card, CPU under a small
   spreader. Flag: the 300A also came in the PPGA socket package.
-- c-k7 (1999): Athlon Slot A card module, dark shell. Flag: shell colour.
+- c-k7 (1999): Athlon Slot A card module, matte charcoal shell (owner,
+  Dec 8).
 - c-p3 (1999): P-III 500 Katmai SECC2, the card side with the CPU package
   and two cache chips, cover behind.
 - c-p3-1000 (2000): P-III 1000 Coppermine SECC2 (the game's part is Slot 1),
@@ -100,6 +102,43 @@ Socket A packages brown ceramic).
   four pads, bridge dots.
 - c-ppc750 (1997): PowerPC 750, small ceramic ball grid array, bare die.
 
+Part C (2001-2024). Sources: Intel's package guide (FC-PGA2 and FC-LGA with
+the integrated heat spreader), WikiChip (Socket 754/939: lidded organic
+packages, 40 mm), Tom's Hardware (Athlon XP's organic package brown,
+Intel's green; LGA1700 rectangular; LGA1851 the same size with a changed
+spreader; Threadripper's orange carrier frame), Club386 / Wccftech (the AM5
+"octopus" spreader with its eight cut-outs for the capacitors on top).
+Each part is drawn as its real package, and its setting (socket, lever,
+board, boxed cooler, turned over to show lands or pins) is varied so the
+names read apart; all settings are real for the part.
+- c-p4a (2001) P4 2.0, mPGA478: small square cap, in a cream socket.
+- c-p4 (2003) P4 3.0C, mPGA478 turned over: the pin field.
+- c-xp (2001) Athlon XP 1800+: brown organic package, bare die, four pads,
+  gold bridges, in a cream Socket A.
+- c-a64 (2003) Athlon 64, lidded 754/939 package, square spreader.
+- c-x2 (2005) Athlon 64 X2, 939, in a black socket with lever, blue board.
+- c-p4560 (2004), c-q9650 (2008): LGA775 spreader with side ears (the
+  Q9650 on a board); c-dual (2005) turned over to the lands; c-e6600
+  (2006) in the steel loading frame; c-q6600 (2007) beside the round
+  boxed cooler.
+- c-phenom (2007), c-ph2 (2009, cream socket), c-1100t (2010, pins),
+  c-fx8150 (2011, black socket): AM2/AM3 rounded-corner spreaders.
+- c-i7920 (2008) LGA1366: the larger rectangular package.
+- c-i7860, c-2600k, c-3770k, c-4770k, c-4790k, c-6700k, c-7700k, c-8700k,
+  c-9900k: LGA1156/1155/1150/1151, square spreader with front and back tabs;
+  1151 on the thinner substrate; each in its own setting (frame, plain,
+  lands, board, boxed cooler).
+- c-1800x, c-2700x (with the lit-ring boxed cooler), c-3950x (pins),
+  c-5950x (socket): AM4.
+- c-1950x (2017) Threadripper in its orange carrier frame, the ridge on the
+  lid; c-2990wx (2018) turned over to its land field.
+- c-12900k, c-13900k (frame), c-14900k (lands): the rectangular LGA1700.
+- c-7950x, c-9950x (socket): the AM5 octopus spreader, capacitors showing.
+- c-285k (2024): LGA1851, same size, on a blue board.
+Flags: substrate colours per generation (drawn green), the AM2/AM3 socket
+colours, the 2700X cooler's look (lighting only, no mark), and which parts
+shipped with a boxed cooler.
+
 Usage: python3 scripts/art/icon_batch3b_cpus.py [public/icons]
 """
 import os
@@ -107,7 +146,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from icon_batch0 import R, Icon  # noqa: E402
-from icon_batch1 import box3, cap_colours, dip_package, ellipse, finish, floor_shadow  # noqa: E402
+from icon_batch1 import box3, cap_colours, cylinder, dip_package, ellipse, finish, floor_shadow  # noqa: E402
 import icon_batch2  # noqa: E402,F401
 import icon_batch3  # noqa: E402,F401
 import icon_batch3c  # noqa: E402,F401  (black, keycap ramps)
@@ -216,12 +255,12 @@ def pga(ic, x0, y0, w, d, h, body, base, pin="gold", rows=3, pitch=3):
     ic.put(x0 + 4, y0 - 3, body, base + 2)
 
 
-def heatsink(ic, x0, y0, w, d, h, fins=7):
-    """A black finned heatsink glued to a package top."""
-    box3(ic, x0, y0, w, 3, d, "plastic", 2)
+def heatsink(ic, x0, y0, w, d, h, fins=7, m="plastic"):
+    """A finned heatsink on a package top (black anodised, or bare aluminium)."""
+    box3(ic, x0, y0, w, 3, d, m, 2)
     for f in range(fins):
         fx = x0 + 2 + f * ((w - 4) // (fins - 1))
-        box3(ic, fx, y0 - 3, 2, h, d - 2, "plastic", 3 if f % 2 else 2)
+        box3(ic, fx, y0 - 3, 2, h, d - 2, m, 3 if f % 2 else 2)
 
 
 def board(ic, x0, y0, w, d, ramp="pcbg"):
@@ -564,7 +603,7 @@ def c586():
     ic = Icon(); floor_shadow(ic, 64, 104, 60, 8)
     zif(ic, 10, 88, 76, 48)
     pga(ic, 12, 86, 72, 46, 5, "ceram", 3, rows=4)
-    slug(ic, 12, 86, 46, 9, 38, 36, "steel", 4, off=6)
+    slug(ic, 12, 86, 46, 9, 38, 36, "gold", 3, off=6)
     return finish(ic)
 
 
@@ -640,8 +679,9 @@ def cam5x86():
     """Am5x86-133: the 486 package under a fan heatsink, as it shipped boxed."""
     ic = Icon(); floor_shadow(ic, 64, 104, 58, 8)
     pga(ic, 12, 94, 74, 44, 5, "ceram", 4, rows=3)
-    heatsink(ic, 18, 93 - 6, 62, 36, 8, fins=9)
-    fan(ic, 18 + 31 + 18, 93 - 28, 15)
+    heatsink(ic, 18, 93 - 6, 62, 36, 8, fins=9, m="alu")
+    box3(ic, 18 + 14, 93 - 16, 36, 3, 30, "plastic", 2)    # black fan shroud
+    fan(ic, 18 + 31 + 18, 93 - 30, 14)
     return finish(ic)
 
 
@@ -669,8 +709,9 @@ def c6x86mx():
     ic = Icon(); floor_shadow(ic, 64, 104, 60, 8)
     pga(ic, 6, 96, 56, 38, 5, "ceram", 3, rows=3, pitch=2)
     slug(ic, 6, 96, 38, 8, 30, 28, "copper", 2, off=6)
-    heatsink(ic, 64, 70, 40, 30, 8, fins=6)
-    fan(ic, 64 + 20 + 14, 70 - 24, 12)
+    heatsink(ic, 64, 70, 40, 30, 8, fins=6, m="alu")
+    box3(ic, 64 + 4, 70 - 10, 32, 3, 26, "plastic", 2)     # black fan shroud
+    fan(ic, 64 + 20 + 14, 70 - 26, 11)
     return finish(ic)
 
 
@@ -762,14 +803,20 @@ def c300a():
 def ck7():
     """Athlon Slot A: the dark card-module cartridge standing on its edge."""
     ic = Icon(); floor_shadow(ic, 64, 108, 60, 8)
-    cartridge(ic, 6, 46, 94, 50, 12, "case", 2)
-    for k in range(3):                                  # moulded ridges on the shell
+    cartridge(ic, 6, 46, 94, 50, 12, "black", 3)
+    for k in range(3):                                  # moulded ridges on the matte shell
         for xx in range(14, 90):
-            ic.put(xx, 58 + k * 10, "case", 4)
+            ic.put(xx, 58 + k * 10, "black", 5)
+            ic.put(xx, 59 + k * 10, "black", 0)
+            if (xx * 3 + k) % 9 == 0:
+                ic.put(xx, 57 + k * 10, "steel", 3)
     for k in range(2, 10, 2):                           # vent slots along the top
         for xx in range(20, 80, 6):
             ic.put(xx + k, 46 - k, "alu", 3)
             ic.put(xx + k + 1, 46 - k, "alu", 1)
+    for yy in range(92, 96):                            # the green card edge showing under the shell
+        for xx in range(8, 100):
+            ic.put(xx, yy, "pcbg", 3 if yy == 92 else 2)
     for yy in range(80, 90):                            # the metal thermal plate edge at the foot
         for xx in range(8, 98):
             if yy in (80, 89) or xx in (8, 97):
@@ -854,6 +901,297 @@ ICONS.update({
     "bench/c-p3": cp3, "bench/c-p3-1000": cp3_1000, "bench/c-tbird": ctbird,
     "bench/c-ppc750": cppc750,
 })
+
+
+# ================================================================ part C (2001-2024)
+def substrate(ic, x0, y0, w, d, ramp="pcbg", h=3, caps=True):
+    box3(ic, x0, y0, w, h, d, ramp, 2)
+    for k in range(2, d - 1, 4):                       # fine traces under the solder mask
+        for xx in range(x0 + k + 2, x0 + k + w - 2):
+            if (xx * 5 + k * 3) % 13 < 3:
+                ic.put(xx, y0 - 1 - k, ramp, 3)
+    if caps:                                           # small parts along the edges
+        for k in (3, d - 4):
+            for xx in range(x0 + k + 4, x0 + k + w - 4, 7):
+                ic.put(xx, y0 - 1 - k, "brownp", 4)
+                ic.put(xx + 1, y0 - 1 - k, "steel", 5)
+
+
+def ihs(ic, x0, y0, w, d, kind="square", inset=6, h=4, sub_h=3):
+    """The nickel-plated heat spreader on a modern package, by its real shape:
+    a raised plate with its own front and side walls."""
+    ix, iw, kd0, kd1 = x0 + inset, w - 2 * inset, inset, d - inset
+    if kind == "478":
+        ix, iw, kd0, kd1 = x0 + w // 4, w // 2, d // 4, d - d // 4
+    if kind == "rect":
+        kd0, kd1 = inset + 2, d - inset - 2
+    base_y = y0 - kd0                                  # front edge of the spreader on the substrate
+    # top plate
+    for k in range(0, kd1 - kd0):
+        for xx in range(ix + kd0 + k, ix + kd0 + k + iw):
+            u = (xx - ix - kd0 - k) / iw
+            v = k / (kd1 - kd0)
+            if kind == "amd" and (min(u, 1 - u) < 0.04 and min(v, 1 - v) < 0.06):
+                continue
+            if kind == "octo":
+                if (min(v, 1 - v) < 0.2) and (0.18 < u < 0.36 or 0.64 < u < 0.82):
+                    continue
+                if (min(u, 1 - u) < 0.14) and (0.22 < v < 0.42 or 0.58 < v < 0.78):
+                    continue
+            st = 4 if v < 0.85 else 5
+            if u < 0.03:
+                st = 5
+            if u > 0.97:
+                st = 2
+            ic.put(xx, base_y - h - k, "steel", st)
+    # front wall
+    for xx in range(ix + kd0, ix + kd0 + iw):
+        u = (xx - ix - kd0) / iw
+        if kind == "octo" and (0.18 < u < 0.36 or 0.64 < u < 0.82):
+            continue
+        for t in range(h):
+            ic.put(xx, base_y - t, "steel", 2 if t < h - 1 else 3)
+    # right wall
+    for k in range(0, kd1 - kd0):
+        v = k / (kd1 - kd0)
+        if kind == "octo" and (0.22 < v < 0.42 or 0.58 < v < 0.78):
+            continue
+        for t in range(h):
+            ic.put(ix + kd0 + iw + k, base_y - k - t, "steel", 1)
+    for t in range(8):                                 # shine band
+        ic.put(ix + kd0 + 8 + t, base_y - h - 3 - t, "steel", 6)
+        ic.put(ix + kd0 + 9 + t, base_y - h - 3 - t, "steel", 6)
+    if kind == "ears":                                 # LGA775: ears at the middle of each side
+        mid = (kd1 - kd0) // 2
+        for k in range(mid - 5, mid + 5):
+            for t in range(3):
+                ic.put(ix + kd0 + k - 3 + t, base_y - k - 1, "steel", 3)
+                ic.put(ix + kd0 + iw + k + t, base_y - k - 1, "steel", 2)
+    if kind == "tabs4":                                # LGA115x: tabs at the front and back
+        c = ix + kd0 + iw // 2
+        for xx in range(c - 6, c + 6):
+            for t in range(3):
+                ic.put(xx, base_y + 2 - t, "steel", 3)
+                ic.put(xx + (kd1 - kd0), base_y - (kd1 - kd0) - h - t, "steel", 4)
+    if kind == "octo":                                 # the capacitors in the cut-outs
+        for k in range(0, kd1 - kd0):
+            for xx in range(ix + kd0 + k, ix + kd0 + k + iw):
+                if (xx, base_y - h - k) not in ic.p and (xx + k) % 3 == 0:
+                    ic.put(xx, base_y - k, "gold", 4 if k % 2 else 3)
+                    ic.put(xx + 1, base_y - k, "brownp", 4)
+    if kind == "rect":                                 # the wider package's plain centre field
+        pass
+
+
+def lands(ic, x0, y0, w, d, inset=3, centre=True):
+    """The underside of a land-grid package: gold pads, caps in the middle."""
+    for k in range(inset, d - inset, 2):
+        for xx in range(x0 + k + inset, x0 + k + w - inset, 2):
+            u, v = (xx - x0 - k) / w, k / d
+            if centre and 0.32 < u < 0.68 and 0.3 < v < 0.7:
+                if (xx + k) % 4 == 0:
+                    ic.put(xx, y0 - 1 - k, "brownp", 4)
+                    ic.put(xx + 1, y0 - 1 - k, "steel", 5)
+                continue
+            ic.put(xx, y0 - 1 - k, "gold", 4 if (xx + k) % 3 else 3)
+            if (xx * 7 + k * 3) % 5 == 0:
+                ic.put(xx, y0 - 1 - k, "gold", 2)
+    for t in range(4):                                 # gold pin-1 triangle
+        for q in range(4 - t):
+            ic.put(x0 + inset + 2 + q + t, y0 - 2 - inset - t, "gold", 1)
+
+
+def pins_up(ic, x0, y0, w, d, inset=3, pitch=2):
+    """The underside of a pin-grid package: a field of gold pins standing up."""
+    for k in range(inset, d - inset, pitch):
+        for xx in range(x0 + k + inset, x0 + k + w - inset, pitch):
+            u, v = (xx - x0 - k) / w, k / d
+            if 0.36 < u < 0.64 and 0.36 < v < 0.64:
+                continue
+            ic.put(xx, y0 - 3 - k, "gold", 4)
+            ic.put(xx, y0 - 2 - k, "gold", 3)
+            ic.put(xx, y0 - 1 - k, "gold", 1)
+    for t in range(4):                                 # gold pin-1 triangle
+        for q in range(4 - t):
+            ic.put(x0 + inset + 1 + q + t, y0 - 2 - inset - t, "gold", 4)
+
+
+def amd_socket(ic, x0, y0, w, d, ramp="plastic"):
+    box3(ic, x0 - 4, y0 + 5, w + 8, 5, d + 6, ramp, 2 if ramp == "plastic" else 3)
+    for k in range(0, d + 4):                          # the lever down the right side
+        ic.put(x0 + w + 5 + k, y0 + 8 - k, "steel", 5)
+        ic.put(x0 + w + 6 + k, y0 + 8 - k, "steel", 2)
+
+
+def ilm(ic, x0, y0, w, d):
+    """Intel's loading mechanism: a steel frame round the package, lever to the right."""
+    box3(ic, x0 - 5, y0 + 4, w + 10, 4, d + 8, "plastic", 2)
+    for xx in range(x0 - 4, x0 + w + 4):
+        ic.put(xx, y0 + 2, "steel", 4)
+        ic.put(xx + d + 6, y0 - d - 4, "steel", 3)
+    for k in range(0, d + 6):
+        ic.put(x0 - 4 + k, y0 + 2 - k, "steel", 4)
+        ic.put(x0 + w + 4 + k, y0 + 2 - k, "steel", 2)
+        ic.put(x0 + w + 9 + k, y0 + 6 - k, "steel", 5)    # the lever
+
+
+def stock_cooler(ic, cx, cy, r):
+    """Intel's round boxed cooler: a drum of radial aluminium fins round a
+    copper core, a black fan on top."""
+    cylinder(ic, cx, cy - 2, cy + 12, r, r * 0.5, "alu", 3)
+    import math
+    for a in range(0, 180, 10):                      # fin edges on the visible front half
+        t = math.radians(a)
+        x = cx + math.cos(t) * r
+        for yy in range(int(cy - 2 + math.sin(t) * r * 0.5), int(cy + 12 + math.sin(t) * r * 0.5)):
+            ic.put(x, yy, "alu", 1 if a % 20 else 4)
+    ellipse(ic, cx, cy - 3, r, r * 0.5, "plastic", 2)
+    fan(ic, cx, cy - 4, r * 0.85)
+    ellipse(ic, cx, cy - 4, r * 0.22, r * 0.12, "copper", 3, shade=False)
+
+
+def ring_cooler(ic, cx, cy, r):
+    """A boxed AMD cooler: black shroud and fan, its lit ring (light only, no mark)."""
+    import math
+    cylinder(ic, cx, cy - 2, cy + 12, r, r * 0.5, "plastic", 2)
+    fan(ic, cx, cy - 4, r * 0.85)
+    for a in range(0, 360, 5):
+        t = math.radians(a)
+        hue = ("red", "magenta", "blue", "cyan", "lime", "amber")[(a // 60) % 6]
+        ic.put(cx + math.cos(t) * r, cy - 3 + math.sin(t) * r * 0.5, hue, 3)
+        ic.put(cx + math.cos(t) * (r - 1), cy - 3 + math.sin(t) * (r - 1) * 0.5, hue, 2)
+
+
+def modern(sub="pcbg", w=64, d=44, x0=None, y0=92, kind="square", view="top", setting=None,
+           sub_h=3, board_ramp=None, extra=None, shadow=(64, 104, 58, 8)):
+    ic = Icon(); floor_shadow(ic, *shadow)
+    x0 = x0 if x0 is not None else (128 - w - d) // 2 + 2
+    if board_ramp:
+        board(ic, 2, y0 + 12, 104, d + 14, board_ramp)
+    if setting == "amd_socket":
+        amd_socket(ic, x0, y0, w, d)
+    elif setting == "amd_socket_white":
+        amd_socket(ic, x0, y0, w, d, "white")
+    elif setting == "ilm":
+        ilm(ic, x0, y0, w, d)
+    elif setting == "zif478":
+        zif(ic, x0, y0, w, d)
+    if view in ("lands", "pins"):                    # chip turned over: its spreader shows beneath
+        box3(ic, x0 + 6, y0 + 4, w - 12, 4, d - 12, "steel", 3, top=False)
+        y0 -= 0
+    substrate(ic, x0, y0, w, d, sub, sub_h + 1, caps=(view == "top"))
+    if view == "top":
+        ihs(ic, x0, y0 - sub_h - 1, w, d, kind)
+    elif view == "lands":
+        lands(ic, x0, y0, w, d)
+    elif view == "pins":
+        pins_up(ic, x0, y0, w, d)
+    if extra:
+        extra(ic, x0, y0, w, d)
+    return finish(ic)
+
+
+def die_top(ic, x0, y0, w, d):
+    """A bare die and its four pads, with caps on the substrate (Athlon XP)."""
+    for p in range(2, w - 1, 2):                        # the pins under the front edge
+        for t in range(4):
+            ic.put(x0 + p, y0 + 4 + t, "gold", 4 if t == 0 else 2)
+    for k in range(d // 2 - 6, d // 2 + 6):
+        for xx in range(x0 + k + w // 2 - 9, x0 + k + w // 2 + 9):
+            ic.put(xx, y0 - 1 - k, "glassb", 2 if k > d // 2 - 6 else 3)
+    for (fx, fk) in ((0.12, 0.15), (0.78, 0.15), (0.12, 0.8), (0.78, 0.8)):
+        for t in range(3):
+            ic.put(x0 + int(w * fx) + int(d * fk) + t, y0 - 1 - int(d * fk), "plastic", 2)
+    for kk in range(d // 2 - 10, d // 2 + 10, 3):
+        ic.put(x0 + kk + w // 2 - 16, y0 - 1 - kk, "gold", 4)
+        ic.put(x0 + kk + w // 2 + 14, y0 - 1 - kk, "brownp", 4)
+        ic.put(x0 + kk + w // 2 + 15, y0 - 1 - kk, "steel", 5)
+    for t in range(10):                                 # the rows of gold bridges near a corner
+        for r in range(3):
+            ic.put(x0 + 8 + t * 2 + r * 2 + d - 8 - r * 2, y0 - 1 - (d - 8 - r * 2), "gold", 3 + (t % 2))
+
+
+def tr4_frame(ic, x0, y0, w, d):
+    """Threadripper's orange carrier frame round the package."""
+    for k in range(-4, d + 3):
+        for xx in (x0 - 4 + k, x0 - 3 + k, x0 + w + 2 + k, x0 + w + 3 + k):
+            ic.put(xx, y0 - 1 - k, "amber", 2)
+    for xx in range(x0 - 4, x0 + w + 4):
+        for t in (0, 1):
+            ic.put(xx - 4, y0 + 3 - t, "amber", 3)
+            ic.put(xx + d + 2, y0 - 1 - d - 2 - t, "amber", 2)
+    for t in range(4):                                  # the little arrow in its corner
+        ic.put(x0 - 2 + t, y0 + 1 - t, "amber", 4)
+
+
+def tr4_ridge(ic, x0, y0, w, d):
+    for xx in range(x0 + 20 + d // 2, x0 + w - 14 + d // 2):
+        ic.put(xx, y0 - 1 - d // 2 - 3, "steel", 6)
+        ic.put(xx, y0 - d // 2 - 3, "steel", 2)
+
+
+R.update({"amber": [(80, 30, 6), (160, 70, 14), (226, 120, 30), (250, 170, 70), (255, 214, 140)]})
+
+C = {
+    "c-p4a": dict(kind="478", setting="zif478", w=60, d=40),
+    "c-p4": dict(view="pins", w=60, d=40),
+    "c-xp": dict(sub="brownp", view="die", w=62, d=42, setting="amd_socket_white"),
+    "c-a64": dict(kind="amd", w=62, d=42),
+    "c-x2": dict(kind="amd", setting="amd_socket", w=62, d=42, board_ramp="pcbb"),
+    "c-p4560": dict(kind="ears", w=60, d=40),
+    "c-dual": dict(view="lands", w=60, d=40),
+    "c-e6600": dict(kind="ears", setting="ilm", w=60, d=40),
+    "c-q6600": dict(kind="ears", w=52, d=34, x0=8, y0=96, cooler="intel"),
+    "c-q9650": dict(kind="ears", w=60, d=40, board_ramp="pcbg"),
+    "c-phenom": dict(kind="amd", w=62, d=42, board_ramp="pcbg"),
+    "c-ph2": dict(kind="amd", setting="amd_socket_white", w=62, d=42),
+    "c-1100t": dict(view="pins", w=62, d=42),
+    "c-fx8150": dict(kind="amd", setting="amd_socket", w=62, d=42, board_ramp="pcbg"),
+    "c-i7920": dict(kind="rect", w=74, d=40, sub_h=3),
+    "c-i7860": dict(kind="tabs4", setting="ilm", w=58, d=40),
+    "c-2600k": dict(kind="tabs4", w=58, d=40),
+    "c-3770k": dict(view="lands", w=58, d=40),
+    "c-4770k": dict(kind="tabs4", w=58, d=40, board_ramp="pcbb"),
+    "c-4790k": dict(kind="tabs4", w=50, d=34, x0=8, y0=96, cooler="intel"),
+    "c-6700k": dict(kind="tabs4", w=58, d=40, sub_h=2),
+    "c-7700k": dict(view="lands", w=58, d=40, sub_h=2),
+    "c-8700k": dict(kind="tabs4", setting="ilm", w=58, d=40, sub_h=2),
+    "c-9900k": dict(kind="tabs4", w=58, d=40, sub_h=2, board_ramp="black"),
+    "c-1800x": dict(kind="amd", w=62, d=42),
+    "c-2700x": dict(kind="amd", w=52, d=34, x0=8, y0=96, cooler="ring"),
+    "c-3950x": dict(view="pins", w=62, d=42, sub="pcbg"),
+    "c-5950x": dict(kind="amd", setting="amd_socket", w=62, d=42, board_ramp="black"),
+    "c-1950x": dict(kind="rect", w=80, d=50, x0=8, y0=98, frame=True),
+    "c-2990wx": dict(view="lands", w=80, d=50, x0=8, y0=98),
+    "c-12900k": dict(kind="rect", w=70, d=38),
+    "c-13900k": dict(kind="rect", setting="ilm", w=70, d=38),
+    "c-14900k": dict(view="lands", w=70, d=38),
+    "c-7950x": dict(kind="octo", w=62, d=42),
+    "c-9950x": dict(kind="octo", setting="amd_socket", w=62, d=42, board_ramp="black"),
+    "c-285k": dict(kind="rect", w=72, d=40, board_ramp="pcbb"),
+}
+
+
+def make_c(name):
+    spec = dict(C[name])
+    cooler = spec.pop("cooler", None)
+    frame = spec.pop("frame", False)
+    view = spec.get("view", "top")
+    extra = None
+    if view == "die":
+        spec["view"] = "none"
+        extra = die_top
+    if cooler == "intel":
+        extra = (lambda ic, x0, y0, w, d: stock_cooler(ic, 92, 44, 26))
+    if cooler == "ring":
+        extra = (lambda ic, x0, y0, w, d: ring_cooler(ic, 92, 44, 26))
+    if frame:
+        extra = (lambda ic, x0, y0, w, d: (tr4_frame(ic, x0, y0, w, d), tr4_ridge(ic, x0, y0, w, d)))
+    return modern(extra=extra, **spec)
+
+
+for _n in C:
+    ICONS["bench/" + _n] = (lambda n=_n: make_c(n))
 
 
 def main(root, only=None):

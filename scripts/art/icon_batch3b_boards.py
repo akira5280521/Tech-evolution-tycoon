@@ -14,8 +14,10 @@ b-deskpro, b-deskpro386s, b-deskpro486, b-coco, b-zx81, b-ti994a.
 Mini-batch 4 (1981-1984, approved Dec 8): b-bbcb, b-pc9801, b-zxspectrum,
 b-800xl, b-lisa, b-portable, b-tandy1000, b-pcjr, b-cpc464 (gate array
 shield box per the owner's tweak).
-Mini-batch 5 (1985-1987): b-c128, b-turbopc, b-iigs, b-macplus, b-1040st,
-b-pc1512, b-neat, b-a500, b-mac2.
+Mini-batch 5 (1985-1987, approved Dec 8): b-c128, b-turbopc, b-iigs,
+b-macplus, b-1040st, b-pc1512, b-neat, b-a500, b-mac2.
+Mini-batch 6 (1987-1992, the last of Part A): b-ps2m50, b-a310, b-4dx2,
+b-420tx, b-vlb, b-a1200.
 
 Camera (owner, Dec 8, docs/game-rules.md "Camera and framing"): straight
 top-down for boards, straight front elevation for front-panel systems; no
@@ -59,6 +61,8 @@ R.update({
     "case_g": [(26, 28, 40), (54, 58, 74), (88, 92, 106), (128, 132, 142), (170, 172, 176), (210, 210, 206), (238, 236, 226)],
     "shield": [(30, 32, 44), (62, 66, 82), (104, 108, 120), (150, 152, 158), (196, 196, 194), (232, 230, 220), (252, 250, 240)],
     "ribbon": [(60, 60, 70), (110, 110, 118), (160, 160, 164), (206, 206, 204)],
+    # the brown VL-Bus extension connector (Wikipedia: "often colored a distinctive brown")
+    "vlbrown": [(30, 18, 10), (58, 36, 20), (92, 60, 34), (128, 88, 52), (168, 122, 78), (206, 160, 110)],
     # phenolic tan/brown board (owner, Dec 8: the TRS-80 Model III)
     "phenolic": [(34, 22, 12), (62, 42, 22), (98, 70, 36), (138, 104, 58), (176, 142, 88), (212, 184, 130), (238, 220, 176)],
 })
@@ -1603,6 +1607,189 @@ def mac2():
     return light(ic)
 
 
+# ------------------------------------------------ mini-batch 6 (1987-1992)
+def zif(ic, x0, y0, s, chip_in=True):
+    """A white ZIF socket with its lever, a ceramic 486 in it."""
+    cast(ic, x0, y0, x0 + s + 3, y0 + s, "mask70", 0, 2)
+    bevel(ic, x0, y0, x0 + s, y0 + s, "white", 3)
+    for y in range(y0 + 1, y0 + s - 1):                      # the lever down the right side
+        ic.put(x0 + s, y, "steel", 4)
+        ic.put(x0 + s + 1, y, "steel", 2)
+    if chip_in:
+        pga(ic, x0 + 2, y0 + 2, s - 4)
+
+
+def ps2m50():
+    """IBM PS/2 Model 50 (1987), type 1 system board, top-down. Sources:
+    Wikipedia (four Micro Channel slots; two SIMM slots of 512 KB on the 50);
+    ardent-tool.com (10 MHz 80286, an 80287 socket; ports for keyboard,
+    mouse, serial, parallel and VGA); th99 (board 355 x 304 mm); dosdays
+    (the 50Z later shrank the board and moved parts to risers). Landmarks:
+    four Micro Channel slots, the 286 and empty 287 socket, two SIMMs, the
+    VGA logic, the port row with two mini-DINs. FLAG: board colour; slot
+    and SIMM positions."""
+    ic = Icon()
+    board(ic, 18, 24, 110, 104)
+    din(ic, 22, 18)                                          # keyboard, mouse
+    din(ic, 34, 18)
+    for x, w in ((48, 18), (70, 18), (92, 14)):              # parallel, serial, VGA
+        dshell(ic, x, 18, w)
+    for s in range(4):                                       # Micro Channel slots
+        x = 22 + s * 9
+        slot_v(ic, x, 30, x + 4, 76)
+    plcc(ic, 64, 32, 14)                                     # 80286
+    socket(ic, 84, 34, 20, 6)                                # 80287 socket
+    for i in range(2):                                       # two SIMMs
+        simm(ic, 62, 52 + i * 9, 106, 58 + i * 9, 9)
+    plcc(ic, 64, 76, 12)                                     # VGA logic
+    chip(ic, 84, 76, 18, 6)                                  # ROMs
+    chip(ic, 84, 88, 18, 6)
+    return light(ic)
+
+
+def a310():
+    """Acorn Archimedes A310 (1987), top-down. Sources: Wikipedia (ARM2 with
+    the MEMC, VIDC and IOC chipset); chrisacorns (8 MHz ARM2, MEMC1, 1 MB;
+    the A310 board with the 1 MB of RAM at the top and the keyboard
+    connector top left; podules need a backplane); computinghistory (A305
+    and A310 shipped without a backplane); retro-kit (three 100 uF tantalum
+    decoupling capacitors). Landmarks: the four square chips (ARM2, MEMC,
+    VIDC, IOC), the RAM rows at the top, the keyboard connector top left,
+    the empty backplane socket, the ROMs, the tantalums. FLAG: board
+    colour; chip packages; port row."""
+    ic = Icon()
+    board(ic, 18, 22, 110, 106)
+    bevel(ic, 22, 26, 34, 31, "white", 2)                    # keyboard connector, top left
+    for r in range(2):                                       # 1 MB at the top
+        ram_bank(ic, 40, 26 + r * 8, 8, 6, 5, 8)
+    for i, (x, y) in enumerate(((24, 46), (44, 46), (64, 46), (84, 46))):   # ARM2, MEMC, VIDC, IOC
+        plcc(ic, x, y, 14 if i else 12)
+    for i in range(4):                                       # ROMs
+        chip(ic, 24 + i * 14, 70, 10, 5, legs=False)
+    idc(ic, 24, 86, 40, 6)                                   # backplane socket, empty
+    for i in range(3):                                       # three tantalum capacitors
+        bevel(ic, 74 + i * 8, 88, 79 + i * 8, 93, "vlbrown", 3)
+    return light(ic)
+
+
+def gw4dx2():
+    """Gateway 2000 4DX2-66V (1992), top-down. Sources: vogons (Gateway used
+    Micronics boards; the "V" meant VL-Bus; up to 256 KB cache; an Intel
+    OverDrive socket 2 on a Micronics VLB board); Wikipedia (a VLB slot is
+    an extra connector in line with an ISA slot, often brown); game spec
+    (eight 30-pin SIMMs). Landmarks: the white ZIF socket with the 486DX2,
+    eight 30-pin SIMMs, ISA slots with two brown VL-Bus extensions, the
+    cache SRAM row, the battery. FLAG: board colour; which Micronics board
+    and its exact layout."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    for s in range(6):
+        x = 22 + s * 7
+        slot_v(ic, x, 24, x + 4, 60)
+        if s < 2:
+            slot_v(ic, x, 62, x + 4, 84, "vlbrown")          # VL-Bus extensions
+    zif(ic, 70, 24, 20)                                      # OverDrive socket with the DX2
+    for i in range(8):                                       # eight 30-pin SIMMs
+        simm(ic, 66, 50 + i * 5, 106, 54 + i * 5, 8)
+    ram_bank(ic, 22, 90, 8, 6, 6, 8)                         # cache SRAM
+    cast(ic, 96, 92, 104, 100, "mask70", 0)
+    bevel(ic, 96, 92, 104, 100, "sprague", 3)                # battery
+    return light(ic)
+
+
+def b420tx():
+    """A 486 board on Intel's 420TX "Saturn" (1992), top-down. Sources:
+    os2museum.com (Intel's first PCI chipset: 82423TX and 82424TX as the
+    northbridge, 82378IB as the southbridge; a Socket 2 board with three PCI
+    slots); Microprocessor Report, Dec 1992 (CDC and SIO in 208-pin QFPs,
+    the DPU in a 160-pin QFP; optional cache; an OverDrive socket; six ISA
+    slots); vogons (a 420TX board with 5 ISA and 3 PCI slots). Landmarks:
+    three white PCI slots beside five ISA slots, the three square QFP
+    chips, the ZIF socket with its 486, eight SIMMs. FLAG: board colour;
+    this is a typical 420TX board, not one maker's."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    for s in range(5):                                       # ISA
+        x = 22 + s * 7
+        slot_v(ic, x, 24, x + 4, 72)
+    for s in range(3):                                       # PCI, white, offset
+        x = 58 + s * 7
+        slot_v(ic, x, 30, x + 4, 62, "white")
+    plcc(ic, 24, 80, 16)                                     # 82424TX CDC
+    plcc(ic, 46, 82, 13)                                     # 82423TX DPU
+    plcc(ic, 66, 80, 16)                                     # 82378IB SIO
+    zif(ic, 82, 24, 20)
+    for i in range(4):
+        simm(ic, 88, 50 + i * 6, 106, 55 + i * 6, 4)
+    for i in range(4):
+        simm(ic, 88, 74 + i * 6, 106, 79 + i * 6, 4)
+    return light(ic)
+
+
+def vlb486():
+    """A typical 486 VL-Bus board (1992), top-down. Sources: Wikipedia (most
+    VLB PCs have two or three VLB-capable ISA slots out of five or six; the
+    extension is in line and often brown); infania.net (eight 30-pin SIMM
+    sockets in banks of four; the level two cache chips; the keyboard
+    connector, BIOS ROM, power connector, RTC module); dosdays (a board
+    with six 16-bit ISA, three of them VLB, one 8-bit; two cache banks).
+    Landmarks: the white ZIF socket with its 486, three brown VLB
+    extensions, eight 30-pin SIMMs in two banks, two cache banks, the BIOS
+    ROM, the RTC module. FLAG: board colour; typical layout, not one
+    maker's."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    for s in range(7):
+        x = 22 + s * 6
+        slot_v(ic, x, 24, x + 4, 60 if s < 6 else 50)
+        if s < 3:
+            slot_v(ic, x, 62, x + 4, 82, "vlbrown")
+    zif(ic, 68, 24, 20)
+    for b in range(2):                                       # two banks of four SIMMs
+        for i in range(4):
+            simm(ic, 64, 50 + b * 22 + i * 5, 106, 54 + b * 22 + i * 5, 8)
+    for b in range(2):                                       # two cache banks in sockets
+        for i in range(4):
+            socket(ic, 22 + i * 10, 88 + b * 9, 8, 6)
+    bevel(ic, 64, 96, 74, 104, "black", 3)                   # RTC module
+    chip(ic, 80, 98, 20, 5)                                  # BIOS
+    return light(ic)
+
+
+def a1200():
+    """Amiga 1200 (1992), top-down. Sources: amiga.resource.cx (68EC020 at
+    14 MHz soldered to the board; Alice and Lisa; a 150-pin trapdoor slot, a
+    PCMCIA slot; a 44-pin IDE header and a 34-pin floppy header; DB23
+    floppy, two DB9, RCA ports); bigbookofamigahardware (Kickstart in two
+    40-pin ROMs; the Budgie bus controller); A1200 functional spec (Alice,
+    Lisa, Paula, Gayle, Budgie); jamesskingdom (the PCMCIA slot at the
+    left). Landmarks: the square Alice and Lisa, the 68EC020, the two
+    Kickstart ROMs, the 150-pin trapdoor edge, the PCMCIA slot on the left,
+    the IDE and floppy headers, the rear ports. FLAG: board colour; chip
+    RAM chip count."""
+    ic = Icon()
+    board(ic, 26, 26, 110, 104)
+    bevel(ic, 18, 40, 27, 84, "panel", 2)                    # PCMCIA slot, left
+    fill(ic, 20, 42, 25, 82, "panel", 0)
+    for y in range(43, 82, 2):
+        ic.put(22, y, "gold", 3)
+    for x, w in ((30, 16), (50, 14), (68, 8), (80, 8)):      # DB23, DB25, two DB9
+        dshell(ic, x, 20, w)
+    plcc(ic, 30, 34, 16)                                     # Alice
+    plcc(ic, 52, 34, 13)                                     # Lisa
+    plcc(ic, 72, 34, 10)                                     # 68EC020
+    chip(ic, 88, 34, 16, 6)                                  # Paula
+    chip(ic, 30, 58, 22, 6)                                  # Kickstart ROMs
+    chip(ic, 56, 58, 22, 6)
+    plcc(ic, 84, 50, 8)                                      # Budgie
+    plcc(ic, 96, 50, 8)                                      # Gayle
+    ram_bank(ic, 30, 70, 4, 10, 6, 13)                       # chip RAM
+    idc(ic, 84, 66, 22, 5)                                   # IDE 44-pin
+    idc(ic, 84, 76, 18, 5)                                   # floppy 34-pin
+    gold_edge(ic, 30, 88, 100, 96)                           # 150-pin trapdoor edge
+    return light(ic)
+
+
 ICONS = {
     "bench/b-altair": altair, "bench/b-altair680": altair680, "bench/b-imsai": imsai,
     "bench/b-orchard1": orchard1, "bench/b-orchard2": orchard2, "bench/b-orchard2p": orchard2p,
@@ -1619,6 +1806,8 @@ ICONS = {
     "bench/b-c128": c128, "bench/b-turbopc": turbopc, "bench/b-iigs": iigs,
     "bench/b-macplus": macplus, "bench/b-1040st": st1040, "bench/b-pc1512": pc1512,
     "bench/b-neat": neat286, "bench/b-a500": a500, "bench/b-mac2": mac2,
+    "bench/b-ps2m50": ps2m50, "bench/b-a310": a310, "bench/b-4dx2": gw4dx2,
+    "bench/b-420tx": b420tx, "bench/b-vlb": vlb486, "bench/b-a1200": a1200,
 }
 
 

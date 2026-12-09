@@ -293,6 +293,15 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
   - no letters, text or real logos (the target's own "ROC" letters are
     left out; the ">_" emblem stays).
   A copy of the target goes beside the new icons on every batch sheet.
+- **Factory-integral hardware** (owner, Dec 9, 2026): a part icon shows
+  the unit as it ships from the factory. Components that are factory-integral
+  to that specific model are part of the unit and are drawn with it, for
+  example an OEM liquid-cooling radiator and tubing loop on a graphics card
+  sold that way (the Zaffre 6900 XT Noxie), or a card's own fans and shroud.
+  Aftermarket coolers, loose cables, dongles, sockets and packaging stay
+  out, as does any add-on the owner has not asked for (the standalone-piece
+  rule). Reference images for the Noxie sit in the Drive art folder beside
+  "Grok - x570dh_museum_noROG_v1".
 - **Colours come from a real photo** (owner, Dec 8, 2026): before drawing
   or editing any icon, look up a real photo of that exact model first and
   take its colours from it: plastics and surface finishes, PCB shade,

@@ -3228,7 +3228,7 @@ def x58c():
         pcie_v(ic, x, 60, 104, "red" if i % 2 == 0 else "panel")
         x += 8
     pcie_v(ic, x, 92, 106, latch=False)
-    lga1366(ic, 56, 24)
+    lga_empty(ic, 56, 24, 30)
     heatsink(ic, 40, 22, 52, 52, 2)                          # VRM sink
     heatpipe(ic, [(46, 54), (46, 60), (66, 60), (72, 66)], "cu")
     heatsink(ic, 62, 66, 78, 78, 2)                          # X58 IOH
@@ -3259,7 +3259,7 @@ def p55():
         else:
             pcie_v(ic, x, 90, 104, latch=False)
         x += 8
-    lga1156(ic, 60, 28)
+    lga_empty(ic, 60, 28)
     heatsink(ic, 64, 22, 84, 27, 2)                          # VRM sink above
     nb_sink(ic, 72, 78, 13)                                  # the P55 hub
     for i in range(4):
@@ -3284,7 +3284,7 @@ def b790fx_am3():
         pcie_v(ic, x, 60, 100, "pblue" if i % 2 == 0 else "white")
         x += 8
     slot_v(ic, x, 68, x + 4, 102, "white")
-    k8sock(ic, 56, 28)                                       # AM3
+    am3sock(ic, 56, 28)                                      # AM3, empty
     heatsink(ic, 42, 24, 52, 54, 2)                          # VRM sink
     heatpipe(ic, [(48, 56), (48, 62), (74, 62), (86, 86)], "cu")
     heatsink(ic, 64, 64, 78, 76, 2)                          # 790FX
@@ -3296,39 +3296,60 @@ def b790fx_am3():
     return light(ic)
 
 # ------------------------------------ Part C (2010-2017), at their years
-def am3sock(ic, x0, y0, black=False):
-    """AM3 (white socket) or AM3+ (black, "AM3b"): the retention frame with
-    its clip tabs, the socket and the chip's rounded spreader."""
-    k8sock(ic, x0, y0)
-    if black:                                                  # AM3+ socket body is black
-        for y in range(y0 + 1, y0 + 22):
-            for x in range(x0 + 3, x0 + 24):
-                if not (x0 + 5 <= x < x0 + 22 and y0 + 3 <= y < y0 + 20):
-                    ic.put(x, y, "panel", 2 if x + y < x0 + y0 + 26 else 1)
+def lga_empty(ic, x0, y0, s=26):
+    """An empty LGA socket (1156/1155/1150/1151/1366): the steel load plate
+    closed over the black pick-and-place cover, no processor in it, the
+    lever down the right side (owner, Dec 9: boards drawn on their own)."""
+    cast(ic, x0, y0, x0 + s, y0 + s, "mask70", 0, 2)
+    bevel(ic, x0, y0, x0 + s - 2, y0 + s, "panel", 2)
+    bevel(ic, x0 + 1, y0 + 1, x0 + s - 3, y0 + s - 1, "steel", 4)
+    bevel(ic, x0 + 5, y0 + 5, x0 + s - 7, y0 + s - 5, "black", 3)      # the cover
+    fill(ic, x0 + 8, y0 + 8, x0 + s - 10, y0 + 10, "black", 4)
+    for y in range(y0 + 1, y0 + s - 1):
+        ic.put(x0 + s - 1, y, "steel", 5)
+        ic.put(x0 + s, y, "steel", 2)
 
 
-def am4sock(ic, x0, y0):
-    """AM4: the black socket with its lever between two black plastic cooler
-    brackets above and below, the Ryzen spreader."""
-    for yb in (y0 - 6, y0 + 26):
-        bevel(ic, x0 - 2, yb, x0 + 28, yb + 4, "black", 3)
+def am_empty(ic, x0, y0, m="white"):
+    """An empty PGA socket (AM3 white, AM3+ and AM4 black): the socket body
+    and its grid of pin holes, the lever down the right side."""
     cast(ic, x0, y0, x0 + 26, y0 + 24, "mask70", 0, 2)
-    bevel(ic, x0, y0, x0 + 24, y0 + 24, "panel", 2)
+    bevel(ic, x0, y0, x0 + 24, y0 + 24, m, 3)
+    for y in range(y0 + 3, y0 + 22, 2):
+        for x in range(x0 + 3, x0 + 22, 2):
+            if not (x0 + 9 < x < x0 + 15 and y0 + 9 < y < y0 + 15):
+                ic.put(x, y, m, 0)
     for y in range(y0 + 1, y0 + 23):
         ic.put(x0 + 25, y, "steel", 5)
         ic.put(x0 + 26, y, "steel", 2)
-    bevel(ic, x0 + 4, y0 + 4, x0 + 20, y0 + 20, "alu", 4)
+
+
+def am3sock(ic, x0, y0, black=False):
+    """AM3 (white socket) or AM3+ (black, "AM3b"), empty, with the black
+    cooler retention frame round it."""
+    bevel(ic, x0 - 2, y0 - 4, x0 + 30, y0 + 28, "panel", 3)
+    fill(ic, x0, y0 - 2, x0 + 28, y0 + 26, "mask70", 1)
+    am_empty(ic, x0 + 2, y0, "panel" if black else "white")
+
+
+def am4sock(ic, x0, y0):
+    """AM4, empty: the black socket and its pin holes between two black
+    plastic cooler brackets."""
+    for yb in (y0 - 6, y0 + 26):
+        bevel(ic, x0 - 2, yb, x0 + 28, yb + 4, "black", 3)
+    am_empty(ic, x0, y0, "panel")
 
 
 def tr4sock(ic, x0, y0):
-    """TR4: the big socket under its three-screw steel force frame, the
-    rectangular Threadripper lid showing through."""
+    """TR4, empty: the big socket under its three-screw steel force frame,
+    the orange-tabbed rail frame inside and the black cover where the
+    processor goes."""
     cast(ic, x0, y0, x0 + 34, y0 + 40, "mask70", 0, 2)
     bevel(ic, x0, y0, x0 + 34, y0 + 40, "steel", 3)
-    bevel(ic, x0 + 5, y0 + 5, x0 + 29, y0 + 35, "alu", 4)
-    bevel(ic, x0 + 9, y0 + 17, x0 + 25, y0 + 23, "alu", 5)        # lid ridge
+    bevel(ic, x0 + 5, y0 + 5, x0 + 29, y0 + 35, "black", 3)
+    fill(ic, x0 + 8, y0 + 8, x0 + 26, y0 + 10, "black", 4)
     for (cx, cy) in ((x0 + 2, y0 + 2), (x0 + 30, y0 + 2), (x0 + 16, y0 + 36)):
-        bevel(ic, cx, cy, cx + 3, cy + 3, "chipb", 4)              # Torx screws
+        bevel(ic, cx, cy, cx + 3, cy + 3, "chipb", 4)
 
 
 def m2(ic, x0, y0, length, shield=None):
@@ -3367,7 +3388,7 @@ def modern(ic, socket, slots, dimms, form="atx", board_m="mask70", dimm_m=("pane
         x += 8 if form != "itx" else 0
     sx, sy = (56, 26) if form != "itx" else (44, 24)
     if socket == "lga":
-        lga1156(ic, sx, sy)
+        lga_empty(ic, sx, sy)
     elif socket in ("am3", "am3b"):
         am3sock(ic, sx, sy + 2, socket == "am3b")
     elif socket == "am4":

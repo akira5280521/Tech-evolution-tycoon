@@ -1394,80 +1394,52 @@ def cdual():
 
 
 def cq6600():
-    """Core 2 Quad Q6600 (2007) beside its round boxed cooler, top-down.
-    Sources: the sourced notes in icon_batch3b_cpus.py (c-q6600 beside the
-    round boxed cooler); Intel boxed LGA775 cooler photos (a round radial
-    aluminium sink with a copper core under a black fan). Landmarks: the
-    small LGA775 chip at the top left, the big round cooler at the lower
-    right with its copper core and black fan."""
+    """Core 2 Quad Q6600 (2007), LGA775, standalone, top-down. Sources: the
+    reference sheet (two dual-core dies under one large spreader, gold
+    contact test pads on the substrate); Intel LGA775 photos (green
+    substrate, two key notches, the spreader with its side ears). Landmarks:
+    the green substrate, the eared spreader, the rows of gold test pads
+    along the top and bottom edges, pin 1 top left. No cooler (owner,
+    Dec 9: standalone pieces only)."""
     ic = Icon()
-    import math
-    lga_sub(ic, 18, 18, 44, 44)
-    bevel(ic, 24, 26, 56, 54, "alu", 3)                        # ears
-    bevel(ic, 28, 22, 52, 58, "alu", 4)
-    tri(ic, 20, 20, 4, up=False)
-    cx, cy, r = 78, 78, 30
-    for y in range(cy - r - 1, cy + r + 2):
-        for x in range(cx - r - 1, cx + r + 2):
-            d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
-            if d > r:
-                continue
-            a = math.atan2(y - cy, x - cx)
-            fin = int((a + math.pi) / (2 * math.pi) * 40) % 2
-            lit = x + y < cx + cy
-            ic.put(x, y, "alu", (4 if lit else 3) if fin else (1 if lit else 0))
-    for y in range(cy - 32, cy + 33):
-        for x in range(cx - 32, cx + 33):
-            if 30.5 < ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 < 32 and x + y > cx + cy:
-                ic.put(x, y, "mask70", 0)
-    fan_round(ic, cx, cy, 20)
-    for y in range(cy - 5, cy + 6):                            # copper core
-        for x in range(cx - 5, cx + 6):
-            if ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 < 5:
-                ic.put(x, y, "cu", 4 if x + y < cx + cy else 2)
-    return finish(ic, [((28, 22, 52, 58), lambda p: sum(p) > 380, 2, 8)], [(19, 19), (20, 19), (29, 23)], sheen_min=150)
+    x0, y0, s = 24, 24, 80
+    lga_sub(ic, x0, y0, s, s)
+    for x in range(x0 + 8, x0 + s - 8, 4):                     # test pads
+        fill(ic, x, y0 + 3, x + 2, y0 + 5, "gold", 3)
+        fill(ic, x, y0 + s - 5, x + 2, y0 + s - 3, "gold", 3)
+    bevel(ic, x0 + 6, y0 + 30, x0 + s - 6, y0 + 50, "alu", 3)  # ears
+    bevel(ic, x0 + 16, y0 + 10, x0 + s - 16, y0 + s - 10, "alu", 4)
+    tri(ic, x0 + 3, y0 + 7, 5, up=False)
+    return finish(ic, [((40, 34, 88, 94), lambda p: sum(p) > 380, 2, 12)], [(25, 30), (26, 30), (41, 35)])
 
 
 def cphenom():
-    """Phenom X4 9600 (2007), AM2+, in its black socket on a green board,
-    top-down. Sources: the sourced notes in icon_batch3b_cpus.py (AM2
-    rounded-corner spreader, on a board). Landmarks: the green board, the
-    black socket and its lever, the green substrate, the AMD spreader with
-    its cut corners and raised top."""
+    """Phenom X4 9600 (2007), AM2+, standalone, top-down. Sources: the
+    reference sheet (thick nickel lid, green substrate); AMD AM2+ photos
+    (the square lid with cut corners and a raised top, on a green organic
+    substrate). Landmarks: the green substrate edge all round, the stepped
+    thick lid, pin 1 top left. No socket or board."""
     ic = Icon()
-    cast(ic, 20, 20, 106, 106, "mask70", 0, 3)
-    bevel(ic, 20, 20, 106, 106, "pcbg", 3)
-    for i in range(10):                                        # caps round the socket
-        bevel(ic, 24 + i * 8, 96, 29 + i * 8, 101, "alu", 3)
-        ic.put(26 + i * 8, 98, "alu", 5)
-    zif_socket(ic, 26, 26, 64, 64, "panel")
-    lga_sub(ic, 30, 30, 56, 56, notches=False)
-    amd_lid(ic, 38, 38, 40)
-    tri(ic, 32, 32, 5, up=False)
-    return finish(ic, [((42, 42, 74, 74), lambda p: sum(p) > 380, 2, 9)], [(21, 21), (22, 21), (43, 43)], sheen_min=150)
+    lga_sub(ic, 24, 24, 80, 80, notches=False)
+    amd_lid(ic, 32, 32, 64)
+    bevel(ic, 44, 44, 84, 84, "alu", 5)                        # the raised step
+    tri(ic, 27, 27, 6, up=False)
+    return finish(ic, [((44, 44, 84, 84), lambda p: sum(p) > 380, 2, 10)], [(25, 25), (26, 25), (45, 45)])
 
 
 def cq9650():
-    """Core 2 Quad Q9650 (2008), LGA775 with its side ears, in its socket on
-    a board, top-down. Sources: the sourced notes in icon_batch3b_cpus.py
-    (LGA775 spreader with side ears, the Q9650 on a board). Landmarks: the
-    dark board, the black socket body with its steel lever, the green
-    substrate, the spreader with wide ears (as c-p4560, but seated)."""
+    """Core 2 Quad Q9650 (2008), LGA775, standalone, top-down. Sources: the
+    reference sheet (45 nm Yorkfield, stepped spreader, darker green
+    substrate, gold corner index). Landmarks: the darker green substrate,
+    the eared spreader with a stepped centre plate, pin 1 top left."""
     ic = Icon()
-    cast(ic, 20, 20, 106, 106, "mask70", 0, 3)
-    bevel(ic, 20, 20, 106, 106, "pcbblk", 3)
-    for i in range(5):                                         # power stage chokes
-        bevel(ic, 24, 26 + i * 14, 32, 34 + i * 14, "chipb", 4)
-    bevel(ic, 36, 26, 96, 96, "panel", 2)                      # socket body
-    for y in range(28, 95):
-        ic.put(98, y, "steel", 5)
-        ic.put(99, y, "steel", 2)
-    x0, y0, s = 40, 30, 52
-    lga_sub(ic, x0, y0, s, s)
-    bevel(ic, x0 + 4, y0 + 20, x0 + s - 4, y0 + 34, "alu", 3)
-    bevel(ic, x0 + 10, y0 + 8, x0 + s - 10, y0 + s - 8, "alu", 4)
-    tri(ic, x0 + 2, y0 + 2, 4, up=False)
-    return finish(ic, [((50, 38, 82, 74), lambda p: sum(p) > 380, 2, 10)], [(21, 21), (22, 21), (51, 39)], sheen_min=150)
+    x0, y0, s = 24, 24, 80
+    lga_sub(ic, x0, y0, s, s, m="teal")
+    bevel(ic, x0 + 6, y0 + 30, x0 + s - 6, y0 + 50, "alu", 3)
+    bevel(ic, x0 + 14, y0 + 10, x0 + s - 14, y0 + s - 10, "alu", 3)
+    bevel(ic, x0 + 22, y0 + 18, x0 + s - 22, y0 + s - 18, "alu", 5)   # the step
+    tri(ic, x0 + 3, y0 + 7, 6, up=False)
+    return finish(ic, [((46, 42, 82, 86), lambda p: sum(p) > 400, 2, 10)], [(25, 30), (26, 30), (47, 43)])
 
 
 def ci7920():
@@ -1495,91 +1467,82 @@ def ci7920():
 
 
 def cph2():
-    """Phenom II X4 940 (2009), AM2+, in a cream socket, top-down. Sources:
-    the sourced notes in icon_batch3b_cpus.py (c-ph2 in a cream socket, AM2
-    rounded-corner spreader). Landmarks: the cream socket and its steel
-    lever, the green substrate, the AMD spreader with cut corners, no board
-    (the 9600 sits on one)."""
+    """Phenom II X4 940 (2009), AM2+, standalone, top-down. Sources: the
+    reference sheet (full nickel lid, gold corner pip); AMD Phenom II photos
+    (a plain flat lid nearly to the substrate edge). Landmarks: a thin
+    green border round the big flat lid, the gold pip top left, no step
+    (the 9600's lid is stepped)."""
     ic = Icon()
-    zif_socket(ic, 20, 20, 82, 86)
-    lga_sub(ic, 28, 28, 66, 66, notches=False)
-    amd_lid(ic, 36, 36, 50)
-    tri(ic, 30, 30, 6, up=False)
-    return finish(ic, [((40, 40, 82, 82), lambda p: sum(p) > 380, 2, 10)], [(21, 21), (22, 21), (41, 41)])
+    lga_sub(ic, 24, 24, 80, 80, notches=False)
+    amd_lid(ic, 28, 28, 72)
+    tri(ic, 31, 31, 7, up=False)
+    return finish(ic, [((32, 32, 96, 96), lambda p: sum(p) > 380, 2, 12)], [(25, 25), (26, 25), (33, 33)])
 
 
 def ci7860():
-    """Core i7-860 (2009), LGA1156, in its steel loading frame, top-down.
-    Sources: the sourced notes in icon_batch3b_cpus.py (LGA1156, square
-    spreader with front and back tabs, in the frame). Landmarks: the steel
-    load plate with its open window and hinge, the square spreader with a
-    tab top and bottom showing through, the lever down the right with its
-    hook."""
+    """Core i7-860 (2009), LGA1156, standalone, top-down. Sources: the
+    reference sheet (compact symmetrical spreader, twin side-latch notches,
+    deep green substrate). Landmarks: the deep green substrate with a notch
+    in each side, the square spreader with its front and back tabs, pin 1
+    top left. No loading frame."""
     ic = Icon()
-    cast(ic, 22, 20, 100, 105, "mask70", 0, 3)
-    bevel(ic, 22, 20, 98, 104, "steel", 3)                     # load plate
-    fill(ic, 30, 32, 90, 94, "subgrn", 2)                      # its window
-    bevel(ic, 34, 36, 86, 90, "subgrn", 3)
-    bevel(ic, 46, 30, 74, 36, "alu", 3)                        # tabs
-    bevel(ic, 46, 90, 74, 96, "alu", 3)
-    bevel(ic, 40, 40, 80, 86, "alu", 4)                        # spreader
-    bevel(ic, 50, 20, 70, 26, "steel", 5)                      # the plate's tongue
-    tri(ic, 35, 37, 4, up=False)                               # pin 1, top left
-    for y in range(22, 102):                                   # lever
-        ic.put(102, y, "steel", 5)
-        ic.put(103, y, "steel", 2)
-    bevel(ic, 99, 98, 106, 104, "steel", 4)
-    for (cx, cy) in ((25, 23), (93, 23), (25, 99), (93, 99)):
-        bevel(ic, cx, cy, cx + 3, cy + 3, "steel", 1)
-    return finish(ic, [((40, 40, 80, 86), lambda p: sum(p) > 380, 2, 10)], [(23, 21), (24, 21), (41, 41)])
+    x0, y0, s = 24, 24, 80
+    lga_sub(ic, x0, y0, s, s, m="subgrn")
+    bevel(ic, x0 + 30, y0 + 6, x0 + 50, y0 + 12, "alu", 3)
+    bevel(ic, x0 + 30, y0 + s - 12, x0 + 50, y0 + s - 6, "alu", 3)
+    bevel(ic, x0 + 14, y0 + 12, x0 + s - 14, y0 + s - 12, "alu", 4)
+    tri(ic, x0 + 3, y0 + 7, 5, up=False)
+    return finish(ic, [((38, 36, 90, 92), lambda p: sum(p) > 380, 2, 10)], [(25, 30), (26, 30), (39, 37)])
 
 
 def cph2955():
-    """Phenom II X4 955 (2009), AM3, in its clear retail clamshell,
-    top-down. Sources: AMD boxed and tray Phenom II photos (the chip shipped
-    in a clear plastic clamshell; AM3 package: green substrate, the
-    rounded-corner spreader). Landmarks: the pale clear clamshell with its
-    raised rim and hinge, the chip lying in its well. FLAG: setting (the
-    old notes give the 955 none)."""
+    """Phenom II X4 955 (2009), AM3, standalone, turned over to its pins,
+    top-down. Sources: the reference sheet (Socket AM3 PGA, high-density pin
+    matrix, gold corner pip); AMD Phenom II underside photos (a green
+    substrate full of gold pins in a square ring, a bare centre with its
+    capacitor block, the pinless corner key). Landmarks: the ring of gold
+    pins, the bare centre with the brown capacitor block, the clipped
+    corner key, pin 1 top left. Kept apart from the 1100T (now lid up) and
+    the P4 3.0C (pins round a big empty hole)."""
     ic = Icon()
-    cast(ic, 20, 20, 106, 106, "mask70", 0, 3)
-    bevel(ic, 20, 20, 106, 106, "glassb", 2)                   # clamshell
-    bevel(ic, 23, 23, 103, 103, "glassb", 1)
-    for x in range(22, 105, 2):                                # hinge
-        ic.put(x, 21, "glassb", 5)
-    for y in range(24, 103):
-        ic.put(24, y, "glassb", 4)
-        ic.put(102, y, "glassb", 3)
-    lga_sub(ic, 32, 32, 62, 62, notches=False)
-    amd_lid(ic, 40, 40, 46)
-    tri(ic, 34, 34, 5, up=False)
-    return finish(ic, [((42, 42, 84, 84), lambda p: sum(p) > 380, 2, 10)], [(21, 21), (22, 21), (25, 26), (41, 41)])
+    x0, y0, s = 22, 22, 84
+    lga_sub(ic, x0, y0, s, s, m="teal", notches=False)
+    c0, c1 = x0 + 28, x0 + s - 28
+    for y in range(y0 + 4, y0 + s - 3, 3):
+        for x in range(x0 + 4, x0 + s - 3, 3):
+            if c0 - 2 < x < c1 + 2 and c0 - 2 < y - y0 + x0 < c1 + 2:
+                continue
+            if x - x0 + y - y0 < 12:                           # the pinless corner key
+                continue
+            ic.put(x, y, "gold", 5)
+            ic.put(x + 1, y, "gold", 4)
+            ic.put(x, y + 1, "gold", 3)
+            ic.put(x + 1, y + 1, "gold", 1)
+    for i in range(5):
+        for j in range(4):
+            bevel(ic, c0 + 2 + i * 5, c0 + 4 + j * 6, c0 + 5 + i * 5, c0 + 7 + j * 6, "vlbrown", 3)
+    tri(ic, x0 + 2, y0 + 2, 6, up=False)
+    return finish(ic, [], [(23, 27), (24, 27), (27, 23)])
 
 
 def c1100t():
-    """Phenom II X6 1100T (2010), AM3, turned over to its pins, top-down.
-    Sources: the sourced notes in icon_batch3b_cpus.py (c-1100t: pins).
-    Landmarks: the green substrate with cut corners, the dense field of
-    gold pins edge to edge with the pinless cross through the middle and a
-    small bare square at the centre (the P4's field leaves a big hole),
-    the gold triangle."""
+    """Phenom II X6 1100T (2010), AM3, standalone, lid up, top-down. Sources:
+    the reference sheet (flat nickel-plated heat cap, gold corner triangle);
+    AMD Thuban photos (the AM3 lid on a darker substrate). Landmarks: the
+    dark substrate, the flat lid with its cut corners and a fine engraved
+    border, pin 1 top left."""
     ic = Icon()
-    x0, y0, s = 22, 22, 84
-    lga_sub(ic, x0, y0, s, s, notches=False)
-    for y in range(y0 + 4, y0 + s - 3, 3):
-        for x in range(x0 + 4, x0 + s - 3, 3):
-            if abs(x - (x0 + s // 2)) < 3 or abs(y - (y0 + s // 2)) < 3:
-                continue
-            if abs(x - (x0 + s // 2)) < 9 and abs(y - (y0 + s // 2)) < 9:
-                continue
-            ic.put(x, y, "gold", 5 if (x + y) % 2 else 4)
-            ic.put(x + 1, y + 1, "gold", 1)
-    for cx, cy in ((0, 0), (s - 1, 0), (0, s - 1), (s - 1, s - 1)):
-        for d in range(3):
-            ic.put(x0 + cx + (d if cx == 0 else -d), y0 + cy, "mask70", 0)
-            ic.put(x0 + cx, y0 + cy + (d if cy == 0 else -d), "mask70", 0)
-    tri(ic, x0 + 2, y0 + s - 3, 7)
-    return finish(ic, [], [(23, 27), (24, 27), (27, 23)])
+    lga_sub(ic, 24, 24, 80, 80, m="teal", notches=False)
+    amd_lid(ic, 30, 30, 68)
+    for x in range(40, 88):
+        ic.put(x, 40, "alu", 2)
+        ic.put(x, 87, "alu", 2)
+    for y in range(40, 88):
+        ic.put(40, y, "alu", 2)
+        ic.put(87, y, "alu", 2)
+    tri(ic, 27, 27, 6, up=False)
+    return finish(ic, [((40, 40, 88, 88), lambda p: sum(p) > 380, 2, 12)], [(25, 25), (26, 25), (41, 41)])
+
 
 # ------------------------------------- 5-category batch C (2011-2017 CPUs)
 def tabs_lid(ic, x0, y0, s, sub="subgrn", tab=True):
@@ -1598,33 +1561,31 @@ def tabs_lid(ic, x0, y0, s, sub="subgrn", tab=True):
 
 
 def c2600k():
-    """Core i7-2600K (2011), LGA1155, top-down. Sources: the sourced notes in
-    icon_batch3b_cpus.py (LGA1155, square spreader with front and back tabs,
-    plain). Landmarks: the green substrate with its two notches on the top
-    edge, the square spreader with a tab front and back, the gold pin-1
-    triangle top left. Plain, no setting."""
+    """Core i7-2600K (2011), LGA1155, standalone, top-down. Sources: the
+    reference sheet and Wikimedia Commons top view (polished spreader with
+    flared base wings, two key slots near the top corners). Landmarks: the
+    green substrate with its two top notches, the spreader with wide flared
+    wings left and right, pin 1 top left."""
     ic = Icon()
-    tabs_lid(ic, 24, 24, 80)
-    return finish(ic, [((38, 38, 90, 90), lambda p: sum(p) > 380, 2, 12)], [(25, 30), (26, 30), (38, 38)])
+    x0, y0, s = 24, 24, 80
+    tabs_lid(ic, x0, y0, s, tab=False)
+    bevel(ic, x0 + 6, y0 + 34, x0 + s - 6, y0 + 46, "alu", 3)  # flared wings
+    bevel(ic, x0 + 14, y0 + 14, x0 + s - 14, y0 + s - 14, "alu", 4)
+    tri(ic, x0 + 3, y0 + 3, 5, up=False)
+    return finish(ic, [((38, 38, 90, 90), lambda p: sum(p) > 380, 2, 12)], [(25, 30), (26, 30), (39, 39)])
 
 
 def cfx8150():
-    """FX-8150 (2011), AM3+, in its black socket on a black board, top-down.
-    Sources: the sourced notes in icon_batch3b_cpus.py (AM2/AM3 rounded-
-    corner spreader, black socket); 990FX board photos (black boards with
-    red trim were common for FX). Landmarks: the black board with its red
-    trim, the black socket and lever, the AMD lid with cut corners. FLAG:
-    board colour (the Phenom 9600 sits on green)."""
+    """FX-8150 (2011), AM3+, standalone, top-down. Sources: the reference
+    sheet (broad lid, dark green substrate). Landmarks: the dark green
+    substrate, the broad lid with cut corners and a dark centre stamp
+    block, pin 1 top left."""
     ic = Icon()
-    cast(ic, 20, 20, 106, 106, "mask70", 0, 3)
-    bevel(ic, 20, 20, 106, 106, "pcbblk", 3)
-    for i in range(10):
-        bevel(ic, 24 + i * 8, 96, 29 + i * 8, 101, "red", 2)
-    zif_socket(ic, 26, 26, 64, 64, "panel")
-    lga_sub(ic, 30, 30, 56, 56, notches=False)
-    amd_lid(ic, 38, 38, 40)
-    tri(ic, 32, 32, 5, up=False)
-    return finish(ic, [((42, 42, 74, 74), lambda p: sum(p) > 380, 2, 9)], [(21, 21), (22, 21), (43, 43)], sheen_min=150)
+    lga_sub(ic, 24, 24, 80, 80, m="subgrn", notches=False)
+    amd_lid(ic, 30, 30, 68)
+    bevel(ic, 46, 50, 82, 78, "alu", 2)                        # the stamp block, blank
+    tri(ic, 27, 27, 6, up=False)
+    return finish(ic, [((34, 34, 94, 94), lambda p: sum(p) > 420, 2, 12)], [(25, 25), (26, 25), (35, 35)])
 
 
 def land_side(ic, x0, y0, s, sub, island):
@@ -1644,121 +1605,100 @@ def land_side(ic, x0, y0, s, sub, island):
 
 
 def c3770k():
-    """Core i7-3770K (2012), LGA1155 turned over to its lands, top-down.
-    Sources: the sourced notes in icon_batch3b_cpus.py (c-3770k: lands).
-    Landmarks: the green substrate with its two top notches, the fine gold
-    land grid, the wide bare centre with a few capacitors in two short rows
-    (the c-dual's lands are coarser, round a brown block)."""
+    """Core i7-3770K (2012), LGA1155, standalone, top-down. Sources: the
+    reference sheet (thin substrate, nickel spreader, a small marker dot).
+    Landmarks: the green substrate with its two top notches, the plain
+    square spreader with front and back tabs, a dark marker dot near its
+    corner, pin 1 top left."""
     ic = Icon()
-    c0, c1 = land_side(ic, 24, 24, 80, "subgrn", 16)
-    for i in range(5):
-        for j in (0, 1):
-            bevel(ic, c0 + 4 + i * 6, 58 + j * 8, c0 + 7 + i * 6, 61 + j * 8, "vlbrown", 3)
-    return finish(ic, [((24, 24, 104, 104), lambda p: p[0] > 150 and p[2] < 140, 1, 10)], [(25, 30), (26, 30)])
+    tabs_lid(ic, 24, 24, 80)
+    bevel(ic, 80, 80, 84, 84, "alu", 1)                        # marker dot
+    return finish(ic, [((38, 38, 90, 90), lambda p: sum(p) > 380, 2, 12)], [(25, 30), (26, 30), (39, 39)])
 
 
 def c4770k():
-    """Core i7-4770K (2013), LGA1150, on a blue board, top-down. Sources: the
-    sourced notes in icon_batch3b_cpus.py (c-4770k: tabs, on a blue board).
-    Landmarks: the blue board, the black socket frame, the green substrate
-    and the tabbed spreader with pin 1 top left."""
+    """Core i7-4770K (2013), LGA1150, standalone, top-down. Sources: the
+    reference sheet (FIVR surface capacitors, keyed side notches).
+    Landmarks: the green substrate with a notch in each side, the rows of
+    small capacitors down both sides of the spreader, the tabbed spreader,
+    pin 1 top left."""
     ic = Icon()
-    cast(ic, 20, 20, 106, 106, "mask70", 0, 3)
-    bevel(ic, 20, 20, 106, 106, "pcbb", 3)
-    for i in range(5):
-        bevel(ic, 24, 28 + i * 14, 32, 36 + i * 14, "chipb", 4)
-    bevel(ic, 36, 28, 100, 98, "panel", 2)
-    tabs_lid(ic, 40, 32, 56)
-    return finish(ic, [((50, 42, 86, 78), lambda p: sum(p) > 380, 2, 10)], [(21, 21), (22, 21), (50, 42)], sheen_min=150)
+    x0, y0, s = 24, 24, 80
+    lga_sub(ic, x0, y0, s, s)
+    for side in (x0 + 6, x0 + s - 11):
+        for j in range(10):
+            bevel(ic, side, y0 + 10 + j * 6, side + 5, y0 + 13 + j * 6, "vlbrown", 3)
+    bevel(ic, x0 + 30, y0 + 8, x0 + 50, y0 + 14, "alu", 3)
+    bevel(ic, x0 + 30, y0 + s - 14, x0 + 50, y0 + s - 8, "alu", 3)
+    bevel(ic, x0 + 16, y0 + 14, x0 + s - 16, y0 + s - 14, "alu", 4)
+    tri(ic, x0 + 3, y0 + 3, 5, up=False)
+    return finish(ic, [((40, 38, 88, 90), lambda p: sum(p) > 380, 2, 12)], [(25, 30), (26, 30), (41, 39)])
 
 
 def c4790k():
-    """Core i7-4790K (2014) beside its boxed cooler, top-down. Sources: the
-    sourced notes in icon_batch3b_cpus.py (c-4790k with the Intel boxed
-    cooler); Intel's 2013-2015 box coolers (black plastic shroud ring and fan
-    over round aluminium fins, a copper slug in the base). Landmarks: the
-    chip at the bottom left, the cooler at the top right with its black
-    shroud ring (the Q6600's is bare fins). FLAG: the 4790K shipped without
-    a cooler; the box cooler is the old notes' setting."""
+    """Core i7-4790K (2014), LGA1150 turned over, standalone, top-down.
+    Sources: the reference sheet (the updated underside capacitor array of
+    Devil's Canyon). Landmarks: the fine gold land grid, the wide centre
+    with its long double row of capacitors across it, the side notches.
+    No cooler (owner, Dec 9: standalone pieces only)."""
     ic = Icon()
-    import math
-    tabs_lid(ic, 18, 62, 44)
-    cx, cy, r = 78, 48, 30
-    for y in range(cy - r - 1, cy + r + 2):
-        for x in range(cx - r - 1, cx + r + 2):
-            d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
-            if d > r:
-                continue
-            if d > r - 5:
-                ic.put(x, y, "black", 3 if x + y < cx + cy else 1)
-                continue
-            a = math.atan2(y - cy, x - cx)
-            fin = int((a + math.pi) / (2 * math.pi) * 40) % 2
-            ic.put(x, y, "alu", 3 if fin else 1)
-    fan_round(ic, cx, cy, 19)
-    for y in range(cy - 4, cy + 5):
-        for x in range(cx - 4, cx + 5):
-            if ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 < 4:
-                ic.put(x, y, "cu", 4 if x + y < cx + cy else 2)
-    return finish(ic, [((25, 69, 55, 99), lambda p: sum(p) > 380, 2, 8)], [(19, 63), (20, 63), (25, 69)], sheen_min=150)
-
-
-def c6700k():
-    """Core i7-6700K (2015), LGA1151, with a fresh dab of thermal paste,
-    top-down. Sources: the sourced notes in icon_batch3b_cpus.py (LGA1151 on
-    the thinner substrate, its own setting). Landmarks: the green substrate
-    (thinner, a darker green), the tabbed spreader, the grey paste spread in
-    a rough cross on it. FLAG: setting."""
-    ic = Icon()
-    tabs_lid(ic, 24, 24, 80, sub="teal")
-    for y in range(44, 86):
-        for x in range(44, 86):
-            dx, dy = abs(x - 64), abs(y - 64)
-            if (dx < 5 and dy < 18) or (dy < 5 and dx < 18) or (dx * dx + dy * dy) < 70:
-                ic.put(x, y, "case_g", 4 if (x + y) % 3 else 3)
-    return finish(ic, [((38, 38, 90, 90), lambda p: sum(p) > 420, 2, 12)], [(25, 30), (26, 30), (58, 50)])
-
-
-def c7700k():
-    """Core i7-7700K (2017), LGA1151 turned over to its lands, top-down.
-    Sources: the sourced notes in icon_batch3b_cpus.py (c-7700k: lands, the
-    thinner substrate). Landmarks: the darker thin substrate, the fine land
-    grid, the small centre packed solid with brown capacitors (the 3770K's
-    centre is wide and nearly bare)."""
-    ic = Icon()
-    c0, c1 = land_side(ic, 24, 24, 80, "teal", 11)
-    for i in range(5):
-        for j in range(5):
-            bevel(ic, c0 + 1 + i * 4, c0 + 1 + j * 4, c0 + 4 + i * 4, c0 + 4 + j * 4, "vlbrown", 3)
+    c0, c1 = land_side(ic, 24, 24, 80, "subgrn", 18)
+    for i in range(8):
+        for j in range(2):
+            bevel(ic, c0 + 2 + i * 4, 60 + j * 6, c0 + 5 + i * 4, 64 + j * 6, "vlbrown", 3)
     return finish(ic, [((24, 24, 104, 104), lambda p: p[0] > 150 and p[2] < 140, 1, 10)], [(25, 30), (26, 30)])
 
 
-def c1800x():
-    """Ryzen 7 1800X (2017), AM4, in its socket with the black retention
-    bracket on a dark board, top-down. Sources: the sourced notes in
-    icon_batch3b_cpus.py (AM4); AM4 board photos (a black socket with its
-    lever, two black plastic cooler brackets above and below). Landmarks:
-    the two black brackets with their clip tabs, the black socket, the
-    Ryzen lid with its rounded corners and notched sides. Kept apart from
-    c-a64 (a bare lidded square on green) by the board, brackets and lid
-    shape."""
+def c6700k():
+    """Core i7-6700K (2015), LGA1151, standalone, top-down. Sources: the
+    reference sheet (ultrathin substrate, broad-shouldered spreader with an
+    etched alignment bar). Landmarks: the thin teal-green substrate edge,
+    the broad spreader with square shoulders, the etched bar across its top
+    third, pin 1 top left."""
     ic = Icon()
-    cast(ic, 20, 20, 106, 106, "mask70", 0, 3)
-    bevel(ic, 20, 20, 106, 106, "pcbblk", 3)
-    for yb in (22, 96):                                        # retention brackets
-        bevel(ic, 28, yb, 96, yb + 8, "black", 3)
-        bevel(ic, 56, yb - 2 if yb < 50 else yb + 6, 68, yb + 2 if yb < 50 else yb + 10, "black", 4)
-    zif_socket(ic, 30, 32, 60, 62, "panel")
-    lga_sub(ic, 34, 36, 52, 52, notches=False)
-    bevel(ic, 38, 40, 82, 84, "alu", 3)
-    bevel(ic, 41, 43, 79, 81, "alu", 4)
-    for yn in (40, 82):                                        # notched sides
-        fill(ic, 46, yn, 52, yn + 2, "subgrn", 2)
-        fill(ic, 68, yn, 74, yn + 2, "subgrn", 2)
-    for cx, cy in ((38, 40), (81, 40), (38, 83), (81, 83)):
-        ic.put(cx, cy, "subgrn", 2)
-    tri(ic, 36, 38, 4, up=False)
-    return finish(ic, [((41, 43, 79, 81), lambda p: sum(p) > 400, 2, 10)], [(21, 21), (22, 21), (42, 44)], sheen_min=150)
+    x0, y0, s = 24, 24, 80
+    lga_sub(ic, x0, y0, s, s, m="teal")
+    bevel(ic, x0 + 8, y0 + 8, x0 + s - 8, y0 + s - 8, "alu", 4)   # broad shoulders
+    fill(ic, x0 + 18, y0 + 26, x0 + s - 18, y0 + 28, "alu", 1)    # etched bar
+    tri(ic, x0 + 3, y0 + 3, 4, up=False)
+    return finish(ic, [((32, 32, 96, 96), lambda p: sum(p) > 380, 2, 12)], [(25, 30), (26, 30), (33, 33)])
+
+
+def c7700k():
+    """Core i7-7700K (2017), LGA1151, standalone, top-down. Sources: the
+    reference sheet (revised spreader with a stepped lip, gold pin-1
+    corner). Landmarks: the thin teal substrate, the spreader's outer lip
+    and raised inner plate (two steps), pin 1 top left."""
+    ic = Icon()
+    x0, y0, s = 24, 24, 80
+    lga_sub(ic, x0, y0, s, s, m="teal")
+    bevel(ic, x0 + 10, y0 + 10, x0 + s - 10, y0 + s - 10, "alu", 2)   # the lip
+    bevel(ic, x0 + 16, y0 + 16, x0 + s - 16, y0 + s - 16, "alu", 4)
+    tri(ic, x0 + 3, y0 + 3, 6, up=False)
+    return finish(ic, [((40, 40, 88, 88), lambda p: sum(p) > 380, 2, 12)], [(25, 30), (26, 30), (41, 41)])
+
+
+def c1800x():
+    """Ryzen 7 1800X (2017), AM4, standalone, top-down. Sources: the
+    reference sheet (large square nickel lid, gold corner triangle); AMD
+    Ryzen photos (the lid with notched sides and small corner cut-outs over
+    a green substrate). Landmarks: the green substrate, the big lid with
+    its notched sides and corner cut-outs, pin 1 top left. Kept apart from
+    c-a64 by the notched lid and the larger size."""
+    ic = Icon()
+    lga_sub(ic, 22, 22, 84, 84, notches=False)
+    bevel(ic, 26, 26, 102, 102, "alu", 3)
+    bevel(ic, 30, 30, 98, 98, "alu", 4)
+    for xn in (44, 78):                                        # notched sides
+        fill(ic, xn, 26, xn + 6, 29, "subgrn", 2)
+        fill(ic, xn, 99, xn + 6, 102, "subgrn", 2)
+    for yn in (44, 78):
+        fill(ic, 26, yn, 29, yn + 6, "subgrn", 2)
+        fill(ic, 99, yn, 102, yn + 6, "subgrn", 2)
+    for cx, cy in ((26, 26), (99, 26), (26, 99), (99, 99)):
+        fill(ic, cx, cy, cx + 3, cy + 3, "subgrn", 2)
+    tri(ic, 30, 30, 6, up=False)
+    return finish(ic, [((30, 30, 98, 98), lambda p: sum(p) > 400, 2, 12)], [(23, 23), (24, 23), (31, 31)])
 
 
 def c1950x():

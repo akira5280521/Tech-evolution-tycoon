@@ -290,27 +290,28 @@ def n80103a():
 
 
 def micromodem():
-    """Hayseed Micromodem II (1979), the Apple II modem card with its line
-    box, top-down. Sources: Hayes Micromodem II photos (a short Apple II card
-    and a separate small Microcoupler box that plugged into the phone line,
-    joined by a cable). Landmarks: the short card with its offset finger
-    tab, the cable running off it, the small cream coupler box with its
-    phone jack. FLAG: box colour."""
+    """Hayseed Micromodem II (1979), the Apple II modem card, top-down.
+    Sources: Hayes Micromodem II photos (a short Apple II card with the
+    modem chips, a crystal, the relay and the header for the line cable).
+    Landmarks: the short card with its offset finger tab, the big modem
+    chip, the relay can, the line header. The Microcoupler box is left out
+    (owner, Dec 9: standalone pieces only)."""
     ic = Icon()
-    card(ic, 20, 40, 72, 86)
-    bevel(ic, 34, 86, 66, 92, "mask70", 3)
-    fingers(ic, 36, 64, 92)
-    for i in range(4):
-        chip(ic, 26 + i * 11, 48, 7, 12)
-    chip(ic, 26, 68, 30, 8)
-    can(ic, 60, 66, 8, 6)
-    for x in range(72, 84):                                  # the cable
-        ic.put(x, 60, "ribbon", 1)
-        ic.put(x, 61, "ribbon", 3)
-    drive_frame(ic, 84, 46, 105, 76, "ivory")                # the coupler box
-    bevel(ic, 89, 66, 99, 73, "chipb", 3)                    # phone jack
-    fill(ic, 92, 68, 96, 71, "gold", 2)
-    return finish(ic, [], [(21, 41), (22, 41), (87, 47)], sheen_min=150)
+    card(ic, 26, 34, 100, 86, "mask70", 4)
+    bevel(ic, 44, 86, 80, 92, "mask70", 4)
+    fingers(ic, 46, 78, 92)
+    bevel(ic, 32, 42, 46, 76, "chipb", 4)
+    for k in range(44, 75, 3):
+        ic.put(31, k, "tinned", 4)
+        ic.put(46, k, "tinned", 3)
+    for i in range(3):
+        chip(ic, 52 + i * 10, 42, 6, 14)
+    can(ic, 52, 64, 12, 10)                                    # relay
+    can(ic, 70, 66, 8, 6)                                      # crystal
+    bevel(ic, 84, 62, 96, 70, "offwhite", 3)                   # line header
+    for x in range(86, 95, 2):
+        ic.put(x, 66, "gold", 4)
+    return finish(ic, [], [(27, 35), (28, 35), (33, 43)], sheen_min=150)
 
 
 def typetalk():
@@ -567,59 +568,49 @@ def m4mcd():
     """Mighty Systems 88-4MCD 4K board (1975), S-100, top-down. Sources:
     MITS 88-4MCD photos (an S-100 card with its RAM chips in a block and the
     refresh logic beside them, regulators along the top edge). Landmarks:
-    the S-100 card with its long finger row, the block of eight purple-grey
-    22-pin RAM chips, the smaller logic chips, two regulator heatsinks.
-    FLAG: board tint."""
+    the S-100 card, two big regulator heatsinks, eight purple-grey ceramic
+    RAM chips with gold lids lying across the card in a block, two logic
+    chips."""
     ic = Icon()
-    card(ic, 19, 30, 105, 94, "pcbg", 3)
+    card(ic, 19, 30, 105, 94, "pcbg", 4)
     fingers(ic, 23, 101, 94, key=(58, 62))
     regulator(ic, 26, 32, big=True)
     regulator(ic, 84, 32, big=True)
     for r in range(2):
         for i in range(4):
-            x, y = 24 + i * 12, 52 + r * 20
-            cast(ic, x, y, x + 8, y + 16, "mask70", 0, 2)
-            bevel(ic, x, y, x + 8, y + 16, "cerpur", 3)
-            fill(ic, x + 2, y + 5, x + 6, y + 11, "gold", 3)
-    for r in range(3):
-        for i in range(3):
-            chip(ic, 76 + i * 9, 52 + r * 13, 6, 9)
+            x, y = 24 + i * 14, 52 + r * 20
+            cast(ic, x, y, x + 10, y + 16, "mask70", 0, 2)
+            bevel(ic, x, y, x + 10, y + 16, "cerpur", 4)
+            fill(ic, x + 2, y + 5, x + 8, y + 11, "gold", 3)
+    for i in range(2):
+        chip(ic, 84 + i * 10, 56, 6, 22)
     return finish(ic, [], [(20, 31), (21, 31), (25, 53)], sheen_min=150)
 
 
 def echo2():
     """Avenue Electronics Echo II (1982), Apple II speech card, top-down.
     Sources: Street Electronics Echo II photos (a short Apple II card with
-    the big TMS5220 speech chip and a cable to a small external speaker).
-    Landmarks: the short card with its offset finger tab, the big 28-pin
-    speech chip, the volume pot, the cable to a round black speaker.
-    FLAG: speaker shape."""
+    the big TMS5220 speech chip, a volume pot and the speaker header).
+    Landmarks: the short bright green card with its offset finger tab, the
+    big 28-pin speech chip, the yellow pot, the white speaker header. The
+    speaker and its cable are left out (owner, Dec 9: standalone pieces)."""
     ic = Icon()
-    card(ic, 20, 34, 70, 84)
-    bevel(ic, 30, 84, 62, 90, "mask70", 3)
-    fingers(ic, 32, 60, 90)
-    cast(ic, 26, 42, 40, 76, "mask70", 0, 2)
-    bevel(ic, 26, 42, 40, 76, "chipb", 3)                      # TMS5220
-    for k in range(44, 75, 3):
-        ic.put(25, k, "tinned", 4)
-        ic.put(40, k, "tinned", 3)
+    card(ic, 26, 34, 100, 84, "pcbg", 4)
+    bevel(ic, 46, 84, 80, 90, "pcbg", 4)
+    fingers(ic, 48, 78, 90)
+    cast(ic, 34, 42, 50, 78, "mask70", 0, 2)
+    bevel(ic, 34, 42, 50, 78, "chipb", 4)                      # TMS5220
+    for k in range(44, 77, 3):
+        ic.put(33, k, "tinned", 5)
+        ic.put(50, k, "tinned", 3)
     for i in range(3):
-        chip(ic, 46 + i * 7, 44, 5, 10)
-    bevel(ic, 48, 64, 60, 76, "uvy", 3)                        # volume pot
-    ic.put(54, 70, "alu", 5)
-    for x in range(70, 84):                                    # cable
-        ic.put(x, 50, "chipb", 2)
-        ic.put(x, 51, "chipb", 0)
-    cx, cy, r = 94, 56, 13
-    for y in range(cy - r - 1, cy + r + 2):                    # round speaker
-        for x in range(cx - r - 1, cx + r + 2):
-            d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
-            if d < r:
-                v = 3 if x + y < cx + cy else 1
-                ic.put(x, y, "panel", 0 if (d < r - 3 and (x + y) % 3 == 0) else v)
-            elif d < r + 1:
-                ic.put(x, y, "panel", 4 if x + y < cx + cy else 0)
-    return finish(ic, [], [(21, 35), (22, 35), (27, 43), (87, 47)], sheen_min=150)
+        chip(ic, 58 + i * 9, 42, 6, 12, under="pcbg")
+    bevel(ic, 60, 62, 74, 76, "uvy", 4)                        # volume pot
+    ic.put(67, 69, "alu", 5)
+    bevel(ic, 82, 64, 94, 70, "offwhite", 4)                   # speaker header
+    for x in range(84, 93, 2):
+        ic.put(x, 67, "gold", 4)
+    return finish(ic, [], [(27, 35), (28, 35), (35, 43), (61, 63)], sheen_min=150)
 
 
 def mockingboard():
@@ -627,31 +618,29 @@ def mockingboard():
     Sources: Sweet Micro Systems Mockingboard photos (a full-length Apple II
     card with two AY-3-8910 sound chips and two 6522 interface chips, all
     40-pin, and the speaker header). Landmarks: four long 40-pin chips side
-    by side, the offset finger tab, the speaker header at the back.
-    FLAG: board tint."""
+    by side on a bright green card, the offset finger tab, the white
+    speaker header."""
     ic = Icon()
-    card(ic, 18, 30, 104, 88, "pcbg", 3)
-    bevel(ic, 30, 88, 62, 94, "pcbg", 3)
+    card(ic, 18, 30, 104, 88, "pcbg", 4)
+    bevel(ic, 30, 88, 62, 94, "pcbg", 4)
     fingers(ic, 32, 60, 94)
     for i in range(4):
         x = 24 + i * 17
         cast(ic, x, 40, x + 11, 82, "mask70", 0, 2)
         bevel(ic, x, 40, x + 11, 82, "chipb", 4)
+        for y in range(42, 81, 2):
+            ic.put(x - 1, y, "tinned", 5)
+            ic.put(x + 11, y, "tinned", 3)
         fill(ic, x + 3, 56, x + 8, 66, "chipb", 2)
-        for k in range(42, 81, 2):
-            ic.put(x - 1, k, "tinned", 4)
-            ic.put(x + 11, k, "tinned", 3)
         for d in range(-1, 2):
             ic.put(x + 5 + d, 40, "mask70", 0)
     for i in range(3):
-        chip(ic, 94, 40 + i * 12, 6, 8)
-    bevel(ic, 90, 76, 100, 81, "offwhite", 3)                  # speaker header
+        chip(ic, 94, 40 + i * 12, 6, 8, under="pcbg")
+    bevel(ic, 90, 76, 100, 81, "offwhite", 4)
     for x in range(92, 99, 2):
         ic.put(x, 78, "gold", 4)
-    for y in range(81, 98):                                    # speaker leads
-        ic.put(93 + (y > 90), y, "red", 3)
-        ic.put(96 + (y > 90), y, "chipb", 4)
     return finish(ic, [], [(19, 31), (20, 31), (25, 41)], sheen_min=150)
+
 
 # ------------------------------------------- 5-category batch B: storage
 R.update({
@@ -780,14 +769,16 @@ def bare_floppy(ic, y0, y1, board):
 
 
 def f360k():
-    """5.25-inch 360 KB drive (1982), half height, top-down. Sources: TEAC
-    and Tandon half-height drive photos (a steel frame, the green logic
-    board over it, the black bezel with the twist lever). Landmarks: the
-    steel frame, the green logic board, the black bezel with its slot and
-    lever, the green lamp. FLAG: maker."""
+    """5.25-inch 360 KB drive (1982), half height, top-down. Sources: Tandon
+    and TEAC half-height drive photos (a steel frame, a green logic board
+    over it, the beige bezel with its twist lever). Landmarks: the steel
+    frame, the green board with two rows of chips, the beige bezel with the
+    slot and the turn lever, the green lamp. FLAG: maker."""
     ic = Icon()
     bare_floppy(ic, 26, 96, [(5, 5, 9), (5, 5, 9)])
-    door_slot(ic, 22, 106, 88)
+    bevel(ic, 22, 88, 106, 96, "beige", 3)
+    fill(ic, 28, 91, 84, 93, "mask70", 0)
+    bevel(ic, 88, 89, 98, 95, "beige", 5)
     led(ic, 26, 91, "lime")
     return finish(ic, [], [(23, 27), (24, 27), (29, 31)], sheen_min=150)
 
@@ -812,222 +803,245 @@ def c1541():
 
 def ro352():
     """Rodeo Drives RO352 (1983), the first 3.5-inch hard disk, top-down.
-    Sources: Rodime RO352 photos (a small black-painted 3.5-inch drive with
-    its circuit board along the back, much smaller than the 5.25-inch drives
-    round it). Landmarks: the small dark drive, its platter bulge, the
-    green board strip at the back, the black bezel, the empty space round
-    it (its size is the point)."""
+    Sources: the reference sheet (thick black shock-mounted side rails, a
+    bare metal top plate, the stepper cam). Landmarks: the bright bare metal
+    top with its platter bulge, the thick black rails down both sides, the
+    stepper corner; 3.5-inch, clearly smaller than the 5.25-inch drives."""
     ic = Icon()
-    drive_frame(ic, 36, 40, 92, 96, "black")                   # 14 px shorter (owner, Dec 9)
-    hda_cover(ic, 39, 50, 89, 88, "black")
-    for y in range(52, 87):
-        for x in range(44, 85):
+    drive_frame(ic, 36, 40, 92, 96, "black")
+    bevel(ic, 36, 40, 42, 96, "black", 3)                      # side rails
+    bevel(ic, 86, 40, 92, 96, "black", 3)
+    hda_cover(ic, 43, 44, 85, 92, "alu")
+    for y in range(48, 90):
+        for x in range(46, 83):
             d = ((x - 64) ** 2 + (y - 69) ** 2) ** 0.5
-            if 15 < d < 17:
-                ic.put(x, y, "black", 5 if x + y < 133 else 1)
-    bevel(ic, 38, 40, 90, 48, "pcbg", 3)                       # board strip
-    for i in range(5):
-        chip(ic, 41 + i * 10, 41, 6, 5)
-    bezel(ic, 36, 92, 90, "chipb", 6)
-    led(ic, 84, 92)
-    return finish(ic, [], [(37, 41), (38, 41), (40, 51)], sheen_min=150)
+            if 14 < d < 16:
+                ic.put(x, y, "alu", 5 if x + y < 133 else 1)
+    bevel(ic, 72, 46, 82, 54, "chipb", 3)                      # stepper cam
+    return finish(ic, [((43, 44, 85, 92), lambda p: sum(p) > 420, 2, 10)], [(37, 41), (38, 41), (44, 45)], sheen_min=150)
 
 
 def st225():
-    """Seabird ST-225 (1984), 20 MB half height, top-down. Sources: Seagate
-    ST-225 photos (a black-painted sealed cover over a cast frame, a pale
-    label, the black bezel with its red lamp). Landmarks: the black cover
-    over the cast frame, the pale label, the black bezel with its lamp.
-    FLAG: cover finish."""
+    """Seabird ST-225 (1984), 20 MB half height, top-down. Sources: the
+    reference sheet (black front bezel, bare metal top case, amber lamp).
+    Landmarks: the bare metal top with its pressed rim and a white label,
+    the black bezel with its amber lamp; 5.25-inch size."""
     ic = Icon()
     drive_frame(ic, 22, 26, 106, 98, "cast")
-    hda_cover(ic, 26, 30, 102, 86, "pcbblk")
-    bevel(ic, 34, 40, 74, 60, "offwhite", 4)                   # label
-    fill(ic, 36, 64, 70, 66, "pcbblk", 5)
+    hda_cover(ic, 26, 30, 102, 86, "alu")
+    bevel(ic, 30, 34, 98, 82, "alu", 5)
+    bevel(ic, 34, 40, 74, 58, "offwhite", 4)
     bezel(ic, 22, 106, 88, "chipb", 8)
-    led(ic, 94, 91)
-    return finish(ic, [], [(23, 27), (24, 27), (35, 41)], sheen_min=150)
+    led(ic, 94, 91, "amber")
+    return finish(ic, [((30, 34, 98, 82), lambda p: sum(p) > 420, 2, 12)], [(23, 27), (24, 27), (35, 41)], sheen_min=150)
 
 
 def f12mb():
-    """Inland 1.2 MB drive (1984), half height, with a disk in it, top-down.
-    Sources: IBM PC/AT 1.2 MB drive photos (a half-height drive with a black
-    bezel and lever; high-density 5.25-inch disks in black sleeves with a
-    white label). Landmarks: the steel frame and board, the black bezel,
-    the black disk sleeve half in the slot with its white label and hub
-    hole. FLAG: maker."""
+    """Inland 1.2 MB drive (1984), half height, top-down. Sources: IBM PC/AT
+    1.2 MB drive photos (a half-height drive with a silver-grey steel top
+    cover rather than a bare board, a black bezel and lever). Landmarks: the
+    silver top cover with its pressed ribs and screws, the stepper corner,
+    the black bezel with its flip lever and red lamp. No disk (owner,
+    Dec 9: standalone pieces)."""
     ic = Icon()
-    bare_floppy(ic, 18, 80, [(5, 5, 9), (5, 5, 9)])
-    door_slot(ic, 22, 106, 72)
-    cast(ic, 32, 78, 88, 107, "mask70", 0, 2)
-    bevel(ic, 32, 78, 88, 107, "black", 2)                     # the disk
-    bevel(ic, 38, 80, 62, 88, "offwhite", 4)                   # label
-    for y in range(90, 104):
-        for x in range(52, 68):
-            d = ((x - 60) ** 2 + (y - 97) ** 2) ** 0.5
-            if 4 < d < 6:
-                ic.put(x, y, "black", 4)
-            elif d <= 4:
-                ic.put(x, y, "mask70", 0)
-    return finish(ic, [], [(23, 19), (24, 19), (39, 81)], sheen_min=150)
+    drive_frame(ic, 22, 26, 106, 96, "steel")
+    bevel(ic, 26, 30, 102, 84, "alu", 4)
+    for y in range(38, 80, 8):
+        fill(ic, 32, y, 96, y + 1, "alu", 2)
+        fill(ic, 32, y + 1, 96, y + 2, "alu", 5)
+    for (cx, cy) in ((28, 32), (97, 32), (28, 79), (97, 79)):
+        bevel(ic, cx, cy, cx + 3, cy + 3, "steel", 2)
+    door_slot(ic, 22, 106, 86)
+    led(ic, 26, 89)
+    return finish(ic, [((26, 30, 102, 84), lambda p: sum(p) > 420, 2, 12)], [(23, 27), (24, 27), (27, 31)], sheen_min=150)
 
 
 # -------------------------------------------- 5-category batch B: memory
+def loose(ic, x, y, w, h, m="chipb", lid=None, legs="tinned"):
+    """A loose DIP lying on the ground: its body, both rows of legs, the
+    pin-1 notch, an optional lid, its own shadow."""
+    cast(ic, x - 2, y, x + w + 2, y + h, "mask70", 0, 3)
+    for k in range(y + 2, y + h - 1, 3):
+        ic.put(x - 1, k, legs, 4)
+        ic.put(x - 2, k, legs, 3)
+        ic.put(x + w, k, legs, 3)
+        ic.put(x + w + 1, k, legs, 2)
+    bevel(ic, x, y, x + w, y + h, m, 3)
+    for d in range(-1, 2):
+        ic.put(x + w // 2 + d, y, "mask70", 0)
+    if w >= 6 and h >= 12:                                     # pin-1 dimple and a blank stamp
+        ic.put(x + 2, y + 3, m, 1)
+        ic.put(x + 2, y + 2, m, 5)
+        fill(ic, x + 2, y + h // 2 - 2, x + w - 2, y + h // 2 + 2, m, 4)
+        ic.put(x + 2, y + h // 2 - 2, m, 5)
+    if lid:
+        bevel(ic, x + 2, y + h // 3, x + w - 2, y + h - h // 3, lid, 3)
+
+
 def m4027():
-    """4 KB of 4027 chips (1976), in their shipping tubes, top-down. Sources:
-    Mostek MK4027 photos (16-pin chips; loose chips shipped end to end in
-    clear anti-static tubes). Landmarks: two pink tubes, each with four
-    black 16-pin chips lined up inside, the end plugs. FLAG: tube colour."""
+    """4 KB of 4027 chips (1976), top-down. Sources: Mostek MK4027 photos
+    (16-pin DIPs, grey plastic or ceramic). Landmarks: eight grey 16-pin
+    chips side by side in one long row, as a bank is laid out. Loose chips
+    only (owner, Dec 9: no tubes, foam or packaging)."""
     ic = Icon()
-    for ty in (36, 70):
-        cast(ic, 20, ty, 106, ty + 22, "mask70", 0, 3)
-        bevel(ic, 20, ty, 106, ty + 22, "magenta", 2)
-        fill(ic, 22, ty + 3, 104, ty + 19, "magenta", 1)
-        for i in range(4):
-            chip(ic, 26 + i * 20, ty + 6, 16, 10, under="magenta")
-        for ex in (20, 102):
-            bevel(ic, ex, ty + 2, ex + 4, ty + 20, "white", 3)  # end plugs
-        for x in range(24, 102, 2):
-            ic.put(x, ty + 1, "magenta", 4)
-    return finish(ic, [], [(21, 37), (22, 37), (21, 71)], sheen_min=150)
+    for i in range(8):
+        loose(ic, 20 + i * 11, 44, 7, 34, "case_g" if i % 3 else "keycap")
+    return finish(ic, [], [(23, 45), (24, 45)], sheen_min=150)
 
 
 def m16mcs():
     """Mighty Systems 88-16MCS 16K board (1976), S-100, top-down. Sources:
-    MITS 88-16MCS photos (an S-100 card packed edge to edge with small
+    MITS 88-16MCS photos (an S-100 card filled edge to edge with small white
     static RAM chips, regulators along the top). Landmarks: the S-100 card
-    with its long finger row, the dense grid of small RAM chips, three
-    regulator heatsinks. FLAG: chip count drawn (fewer than real)."""
+    with its three regulators in a row, the dense field of small white
+    ceramic chips in five long rows (the 4K card has eight purple ones in a
+    block). FLAG: chip count drawn (fewer than real)."""
     ic = Icon()
-    card(ic, 19, 30, 105, 94, "pcbg", 3)
+    card(ic, 19, 30, 105, 94, "mask70", 3)
     fingers(ic, 23, 101, 94, key=(58, 62))
     for x in (24, 56, 86):
         regulator(ic, x, 32)
-    for r in range(4):
-        for i in range(10):
-            chip(ic, 23 + i * 8, 48 + r * 11, 5, 8)
+    for r in range(5):
+        for i in range(12):
+            x, y = 23 + i * 7, 48 + r * 9
+            bevel(ic, x, y, x + 5, y + 6, "offwhite", 4)
+            ic.put(x + 2, y, "mask70", 0)
     return finish(ic, [], [(20, 31), (21, 31), (25, 33)], sheen_min=150)
 
 
 def m4116():
-    """16 KB of 4116 chips (1977), an upgrade kit on its card, top-down.
-    Sources: 4116 upgrade kit photos (eight 16-pin chips sold pressed into
-    foam on a printed card, for the TRS-80, Apple II and PET). Landmarks: the
-    blue backing card, the clear blister, two rows of four black chips in
-    it. FLAG: backing colour."""
+    """16 KB of 4116 chips (1977), top-down. Sources: 4116 photos (black
+    plastic 16-pin DIPs). Landmarks: eight black chips lying sideways in a
+    block of two columns of four, legs up and down. Loose chips only."""
     ic = Icon()
-    cast(ic, 22, 22, 106, 106, "mask70", 0, 3)
-    bevel(ic, 22, 22, 106, 106, "pblue", 3)
-    bevel(ic, 30, 36, 98, 98, "glassb", 3)                     # blister
-    fill(ic, 32, 38, 96, 96, "foam", 2)
-    for r in range(2):
-        for i in range(4):
-            chip(ic, 36 + i * 15, 44 + r * 28, 9, 20, under="foam")
-    bevel(ic, 56, 26, 72, 31, "mask70", 0)                     # hang hole
-    for x in range(31, 97):
-        ic.put(x, 37, "glassb", 5)
-    return finish(ic, [], [(23, 23), (24, 23), (31, 37)], sheen_min=150)
+    for c in range(2):
+        for r in range(4):
+            x, y = 30 + c * 38, 28 + r * 19
+            cast(ic, x, y - 2, x + 30, y + 10, "mask70", 0, 3)
+            for k in range(x + 2, x + 29, 3):
+                ic.put(k, y - 1, "tinned", 4)
+                ic.put(k, y + 10, "tinned", 2)
+            m = "chipb" if (c + r) % 2 else "plastic"
+            bevel(ic, x, y, x + 30, y + 10, m, 4)
+            ic.put(x, y + 5, "mask70", 0)
+            fill(ic, x + 8, y + 3, x + 24, y + 7, m, 3)       # blank stamp
+            ic.put(x + 3, y + 3, m, 1)
+            ic.put(x + 3, y + 2, m, 5)
+    return finish(ic, [], [(31, 29), (32, 29)], sheen_min=150)
 
 
 def m4164():
-    """64 KB of 4164 chips (1980), nine chips on grey foam, top-down.
-    Sources: 4164 photos (16-pin chips; a 64 KB bank on PC-class boards was
-    eight chips plus a ninth for parity). Landmarks: a square of grey foam
-    with nine black chips in three rows of three, the parity chip set
-    apart in the middle row with a tan body."""
+    """64 KB of 4164 chips (1980), top-down. Sources: 4164 photos (16-pin
+    DIPs; a 64 KB bank on PC-class boards was eight chips plus a ninth for
+    parity). Landmarks: nine chips in a three-by-three square, the parity
+    chip tan in the middle. Loose chips only."""
     ic = Icon()
-    cast(ic, 22, 22, 106, 106, "mask70", 0, 3)
-    bevel(ic, 22, 22, 106, 106, "foam", 3)
-    for y in range(24, 104):
-        for x in range(24, 104):
-            if (x * 7 + y * 13) % 11 == 0:
-                ic.put(x, y, "foam", 1)
-            elif (x * 5 + y * 3) % 17 == 0:
-                ic.put(x, y, "foam", 2)
     for r in range(3):
         for i in range(3):
-            m = "vlbrown" if (r, i) == (1, 2) else "chipb"
-            chip(ic, 32 + i * 24, 30 + r * 25, 12, 18, m=m, under="foam")
-    return finish(ic, [], [(23, 23), (24, 23), (33, 31)], sheen_min=150)
+            m = "vlbrown" if (r, i) == (1, 1) else "chipb"
+            loose(ic, 32 + i * 24, 28 + r * 26, 12, 20, m)
+    return finish(ic, [], [(33, 29), (34, 29)], sheen_min=150)
 
 
 def m41256():
-    """256 KB of 41256 chips (1984), a bank on an AT-class board, top-down.
-    Sources: IBM PC/AT and clone board photos (256 Kbit chips in a column
-    of nine sockets, decoupling capacitors between them). Landmarks: a
-    blue-grey board patch, one column of nine chips in sockets with yellow
-    capacitors between them, the empty column beside it. FLAG: board."""
+    """256 KB of 41256 chips (1984), top-down. Sources: 41256 photos (16-pin
+    DIPs, a 256 KB bank of nine with parity). Landmarks: nine black chips
+    lying sideways in one tall column, the parity chip at the bottom set a
+    little apart. Loose chips only."""
     ic = Icon()
-    cast(ic, 26, 18, 102, 106, "mask70", 0, 3)
-    bevel(ic, 26, 18, 102, 106, "seablue", 3)
     for i in range(9):
-        y = 21 + i * 9
-        for x0 in (34, 70):
-            bevel(ic, x0, y, x0 + 22, y + 7, "drvbeige", 2)
-        chip(ic, 35, y + 1, 20, 5)
-        bevel(ic, 60, y + 2, 64, y + 5, "uvy", 3)              # capacitors
-        for k in range(72, 91, 3):
-            ic.put(k, y + 1, "gold", 2)
-            ic.put(k, y + 5, "gold", 2)
-    return finish(ic, [], [(27, 19), (28, 19), (35, 22)], sheen_min=150)
+        x, y = 40, 20 + i * 9 + (4 if i == 8 else 0)
+        cast(ic, x, y, x + 46, y + 6, "mask70", 0, 2)
+        for k in range(x + 2, x + 45, 3):
+            ic.put(k, y - 1, "tinned", 4)
+            ic.put(k, y + 6, "tinned", 2)
+        m = "vlbrown" if i == 8 else ("chipb" if i % 2 else "plastic")
+        bevel(ic, x, y, x + 46, y + 6, m, 4)
+        ic.put(x, y + 3, "mask70", 0)
+        fill(ic, x + 12, y + 2, x + 34, y + 4, m, 2)           # blank stamp
+        ic.put(x + 3, y + 2, m, 5)
+    return finish(ic, [], [(41, 21), (42, 21)], sheen_min=150)
 
 
-def cpq_board(ic, x0, x1, banks, filled, stiffener):
-    """A Compass 32-bit memory board: the long card, its banks of chip
-    sockets (filled or empty), the edge connector, a steel stiffener on the
-    expansion board."""
+def cpq_board(ic, x0, x1, layout, stiffener):
+    """A Compass 32-bit memory board: the card, its edge connector and the
+    chips in the board's own layout; a steel stiffener on the expansion
+    board."""
     card(ic, x0, 28, x1, 96, "pcbg", 3)
     fingers(ic, x0 + 6, x1 - 6, 96, key=((x0 + x1) // 2, (x0 + x1) // 2 + 3))
     if stiffener:
-        bevel(ic, x0, 28, x1, 34, "steel", 3)
-    for b in range(banks):
-        y = (38 if stiffener else 34) + b * (56 // banks)
-        for i in range((x1 - x0 - 8) // 7):
-            x = x0 + 5 + i * 7
-            if b < filled:
-                chip(ic, x, y, 5, max(6, 56 // banks - 5), under="pcbg")
-            else:
-                bevel(ic, x, y, x + 5, y + max(6, 56 // banks - 5), "drvbeige", 2)
-                ic.put(x + 2, y + 2, "mask70", 0)
+        bevel(ic, x0, 28, x1, 34, "steel", 4)
+    layout(ic)
 
 
 def cpq1():
     """Compass 1 MB 32-bit memory board (1986), top-down. Sources: Compaq
-    Deskpro 386 photos (the system memory board, a card of DIP sockets; 1 MB
-    fills half of it). Landmarks: the shorter card with two banks, the top
-    bank full of chips and the bottom bank empty sockets."""
+    Deskpro 386 photos (the short system memory board; 1 MB fills half).
+    Landmarks: the short card, one row of nine large chips lying across its
+    top half, two rows of empty sockets below, the buffer chips at the end."""
     ic = Icon()
-    cpq_board(ic, 26, 102, 2, 1, False)
-    return finish(ic, [], [(27, 29), (28, 29), (31, 35)], sheen_min=150)
+
+    def lay(ic):
+        for i in range(9):
+            chip(ic, 30 + i * 7, 36, 5, 18, under="pcbg")
+        for r in range(2):
+            for i in range(9):
+                x, y = 30 + i * 7, 62 + r * 14
+                bevel(ic, x, y, x + 5, y + 10, "drvbeige", 2)
+                ic.put(x + 2, y + 2, "mask70", 0)
+        chip(ic, 94, 40, 6, 12, under="pcbg")
+    cpq_board(ic, 26, 102, lay, False)
+    return finish(ic, [], [(27, 29), (28, 29), (31, 37)], sheen_min=150)
 
 
 def cpq2():
     """Compass 2 MB 32-bit memory board (1986), top-down. Sources: Compaq
-    Deskpro 386 photos (the same system memory board, full). Landmarks:
-    the shorter card with both banks full of chips."""
+    Deskpro 386 photos (the same short board, full). Landmarks: the short
+    card packed with chips lying sideways in three columns, no empty
+    sockets."""
     ic = Icon()
-    cpq_board(ic, 26, 102, 2, 2, False)
+
+    def lay(ic):
+        for c in range(3):
+            for r in range(6):
+                chip(ic, 30 + c * 22, 34 + r * 9, 18, 5, under="pcbg")
+        chip(ic, 96, 40, 4, 40, under="pcbg")
+    cpq_board(ic, 26, 102, lay, False)
     return finish(ic, [], [(27, 29), (28, 29), (31, 35)], sheen_min=150)
 
 
 def cpq4():
     """Compass 4 MB 32-bit memory board (1986), top-down. Sources: Compaq
-    Deskpro 386 photos (the longer 32-bit expansion board with its steel
-    stiffener along the top; 4 MB fills two of its four banks). Landmarks:
-    the long card, the steel stiffener, two banks of chips and two of
-    empty sockets."""
+    Deskpro 386 photos (the long expansion board with its steel stiffener;
+    4 MB fills half its banks). Landmarks: the long card, the stiffener, a
+    block of chips at the left half and empty sockets at the right."""
     ic = Icon()
-    cpq_board(ic, 18, 106, 4, 2, True)
-    return finish(ic, [], [(19, 29), (20, 29), (23, 39)], sheen_min=150)
+
+    def lay(ic):
+        for r in range(4):
+            for i in range(6):
+                chip(ic, 24 + i * 7, 38 + r * 13, 5, 10, under="pcbg")
+                x, y = 68 + i * 6, 38 + r * 13
+                bevel(ic, x, y, x + 4, y + 10, "drvbeige", 2)
+    cpq_board(ic, 18, 106, lay, True)
+    return finish(ic, [], [(19, 29), (20, 29), (25, 39)], sheen_min=150)
 
 
 def cpq8():
     """Compass 8 MB 32-bit memory board (1986), top-down. Sources: Compaq
-    Deskpro 386 photos (the expansion board, full). Landmarks: the long
-    card, the steel stiffener, all four banks full of chips."""
+    Deskpro 386 photos (the expansion board, full). Landmarks: the long card,
+    the stiffener, chips in tall columns edge to edge with a row of buffer
+    chips along the bottom."""
     ic = Icon()
-    cpq_board(ic, 18, 106, 4, 4, True)
-    return finish(ic, [], [(19, 29), (20, 29), (23, 39)], sheen_min=150)
+
+    def lay(ic):
+        for i in range(12):
+            for r in range(2):
+                chip(ic, 23 + i * 7, 38 + r * 20, 5, 17, under="pcbg")
+        for i in range(5):
+            chip(ic, 26 + i * 16, 80, 12, 6, under="pcbg")
+    cpq_board(ic, 18, 106, lay, True)
+    return finish(ic, [], [(19, 29), (20, 29), (24, 39)], sheen_min=150)
 
 
 # ---------------------------------------- 5-category batch B: networking
@@ -1056,110 +1070,94 @@ def aui(ic, x, y):
 
 
 def n3c501():
-    """Tricycle Networks EtherLink (1982), 8-bit ISA, top-down. Sources: 3Com
-    3C501 photos (a full-length 8-bit card covered in TTL chips, the big
-    Ethernet controller and its buffer RAM, a BNC jack and a 15-pin AUI
-    socket on the bracket). Landmarks: the long card with its rows of small
-    chips, the big controller, the BNC and the AUI on the bracket."""
+    """Tricycle Networks EtherLink (1982), 8-bit ISA, top-down. Sources:
+    3Com 3C501 photos and the reference sheet (a full-length 8-bit card, a
+    field of discrete TTL chips, a round silver BNC and a 15-pin AUI on the
+    bracket). Landmarks: the long dark card, the TTL chips standing in
+    columns, the ceramic controller, the BNC and AUI."""
     ic = Icon()
-    card(ic, 24, 30, 106, 90, "mask70", 3)
+    card(ic, 24, 30, 106, 90, "subgrn", 3)
     bracket(ic, 20, 32, 90)
     bnc(ic, 26, 42)
     aui(ic, 21, 58)
     fingers(ic, 40, 86, 90)
     cast(ic, 36, 38, 52, 72, "mask70", 0, 2)
-    bevel(ic, 36, 38, 52, 72, "cerpur", 3)                     # controller
+    bevel(ic, 36, 38, 52, 72, "cerpur", 4)
     fill(ic, 41, 50, 47, 60, "gold", 3)
-    for r in range(4):
-        for i in range(6):
-            chip(ic, 58 + i * 8, 36 + r * 12, 5, 8)
+    for c in range(6):
+        for r in range(2):
+            chip(ic, 58 + c * 8, 36 + r * 24, 5, 20, under="subgrn")
     can(ic, 38, 78, 10, 6)
     return finish(ic, [], [(25, 31), (26, 31), (37, 39)], sheen_min=150)
 
 
 def tokenring():
-    """Inland Token Ring card (1985), 8-bit ISA, with its data connector,
-    top-down. Sources: IBM Token-Ring adapter photos (a short card, a DB-9
-    on the bracket; the lobe cable ends in IBM's square black hermaphroditic
-    data connector). Landmarks: the short card with its square chips, the
-    DB-9, the cable running to the big square black connector."""
+    """Inland Token Ring card (1985), 8-bit ISA, top-down. Sources: IBM
+    Token-Ring adapter photos (a short card, two big square protocol chips,
+    the transformer block, a DB-9 on the bracket). Landmarks: the short card,
+    the two square chips, the silver transformer block, the DB-9. The lobe
+    cable and data connector are left out."""
     ic = Icon()
-    card(ic, 24, 36, 78, 88, "mask70", 3)
+    card(ic, 24, 36, 92, 88, "mask70", 3)
     bracket(ic, 20, 38, 88)
     bevel(ic, 21, 50, 28, 66, "steel", 3)                      # DB-9
     fill(ic, 23, 53, 26, 63, "chipb", 1)
     fingers(ic, 36, 70, 88)
-    for (cx, cy) in ((34, 44), (54, 44)):
-        bevel(ic, cx, cy, cx + 14, cy + 14, "chipb", 3)
-        for k in range(cx + 1, cx + 14, 2):
+    for (cx, cy) in ((34, 44), (56, 44)):
+        bevel(ic, cx, cy, cx + 16, cy + 16, "chipb", 4)
+        for k in range(cx + 1, cx + 16, 2):
             ic.put(k, cy - 1, "tinned", 3)
-            ic.put(k, cy + 14, "tinned", 2)
-    for i in range(4):
-        chip(ic, 34 + i * 10, 66, 6, 10)
-    for x in range(78, 90):                                    # cable
-        ic.put(x, 54, "chipb", 2)
-        ic.put(x, 55, "chipb", 0)
-    cast(ic, 87, 40, 106, 70, "mask70", 0, 3)
-    bevel(ic, 87, 40, 106, 70, "black", 3)                     # data connector
-    bevel(ic, 91, 44, 102, 66, "black", 1)
-    fill(ic, 93, 48, 100, 50, "gold", 3)
-    fill(ic, 93, 60, 100, 62, "gold", 2)
-    return finish(ic, [], [(25, 37), (26, 37), (35, 45), (89, 41)], sheen_min=150)
+            ic.put(k, cy + 16, "tinned", 2)
+    bevel(ic, 76, 44, 88, 60, "steel", 4)                      # transformer block
+    for i in range(5):
+        chip(ic, 34 + i * 10, 68, 6, 10)
+    return finish(ic, [], [(25, 37), (26, 37), (35, 45), (77, 45)], sheen_min=150)
 
 
 def localtalk():
     """Orchard LocalTalk (1985), the connector box, top-down. Sources: Apple
     LocalTalk Connector photos (a small beige box with two round mini-DIN
-    ports for the network cables and a short cable ending in a round plug
-    for the Mac's serial port). Landmarks: the small beige box, its two
-    round ports, the cable and its round 8-pin plug."""
+    ports). Landmarks: the small beige box, its two round ports, the corner
+    screws. Compact; its cable and plug are left out (owner, Dec 9)."""
     ic = Icon()
-    drive_frame(ic, 50, 36, 92, 70, "beige")                   # about 28% smaller (owner, Dec 9)
-    bevel(ic, 53, 39, 89, 67, "beige", 4)
-    for (cx, cy) in ((54, 40), (85, 40), (54, 63), (85, 63)):
+    drive_frame(ic, 44, 42, 86, 78, "beige")
+    bevel(ic, 47, 45, 83, 75, "beige", 4)
+    for (cx, cy) in ((48, 46), (79, 46), (48, 70), (79, 70)):
         bevel(ic, cx, cy, cx + 3, cy + 3, "steel", 4)
-    fill(ic, 58, 62, 84, 64, "beige", 1)                       # seam
-    for cx in (63, 79):
-        for y in range(45, 59):
+    fill(ic, 52, 70, 78, 72, "beige", 1)
+    fill(ic, 52, 47, 78, 48, "beige", 5)
+    bevel(ic, 60, 72, 70, 76, "drvbeige", 3)                   # cable boot socket, empty
+    for cx in (57, 73):
+        for y in range(53, 67):
             for x in range(cx - 7, cx + 8):
-                d = ((x - cx) ** 2 + (y - 52) ** 2) ** 0.5
+                d = ((x - cx) ** 2 + (y - 60) ** 2) ** 0.5
                 if d < 6:
                     ic.put(x, y, "chipb", 1 if d > 4.5 else 0)
                     if d < 3.6 and (x + y) % 3 == 0:
                         ic.put(x, y, "gold", 3)
-    for y in range(70, 88):                                    # cable
-        ic.put(70, y, "beige", 2)
-        ic.put(71, y, "beige", 0)
-    cast(ic, 64, 87, 78, 98, "mask70", 0, 2)
-    bevel(ic, 64, 87, 78, 98, "beige", 3)                      # round plug
-    fill(ic, 67, 90, 75, 95, "steel", 3)
-    for k in range(68, 75, 2):
-        ic.put(k, 91, "gold", 4)
-        ic.put(k, 93, "gold", 2)
-    return finish(ic, [], [(51, 37), (52, 37), (54, 40)], sheen_min=150)
+    return finish(ic, [], [(45, 43), (46, 43), (48, 46)], sheen_min=150)
 
 
 def ne2000():
     """Novella NE2000 (1987), 16-bit ISA, top-down. Sources: Novell NE2000
-    photos (a long 16-bit card, the square National 8390 controller, the
-    PROM, rows of support chips, BNC and AUI on the bracket). Landmarks: the
-    long card with its split 16-bit fingers, the big square controller in
-    its socket, the rows of chips, the BNC and AUI."""
+    photos and the reference sheet (the DP8390 controller, 16 KB of buffer
+    SRAM, BNC and AUI). Landmarks: the bright green card, the square
+    controller in its socket at the centre, the two buffer SRAMs beside it,
+    the PROM, a short row of support chips, the BNC and AUI."""
     ic = Icon()
-    card(ic, 24, 32, 106, 90, "pcbg", 3)
+    card(ic, 24, 32, 106, 90, "pcbg", 4)
     bracket(ic, 20, 34, 90)
     bnc(ic, 26, 44)
     aui(ic, 21, 60)
     fingers(ic, 36, 70, 90)
-    fingers(ic, 76, 100, 90)
-    bevel(ic, 34, 40, 58, 64, "drvbeige", 2)                   # PLCC socket
-    bevel(ic, 37, 43, 55, 61, "chipb", 3)                      # DP8390
-    for r in range(3):
-        for i in range(5):
-            chip(ic, 64 + i * 8, 38 + r * 14, 5, 9, under="pcbg")
-    for i in range(3):
-        chip(ic, 34 + i * 9, 70, 6, 12, under="pcbg")
-    return finish(ic, [], [(25, 33), (26, 33), (35, 41)], sheen_min=150)
+    bevel(ic, 46, 44, 70, 68, "drvbeige", 2)
+    bevel(ic, 49, 47, 67, 65, "chipb", 4)                      # DP8390
+    for x in (76, 88):
+        chip(ic, x, 42, 8, 26, under="pcbg")                   # buffer SRAMs
+    chip(ic, 34, 44, 6, 18, under="pcbg")
+    for i in range(6):
+        chip(ic, 36 + i * 11, 74, 8, 6, under="pcbg")
+    return finish(ic, [], [(25, 33), (26, 33), (47, 45)], sheen_min=150)
 
 
 def n3c509():
@@ -1243,51 +1241,48 @@ def pro1000():
 
 
 def orinoco():
-    """Lucid Orinoco (1999), the PC Card on its PCI adapter, top-down.
-    Sources: Lucent/Agere Orinoco PCI photos (a PCI bridge card with a slot
-    at the bracket; the silver Orinoco PC Card slid in through it, its dark
-    antenna cap sticking out). Landmarks: the PCI card, the silver PC Card
-    lying across it, the dark grey antenna cap past the bracket."""
+    """Lucid Orinoco (1999), the PC Card itself, top-down. Sources: the
+    reference sheet (a PCMCIA Type II metal card with its grey plastic
+    antenna wing past the card's end) and Lucent Orinoco photos. Landmarks:
+    the bright silver card with its pressed border, the connector strip at
+    its far end, the dark grey antenna wing at the near end. The PCI
+    adapter is left out (owner, Dec 9: standalone pieces). FLAG: the game
+    lists the part on PCI."""
     ic = Icon()
-    card(ic, 30, 36, 104, 88, "mask70", 3)
-    bracket(ic, 26, 38, 88)
-    pci_fingers(ic, 46, 96, 88)
-    for i in range(3):
-        chip(ic, 84, 42 + i * 12, 12, 8)
-    cast(ic, 32, 44, 80, 80, "mask70", 0, 3)
-    bevel(ic, 32, 44, 80, 80, "silver", 3)                     # PC Card
-    bevel(ic, 38, 50, 74, 74, "silver", 4)
-    cast(ic, 18, 46, 32, 78, "mask70", 0, 3)
-    bevel(ic, 18, 46, 32, 78, "keycap", 2)                     # antenna cap
-    for y in range(50, 75, 3):
-        ic.put(21, y, "keycap", 4)
-    return finish(ic, [((38, 50, 74, 74), lambda p: sum(p) > 400, 2, 10)], [(19, 47), (20, 47), (39, 51)], sheen_min=150)
+    cast(ic, 22, 40, 86, 88, "mask70", 0, 3)
+    bevel(ic, 22, 40, 86, 88, "silver", 3)
+    bevel(ic, 26, 44, 82, 84, "silver", 4)
+    bevel(ic, 30, 50, 66, 70, "silver", 2)                     # pressed label recess, blank
+    bevel(ic, 22, 40, 26, 88, "chipb", 3)                      # connector strip
+    for y in range(42, 87, 2):
+        ic.put(23, y, "gold", 3)
+    cast(ic, 86, 38, 108, 90, "mask70", 0, 3)
+    bevel(ic, 86, 38, 106, 90, "keycap", 3)                    # antenna wing
+    for y in range(44, 86, 4):
+        fill(ic, 90, y, 102, y + 1, "keycap", 1)
+    return finish(ic, [((26, 44, 82, 84), lambda p: sum(p) > 400, 2, 10)], [(87, 39), (88, 39), (27, 45)], sheen_min=150)
 
 
 def wmp54g():
-    """Blinksys WMP54G (2003), 54 Mbit/s Wi-Fi, PCI, top-down. Sources:
-    Linksys WMP54G photos (a short PCI card with a metal RF shield over the
-    radio, the controller, and a black screw-on antenna at the bracket).
-    Landmarks: the short card, the bright metal RF shield, the black antenna
-    lying flat off the bracket, a lamp. FLAG: board colour."""
+    """Blinksys WMP54G (2003), 54 Mbit/s Wi-Fi, PCI, top-down. Sources: the
+    reference sheet and Linksys WMP54G photos (a short blue PCI card, a metal
+    RF shield over the radio, the antenna's SMA socket on the bracket).
+    Landmarks: the short blue card, the bright metal shield, the gold SMA
+    socket on the bracket, the lamp. The screw-on antenna is left out
+    (owner, Dec 9: standalone pieces)."""
     ic = Icon()
-    card(ic, 40, 38, 104, 86, "pblue", 3)
-    bracket(ic, 36, 40, 86)
-    pci_fingers(ic, 54, 98, 86)
-    cast(ic, 48, 44, 80, 74, "mask70", 0, 2)
-    bevel(ic, 48, 44, 80, 74, "steel", 4)                      # RF shield
-    for x in range(50, 79, 4):
+    card(ic, 34, 38, 104, 86, "pblue", 3)
+    bracket(ic, 30, 40, 86)
+    pci_fingers(ic, 48, 98, 86)
+    bevel(ic, 28, 54, 34, 62, "gold", 3)                       # SMA socket
+    cast(ic, 44, 44, 78, 74, "mask70", 0, 2)
+    bevel(ic, 44, 44, 78, 74, "steel", 4)
+    for x in range(46, 77, 4):
         ic.put(x, 46, "steel", 6)
-    chip(ic, 86, 48, 12, 12, under="pblue")
-    led(ic, 90, 72, "lime")
-    bevel(ic, 34, 48, 40, 56, "steel", 3)                      # antenna base
-    cast(ic, 18, 50, 36, 54, "mask70", 0, 2)
-    for x in range(18, 36):                                    # antenna
-        ic.put(x, 50, "black", 4)
-        ic.put(x, 51, "black", 2)
-        ic.put(x, 52, "black", 1)
-    bevel(ic, 18, 49, 22, 54, "black", 3)
-    return finish(ic, [], [(41, 39), (42, 39), (49, 45)], sheen_min=150)
+    chip(ic, 84, 48, 12, 12, under="pblue")
+    led(ic, 88, 72, "lime")
+    return finish(ic, [], [(35, 39), (36, 39), (45, 45)], sheen_min=150)
+
 
 # ------------------------------------------- 5-category batch C: storage
 def drive35(ic, x0, y0, x1, y1, lid, label=True):
@@ -1337,13 +1332,20 @@ def f144():
 
 
 def cp3044():
-    """Corner CP-3044 (1989), 40 MB 3.5-inch IDE, top-down. Sources: Conner
-    CP3044 photos (a 3.5-inch drive with a black-painted lid, a white label
-    and the logic board along the base). Landmarks: the black lid with its
-    white label, the cast base, the green board edge; 3.5-inch size."""
+    """Corner CP-3044 (1989), 40 MB 3.5-inch IDE, top-down. Sources: the
+    reference sheet (low-profile 3.5-inch IDE drive, stamped steel top
+    cover, 40-pin header) and Conner CP3044 photos. Landmarks: the bright
+    stamped steel cover with its pressed rim, the white label, the 40-pin
+    header at the back; 3.5-inch size."""
     ic = Icon()
-    drive35(ic, 36, 38, 92, 98, "black")
-    return finish(ic, [], [(37, 39), (38, 39), (47, 49)], sheen_min=150)
+    drive35(ic, 36, 38, 92, 98, "steel", label=False)
+    bevel(ic, 43, 45, 85, 87, "steel", 5)                      # pressed rim
+    bevel(ic, 46, 48, 70, 62, "offwhite", 4)
+    bevel(ic, 48, 30, 82, 38, "chipb", 3)                      # 40-pin header
+    for x in range(50, 81, 2):
+        ic.put(x, 33, "gold", 4)
+        ic.put(x, 35, "gold", 2)
+    return finish(ic, [((40, 42, 88, 92), lambda p: sum(p) > 420, 2, 12)], [(37, 39), (38, 39), (47, 49)], sheen_min=150)
 
 
 def cd2x():
@@ -1534,20 +1536,14 @@ def msimm72():
 
 def a3101():
     """Archimedes 1 MB of DRAM (1987), top-down. Sources: Acorn A310 board
-    photos (the 1 MB in two long rows of DIP DRAMs beside the MEMC on the
-    green main board). Landmarks: a strip of green board with two rows of
-    eight black DIPs, the square MEMC chip at the end."""
+    photos (the 1 MB as 32 small DRAM chips in four rows of eight). Landmarks:
+    a tight block of 32 small black chips, four rows of eight. Loose chips
+    only, no board."""
     ic = Icon()
-    cast(ic, 18, 36, 106, 96, "mask70", 0, 3)
-    bevel(ic, 18, 36, 106, 94, "mask70", 3)
-    for r in range(2):
+    for r in range(4):
         for i in range(8):
-            chip(ic, 22 + i * 8, 42 + r * 24, 5, 18)
-    bevel(ic, 88, 52, 102, 66, "chipb", 3)                     # MEMC
-    for k in range(89, 102, 2):
-        ic.put(k, 51, "tinned", 3)
-        ic.put(k, 66, "tinned", 2)
-    return finish(ic, [], [(19, 37), (20, 37), (23, 43)], sheen_min=150)
+            loose(ic, 24 + i * 10, 28 + r * 19, 6, 13, "chipb" if r % 2 else "plastic")
+    return finish(ic, [], [(25, 29), (26, 29)], sheen_min=150)
 
 
 def a3104():
@@ -1570,24 +1566,25 @@ def a3104():
 
 def a1200chip():
     """Amiga 1200 2 MB Chip RAM (1992), top-down. Sources: Amiga 1200 board
-    photos (the 2 MB as four surface-mount DRAMs in a block on the green
-    main board, near the Alice chip). Landmarks: a patch of green board, the
-    four long surface-mount chips with fine legs, the square Alice chip
-    beside them."""
+    photos (the 2 MB as four long surface-mount DRAMs). Landmarks: four long
+    flat chips with fine gull-wing legs down both sides, side by side.
+    Loose chips only, no board."""
     ic = Icon()
-    cast(ic, 20, 28, 106, 100, "mask70", 0, 3)
-    bevel(ic, 20, 28, 106, 98, "mask70", 3)
     for i in range(4):
-        x = 26 + i * 14
-        bevel(ic, x, 36, x + 10, 88, "chipb", 3)
-        for k in range(38, 87, 2):
+        x = 30 + i * 18
+        cast(ic, x, 26, x + 10, 102, "mask70", 0, 3)
+        for k in range(28, 100, 2):
             ic.put(x - 1, k, "tinned", 4)
+            ic.put(x - 2, k, "tinned", 3)
             ic.put(x + 10, k, "tinned", 3)
-    bevel(ic, 84, 48, 102, 66, "chipb", 3)                     # Alice
-    for k in range(85, 102, 2):
-        ic.put(k, 47, "tinned", 3)
-        ic.put(k, 66, "tinned", 2)
-    return finish(ic, [], [(21, 29), (22, 29), (27, 37)], sheen_min=150)
+            ic.put(x + 11, k, "tinned", 2)
+        m = "chipb" if i % 2 else "plastic"
+        bevel(ic, x, 26, x + 10, 102, m, 4)
+        ic.put(x + 2, 28, m, 0)
+        fill(ic, x + 3, 50, x + 7, 78, m, 3)                     # blank stamp
+        ic.put(x + 3, 30, m, 1)
+        ic.put(x + 4, 29, m, 5)
+    return finish(ic, [], [(31, 27), (32, 27)], sheen_min=150)
 
 
 def a1200fast4():
@@ -1624,25 +1621,30 @@ def jack(ic, x, y, m="chipb"):
 
 
 def covox():
-    """Covoice Speech Thing (1987), top-down. Sources: Covox Speech Thing
-    photos (a grey DB-25 plug shell holding the resistor ladder, a cable to
-    a small speaker box). Landmarks: the grey plug shell with its row of
-    pins, the cable, the small black speaker box with its grille."""
+    """Covoice Speech Thing (1987), top-down. Sources: the reference sheet
+    (a small beige plastic dongle moulded onto a DB-25 male plug, a 3.5 mm
+    jack on its side) and Covox Speech Thing photos. Landmarks: the beige
+    dongle body, the steel DB-25 shell and its pins at one end, the round
+    jack on the side. No speaker or cable (owner, Dec 9)."""
     ic = Icon()
-    cast(ic, 24, 40, 56, 62, "mask70", 0, 3)
-    bevel(ic, 24, 40, 56, 62, "case_g", 3)                     # plug shell
-    bevel(ic, 18, 44, 24, 58, "steel", 3)                      # the pins' shroud
-    for y in range(46, 57, 2):
-        ic.put(20, y, "gold", 4)
-    for x in range(56, 70):                                    # cable
-        ic.put(x, 51, "chipb", 2)
-        ic.put(x, 52, "chipb", 0)
-    drive_frame(ic, 70, 34, 104, 80, "panel")
-    for y in range(40, 76, 3):
-        for x in range(74, 100, 3):
-            ic.put(x, y, "panel", 0)
-            ic.put(x + 1, y + 1, "panel", 4)
-    return finish(ic, [], [(25, 41), (26, 41), (71, 35)], sheen_min=150)
+    cast(ic, 40, 36, 96, 88, "mask70", 0, 3)
+    bevel(ic, 40, 36, 96, 88, "beige", 3)                      # the dongle
+    bevel(ic, 44, 40, 92, 84, "beige", 4)
+    for y in range(46, 80, 4):                                 # grip ribs
+        fill(ic, 50, y, 86, y + 1, "beige", 2)
+        fill(ic, 50, y + 1, 86, y + 2, "beige", 5)
+    for (cx, cy) in ((46, 42), (88, 42), (46, 80), (88, 80)):
+        bevel(ic, cx, cy, cx + 3, cy + 3, "steel", 3)
+    bevel(ic, 28, 44, 40, 80, "steel", 4)                      # DB-25 shell
+    for y in range(47, 78, 3):
+        ic.put(31, y, "gold", 4)
+        ic.put(35, y + 1, "gold", 3)
+    for y in range(56, 68):                                    # the 3.5 mm jack
+        for x in range(90, 102):
+            d = ((x - 96) ** 2 + (y - 62) ** 2) ** 0.5
+            if d < 5:
+                ic.put(x, y, "chipb", 0 if d < 2 else 3)
+    return finish(ic, [], [(41, 37), (42, 37), (29, 45)], sheen_min=150)
 
 
 def adlib():
@@ -1713,27 +1715,29 @@ def mt32():
 
 def lapc():
     """Rolando LAPC-I (1989), 8-bit ISA, top-down. Sources: Roland LAPC-I
-    photos (a full-length green card crowded with the MT-32's chips, the
-    big square LA chips, a MIDI header, two jacks). Landmarks: the full
-    card, the big square chips, the dense rows of DIPs, the two jacks."""
+    photos (a full-length card, the big square LA sound chips, banks of ROM
+    and RAM, two output jacks and the MIDI header). Landmarks: the two big
+    square chips at the bracket end, the long ROM chips lying in a row
+    across the middle, the MIDI header at the far end."""
     ic = Icon()
-    card(ic, 24, 32, 106, 90, "mask70", 3)
+    card(ic, 24, 32, 106, 90, "mask70", 4)
     bracket(ic, 20, 34, 90)
     jack(ic, 21, 44)
     jack(ic, 21, 56)
     fingers(ic, 40, 86, 90)
-    for x in (34, 54):
-        bevel(ic, x, 40, x + 14, 54, "chipb", 3)
-        for k in range(x + 1, x + 14, 2):
-            ic.put(k, 39, "tinned", 3)
-            ic.put(k, 54, "tinned", 2)
-    for r in range(2):
-        for i in range(8):
-            chip(ic, 34 + i * 8, 60 + r * 13, 5, 9)
-    bevel(ic, 78, 40, 100, 46, "panel", 3)                     # MIDI header
-    for x in range(80, 99, 2):
-        ic.put(x, 43, "gold", 3)
-    return finish(ic, [], [(25, 33), (26, 33), (35, 41)], sheen_min=150)
+    for y in (38, 60):
+        bevel(ic, 32, y, 48, y + 16, "chipb", 4)
+        for k in range(33, 48, 2):
+            ic.put(k, y - 1, "tinned", 4)
+            ic.put(k, y + 16, "tinned", 2)
+    for r in range(3):
+        chip(ic, 54, 40 + r * 12, 30, 6)
+    for i in range(2):
+        chip(ic, 88 + i * 8, 54, 5, 18)
+    bevel(ic, 88, 38, 102, 46, "panel", 3)
+    for x in range(90, 101, 2):
+        ic.put(x, 42, "gold", 3)
+    return finish(ic, [], [(25, 33), (26, 33), (33, 39)], sheen_min=150)
 
 
 def sb1():
@@ -1758,28 +1762,34 @@ def sb1():
 
 
 def dss():
-    """Castle Sound Source (1990), top-down. Sources: Disney Sound Source
-    photos (a small speaker box with a front grille, powered by a battery,
-    on a cable to a plug for the printer port). Landmarks: the speaker box
-    with its round grille, the cable, the small DB-25 plug. Bigger box than
-    the Speech Thing's. FLAG: box colour."""
+    """Castle Sound Source (1990), top-down. Sources: the reference sheet (a
+    cream wedge speaker box with a 9 V battery door) and Disney Sound Source
+    photos. Landmarks: the cream box with its round speaker grille, the
+    battery door with its ribbed latch. The cable and its plug are left out
+    (owner, Dec 9: standalone pieces)."""
     ic = Icon()
-    drive_frame(ic, 52, 26, 104, 92, "beige")
-    for y in range(36, 82):
-        for x in range(58, 100):
-            d = ((x - 78) ** 2 + (y - 58) ** 2) ** 0.5
-            if d < 17 and (x + y) % 3 == 0:
+    drive_frame(ic, 30, 22, 98, 104, "beige")
+    bevel(ic, 34, 26, 94, 100, "beige", 4)
+    for y in range(32, 76):
+        for x in range(40, 88):
+            d = ((x - 64) ** 2 + (y - 54) ** 2) ** 0.5
+            if d < 20 and (x + y) % 3 == 0:
                 ic.put(x, y, "beige", 0)
-            elif 17 <= d < 18.5:
+            elif 20 <= d < 21.5:
                 ic.put(x, y, "beige", 1)
-    for x in range(36, 52):
-        ic.put(x, 70, "chipb", 2)
-        ic.put(x, 71, "chipb", 0)
-    cast(ic, 20, 60, 36, 82, "mask70", 0, 3)
-    bevel(ic, 20, 60, 36, 82, "case_g", 3)
-    for y in range(63, 80, 2):
-        ic.put(22, y, "gold", 4)
-    return finish(ic, [], [(53, 27), (54, 27), (21, 61)], sheen_min=150)
+    for y in range(46, 63):                                    # speaker cone behind the grille
+        for x in range(56, 73):
+            d = ((x - 64) ** 2 + (y - 54) ** 2) ** 0.5
+            if d < 7 and (x + y) % 3 != 0:
+                ic.put(x, y, "beige", 2 if d < 3 else 3)
+    for (cx, cy) in ((36, 28), (90, 28), (36, 96), (90, 96)):
+        bevel(ic, cx, cy, cx + 3, cy + 3, "steel", 3)
+    bevel(ic, 46, 82, 82, 96, "beige", 2)                      # battery door
+    for x in range(58, 70, 2):
+        fill(ic, x, 86, x + 1, 92, "beige", 5)
+    bevel(ic, 86, 82, 92, 90, "drvbeige", 3)                   # volume knob
+    ic.put(88, 84, "drvbeige", 5)
+    return finish(ic, [], [(31, 23), (32, 23), (35, 27)], sheen_min=150)
 
 
 def pas():

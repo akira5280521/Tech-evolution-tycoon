@@ -777,46 +777,58 @@ def ti4600():
 
 
 def gf6800():
-    """Raster 6800 Ultra (2004), PCI Express. Sources: NVIDIA GeForce 6800
-    Ultra reference photos (a green card, a full-length silver shroud with a
-    copper heatsink under a window and the blower fan at the back end, a
-    power plug). Landmarks: the long silver shroud, the copper fins showing
-    through its window, the blower fan, the PCI Express fingers with their
-    key near the bracket."""
+    """Raster 6800 Ultra (2004), PCI Express. Sources: the reference sheet
+    (a sweeping copper heat-pipe cooler, blower fan) and NVIDIA GeForce 6800
+    Ultra reference photos (green board, a two-slot cooler: copper fin block
+    under a silver cover with the fan set in its back half, a power plug at
+    the end). Landmarks: the green board showing along the bottom, the
+    silver cover over the top half only, the copper fins and two copper
+    heat pipes sweeping across, the fan inside the cover's back half, the
+    plug at the top-right. FLAG: the sheet lists AGP; the game's part is
+    PCI Express."""
     ic = Icon()
-    card(ic, 24, 36, 106, 88, "mask70", 2)
+    card(ic, 24, 36, 106, 88, "mask70", 3)
     bracket(ic, 20, 38, 88)
     de15(ic, 23, 42)
     pcie_fingers(ic, 32, 94, 88)
-    shroud(ic, 30, 40, 102, 80, "alu", 3)
-    fill(ic, 36, 46, 66, 74, "cu", 1)
-    for x in range(37, 66, 3):
-        for y in range(47, 74):
-            ic.put(x, y, "cu", 4 if y < 50 else 3)
-    fan_round(ic, 84, 60, 15)
-    pwr_plug(ic, 90, 32, 3)                                    # top-right edge
-    return finish(ic, [], [(25, 37), (26, 37), (31, 41)], sheen_min=150)
+    for i in range(4):
+        chip(ic, 36 + i * 12, 72, 8, 8)
+    shroud(ic, 30, 38, 102, 68, "silver", 3)
+    fill(ic, 34, 42, 66, 64, "cu", 1)
+    for x in range(35, 66, 3):
+        for y in range(43, 64):
+            ic.put(x, y, "cu", 4 if y < 46 else 3)
+    for y in (48, 58):                                         # sweeping pipes
+        for x in range(34, 92):
+            ic.put(x, y + (x - 34) // 12, "cu", 4)
+    fan_round(ic, 84, 53, 12, "case_g")
+    pwr_plug(ic, 96, 30, 3)
+    return finish(ic, [((30, 38, 102, 68), lambda p: sum(p) > 400, 2, 10)], [(25, 37), (26, 37), (31, 39)], sheen_min=150)
 
 
 def x1800():
-    """Artix X1800 XT (2005), PCI Express. Sources: ATI Radeon X1800 XT
-    reference photos (a red board under a two-slot black cooler shroud with
-    its blower fan at the back end, red trim, a 6-pin plug). Landmarks: the
-    red board edges, the black shroud over most of the card, the round
-    blower, the 6-pin plug."""
+    """Artix X1800 XT (2005), PCI Express. Sources: the reference sheet (a
+    two-slot red card under a large clear red acrylic shroud over a copper
+    fin block, 6-pin plug). Landmarks: the red board, the see-through red
+    shroud with the copper fins showing through it, the fan in a round
+    opening near the back end, the rounded back corner of the shroud, the
+    6-pin at the end."""
     ic = Icon()
     card(ic, 24, 36, 106, 88, "pred", 2)
     bracket(ic, 20, 38, 88)
     de15(ic, 23, 42)
     pcie_fingers(ic, 32, 94, 88)
-    shroud(ic, 30, 40, 98, 80, "black", 2)
-    bevel(ic, 30, 40, 98, 43, "pred", 3)                       # red trim
-    for x in range(34, 64, 3):
-        for y in range(48, 74):
-            ic.put(x, y, "black", 3)
-    fan_round(ic, 80, 60, 15)
+    shroud(ic, 30, 40, 100, 80, "red", 2)
+    for x in range(34, 72, 3):                                 # copper fins through the acrylic
+        for y in range(44, 76):
+            ic.put(x, y, "cu", 3 if y < 47 else 2)
+    for y in range(40, 52):                                    # rounded back corner
+        for x in range(92, 100):
+            if (x - 92) ** 2 + (y - 52) ** 2 > 64:
+                ic.put(x, y, "pred", 2)
+    fan_round(ic, 84, 62, 13, "case_g")
     pwr_plug(ic, 99, 50, 2, 3)
-    return finish(ic, [], [(25, 37), (26, 37), (31, 44)], sheen_min=150)
+    return finish(ic, [], [(25, 37), (26, 37), (35, 45)], sheen_min=150)
 
 
 def gf8800():
@@ -847,67 +859,68 @@ def gf8800():
 
 def gtx280():
     """Raster GTX 280 (2008), PCI Express. Sources: NVIDIA GeForce GTX 280
-    reference photos (a fully enclosed glossy black shroud, the board
-    hidden, a blower at the back end, a 6-pin and an 8-pin plug on the top
-    edge, a bright chrome-grey trim along its top). Landmarks: the solid
-    black box with no board showing, the grey trim and bevelled panel, the
-    blower, the two plugs of different sizes."""
+    reference photos (a fully enclosed glossy black box with a grey trim
+    band, the board hidden, the round fan intake near the back end, an
+    exhaust grille at the bracket end, a 6-pin and an 8-pin plug on the top
+    edge). Landmarks: the closed black box, the grey trim, the slotted
+    exhaust grille by the bracket, the fan, two plugs of different sizes."""
     ic = Icon()
     shroud(ic, 24, 40, 106, 84, "black", 3)
-    bracket(ic, 20, 42, 84)
+    bracket(ic, 20, 42, 86)
     pcie_fingers(ic, 32, 92, 84)
-    bevel(ic, 24, 40, 106, 45, "steel", 3)                     # chrome trim
-    bevel(ic, 30, 50, 74, 78, "steel", 1)                      # panel
-    bevel(ic, 32, 52, 72, 76, "black", 2)
-    for d in range(22):                                        # chamfered stripe
-        ic.put(38 + d, 72 - d, "steel", 4)
-        ic.put(39 + d, 72 - d, "steel", 2)
-    fan_round(ic, 90, 63, 13)
+    bevel(ic, 24, 40, 106, 45, "steel", 3)                     # trim band
+    for x in range(28, 46, 3):                                 # exhaust grille
+        fill(ic, x, 50, x + 1, 78, "steel", 2)
+    bevel(ic, 50, 52, 74, 78, "black", 4)
+    fan_round(ic, 88, 63, 14, "case_g")
     pwr_plug(ic, 72, 33, 3)
     pwr_plug(ic, 86, 33, 4)
-    return finish(ic, [], [(25, 41), (26, 41), (31, 51)], sheen_min=150)
+    return finish(ic, [], [(25, 41), (26, 41), (51, 53)], sheen_min=150)
 
 
 def hd4870():
     """Artix HD 4870 (2008), PCI Express. Sources: ATI Radeon HD 4870
-    reference photos (a red board under a red translucent two-slot shroud
-    with a black panel and the blower at the back end, two 6-pin plugs).
-    Landmarks: the red shroud over the whole card, the black panel on it,
-    the blower showing through, two 6-pin plugs."""
+    reference photos (a red translucent two-slot shroud over the whole card,
+    a black panel at the bracket end, the fan set high near the back, two
+    6-pin plugs). Landmarks: the red shroud, the black panel with its vent
+    slots, the fan high and to the right, two plugs."""
     ic = Icon()
     card(ic, 24, 36, 106, 88, "pred", 2)
     bracket(ic, 20, 38, 88)
     pcie_fingers(ic, 32, 94, 88)
-    shroud(ic, 28, 40, 104, 82, "red", 2)
-    bevel(ic, 30, 46, 70, 76, "black", 2)
-    for x in range(32, 69, 4):
-        ic.put(x, 48, "black", 4)
-    fan_round(ic, 86, 61, 15)
+    shroud(ic, 28, 40, 104, 82, "red", 3)
+    bevel(ic, 30, 44, 62, 78, "black", 3)
+    for y in range(48, 76, 4):                                 # vent slots
+        fill(ic, 34, y, 58, y + 1, "black", 0)
+    fan_round(ic, 84, 56, 14, "black")
     pwr_plug(ic, 74, 30, 3)
     pwr_plug(ic, 88, 30, 3)
-    return finish(ic, [], [(25, 37), (26, 37), (29, 41)], sheen_min=150)
+    return finish(ic, [], [(25, 37), (26, 37), (31, 45)], sheen_min=150)
 
 
 def hd5870():
     """Artix 5870 (2009), PCI Express. Sources: ATI Radeon HD 5870 reference
-    photos (a long, fully enclosed black shroud with red stripes along its
-    sides, the blower at the back end, two 6-pin plugs at the back edge).
-    Landmarks: the long black box, the two bold red stripes, the blower,
-    the plugs at the end."""
+    photos (a long fully enclosed black shroud reaching past the board with
+    red stripes along it and two red-rimmed vents at the far end, the fan
+    nearer the middle, two 6-pin plugs at the end). Landmarks: the long
+    black box, the red stripes, the two red-rimmed vents at the end, the
+    fan near the middle."""
     ic = Icon()
-    shroud(ic, 24, 40, 104, 84, "black", 2)
+    shroud(ic, 24, 40, 106, 84, "black", 3)
     bracket(ic, 20, 42, 84)
     pcie_fingers(ic, 32, 92, 84)
-    for y in (44, 77):                                         # red stripes
-        for x in range(26, 102):
-            ic.put(x, y, "red", 3 if x < 70 else 2)
-            ic.put(x, y + 1, "red", 2)
-            ic.put(x, y + 2, "red", 1)
-    bevel(ic, 30, 52, 68, 72, "black", 3)
-    fan_round(ic, 86, 62, 13)
+    for y in (44, 79):                                         # red stripes
+        for x in range(26, 104):
+            ic.put(x, y, "red", 3)
+            ic.put(x, y + 1, "red", 1)
+    fan_round(ic, 62, 62, 14, "case_g")
+    for cy in (54, 70):                                        # the two vents
+        bevel(ic, 88, cy - 5, 102, cy + 5, "red", 2)
+        fill(ic, 90, cy - 3, 100, cy + 3, "black", 0)
     pwr_plug(ic, 104, 48, 1, 3)
     pwr_plug(ic, 104, 64, 1, 3)
-    return finish(ic, [], [(25, 41), (26, 41), (31, 53)], sheen_min=150)
+    return finish(ic, [], [(25, 41), (26, 41), (89, 50)], sheen_min=150)
+
 
 # ------------------------------------- 5-category batch C (2010-2019 cards)
 def blower_end(ic, cx, cy, r):
@@ -942,65 +955,76 @@ def gtx480():
 def hd7970():
     """Alder 7970 (2012), PCI Express. Sources: HotHardware, LanOC and
     TechPowerUp (a curved black blower shroud with red plastic accents along
-    its contours, the blower at the back end, a 6-pin and an 8-pin plug on
-    the top at the far end). Landmarks: the black box, the red accent sweep,
-    the blower, the two plugs. FLAG: the red contour drawn as one sweep."""
+    its contours and a tapered back end, a 6-pin and an 8-pin plug on the
+    top at the far end). Landmarks: the black shroud with its tapered,
+    cut-away back end, the red sweep, the fan set in the middle, the two
+    plugs. FLAG: the red contour drawn as one sweep."""
     ic = Icon()
-    shroud(ic, 24, 40, 106, 86, "black", 2)
+    shroud(ic, 24, 40, 106, 86, "black", 3)
     bracket(ic, 20, 42, 86)
     pcie_fingers(ic, 32, 92, 86)
-    for d in range(30):                                        # the red diagonal
-        for w in range(4):
-            ic.put(38 + d + w, 82 - d, "red", 3 - w // 2)
-    bevel(ic, 30, 46, 64, 60, "black", 3)
-    blower_end(ic, 88, 63, 14)
-    pwr_plug(ic, 72, 32, 3)
-    pwr_plug(ic, 86, 32, 4)
-    return finish(ic, [], [(25, 41), (26, 41), (39, 81)], sheen_min=150)
+    for y in range(40, 87):                                    # tapered back end
+        for x in range(96, 107):
+            if x - 96 > (y - 40) * 0.25:
+                ic.put(x, y, "pcbblk", 2)
+    for d in range(34):                                        # red sweep
+        for w in range(3):
+            ic.put(32 + d + w, 80 - d // 2, "red", 3 - w)
+    fan_round(ic, 68, 60, 14, "case_g")
+    pwr_plug(ic, 84, 32, 3)
+    pwr_plug(ic, 96, 32, 4)
+    return finish(ic, [], [(25, 41), (26, 41), (33, 79)], sheen_min=150)
 
 
 def gtx680():
     """Raster GTX 680 (2012), PCI Express. Sources: bit-tech, Hexus and PC
-    Perspective reviews of the reference card (a glossy black plastic blower
-    shroud with green trim and angled faces; two 6-pin plugs stacked one
-    above the other, facing each other, on the top edge). Landmarks: the
-    glossy black shroud with its angled facets, the thin green trim, the
-    blower, the stacked plugs (a step, not side by side)."""
+    Perspective reviews of the reference card (a black plastic blower shroud
+    with angled faces and green trim; the fan set well in from the end; two
+    6-pin plugs stacked facing each other on the top edge). Landmarks: the
+    angled facets meeting in a ridge, the green trim, the fan set inward,
+    the stacked plugs. FLAG: the sheet calls it matte with foam inserts;
+    reviews say glossy."""
     ic = Icon()
-    shroud(ic, 24, 40, 106, 86, "black", 2)
+    shroud(ic, 24, 40, 106, 86, "black", 3)
     bracket(ic, 20, 42, 86)
     pcie_fingers(ic, 32, 92, 86)
-    for x in range(26, 104):                                   # green trim
-        ic.put(x, 42, "lime", 1)
-    for d in range(16):                                        # angled facets
-        ic.put(30 + d, 48 + d, "black", 5)
-        ic.put(30 + d, 80 - d, "black", 4)
-    bevel(ic, 46, 54, 66, 74, "black", 3)
-    blower_end(ic, 86, 65, 14)
-    pwr_plug(ic, 76, 31, 3)                                    # stacked plugs
-    pwr_plug(ic, 80, 35, 3)
-    return finish(ic, [], [(25, 41), (26, 41), (31, 49)], sheen_min=150)
+    for x in range(26, 104):
+        ic.put(x, 42, "lime", 2)
+    for y in range(44, 84):                                    # the faceted ridge
+        k = abs(y - 63)
+        for x in range(28, 46 - k // 2):
+            ic.put(x, y, "black", 5 if y < 63 else 1)
+    fan_round(ic, 76, 63, 15, "case_g")
+    pwr_plug(ic, 52, 31, 3)                                    # stacked plugs
+    pwr_plug(ic, 56, 35, 3)
+    return finish(ic, [], [(25, 41), (26, 41), (29, 45)], sheen_min=150)
 
 
 def r290x():
     """Alder 290X (2013), PCI Express. Sources: KitGuru, bit-tech and
-    TechPowerUp (a black plastic blower shroud with red highlights, a black
-    board, a 6-pin and an 8-pin plug; the R9 shroud's raised-dot texture). Landmarks: the
-    dotted black panel, the red accents at both ends, the blower."""
+    TechPowerUp (a black plastic blower shroud with red indented accents and
+    an angular outline, a black board, a 6-pin and an 8-pin plug; no
+    CrossFire bridge fingers). Landmarks: the angular shroud with its
+    chamfered corners, the dot field, the red indents in the chamfers, the
+    small fan right at the back end."""
     ic = Icon()
-    shroud(ic, 24, 40, 106, 86, "black", 2)
+    shroud(ic, 24, 40, 106, 86, "black", 3)
     bracket(ic, 20, 42, 86)
     pcie_fingers(ic, 32, 92, 86)
-    for y in range(46, 82, 3):                                 # dot texture
-        for x in range(32, 72, 3):
+    for d in range(10):                                        # chamfers with red indents
+        for k in range(10 - d):
+            ic.put(24 + d + 0, 40 + k, "pcbblk", 1)
+            ic.put(105 - d, 85 - k, "pcbblk", 1)
+        ic.put(24 + d, 50 - d, "red", 3)
+        ic.put(105 - d, 75 + d, "red", 3)
+    for y in range(48, 80, 3):
+        for x in range(34, 78, 3):
             ic.put(x, y, "black", 5)
             ic.put(x + 1, y + 1, "black", 0)
-    for x0 in (25, 100):
-        bevel(ic, x0, 44, x0 + 4, 82, "red", 2)
-    blower_end(ic, 86, 63, 14)
+    fan_round(ic, 92, 58, 11, "case_g")
     pwr_plug(ic, 72, 32, 3)
     pwr_plug(ic, 86, 32, 4)
-    return finish(ic, [], [(25, 41), (26, 41), (33, 47)], sheen_min=150)
+    return finish(ic, [], [(25, 51), (26, 51), (35, 49)], sheen_min=150)
 
 
 def gtx980():
@@ -1023,47 +1047,45 @@ def gtx980():
 
 
 def gtx1080():
-    """Raster 1080 (2016), PCI Express. Sources: NVIDIA GeForce GTX 1080
-    Founders Edition photos (a faceted shroud, silver and black triangular
-    panels, the blower at the back end, one 8-pin plug). Landmarks: the
-    angled facets, light and dark, the blower, the single plug."""
-    ic = Icon()
-    shroud(ic, 24, 40, 106, 86, "black", 2)
-    bracket(ic, 20, 42, 86)
-    pcie_fingers(ic, 32, 92, 86)
-    for y in range(41, 85):                                    # facets
-        for x in range(25, 105):
-            if x - 25 < (y - 41) * 0.8 or 104 - x < (84 - y) * 0.5:
-                ic.put(x, y, "silver", 3 if x + y < 120 else 2)
-    for d in range(18):
-        ic.put(46 + d, 78 - d, "silver", 4)
-    blower_end(ic, 86, 63, 13)
-    pwr_plug(ic, 86, 32, 4)
-    return finish(ic, [], [(25, 41), (26, 41), (27, 43)], sheen_min=150)
-
-
-def vega64():
-    """Alder Vega 64 (2017), PCI Express. Sources: PCWorld, bit-tech and
-    Guru3D reviews (the basic reference card is a black blower box, 270 mm,
-    two 8-pin plugs; the logo on its top edge glows red; a brushed-aluminium
-    Limited Edition also sold). Landmarks: the black box with its fine
-    panel lines, the red glow along the top edge, the small red cube mark
-    in the corner, the blower, two 8-pin plugs. FLAG: the basic black
-    finish is drawn, not the brushed Limited Edition."""
+    """Raster 1080 (2016), PCI Express. Sources: the reference sheet (a
+    faceted silver and black die-cast shroud, radial blower, one 8-pin).
+    Landmarks: the big triangular silver facets meeting at a point under
+    the fan, the black between them, the fan set high, the single plug."""
     ic = Icon()
     shroud(ic, 24, 40, 106, 86, "black", 3)
     bracket(ic, 20, 42, 86)
     pcie_fingers(ic, 32, 92, 86)
-    for x in range(40, 90):                                    # the red glow, top edge
-        ic.put(x, 41, "red", 3)
-        ic.put(x, 42, "red", 1)
-    for y in (52, 64, 76):                                     # panel lines
-        fill(ic, 28, y, 70, y + 1, "black", 1)
-    bevel(ic, 98, 46, 104, 52, "red", 3)                       # the cube
-    blower_end(ic, 84, 64, 14)
+    for y in range(41, 85):                                    # facets
+        for x in range(25, 105):
+            if x - 25 < (y - 41) * 0.9 or 104 - x < (84 - y) * 0.6:
+                ic.put(x, y, "silver", 4 if x + y < 120 else 2)
+    for d in range(20):
+        ic.put(44 + d, 80 - d, "silver", 5)
+    fan_round(ic, 82, 56, 13, "black")
+    pwr_plug(ic, 90, 32, 4)
+    return finish(ic, [], [(25, 41), (26, 41), (27, 43)], sheen_min=150)
+
+
+def vega64():
+    """Alder Vega 64 (2017), PCI Express. Sources: the reference sheet (the
+    Limited Edition: a brushed silver anodised aluminium box, a red corner
+    cube, one blower fan) and PCWorld/bit-tech (two 8-pin plugs). Landmarks:
+    the boxy brushed-silver shroud with its fine horizontal grain, the red
+    cube at the corner, the fan, two 8-pin plugs. FLAG: the Limited Edition
+    finish, per the sheet; the basic card was black."""
+    ic = Icon()
+    shroud(ic, 24, 40, 106, 86, "silver", 3)
+    bracket(ic, 20, 42, 86)
+    pcie_fingers(ic, 32, 92, 86)
+    for y in range(43, 84, 2):                                 # brushed grain
+        for x in range(26, 104):
+            if (x * 7 + y * 3) % 5 == 0:
+                ic.put(x, y, "silver", 4 if y < 60 else 2)
+    bevel(ic, 98, 44, 104, 50, "red", 3)                       # the cube
+    fan_round(ic, 84, 66, 13, "black")
     pwr_plug(ic, 70, 32, 4)
     pwr_plug(ic, 86, 32, 4)
-    return finish(ic, [], [(25, 41), (26, 41), (99, 47)], sheen_min=150)
+    return finish(ic, [((24, 40, 106, 86), lambda p: sum(p) > 420, 2, 12)], [(25, 41), (26, 41), (99, 45)], sheen_min=150)
 
 
 def rtx2080():
@@ -1087,22 +1109,27 @@ def rtx2080():
 def rx5700xt():
     """Alder 5700 XT (2019), PCI Express. Sources: KitGuru, bit-tech and
     LanOC (a dark grey aluminium blower shroud with grooves cut into it and
-    the "contour" dent, the blower at the back end, an 8-pin and a 6-pin
-    plug).
-    Landmarks: the grey shroud, the dent's lit and shaded faces, the blower."""
+    the "contour" dent, red accent lines per the reference sheet, the fan at
+    the back end, an 8-pin and a 6-pin plug). Landmarks: the grey shroud
+    with its long grooves, the dent's lit and shaded faces, the red accent
+    line, the fan."""
     ic = Icon()
-    shroud(ic, 24, 40, 106, 86, "case_g", 2)
+    shroud(ic, 24, 40, 106, 86, "case_g", 3)
     bracket(ic, 20, 42, 86)
     pcie_fingers(ic, 32, 92, 86)
+    for y in (46, 80):                                         # grooves
+        fill(ic, 28, y, 70, y + 1, "case_g", 1)
     for d in range(36):                                        # the dent
-        ic.put(30 + d, 50 + d // 2, "case_g", 5)
-        ic.put(30 + d, 51 + d // 2, "case_g", 4)
-        ic.put(30 + d, 53 + d // 2, "case_g", 0)
-        ic.put(30 + d, 54 + d // 2, "case_g", 1)
-    blower_end(ic, 86, 63, 14)
+        ic.put(30 + d, 52 + d // 2, "case_g", 6)
+        ic.put(30 + d, 53 + d // 2, "case_g", 5)
+        ic.put(30 + d, 55 + d // 2, "case_g", 0)
+        ic.put(30 + d, 56 + d // 2, "case_g", 1)
+    for x in range(26, 104):                                   # red accent line
+        ic.put(x, 84, "red", 3)
+    fan_round(ic, 88, 63, 13, "black")
     pwr_plug(ic, 72, 32, 4)
     pwr_plug(ic, 88, 32, 3)
-    return finish(ic, [], [(25, 41), (26, 41), (31, 51)], sheen_min=150)
+    return finish(ic, [], [(25, 41), (26, 41), (31, 53)], sheen_min=150)
 
 
 ICONS = {

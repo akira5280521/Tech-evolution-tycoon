@@ -21,8 +21,10 @@ b-a310, b-4dx2, b-420tx, b-vlb, b-a1200.
 Part B mini-batch 1 (signed off as-is, Dec 9): the three Part A boards #224 added (b-a2000,
 b-nextcube, b-a4000), then b-430lx, b-nxvl, b-430nx, b-pm6100, b-430fx,
 b-440fx.
-Part B mini-batch 2 (1997-1999): b-430tx, b-440lx, b-mvp3, b-440bx,
+Part B mini-batch 2 (1997-1999, signed off as-is, Dec 9): b-430tx, b-440lx, b-mvp3, b-440bx,
 b-imac, b-be6, b-amd750, b-820, b-bp6.
+Part B mini-batch 3 (2000-2003): b-kt7, b-815e, b-pro133a, b-845,
+b-kt266a, b-850, b-8rda, b-875p, b-ic7.
 
 Camera (owner, Dec 8, docs/game-rules.md "Camera and framing"): straight
 top-down for boards, straight front elevation for front-panel systems; no
@@ -37,6 +39,7 @@ and right, the outline, and a cold 1 px rim on the right and lower right.
 
 Usage: python3 scripts/art/icon_batch3b_boards.py [public/icons]
 """
+import math
 import os
 import sys
 
@@ -2074,12 +2077,12 @@ def b440fx():
 
 
 # ------------------------------------------- Part B mini-batch 2 (1997-1999)
-def dimm_v(ic, x0, y0, y1, chips=True):
+def dimm_v(ic, x0, y0, y1, chips=True, m="panel"):
     """A 168-pin DIMM socket running front to back, seen from above: the
     black socket, the white latches at both ends, and the module's top edge
     with a row of chip tops."""
     cast(ic, x0, y0, x0 + 4, y1, "mask70", 0)
-    bevel(ic, x0, y0, x0 + 4, y1, "panel", 2)
+    bevel(ic, x0, y0, x0 + 4, y1, m, 2)
     bevel(ic, x0, y0 - 2, x0 + 4, y0 + 1, "white", 3)
     bevel(ic, x0, y1 - 1, x0 + 4, y1 + 2, "white", 3)
     for y in range(y0 + 2, y1 - 1):
@@ -2148,7 +2151,7 @@ def ide(ic, x0, y0, y1, m="panel"):
         ic.put(x0 + 3, y, "gold", 2)
 
 
-def atx_slots(ic, isa, pci, agp=True, amr=False, top=60, x=22):
+def atx_slots(ic, isa, pci, agp=True, amr=False, top=60, x=22, agp_m="vlbrown"):
     """The expansion slots of an ATX board along the left: black ISA, white
     PCI, then the brown AGP (set back from the others) and a short AMR."""
     for _ in range(isa):
@@ -2158,7 +2161,7 @@ def atx_slots(ic, isa, pci, agp=True, amr=False, top=60, x=22):
         slot_v(ic, x, top + 4, x + 4, 100, "white")
         x += 7
     if agp:
-        slot_v(ic, x, top + 8, x + 4, 92, "vlbrown")
+        slot_v(ic, x, top + 8, x + 4, 92, agp_m)
         x += 7
     if amr:
         slot_v(ic, x, 92, x + 4, 106, "vlbrown")
@@ -2396,6 +2399,289 @@ def bp6():
     return light(ic)
 
 
+# ------------------------------------------- Part B mini-batch 3 (2000-2003)
+def cpu_pkg(ic, x0, y0, s, kind):
+    """A processor seen from above, sitting in its socket: the package and
+    what shows on top of it. thunderbird: ceramic with the bare die and its
+    four foam pads; xp: brown organic with the bare die; fcpga: the green
+    Pentium III package with its bare die; ihs: the Pentium 4's nickel
+    heat spreader."""
+    if kind == "thunderbird":
+        bevel(ic, x0, y0, x0 + s, y0 + s, "cer", 3)
+        for px, py in ((2, 2), (s - 4, 2), (2, s - 4), (s - 4, s - 4)):
+            fill(ic, x0 + px, y0 + py, x0 + px + 2, y0 + py + 2, "foam", 2)
+    elif kind == "xp":
+        bevel(ic, x0, y0, x0 + s, y0 + s, "vlbrown", 3)
+    elif kind == "fcpga":
+        bevel(ic, x0, y0, x0 + s, y0 + s, "mask70", 4)
+    if kind == "ihs":
+        bevel(ic, x0, y0, x0 + s, y0 + s, "mask70", 4)
+        bevel(ic, x0 + 2, y0 + 2, x0 + s - 2, y0 + s - 2, "alu", 4)
+    else:
+        c = s // 2
+        bevel(ic, x0 + c - 3, y0 + c - 2, x0 + c + 3, y0 + c + 3, "pblue", 2)
+
+
+def sock(ic, x0, y0, s, kind):
+    """A white ZIF socket (Socket A, Socket 370) with its processor."""
+    zif(ic, x0, y0, s, chip_in=False)
+    cpu_pkg(ic, x0 + 2, y0 + 2, s - 4, kind)
+
+
+def s478(ic, x0, y0):
+    """Socket 478 inside the black heatsink retention frame, with a
+    Pentium 4 under its heat spreader."""
+    cast(ic, x0, y0, x0 + 30, y0 + 30, "mask70", 0, 2)
+    bevel(ic, x0, y0, x0 + 30, y0 + 30, "panel", 3)          # the retention frame
+    fill(ic, x0 + 3, y0 + 3, x0 + 27, y0 + 27, "mask70", 1)
+    for cx, cy in ((0, 0), (26, 0), (0, 26), (26, 26)):      # its corner posts
+        bevel(ic, x0 + cx, y0 + cy, x0 + cx + 4, y0 + cy + 4, "panel", 5)
+    zif(ic, x0 + 5, y0 + 5, 19, chip_in=False)
+    cpu_pkg(ic, x0 + 7, y0 + 7, 15, "ihs")
+
+
+def fan_round(ic, cx, cy, r, m="black"):
+    """A small round fan from above: frame, five blades, the hub."""
+    for y in range(cy - r - 1, cy + r + 2):
+        for x in range(cx - r - 1, cx + r + 2):
+            d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+            if d <= r + 1.2:
+                ic.put(x + 2, y + 2, "mask70", 0)
+    for y in range(cy - r - 1, cy + r + 2):
+        for x in range(cx - r - 1, cx + r + 2):
+            d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+            if d > r + 1.2:
+                continue
+            if d > r - 0.3:
+                ic.put(x, y, m, 3 if x + y < cx + cy else 1)
+            elif d < 2.2:
+                ic.put(x, y, m, 4)
+            else:
+                a = (math.atan2(y - cy, x - cx) + d * 0.18) % (2 * math.pi / 5)
+                ic.put(x, y, m, 3 if a < 0.55 else 0)
+
+
+def sata(ic, x0, y0, m="red"):
+    """A SATA port seen from above: the small L-shaped plastic key."""
+    bevel(ic, x0, y0, x0 + 4, y0 + 7, m, 2)
+    for y in range(y0 + 1, y0 + 6):
+        ic.put(x0 + 2, y, m, 0)
+    ic.put(x0 + 1, y0 + 5, m, 0)
+
+
+def kt7():
+    """The Bitty KT7 (2000), a VIA KT133 Socket A board, top-down. Sources:
+    AnandTech KT7-RAID review (Socket A, KT133, three DIMMs, one AGP, six
+    PCI, one shared ISA); Hexus (the HPT370's extra IDE headers are aqua
+    green); AnandTech KT7A (the north bridge under Abit's own fan, right by
+    the socket). Landmarks: the white Socket A with a Thunderbird (bare die,
+    four foam pads), the north bridge fan, three DIMMs, the AGP, six PCI and
+    one ISA slot, four IDE headers, two of them aqua. FLAG: board colour."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    atx_slots(ic, 1, 6)
+    sock(ic, 60, 24, 22, "thunderbird")                      # Socket A
+    fan_round(ic, 70, 56, 6)                                 # KT133 north bridge fan
+    for i in range(3):
+        dimm_v(ic, 90 + i * 6, 26, 66)
+    for i in range(4):                                       # IDE, two aqua (HPT370)
+        ide(ic, 22 + i * 9, 24, 52, "panel" if i < 2 else "teal")
+    plcc(ic, 88, 78, 11)                                     # 686A south bridge
+    plcc(ic, 88, 92, 9)                                      # HPT370
+    return light(ic)
+
+
+def i815e():
+    """A Chipwright 815E board (2000), Socket 370, top-down. Sources:
+    AnandTech i815 roundup (every 815 board is Socket 370; the GMCH and the
+    ICH2, which brought the CNR slot; three DIMMs, two qualified at PC133);
+    AnandTech (Chaintech CT-6OJV2: three DIMMs, six PCI, CNR, AGP, no ISA).
+    Landmarks: the white Socket 370 with a green FC-PGA Pentium III, the
+    graphics-carrying GMCH under its heatsink, the blue VGA port of its
+    built-in graphics on the port row, three DIMMs, AGP, six PCI and a short
+    brown CNR, the ICH2. FLAG: board colour; layout."""
+    ic = Icon()
+    board(ic, 18, 24, 110, 108)
+    dshell(ic, 22, 18, 12)                                   # serial
+    bevel(ic, 38, 18, 50, 24, "pblue", 3)                    # VGA, from the GMCH
+    for x in range(40, 49, 2):
+        ic.put(x, 21, "pblue", 0)
+    atx_slots(ic, 0, 6, amr=True)
+    sock(ic, 60, 28, 21, "fcpga")                            # Socket 370
+    nb_sink(ic, 62, 54, 13)                                  # 82815E GMCH
+    for i in range(3):
+        dimm_v(ic, 90 + i * 6, 30, 70)
+    ide(ic, 22, 30, 54)
+    ide(ic, 30, 30, 54)
+    plcc(ic, 90, 82, 12)                                     # ICH2
+    return light(ic)
+
+
+def pro133a():
+    """A VIA Apollo Pro133A board (2000), Socket 370, top-down. Sources:
+    AnandTech (the VT82C694X north bridge for AGP 4x, a 596B or 686A south
+    bridge); Tom's Hardware 694X roundup (three DIMMs, 4 PCI and 1 ISA, AGP
+    and AMR typical); PC World (Abit SE6: three DIMMs, four PCI). Landmarks:
+    the white Socket 370 with an FC-PGA Pentium III, the 694X with its
+    heatsink, three DIMMs, AGP, four PCI, the ISA slot an 815 board no longer
+    has, the short AMR, the 686A. FLAG: board colour; layout."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    atx_slots(ic, 1, 4, amr=True)
+    sock(ic, 64, 26, 21, "fcpga")                            # Socket 370
+    nb_sink(ic, 66, 54, 12)                                  # VT82C694X
+    for i in range(3):
+        dimm_v(ic, 92 + i * 6, 28, 70)
+    ide(ic, 22, 26, 52)
+    ide(ic, 30, 26, 52)
+    plcc(ic, 42, 30, 12)                                     # 686A
+    plcc(ic, 88, 82, 10)                                     # I/O chip
+    return light(ic)
+
+
+def i845():
+    """A Chipwright 845 board (2001), Socket 478, top-down. Sources: Tom's
+    Hardware (the 845 arrived in July 2001 for Socket 423/478 Pentium 4s,
+    after the Rambus 850); Wikipedia Intel 850 (Socket 478, 400 MHz bus);
+    Intel D845 boards (PC133 SDRAM in three DIMMs, the ICH2, a CNR).
+    Landmarks: the black heatsink retention frame round Socket 478 and the
+    Pentium 4 heat spreader, the MCH under its heatsink, three SDRAM DIMMs,
+    AGP, six PCI, a CNR, the ICH2. FLAG: board colour; layout."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    atx_slots(ic, 0, 6, amr=True)
+    s478(ic, 54, 22)                                         # Socket 478 in its frame
+    nb_sink(ic, 60, 58, 12)                                  # 82845 MCH
+    for i in range(3):
+        dimm_v(ic, 92 + i * 6, 26, 70)
+    ide(ic, 22, 26, 52)
+    ide(ic, 30, 26, 52)
+    plcc(ic, 90, 82, 12)                                     # ICH2
+    return light(ic)
+
+
+def kt266a():
+    """A VIA KT266A board (2001), Socket A with DDR, top-down. Sources:
+    AnandTech (the VT8366A north bridge and VT8233 south bridge on V-Link;
+    Abit KR7A: four DDR DIMMs and six PCI; most KT266A boards have three);
+    Tom's Hardware (KR7A: six PCI, AGP 4x, a RAID controller, four DIMMs for
+    PC2100). Landmarks: the Socket A with a brown Athlon XP, the 8366A
+    under its heatsink, four DDR DIMMs, AGP, six PCI and no ISA, the
+    VT8233. FLAG: board colour; four DIMMs as on the KR7A."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    atx_slots(ic, 0, 6)
+    sock(ic, 58, 24, 22, "xp")                               # Socket A, Athlon XP
+    nb_sink(ic, 62, 54, 13)                                  # VT8366A
+    for i in range(4):                                       # four DDR DIMMs
+        dimm_v(ic, 86 + i * 6, 26, 70)
+    ide(ic, 22, 26, 52)
+    ide(ic, 30, 26, 52)
+    plcc(ic, 88, 84, 11)                                     # VT8233
+    return light(ic)
+
+
+def i850():
+    """A Chipwright 850 board (2001), Rambus for the Pentium 4, top-down.
+    Sources: Wikipedia Intel 850 (82850 MCH, dual-channel RDRAM, four PC800
+    RIMM slots, AGP 4x; Socket 423 or 478); AnandTech 850 roundup (two RIMMs
+    per channel, so modules go in matched pairs and empty slots take
+    CRIMMs); Intel D850MD/MV guide (the ICH2). Landmarks: four RIMM slots
+    with a heat-spread pair and a CRIMM pair, Socket 478 in its frame, the
+    big MCH heatsink, AGP, five PCI and a CNR. FLAG: board colour; layout."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    atx_slots(ic, 0, 5, amr=True)
+    s478(ic, 50, 22)                                         # Socket 478
+    nb_sink(ic, 56, 58, 15)                                  # 82850 MCH
+    rimm_v(ic, 84, 26, 72)                                   # channel A, B: a pair
+    rimm_v(ic, 90, 26, 72)
+    rimm_v(ic, 98, 26, 72, spreader=False)                   # CRIMMs
+    rimm_v(ic, 104, 26, 72, spreader=False)
+    plcc(ic, 90, 84, 12)                                     # ICH2
+    return light(ic)
+
+
+def rda8():
+    """The Epoxy 8RDA+ (2002), an nForce2 Socket A board, top-down. Sources:
+    Hexus (Epox's dark green board; a passive north bridge heatsink; three
+    DDR DIMMs; the purple AGP slot carried over from its VIA boards; six
+    PCI); AnandTech (nForce2 SPP and MCP-T; AGP 8x, six PCI; the IDE ports
+    pushed low). Landmarks: the purple AGP slot, the Socket A with an
+    Athlon XP, the big passive SPP heatsink, three DIMMs, six PCI, the
+    MCP-T, the debug LED. FLAG: chip positions."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    atx_slots(ic, 0, 6, agp_m="magenta")
+    sock(ic, 58, 24, 22, "xp")                               # Socket A
+    heatsink(ic, 60, 52, 80, 70, 2)                          # passive SPP cooler
+    for i in range(3):
+        dimm_v(ic, 90 + i * 6, 26, 70)
+    ide(ic, 90, 78, 104)                                     # IDE, set low
+    ide(ic, 98, 78, 104)
+    plcc(ic, 26, 30, 12)                                     # MCP-T
+    bevel(ic, 42, 30, 50, 36, "chipb", 2)                    # debug LED display
+    fill(ic, 43, 31, 49, 35, "ledred", 2)
+    return light(ic)
+
+
+def i875p():
+    """A Chipwright 875P "Canterwood" board (2003), top-down. Sources:
+    HotHardware IC7-MAX3 specs (875P with the ICH5, CSA gigabit, dual-channel
+    DDR400); 3DNews (Socket 478 Pentium 4 at 400-800 MHz bus); Tom's
+    Hardware 865/875 roundup. Landmarks: Socket 478 in its frame, four DDR
+    DIMMs colour-coded in two channel pairs, the 875P MCH heatsink, AGP 8x,
+    five PCI, the ICH5 with its two red SATA ports. FLAG: board colour;
+    DIMM colours."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    atx_slots(ic, 0, 5)
+    s478(ic, 50, 22)                                         # Socket 478
+    nb_sink(ic, 56, 58, 14)                                  # 82875P MCH
+    for i in range(4):                                       # two channel pairs
+        dimm_v(ic, 84 + i * 6, 26, 70, m="blue" if i % 2 == 0 else "panel")
+    plcc(ic, 88, 80, 12)                                     # ICH5
+    sata(ic, 88, 96)
+    sata(ic, 95, 96)
+    ide(ic, 102, 78, 104)
+    return light(ic)
+
+
+def ic7():
+    """The Bitty IC7-MAX3 (2003), an 875P board with OTES cooling, top-down.
+    Sources: HotHardware (875P and ICH5R, CSA gigabit; OTES draws the hot air
+    off the CPU power MOSFETs; the north bridge under an orb-like fan;
+    rounded board corners); 3DNews (four-channel Serial ATA RAID on top of
+    the ICH5's two; four DDR DIMMs); Hexus (OTES on the left of the board).
+    Landmarks: the OTES heatpipe and its black blower over the power stage,
+    the orb fan on the north bridge, Socket 478 in its frame, four DIMMs,
+    six SATA ports, AGP and five PCI. FLAG: board colour; OTES drawn from
+    descriptions."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    for cx, cy in ((18, 20), (109, 20), (18, 107), (109, 107)):   # rounded corners
+        ic.put(cx, cy, "mask70", 0)
+    atx_slots(ic, 0, 5)
+    s478(ic, 54, 24)                                         # Socket 478
+    bevel(ic, 22, 24, 50, 34, "black", 3)                    # OTES blower housing
+    for x in range(24, 48, 2):
+        ic.put(x, 29, "black", 0)
+    for x in range(30, 56):                                  # the copper heatpipe
+        ic.put(x, 37, "cu", 4)
+        ic.put(x, 38, "cu", 2)
+    for y in range(37, 54):
+        ic.put(52, y, "cu", 4)
+        ic.put(53, y, "cu", 2)
+    fan_round(ic, 66, 66, 6, "silver")                       # orb north bridge fan
+    for i in range(4):
+        dimm_v(ic, 86 + i * 6, 26, 70, m="blue" if i % 2 == 0 else "panel")
+    for i in range(3):                                       # six SATA ports
+        sata(ic, 86 + i * 7, 80)
+        sata(ic, 86 + i * 7, 90, "red" if i == 0 else "black")
+    plcc(ic, 92, 98, 8)                                      # ICH5R
+    return light(ic)
+
+
 ICONS = {
     "bench/b-altair": altair, "bench/b-altair680": altair680, "bench/b-imsai": imsai,
     "bench/b-orchard1": orchard1, "bench/b-orchard2": orchard2, "bench/b-orchard2p": orchard2p,
@@ -2420,6 +2706,9 @@ ICONS = {
     "bench/b-430tx": b430tx, "bench/b-440lx": b440lx, "bench/b-mvp3": mvp3,
     "bench/b-440bx": b440bx, "bench/b-imac": imac_g3, "bench/b-be6": be6,
     "bench/b-amd750": amd750, "bench/b-820": i820, "bench/b-bp6": bp6,
+    "bench/b-kt7": kt7, "bench/b-815e": i815e, "bench/b-pro133a": pro133a,
+    "bench/b-845": i845, "bench/b-kt266a": kt266a, "bench/b-850": i850,
+    "bench/b-8rda": rda8, "bench/b-875p": i875p, "bench/b-ic7": ic7,
 }
 
 

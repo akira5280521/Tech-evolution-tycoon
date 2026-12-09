@@ -17,8 +17,8 @@ const cpusFor = (b) => BENCH_CPUS.filter((c) => cpuFitsBoard(c, b) === null);
 
 const NEW_BOARDS = ["b-815e", "b-pro133a", "b-nf3gb", "b-p45", "b-790fx-am3", "b-h55", "b-b460", "b-z490", "b-b560", "b-z590", "b-x870e", "b-a2000", "b-a4000", "b-nextcube"];
 // New boards whose art has landed (Part B mini-batch 1, Dec 8; mini-batches
-// 3 and 4, Dec 9): out of ICON_QUEUE.
-const DRAWN = new Set(["b-a2000", "b-a4000", "b-nextcube", "b-815e", "b-pro133a", "b-nf3gb"]);
+// 3 to 5, Dec 9): out of ICON_QUEUE.
+const DRAWN = new Set(["b-a2000", "b-a4000", "b-nextcube", "b-815e", "b-pro133a", "b-nf3gb", "b-p45"]);
 const NEW_CPUS = ["c-10900k", "c-11900k", "c-ph2-955"];
 const NEW_STICKS = ["m-simm72-4", "m-ddr333", "m-ddr2-533", "m-ddr3-1066", "m-ddr3-1866", "m-ddr3-2400", "m-ddr4-2400", "m-ddr4-3000", "m-ddr5-5200", "m-ddr5-5600", "m-ddr5-6400"];
 

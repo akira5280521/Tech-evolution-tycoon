@@ -25,8 +25,10 @@ Part B mini-batch 2 (1997-1999, signed off as-is, Dec 9): b-430tx, b-440lx, b-mv
 b-imac, b-be6, b-amd750, b-820, b-bp6.
 Part B mini-batch 3 (2000-2003, signed off as-is, Dec 9): b-kt7, b-815e, b-pro133a, b-845,
 b-kt266a, b-850, b-8rda, b-875p, b-ic7.
-Part B mini-batch 4 (2003-2007): b-k8t800, b-nf3, b-nf4, b-915btx,
+Part B mini-batch 4 (2003-2007, v1, no changes asked Dec 9): b-k8t800, b-nf3, b-nf4, b-915btx,
 b-nf3gb, b-lanparty, b-945p, b-p965, b-p35.
+Part B mini-batch 5 (2007-2008, the last of Part B, in release order):
+b-790fx, b-x48, b-p45, b-x58.
 
 Camera (owner, Dec 8, docs/game-rules.md "Camera and framing"): straight
 top-down for boards, straight front elevation for front-panel systems; no
@@ -3007,6 +3009,144 @@ def p35():
     return light(ic)
 
 
+# ------------------------------------------- Part B mini-batch 5 (2007-2008)
+# In release order (owner, Dec 9: oldest first): 790FX (Nov 2007), X48
+# (Mar 2008), P45 (Jun 2008), X58 (Nov 2008).
+def lga1366(ic, x0, y0):
+    """LGA1366: a bigger, squarer load plate than LGA775 over the Core i7's
+    heat spreader, with the lever down the right side."""
+    cast(ic, x0, y0, x0 + 30, y0 + 30, "mask70", 0, 2)
+    bevel(ic, x0, y0, x0 + 28, y0 + 30, "panel", 2)
+    bevel(ic, x0 + 1, y0 + 1, x0 + 27, y0 + 29, "steel", 4)
+    bevel(ic, x0 + 5, y0 + 4, x0 + 23, y0 + 26, "alu", 4)
+    for y in range(y0 + 1, y0 + 29):
+        ic.put(x0 + 29, y, "steel", 5)
+        ic.put(x0 + 30, y, "steel", 2)
+    bevel(ic, x0 + 11, y0 + 1, x0 + 17, y0 + 3, "steel", 2)  # the plate's tongue
+
+
+def b790fx():
+    """An Alder 790FX board (Nov 2007), Socket AM2+, top-down. Sources:
+    bit-tech (Gigabyte MA790FX-DQ6: the 790FX north bridge with the SB600,
+    four DDR2 slots, four PCI Express 2.0 x16 slots, two blue for full x16
+    and two orange; only four SATA from the SB600); TechSpot (Asus
+    M3A32-MVP: four x16 slots for CrossFireX); TechRadar (four graphics
+    slots, AM2+). Landmarks: the four long x16 slots, two blue and two
+    orange, the AM2+ socket in its black frame, the 790FX heatsink tied by
+    a heat pipe to the SB600, four DDR2 slots, four SATA. FLAG: board
+    colour; slot spacing."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    x = 22
+    for i in range(4):                                       # four x16 slots
+        pcie_v(ic, x, 60, 100, "pblue" if i % 2 == 0 else "amber")
+        x += 8
+    slot_v(ic, x, 68, x + 4, 102, "white")                   # one PCI
+    k8sock(ic, 56, 28)                                       # AM2+
+    heatpipe(ic, [(74, 66), (86, 66), (86, 88)], "cu")
+    heatsink(ic, 64, 62, 78, 74, 2)                          # 790FX
+    heatsink(ic, 82, 86, 92, 96, 2)                          # SB600
+    for i in range(4):
+        dimm_v(ic, 88 + i * 5, 26, 66, m="pblue" if i % 2 == 0 else "amber")
+    for i in range(4):
+        sata(ic, 96 + (i % 2) * 7, 74 + (i // 2) * 9, "red")
+    return light(ic)
+
+
+def x48():
+    """A Chipwright X48 board (Mar 2008), LGA775, top-down. Sources: Intel X48
+    MCH specification update (March 2008); TechPowerUp and PC Perspective
+    (the X48 slipped from January to mid-March 2008); AnandTech CeBIT 2008
+    (X48 boards beside the first P45s). Landmarks: the LGA775 load plate,
+    the heat-pipe cooler running from the north bridge over the power stage
+    and down to the ICH9R, two x16 slots for CrossFire, four DIMMs in channel
+    pairs, six SATA ports. FLAG: board colour; the heat-pipe cooler is drawn
+    as on high-end X48 boards."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    x = 22
+    for kind in ("pci", "x16", "x1", "x16", "pci"):
+        if kind == "pci":
+            slot_v(ic, x, 68, x + 4, 102, "white")
+        elif kind == "x16":
+            pcie_v(ic, x, 60, 100, "pblue")
+        else:
+            pcie_v(ic, x, 90, 104, latch=False)
+        x += 8
+    lga775(ic, 56, 26)
+    heatsink(ic, 40, 24, 52, 52, 2)                          # VRM sink, left of socket
+    heatpipe(ic, [(46, 54), (46, 64), (72, 64), (72, 86)], "cu")
+    heatsink(ic, 62, 58, 78, 70, 2)                          # X48 MCH
+    heatsink(ic, 66, 84, 78, 96, 2)                          # ICH9R
+    for i in range(4):
+        dimm_v(ic, 88 + i * 5, 26, 70, m="pblue" if i % 2 == 0 else "panel")
+    for i in range(6):
+        sata(ic, 86 + (i % 3) * 7, 78 + (i // 3) * 10, "red")
+    return light(ic)
+
+
+def p45():
+    """A Chipwright P45 board (Jun 2008), LGA775, top-down. Sources:
+    Wikipedia (P45 Eaglelake, released June 5, 2008, the P35's successor; a
+    65 nm chipset, cooler than the 90 nm P35, X38 and X48); AnandTech (the
+    4 Series launch at Computex 2008; P45 boards with one x16 or two x8 Gen2
+    slots). Landmarks: the LGA775, small separate passive heatsinks (no heat
+    pipe), the long x16 slot with x1 slots and PCI, four DIMMs, six SATA on
+    the ICH10. FLAG: board colour; layout."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    x = 22
+    for kind in ("pci", "x1", "pci", "x1", "x16", "x1"):
+        if kind == "pci":
+            slot_v(ic, x, 68, x + 4, 102, "white")
+        elif kind == "x16":
+            pcie_v(ic, x, 60, 100, "panel")
+        else:
+            pcie_v(ic, x, 90, 104, latch=False)
+        x += 8
+    lga775(ic, 56, 26)
+    nb_sink(ic, 62, 60, 11)                                  # P45, small and passive
+    nb_sink(ic, 70, 84, 9)                                   # ICH10
+    for i in range(4):
+        dimm_v(ic, 88 + i * 5, 26, 70, m="amber" if i % 2 == 0 else "panel")
+    for i in range(6):
+        sata(ic, 86 + (i % 3) * 7, 78 + (i // 3) * 10, "black")
+    return light(ic)
+
+
+def x58():
+    """A Chipwright X58 board (Nov 2008), LGA1366, top-down. Sources:
+    AnandTech Core i7 launch (the larger LGA1366 socket and six DIMM slots
+    crowd the CPU area); TweakTown (six DDR3 slots coloured blue for one
+    channel and black for the other, the X58 IOH and ICH10R, six SATA);
+    PC Perspective (a heat-pipe cooler round the socket over the X58 and the
+    power stage; six red ICH10R SATA ports on the Asus P6T). Landmarks: the
+    big LGA1366, six DIMMs in three blue and three black, the heat pipe
+    round the socket to the IOH, three x16 slots, six red SATA.
+    FLAG: board colour; Intel's own X58 board had four DIMMs."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    x = 22
+    for kind in ("x16", "x1", "x16", "pci", "x16"):
+        if kind == "pci":
+            slot_v(ic, x, 70, x + 4, 102, "white")
+        elif kind == "x16":
+            pcie_v(ic, x, 62, 100, "pblue")
+        else:
+            pcie_v(ic, x, 90, 104, latch=False)
+        x += 8
+    lga1366(ic, 52, 24)
+    heatsink(ic, 36, 22, 48, 50, 2)                          # VRM sink
+    heatpipe(ic, [(42, 52), (42, 60), (66, 60), (66, 66)], "cu")
+    heatsink(ic, 58, 64, 74, 76, 2)                          # X58 IOH
+    for i in range(6):                                       # six DIMMs, triple channel
+        dimm_v(ic, 85 + i * 4, 24, 70, m="pblue" if i % 2 == 0 else "panel", chips=False)
+    nb_sink(ic, 64, 86, 9)                                   # ICH10R
+    for i in range(6):
+        sata(ic, 86 + (i % 3) * 7, 78 + (i // 3) * 10, "red")
+    return light(ic)
+
+
 ICONS = {
     "bench/b-altair": altair, "bench/b-altair680": altair680, "bench/b-imsai": imsai,
     "bench/b-orchard1": orchard1, "bench/b-orchard2": orchard2, "bench/b-orchard2p": orchard2p,
@@ -3037,6 +3177,8 @@ ICONS = {
     "bench/b-k8t800": k8t800, "bench/b-nf3": nf3, "bench/b-nf4": nf4,
     "bench/b-915btx": btx915, "bench/b-nf3gb": nf3gb, "bench/b-lanparty": lanparty,
     "bench/b-945p": i945p, "bench/b-p965": p965, "bench/b-p35": p35,
+    "bench/b-790fx": b790fx, "bench/b-x48": x48, "bench/b-p45": p45,
+    "bench/b-x58": x58,
 }
 
 

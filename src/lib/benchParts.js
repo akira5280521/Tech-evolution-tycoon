@@ -1156,7 +1156,7 @@ export const AUDIT_PARTS = new Set([
 // lane, and shows the greyed ICON SOON tile (the placeholder picture) until
 // that file exists. The Museum-only workstations are in museum.js.
 export const ICON_QUEUE = new Set([
-  "b-p45", "b-790fx-am3", "b-h55", "b-b460", "b-z490", "b-b560", "b-z590", "b-x870e", "c-10900k", "c-11900k", "c-ph2-955", "m-simm72-4", "m-ddr333", "m-ddr2-533", "m-ddr3-1066", "m-ddr3-1866", "m-ddr3-2400", "m-ddr4-2400", "m-ddr4-3000", "m-ddr5-5200", "m-ddr5-5600", "m-ddr5-6400",
+  "b-790fx-am3", "b-h55", "b-b460", "b-z490", "b-b560", "b-z590", "b-x870e", "c-10900k", "c-11900k", "c-ph2-955", "m-simm72-4", "m-ddr333", "m-ddr2-533", "m-ddr3-1066", "m-ddr3-1866", "m-ddr3-2400", "m-ddr4-2400", "m-ddr4-3000", "m-ddr5-5200", "m-ddr5-5600", "m-ddr5-6400",
 ]);
 for (const part of BENCH_PARTS) if (ICON_QUEUE.has(part.id)) part.iconSoon = true;
 

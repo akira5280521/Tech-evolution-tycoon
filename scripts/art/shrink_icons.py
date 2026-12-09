@@ -54,6 +54,11 @@ script's header carries this rulebook word for word.
 - No APK, AAB or release builds unless the owner asks.
 - Phase 3 stays parked until the owner says "go ahead".
 
+## 5. Reference verification (owner, Dec 9)
+- Before drawing any new icon, check its real look against an actual hardware photo (TechPowerUp GPU Database, CPU-World, Wikimedia Commons, archival hardware photos): board and shroud colours, heatsink and spreader shape, bus connector keys and notches, power plug placement.
+- Log the checked details (source and what it showed) in the icon's docstring and in the PR notes, and flag every part where retail variants differ or a layout choice had to be made.
+- Icons stay pure pixel art drawn by hand in code: 48-64 colours, #FDFBF7 at most, no text, never traced from or downsampled from a photo.
+
 ## Known exceptions (approved before this rulebook)
 - c-k5 (CPU batch 4, signed off Dec 9) has 44 colours. Left as approved; `rulebook_check.py` lists it.
 --- end of rulebook

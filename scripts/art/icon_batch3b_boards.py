@@ -3665,6 +3665,173 @@ def z370():
                   ext=lit, sata_m="white")
 
 
+# ---------------------------- Part C (2018-2021), with 5-category batch D
+def io_cover(ic, m, y1=56):
+    """The plastic or metal shroud over the back-panel connectors that
+    late-2010s boards carry, from above."""
+    cast(ic, 20, 21, 36, y1, "mask70", 0, 2)
+    bevel(ic, 20, 21, 36, y1, m, 3)
+    bevel(ic, 22, 23, 34, y1 - 2, m, 4)
+
+
+# ---------------------------- Part C (2018-2021), with 5-category batch D
+def io_cover(ic, m, y1=56):
+    """The plastic or metal shroud over the back-panel connectors that
+    late-2010s boards carry, from above."""
+    cast(ic, 20, 21, 36, y1, "mask70", 0, 2)
+    bevel(ic, 20, 21, 36, y1, m, 3)
+    bevel(ic, 22, 23, 34, y1 - 2, m, 4)
+
+
+def lga1700_empty(ic, x0, y0):
+    """An empty LGA1700 socket: the taller rectangular load plate and its
+    lever down the right side, the black cover (owner, Dec 9: boards drawn
+    on their own)."""
+    cast(ic, x0, y0, x0 + 24, y0 + 32, "mask70", 0, 2)
+    bevel(ic, x0, y0, x0 + 22, y0 + 32, "panel", 2)
+    bevel(ic, x0 + 1, y0 + 1, x0 + 21, y0 + 31, "steel", 4)
+    bevel(ic, x0 + 5, y0 + 6, x0 + 17, y0 + 26, "black", 3)
+    fill(ic, x0 + 7, y0 + 8, x0 + 15, y0 + 10, "black", 4)
+    for y in range(y0 + 1, y0 + 31):
+        ic.put(x0 + 23, y, "steel", 5)
+        ic.put(x0 + 24, y, "steel", 2)
+
+
+def b360():
+    """A Chipwright B360 board (2018), LGA1151 v2, top-down. Sources: the
+    reference sheet (LGA1151, four DDR4, one x16 with steel armour) and
+    AnandTech's B360 coverage (no overclocking, display outputs for the
+    on-chip graphics). Landmarks: the green board, one steel x16, the VGA
+    and DVI on the shield, no VRM sinks, a small PCH. FLAG: colour."""
+    ic = Icon()
+    return modern(ic, "lga", ["x1", "x16", "x1", "x1", "pci"], 4, board_m="mask70", video=True,
+                  dimm_m=("panel", "case_g"), pch=("alu", 9), vrm=None, m2s=(None,))
+
+
+def z390():
+    """A Chipwright Z390 board (2018), LGA1151 v2, top-down. Sources: the
+    reference sheet (two thick M.2 heat spreaders, a pre-mounted I/O
+    shield); AnandTech Z390 coverage (overclocking, big VRM sinks).
+    Landmarks: the black board, the grey shroud over the back panel, the
+    big VRM blocks, two M.2 covers, steel x16 slots. FLAG: colours."""
+    ic = Icon()
+    return modern(ic, "lga", ["x1", "x16", "x1", "x16", "x1", "x16"], 4, board_m="pcbblk",
+                  dimm_m=("steel", "panel"), pch=("case_g", 14), vrm="case_g", m2s=("case_g", "case_g"),
+                  sata_m="panel", ext=lambda ic: io_cover(ic, "case_g"))
+
+
+def b450():
+    """An Alder B450 board (2018), AM4, top-down. Sources: the reference
+    sheet (AM4, an extended VRM heatsink, a dark grey brushed finish) and
+    AnandTech's B450 coverage (display outputs for the APUs, one x16).
+    Landmarks: the charcoal board with brushed lines, the AM4 socket and
+    brackets, the long VRM sink, the VGA and DVI on the shield. Kept apart
+    from b-b350 (all black, two x16) by the brushed grey and the outputs."""
+    ic = Icon()
+
+    def brushed(ic):
+        for y in range(70, 104, 3):
+            for x in range(60, 80):
+                if (x + y) % 4 == 0:
+                    ic.put(x, y, "case_g", 3)
+    return modern(ic, "am4", ["x1", "x16", "x1", "x1", "pci"], 4, board_m="panel", video=True,
+                  dimm_m=("panel", "steel"), pch=("steel", 11), vrm="steel", m2s=(None,), ext=brushed)
+
+
+def x470():
+    """An Alder X470 board (2018), AM4, top-down. Sources: the reference
+    sheet (multi-zone VRM heatsinks, an integrated I/O shroud); AnandTech's
+    X470 coverage (two x16 slots for x8/x8). Landmarks: the black board,
+    the bronze shroud over the back panel joined to the bronze VRM sinks,
+    two x16 slots, an M.2 cover. FLAG: colours (bronze trim per one
+    maker's line; others used silver or red)."""
+    ic = Icon()
+    return modern(ic, "am4", ["x1", "x16", "x1", "x16", "x1", "x1"], 4, board_m="pcbblk",
+                  dimm_m=("copper", "panel"), pch=("copper", 13), vrm="copper", m2s=("copper",),
+                  sata_m="panel", ext=lambda ic: io_cover(ic, "copper"))
+
+
+def x570():
+    """Abacus ROC Bullseye VIII Shadow Hero (2019), X570, AM4, top-down.
+    Sources: the reference sheet (X570: an active mini-fan over the chipset
+    heatsink, PCIe 4.0); AnandTech's X570 coverage (the chipset's fan on
+    most first boards; premium boards in black with a big I/O shroud).
+    Landmarks: the black board, the round chipset fan in its heatsink, the
+    black shroud over the back panel, two M.2 covers, eight-layer look.
+    FLAG: the fan (the 2020 refresh of this line went fanless)."""
+    ic = Icon()
+
+    def extras(ic):
+        io_cover(ic, "black", 58)
+        fan_round(ic, 93, 86, 7, "case_g")
+    return modern(ic, "am4", ["x16", "x1", "x16", "x1", "x16"], 4, board_m="pcbblk",
+                  dimm_m=("case_g", "panel"), pch=("black", 18), vrm="black", m2s=("black", "black"),
+                  sata_m="panel", ext=extras)
+
+
+def b550():
+    """An Alder B550 board (2020), AM4, top-down. Sources: the reference
+    sheet (a passive, silent PCH sink; the top x16 at PCIe 4.0 and a bottom
+    x16 at 3.0). Landmarks: the black board, white heatsinks and trim (a
+    common B550 look), the top steel x16 and the plain bottom x16, the
+    passive PCH sink. FLAG: colours."""
+    ic = Icon()
+    return modern(ic, "am4", ["x16", "x1", "x1", "x16", "x1"], 4, board_m="pcbblk",
+                  dimm_m=("white", "panel"), pch=("offwhite", 13), vrm="offwhite", m2s=("offwhite",),
+                  sata_m="white", ext=lambda ic: io_cover(ic, "offwhite", 50))
+
+
+def b550i():
+    """An Alder B550-I mini-ITX board (2020), AM4, top-down. Sources: the
+    reference sheet (a 170 mm board, the stacked M.2 and audio heatsink
+    tower, two DDR4 slots, Wi-Fi antenna sockets). Landmarks: the small
+    square black board, the AM4 socket, two DIMMs, one x16, the tall
+    heatsink block in front of the socket, the two antenna posts on the
+    shield. Sized against ATX like b-z170i (about 60x60)."""
+    ic = Icon()
+
+    def extras(ic):
+        bevel(ic, 22, 46, 30, 50, "gold", 3)                   # antenna posts
+        bevel(ic, 22, 40, 30, 44, "gold", 3)
+        cast(ic, 52, 58, 74, 74, "mask70", 0, 2)
+        bevel(ic, 52, 58, 74, 74, "case_g", 3)                 # the heatsink tower
+        bevel(ic, 54, 60, 72, 72, "case_g", 5)
+    return modern(ic, "am4", ["x16"], 2, form="itx", board_m="pcbblk", dimm_m=("case_g", "case_g"),
+                  pch=(None, 0), vrm="case_g", sata_m="panel", ext=extras)
+
+
+def z690():
+    """A Chipwright Z690 board (2021), LGA1700, top-down. Sources: the
+    reference sheet (the long LGA1700 socket, four DDR5, huge aluminium VRM
+    blocks); AnandTech's Z690 coverage. Landmarks: the black board, the
+    tall rectangular socket plate (unlike the square LGA1151 plate), the
+    chunky VRM blocks, three M.2 covers, steel x16. FLAG: colours."""
+    ic = Icon()
+
+    def extras(ic):
+        lga1700_empty(ic, 58, 24)
+    return modern(ic, None, ["x16", "x1", "x16", "x1", "x16"], 4, board_m="pcbblk",
+                  dimm_m=("steel", "panel"), pch=("steel", 14), vrm="steel",
+                  m2s=("steel", "steel"), sata_m="panel",
+                  ext=lambda ic: (extras(ic), io_cover(ic, "steel", 58)))
+
+
+def z690d4():
+    """A Chipwright Z690 DDR4 board (2021), LGA1700, top-down. Sources: the
+    reference sheet (LGA1700, four DDR4 slots, triple armoured M.2 covers).
+    Landmarks: the black board, the tall LGA1700 plate, the three M.2
+    covers, grey DIMM slots, dark grey VRM blocks. Same Z690 family as
+    b-z690 (steel): the darker grey and third M.2 cover tell it apart."""
+    ic = Icon()
+
+    def extras(ic):
+        lga1700_empty(ic, 58, 24)
+        bevel(ic, 48, 98, 70, 103, "case_g", 3)                # third M.2 cover
+    return modern(ic, None, ["x16", "x1", "x16", "x1", "x1"], 4, board_m="pcbblk",
+                  dimm_m=("case_g", "panel"), pch=("case_g", 14), vrm="case_g",
+                  m2s=("case_g", "case_g"), sata_m="panel", ext=extras)
+
+
 ICONS = {
     "bench/b-altair": altair, "bench/b-altair680": altair680, "bench/b-imsai": imsai,
     "bench/b-orchard1": orchard1, "bench/b-orchard2": orchard2, "bench/b-orchard2p": orchard2p,
@@ -3705,6 +3872,10 @@ ICONS = {
     "bench/b-h87": h87, "bench/b-z97": z97, "bench/b-z170": z170, "bench/b-z170i": z170i,
     "bench/b-b150": b150, "bench/b-z270": z270, "bench/b-a320": a320, "bench/b-b350": b350,
     "bench/b-x370": x370, "bench/b-x399": x399, "bench/b-zenith": zenith, "bench/b-z370": z370,
+    # Part C (2018-2021), with 5-category batch D
+    "bench/b-b360": b360, "bench/b-z390": z390, "bench/b-b450": b450, "bench/b-x470": x470,
+    "bench/b-x570": x570, "bench/b-b550": b550, "bench/b-b550i": b550i, "bench/b-z690": z690,
+    "bench/b-z690d4": z690d4,
 }
 
 

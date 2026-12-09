@@ -3,7 +3,9 @@
 
 Starter pass v2 signed off as-is Dec 9. Batches 2 (1982-1990) and 3
 (1992-1997) signed off Dec 9 (v-r4000 stays red; v-millennium tinted
-toward Matrox blue-teal).
+toward Matrox blue-teal). Batch 4 (1998-1999) signed off as-is Dec 9.
+From Dec 9 the rest go out in 5-category mixed batches, oldest first
+(batch A: v-radeon, v-voodoo5).
 
 v2 (owner, Dec 9): each card made recognisable at 64 px without text:
 VDM-1 on tan phenolic with a bright regulator, Dazzler's red-striped
@@ -568,6 +570,62 @@ def gf256():
         chip(ic, 36 + i * 9, 78, 7, 10)
     return finish(ic, [], [(25, 33), (26, 33), (37, 39)], sheen_min=150)
 
+# ------------------------------------------ 5-category batch A (2000 cards)
+def radeon():
+    """Artix Rayon DDR (2000), AGP. Sources: ATI Radeon 32/64 MB DDR photos
+    (a small black fan heatsink on the chip, DDR chips in a row beside it,
+    and on VIVO boards a video in/out breakout next to the VGA plug).
+    Landmarks: the green card, the black heatsink with its round fan, the
+    tall column of four DDR chips at the right, the two round video jacks
+    on the bracket. FLAG: board tint; heatsink colour."""
+    ic = Icon()
+    card(ic, 24, 32, 104, 92, "pcbg", 2)
+    bracket(ic, 20, 34, 92)
+    de15(ic, 23, 38)
+    for cy in (64, 76):                                        # video in/out
+        bevel(ic, 22, cy - 4, 31, cy + 4, "chipb", 3)
+        ic.put(26, cy, "gold", 4)
+        ic.put(27, cy, "gold", 2)
+    fingers(ic, 44, 100, 92, key=(68, 71))
+    cast(ic, 38, 40, 72, 74, "mask70", 0, 3)
+    bevel(ic, 38, 40, 72, 74, "black", 2)                      # black heatsink
+    for x in range(39, 72, 3):
+        ic.put(x, 41, "black", 5)
+        ic.put(x, 73, "black", 4)
+    fan_round(ic, 55, 57, 14)
+    for i in range(4):                                         # DDR column
+        chip(ic, 80, 38 + i * 12, 16, 8)
+    for i in range(3):
+        chip(ic, 40 + i * 9, 78, 6, 9)
+    return finish(ic, [], [(25, 33), (26, 33), (39, 41)], sheen_min=150)
+
+
+def voodoo5():
+    """Threefold 5500 (2000), AGP, two chips and its own power plug.
+    Sources: 3dfx Voodoo5 5500 photos (a long card with two VSA-100 chips
+    side by side, each under its own fan heatsink, memory round both, and a
+    drive power plug at the far end). Landmarks: the long card, the two fan
+    heatsinks in a row, the white four-pin power plug at the end, the
+    memory chips above and below. FLAG: board tint."""
+    ic = Icon()
+    card(ic, 24, 36, 106, 90, "pcbb", 2)
+    bracket(ic, 20, 38, 90)
+    de15(ic, 23, 42)
+    fingers(ic, 36, 84, 90, key=(56, 59))
+    for cx in (47, 78):
+        cast(ic, cx - 13, 48, cx + 13, 74, "mask70", 0, 3)
+        bevel(ic, cx - 13, 48, cx + 13, 74, "alu", 3)
+        for x in range(cx - 12, cx + 12, 3):
+            ic.put(x, 49, "alu", 5)
+        fan_round(ic, cx, 61, 11)
+        for i in range(2):
+            chip(ic, cx - 12 + i * 14, 40, 10, 5, under="pcbb")
+            chip(ic, cx - 12 + i * 14, 78, 10, 5, under="pcbb")
+    bevel(ic, 96, 48, 104, 72, "offwhite", 3)                  # power plug
+    for y in (52, 57, 62, 67):
+        fill(ic, 99, y, 101, y + 2, "gold", 2)
+    return finish(ic, [], [(25, 37), (26, 37), (35, 49)], sheen_min=150)
+
 
 ICONS = {
     "bench/v-vdm1": vdm1, "bench/v-dazzler": dazzler, "bench/v-videoterm": videoterm,
@@ -580,6 +638,8 @@ ICONS = {
     "bench/v-verite": verite, "bench/v-riva128": riva128, "bench/v-ragepro": ragepro,
     # batch 4 (1998-1999), oldest first
     "bench/v-tnt": tnt, "bench/v-voodoo3": voodoo3, "bench/v-gf256": gf256,
+    # 5-category batch A (2000)
+    "bench/v-radeon": radeon, "bench/v-voodoo5": voodoo5,
 }
 
 

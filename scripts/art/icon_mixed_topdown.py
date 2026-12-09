@@ -15,7 +15,13 @@ m-tms4030 (memory); n-80103a, n-micromodem, s-typetalk (networking and
 sound).
 
 Mixed batch 2 (with CPU batch 5 and card batch 4): the six oldest coolers,
-h-systemsaver to h-pal8045 (1981-2000).
+h-systemsaver to h-pal8045 (1981-2000). Mixed batches 1 and 2 signed off
+as-is Dec 9 (h-systemsaver's red switch, h-pal8045's black fan and h-clip
+at 49 colours kept).
+
+5-category batch A (with c-mii, c-mp6, v-radeon, v-voodoo5): r-datasette,
+r-ctr41 (storage); m-4096, m-4mcd (memory); s-echo2, s-mockingboard
+(sound).
 
 Usage: python3 scripts/art/icon_mixed_topdown.py [public/icons root]
 """
@@ -416,6 +422,181 @@ def pal8045():
     fan_round(ic, 64, 64, 30)
     return finish(ic, [], [(23, 23), (24, 23), (26, 26)], sheen_min=150)
 
+# ------------------------------------------ 5-category batch A (oldest)
+def tape_window(ic, x0, y0, x1, y1):
+    """A cassette seen through its door: the tape between two reels."""
+    bevel(ic, x0, y0, x1, y1, "glassb", 1)
+    for cx in (x0 + (x1 - x0) // 4, x1 - (x1 - x0) // 4):
+        cy = (y0 + y1) // 2
+        for y in range(cy - 7, cy + 8):
+            for x in range(cx - 7, cx + 8):
+                d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+                if d < 7:
+                    ic.put(x, y, "brown", 1 if d > 5 else 2)
+                if d < 3:
+                    ic.put(x, y, "offwhite", 4 if d < 1.5 else 2)
+    for x in range(x0 + 4, x1 - 4):
+        ic.put(x, y1 - 3, "brown", 1)
+
+
+def keys_row(ic, x0, y, n, w, m, lit=None):
+    """A row of piano keys along an edge, seen from above."""
+    for i in range(n):
+        x = x0 + i * (w + 2)
+        bevel(ic, x, y, x + w, y + 8, lit if (lit and i == 0) else m, 3)
+
+
+def datasette():
+    """Commodious Datasette (1977), top-down. Sources: Commodore C2N cassette
+    unit photos (a beige-grey box, the cassette door with its window on top,
+    six dark piano keys along the front, the cable from the back). Landmarks:
+    the pale box, the cassette window with two reels, the row of six black
+    keys, the cable. FLAG: case tint (first PET units were lighter)."""
+    ic = Icon()
+    drive_frame(ic, 24, 26, 104, 100, "drvbeige")
+    bevel(ic, 28, 30, 100, 66, "drvbeige", 4)                  # cassette door
+    tape_window(ic, 36, 36, 92, 60)
+    keys_row(ic, 30, 78, 6, 9, "chipb")
+    for y in range(18, 26):                                    # the cable
+        ic.put(82, y, "chipb", 2)
+        ic.put(83, y, "chipb", 0)
+    return finish(ic, [], [(25, 27), (26, 27), (37, 37), (31, 79)], sheen_min=150)
+
+
+def ctr41():
+    """Radio Shed CTR-41 (1977), the Model I's cassette recorder, top-down.
+    Sources: Realistic CTR-41 photos (a black portable recorder with a
+    brushed-silver top plate, the cassette door, a round speaker grille,
+    keys along the end and a carry handle). Landmarks: the black body, the
+    silver top plate, the cassette window, the round speaker grille, the
+    keys with one red (record), the handle strap. FLAG: key colours."""
+    ic = Icon()
+    drive_frame(ic, 22, 30, 106, 98, "panel")
+    bevel(ic, 26, 34, 102, 94, "silver", 3)                    # top plate
+    tape_window(ic, 30, 40, 72, 62)
+    for y in range(68, 92):                                    # speaker grille
+        for x in range(30, 72):
+            d = ((x - 51) ** 2 + (y - 80) ** 2) ** 0.5
+            if d < 11 and (x + y) % 2 == 0:
+                ic.put(x, y, "panel", 0 if d < 10 else 1)
+    for i in range(5):
+        bevel(ic, 80, 40 + i * 10, 98, 47 + i * 10, "red" if i == 0 else "panel", 3)
+    bevel(ic, 40, 22, 88, 26, "panel", 1)                      # handle
+    return finish(ic, [((26, 34, 102, 94), lambda p: sum(p) > 380, 2, 12)], [(23, 31), (24, 31), (31, 41), (81, 41)], sheen_min=150)
+
+
+def m4096():
+    """4 KB of 4096 chips (1973), the Orchard II's 4 KB row, top-down.
+    Sources: Mostek MK4096 and Apple II photos (16-pin chips; the Apple II's
+    RAM was three rows of eight sockets, 4 KB to a row). Landmarks: a strip
+    of green board with one long row of eight black 16-pin chips standing
+    in tan sockets, the empty row of sockets above it. FLAG: packaging."""
+    ic = Icon()
+    cast(ic, 18, 34, 106, 94, "mask70", 0, 3)
+    bevel(ic, 18, 34, 106, 92, "pcbg", 3)
+    for i in range(8):
+        x = 21 + i * 11
+        bevel(ic, x, 40, x + 8, 58, "drvbeige", 2)             # empty socket
+        for k in range(42, 57, 3):
+            ic.put(x + 1, k, "gold", 2)
+            ic.put(x + 6, k, "gold", 2)
+        bevel(ic, x, 64, x + 8, 86, "drvbeige", 2)             # filled socket
+        chip(ic, x + 1, 66, 6, 18)
+    for x in range(21, 104, 4):
+        ic.put(x, 61, "pcbg", 5)
+    return finish(ic, [], [(19, 35), (20, 35), (23, 41)], sheen_min=150)
+
+
+def m4mcd():
+    """Mighty Systems 88-4MCD 4K board (1975), S-100, top-down. Sources:
+    MITS 88-4MCD photos (an S-100 card with its RAM chips in a block and the
+    refresh logic beside them, regulators along the top edge). Landmarks:
+    the S-100 card with its long finger row, the block of eight purple-grey
+    22-pin RAM chips, the smaller logic chips, two regulator heatsinks.
+    FLAG: board tint."""
+    ic = Icon()
+    card(ic, 19, 30, 105, 94, "pcbg", 3)
+    fingers(ic, 23, 101, 94, key=(58, 62))
+    regulator(ic, 26, 32, big=True)
+    regulator(ic, 84, 32, big=True)
+    for r in range(2):
+        for i in range(4):
+            x, y = 24 + i * 12, 52 + r * 20
+            cast(ic, x, y, x + 8, y + 16, "mask70", 0, 2)
+            bevel(ic, x, y, x + 8, y + 16, "cerpur", 3)
+            fill(ic, x + 2, y + 5, x + 6, y + 11, "gold", 3)
+    for r in range(3):
+        for i in range(3):
+            chip(ic, 76 + i * 9, 52 + r * 13, 6, 9)
+    return finish(ic, [], [(20, 31), (21, 31), (25, 53)], sheen_min=150)
+
+
+def echo2():
+    """Avenue Electronics Echo II (1982), Apple II speech card, top-down.
+    Sources: Street Electronics Echo II photos (a short Apple II card with
+    the big TMS5220 speech chip and a cable to a small external speaker).
+    Landmarks: the short card with its offset finger tab, the big 28-pin
+    speech chip, the volume pot, the cable to a round black speaker.
+    FLAG: speaker shape."""
+    ic = Icon()
+    card(ic, 20, 34, 70, 84)
+    bevel(ic, 30, 84, 62, 90, "mask70", 3)
+    fingers(ic, 32, 60, 90)
+    cast(ic, 26, 42, 40, 76, "mask70", 0, 2)
+    bevel(ic, 26, 42, 40, 76, "chipb", 3)                      # TMS5220
+    for k in range(44, 75, 3):
+        ic.put(25, k, "tinned", 4)
+        ic.put(40, k, "tinned", 3)
+    for i in range(3):
+        chip(ic, 46 + i * 7, 44, 5, 10)
+    bevel(ic, 48, 64, 60, 76, "uvy", 3)                        # volume pot
+    ic.put(54, 70, "alu", 5)
+    for x in range(70, 84):                                    # cable
+        ic.put(x, 50, "chipb", 2)
+        ic.put(x, 51, "chipb", 0)
+    cx, cy, r = 94, 56, 13
+    for y in range(cy - r - 1, cy + r + 2):                    # round speaker
+        for x in range(cx - r - 1, cx + r + 2):
+            d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+            if d < r:
+                v = 3 if x + y < cx + cy else 1
+                ic.put(x, y, "panel", 0 if (d < r - 3 and (x + y) % 3 == 0) else v)
+            elif d < r + 1:
+                ic.put(x, y, "panel", 4 if x + y < cx + cy else 0)
+    return finish(ic, [], [(21, 35), (22, 35), (27, 43), (87, 47)], sheen_min=150)
+
+
+def mockingboard():
+    """Sugar Micro Mockingboard (1983), Apple II sound card, top-down.
+    Sources: Sweet Micro Systems Mockingboard photos (a full-length Apple II
+    card with two AY-3-8910 sound chips and two 6522 interface chips, all
+    40-pin, and the speaker header). Landmarks: four long 40-pin chips side
+    by side, the offset finger tab, the speaker header at the back.
+    FLAG: board tint."""
+    ic = Icon()
+    card(ic, 18, 30, 104, 88, "pcbg", 3)
+    bevel(ic, 30, 88, 62, 94, "pcbg", 3)
+    fingers(ic, 32, 60, 94)
+    for i in range(4):
+        x = 24 + i * 17
+        cast(ic, x, 40, x + 11, 82, "mask70", 0, 2)
+        bevel(ic, x, 40, x + 11, 82, "chipb", 4)
+        fill(ic, x + 3, 56, x + 8, 66, "chipb", 2)
+        for k in range(42, 81, 2):
+            ic.put(x - 1, k, "tinned", 4)
+            ic.put(x + 11, k, "tinned", 3)
+        for d in range(-1, 2):
+            ic.put(x + 5 + d, 40, "mask70", 0)
+    for i in range(3):
+        chip(ic, 94, 40 + i * 12, 6, 8)
+    bevel(ic, 90, 76, 100, 81, "offwhite", 3)                  # speaker header
+    for x in range(92, 99, 2):
+        ic.put(x, 78, "gold", 4)
+    for y in range(81, 98):                                    # speaker leads
+        ic.put(93 + (y > 90), y, "red", 3)
+        ic.put(96 + (y > 90), y, "chipb", 4)
+    return finish(ic, [], [(19, 31), (20, 31), (25, 41)], sheen_min=150)
+
 
 ICONS = {
     "bench/r-8inch": r8inch, "bench/r-sa400": sa400, "bench/d-st506": st506,
@@ -424,6 +605,10 @@ ICONS = {
     # mixed batch 2: cooling, oldest first
     "bench/h-systemsaver": systemsaver, "bench/h-clip": clipsink, "bench/h-586fan": fan586,
     "bench/h-slot": slotcooler, "bench/h-orb": orb, "bench/h-pal8045": pal8045,
+    # 5-category batch A: storage, memory and sound, oldest first
+    "bench/r-datasette": datasette, "bench/r-ctr41": ctr41,
+    "bench/m-4096": m4096, "bench/m-4mcd": m4mcd,
+    "bench/s-echo2": echo2, "bench/s-mockingboard": mockingboard,
 }
 
 

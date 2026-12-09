@@ -19,6 +19,10 @@ side up with its gold lid, Cx486DLC on charcoal, 386SX and Am386 bare,
 ARM2 on a blue carrier in a tan socket, 68040 with a lighter cap; signed
 off as-is Dec 9, with the GPU starter pass v2. Batches 3 (1992-1995) and
 4 (1996-1998) signed off as-is Dec 9 (the K6 and C6 kept as drawn).
+Batch 5 (1999-2005) signed off as-is Dec 9 (c-a64 and c-x2 kept as
+drawn). From Dec 9 the rest go out in 5-category mixed batches (CPUs,
+cards, storage, memory and one more kind), oldest first in each kind;
+batch A adds the two 1998 Socket 7 chips batch 4 left out (MII, mP6).
 The rest follow oldest first, nine at a time. Never re-run
 icon_batch3b_cpus.py over these: it would overwrite them.
 
@@ -1236,6 +1240,49 @@ def cx2():
     bevel(ic, x0 + 12, y0 + 12, x0 + s - 12, y0 + s - 12, "alu", 5)
     return finish(ic, [((42, 42, 80, 80), lambda p: sum(p) > 400, 2, 12)], [(20, 20), (21, 20), (43, 43)])
 
+# ------------------------------------------ 5-category batch A (1998 CPUs)
+def cmii():
+    """Cyclix MII-300 (1998), the last Cyrix design, in its Socket 7 on a
+    blue board, top-down. Sources: the sourced notes in icon_batch3b_cpus.py
+    (MII-300, nickel spreader, blue board). Landmarks: the blue board, the
+    cream ZIF socket and lever, the grey ceramic with a nickel spreader that
+    stops well short of the edge (the K6's runs almost edge to edge).
+    FLAG: spreader size."""
+    ic = Icon()
+    cast(ic, 20, 20, 106, 106, "mask70", 0, 3)
+    bevel(ic, 20, 20, 106, 106, "seablue", 3)
+    for i in range(5):                                         # board traces
+        for x in range(22, 104):
+            if (x + i * 7) % 9 < 5:
+                ic.put(x, 100 - i * 2, "seablue", 2)
+    zif_socket(ic, 24, 24, 70, 70)
+    pga_top(ic, 30, 30, 58, 58, "case_g")
+    cast(ic, 42, 42, 76, 76, "case_g", 0)
+    bevel(ic, 42, 42, 76, 76, "alu", 4)                        # nickel spreader
+    for d in range(5):
+        for k in range(5 - d):
+            ic.put(32 + d, 86 - k, "gold", 3)
+    return finish(ic, [((42, 42, 76, 76), lambda p: sum(p) > 380, 2, 9)], [(21, 21), (22, 21), (43, 43)])
+
+
+def cmp6():
+    """Riser mP6 266 (1998), the plain ceramic in a black socket, top-down.
+    Sources: the sourced notes in icon_batch3b_cpus.py (Rise mP6, plain
+    ceramic in a black socket). Landmarks: the black ZIF socket and its
+    lever, the plain white ceramic with only a small gold die lid in the
+    middle and its row of capacitors, no spreader. FLAG: finish."""
+    ic = Icon()
+    zif_socket(ic, 22, 22, 78, 80, "panel")
+    pga_top(ic, 28, 28, 66, 66, "offwhite")
+    cast(ic, 50, 50, 72, 72, "offwhite", 0)
+    bevel(ic, 50, 50, 72, 72, "gold", 3)                       # die lid
+    for i in range(6):
+        bevel(ic, 44 + i * 6, 80, 47 + i * 6, 83, "cu", 3)     # capacitors
+    for d in range(5):
+        for k in range(5 - d):
+            ic.put(30 + d, 92 - k, "gold", 4)
+    return finish(ic, [((50, 50, 72, 72), lambda p: p[0] > 150 and p[2] < 140, 2, 7)], [(23, 23), (24, 23), (51, 51)], sheen_min=150)
+
 
 ICONS = {
     "bench/c-8080": c8080, "bench/c-6502": c6502, "bench/c-z80": cz80,
@@ -1261,6 +1308,8 @@ ICONS = {
     "bench/c-k7": ck7, "bench/c-p3": cp3, "bench/c-p3-1000": cp31000,
     "bench/c-p4a": cp4a, "bench/c-xp": cxp, "bench/c-p4": cp4,
     "bench/c-a64": ca64, "bench/c-p4560": cp4560, "bench/c-x2": cx2,
+    # 5-category batch A (the two 1998 Socket 7 chips batch 4 left out)
+    "bench/c-mii": cmii, "bench/c-mp6": cmp6,
 }
 
 

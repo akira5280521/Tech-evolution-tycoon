@@ -12,6 +12,10 @@ the notch, the package, the lid or heat spreader) that read at 64 px and
 in the bench list's 1.4x crop. Highlights top out at warm white #FDFBF7,
 never pure white.
 
+Test batch approved Dec 9 (owner: the "approved top-down CPU standard").
+The rest follow oldest first, nine at a time. Never re-run
+icon_batch3b_cpus.py over these: it would overwrite them.
+
 Usage: python3 scripts/art/icon_cpus_topdown.py [public/icons root] [names]
 """
 import os
@@ -24,6 +28,8 @@ from icon_batch3b_boards import bevel, cast, fill, light, shine  # noqa: E402
 from shrink_icons import save_small  # noqa: E402
 
 R.update({
+    # purple-grey ceramic (the C8086's side-brazed package)
+    "cerpur": [(30, 22, 40), (58, 46, 72), (92, 78, 104), (128, 114, 134), (166, 152, 166), (204, 192, 198)],
     # the green organic substrate under an LGA775 heat spreader
     "subgrn": [(6, 22, 14), (12, 40, 24), (22, 62, 36), (36, 88, 50), (60, 120, 70), (100, 160, 104)],
     # the SECC cartridge's dark grey shell
@@ -41,7 +47,7 @@ CONTACT = [(5, 5, 14), (9, 10, 24)]                        # soft contact shadow
 BAYER4 = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 
 
-def finish(ic, shines=(), specs=()):
+def finish(ic, shines=(), specs=(), sheen_min=0):
     """Light the icon, then the touches that make the SotN look on a small
     part: diagonal shine bands on polished metal and glossy plastic, a cool
     bounce pool on the ground off the lower-right edges (the key light is
@@ -59,10 +65,11 @@ def finish(ic, shines=(), specs=()):
     solid = set(pts)
     # a faint sheen on the lit half of the part: sparse diagonal glints a
     # ninth of the way to warm white, so flat faces pick up the SotN polish
-    # without reading as stripes
+    # without reading as stripes (skipped on near-black plastic, where any
+    # glint reads as a stripe)
     for (x, y) in pts:
         lit = (x - x0) + (y - y0) < ((x1 - x0) + (y1 - y0)) * 0.55
-        if lit and (x + y) % 9 == 0 and BAYER4[y % 4][x % 4] < 12:
+        if lit and (x + y) % 9 == 0 and BAYER4[y % 4][x % 4] < 12 and sum(px[x, y]) >= sheen_min:
             r, g, b = px[x, y]
             px[x, y] = (r + (253 - r) // 9, g + (251 - g) // 9, b + (247 - b) // 9)
     cx, cy = (x0 + x1) / 2 + 5, (y0 + y1) / 2 + 5
@@ -93,13 +100,13 @@ def finish(ic, shines=(), specs=()):
     return im
 
 
-def dip(ic, body, legs, lid=None, seal=None, top=24, bottom=104, x0=46, x1=82, dimple=True):
+def dip(ic, body, legs, lid=None, seal=None, top=24, bottom=104, x0=46, x1=82, dimple=True, n=20, lid_inset=24):
     """A 40-pin DIP lying flat, top-down: twenty legs down each side, the
     pin-1 notch at the top end, the pin-1 dot, and (ceramic parts) a lid or
     the glass seal line of a CERDIP."""
     cast(ic, x0 - 3, top, x1 + 3, bottom, "mask70", 0, 3)
-    pitch = (bottom - top - 4) / 20
-    for i in range(20):                                       # the legs
+    pitch = (bottom - top - 4) / n
+    for i in range(n):                                        # the legs
         y = round(top + 3 + i * pitch)
         for x in (x0 - 4, x0 - 3, x0 - 2):
             ic.put(x, y, legs, 4 if x == x0 - 4 else 3)
@@ -119,8 +126,8 @@ def dip(ic, body, legs, lid=None, seal=None, top=24, bottom=104, x0=46, x1=82, d
             for x in (x1 - 4, x1 - 3):
                 ic.put(x, y, seal, 2 if x == x1 - 4 else 0)
     if lid:
-        cast(ic, x0 + 7, top + 24, x1 - 7, bottom - 24, body, 0)
-        bevel(ic, x0 + 7, top + 24, x1 - 7, bottom - 24, lid, 3)
+        cast(ic, x0 + 7, top + lid_inset, x1 - 7, bottom - lid_inset, body, 0)
+        bevel(ic, x0 + 7, top + lid_inset, x1 - 7, bottom - lid_inset, lid, 3)
     if dimple:                                                # pin-1 dot
         bevel(ic, x0 + 3, top + 5, x0 + 7, top + 9, body, 0)
 
@@ -290,10 +297,178 @@ def ce6600():
     return finish(ic, [((34, 34, 94, 94), lambda p: abs(p[0] - p[2]) < 40 and sum(p) > 300, 2, 14)], [(35, 35), (36, 35), (35, 36), (37, 35)])
 
 
+# ------------------------------------------------- batch 1 (1974-1984)
+def dip_socket(ic, x0, y0, x1, y1, m, contact, turned):
+    """The socket under a DIP: its frame, and its contacts showing past the
+    chip's legs: round gold holes for a turned-pin socket, flat tinned
+    wipers for a cheap stamped one."""
+    cast(ic, x0, y0, x1, y1, "mask70", 0, 3)
+    bevel(ic, x0, y0, x1, y1, m, 3)
+    fill(ic, x0 + 8, y0 + 4, x1 - 8, y1 - 4, m, 0)            # the open middle
+    pitch = (y1 - y0 - 8) / 20
+    for i in range(20):
+        y = round(y0 + 5 + i * pitch)
+        for x in (x0 + 2, x1 - 4):
+            if turned:
+                bevel(ic, x, y, x + 3, y + 3, contact, 3)
+                ic.put(x + 1, y + 1, contact, 0)
+            else:
+                fill(ic, x, y, x + 3, y + 2, contact, 3)
+
+
+def c6800():
+    """MC6800 (1974) in ivory ceramic, top-down. Sources: the sourced notes in
+    icon_batch3b_cpus.py (ivory ceramic DIP40, a smaller gold lid); Motorola
+    MC6800 photos. Landmarks: the ivory DIP, the small square gold lid, gold
+    legs, the notch and pin-1 dot; no seal lines, so it reads apart from
+    the 8080. FLAG: exact tint."""
+    ic = Icon()
+    dip(ic, "ivory", "gold", lid="gold", lid_inset=30)
+    return finish(ic, [((53, 54, 76, 76), lambda p: p[0] > 150 and p[2] < 150, 2, 7)], [(54, 55), (55, 55)], sheen_min=150)
+
+
+def ctms9900():
+    """TMS9900 (1976), the 64-pin ceramic DIP, top-down. Sources: the sourced
+    notes in icon_batch3b_cpus.py (a 64-pin, 0.9 in wide ceramic DIP, gold
+    pins, gold lid; white ceramic was the rare one, so it is drawn dark);
+    TI TMS9900 photos. Landmarks: the wide dark body, thirty-two gold legs a
+    side, the gold lid, the notch. FLAG: body colour."""
+    ic = Icon()
+    dip(ic, "bake", "gold", lid="gold", top=19, bottom=105, x0=40, x1=88, n=32, lid_inset=30)
+    return finish(ic, [((48, 50, 80, 80), lambda p: p[0] > 150 and p[2] < 150, 2, 7)], [(41, 20), (42, 20)], sheen_min=150)
+
+
+def c8086():
+    """8086 (1978) in a side-brazed purple-grey ceramic DIP, top-down.
+    Sources: the sourced notes in icon_batch3b_cpus.py (side-brazed ceramic
+    DIP40, gold lid); Intel C8086 photos (the purple-grey ceramic with the
+    gold lid). Landmarks: the purple-grey body, the gold lid, the gold
+    brazing pads along both long edges, gold legs, the notch. FLAG: tint
+    (purple-grey here so it reads apart from the ivory 8080)."""
+    ic = Icon()
+    dip(ic, "cerpur", "gold", lid="gold")
+    for i in range(20):                                       # brazed pads on the edges
+        y = round(24 + 3 + i * 3.8)
+        ic.put(47, y, "gold", 4)
+        ic.put(80, y, "gold", 2)
+    return finish(ic, [((53, 48, 76, 82), lambda p: p[0] > 150 and p[2] < 150, 2, 7)], [(54, 49), (55, 49)], sheen_min=150)
+
+
+def c6809():
+    """MC6809 (1978) in black plastic, in a turned-pin socket, top-down.
+    Sources: the sourced notes in icon_batch3b_cpus.py (black plastic DIP40,
+    drawn in a turned-pin socket so it reads apart from the Z80; ceramic
+    also existed). Landmarks: the black DIP, the socket frame round it with
+    its round gold contacts, the notch. FLAG: package."""
+    ic = Icon()
+    dip_socket(ic, 40, 20, 88, 106, "panel", "gold", True)
+    dip(ic, "chipb", "tinned")
+    return finish(ic, [], [(47, 25), (48, 25), (41, 21)], sheen_min=150)
+
+
+def c68000():
+    """MC68000 (1979), the long white ceramic DIP64, top-down. Sources: the
+    sourced notes in icon_batch3b_cpus.py (white ceramic DIP64 with the gold
+    cover); Motorola MC68000 photos. Landmarks: the longest body of the set,
+    thirty-two legs a side, the long gold cover, the notch."""
+    ic = Icon()
+    dip(ic, "offwhite", "gold", lid="gold", top=19, bottom=105, x0=42, x1=86, n=32, lid_inset=22)
+    return finish(ic, [((50, 40, 78, 88), lambda p: p[0] > 150 and p[2] < 150, 2, 7)], [(43, 19), (44, 19)], sheen_min=150)
+
+
+def c6510():
+    """6510 (1982), the Commodore 64's processor, soldered on its board,
+    top-down. Sources: the sourced notes in icon_batch3b_cpus.py (black
+    plastic DIP40 soldered on a strip of the green board, owner, Dec 8).
+    Landmarks: the green board strip behind it, the black DIP, the solder
+    fillets at each leg, the notch."""
+    ic = Icon()
+    cast(ic, 30, 19, 98, 106, "mask70", 0, 3)
+    bevel(ic, 30, 19, 98, 106, "mask70", 3)                   # board strip
+    for y in range(22, 104, 6):                               # traces off the legs
+        for x in range(32, 40):
+            ic.put(x, y, "mask70", 5)
+        for x in range(88, 96):
+            ic.put(x, y, "mask70", 5)
+    dip(ic, "chipb", "tinned")
+    for i in range(20):                                       # solder fillets
+        y = round(24 + 3 + i * 3.8)
+        ic.put(41, y, "silver", 4)
+        ic.put(86, y, "silver", 3)
+    return finish(ic, [], [(47, 25), (48, 25), (31, 19)], sheen_min=150)
+
+
+def cv20():
+    """NEC V20 (1982) in black plastic, in a stamped DIP socket, top-down.
+    Sources: the sourced notes in icon_batch3b_cpus.py (black plastic DIP40,
+    drawn sitting in a DIP socket: it was sold as a drop-in swap for the
+    8088). Landmarks: the tan socket frame with its flat tinned wipers, the
+    black DIP, the notch; a stamped socket, not the 6809's turned-pin one."""
+    ic = Icon()
+    dip_socket(ic, 40, 20, 88, 106, "beige", "tinned", False)
+    dip(ic, "chipb", "tinned")
+    return finish(ic, [], [(47, 25), (48, 25), (41, 21)], sheen_min=150)
+
+
+def c68020():
+    """MC68020 (1984), the 114-pin ceramic PGA, gold top up, top-down.
+    Sources: the sourced notes in icon_batch3b_cpus.py (114-pin ceramic PGA
+    with the gold top); Motorola MC68020 photos. Landmarks: the ceramic
+    square, the big gold lid, the chamfered pin-1 corner. Top side up, so
+    it reads apart from the 486 (pin side)."""
+    ic = Icon()
+    x0, y0, s = 28, 28, 72
+    cast(ic, x0, y0, x0 + s, y0 + s, "mask70", 0, 3)
+    bevel(ic, x0, y0, x0 + s, y0 + s, "cer", 3)
+    for d in range(7):                                        # chamfered pin-1 corner
+        for k in range(7 - d):
+            ic.put(x0 + d, y0 + k, "mask70", 0)
+    cast(ic, x0 + 14, y0 + 14, x0 + s - 14, y0 + s - 14, "cer", 0)
+    bevel(ic, x0 + 14, y0 + 14, x0 + s - 14, y0 + s - 14, "gold", 3)
+    return finish(ic, [((42, 42, 86, 86), lambda p: p[0] > 150 and p[2] < 150, 2, 7)], [(43, 43), (44, 43), (43, 44), (36, 29)], sheen_min=150)
+
+
+def c65c816():
+    """W65C816 (1984) in a 44-pin PLCC, top-down. Sources: the sourced notes in
+    icon_batch3b_cpus.py (44-pin PLCC; the Apple IIGS part's package not
+    confirmed); WDC data sheet (the 65C816 in DIP40 and PLCC44). Landmarks:
+    a small black square, eleven J-leads a side, the chamfered pin-1 corner
+    and dot, in a tan PLCC socket with its keyed corner; smaller than the
+    286's 68-lead carrier. FLAG: package, and the socket."""
+    ic = Icon()
+    x0, y0, s = 38, 38, 52
+    cast(ic, x0 - 9, y0 - 9, x0 + s + 9, y0 + s + 9, "mask70", 0, 3)
+    bevel(ic, x0 - 9, y0 - 9, x0 + s + 9, y0 + s + 9, "beige", 3)   # PLCC socket
+    fill(ic, x0 - 5, y0 - 5, x0 + s + 5, y0 + s + 5, "beige", 0)
+    for d in range(8):                                        # its keyed corner
+        for k in range(8 - d):
+            ic.put(x0 - 9 + d, y0 - 9 + k, "mask70", 0)
+    for i in range(11):
+        p = x0 + 5 + i * 4
+        for d in (1, 2, 3):
+            ic.put(p, y0 - d, "tinned", 4 - d)
+            ic.put(p + 1, y0 - d, "tinned", 3 - d // 2)
+            ic.put(p, y0 + s + d - 1, "tinned", 3 - d // 2)
+            ic.put(x0 - d, p, "tinned", 4 - d)
+            ic.put(x0 - d, p + 1, "tinned", 3 - d // 2)
+            ic.put(x0 + s + d - 1, p, "tinned", 3 - d // 2)
+    bevel(ic, x0, y0, x0 + s, y0 + s, "chipb", 3)
+    for d in range(5):
+        for k in range(5 - d):
+            ic.put(x0 + d, y0 + k, "mask70", 0)
+    bevel(ic, x0 + 7, y0 + 7, x0 + 11, y0 + 11, "chipb", 0)
+    bevel(ic, x0 + 20, y0 + 20, x0 + 32, y0 + 32, "chipb", 4)  # mould gate
+    return finish(ic, [], [(44, 39), (45, 39), (39, 44)], sheen_min=150)
+
+
 ICONS = {
     "bench/c-8080": c8080, "bench/c-6502": c6502, "bench/c-z80": cz80,
     "bench/c-8088": c8088, "bench/c-286": c286, "bench/c-486": c486,
     "bench/c-p2": cp2, "bench/c-tbird": ctbird, "bench/c-e6600": ce6600,
+    # batch 1 (1974-1984), oldest first
+    "bench/c-6800": c6800, "bench/c-tms9900": ctms9900, "bench/c-8086": c8086,
+    "bench/c-6809": c6809, "bench/c-68000": c68000, "bench/c-6510": c6510,
+    "bench/c-v20": cv20, "bench/c-68020": c68020, "bench/c-65c816": c65c816,
 }
 
 

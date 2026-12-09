@@ -3370,7 +3370,10 @@ def modern(ic, socket, slots, dimms, form="atx", board_m="mask70", dimm_m=("pane
     atx, matx, itx or eatx; the PCH heatsink colour and size; VRM heatsinks
     by the socket; M.2 slots; video: the I/O shield shows the display
     outputs of a board for on-chip graphics."""
-    x1, y1 = {"atx": (110, 108), "eatx": (110, 110), "matx": (98, 100), "itx": (88, 88)}[form]
+    # sizes to real proportion against the ATX boards (92x88 drawn): micro-ATX
+    # is 244 mm square, 0.8 of ATX's 305 mm, so about 76x76; mini-ITX is
+    # 170 mm square, so about 60x60 (owner, Dec 9: scale check)
+    x1, y1 = {"atx": (110, 108), "eatx": (110, 110), "matx": (94, 96), "itx": (78, 80)}[form]
     board(ic, 18, 20, x1, y1, board_m)
     bevel(ic, 20, 22, 32, 52 if form != "itx" else 44, "steel", 3)      # I/O shield
     if video:
@@ -3386,7 +3389,7 @@ def modern(ic, socket, slots, dimms, form="atx", board_m="mask70", dimm_m=("pane
         elif kind == "pci":
             slot_v(ic, x, top + 8, x + 4, y1 - 6, "white")
         x += 8 if form != "itx" else 0
-    sx, sy = (56, 26) if form != "itx" else (44, 24)
+    sx, sy = (56, 26) if form != "itx" else (34, 28)
     if socket == "lga":
         lga_empty(ic, sx, sy)
     elif socket in ("am3", "am3b"):
@@ -3395,10 +3398,11 @@ def modern(ic, socket, slots, dimms, form="atx", board_m="mask70", dimm_m=("pane
         am4sock(ic, sx, sy + 6)
     elif socket == "tr4":
         tr4sock(ic, sx - 4, sy)
-    if vrm:
-        heatsink(ic, 38, 24, 50, 50 if form != "itx" else 44, 2) if vrm == "alu" else bevel(ic, 38, 24, 50, 50, vrm, 3)
-        if form not in ("itx",):
-            bevel(ic, 54, 21, 84, 25, vrm if vrm != "alu" else "alu", 3)
+    if vrm and form == "itx":
+        bevel(ic, 34, 21, 60, 25, vrm, 3)                     # one low VRM sink along the top
+    elif vrm:
+        heatsink(ic, 38, 24, 50, 50, 2) if vrm == "alu" else bevel(ic, 38, 24, 50, 50, vrm, 3)
+        bevel(ic, 54, 21, 84, 25, vrm if vrm != "alu" else "alu", 3)
     dx = x1 - 6 - dimms * (5 if dimms <= 4 else 3)
     if socket == "tr4":                                        # four DIMMs each side
         for i in range(4):
@@ -3409,7 +3413,7 @@ def modern(ic, socket, slots, dimms, form="atx", board_m="mask70", dimm_m=("pane
             dimm_v(ic, dx + i * (5 if dimms <= 4 else 3), 26, 66 if form != "itx" else 56,
                    m=dimm_m[i % 2], chips=False)
     pc, ps = pch
-    px, py = (x1 - 30, y1 - 32) if form != "itx" else (60, 62)
+    px, py = (x1 - 30, y1 - 32) if form != "itx" else (36, 62)
     if pc:
         cast(ic, px, py, px + ps, py + ps, "mask70", 0, 2)
         bevel(ic, px, py, px + ps, py + ps, pc, 3)

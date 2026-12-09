@@ -1117,25 +1117,31 @@ def tokenring():
 def localtalk():
     """Orchard LocalTalk (1985), the connector box, top-down. Sources: Apple
     LocalTalk Connector photos (a small beige box with two round mini-DIN
-    ports). Landmarks: the small beige box, its two round ports, the corner
-    screws. Compact; its cable and plug are left out (owner, Dec 9)."""
+    ports and its seam). Landmarks: the beige box, its two round ports with
+    their pin rings, the corner screws, the seam. Drawn to fill the safe
+    zone so it reads at 64 px (owner, Dec 9); its cable and plug are left
+    out (standalone pieces)."""
     ic = Icon()
-    drive_frame(ic, 44, 42, 86, 78, "beige")
-    bevel(ic, 47, 45, 83, 75, "beige", 4)
-    for (cx, cy) in ((48, 46), (79, 46), (48, 70), (79, 70)):
-        bevel(ic, cx, cy, cx + 3, cy + 3, "steel", 4)
-    fill(ic, 52, 70, 78, 72, "beige", 1)
-    fill(ic, 52, 47, 78, 48, "beige", 5)
-    bevel(ic, 60, 72, 70, 76, "drvbeige", 3)                   # cable boot socket, empty
-    for cx in (57, 73):
-        for y in range(53, 67):
-            for x in range(cx - 7, cx + 8):
-                d = ((x - cx) ** 2 + (y - 60) ** 2) ** 0.5
-                if d < 6:
-                    ic.put(x, y, "chipb", 1 if d > 4.5 else 0)
-                    if d < 3.6 and (x + y) % 3 == 0:
-                        ic.put(x, y, "gold", 3)
-    return finish(ic, [], [(45, 43), (46, 43), (48, 46)], sheen_min=150)
+    drive_frame(ic, 22, 34, 106, 96, "beige")
+    bevel(ic, 26, 38, 102, 92, "beige", 4)
+    for (cx, cy) in ((28, 40), (97, 40), (28, 87), (97, 87)):
+        bevel(ic, cx, cy, cx + 4, cy + 4, "steel", 4)
+    fill(ic, 34, 84, 94, 86, "beige", 1)                       # seam
+    fill(ic, 34, 42, 94, 43, "beige", 5)
+    for cx in (46, 82):
+        for y in range(48, 80):
+            for x in range(cx - 15, cx + 16):
+                d = ((x - cx) ** 2 + (y - 63) ** 2) ** 0.5
+                if d < 13:
+                    ic.put(x, y, "chipb", 1 if d > 10.5 else 0)
+                    if 10.5 <= d < 11.5:
+                        ic.put(x, y, "chipb", 3)
+                    if d < 7 and (x + y) % 3 == 0:
+                        ic.put(x, y, "gold", 4 if x + y < cx + 63 else 2)
+                elif d < 14:
+                    ic.put(x, y, "beige", 2)
+    bevel(ic, 58, 88, 70, 92, "drvbeige", 3)                   # cable boot socket, empty
+    return finish(ic, [], [(23, 35), (24, 35), (28, 40)], sheen_min=150)
 
 
 def ne2000():

@@ -3295,6 +3295,350 @@ def b790fx_am3():
         sata(ic, 96 + (i % 2) * 7, 70 + (i // 2) * 8, "pblue")
     return light(ic)
 
+# ------------------------------------ Part C (2010-2017), at their years
+def am3sock(ic, x0, y0, black=False):
+    """AM3 (white socket) or AM3+ (black, "AM3b"): the retention frame with
+    its clip tabs, the socket and the chip's rounded spreader."""
+    k8sock(ic, x0, y0)
+    if black:                                                  # AM3+ socket body is black
+        for y in range(y0 + 1, y0 + 22):
+            for x in range(x0 + 3, x0 + 24):
+                if not (x0 + 5 <= x < x0 + 22 and y0 + 3 <= y < y0 + 20):
+                    ic.put(x, y, "panel", 2 if x + y < x0 + y0 + 26 else 1)
+
+
+def am4sock(ic, x0, y0):
+    """AM4: the black socket with its lever between two black plastic cooler
+    brackets above and below, the Ryzen spreader."""
+    for yb in (y0 - 6, y0 + 26):
+        bevel(ic, x0 - 2, yb, x0 + 28, yb + 4, "black", 3)
+    cast(ic, x0, y0, x0 + 26, y0 + 24, "mask70", 0, 2)
+    bevel(ic, x0, y0, x0 + 24, y0 + 24, "panel", 2)
+    for y in range(y0 + 1, y0 + 23):
+        ic.put(x0 + 25, y, "steel", 5)
+        ic.put(x0 + 26, y, "steel", 2)
+    bevel(ic, x0 + 4, y0 + 4, x0 + 20, y0 + 20, "alu", 4)
+
+
+def tr4sock(ic, x0, y0):
+    """TR4: the big socket under its three-screw steel force frame, the
+    rectangular Threadripper lid showing through."""
+    cast(ic, x0, y0, x0 + 34, y0 + 40, "mask70", 0, 2)
+    bevel(ic, x0, y0, x0 + 34, y0 + 40, "steel", 3)
+    bevel(ic, x0 + 5, y0 + 5, x0 + 29, y0 + 35, "alu", 4)
+    bevel(ic, x0 + 9, y0 + 17, x0 + 25, y0 + 23, "alu", 5)        # lid ridge
+    for (cx, cy) in ((x0 + 2, y0 + 2), (x0 + 30, y0 + 2), (x0 + 16, y0 + 36)):
+        bevel(ic, cx, cy, cx + 3, cy + 3, "chipb", 4)              # Torx screws
+
+
+def m2(ic, x0, y0, length, shield=None):
+    """An M.2 slot lying along the board, with its standoff, or under a
+    heatsink cover."""
+    if shield:
+        bevel(ic, x0, y0, x0 + length, y0 + 5, shield, 3)
+        return
+    bevel(ic, x0, y0, x0 + 4, y0 + 5, "panel", 2)
+    fill(ic, x0 + 4, y0 + 2, x0 + length, y0 + 3, "mask70", 1)
+    bevel(ic, x0 + length - 1, y0 + 1, x0 + length + 2, y0 + 4, "gold", 3)
+
+
+def modern(ic, socket, slots, dimms, form="atx", board_m="mask70", dimm_m=("panel", "panel"),
+           pch=("alu", 11), vrm="alu", sata_m="panel", m2s=(), video=False, ext=None):
+    """A 2010s desktop board from above. socket: lga, am3, am3b, am4, tr4;
+    slots: x16, x8, x1, pci from the back panel side; dimms: count; form:
+    atx, matx, itx or eatx; the PCH heatsink colour and size; VRM heatsinks
+    by the socket; M.2 slots; video: the I/O shield shows the display
+    outputs of a board for on-chip graphics."""
+    x1, y1 = {"atx": (110, 108), "eatx": (110, 110), "matx": (98, 100), "itx": (88, 88)}[form]
+    board(ic, 18, 20, x1, y1, board_m)
+    bevel(ic, 20, 22, 32, 52 if form != "itx" else 44, "steel", 3)      # I/O shield
+    if video:
+        bevel(ic, 22, 26, 30, 31, "pblue", 3)                         # VGA
+        bevel(ic, 22, 34, 30, 38, "white", 3)                         # DVI
+    x = 22
+    top = 60 if form in ("atx", "eatx") else 58
+    for kind in slots:
+        if kind in ("x16", "x8"):
+            pcie_v(ic, x, top, y1 - 6, "panel" if kind == "x8" else slots_m(ic, kind))
+        elif kind == "x1":
+            pcie_v(ic, x, y1 - 18, y1 - 4, latch=False)
+        elif kind == "pci":
+            slot_v(ic, x, top + 8, x + 4, y1 - 6, "white")
+        x += 8 if form != "itx" else 0
+    sx, sy = (56, 26) if form != "itx" else (44, 24)
+    if socket == "lga":
+        lga1156(ic, sx, sy)
+    elif socket in ("am3", "am3b"):
+        am3sock(ic, sx, sy + 2, socket == "am3b")
+    elif socket == "am4":
+        am4sock(ic, sx, sy + 6)
+    elif socket == "tr4":
+        tr4sock(ic, sx - 4, sy)
+    if vrm:
+        heatsink(ic, 38, 24, 50, 50 if form != "itx" else 44, 2) if vrm == "alu" else bevel(ic, 38, 24, 50, 50, vrm, 3)
+        if form not in ("itx",):
+            bevel(ic, 54, 21, 84, 25, vrm if vrm != "alu" else "alu", 3)
+    dx = x1 - 6 - dimms * (5 if dimms <= 4 else 3)
+    if socket == "tr4":                                        # four DIMMs each side
+        for i in range(4):
+            dimm_v(ic, 44 + i * 3, 26, 66, m=dimm_m[i % 2], chips=False)
+            dimm_v(ic, 90 + i * 4, 26, 66, m=dimm_m[i % 2], chips=False)
+    else:
+        for i in range(dimms):
+            dimm_v(ic, dx + i * (5 if dimms <= 4 else 3), 26, 66 if form != "itx" else 56,
+                   m=dimm_m[i % 2], chips=False)
+    pc, ps = pch
+    px, py = (x1 - 30, y1 - 32) if form != "itx" else (60, 62)
+    if pc:
+        cast(ic, px, py, px + ps, py + ps, "mask70", 0, 2)
+        bevel(ic, px, py, px + ps, py + ps, pc, 3)
+        bevel(ic, px + 2, py + 2, px + ps - 2, py + ps - 2, pc, 4)
+    for i, mm in enumerate(m2s):
+        m2(ic, 48, top + 6 + i * 16, 22, mm)
+    n = 6 if form in ("atx", "eatx") else 4
+    for i in range(n):
+        sata(ic, x1 - 10 - (i % 2) * 7, y1 - 50 + (i // 2) * 9 if form != "itx" else y1 - 26 + (i // 2) * 9, sata_m)
+    if ext:
+        ext(ic)
+    return light(ic)
+
+
+def slots_m(ic, kind):
+    return "panel"
+
+
+def b890fx():
+    """An Alder 890FX board (2010), AM3, top-down. Sources: Tom's Hardware
+    and The Tech Report (890FX with the SB850 and SATA 6 Gb/s; the 990FX a
+    year later used the same silicon); forum and maker notes on the AM3
+    socket (white, 941 pins; AM3+ boards switched to a black socket).
+    Landmarks: the blue board, the white AM3 socket, four x16 slots, four
+    DDR3 slots in blue and white, the heat-pipe-joined 890FX and SB850
+    sinks. FLAG: board colour; slot count."""
+    ic = Icon()
+    return modern(ic, "am3", ["x16", "x1", "x16", "pci", "x16", "x16"], 4, board_m="pcbb",
+                  dimm_m=("pblue", "white"), pch=("alu", 12), sata_m="white")
+
+
+def h55():
+    """A Chipwright H55 board (2010), LGA1156, top-down. Sources: AnandTech
+    and Tom's Hardware on H55 (the Clarkdale Core i3/i5 with graphics on the
+    package; H55 boards carry VGA and DVI on the back panel; no
+    northbridge, one PCH; one x16 slot). Landmarks: the green board, the
+    LGA1156 plate, the blue VGA and white DVI on the I/O shield, one x16
+    slot, the small PCH sink. FLAG: layout."""
+    ic = Icon()
+    return modern(ic, "lga", ["pci", "x1", "x16", "x1", "pci"], 4, video=True, pch=("alu", 9),
+                  dimm_m=("pblue", "panel"), vrm=None)
+
+
+def p67():
+    """A Chipwright P67 board (2011), LGA1155, top-down. Sources: AnandTech
+    Sandy Bridge launch coverage (P67: the overclocking chipset with no
+    display outputs, two x16 slots run x8/x8, UEFI firmware, SATA 6 Gb/s).
+    Landmarks: the sea-blue board, the LGA1155 plate, two x16 slots, no
+    display outputs, a finned PCH sink, white SATA ports. FLAG: colour."""
+    ic = Icon()
+    return modern(ic, "lga", ["x1", "x16", "x1", "pci", "x16", "x1"], 4, board_m="seablue",
+                  dimm_m=("pblue", "white"), pch=("alu", 12), sata_m="white")
+
+
+def h67():
+    """A Chipwright H67 board (2011), LGA1155, micro-ATX, top-down. Sources:
+    AnandTech on the 6-series (H67: on-chip graphics with display outputs, one
+    x16 slot, no overclocking; mostly micro-ATX). Landmarks: the smaller
+    green micro-ATX board, the VGA and DVI on the shield, one x16, a small
+    PCH sink."""
+    ic = Icon()
+    return modern(ic, "lga", ["x1", "x16", "x1", "pci"], 4, form="matx", video=True,
+                  pch=("alu", 9), vrm=None)
+
+
+def z68():
+    """A Chipwright Z68 board (2011), LGA1155, top-down. Sources: AnandTech
+    Z68 review (overclocking together with the on-chip graphics and SSD
+    caching; display outputs on the back panel; two x16 slots). Landmarks:
+    the black board, the display outputs on the shield, two x16 slots, the
+    blue heatsinks. FLAG: colour."""
+    ic = Icon()
+    return modern(ic, "lga", ["x1", "x16", "x1", "x16", "pci", "pci"], 4, board_m="pcbblk",
+                  dimm_m=("pblue", "panel"), pch=("pblue", 12), vrm="pblue", video=True, sata_m="pblue")
+
+
+def b990fx():
+    """An Alder 990FX board (2011), AM3+, top-down. Sources: Tom's Hardware
+    and The Tech Report (990FX: the 890FX silicon with HT 3.1 and SLI);
+    ASRock, Gigabyte and ECS notes (the AM3+ socket is black, marked AM3b;
+    the AM3 socket was white); KitGuru on a red-and-black 990FX board.
+    Landmarks: the black board, the black AM3+ socket, four x16 slots in
+    red and black, red heatsinks. FLAG: colour scheme."""
+    ic = Icon()
+    return modern(ic, "am3b", ["x16", "x1", "x16", "x1", "x16", "x16"], 4, board_m="pcbblk",
+                  dimm_m=("red", "panel"), pch=("red", 12), vrm="red", sata_m="red")
+
+
+def z77():
+    """A Chipwright Z77 board (2012), LGA1155, top-down. Sources: AnandTech
+    Z77 coverage (PCI Express 3.0 from Ivy Bridge processors, native USB
+    3.0, x8/x8 for two cards, display outputs). Landmarks: the black board,
+    gold-tinted heatsinks, two x16 slots, display outputs. FLAG: colours."""
+    ic = Icon()
+    return modern(ic, "lga", ["x1", "x16", "x1", "x16", "x1", "pci"], 4, board_m="pcbblk",
+                  dimm_m=("amber", "panel"), pch=("gold", 12), vrm="gold", video=True, sata_m="panel")
+
+
+def z87():
+    """A Chipwright Z87 board (2013), LGA1150, top-down. Sources: AnandTech
+    Haswell and Z87 coverage (LGA1150, six SATA 6 Gb/s and USB 3.0 from the
+    PCH, display outputs; most boards black with grey or white trim).
+    Landmarks: the black board, the LGA1150 plate, grey and white slots,
+    a big flat PCH sink. FLAG: colours."""
+    ic = Icon()
+    return modern(ic, "lga", ["x1", "x16", "x1", "x16", "x1", "x16"], 4, board_m="pcbblk",
+                  dimm_m=("white", "panel"), pch=("case_g", 13), vrm="case_g", video=True, sata_m="white")
+
+
+def h87():
+    """A Chipwright H87 board (2013), LGA1150, micro-ATX, top-down. Sources:
+    AnandTech 8-series coverage (H87: no overclocking, one x16, on-chip
+    graphics outputs). Landmarks: the green micro-ATX board, one x16, the
+    display outputs, a small PCH sink."""
+    ic = Icon()
+    return modern(ic, "lga", ["x1", "x16", "x1", "x1"], 4, form="matx", video=True,
+                  pch=("alu", 9), vrm="alu", board_m="mask70", dimm_m=("pblue", "panel"))
+
+
+def z97():
+    """A Chipwright Z97 board (2014), LGA1150, top-down. Sources: Hexus,
+    PC Gamer and Puget Systems (May 2014: Z97 adds M.2 for PCIe SSDs and
+    SATA Express; the first desktop boards with an M.2 slot). Landmarks:
+    the black board, the M.2 slot between the x16 slots, the SATA Express
+    block, two x16 slots, red trim. FLAG: colours."""
+    ic = Icon()
+
+    def satae(ic):
+        bevel(ic, 94, 82, 106, 90, "panel", 3)                 # SATA Express block
+    return modern(ic, "lga", ["x1", "x16", "x1", "x16", "x1", "pci"], 4, board_m="pcbblk",
+                  dimm_m=("red", "panel"), pch=("red", 12), vrm="red", m2s=(None,), ext=satae, sata_m="red")
+
+
+def z170():
+    """A Chipwright Z170 board (2015), LGA1151, top-down. Sources: AnandTech
+    Skylake and Z170 coverage (LGA1151, DDR4, M.2 slots on PCIe 3.0 x4 from
+    the PCH, three x16-length slots). Landmarks: the black board, the DDR4
+    slots, two M.2 slots, the steel-reinforced x16 slots, white trim.
+    FLAG: colours."""
+    ic = Icon()
+    return modern(ic, "lga", ["x1", "x16", "x1", "x16", "x1", "x16"], 4, board_m="pcbblk",
+                  dimm_m=("white", "steel"), pch=("steel", 13), vrm="steel", m2s=(None, None), sata_m="white")
+
+
+def z170i():
+    """An Abacus Z170I mini-ITX board (2015), LGA1151, top-down. Sources:
+    the game's note (the whole board in 17 cm square, two memory slots, one
+    card slot) and mini-ITX Z170 board photos (the socket crowded by the two
+    DIMMs, one x16, an M.2 on the back or front). Landmarks: the small
+    square black board, two DIMMs, one x16 slot, the socket close to them."""
+    ic = Icon()
+    return modern(ic, "lga", ["x16"], 2, form="itx", board_m="pcbblk", dimm_m=("red", "red"),
+                  pch=("red", 9), vrm="red", sata_m="red")
+
+
+def b150():
+    """A Chipwright B150 board (2015), LGA1151, micro-ATX, top-down. Sources:
+    Intel 100-series coverage (B150: business and budget, DDR4, no
+    overclocking, display outputs). Landmarks: the green micro-ATX board,
+    one x16, DDR4 slots, display outputs, a small plain PCH sink."""
+    ic = Icon()
+    return modern(ic, "lga", ["x1", "x16", "x1", "pci"], 4, form="matx", video=True, board_m="mask70",
+                  pch=("alu", 9), vrm=None, dimm_m=("panel", "panel"))
+
+
+def z270():
+    """A Chipwright Z270 board (2017), LGA1151, top-down. Sources: AnandTech
+    Kaby Lake and Z270 coverage (more PCH lanes, two or three M.2, Optane
+    support, RGB lighting on most boards). Landmarks: the black board, the
+    M.2 slots under silver covers, the steel x16 slots, the light strip.
+    FLAG: colours."""
+    ic = Icon()
+
+    def glow(ic):
+        for y in range(70, 104):
+            ic.put(108, y, "magenta", 3)
+    return modern(ic, "lga", ["x1", "x16", "x1", "x16", "x1", "x16"], 4, board_m="pcbblk",
+                  dimm_m=("steel", "panel"), pch=("steel", 13), vrm="steel", m2s=("steel", "steel"),
+                  ext=glow, sata_m="panel")
+
+
+def a320():
+    """An Alder A320 board (2017), AM4, micro-ATX, top-down. Sources: the
+    game's note (two memory slots) and AM4 entry board photos (a small
+    green or black micro-ATX board, two DIMMs, one x16, no overclocking).
+    Landmarks: the small board, the AM4 socket between its black brackets,
+    two DIMMs, one x16. FLAG: colour."""
+    ic = Icon()
+    return modern(ic, "am4", ["x1", "x16", "x1"], 2, form="matx", board_m="mask70", video=True,
+                  pch=("alu", 9), vrm=None)
+
+
+def b350():
+    """An Alder B350 board (2017), AM4, top-down. Sources: AnandTech Ryzen
+    launch coverage (B350: overclocking allowed, one full x16, four DDR4).
+    Landmarks: the black board, the AM4 socket and brackets, one steel x16,
+    four DIMMs, an M.2. FLAG: colours."""
+    ic = Icon()
+    return modern(ic, "am4", ["x1", "x16", "x1", "x16", "x1", "pci"], 4, board_m="pcbblk",
+                  dimm_m=("case_g", "panel"), pch=("case_g", 12), vrm="case_g", m2s=(None,))
+
+
+def x370():
+    """An Alder X370 board (2017), AM4, top-down. Sources: AnandTech Ryzen
+    launch coverage (X370: two x16 slots run x8/x8 for SLI or CrossFire,
+    four DDR4, M.2). Landmarks: the black board, the AM4 socket, two steel
+    x16 slots, red trim, an M.2 under a cover. FLAG: colours."""
+    ic = Icon()
+    return modern(ic, "am4", ["x1", "x16", "x1", "x16", "x1", "x16"], 4, board_m="pcbblk",
+                  dimm_m=("red", "panel"), pch=("red", 12), vrm="red", m2s=("red",), sata_m="red")
+
+
+def x399():
+    """An Alder X399 board (2017), TR4, top-down. Sources: AnandTech X399
+    overview (TR4, eight DDR4 slots in two sets of four either side of the
+    socket for quad-channel memory, four x16 slots). Landmarks: the huge TR4
+    socket with its screwed steel frame, four DIMMs on each side, four x16
+    slots. FLAG: colours."""
+    ic = Icon()
+    return modern(ic, "tr4", ["x16", "x1", "x16", "x16", "x1", "x16"], 8, board_m="pcbblk",
+                  dimm_m=("case_g", "panel"), pch=("case_g", 12), vrm=None, m2s=(None,))
+
+
+def zenith():
+    """Abacus Summit Extreme (2017), TR4, E-ATX, top-down. Sources: AnandTech
+    review of the ASUS ROG Zenith Extreme (E-ATX, an all-black board with
+    black and grey parts, eight DDR4 slots, TR4, a PCH heatsink with an M.2
+    under it, six SATA). Landmarks: the full-size black board, the TR4
+    frame, eight DIMMs, four steel x16 slots, the big grey PCH-and-M.2
+    heatsink."""
+    ic = Icon()
+    return modern(ic, "tr4", ["x16", "x8", "x16", "x8", "x16"], 8, form="eatx", board_m="pcbblk",
+                  dimm_m=("steel", "panel"), pch=("case_g", 18), vrm=None, m2s=("case_g",), sata_m="panel")
+
+
+def z370():
+    """A Chipwright Z370 board (2017), LGA1151 v2, top-down. Sources:
+    AnandTech Coffee Lake coverage (Z370: a new LGA1151 socket keyed for
+    the six-core chips, DDR4, two M.2, steel x16 slots). Landmarks: the
+    black board, the white-trimmed DIMMs, steel x16 slots, two M.2 under
+    covers, a lit PCH. FLAG: colours."""
+    ic = Icon()
+
+    def lit(ic):
+        for x in range(82, 104):
+            ic.put(x, 74, "cyan", 3)
+    return modern(ic, "lga", ["x1", "x16", "x1", "x16", "x1", "x16"], 4, board_m="pcbblk",
+                  dimm_m=("white", "panel"), pch=("steel", 13), vrm="steel", m2s=("steel", "steel"),
+                  ext=lit, sata_m="white")
+
 
 ICONS = {
     "bench/b-altair": altair, "bench/b-altair680": altair680, "bench/b-imsai": imsai,
@@ -3330,6 +3674,12 @@ ICONS = {
     "bench/b-x58": x58,
     # Part C (2009), drawn with the 5-category batch B as CPUs and cards reached 2009
     "bench/b-x58c": x58c, "bench/b-p55": p55, "bench/b-790fx-am3": b790fx_am3,
+    # Part C (2010-2017), with 5-category batch C
+    "bench/b-890fx": b890fx, "bench/b-h55": h55, "bench/b-p67": p67, "bench/b-h67": h67,
+    "bench/b-z68": z68, "bench/b-990fx": b990fx, "bench/b-z77": z77, "bench/b-z87": z87,
+    "bench/b-h87": h87, "bench/b-z97": z97, "bench/b-z170": z170, "bench/b-z170i": z170i,
+    "bench/b-b150": b150, "bench/b-z270": z270, "bench/b-a320": a320, "bench/b-b350": b350,
+    "bench/b-x370": x370, "bench/b-x399": x399, "bench/b-zenith": zenith, "bench/b-z370": z370,
 }
 
 

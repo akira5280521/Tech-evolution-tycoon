@@ -909,6 +909,201 @@ def hd5870():
     pwr_plug(ic, 104, 64, 1, 3)
     return finish(ic, [], [(25, 41), (26, 41), (31, 53)], sheen_min=150)
 
+# ------------------------------------- 5-category batch C (2010-2019 cards)
+def blower_end(ic, cx, cy, r):
+    """A blower fan near the shroud's back end, with its intake ring."""
+    fan_round(ic, cx, cy, r)
+
+
+def gtx480():
+    """Raster GTX 480 (2010), PCI Express. Sources: bit-tech, HotHardware
+    and Tom's Hardware reviews of the reference card (a black shroud with a bare finned metal grille plate
+    on top and four nickel heat pipes standing out of the top edge, a 6-pin
+    and an 8-pin plug). Landmarks: the grey finned grille plate, the four
+    heat pipes poking over the top edge, the blower at the back end, the two
+    plugs."""
+    ic = Icon()
+    shroud(ic, 24, 40, 106, 86, "black", 2)
+    bracket(ic, 20, 42, 86)
+    pcie_fingers(ic, 32, 92, 86)
+    bevel(ic, 30, 46, 76, 80, "steel", 2)                      # grille plate
+    for x in range(32, 75, 3):
+        for y in range(47, 79):
+            ic.put(x, y, "steel", 4 if y < 50 else 3)
+            ic.put(x + 1, y, "steel", 1)
+    for x in (36, 44, 52, 60):                                 # heat pipes
+        bevel(ic, x, 32, x + 4, 42, "silver", 4)
+    blower_end(ic, 90, 63, 13)
+    pwr_plug(ic, 72, 32, 3)
+    pwr_plug(ic, 86, 32, 4)
+    return finish(ic, [((30, 46, 76, 80), lambda p: sum(p) > 380, 2, 10)], [(25, 41), (26, 41), (37, 33)], sheen_min=150)
+
+
+def hd7970():
+    """Alder 7970 (2012), PCI Express. Sources: HotHardware, LanOC and
+    TechPowerUp (a curved black blower shroud with red plastic accents along
+    its contours, the blower at the back end, a 6-pin and an 8-pin plug on
+    the top at the far end). Landmarks: the black box, the red accent sweep,
+    the blower, the two plugs. FLAG: the red contour drawn as one sweep."""
+    ic = Icon()
+    shroud(ic, 24, 40, 106, 86, "black", 2)
+    bracket(ic, 20, 42, 86)
+    pcie_fingers(ic, 32, 92, 86)
+    for d in range(30):                                        # the red diagonal
+        for w in range(4):
+            ic.put(38 + d + w, 82 - d, "red", 3 - w // 2)
+    bevel(ic, 30, 46, 64, 60, "black", 3)
+    blower_end(ic, 88, 63, 14)
+    pwr_plug(ic, 72, 32, 3)
+    pwr_plug(ic, 86, 32, 4)
+    return finish(ic, [], [(25, 41), (26, 41), (39, 81)], sheen_min=150)
+
+
+def gtx680():
+    """Raster GTX 680 (2012), PCI Express. Sources: bit-tech, Hexus and PC
+    Perspective reviews of the reference card (a glossy black plastic blower
+    shroud with green trim and angled faces; two 6-pin plugs stacked one
+    above the other, facing each other, on the top edge). Landmarks: the
+    glossy black shroud with its angled facets, the thin green trim, the
+    blower, the stacked plugs (a step, not side by side)."""
+    ic = Icon()
+    shroud(ic, 24, 40, 106, 86, "black", 2)
+    bracket(ic, 20, 42, 86)
+    pcie_fingers(ic, 32, 92, 86)
+    for x in range(26, 104):                                   # green trim
+        ic.put(x, 42, "lime", 1)
+    for d in range(16):                                        # angled facets
+        ic.put(30 + d, 48 + d, "black", 5)
+        ic.put(30 + d, 80 - d, "black", 4)
+    bevel(ic, 46, 54, 66, 74, "black", 3)
+    blower_end(ic, 86, 65, 14)
+    pwr_plug(ic, 76, 31, 3)                                    # stacked plugs
+    pwr_plug(ic, 80, 35, 3)
+    return finish(ic, [], [(25, 41), (26, 41), (31, 49)], sheen_min=150)
+
+
+def r290x():
+    """Alder 290X (2013), PCI Express. Sources: KitGuru, bit-tech and
+    TechPowerUp (a black plastic blower shroud with red highlights, a black
+    board, a 6-pin and an 8-pin plug; the R9 shroud's raised-dot texture). Landmarks: the
+    dotted black panel, the red accents at both ends, the blower."""
+    ic = Icon()
+    shroud(ic, 24, 40, 106, 86, "black", 2)
+    bracket(ic, 20, 42, 86)
+    pcie_fingers(ic, 32, 92, 86)
+    for y in range(46, 82, 3):                                 # dot texture
+        for x in range(32, 72, 3):
+            ic.put(x, y, "black", 5)
+            ic.put(x + 1, y + 1, "black", 0)
+    for x0 in (25, 100):
+        bevel(ic, x0, 44, x0 + 4, 82, "red", 2)
+    blower_end(ic, 86, 63, 14)
+    pwr_plug(ic, 72, 32, 3)
+    pwr_plug(ic, 86, 32, 4)
+    return finish(ic, [], [(25, 41), (26, 41), (33, 47)], sheen_min=150)
+
+
+def gtx980():
+    """Raster GTX 980 (2014), PCI Express. Sources: NVIDIA GeForce GTX 980
+    reference photos (a silver aluminium shroud with a clear window over the
+    fin stack, the blower at the back end, two 6-pin plugs). Landmarks: the
+    bright silver shroud, the dark window with fins under it, the blower."""
+    ic = Icon()
+    shroud(ic, 24, 40, 106, 86, "silver", 3)
+    bracket(ic, 20, 42, 86)
+    pcie_fingers(ic, 32, 92, 86)
+    bevel(ic, 30, 48, 70, 78, "glassb", 1)                     # window
+    for x in range(32, 69, 3):
+        for y in range(50, 77):
+            ic.put(x, y, "alu", 3 if y < 53 else 2)
+    fan_round(ic, 88, 63, 14)
+    pwr_plug(ic, 74, 32, 3)
+    pwr_plug(ic, 88, 32, 3)
+    return finish(ic, [((24, 40, 106, 86), lambda p: sum(p) > 400, 2, 12)], [(25, 41), (26, 41), (31, 49)], sheen_min=150)
+
+
+def gtx1080():
+    """Raster 1080 (2016), PCI Express. Sources: NVIDIA GeForce GTX 1080
+    Founders Edition photos (a faceted shroud, silver and black triangular
+    panels, the blower at the back end, one 8-pin plug). Landmarks: the
+    angled facets, light and dark, the blower, the single plug."""
+    ic = Icon()
+    shroud(ic, 24, 40, 106, 86, "black", 2)
+    bracket(ic, 20, 42, 86)
+    pcie_fingers(ic, 32, 92, 86)
+    for y in range(41, 85):                                    # facets
+        for x in range(25, 105):
+            if x - 25 < (y - 41) * 0.8 or 104 - x < (84 - y) * 0.5:
+                ic.put(x, y, "silver", 3 if x + y < 120 else 2)
+    for d in range(18):
+        ic.put(46 + d, 78 - d, "silver", 4)
+    blower_end(ic, 86, 63, 13)
+    pwr_plug(ic, 86, 32, 4)
+    return finish(ic, [], [(25, 41), (26, 41), (27, 43)], sheen_min=150)
+
+
+def vega64():
+    """Alder Vega 64 (2017), PCI Express. Sources: PCWorld, bit-tech and
+    Guru3D reviews (the basic reference card is a black blower box, 270 mm,
+    two 8-pin plugs; the logo on its top edge glows red; a brushed-aluminium
+    Limited Edition also sold). Landmarks: the black box with its fine
+    panel lines, the red glow along the top edge, the small red cube mark
+    in the corner, the blower, two 8-pin plugs. FLAG: the basic black
+    finish is drawn, not the brushed Limited Edition."""
+    ic = Icon()
+    shroud(ic, 24, 40, 106, 86, "black", 3)
+    bracket(ic, 20, 42, 86)
+    pcie_fingers(ic, 32, 92, 86)
+    for x in range(40, 90):                                    # the red glow, top edge
+        ic.put(x, 41, "red", 3)
+        ic.put(x, 42, "red", 1)
+    for y in (52, 64, 76):                                     # panel lines
+        fill(ic, 28, y, 70, y + 1, "black", 1)
+    bevel(ic, 98, 46, 104, 52, "red", 3)                       # the cube
+    blower_end(ic, 84, 64, 14)
+    pwr_plug(ic, 70, 32, 4)
+    pwr_plug(ic, 86, 32, 4)
+    return finish(ic, [], [(25, 41), (26, 41), (99, 47)], sheen_min=150)
+
+
+def rtx2080():
+    """Raster 2080 (2018), PCI Express. Sources: NVIDIA GeForce RTX 2080
+    Founders Edition photos (a full silver aluminium frame round a black
+    centre with two big axial fans, one 8-pin and one 6-pin plug).
+    Landmarks: the silver frame, the two big fans side by side, the black
+    centre between them."""
+    ic = Icon()
+    shroud(ic, 24, 40, 106, 86, "silver", 3)
+    bracket(ic, 20, 42, 86)
+    pcie_fingers(ic, 32, 92, 86)
+    bevel(ic, 28, 44, 102, 82, "black", 2)
+    fan_round(ic, 46, 63, 16)
+    fan_round(ic, 84, 63, 16)
+    pwr_plug(ic, 76, 32, 4)
+    pwr_plug(ic, 90, 32, 3)
+    return finish(ic, [((24, 40, 106, 86), lambda p: sum(p) > 400, 2, 12)], [(25, 41), (26, 41), (29, 45)], sheen_min=150)
+
+
+def rx5700xt():
+    """Alder 5700 XT (2019), PCI Express. Sources: KitGuru, bit-tech and
+    LanOC (a dark grey aluminium blower shroud with grooves cut into it and
+    the "contour" dent, the blower at the back end, an 8-pin and a 6-pin
+    plug).
+    Landmarks: the grey shroud, the dent's lit and shaded faces, the blower."""
+    ic = Icon()
+    shroud(ic, 24, 40, 106, 86, "case_g", 2)
+    bracket(ic, 20, 42, 86)
+    pcie_fingers(ic, 32, 92, 86)
+    for d in range(36):                                        # the dent
+        ic.put(30 + d, 50 + d // 2, "case_g", 5)
+        ic.put(30 + d, 51 + d // 2, "case_g", 4)
+        ic.put(30 + d, 53 + d // 2, "case_g", 0)
+        ic.put(30 + d, 54 + d // 2, "case_g", 1)
+    blower_end(ic, 86, 63, 14)
+    pwr_plug(ic, 72, 32, 4)
+    pwr_plug(ic, 88, 32, 3)
+    return finish(ic, [], [(25, 41), (26, 41), (31, 51)], sheen_min=150)
+
 
 ICONS = {
     "bench/v-vdm1": vdm1, "bench/v-dazzler": dazzler, "bench/v-videoterm": videoterm,
@@ -927,6 +1122,10 @@ ICONS = {
     "bench/v-gf3": gf3, "bench/v-9700": r9700, "bench/v-ti4600": ti4600,
     "bench/v-6800": gf6800, "bench/v-x1800": x1800, "bench/v-8800": gf8800,
     "bench/v-gtx280": gtx280, "bench/v-4870": hd4870, "bench/v-5870": hd5870,
+    # 5-category batch C (2010-2019)
+    "bench/v-gtx480": gtx480, "bench/v-7970": hd7970, "bench/v-gtx680": gtx680,
+    "bench/v-290x": r290x, "bench/v-gtx980": gtx980, "bench/v-1080": gtx1080,
+    "bench/v-vega64": vega64, "bench/v-2080": rtx2080, "bench/v-5700xt": rx5700xt,
 }
 # ---------------------------------------- the edge-connector rule (Dec 9)
 def contacts(ic, x0, x1, y, pitch, width=1):
@@ -1100,7 +1299,9 @@ def sleek(fn, kind):
 
 
 CARD_KIND = {
-    "dual": ["v-dazzler", "v-voodoo5", "v-6800", "v-x1800", "v-8800", "v-gtx280", "v-4870", "v-5870"],
+    "dual": ["v-dazzler", "v-voodoo5", "v-6800", "v-x1800", "v-8800", "v-gtx280", "v-4870", "v-5870",
+             "v-gtx480", "v-7970", "v-gtx680", "v-290x", "v-gtx980", "v-1080", "v-vega64", "v-2080",
+             "v-5700xt"],
     "short": ["v-herc", "v-virge"],
 }
 # each bracket card's bus (benchParts.js); S-100 and Apple II cards keep theirs
@@ -1112,6 +1313,8 @@ BUS = {
     "v-radeon": "agp", "v-voodoo5": "agp", "v-gf3": "agp", "v-9700": "agp", "v-ti4600": "agp",
     "v-6800": "pcie", "v-x1800": "pcie", "v-8800": "pcie", "v-gtx280": "pcie", "v-4870": "pcie",
     "v-5870": "pcie",
+    "v-gtx480": "pcie", "v-7970": "pcie", "v-gtx680": "pcie", "v-290x": "pcie", "v-gtx980": "pcie",
+    "v-1080": "pcie", "v-vega64": "pcie", "v-2080": "pcie", "v-5700xt": "pcie",
 }
 for _name in list(ICONS):
     _id = _name.split("/")[1]

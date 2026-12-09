@@ -226,7 +226,7 @@ export const BENCH_BOARDS = [
   // gap, the LGA1200 socket, and three 68k workstations for the bench.
   board("b-815e", "Chipwright 815E board", 2000, "s370", ["p3"], "sdram", 3, 133, [], "agp-1.5", 0, "2000: Socket 370 for one P-III chip, PC133 memory and 4x AGP.", { chipset: "815E", tier: "mainstream" }),
   board("b-pro133a", "Viable Chips Pro133A board", 2000, "s370", ["p2", "p3"], "sdram", 3, 133, ["oc"], "agp-1.5", 0, "2000: a single Socket 370 with PC133 and 4x AGP, for the 300A and the P-III.", { chipset: "Apollo Pro133A", tier: "mainstream" }),
-  board("b-nf3gb", "Raster nForce3 250Gb board", 2004, "s754", ["k8"], "ddr", 3, 400, ["oc"], "agp-1.5", 0, "2004: Socket 754 with gigabit networking on the chipset and AGP 8x.", { chipset: "nForce3 250Gb", tier: "mainstream" }),
+  board("b-nf3gb", "Raster nFuse3 250Gb board", 2004, "s754", ["k8"], "ddr", 3, 400, ["oc"], "agp-1.5", 0, "2004: Socket 754 with gigabit networking on the chipset and AGP 8x.", { chipset: "nFuse3 250Gb", tier: "mainstream" }),
   board("b-p45", "Chipwright P45 board", 2008, "lga775", ["c2", "c2-45"], "ddr2", 4, 1066, ["oc"], "pcie", 2, "2008: DDR2 and PCI Express 2.0 graphics for the 45 nm chips, at a mainstream price.", { chipset: "P45", tier: "mainstream" }),
   board("b-790fx-am3", "Alder 790FX AM3 board", 2009, "am3", ["ph2-am3"], "ddr3", 4, 1600, ["oc"], "pcie", 2, "2009: the 790FX chipset on the new AM3 socket, with DDR3 for the AM3 chips.", { chipset: "790FX", tier: "enthusiast" }),
   board("b-h55", "Chipwright H55 board", 2010, "lga1156", ["lynnfield"], "ddr3", 4, 1333, ["lock"], "pcie", 2, "2010: LGA1156 with no overclocking and memory at rated speed.", { chipset: "H55", tier: "entry" }),

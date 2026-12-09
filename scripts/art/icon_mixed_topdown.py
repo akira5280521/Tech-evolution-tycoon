@@ -1241,26 +1241,29 @@ def pro1000():
 
 
 def orinoco():
-    """Lucid Orinoco (1999), the PC Card itself, top-down. Sources: the
-    reference sheet (a PCMCIA Type II metal card with its grey plastic
-    antenna wing past the card's end) and Lucent Orinoco photos. Landmarks:
-    the bright silver card with its pressed border, the connector strip at
-    its far end, the dark grey antenna wing at the near end. The PCI
-    adapter is left out (owner, Dec 9: standalone pieces). FLAG: the game
-    lists the part on PCI."""
+    """Lucid Orinoco (1999), PCI, top-down. Sources: the game's catalog (a
+    PCI part) and Lucent/Agere Orinoco PCI photos (sold as one PCI card: a
+    short green bridge board whose bracket opening holds the silver PC Card
+    radio, its dark grey antenna cap standing out past the bracket). The
+    reference sheet's row shows the bare PC Card; the catalog's PCI form is
+    drawn (owner, Dec 9). Landmarks: the short green PCI card with its PCI
+    fingers, the silver PC Card seated along it, the grey antenna cap at the
+    bracket, the bridge chip."""
     ic = Icon()
-    cast(ic, 22, 40, 86, 88, "mask70", 0, 3)
-    bevel(ic, 22, 40, 86, 88, "silver", 3)
-    bevel(ic, 26, 44, 82, 84, "silver", 4)
-    bevel(ic, 30, 50, 66, 70, "silver", 2)                     # pressed label recess, blank
-    bevel(ic, 22, 40, 26, 88, "chipb", 3)                      # connector strip
-    for y in range(42, 87, 2):
-        ic.put(23, y, "gold", 3)
-    cast(ic, 86, 38, 108, 90, "mask70", 0, 3)
-    bevel(ic, 86, 38, 106, 90, "keycap", 3)                    # antenna wing
-    for y in range(44, 86, 4):
-        fill(ic, 90, y, 102, y + 1, "keycap", 1)
-    return finish(ic, [((26, 44, 82, 84), lambda p: sum(p) > 400, 2, 10)], [(87, 39), (88, 39), (27, 45)], sheen_min=150)
+    card(ic, 30, 36, 100, 88, "mask70", 4)
+    bracket(ic, 26, 38, 88)
+    pci_fingers(ic, 46, 96, 88)
+    cast(ic, 34, 44, 80, 78, "mask70", 0, 3)
+    bevel(ic, 34, 44, 80, 78, "silver", 3)                     # the PC Card
+    bevel(ic, 38, 48, 76, 74, "silver", 4)
+    bevel(ic, 44, 54, 66, 68, "silver", 2)                     # blank label recess
+    cast(ic, 18, 46, 30, 76, "mask70", 0, 3)
+    bevel(ic, 18, 46, 30, 76, "keycap", 3)                     # antenna cap
+    for y in range(50, 74, 4):
+        fill(ic, 20, y, 28, y + 1, "keycap", 1)
+    chip(ic, 84, 44, 12, 12)                                   # PCI bridge
+    can(ic, 86, 62, 8, 6)
+    return finish(ic, [((38, 48, 76, 74), lambda p: sum(p) > 400, 2, 10)], [(19, 47), (20, 47), (39, 49)], sheen_min=150)
 
 
 def wmp54g():

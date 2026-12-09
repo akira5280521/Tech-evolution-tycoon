@@ -1498,31 +1498,37 @@ def ci7860():
 def cph2955():
     """Phenom II X4 955 (2009), AM3, standalone, turned over to its pins,
     top-down. Sources: the reference sheet (Socket AM3 PGA, high-density pin
-    matrix, gold corner pip); AMD Phenom II underside photos (a green
-    substrate full of gold pins in a square ring, a bare centre with its
-    capacitor block, the pinless corner key). Landmarks: the ring of gold
-    pins, the bare centre with the brown capacitor block, the clipped
-    corner key, pin 1 top left. Kept apart from the 1100T (now lid up) and
-    the P4 3.0C (pins round a big empty hole)."""
+    matrix, gold corner pip); AMD Phenom II underside photos (a square ring
+    of gold pins round a wide bare centre holding the capacitor block, the
+    pin-1 corner of the substrate cut off). Landmarks: the teal substrate
+    with its cut-off top-left corner, the ring of separate gold pins (wider
+    spaced than the Pentium D's land grid), the wide bare centre with its
+    brown capacitor block, the gold pip by the cut corner. Distinct from the
+    other Phenoms, which are drawn lid up."""
     ic = Icon()
     x0, y0, s = 22, 22, 84
     lga_sub(ic, x0, y0, s, s, m="teal", notches=False)
-    c0, c1 = x0 + 28, x0 + s - 28
-    for y in range(y0 + 4, y0 + s - 3, 3):
-        for x in range(x0 + 4, x0 + s - 3, 3):
-            if c0 - 2 < x < c1 + 2 and c0 - 2 < y - y0 + x0 < c1 + 2:
-                continue
-            if x - x0 + y - y0 < 12:                           # the pinless corner key
+    for d in range(12):                                        # the cut-off pin-1 corner
+        for k in range(12 - d):
+            ic.put(x0 + d, y0 + k, "mask70", 0)
+    for d in range(12):
+        ic.put(x0 + d, y0 + 11 - d, "teal", 4)
+    ring = 22
+    for y in range(y0 + 5, y0 + s - 4, 4):
+        for x in range(x0 + 5, x0 + s - 4, 4):
+            inner = x0 + ring < x < x0 + s - ring and y0 + ring < y < y0 + s - ring
+            if inner or (x - x0) + (y - y0) < 20:
                 continue
             ic.put(x, y, "gold", 5)
-            ic.put(x + 1, y, "gold", 4)
-            ic.put(x, y + 1, "gold", 3)
-            ic.put(x + 1, y + 1, "gold", 1)
-    for i in range(5):
-        for j in range(4):
-            bevel(ic, c0 + 2 + i * 5, c0 + 4 + j * 6, c0 + 5 + i * 5, c0 + 7 + j * 6, "vlbrown", 3)
-    tri(ic, x0 + 2, y0 + 2, 6, up=False)
-    return finish(ic, [], [(23, 27), (24, 27), (27, 23)])
+            ic.put(x + 1, y, "gold", 3)
+            ic.put(x, y + 1, "gold", 2)
+            ic.put(x + 1, y + 1, "teal", 0)
+    bevel(ic, x0 + ring + 2, y0 + ring + 2, x0 + s - ring - 2, y0 + s - ring - 2, "teal", 2)
+    for i in range(5):                                         # the capacitor block
+        for j in range(5):
+            bevel(ic, x0 + 30 + i * 5, y0 + 30 + j * 5, x0 + 33 + i * 5, y0 + 33 + j * 5, "vlbrown", 3)
+    tri(ic, x0 + 13, y0 + 4, 4, up=False)
+    return finish(ic, [], [(35, 23), (36, 23), (23, 35)])
 
 
 def c1100t():

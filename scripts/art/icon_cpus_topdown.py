@@ -23,6 +23,10 @@ Batch 5 (1999-2005) signed off as-is Dec 9 (c-a64 and c-x2 kept as
 drawn). From Dec 9 the rest go out in 5-category mixed batches (CPUs,
 cards, storage, memory and one more kind), oldest first in each kind;
 batch A adds the two 1998 Socket 7 chips batch 4 left out (MII, mP6).
+Batch A signed off as-is Dec 9. Batch B (9 a kind, 2005-2010): c-dual to
+c-1100t; c-1100t is drawn turned over to its pins, so c-3950x (also pins
+in the old notes) must get another view when it comes, and c-1800x must
+not repeat c-a64's lidded square.
 The rest follow oldest first, nine at a time. Never re-run
 icon_batch3b_cpus.py over these: it would overwrite them.
 
@@ -1283,6 +1287,246 @@ def cmp6():
             ic.put(30 + d, 92 - k, "gold", 4)
     return finish(ic, [((50, 50, 72, 72), lambda p: p[0] > 150 and p[2] < 140, 2, 7)], [(23, 23), (24, 23), (51, 51)], sheen_min=150)
 
+# ------------------------------------- 5-category batch B (2005-2010 CPUs)
+def tri(ic, x, y, n=6, m="gold", v=3, up=True):
+    """The gold pin-1 triangle in a corner (pointing into the corner)."""
+    for d in range(n):
+        for k in range(n - d):
+            ic.put(x + d, y - k if up else y + k, m, v)
+
+
+def lga_sub(ic, x0, y0, w, h, m="subgrn", notches=True):
+    """An LGA substrate with its shadow and the two key notches."""
+    cast(ic, x0, y0, x0 + w, y0 + h, "mask70", 0, 3)
+    bevel(ic, x0, y0, x0 + w, y0 + h, m, 3)
+    if notches:
+        for xn in (x0, x0 + w - 4):
+            fill(ic, xn, y0 + h * 3 // 10, xn + 4, y0 + h * 3 // 10 + 6, "mask70", 0)
+
+
+def amd_lid(ic, x0, y0, s, m="alu"):
+    """The AM2/AM3 heat spreader: square, the corners cut round, with a
+    raised flat top."""
+    cast(ic, x0, y0, x0 + s, y0 + s, "subgrn", 0)
+    bevel(ic, x0, y0, x0 + s, y0 + s, m, 3)
+    bevel(ic, x0 + 4, y0 + 4, x0 + s - 4, y0 + s - 4, m, 4)
+    for cx, cy in ((0, 0), (s - 1, 0), (0, s - 1), (s - 1, s - 1)):
+        for d in range(3):
+            ic.put(x0 + cx + (d if cx == 0 else -d), y0 + cy, "mask70", 0)
+            ic.put(x0 + cx, y0 + cy + (d if cy == 0 else -d), "mask70", 0)
+
+
+def cdual():
+    """Pentium D 820 (2005), LGA775 turned over to its lands, top-down.
+    Sources: the sourced notes in icon_batch3b_cpus.py (c-dual turned over
+    to the lands). Landmarks: the green substrate with its two notches, the
+    field of flat gold land pads (bigger and flatter than the P4's pins),
+    the block of brown capacitors in the bare middle."""
+    ic = Icon()
+    x0, y0, s = 24, 24, 80
+    lga_sub(ic, x0, y0, s, s)
+    for y in range(y0 + 4, y0 + s - 4, 3):
+        for x in range(x0 + 6, x0 + s - 6, 3):
+            if x0 + 26 < x < x0 + s - 28 and y0 + 22 < y < y0 + s - 24:
+                continue
+            ic.put(x, y, "gold", 5)
+            ic.put(x + 1, y, "gold", 3)
+            ic.put(x, y + 1, "gold", 2)
+            ic.put(x + 1, y + 1, "gold", 1)
+    for i in range(6):
+        for j in range(5):
+            bevel(ic, x0 + 30 + i * 4, y0 + 28 + j * 5, x0 + 32 + i * 4, y0 + 30 + j * 5, "vlbrown", 3)
+    tri(ic, x0 + 3, y0 + s - 4)
+    return finish(ic, [((24, 24, 104, 104), lambda p: p[0] > 150 and p[2] < 140, 1, 9)], [(25, 30), (26, 30), (31, 29)])
+
+
+def cq6600():
+    """Core 2 Quad Q6600 (2007) beside its round boxed cooler, top-down.
+    Sources: the sourced notes in icon_batch3b_cpus.py (c-q6600 beside the
+    round boxed cooler); Intel boxed LGA775 cooler photos (a round radial
+    aluminium sink with a copper core under a black fan). Landmarks: the
+    small LGA775 chip at the top left, the big round cooler at the lower
+    right with its copper core and black fan."""
+    ic = Icon()
+    import math
+    lga_sub(ic, 18, 18, 44, 44)
+    bevel(ic, 24, 26, 56, 54, "alu", 3)                        # ears
+    bevel(ic, 28, 22, 52, 58, "alu", 4)
+    tri(ic, 20, 59, 4)
+    cx, cy, r = 78, 78, 30
+    for y in range(cy - r - 1, cy + r + 2):
+        for x in range(cx - r - 1, cx + r + 2):
+            d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+            if d > r:
+                continue
+            a = math.atan2(y - cy, x - cx)
+            fin = int((a + math.pi) / (2 * math.pi) * 40) % 2
+            lit = x + y < cx + cy
+            ic.put(x, y, "alu", (4 if lit else 3) if fin else (1 if lit else 0))
+    for y in range(cy - 32, cy + 33):
+        for x in range(cx - 32, cx + 33):
+            if 30.5 < ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 < 32 and x + y > cx + cy:
+                ic.put(x, y, "mask70", 0)
+    fan_round(ic, cx, cy, 20)
+    for y in range(cy - 5, cy + 6):                            # copper core
+        for x in range(cx - 5, cx + 6):
+            if ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 < 5:
+                ic.put(x, y, "cu", 4 if x + y < cx + cy else 2)
+    return finish(ic, [((28, 22, 52, 58), lambda p: sum(p) > 380, 2, 8)], [(19, 19), (20, 19), (29, 23)], sheen_min=150)
+
+
+def cphenom():
+    """Phenom X4 9600 (2007), AM2+, in its black socket on a green board,
+    top-down. Sources: the sourced notes in icon_batch3b_cpus.py (AM2
+    rounded-corner spreader, on a board). Landmarks: the green board, the
+    black socket and its lever, the green substrate, the AMD spreader with
+    its cut corners and raised top."""
+    ic = Icon()
+    cast(ic, 20, 20, 106, 106, "mask70", 0, 3)
+    bevel(ic, 20, 20, 106, 106, "pcbg", 3)
+    for i in range(10):                                        # caps round the socket
+        bevel(ic, 24 + i * 8, 96, 29 + i * 8, 101, "alu", 3)
+        ic.put(26 + i * 8, 98, "alu", 5)
+    zif_socket(ic, 26, 26, 64, 64, "panel")
+    lga_sub(ic, 30, 30, 56, 56, notches=False)
+    amd_lid(ic, 38, 38, 40)
+    tri(ic, 32, 83, 5)
+    return finish(ic, [((42, 42, 74, 74), lambda p: sum(p) > 380, 2, 9)], [(21, 21), (22, 21), (43, 43)], sheen_min=150)
+
+
+def cq9650():
+    """Core 2 Quad Q9650 (2008), LGA775 with its side ears, in its socket on
+    a board, top-down. Sources: the sourced notes in icon_batch3b_cpus.py
+    (LGA775 spreader with side ears, the Q9650 on a board). Landmarks: the
+    dark board, the black socket body with its steel lever, the green
+    substrate, the spreader with wide ears (as c-p4560, but seated)."""
+    ic = Icon()
+    cast(ic, 20, 20, 106, 106, "mask70", 0, 3)
+    bevel(ic, 20, 20, 106, 106, "pcbblk", 3)
+    for i in range(5):                                         # power stage chokes
+        bevel(ic, 24, 26 + i * 14, 32, 34 + i * 14, "chipb", 4)
+    bevel(ic, 36, 26, 96, 96, "panel", 2)                      # socket body
+    for y in range(28, 95):
+        ic.put(98, y, "steel", 5)
+        ic.put(99, y, "steel", 2)
+    x0, y0, s = 40, 30, 52
+    lga_sub(ic, x0, y0, s, s)
+    bevel(ic, x0 + 4, y0 + 20, x0 + s - 4, y0 + 34, "alu", 3)
+    bevel(ic, x0 + 10, y0 + 8, x0 + s - 10, y0 + s - 8, "alu", 4)
+    tri(ic, x0 + 2, y0 + s - 3, 4)
+    return finish(ic, [((50, 38, 82, 74), lambda p: sum(p) > 380, 2, 10)], [(21, 21), (22, 21), (51, 39)], sheen_min=150)
+
+
+def ci7920():
+    """Core i7-920 (2008), LGA1366, top-down. Sources: the sourced notes in
+    icon_batch3b_cpus.py (LGA1366, the larger rectangular package); Intel
+    LGA1366 photos (45 x 42.5 mm, the spreader with notched sides, rows of
+    capacitors showing beside it). Landmarks: the wide green substrate, the
+    notches top and bottom, the rectangular spreader with its side notches,
+    the capacitor rows left and right."""
+    ic = Icon()
+    x0, y0, w, h = 19, 28, 88, 74
+    cast(ic, x0, y0, x0 + w, y0 + h, "mask70", 0, 3)
+    bevel(ic, x0, y0, x0 + w, y0 + h, "subgrn", 3)
+    for yn in (y0, y0 + h - 4):
+        fill(ic, x0 + 26, yn, x0 + 32, yn + 4, "mask70", 0)
+    for side in (x0 + 4, x0 + w - 12):
+        for j in range(8):
+            bevel(ic, side, y0 + 10 + j * 7, side + 7, y0 + 13 + j * 7, "vlbrown", 3)
+    bevel(ic, x0 + 16, y0 + 8, x0 + w - 16, y0 + h - 8, "alu", 3)   # spreader
+    bevel(ic, x0 + 20, y0 + 12, x0 + w - 20, y0 + h - 12, "alu", 4)
+    for yn in (y0 + 8, y0 + h - 10):
+        fill(ic, x0 + w // 2 - 4, yn, x0 + w // 2 + 4, yn + 2, "subgrn", 2)
+    tri(ic, x0 + 3, y0 + h - 4)
+    return finish(ic, [((39, 40, 87, 90), lambda p: sum(p) > 380, 2, 12)], [(20, 29), (21, 29), (40, 41)])
+
+
+def cph2():
+    """Phenom II X4 940 (2009), AM2+, in a cream socket, top-down. Sources:
+    the sourced notes in icon_batch3b_cpus.py (c-ph2 in a cream socket, AM2
+    rounded-corner spreader). Landmarks: the cream socket and its steel
+    lever, the green substrate, the AMD spreader with cut corners, no board
+    (the 9600 sits on one)."""
+    ic = Icon()
+    zif_socket(ic, 20, 20, 82, 86)
+    lga_sub(ic, 28, 28, 66, 66, notches=False)
+    amd_lid(ic, 36, 36, 50)
+    tri(ic, 30, 91, 6)
+    return finish(ic, [((40, 40, 82, 82), lambda p: sum(p) > 380, 2, 10)], [(21, 21), (22, 21), (41, 41)])
+
+
+def ci7860():
+    """Core i7-860 (2009), LGA1156, in its steel loading frame, top-down.
+    Sources: the sourced notes in icon_batch3b_cpus.py (LGA1156, square
+    spreader with front and back tabs, in the frame). Landmarks: the steel
+    load plate with its open window and hinge, the square spreader with a
+    tab top and bottom showing through, the lever down the right with its
+    hook."""
+    ic = Icon()
+    cast(ic, 22, 20, 100, 105, "mask70", 0, 3)
+    bevel(ic, 22, 20, 98, 104, "steel", 3)                     # load plate
+    fill(ic, 30, 32, 90, 94, "subgrn", 2)                      # its window
+    bevel(ic, 34, 36, 86, 90, "subgrn", 3)
+    bevel(ic, 46, 30, 74, 36, "alu", 3)                        # tabs
+    bevel(ic, 46, 90, 74, 96, "alu", 3)
+    bevel(ic, 40, 40, 80, 86, "alu", 4)                        # spreader
+    bevel(ic, 50, 20, 70, 26, "steel", 5)                      # the plate's tongue
+    for y in range(22, 102):                                   # lever
+        ic.put(102, y, "steel", 5)
+        ic.put(103, y, "steel", 2)
+    bevel(ic, 99, 98, 106, 104, "steel", 4)
+    for (cx, cy) in ((25, 23), (93, 23), (25, 99), (93, 99)):
+        bevel(ic, cx, cy, cx + 3, cy + 3, "steel", 1)
+    return finish(ic, [((40, 40, 80, 86), lambda p: sum(p) > 380, 2, 10)], [(23, 21), (24, 21), (41, 41)])
+
+
+def cph2955():
+    """Phenom II X4 955 (2009), AM3, in its clear retail clamshell,
+    top-down. Sources: AMD boxed and tray Phenom II photos (the chip shipped
+    in a clear plastic clamshell; AM3 package: green substrate, the
+    rounded-corner spreader). Landmarks: the pale clear clamshell with its
+    raised rim and hinge, the chip lying in its well. FLAG: setting (the
+    old notes give the 955 none)."""
+    ic = Icon()
+    cast(ic, 20, 20, 106, 106, "mask70", 0, 3)
+    bevel(ic, 20, 20, 106, 106, "glassb", 2)                   # clamshell
+    bevel(ic, 23, 23, 103, 103, "glassb", 1)
+    for x in range(22, 105, 2):                                # hinge
+        ic.put(x, 21, "glassb", 5)
+    for y in range(24, 103):
+        ic.put(24, y, "glassb", 4)
+        ic.put(102, y, "glassb", 3)
+    lga_sub(ic, 32, 32, 62, 62, notches=False)
+    amd_lid(ic, 40, 40, 46)
+    tri(ic, 34, 91, 5)
+    return finish(ic, [((42, 42, 84, 84), lambda p: sum(p) > 380, 2, 10)], [(21, 21), (22, 21), (25, 26), (41, 41)])
+
+
+def c1100t():
+    """Phenom II X6 1100T (2010), AM3, turned over to its pins, top-down.
+    Sources: the sourced notes in icon_batch3b_cpus.py (c-1100t: pins).
+    Landmarks: the green substrate with cut corners, the dense field of
+    gold pins edge to edge with the pinless cross through the middle and a
+    small bare square at the centre (the P4's field leaves a big hole),
+    the gold triangle."""
+    ic = Icon()
+    x0, y0, s = 22, 22, 84
+    lga_sub(ic, x0, y0, s, s, notches=False)
+    for y in range(y0 + 4, y0 + s - 3, 3):
+        for x in range(x0 + 4, x0 + s - 3, 3):
+            if abs(x - (x0 + s // 2)) < 3 or abs(y - (y0 + s // 2)) < 3:
+                continue
+            if abs(x - (x0 + s // 2)) < 9 and abs(y - (y0 + s // 2)) < 9:
+                continue
+            ic.put(x, y, "gold", 5 if (x + y) % 2 else 4)
+            ic.put(x + 1, y + 1, "gold", 1)
+    for cx, cy in ((0, 0), (s - 1, 0), (0, s - 1), (s - 1, s - 1)):
+        for d in range(3):
+            ic.put(x0 + cx + (d if cx == 0 else -d), y0 + cy, "mask70", 0)
+            ic.put(x0 + cx, y0 + cy + (d if cy == 0 else -d), "mask70", 0)
+    tri(ic, x0 + 2, y0 + s - 3, 7)
+    return finish(ic, [], [(23, 27), (24, 27), (27, 23)])
+
 
 ICONS = {
     "bench/c-8080": c8080, "bench/c-6502": c6502, "bench/c-z80": cz80,
@@ -1310,6 +1554,10 @@ ICONS = {
     "bench/c-a64": ca64, "bench/c-p4560": cp4560, "bench/c-x2": cx2,
     # 5-category batch A (the two 1998 Socket 7 chips batch 4 left out)
     "bench/c-mii": cmii, "bench/c-mp6": cmp6,
+    # 5-category batch B (2005-2010)
+    "bench/c-dual": cdual, "bench/c-q6600": cq6600, "bench/c-phenom": cphenom,
+    "bench/c-q9650": cq9650, "bench/c-i7920": ci7920, "bench/c-ph2": cph2,
+    "bench/c-i7860": ci7860, "bench/c-ph2-955": cph2955, "bench/c-1100t": c1100t,
 }
 
 

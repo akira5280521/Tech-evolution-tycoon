@@ -30,6 +30,9 @@ b-nf3gb, b-lanparty, b-945p, b-p965, b-p35.
 Part B mini-batch 5 (2007-2008, the last of Part B, in release order;
 signed off as-is Dec 9, including the six-DIMM X58):
 b-790fx, b-x48, b-p45, b-x58.
+Part C (2009 on) goes in at release years with the 5-category mixed
+batches once CPUs and cards reach the same year; batch B (Dec 9): b-x58c,
+b-p55, b-790fx-am3.
 
 Camera (owner, Dec 8, docs/game-rules.md "Camera and framing"): straight
 top-down for boards, straight front elevation for front-panel systems; no
@@ -3147,6 +3150,103 @@ def x58():
         sata(ic, 86 + (i % 3) * 7, 78 + (i // 3) * 10, "red")
     return light(ic)
 
+# ------------------------------------------ Part C (2009), at their years
+def lga1156(ic, x0, y0):
+    """LGA1156: a smaller square load plate than LGA1366 over the spreader
+    with its front and back tabs, the lever down the right side."""
+    cast(ic, x0, y0, x0 + 26, y0 + 26, "mask70", 0, 2)
+    bevel(ic, x0, y0, x0 + 24, y0 + 26, "panel", 2)
+    bevel(ic, x0 + 1, y0 + 1, x0 + 23, y0 + 25, "steel", 4)
+    bevel(ic, x0 + 9, y0 + 3, x0 + 15, y0 + 6, "alu", 3)       # tabs
+    bevel(ic, x0 + 9, y0 + 20, x0 + 15, y0 + 23, "alu", 3)
+    bevel(ic, x0 + 5, y0 + 6, x0 + 19, y0 + 20, "alu", 4)
+    for y in range(y0 + 1, y0 + 25):
+        ic.put(x0 + 25, y, "steel", 5)
+        ic.put(x0 + 26, y, "steel", 2)
+
+
+def x58c():
+    """EVBA X58 Redacted (2009), LGA1366, E-ATX, top-down. Sources: EVGA X58
+    Classified (E760) reviews, AnandTech and TweakTown (a black E-ATX board
+    for four-way graphics: four x16 slots, six DIMMs, the X58 and power
+    stage under black heat-pipe coolers, red and black slots). Landmarks:
+    the black board, four long x16 slots in red and black, the LGA1366
+    load plate, six DIMMs, the heat-pipe cooler round the socket.
+    FLAG: slot colours."""
+    ic = Icon()
+    board(ic, 18, 18, 110, 110, "pcbblk")
+    x = 22
+    for i in range(4):
+        pcie_v(ic, x, 60, 104, "red" if i % 2 == 0 else "panel")
+        x += 8
+    pcie_v(ic, x, 92, 106, latch=False)
+    lga1366(ic, 56, 24)
+    heatsink(ic, 40, 22, 52, 52, 2)                          # VRM sink
+    heatpipe(ic, [(46, 54), (46, 60), (66, 60), (72, 66)], "cu")
+    heatsink(ic, 62, 66, 78, 78, 2)                          # X58 IOH
+    nb_sink(ic, 66, 88, 9)                                   # ICH10R
+    for i in range(6):
+        dimm_v(ic, 88 + i * 3, 24, 70, m="red" if i % 2 == 0 else "panel", chips=False)
+    for i in range(6):
+        sata(ic, 84 + (i % 3) * 7, 80 + (i // 3) * 10, "black")
+    return light(ic)
+
+
+def p55():
+    """A Chipwright P55 board (Sep 2009), LGA1156, top-down. Sources: Intel
+    P55 launch coverage, AnandTech and TechSpot (the first desktop board
+    with no northbridge: the processor holds the memory controller and
+    graphics PCI Express, leaving one P55 hub; LGA1156; four DDR3).
+    Landmarks: the smaller LGA1156 load plate, no northbridge heatsink
+    beside it (only the power-stage sink), the lone P55 heatsink low on the
+    board, one x16 slot, four DIMMs, six SATA. FLAG: board colour; layout."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    x = 22
+    for kind in ("pci", "x1", "x16", "x1", "pci", "x16"):
+        if kind == "pci":
+            slot_v(ic, x, 68, x + 4, 102, "white")
+        elif kind == "x16":
+            pcie_v(ic, x, 60, 100, "pblue")
+        else:
+            pcie_v(ic, x, 90, 104, latch=False)
+        x += 8
+    lga1156(ic, 60, 28)
+    heatsink(ic, 64, 22, 84, 27, 2)                          # VRM sink above
+    nb_sink(ic, 72, 78, 13)                                  # the P55 hub
+    for i in range(4):
+        dimm_v(ic, 90 + i * 5, 26, 70, m="pblue" if i % 2 == 0 else "panel")
+    for i in range(6):
+        sata(ic, 90 + (i % 2) * 8, 76 + (i // 2) * 9, "blue")
+    return light(ic)
+
+
+def b790fx_am3():
+    """An Alder 790FX AM3 board (2009), top-down. Sources: AnandTech and
+    bit-tech on the AM3 launch (Phenom II X4 955, Feb 2009: 790FX boards
+    with the new AM3 socket and DDR3, like Gigabyte's blue MA790FXT-UD5P;
+    four x16 slots for CrossFireX; SB750). Landmarks: the blue board, the
+    AM3 socket in its black frame, four DDR3 slots, the 790FX and SB750
+    heatsinks joined by a heat pipe, the four x16 slots in blue and white.
+    FLAG: board colour (the 2007 790FX board is green)."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108, "seablue")
+    x = 22
+    for i in range(4):
+        pcie_v(ic, x, 60, 100, "pblue" if i % 2 == 0 else "white")
+        x += 8
+    slot_v(ic, x, 68, x + 4, 102, "white")
+    k8sock(ic, 56, 28)                                       # AM3
+    heatsink(ic, 42, 24, 52, 54, 2)                          # VRM sink
+    heatpipe(ic, [(48, 56), (48, 62), (74, 62), (86, 86)], "cu")
+    heatsink(ic, 64, 64, 78, 76, 2)                          # 790FX
+    heatsink(ic, 80, 86, 92, 98, 2)                          # SB750
+    for i in range(4):
+        dimm_v(ic, 88 + i * 5, 26, 66, m="pblue" if i % 2 == 0 else "white")
+    for i in range(6):
+        sata(ic, 96 + (i % 2) * 7, 70 + (i // 2) * 8, "pblue")
+    return light(ic)
+
 
 ICONS = {
     "bench/b-altair": altair, "bench/b-altair680": altair680, "bench/b-imsai": imsai,
@@ -3180,6 +3280,8 @@ ICONS = {
     "bench/b-945p": i945p, "bench/b-p965": p965, "bench/b-p35": p35,
     "bench/b-790fx": b790fx, "bench/b-x48": x48, "bench/b-p45": p45,
     "bench/b-x58": x58,
+    # Part C (2009), drawn with the 5-category batch B as CPUs and cards reached 2009
+    "bench/b-x58c": x58c, "bench/b-p55": p55, "bench/b-790fx-am3": b790fx_am3,
 }
 
 

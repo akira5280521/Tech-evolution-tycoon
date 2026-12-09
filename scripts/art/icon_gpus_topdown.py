@@ -5,7 +5,8 @@ Starter pass v2 signed off as-is Dec 9. Batches 2 (1982-1990) and 3
 (1992-1997) signed off Dec 9 (v-r4000 stays red; v-millennium tinted
 toward Matrox blue-teal). Batch 4 (1998-1999) signed off as-is Dec 9.
 From Dec 9 the rest go out in 5-category mixed batches, oldest first
-(batch A: v-radeon, v-voodoo5).
+(batch A: v-radeon, v-voodoo5; signed off as-is Dec 9). Batch B (9 a
+kind): v-gf3 to v-5870 (2001-2009).
 
 v2 (owner, Dec 9): each card made recognisable at 64 px without text:
 VDM-1 on tan phenolic with a bright regulator, Dazzler's red-striped
@@ -626,6 +627,235 @@ def voodoo5():
         fill(ic, 99, y, 101, y + 2, "gold", 2)
     return finish(ic, [], [(25, 37), (26, 37), (35, 49)], sheen_min=150)
 
+# ------------------------------------- 5-category batch B (2001-2009 cards)
+def pcie_fingers(ic, x0, x1, y):
+    """PCI Express x16 fingers: a short run, the key gap, the long run."""
+    fingers(ic, x0, x1, y, key=(x0 + 10, x0 + 13))
+
+
+def pwr_plug(ic, x, y, cols, rows=2, m="black"):
+    """A PCI Express power socket on the card's back end, seen from above."""
+    w, h = cols * 3 + 2, rows * 3 + 2
+    bevel(ic, x, y, x + w, y + h, m, 3)
+    for c in range(cols):
+        for r in range(rows):
+            ic.put(x + 2 + c * 3, y + 2 + r * 3, m, 0)
+
+
+def molex(ic, x, y):
+    """A white four-pin drive power plug on the card."""
+    bevel(ic, x, y, x + 8, y + 20, "offwhite", 3)
+    for k in range(4):
+        fill(ic, x + 3, y + 3 + k * 4, x + 5, y + 5 + k * 4, "gold", 2)
+
+
+def shroud(ic, x0, y0, x1, y1, m, base=2):
+    """A cooler shroud over the card: its body, a lit top edge and the
+    shadow it throws on the board."""
+    cast(ic, x0, y0, x1, y1, "mask70", 0, 3)
+    bevel(ic, x0, y0, x1, y1, m, base)
+
+
+def gf3():
+    """Raster 3 (2001), AGP. Sources: NVIDIA GeForce3 reference photos (a
+    green card, a gold-anodised fan heatsink over the chip, BGA memory
+    chips round it). Landmarks: the gold square fan heatsink in the middle,
+    the small square BGA memory chips at its four sides, the AGP fingers.
+    FLAG: heatsink colour varied by maker."""
+    ic = Icon()
+    card(ic, 24, 32, 104, 92, "mask70", 2)
+    bracket(ic, 20, 34, 92)
+    de15(ic, 23, 40)
+    fingers(ic, 44, 100, 92, key=(68, 71))
+    cast(ic, 44, 42, 76, 74, "mask70", 0, 3)
+    bevel(ic, 44, 42, 76, 74, "gold", 2)
+    for x in range(45, 76, 3):
+        ic.put(x, 43, "gold", 4)
+    fan_round(ic, 60, 58, 13)
+    for (cx, cy) in ((84, 44), (84, 64), (34, 78), (52, 78), (70, 78), (88, 80)):
+        bevel(ic, cx, cy, cx + 9, cy + 9, "chipb", 3)          # BGA memory
+        ic.put(cx + 2, cy + 2, "chipb", 5)
+    return finish(ic, [((44, 42, 76, 74), lambda p: p[0] > 150 and p[2] < 140, 1, 8)], [(25, 33), (26, 33), (45, 43)], sheen_min=150)
+
+
+def r9700():
+    """Artix 9700 Pro (2002), AGP. Sources: ATI Radeon 9700 Pro reference
+    photos (a red board, a small round fan heatsink, memory round the chip,
+    a four-pin drive power plug at the back). Landmarks: the red card, the
+    small black fan heatsink, the memory chips round it, the white power
+    plug at the far end."""
+    ic = Icon()
+    card(ic, 24, 32, 104, 92, "pred", 2)
+    bracket(ic, 20, 34, 92)
+    de15(ic, 23, 40)
+    fingers(ic, 44, 96, 92, key=(68, 71))
+    cast(ic, 44, 44, 70, 70, "mask70", 0, 3)
+    bevel(ic, 44, 44, 70, 70, "black", 2)
+    fan_round(ic, 57, 57, 11)
+    for i in range(4):
+        chip(ic, 42 + i * 8, 76, 6, 11, under="pred")
+        chip(ic, 76, 40 + i * 8, 11, 6, under="pred")
+    molex(ic, 93, 54)
+    return finish(ic, [], [(25, 33), (26, 33), (45, 45)], sheen_min=150)
+
+
+def ti4600():
+    """Raster 4 Ti 4600 (2002), AGP. Sources: NVIDIA GeForce4 Ti 4600
+    reference photos (a long green card, a wide aluminium heatsink with its
+    fan over the chip and heat spreaders over the memory). Landmarks: the
+    wide silver heatsink across most of the card with the fan at its left,
+    the long finned memory spreader below it, the AGP fingers."""
+    ic = Icon()
+    card(ic, 24, 32, 106, 92, "mask70", 2)
+    bracket(ic, 20, 34, 92)
+    de15(ic, 23, 40)
+    fingers(ic, 44, 100, 92, key=(68, 71))
+    shroud(ic, 34, 38, 102, 66, "alu", 3)
+    for x in range(56, 101, 3):
+        for y in range(39, 65):
+            ic.put(x, y, "alu", 4 if y < 42 else 3)
+            ic.put(x + 1, y, "alu", 1)
+    fan_round(ic, 46, 52, 11)
+    shroud(ic, 34, 72, 102, 84, "alu", 3)                      # memory spreader
+    for x in range(36, 101, 4):
+        ic.put(x, 74, "alu", 5)
+        ic.put(x, 82, "alu", 1)
+    return finish(ic, [], [(25, 33), (26, 33), (35, 39)], sheen_min=150)
+
+
+def gf6800():
+    """Raster 6800 Ultra (2004), PCI Express. Sources: NVIDIA GeForce 6800
+    Ultra reference photos (a green card, a full-length silver shroud with a
+    copper heatsink under a window and the blower fan at the back end, a
+    power plug). Landmarks: the long silver shroud, the copper fins showing
+    through its window, the blower fan, the PCI Express fingers with their
+    key near the bracket."""
+    ic = Icon()
+    card(ic, 24, 36, 106, 88, "mask70", 2)
+    bracket(ic, 20, 38, 88)
+    de15(ic, 23, 42)
+    pcie_fingers(ic, 32, 94, 88)
+    shroud(ic, 30, 40, 102, 80, "alu", 3)
+    fill(ic, 36, 46, 66, 74, "cu", 1)
+    for x in range(37, 66, 3):
+        for y in range(47, 74):
+            ic.put(x, y, "cu", 4 if y < 50 else 3)
+    fan_round(ic, 84, 60, 15)
+    pwr_plug(ic, 94, 82, 3)
+    return finish(ic, [], [(25, 37), (26, 37), (31, 41)], sheen_min=150)
+
+
+def x1800():
+    """Artix X1800 XT (2005), PCI Express. Sources: ATI Radeon X1800 XT
+    reference photos (a red board under a two-slot black cooler shroud with
+    its blower fan at the back end, red trim, a 6-pin plug). Landmarks: the
+    red board edges, the black shroud over most of the card, the round
+    blower, the 6-pin plug."""
+    ic = Icon()
+    card(ic, 24, 36, 106, 88, "pred", 2)
+    bracket(ic, 20, 38, 88)
+    de15(ic, 23, 42)
+    pcie_fingers(ic, 32, 94, 88)
+    shroud(ic, 30, 40, 98, 80, "black", 2)
+    bevel(ic, 30, 40, 98, 43, "pred", 3)                       # red trim
+    for x in range(34, 64, 3):
+        for y in range(48, 74):
+            ic.put(x, y, "black", 3)
+    fan_round(ic, 80, 60, 15)
+    pwr_plug(ic, 99, 50, 2, 3)
+    return finish(ic, [], [(25, 37), (26, 37), (31, 44)], sheen_min=150)
+
+
+def gf8800():
+    """Raster 8800 GTX (2006), PCI Express. Sources: NVIDIA GeForce 8800 GTX
+    reference photos (a long black board, a black shroud along it with a
+    clear section over the aluminium fins and heat pipes, the blower at the
+    back end, two 6-pin plugs on the top edge). Landmarks: the very long
+    black card, the silver fins and copper heat pipes under the clear
+    window, the blower, the two 6-pin plugs side by side."""
+    ic = Icon()
+    card(ic, 24, 38, 106, 84, "pcbblk", 2)
+    bracket(ic, 20, 40, 84)
+    pcie_fingers(ic, 30, 90, 84)
+    shroud(ic, 28, 42, 104, 78, "black", 2)
+    fill(ic, 32, 46, 74, 74, "alu", 1)                         # clear window
+    for x in range(33, 74, 3):
+        for y in range(47, 74):
+            ic.put(x, y, "alu", 4 if y < 50 else 3)
+    for y in (52, 66):                                         # heat pipes
+        for x in range(32, 74):
+            ic.put(x, y, "cu", 3)
+            ic.put(x, y + 1, "cu", 1)
+    fan_round(ic, 90, 60, 14)
+    pwr_plug(ic, 76, 32, 3)
+    pwr_plug(ic, 90, 32, 3)
+    return finish(ic, [], [(25, 39), (26, 39), (33, 47)], sheen_min=150)
+
+
+def gtx280():
+    """Raster GTX 280 (2008), PCI Express. Sources: NVIDIA GeForce GTX 280
+    reference photos (a fully enclosed glossy black shroud, the board
+    hidden, a blower at the back end, a 6-pin and an 8-pin plug on the top
+    edge, a bright chrome-grey trim along its top). Landmarks: the solid
+    black box with no board showing, the grey trim and bevelled panel, the
+    blower, the two plugs of different sizes."""
+    ic = Icon()
+    shroud(ic, 24, 40, 106, 84, "black", 3)
+    bracket(ic, 20, 42, 84)
+    pcie_fingers(ic, 32, 92, 84)
+    bevel(ic, 24, 40, 106, 45, "steel", 3)                     # chrome trim
+    bevel(ic, 30, 50, 74, 78, "steel", 1)                      # panel
+    bevel(ic, 32, 52, 72, 76, "black", 2)
+    for d in range(22):                                        # chamfered stripe
+        ic.put(38 + d, 72 - d, "steel", 4)
+        ic.put(39 + d, 72 - d, "steel", 2)
+    fan_round(ic, 90, 63, 13)
+    pwr_plug(ic, 72, 33, 3)
+    pwr_plug(ic, 86, 33, 4)
+    return finish(ic, [], [(25, 41), (26, 41), (31, 51)], sheen_min=150)
+
+
+def hd4870():
+    """Artix HD 4870 (2008), PCI Express. Sources: ATI Radeon HD 4870
+    reference photos (a red board under a red translucent two-slot shroud
+    with a black panel and the blower at the back end, two 6-pin plugs).
+    Landmarks: the red shroud over the whole card, the black panel on it,
+    the blower showing through, two 6-pin plugs."""
+    ic = Icon()
+    card(ic, 24, 36, 106, 88, "pred", 2)
+    bracket(ic, 20, 38, 88)
+    pcie_fingers(ic, 32, 94, 88)
+    shroud(ic, 28, 40, 104, 82, "red", 2)
+    bevel(ic, 30, 46, 70, 76, "black", 2)
+    for x in range(32, 69, 4):
+        ic.put(x, 48, "black", 4)
+    fan_round(ic, 86, 61, 15)
+    pwr_plug(ic, 74, 30, 3)
+    pwr_plug(ic, 88, 30, 3)
+    return finish(ic, [], [(25, 37), (26, 37), (29, 41)], sheen_min=150)
+
+
+def hd5870():
+    """Artix 5870 (2009), PCI Express. Sources: ATI Radeon HD 5870 reference
+    photos (a long, fully enclosed black shroud with red stripes along its
+    sides, the blower at the back end, two 6-pin plugs at the back edge).
+    Landmarks: the long black box, the two bold red stripes, the blower,
+    the plugs at the end."""
+    ic = Icon()
+    shroud(ic, 24, 40, 104, 84, "black", 2)
+    bracket(ic, 20, 42, 84)
+    pcie_fingers(ic, 32, 92, 84)
+    for y in (44, 77):                                         # red stripes
+        for x in range(26, 102):
+            ic.put(x, y, "red", 3 if x < 70 else 2)
+            ic.put(x, y + 1, "red", 2)
+            ic.put(x, y + 2, "red", 1)
+    bevel(ic, 30, 52, 68, 72, "black", 3)
+    fan_round(ic, 86, 62, 13)
+    pwr_plug(ic, 104, 48, 1, 3)
+    pwr_plug(ic, 104, 64, 1, 3)
+    return finish(ic, [], [(25, 41), (26, 41), (31, 53)], sheen_min=150)
+
 
 ICONS = {
     "bench/v-vdm1": vdm1, "bench/v-dazzler": dazzler, "bench/v-videoterm": videoterm,
@@ -640,6 +870,10 @@ ICONS = {
     "bench/v-tnt": tnt, "bench/v-voodoo3": voodoo3, "bench/v-gf256": gf256,
     # 5-category batch A (2000)
     "bench/v-radeon": radeon, "bench/v-voodoo5": voodoo5,
+    # 5-category batch B (2001-2009)
+    "bench/v-gf3": gf3, "bench/v-9700": r9700, "bench/v-ti4600": ti4600,
+    "bench/v-6800": gf6800, "bench/v-x1800": x1800, "bench/v-8800": gf8800,
+    "bench/v-gtx280": gtx280, "bench/v-4870": hd4870, "bench/v-5870": hd5870,
 }
 
 

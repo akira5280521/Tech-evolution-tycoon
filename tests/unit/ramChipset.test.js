@@ -35,7 +35,6 @@ test("the new boards get a CPU and a stick within a year of their own month", ()
     // The 790FX AM3 board (Apr 2009) gets the X4 955 in the same month
     // (Andrew, Dec 8, 2026), so no new board waits for its CPU any more.
     assert.ok(cpu - when(b) <= 0, `${id}: first CPU ${cpu - when(b)} months later`);
-    assert.ok(cpu - when(b) <= 12, `${id}: first CPU ${(cpu - when(b)) / 12} years later`);
     assert.ok(stick - when(b) <= 0, `${id}: first stick ${(stick - when(b)) / 12} years later`);
   }
 });

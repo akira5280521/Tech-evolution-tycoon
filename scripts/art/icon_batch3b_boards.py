@@ -9,8 +9,10 @@ b-orchard1, b-orchard2, b-orchard2p, b-pet, b-trs80, b-ti994.
 Mini-batch 2 (1980-1984, approved Dec 8): b-trs80m3 (tan on the next pass,
 owner), b-vic20, b-c64, b-orchard2e, b-5150, b-5160, b-at, b-deskpro86,
 b-mac128.
-Mini-batch 3 (1980-1989): b-amiga1000, b-520st, b-ps2m30, b-deskpro,
-b-deskpro386s, b-deskpro486, b-coco, b-zx81, b-ti994a.
+Mini-batch 3 (1980-1989, approved Dec 8): b-amiga1000, b-520st, b-ps2m30,
+b-deskpro, b-deskpro386s, b-deskpro486, b-coco, b-zx81, b-ti994a.
+Mini-batch 4 (1981-1984): b-bbcb, b-pc9801, b-zxspectrum, b-800xl, b-lisa,
+b-portable, b-tandy1000, b-pcjr, b-cpc464.
 
 Camera (owner, Dec 8, docs/game-rules.md "Camera and framing"): straight
 top-down for boards, straight front elevation for front-panel systems; no
@@ -1083,6 +1085,257 @@ def ti994a():
     return light(ic)
 
 
+# ------------------------------------------------ mini-batch 4 (1981-1984)
+def idc(ic, x0, y0, w, h=5):
+    """A boxed IDC header: black shroud, two rows of pins."""
+    cast(ic, x0, y0, x0 + w, y0 + h, "mask70", 0)
+    bevel(ic, x0, y0, x0 + w, y0 + h, "panel", 2)
+    for x in range(x0 + 1, x0 + w - 1, 2):
+        ic.put(x, y0 + 1, "gold", 3)
+        ic.put(x, y0 + h - 2, "gold", 2)
+
+
+def heatsink(ic, x0, y0, x1, y1, fins=3):
+    """A flat aluminium heatsink plate seen from above, ribbed."""
+    cast(ic, x0, y0, x1, y1, "mask70", 0, 2)
+    bevel(ic, x0, y0, x1, y1, "alu", 4)
+    for y in range(y0 + 2, y1 - 1, fins):
+        for x in range(x0 + 1, x1 - 1):
+            ic.put(x, y, "alu", 2)
+
+
+def bbcb():
+    """BBC Micro Model B (1981), top-down. Sources: 8bs.com mapped board
+    (6502A, the video ULA); Wikipedia and computinghistory.org.uk (2 MHz
+    6502A, 32 KB RAM, printer, RS-423, user port, 1 MHz bus and Tube);
+    cpcwiki (four 16 KB paged ROM sockets on board); moca.ncl.ac.uk (the
+    rear row: UHF, video, RGB, RS423, cassette, analogue in, Econet; the
+    underside row: Tube, user port, printer, disc drive). Landmarks: the
+    four sideways ROM sockets, the rear DIN row, the boxed IDC headers along
+    the front, the 6502A and video ULA, sixteen RAM chips. FLAG: board
+    colour; chip positions."""
+    ic = Icon()
+    board(ic, 18, 26, 110, 100)
+    for i in range(5):                                       # rear DIN row
+        din(ic, 22 + i * 11, 20)
+    dshell(ic, 80, 20, 16)                                   # analogue in
+    chip(ic, 22, 34, 24, 7)                                  # 6502A
+    plcc(ic, 52, 34, 12)                                     # video ULA
+    chip(ic, 70, 34, 22, 6)                                  # 6845
+    for r in range(2):                                       # 16 RAM chips
+        ram_bank(ic, 22, 50 + r * 9, 8, 7, 5, 9)
+    for i in range(4):                                       # four sideways ROM sockets
+        socket(ic, 22 + i * 18, 70, 15, 6)
+    chip(ic, 23, 71, 13, 4, legs=False)                      # BASIC in the first
+    for x, w in ((22, 18), (44, 18), (66, 14), (84, 20)):    # Tube, user, printer, disc headers
+        idc(ic, x, 88, w)
+    return light(ic)
+
+
+def pc9801():
+    """NEC PC-9801 (1982), top-down. Sources: IPSJ computer museum (a 5 MHz
+    uPD8086 and two uPD7220 graphic display controllers); giantbomb (one
+    GDC for graphics, one for text); tvtropes (an 8087 socket); oguchi-rd
+    schematics (memory in 4164 chips by eighteens, with parity);
+    necretro.org and Wikipedia (C-bus slots). Landmarks: the two GDCs side
+    by side, the 8086 and 8087 socket, two rows of nine RAM chips, the
+    C-bus slots. FLAG: board colour; C-bus slot count (four drawn) and
+    whether they sit on the board or a riser."""
+    ic = Icon()
+    board(ic, 18, 22, 110, 106)
+    for s in range(4):                                       # C-bus slots
+        x = 22 + s * 8
+        slot_v(ic, x, 26, x + 5, 66)
+    chip(ic, 60, 28, 24, 7, "cer")                           # uPD7220 GDC, graphics
+    chip(ic, 60, 40, 24, 7, "cer")                           # uPD7220 GDC, text
+    chip(ic, 90, 28, 14, 18, legs=False)                     # 8086
+    socket(ic, 90, 50, 14, 14)                               # 8087 socket
+    for r in range(2):                                       # 2 x 9 RAM (4164 with parity)
+        ram_bank(ic, 22, 76 + r * 10, 9, 7, 6, 9)
+    return light(ic)
+
+
+def zxspectrum():
+    """Sinclair ZX Spectrum 48K (1982), issue 3 board, top-down. Sources:
+    the Spectrum hardware manual plate (video modulator, ULA, Z80 CPU,
+    heatsink, ROM, video and program memory, 32K additional memory);
+    allaboutcircuits.com teardown (Z80 and D23128C ROM; the edge connector
+    above the Z80; the 7805 with its large heatsink); worldofspectrum.org
+    (issue 3 heatsink visible through the edge connector slot); derek
+    fountain (lower 16K in eight 4116s); service manual (5- and 8-way
+    keyboard ribbon connectors). Landmarks: the aluminium heatsink, the
+    ULA, Z80 and ROM, the lower and upper RAM rows, the modulator can, the
+    gold edge connector, the two keyboard connectors. FLAG: board colour."""
+    ic = Icon()
+    board(ic, 18, 28, 110, 102)
+    gold_edge(ic, 40, 20, 86, 29)                            # edge connector
+    heatsink(ic, 22, 32, 36, 98)                             # the long heatsink, left
+    chip(ic, 42, 34, 24, 8)                                  # ULA
+    chip(ic, 42, 48, 24, 7)                                  # Z80A
+    chip(ic, 72, 34, 16, 7)                                  # ROM
+    cast(ic, 92, 34, 106, 50, "mask70", 0, 2)
+    bevel(ic, 92, 34, 106, 50, "steel", 4)                   # modulator
+    ram_bank(ic, 42, 64, 8, 6, 6, 8)                         # lower 16K
+    ram_bank(ic, 42, 78, 8, 6, 6, 8)                         # upper 32K
+    bevel(ic, 44, 92, 56, 96, "white", 2)                    # keyboard connectors
+    bevel(ic, 62, 92, 82, 96, "white", 2)
+    return light(ic)
+
+
+def atari800xl():
+    """Atari 800XL (1983), top-down with the RF plate off. Sources: ANTIC
+    magazine 1984 (under the RF plate the major chips run along the front:
+    GTIA, ANTIC, the 6502 and PIA, with POKEY above PIA; the parallel bus
+    just above the cartridge slot at the back); 800XL service manual (6502C,
+    ANTIC, GTIA, POKEY, PIA, MMU, 64 KB, a single cartridge slot); iFixit
+    (two controller ports on the right side). Landmarks: the cartridge slot
+    and parallel bus edge at the back, the front row of four big chips,
+    POKEY over PIA, the two controller ports on the right, the RAM row.
+    FLAG: board colour."""
+    ic = Icon()
+    board(ic, 18, 26, 104, 104)
+    gold_edge(ic, 44, 20, 84, 27)                            # parallel bus
+    bevel(ic, 30, 30, 92, 38, "panel", 2)                    # cartridge slot
+    for x in range(32, 90, 2):
+        ic.put(x, 34, "gold", 3)
+    dshell(ic, 102, 44, 8)                                   # controller ports, right side
+    dshell(ic, 102, 58, 8)
+    ram_bank(ic, 22, 46, 8, 8, 6, 10)                        # 64K RAM
+    chip(ic, 82, 72, 20, 7)                                  # POKEY, above PIA
+    for i, m in enumerate(("chipb", "chipb", "cer", "chipb")):   # GTIA, ANTIC, 6502C, PIA along the front
+        chip(ic, 22 + i * 20, 88, 18, 7, m)
+    return light(ic)
+
+
+def lisa():
+    """Apple Lisa (1983), the card cage seen from above. Sources: Lisa
+    Emulator Project (the motherboard slides in from the back and holds the
+    I/O, CPU and two memory cards; serial, parallel, mouse and video ports
+    are on it; three expansion slots on the left); Byte via guidebookgallery
+    (four boards in a sandwich, colour-coded); Apple specs (68000 at 5 MHz,
+    three Lisa slots, two memory card slots). Landmarks: the four tall
+    cards standing side by side, the three empty expansion slots on the
+    left, the port shells at the back. FLAG: board and card colours; the
+    colour coding is not drawn."""
+    ic = Icon()
+    board(ic, 18, 26, 110, 102)
+    for x, w in ((60, 14), (78, 14), (96, 10)):              # serial, parallel, video
+        dshell(ic, x, 20, w)
+    for s in range(3):                                       # three expansion slots, left
+        x = 22 + s * 8
+        slot_v(ic, x, 30, x + 5, 96)
+    for i, x in enumerate((50, 62, 76, 90)):                 # I/O, CPU, two memory cards
+        slot_v(ic, x, 32, x + 5, 98)
+        for y in range(32, 98):                              # long shadow of each tall card
+            for d in range(1, 6):
+                if d < 3 or (x + d + y) % 2 == 0:
+                    ic.put(x + 4 + d, y + 2, "mask70", 0)
+        bevel(ic, x, 30, x + 5, 96, "mask70", 4)
+        for y in range(34, 94, 6):
+            ic.put(x + 2, y, "gold", 4 if i < 2 else 3)
+    return light(ic)
+
+
+def compaq_portable():
+    """Compaq Portable (1983), system board top-down. Sources: oldcomputers
+    and Wikipedia (8088 at 4.77 MHz, 128K to 640K); dosdays.co.uk (five
+    slots, two filled at the factory by the display card and the floppy
+    controller); seasip.info (five slots; the floppy card carries the
+    printer port; two banks of motherboard switches on the original);
+    BYTE, Jan 1983 (three slots free). Landmarks: five slots with the two
+    factory cards standing, the 8088, four RAM banks, two DIP switch
+    blocks. FLAG: board colour; which slots the factory cards use."""
+    ic = Icon()
+    board(ic, 18, 26, 110, 102)
+    for s in range(5):
+        x = 22 + s * 9
+        slot_v(ic, x, 30, x + 4, 62)
+    for s in (0, 1):
+        card_top(ic, 22 + s * 9, 28, 64)
+    chip(ic, 72, 32, 20, 6)                                  # 8088
+    socket(ic, 72, 42, 20, 6)                                # 8087 socket
+    for b in range(4):
+        ram_bank(ic, 22, 70 + b * 7, 9, 5, 4, 6)
+    dipsw(ic, 80, 72)
+    dipsw(ic, 80, 84)
+    return light(ic)
+
+
+def tandy1000():
+    """Tandy 1000 (1984), top-down. Sources: carleton.ca and tvtropes (8088
+    at 4.77 MHz, 128 KB, three 8-bit ISA slots, SN76496 three-voice sound);
+    computinghistory.org.uk (an 8-pin DIN keyboard port and two 6-pin DIN
+    joystick ports on the front; a proprietary edge-card printer
+    connector). Landmarks: three ISA slots, the keyboard and joystick DINs
+    along the front, the printer card edge at the back, the 8088, the
+    SN76496, the RAM rows. FLAG: board colour; slot side."""
+    ic = Icon()
+    board(ic, 18, 26, 110, 100)
+    gold_edge(ic, 74, 20, 98, 27)                            # printer card edge
+    for s in range(3):
+        x = 22 + s * 10
+        slot_v(ic, x, 30, x + 5, 70)
+    chip(ic, 56, 32, 22, 7)                                  # 8088
+    chip(ic, 84, 34, 16, 6)                                  # SN76496
+    for r in range(2):                                       # 128K
+        ram_bank(ic, 56, 48 + r * 9, 6, 6, 5, 8)
+    for i in range(3):                                       # keyboard and joystick DINs, front
+        din(ic, 56 + i * 14, 93)
+    return light(ic)
+
+
+def pcjr():
+    """IBM PCjr (1984), top-down. Sources: Wikipedia (8088 at 4.77 MHz,
+    64 KB, two ROM cartridge slots on the front, sidecar modules on the
+    side; SN76496 sound); boginjr.com (no ISA; four custom card slots, each
+    for one PCjr part); TechRepublic (memory/display, floppy controller,
+    modem, power boards); vtda.org (the sidecar connector). Landmarks: the
+    two wide cartridge slots at the front, the custom card slots, the
+    sidecar edge on the right, the 8088, the 64K RAM. FLAG: board colour;
+    positions."""
+    ic = Icon()
+    board(ic, 18, 24, 104, 104)
+    edge_side(ic, 103, 36, 110, 78)                          # sidecar bus
+    for s in range(4):                                       # custom card slots
+        x = 22 + s * 9
+        slot_v(ic, x, 28, x + 5, 60)
+    chip(ic, 62, 30, 22, 7)                                  # 8088
+    chip(ic, 62, 44, 16, 6)                                  # SN76496
+    ram_bank(ic, 62, 56, 4, 8, 5, 9)                         # 64K
+    for i in range(2):                                       # two cartridge slots, front
+        bevel(ic, 24 + i * 40, 86, 58 + i * 40, 96, "panel", 2)
+        fill(ic, 26 + i * 40, 90, 56 + i * 40, 92, "panel", 0)
+        for x in range(27 + i * 40, 56 + i * 40, 2):
+            ic.put(x, 90, "gold", 3)
+    return light(ic)
+
+
+def cpc464():
+    """Amstrad CPC 464 (1984), version 1 board, top-down. Sources: cpcwiki
+    (the board is about 405 x 152 mm, long and narrow; the 40007 gate array
+    normally hidden from view); Wikipedia (Z80 at 4 MHz, 64 KB, 6845 with a
+    gate array, AY-3-8912); CPC464 manual via manualslib (edge connectors
+    for expansion and printer, 9-pin joystick D-sub); rigpix (50-pin
+    expansion and 34-pin printer edges, 6-pin DIN for RGB). Landmarks: the
+    long narrow board, the two gold edges at the back, the gate array under
+    its heatsink, the Z80, ROM, AY and 8255, eight RAM chips, the DIN and
+    joystick port. FLAG: board colour; the heatsink over the gate array."""
+    ic = Icon()
+    board(ic, 18, 42, 110, 86)
+    gold_edge(ic, 22, 36, 50, 43)                            # expansion, 50 pins
+    gold_edge(ic, 56, 36, 76, 43)                            # printer, 34 pins
+    din(ic, 82, 36)                                          # RGB
+    dshell(ic, 96, 37, 10)                                   # joystick
+    heatsink(ic, 22, 48, 40, 64)                             # gate array under its heatsink
+    chip(ic, 46, 48, 22, 6)                                  # Z80
+    chip(ic, 74, 48, 16, 6)                                  # ROM
+    chip(ic, 94, 48, 12, 6)                                  # AY-3-8912
+    chip(ic, 46, 58, 22, 5)                                  # 8255
+    chip(ic, 74, 58, 22, 5)                                  # 6845
+    ram_bank(ic, 22, 72, 8, 8, 6, 11)                        # 64K
+    return light(ic)
+
+
 ICONS = {
     "bench/b-altair": altair, "bench/b-altair680": altair680, "bench/b-imsai": imsai,
     "bench/b-orchard1": orchard1, "bench/b-orchard2": orchard2, "bench/b-orchard2p": orchard2p,
@@ -1093,6 +1346,9 @@ ICONS = {
     "bench/b-amiga1000": amiga1000, "bench/b-520st": st520, "bench/b-ps2m30": ps2m30,
     "bench/b-deskpro": deskpro386, "bench/b-deskpro386s": deskpro386s, "bench/b-deskpro486": deskpro486,
     "bench/b-coco": coco, "bench/b-zx81": zx81, "bench/b-ti994a": ti994a,
+    "bench/b-bbcb": bbcb, "bench/b-pc9801": pc9801, "bench/b-zxspectrum": zxspectrum,
+    "bench/b-800xl": atari800xl, "bench/b-lisa": lisa, "bench/b-portable": compaq_portable,
+    "bench/b-tandy1000": tandy1000, "bench/b-pcjr": pcjr, "bench/b-cpc464": cpc464,
 }
 
 

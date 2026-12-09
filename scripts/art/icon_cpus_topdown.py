@@ -27,6 +27,10 @@ Batch A signed off as-is Dec 9. Batch B (9 a kind, 2005-2010): c-dual to
 c-1100t; c-1100t is drawn turned over to its pins, so c-3950x (also pins
 in the old notes) must get another view when it comes, and c-1800x must
 not repeat c-a64's lidded square.
+Pin-placement rule (owner, Dec 9; full text in icon_gpus_topdown.py): the
+pin-1 marker in the top-left corner of lidded packages, from batch B on;
+legs even all round on DIP, QFP and PLCC; a true bare centre or capacitor
+island on packages shown pin or land side up.
 The rest follow oldest first, nine at a time. Never re-run
 icon_batch3b_cpus.py over these: it would overwrite them.
 
@@ -1355,7 +1359,7 @@ def cq6600():
     lga_sub(ic, 18, 18, 44, 44)
     bevel(ic, 24, 26, 56, 54, "alu", 3)                        # ears
     bevel(ic, 28, 22, 52, 58, "alu", 4)
-    tri(ic, 20, 59, 4)
+    tri(ic, 20, 20, 4, up=False)
     cx, cy, r = 78, 78, 30
     for y in range(cy - r - 1, cy + r + 2):
         for x in range(cx - r - 1, cx + r + 2):
@@ -1393,7 +1397,7 @@ def cphenom():
     zif_socket(ic, 26, 26, 64, 64, "panel")
     lga_sub(ic, 30, 30, 56, 56, notches=False)
     amd_lid(ic, 38, 38, 40)
-    tri(ic, 32, 83, 5)
+    tri(ic, 32, 32, 5, up=False)
     return finish(ic, [((42, 42, 74, 74), lambda p: sum(p) > 380, 2, 9)], [(21, 21), (22, 21), (43, 43)], sheen_min=150)
 
 
@@ -1416,7 +1420,7 @@ def cq9650():
     lga_sub(ic, x0, y0, s, s)
     bevel(ic, x0 + 4, y0 + 20, x0 + s - 4, y0 + 34, "alu", 3)
     bevel(ic, x0 + 10, y0 + 8, x0 + s - 10, y0 + s - 8, "alu", 4)
-    tri(ic, x0 + 2, y0 + s - 3, 4)
+    tri(ic, x0 + 2, y0 + 2, 4, up=False)
     return finish(ic, [((50, 38, 82, 74), lambda p: sum(p) > 380, 2, 10)], [(21, 21), (22, 21), (51, 39)], sheen_min=150)
 
 
@@ -1440,7 +1444,7 @@ def ci7920():
     bevel(ic, x0 + 20, y0 + 12, x0 + w - 20, y0 + h - 12, "alu", 4)
     for yn in (y0 + 8, y0 + h - 10):
         fill(ic, x0 + w // 2 - 4, yn, x0 + w // 2 + 4, yn + 2, "subgrn", 2)
-    tri(ic, x0 + 3, y0 + h - 4)
+    tri(ic, x0 + 3, y0 + 3, up=False)
     return finish(ic, [((39, 33, 87, 95), lambda p: sum(p) > 380, 2, 12)], [(20, 22), (21, 22), (40, 34)])
 
 
@@ -1454,7 +1458,7 @@ def cph2():
     zif_socket(ic, 20, 20, 82, 86)
     lga_sub(ic, 28, 28, 66, 66, notches=False)
     amd_lid(ic, 36, 36, 50)
-    tri(ic, 30, 91, 6)
+    tri(ic, 30, 30, 6, up=False)
     return finish(ic, [((40, 40, 82, 82), lambda p: sum(p) > 380, 2, 10)], [(21, 21), (22, 21), (41, 41)])
 
 
@@ -1474,6 +1478,7 @@ def ci7860():
     bevel(ic, 46, 90, 74, 96, "alu", 3)
     bevel(ic, 40, 40, 80, 86, "alu", 4)                        # spreader
     bevel(ic, 50, 20, 70, 26, "steel", 5)                      # the plate's tongue
+    tri(ic, 35, 37, 4, up=False)                               # pin 1, top left
     for y in range(22, 102):                                   # lever
         ic.put(102, y, "steel", 5)
         ic.put(103, y, "steel", 2)
@@ -1501,7 +1506,7 @@ def cph2955():
         ic.put(102, y, "glassb", 3)
     lga_sub(ic, 32, 32, 62, 62, notches=False)
     amd_lid(ic, 40, 40, 46)
-    tri(ic, 34, 91, 5)
+    tri(ic, 34, 34, 5, up=False)
     return finish(ic, [((42, 42, 84, 84), lambda p: sum(p) > 380, 2, 10)], [(21, 21), (22, 21), (25, 26), (41, 41)])
 
 

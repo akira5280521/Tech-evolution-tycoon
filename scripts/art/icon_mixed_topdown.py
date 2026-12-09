@@ -23,6 +23,11 @@ at 49 colours kept).
 r-ctr41 (storage); m-4096, m-4mcd (memory); s-echo2, s-mockingboard
 (sound). Signed off as-is Dec 9.
 
+Scale & Aspect Ratio Rule and Gold Edge-Connector & Pin-Placement Rule
+(owner, Dec 9): see the header of icon_gpus_topdown.py; both apply to the
+cards and memory boards here, and memory modules from batch C on are slim
+sticks with their own contact rows and keys.
+
 5-category batch B (owner, Dec 9: nine of each kind): r-disk2 to r-12mb
 (storage, 1978-1984), m-4027 to m-cpq8 (memory, 1976-1986), n-3c501 to
 n-wmp54g (networking, 1982-2003); with CPUs c-dual to c-1100t, cards
@@ -37,7 +42,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from icon_batch0 import R, Icon  # noqa: E402
 from icon_batch3b_boards import bevel, cast, chip, fan_round, fill  # noqa: E402
 from icon_cpus_topdown import finish  # noqa: E402
-from icon_gpus_topdown import bracket, can, card, fingers, regulator, sleek  # noqa: E402
+from icon_gpus_topdown import bracket, bus_rule, can, card, fingers, regulator, sleek  # noqa: E402
 from shrink_icons import save_small  # noqa: E402
 
 R.update({
@@ -1270,9 +1275,18 @@ MIXED_CARDS = {
                "m-cpq4", "m-cpq8"],
     "short": ["n-3c509", "n-3c595", "m-cpq1", "m-cpq2"],
 }
+# the bus of each bracket card here (benchParts.js), for the edge-connector
+# rule in icon_gpus_topdown.py; S-100 and Apple II cards keep their rows
+MIXED_BUS = {
+    "n-3c501": "isa8", "n-tokenring": "isa8", "n-ne2000": "isa16", "n-3c509": "isa16",
+    "n-3c595": "pci", "n-pro1000": "pci", "n-orinoco": "pci", "n-wmp54g": "pci",
+}
 for _kind, _ids in MIXED_CARDS.items():
     for _id in _ids:
-        ICONS["bench/" + _id] = sleek(ICONS["bench/" + _id], _kind)
+        _fn = ICONS["bench/" + _id]
+        if _id in MIXED_BUS:
+            _fn = bus_rule(_fn, MIXED_BUS[_id])
+        ICONS["bench/" + _id] = sleek(_fn, _kind)
 
 
 def main(root, only=None):

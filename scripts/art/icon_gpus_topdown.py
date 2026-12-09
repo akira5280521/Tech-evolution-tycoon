@@ -9,6 +9,32 @@ From Dec 9 the rest go out in 5-category mixed batches, oldest first
 kind): v-gf3 to v-5870 (2001-2009). Dec 9: every card redrawn to sleek
 card proportions (see "sleek card proportions" below).
 
+Scale & Aspect Ratio Rule (owner, Dec 9): expansion cards are drawn at
+real card proportions, about 2-2.3 to 1. Full-length cards keep the full
+width (x 17-110) and stand 40-86 (single slot) or 38-88 (two-slot
+coolers); half-length cards are about 64-74 wide by 42 tall.
+
+Gold Edge-Connector & Pin-Placement Rule (owner, Dec 9, from Grok's
+check; every card from here on, and every card already drawn):
+- Expansion cards (graphics, network, sound): the rear I/O bracket on the
+  left edge; gold bus fingers along the bottom edge with the bus's own
+  geometry and keys: 8-bit ISA one coarse strip; 16-bit ISA that strip
+  plus a short second segment; VLB the 16-bit ISA strip plus a fine VLB
+  extension further back; PCI a fine strip set in from the bracket with
+  its key notch; AGP a fine strip set further back still, keyed near its
+  front; PCI Express x16 a short key tab then the long fine strip; PCI
+  Express x1 the tab and a short strip. Auxiliary power plugs (white
+  4-pin, black 6- or 8-pin) on the top-right or the end edge. S-100 and
+  Apple II cards have no bracket and keep their own finger rows.
+- Memory modules (30-pin SIMM, 72-pin SIMM, SDRAM, DDR to DDR4): slim
+  horizontal sticks, gold contacts along the bottom edge, and the
+  module's own keys: none in the middle of a 30-pin SIMM, one off-centre
+  notch on a 72-pin SIMM, two on 168-pin SDRAM, one placed per
+  generation on DDR, DDR2, DDR3 and DDR4.
+- CPUs: the pin-1 marker in the top-left corner of lidded packages;
+  legs even all round on DIP, QFP and PLCC; the true bare centre or
+  capacitor island on packages shown pin or land side up.
+
 v2 (owner, Dec 9): each card made recognisable at 64 px without text:
 VDM-1 on tan phenolic with a bright regulator, Dazzler's red-striped
 ribbon in view, the Videoterm's ceramic 6845 and crystal can, and MDA,
@@ -742,7 +768,7 @@ def gf6800():
         for y in range(47, 74):
             ic.put(x, y, "cu", 4 if y < 50 else 3)
     fan_round(ic, 84, 60, 15)
-    pwr_plug(ic, 94, 82, 3)
+    pwr_plug(ic, 90, 32, 3)                                    # top-right edge
     return finish(ic, [], [(25, 37), (26, 37), (31, 41)], sheen_min=150)
 
 
@@ -876,6 +902,90 @@ ICONS = {
     "bench/v-6800": gf6800, "bench/v-x1800": x1800, "bench/v-8800": gf8800,
     "bench/v-gtx280": gtx280, "bench/v-4870": hd4870, "bench/v-5870": hd5870,
 }
+# ---------------------------------------- the edge-connector rule (Dec 9)
+def contacts(ic, x0, x1, y, pitch, width=1):
+    """A run of gold contacts from x0 to x1 along the bottom edge."""
+    for x in range(x0, x1, pitch):
+        for w in range(width):
+            for d in range(4):
+                ic.put(x + w, y + d, "gold", 4 if d == 0 else 3 - d // 2)
+
+
+def bus_fingers(ic, bus, cx0, cx1, y):
+    """The bus's own gold finger layout along a card's bottom edge. cx0 is
+    the card's bracket end, cx1 its far end; y the finger row's top."""
+    end = cx1 - 5
+    if bus == "isa8":                                    # one coarse strip
+        contacts(ic, cx0 + 12, min(end, cx0 + 66), y, 3, 2)
+    elif bus in ("isa16", "vlb"):                        # 8-bit strip, gap, 16-bit segment
+        contacts(ic, cx0 + 12, min(end, cx0 + 54), y, 3, 2)
+        contacts(ic, cx0 + 58, min(end, cx0 + 76), y, 3, 2)
+        if bus == "vlb":                                 # the fine VLB extension behind it
+            contacts(ic, cx0 + 80, end, y, 2)
+    elif bus == "pci":                                   # set in, fine, key near the back
+        a, b = cx0 + 20, min(end, cx0 + 74)
+        contacts(ic, a, b - 12, y, 2)
+        contacts(ic, b - 9, b, y, 2)
+    elif bus == "agp":                                   # set further back, key near the front
+        a, b = cx0 + 28, min(end, cx0 + 84)
+        contacts(ic, a, a + 8, y, 2)
+        contacts(ic, a + 11, b, y, 2)
+    elif bus in ("pcie", "pcie16"):                      # short key tab, long fine strip
+        contacts(ic, cx0 + 10, cx0 + 18, y, 2)
+        contacts(ic, cx0 + 21, min(end, cx0 + 80), y, 2)
+    elif bus == "pcie1":
+        contacts(ic, cx0 + 10, cx0 + 18, y, 2)
+        contacts(ic, cx0 + 21, cx0 + 33, y, 2)
+
+
+def bus_rule(fn, bus):
+    """Draw a bracket card's fingers to its bus's real layout: the card's
+    own finger calls are set aside and the bus layout is drawn in their
+    place, on the same row, just before the card is finished."""
+    g = fn.__globals__
+
+    def draw():
+        seen = {}
+        names = ("fingers", "pcie_fingers", "pci_fingers", "bracket", "card", "shroud", "finish")
+        saved = {k: g.get(k) for k in names}
+
+        def rec_fingers(ic, x0, x1, y, *a, **k):
+            seen.setdefault("y", y)
+
+        def rec_bracket(ic, x, y0, y1):
+            seen.setdefault("bx", x)
+            return saved["bracket"](ic, x, y0, y1)
+
+        def rec_box(name):
+            def f(ic, x0, y0, x1, y1, *a, **k):
+                seen.setdefault("x1", x1)
+                return saved[name](ic, x0, y0, x1, y1, *a, **k)
+            return f
+
+        def rec_finish(ic, *a, **k):
+            if "y" in seen and "bx" in seen:
+                bus_fingers(ic, bus, seen["bx"] + 4, seen.get("x1", 106), seen["y"])
+            return saved["finish"](ic, *a, **k)
+
+        g["fingers"] = rec_fingers
+        for k in ("pcie_fingers", "pci_fingers"):
+            if saved[k]:
+                g[k] = rec_fingers
+        g["bracket"] = rec_bracket
+        g["card"] = rec_box("card")
+        if saved["shroud"]:
+            g["shroud"] = rec_box("shroud")
+        g["finish"] = rec_finish
+        try:
+            return fn()
+        finally:
+            for k, v in saved.items():
+                if v is not None:
+                    g[k] = v
+    draw.__name__ = fn.__name__
+    draw.draw_globals = g
+    return draw
+
 
 # ------------------------------------------------ sleek card proportions
 # Owner, Dec 9: cards were drawn too tall for their length (about 1.2-1.4
@@ -923,7 +1033,7 @@ class _Direct:
 
 def sleek(fn, kind):
     def draw():
-        g = fn.__globals__
+        g = getattr(fn, "draw_globals", fn.__globals__)
         saved = g["Icon"], g.get("fan_round")
         made = []
 
@@ -967,10 +1077,21 @@ CARD_KIND = {
     "dual": ["v-dazzler", "v-voodoo5", "v-6800", "v-x1800", "v-8800", "v-gtx280", "v-4870", "v-5870"],
     "short": ["v-herc", "v-virge"],
 }
+# each bracket card's bus (benchParts.js); S-100 and Apple II cards keep theirs
+BUS = {
+    "v-mda": "isa8", "v-cga": "isa8", "v-herc": "isa8", "v-colorplus": "isa8", "v-ega": "isa8",
+    "v-vga": "isa16", "v-et4000": "isa16", "v-r4000": "isa16", "v-928": "vlb",
+    "v-virge": "pci", "v-millennium": "pci", "v-verite": "pci",
+    "v-riva128": "agp", "v-ragepro": "agp", "v-tnt": "agp", "v-voodoo3": "agp", "v-gf256": "agp",
+    "v-radeon": "agp", "v-voodoo5": "agp", "v-gf3": "agp", "v-9700": "agp", "v-ti4600": "agp",
+    "v-6800": "pcie", "v-x1800": "pcie", "v-8800": "pcie", "v-gtx280": "pcie", "v-4870": "pcie",
+    "v-5870": "pcie",
+}
 for _name in list(ICONS):
     _id = _name.split("/")[1]
     _kind = next((k for k, ids in CARD_KIND.items() if _id in ids), "single")
-    ICONS[_name] = sleek(ICONS[_name], _kind)
+    _fn = bus_rule(ICONS[_name], BUS[_id]) if _id in BUS else ICONS[_name]
+    ICONS[_name] = sleek(_fn, _kind)
 
 
 def main(root, only=None):

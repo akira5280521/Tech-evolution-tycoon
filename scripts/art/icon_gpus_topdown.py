@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Graphics card icons, flat face-on, starter pass (owner, Dec 9, 2026).
 
-Starter pass v2 signed off as-is Dec 9. Batch 2 (1982-1990) follows.
+Starter pass v2 signed off as-is Dec 9. Batches 2 (1982-1990) and 3
+(1992-1997) signed off Dec 9 (v-r4000 stays red; v-millennium tinted
+toward Matrox blue-teal).
 
 v2 (owner, Dec 9): each card made recognisable at 64 px without text:
 VDM-1 on tan phenolic with a bright regulator, Dazzler's red-striped
@@ -25,10 +27,16 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from icon_batch0 import Icon  # noqa: E402
+from icon_batch0 import R, Icon  # noqa: E402
 from icon_batch3b_boards import bevel, cast, chip, crystal, fan_round, fill  # noqa: E402
 from icon_cpus_topdown import finish  # noqa: E402
 from shrink_icons import save_small  # noqa: E402
+
+
+R.update({
+    # Matrox-style blue-teal board (owner, Dec 9)
+    "mtxteal": [(4, 18, 24), (8, 34, 44), (14, 56, 68), (24, 82, 96), (44, 114, 126), (84, 152, 160), (140, 192, 192)],
+})
 
 
 def card(ic, x0, y0, x1, y1, m="mask70", base=3):
@@ -429,9 +437,10 @@ def millennium():
     (the MGA-2064W, WRAM chips, a memory upgrade connector for more WRAM,
     a big RAMDAC). Landmarks: the long dark-green card, the big MGA chip,
     the row of WRAM, the long upgrade connector waiting for a module, the
-    RAMDAC. FLAG: board tint."""
+    RAMDAC, on a blue-teal board (owner, Dec 9: toward Matrox's colour).
+    FLAG: exact tint."""
     ic = Icon()
-    card(ic, 24, 34, 106, 92, "mask70", 2)
+    card(ic, 24, 34, 106, 92, "mtxteal", 2)
     bracket(ic, 20, 36, 92)
     de15(ic, 23, 42)
     fingers(ic, 40, 96, 92, key=(46, 49))

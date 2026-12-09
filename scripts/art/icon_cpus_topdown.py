@@ -17,7 +17,8 @@ Batch 1 (1974-1984) signed off as-is Dec 9, with the glint kept off new
 dark plastic (sheen_min). Batch 2 (1985-1992) v2 (owner, Dec 9): 68030 top
 side up with its gold lid, Cx486DLC on charcoal, 386SX and Am386 bare,
 ARM2 on a blue carrier in a tan socket, 68040 with a lighter cap; signed
-off as-is Dec 9, with the GPU starter pass v2. Batch 3 (1992-1995) next.
+off as-is Dec 9, with the GPU starter pass v2. Batches 3 (1992-1995) and
+4 (1996-1998) signed off as-is Dec 9 (the K6 and C6 kept as drawn).
 The rest follow oldest first, nine at a time. Never re-run
 icon_batch3b_cpus.py over these: it would overwrite them.
 

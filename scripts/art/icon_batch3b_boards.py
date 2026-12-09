@@ -18,9 +18,11 @@ Mini-batch 5 (1985-1987, approved Dec 8): b-c128, b-turbopc, b-iigs,
 b-macplus, b-1040st, b-pc1512, b-neat, b-a500, b-mac2.
 Mini-batch 6 (1987-1992, the last of Part A, approved Dec 8): b-ps2m50,
 b-a310, b-4dx2, b-420tx, b-vlb, b-a1200.
-Part B mini-batch 1: the three Part A boards #224 added (b-a2000,
+Part B mini-batch 1 (signed off as-is, Dec 9): the three Part A boards #224 added (b-a2000,
 b-nextcube, b-a4000), then b-430lx, b-nxvl, b-430nx, b-pm6100, b-430fx,
 b-440fx.
+Part B mini-batch 2 (1997-1999): b-430tx, b-440lx, b-mvp3, b-440bx,
+b-imac, b-be6, b-amd750, b-820, b-bp6.
 
 Camera (owner, Dec 8, docs/game-rules.md "Camera and framing"): straight
 top-down for boards, straight front elevation for front-panel systems; no
@@ -2071,6 +2073,329 @@ def b440fx():
     return light(ic)
 
 
+# ------------------------------------------- Part B mini-batch 2 (1997-1999)
+def dimm_v(ic, x0, y0, y1, chips=True):
+    """A 168-pin DIMM socket running front to back, seen from above: the
+    black socket, the white latches at both ends, and the module's top edge
+    with a row of chip tops."""
+    cast(ic, x0, y0, x0 + 4, y1, "mask70", 0)
+    bevel(ic, x0, y0, x0 + 4, y1, "panel", 2)
+    bevel(ic, x0, y0 - 2, x0 + 4, y0 + 1, "white", 3)
+    bevel(ic, x0, y1 - 1, x0 + 4, y1 + 2, "white", 3)
+    for y in range(y0 + 2, y1 - 1):
+        ic.put(x0 + 1, y, "mask70", 4)
+        ic.put(x0 + 2, y, "mask70", 5)
+        if chips and (y - y0) % 5 in (1, 2):
+            ic.put(x0 + 2, y, "chipb", 4)
+
+
+def rimm_v(ic, x0, y0, y1, spreader=True):
+    """A RIMM socket with a Rambus module under its aluminium heat
+    spreader, or (spreader False) a bare continuity CRIMM."""
+    cast(ic, x0, y0, x0 + 5, y1, "mask70", 0)
+    bevel(ic, x0, y0, x0 + 5, y1, "panel", 2)
+    bevel(ic, x0, y0 - 2, x0 + 5, y0 + 1, "white", 3)
+    bevel(ic, x0, y1 - 1, x0 + 5, y1 + 2, "white", 3)
+    if spreader:
+        bevel(ic, x0 + 1, y0 + 2, x0 + 4, y1 - 1, "alu", 4)
+    else:
+        for y in range(y0 + 2, y1 - 1):
+            ic.put(x0 + 2, y, "mask70", 5)
+
+
+def cpu_slot(ic, x0, y0, y1, m="panel", sink=True):
+    """Slot 1 (or Slot A) with its processor cartridge standing in it, seen
+    from above: the long connector, the black cartridge with its lit top
+    edge, the finned heatsink on its back, and its long shadow."""
+    for y in range(y0, y1):                                   # shadow, down-right
+        for d in range(1, 7):
+            if d < 4 or (x0 + d + y) % 2 == 0:
+                ic.put(x0 + 12 + d if sink else x0 + 6 + d, y + 2, "mask70", 0)
+    bevel(ic, x0 - 1, y0 - 2, x0 + 7, y1 + 2, "vlbrown", 1)  # the connector
+    bevel(ic, x0, y0, x0 + 6, y1, m, 3)                      # the cartridge
+    for y in range(y0 + 1, y1 - 1):
+        ic.put(x0 + 1, y, m, 5)
+    if sink:
+        bevel(ic, x0 + 6, y0 + 2, x0 + 13, y1 - 2, "alu", 3)
+        for y in range(y0 + 3, y1 - 3, 2):
+            for x in range(x0 + 7, x0 + 12):
+                ic.put(x, y, "alu", 1)
+
+
+def ppga(ic, x0, y0, s):
+    """A white Socket 370 with a PPGA Celeron in it: the green organic
+    package and its square nickel heat slug."""
+    zif(ic, x0, y0, s, chip_in=False)
+    bevel(ic, x0 + 2, y0 + 2, x0 + s - 2, y0 + s - 2, "mask70", 4)
+    q = s // 3
+    bevel(ic, x0 + q, y0 + q, x0 + s - q, y0 + s - q, "alu", 4)
+
+
+def nb_sink(ic, x0, y0, s):
+    """A northbridge under its small finned heatsink."""
+    cast(ic, x0, y0, x0 + s, y0 + s, "mask70", 0, 2)
+    bevel(ic, x0, y0, x0 + s, y0 + s, "alu", 3)
+    for x in range(x0 + 2, x0 + s - 1, 2):
+        for y in range(y0 + 1, y0 + s - 1):
+            ic.put(x, y, "alu", 1)
+
+
+def ide(ic, x0, y0, y1, m="panel"):
+    """A 40-pin IDE header running front to back: shroud and two pin rows."""
+    bevel(ic, x0, y0, x0 + 5, y1, m, 2)
+    for y in range(y0 + 1, y1 - 1, 2):
+        ic.put(x0 + 2, y, "gold", 3)
+        ic.put(x0 + 3, y, "gold", 2)
+
+
+def atx_slots(ic, isa, pci, agp=True, amr=False, top=60, x=22):
+    """The expansion slots of an ATX board along the left: black ISA, white
+    PCI, then the brown AGP (set back from the others) and a short AMR."""
+    for _ in range(isa):
+        slot_v(ic, x, top, x + 4, 106)
+        x += 7
+    for _ in range(pci):
+        slot_v(ic, x, top + 4, x + 4, 100, "white")
+        x += 7
+    if agp:
+        slot_v(ic, x, top + 8, x + 4, 92, "vlbrown")
+        x += 7
+    if amr:
+        slot_v(ic, x, 92, x + 4, 106, "vlbrown")
+        x += 7
+    return x
+
+
+def b430tx():
+    """An Intel 430TX board (1997), Baby AT, top-down. Sources: Intel
+    AN430TX/CN430TX specs (82439TX MTXC and 82371AB PIIX4, two 168-pin DIMM
+    sockets, pipeline-burst L2 soldered on); Tom's Hardware Socket 7 review
+    (Asus TXP4: 4 PCI, 3 ISA, 4 SIMM, 2 DIMM, 512 KB cache); dosdays (Lucky
+    Star 5I-TX2A: the same 4/3 mix, two SIMM and two DIMM). Landmarks: the
+    Socket 7 ZIF, four white PCI and three black ISA slots, two black DIMM
+    sockets beside four white SIMM sockets, the MTXC and PIIX4, the L2
+    chips. No AGP: the 430TX has none. FLAG: board colour; typical layout."""
+    ic = Icon()
+    board(ic, 18, 22, 110, 106)
+    for s in range(3):
+        x = 22 + s * 7
+        slot_v(ic, x, 26, x + 4, 72)
+    for s in range(4):
+        x = 43 + s * 7
+        slot_v(ic, x, 26, x + 4, 58, "white")
+    zif(ic, 82, 26, 20)                                      # Socket 7
+    dimm_v(ic, 74, 54, 102)                                  # two DIMMs
+    dimm_v(ic, 80, 54, 102)
+    for i in range(4):                                       # four SIMMs
+        simm(ic, 87, 54 + i * 6, 107, 59 + i * 6, 5)
+    plcc(ic, 22, 80, 15)                                     # MTXC
+    plcc(ic, 43, 84, 12)                                     # PIIX4
+    chip(ic, 60, 86, 8, 5)                                   # L2 cache
+    chip(ic, 60, 96, 8, 5)
+    return light(ic)
+
+
+def b440lx():
+    """An Intel 440LX board (1997), ATX, top-down. Sources: Intel press
+    release (the 82443LX PAC in a 492-ball BGA, the PIIX4); retronn.de
+    (Intel AL440LX: Slot 1, three DIMMs, one AGP, four PCI, two ISA); Tom's
+    Hardware 440LX review (the first AGP boards, 4 PCI and 3 ISA typical);
+    AnandTech (Slot 1 in the power supply's airflow, DIMMs at the edge).
+    Landmarks: the Pentium II cartridge standing in Slot 1 with its finned
+    heatsink, the brown AGP slot, four PCI and two ISA slots, three DIMMs,
+    the PAC. FLAG: board colour; slot orientation simplified."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    x = atx_slots(ic, 2, 4)
+    cpu_slot(ic, 64, 24, 66)                                 # Slot 1, Pentium II
+    for i in range(3):                                       # three DIMMs
+        dimm_v(ic, 90 + i * 6, 26, 72)
+    plcc(ic, x + 1, 76, 14)                                  # 82443LX PAC
+    plcc(ic, 92, 84, 11)                                     # PIIX4
+    ide(ic, 22, 26, 52)
+    ide(ic, 30, 26, 52)
+    return light(ic)
+
+
+def mvp3():
+    """A VIA Apollo MVP3 Super Socket 7 board (1998), top-down. Sources:
+    Tom's Hardware July 1998 (FIC VA-503+: AGP, 3 PCI, 3 ISA, 2 DIMM, 4
+    SIMM, 1 MB L2; AOpen AX59Pro: 4 PCI, 2 ISA, 2 SIMM, 3 DIMM); AnandTech
+    (Epox MVP3G-M: the VT82C598MVP north bridge by the socket, three DIMMs
+    behind the I/O panel; FIC PA-2013: four L2 chips by the DIMMs); Tom's
+    chipset guide (AGP v1.0, 66-100 MHz). Landmarks: the AGP slot on a
+    Socket 7 board, the white ZIF with a K6-2, four PCI and two ISA slots,
+    three DIMMs and two SIMMs, the 598 north bridge, four L2 chips.
+    FLAG: board colour; typical layout."""
+    ic = Icon()
+    board(ic, 18, 22, 110, 106)
+    for s in range(2):
+        x = 22 + s * 7
+        slot_v(ic, x, 26, x + 4, 72)
+    for s in range(4):
+        x = 36 + s * 7
+        slot_v(ic, x, 30, x + 4, 64, "white")
+    slot_v(ic, 64, 34, 68, 60, "vlbrown")                    # AGP
+    zif(ic, 76, 26, 18)                                      # Super Socket 7, K6-2
+    for i in range(3):
+        dimm_v(ic, 80 + i * 6, 52, 102)
+    for i in range(2):                                       # two SIMMs
+        bevel(ic, 99 + i * 5, 52, 103 + i * 5, 100, "white", 2)
+        for y in range(53, 99, 4):
+            ic.put(101 + i * 5, y, "chipb", 3)
+    plcc(ic, 24, 80, 15)                                     # VT82C598MVP
+    for i in range(4):                                       # 1 MB L2
+        chip(ic, 44 + i * 8, 84, 6, 5)
+    plcc(ic, 46, 94, 10)                                     # VT82C586B
+    return light(ic)
+
+
+def b440bx():
+    """An Intel 440BX board (1998), ATX, top-down. Sources: Microprocessor
+    Report (440BX: 100 MHz bus, four DIMMs, five PCI slots, AGP 2x);
+    AnandTech (Intel SE440BX: 4 PCI, 2 ISA, 1 AGP, three DIMMs; Abit BX6
+    rev 2: four DIMMs); Wikipedia (82443BX north bridge and 82371EB PIIX4E).
+    Landmarks: the Slot 1 cartridge with its heatsink, the AGP slot, five
+    PCI and two ISA slots, four DIMMs, the 82443BX under its heatsink.
+    FLAG: board colour; four DIMMs as on the BX6 rev 2."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    x = atx_slots(ic, 2, 5)
+    cpu_slot(ic, 64, 24, 64)                                 # Slot 1
+    for i in range(4):                                       # four DIMMs
+        dimm_v(ic, 86 + i * 6, 26, 72)
+    nb_sink(ic, x + 1, 74, 13)                               # 82443BX
+    plcc(ic, 94, 86, 11)                                     # PIIX4E
+    ide(ic, 22, 28, 52)
+    ide(ic, 30, 28, 52)
+    return light(ic)
+
+
+def imac_g3():
+    """iMac G3 (1998) logic board, top-down. Sources: Apple specs (G3 at
+    233 MHz, 512K backside L2, two SO-DIMM RAM slots); The Register (the
+    ATI Rage IIc and SGRAM on the board, a SO-DIMM slot for more video
+    RAM, the mezzanine slot); moca.ncl.ac.uk (the CPU sits on a daughter
+    card with its own heatsink above the logic board); everymac (Rev A/B
+    "Columbus" board). Landmarks: the CPU daughter card under its heatsink,
+    the two RAM SO-DIMMs, the ATI chip and its SGRAM, the port row (USB,
+    Ethernet, modem, audio), the IDE header. FLAG: board colour; positions."""
+    ic = Icon()
+    board(ic, 18, 26, 110, 104)
+    for x, w in ((22, 8), (32, 8), (44, 10), (58, 8)):        # USB x2, Ethernet, modem
+        dshell(ic, x, 20, w)
+    for x in (72, 80, 88):                                   # audio jacks
+        bevel(ic, x, 20, x + 6, 26, "chipb", 2)
+        ic.put(x + 3, 23, "panel", 0)
+    bevel(ic, 22, 34, 62, 72, "mask70", 3)                   # CPU daughter card
+    cast(ic, 22, 34, 62, 72, "mask70", 0, 2)
+    heatsink(ic, 28, 40, 56, 66, 3)                          # its heatsink
+    for i in range(2):                                       # two SO-DIMMs
+        bevel(ic, 70, 34 + i * 12, 106, 42 + i * 12, "panel", 2)
+        bevel(ic, 72, 35 + i * 12, 104, 41 + i * 12, "mask70", 4)
+        for x in range(74, 103, 6):
+            bevel(ic, x, 36 + i * 12, x + 4, 40 + i * 12, "chipb", 3)
+    plcc(ic, 70, 62, 12)                                     # ATI Rage
+    chip(ic, 86, 62, 8, 5)                                   # SGRAM
+    chip(ic, 86, 70, 8, 5)
+    bevel(ic, 22, 80, 60, 85, "panel", 2)                    # IDE header
+    for x in range(23, 59, 2):
+        ic.put(x, 82, "gold", 3)
+    plcc(ic, 70, 82, 11)                                     # I/O controller
+    chip(ic, 86, 84, 16, 6)                                  # ROM
+    return light(ic)
+
+
+def be6():
+    """The Bitty BE6 (1999), a 440BX board with a second IDE controller,
+    top-down. Sources: AnandTech BE6 review (Slot 1, 440BX, three DIMMs,
+    five PCI and two ISA slots, AGP, the HighPoint HPT366); PCStats (two
+    ATA-66 headers on top of the two ATA-33, four IDE headers in all);
+    Abit BE6 manual (HPT366 built in). Landmarks: the four IDE headers in a
+    row, the HPT366, the Slot 1 cartridge, three DIMMs, the BX under its
+    heatsink, five PCI and two ISA slots. FLAG: board colour; IDE header
+    colours."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    x = atx_slots(ic, 2, 5)
+    cpu_slot(ic, 64, 24, 64)                                 # Slot 1
+    for i in range(3):
+        dimm_v(ic, 90 + i * 6, 26, 66)
+    for i in range(4):                                       # four IDE headers
+        ide(ic, 22 + i * 9, 24, 52, "panel" if i < 2 else "imsai_blue")
+    nb_sink(ic, x + 1, 74, 13)                               # 82443BX
+    plcc(ic, 92, 74, 10)                                     # HPT366
+    plcc(ic, 92, 90, 10)                                     # PIIX4E
+    return light(ic)
+
+
+def amd750():
+    """An AMD-750 "Irongate" Slot A board (1999), top-down. Sources:
+    Microprocessor Report (the 751 system controller and 756 bus controller;
+    PC100 SDRAM, AGP 2x; Slot A); Gigabyte GA-7IX/7IXE (three DIMMs, AGP,
+    five PCI, two ISA); HotHardware (the Irongate under its heatsink on the
+    MSI MS-6167); Wikipedia Slot 1 (Slot A is the same connector, turned
+    round). Landmarks: the Athlon cartridge in Slot A with its heatsink, the
+    751 under a heatsink, the AGP slot, five PCI and two ISA slots, three
+    DIMMs, the 756. FLAG: board colour; the cartridge is drawn black."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    x = atx_slots(ic, 2, 5)
+    cpu_slot(ic, 72, 24, 68, "chipb")                        # Slot A, Athlon
+    for i in range(3):
+        dimm_v(ic, 22 + i * 8, 26, 54)
+    nb_sink(ic, 46, 30, 14)                                  # AMD-751
+    plcc(ic, x + 1, 76, 12)                                  # AMD-756
+    ide(ic, 92, 76, 104)
+    ide(ic, 100, 76, 104)
+    return light(ic)
+
+
+def i820():
+    """An Intel 820 "Camino" board (1999), top-down. Sources: AnandTech
+    (Intel VC820: Slot 1, RIMM slots, the AMR slot; every empty RIMM slot
+    holds a continuity CRIMM; heat spreaders on the RIMMs); The Register
+    (five PCI slots and no ISA at all); Gigabyte GA-6CX (two RIMM sockets,
+    AGP 4x, one AMR, five PCI). Landmarks: two RIMM slots, one with a
+    heat-spread Rambus module and one with a bare CRIMM, the Slot 1
+    cartridge, the AGP and short AMR slots, five PCI and no ISA, the MCH
+    under its heatsink. FLAG: board colour; layout."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    x = atx_slots(ic, 0, 5, amr=True)
+    cpu_slot(ic, 64, 24, 64)                                 # Slot 1
+    rimm_v(ic, 90, 26, 72)                                   # RIMM, heat spreader
+    rimm_v(ic, 98, 26, 72, spreader=False)                   # CRIMM
+    nb_sink(ic, x + 2, 74, 13)                               # 82820 MCH
+    plcc(ic, 92, 84, 11)                                     # ICH
+    ide(ic, 22, 28, 52)
+    ide(ic, 30, 28, 52)
+    return light(ic)
+
+
+def bp6():
+    """The Bitty BP6 (1999), the first dual Socket 370 board, top-down.
+    Sources: Wikipedia (two Socket 370, 440BX: 82443BX and 82371AB; one AGP,
+    five PCI, two ISA); AnandTech (three DIMMs, the HPT366 with two more
+    IDE channels, a thermistor in each socket); hwupgrade.it (a slightly
+    wider ATX board). Landmarks: the two white sockets side by side, each
+    with a PPGA Celeron, three DIMMs, four IDE headers, the HPT366, the BX
+    under its heatsink, the slots. FLAG: board colour; IDE header colours."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    x = atx_slots(ic, 2, 5)
+    ppga(ic, 64, 26, 17)                                     # CPU 1
+    ppga(ic, 64, 46, 17)                                     # CPU 2
+    for i in range(3):
+        dimm_v(ic, 90 + i * 6, 26, 66)
+    for i in range(4):                                       # four IDE headers
+        ide(ic, 22 + i * 9, 24, 52, "panel" if i < 2 else "imsai_blue")
+    nb_sink(ic, x + 1, 74, 13)                               # 82443BX
+    plcc(ic, 92, 74, 10)                                     # HPT366
+    plcc(ic, 92, 90, 10)                                     # PIIX4
+    return light(ic)
+
+
 ICONS = {
     "bench/b-altair": altair, "bench/b-altair680": altair680, "bench/b-imsai": imsai,
     "bench/b-orchard1": orchard1, "bench/b-orchard2": orchard2, "bench/b-orchard2p": orchard2p,
@@ -2092,6 +2417,9 @@ ICONS = {
     "bench/b-a2000": a2000, "bench/b-nextcube": nextcube, "bench/b-a4000": a4000,
     "bench/b-430lx": b430lx, "bench/b-nxvl": nxvl, "bench/b-430nx": b430nx,
     "bench/b-pm6100": pm6100, "bench/b-430fx": b430fx, "bench/b-440fx": b440fx,
+    "bench/b-430tx": b430tx, "bench/b-440lx": b440lx, "bench/b-mvp3": mvp3,
+    "bench/b-440bx": b440bx, "bench/b-imac": imac_g3, "bench/b-be6": be6,
+    "bench/b-amd750": amd750, "bench/b-820": i820, "bench/b-bp6": bp6,
 }
 
 

@@ -88,7 +88,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from icon_batch0 import R, Icon  # noqa: E402
 from icon_batch1 import cap_colours  # noqa: E402
-from icon_batch3b_boards import bevel, cast, fan_round, fill, light, shine  # noqa: E402
+from icon_batch3b_boards import bevel, cast, deep, fan_round, fill, light, shine  # noqa: E402
 from shrink_icons import save_small  # noqa: E402
 
 R.update({
@@ -111,12 +111,33 @@ CONTACT = [(5, 5, 14), (9, 10, 24)]                        # soft contact shadow
 BAYER4 = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 
 
+_PRE = []
+
+
+def with_detail(fn, detail):
+    """Batch D (owner, Dec 9: Dark Hero craft): draw an extra layer of
+    true-to-the-part detail (caps, chokes, screws, grain, grooves) on the
+    icon just before it is lit and finished. Only batch D icons use it,
+    so the approved icons are untouched."""
+    def run():
+        _PRE.append(detail)
+        try:
+            return fn()
+        finally:
+            if _PRE and _PRE[-1] is detail:
+                _PRE.pop()
+    run.__name__ = getattr(fn, "__name__", "detail")
+    return run
+
+
 def finish(ic, shines=(), specs=(), sheen_min=0):
     """Light the icon, then the touches that make the SotN look on a small
     part: diagonal shine bands on polished metal and glossy plastic, a cool
     bounce pool on the ground off the lower-right edges (the key light is
     warm from the top left), warm-white glints, a 64-colour cap, and no
     pure white anywhere (#FDFBF7 at most)."""
+    if _PRE:                                                  # batch D detail layer (with_detail)
+        _PRE[-1](ic)
     if hasattr(ic, "map_pt"):                                 # a card drawn to sleek proportions
         shines = [((*ic.map_pt(b[0], b[1]), *ic.map_pt(b[2], b[3])), *rest) for (b, *rest) in shines]
         specs = [ic.map_pt(x, y) for (x, y) in specs]
@@ -1979,6 +2000,72 @@ ICONS = {
     "bench/c-9900k": c9900k, "bench/c-3950x": c3950x, "bench/c-5950x": c5950x,
     "bench/c-12900k": c12900k, "bench/c-7950x": c7950x, "bench/c-13900k": c13900k,
 }
+# --------------------------- batch D craft layer (owner, Dec 9: Dark Hero depth)
+def grain(ic, x0, y0, x1, y1, m="alu", hi=5, lo=None):
+    """Fine lapped grain on a heat spreader: sparse diagonal steps."""
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            k = (x * 3 + y * 7) % 23
+            if k == 0:
+                ic.put(x, y, m, hi)
+            elif k == 11 and lo is not None:
+                ic.put(x, y, m, lo)
+
+
+def smd(ic, x, y, n, horiz=True, gap=5):
+    """Tiny surface-mount capacitors: a brown body with tinned ends."""
+    for i in range(n):
+        cx, cy = (x + i * gap, y) if horiz else (x, y + i * gap)
+        if horiz:
+            ic.put(cx, cy, "tinned", 4)
+            ic.put(cx + 1, cy, "vlbrown", 4)
+            ic.put(cx + 2, cy, "tinned", 2)
+        else:
+            ic.put(cx, cy, "tinned", 4)
+            ic.put(cx, cy + 1, "vlbrown", 4)
+            ic.put(cx, cy + 2, "tinned", 2)
+
+
+def _d_lga1151(ic):
+    grain(ic, 46, 42, 86, 86)
+    smd(ic, 42, 99, 9)
+
+
+def _d_am4(ic):
+    grain(ic, 32, 32, 96, 96)
+    for x in range(36, 92):                                    # the lid's machined edge
+        ic.put(x, 99, "alu", 1)
+
+
+def _d_tr(ic):
+    for x in range(24, 101, 2):                                # carrier rails
+        ic.put(x, 30, "amber", 4)
+        ic.put(x, 100, "amber", 1)
+    grain(ic, 38, 44, 86, 86)
+    for sx, sy in ((22, 30), (100, 30), (22, 96), (100, 96)):
+        bevel(ic, sx, sy, sx + 3, sy + 3, "steel", 4)
+
+
+def _d_lga1700(ic):
+    grain(ic, 36, 46, 92, 84)
+    smd(ic, 28, 34, 7, gap=7)
+    smd(ic, 28, 95, 7, gap=7)
+
+
+def _d_am5(ic):
+    grain(ic, 40, 40, 90, 90)
+    for x in range(38, 92):
+        ic.put(x, 99, "alu", 1)
+
+
+CPU_DETAIL = {
+    "c-8700k": _d_lga1151, "c-9900k": _d_lga1151, "c-2700x": _d_am4, "c-3950x": _d_am4,
+    "c-5950x": _d_am4, "c-2990wx": _d_tr, "c-12900k": _d_lga1700, "c-13900k": _d_lga1700,
+    "c-7950x": _d_am5,
+}
+for _id, _fn in CPU_DETAIL.items():
+    ICONS["bench/" + _id] = deep(with_detail(ICONS["bench/" + _id], _fn))
+
 
 
 def main(root, only=None):

@@ -84,8 +84,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from icon_batch0 import R, Icon  # noqa: E402
-from icon_batch3b_boards import bevel, cast, chip, crystal, fan_round, fill  # noqa: E402
-from icon_cpus_topdown import finish  # noqa: E402
+from icon_batch3b_boards import bevel, cast, chip, crystal, deep, fan_round, fill  # noqa: E402
+from icon_cpus_topdown import finish, with_detail  # noqa: E402
 from shrink_icons import save_small  # noqa: E402
 
 
@@ -1481,6 +1481,66 @@ for _name in list(ICONS):
     _kind = next((k for k, ids in CARD_KIND.items() if _id in ids), "single")
     _fn = bus_rule(ICONS[_name], BUS[_id]) if _id in BUS else ICONS[_name]
     ICONS[_name] = sleek(_fn, _kind)
+
+
+
+# --------------------------- batch D craft layer (owner, Dec 9: Dark Hero depth)
+def fan_groove(ic, cx, cy, r, m="black"):
+    """The dark recess round a fan and a lit hub cap, matched to the round
+    fan a sleek card draws (same centre and scaled radius)."""
+    put = ic.put
+    if isinstance(ic, Sleek):
+        k = min((ic.dy1 - ic.dy0) / max(1, ic.sy1 - ic.sy0), (ic.dx1 - ic.dx0) / max(1, ic.sx1 - ic.sx0))
+        cx, cy = ic.map_pt(cx, cy)
+        r = max(5, int(r * k + 0.5))
+
+        def put(x, y, mm, s):
+            _Base.put(ic, x, y, mm, s)
+    for y in range(cy - r - 3, cy + r + 4):
+        for x in range(cx - r - 3, cx + r + 4):
+            d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+            if r + 1.4 < d < r + 2.6:
+                put(x, y, m, 0)
+            elif d < 1.2:
+                put(x, y, "silver", 5)
+
+
+def shroud_edges(ic, x0, y0, x1, y1, m):
+    """A crisp lit top edge and a dark lower lip on a cooler shroud, and
+    four corner screws."""
+    for x in range(x0 + 2, x1 - 1):
+        ic.put(x, y0 + 1, m, 5 if len(R[m]) > 5 else 4)
+        ic.put(x, y1 - 1, m, 0)
+    for (sx, sy) in ((x0 + 2, y0 + 3), (x1 - 4, y0 + 3), (x0 + 2, y1 - 4), (x1 - 4, y1 - 4)):
+        ic.put(sx, sy, "steel", 5)
+        ic.put(sx + 1, sy + 1, "steel", 1)
+
+
+def bracket_vents(ic):
+    for y in range(46, 82, 4):
+        ic.put(21, y, "steel", 0)
+        ic.put(21, y + 1, "steel", 0)
+
+
+def _card(m, fans):
+    def detail(ic):
+        shroud_edges(ic, 24, 40, 106, 86, m)
+        bracket_vents(ic)
+        for (cx, cy, r) in fans:
+            fan_groove(ic, cx, cy, r)
+    return detail
+
+
+GPU_DETAIL = {
+    "v-3080": _card("case_g", [(44, 63, 17)]),
+    "v-4090": _card("silver", [(46, 63, 19)]),
+    "v-6800xt": _card("case_g", [(40, 63, 12), (65, 63, 12), (90, 63, 12)]),
+    "v-7900xtx": _card("black", [(38, 64, 11), (61, 64, 11), (84, 64, 11)]),
+    "v-a770": _card("black", [(42, 63, 15), (88, 63, 15)]),
+    "v-b580": _card("case_g", [(40, 64, 13), (90, 64, 13)]),
+}
+for _id, _fn in GPU_DETAIL.items():
+    ICONS["bench/" + _id] = deep(with_detail(ICONS["bench/" + _id], _fn))
 
 
 def main(root, only=None):

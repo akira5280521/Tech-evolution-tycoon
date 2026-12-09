@@ -3666,6 +3666,154 @@ def z370():
 
 
 # ---------------------------- Part C (2018-2021), with 5-category batch D
+DEEP_GROUND = {(13, 14, 32), (7, 8, 20), (15, 17, 37), (18, 21, 44), (21, 26, 52), (25, 31, 61),
+               (30, 37, 72), (5, 5, 14), (9, 10, 24)}           # ground, bounce pool, contact shadow
+DEEP_KEY = (253, 251, 247)          # warm key light, never brighter than #FDFBF7
+DEEP_RECESS = (16, 12, 34)          # violet-black for grooves and recesses
+DEEP_BOUNCE = (96, 132, 200)        # cool bounce on lower-right edges
+
+
+def _mix(c, t, a):
+    return tuple(int(round(c[i] + (t[i] - c[i]) * a)) for i in range(3))
+
+
+def _lum(c):
+    return c[0] * 0.30 + c[1] * 0.59 + c[2] * 0.11
+
+
+def deepen(im):
+    """The Dark Hero craft pass for batch D (owner, Dec 9): clear value
+    steps on top of the lit icon. Where a raised part meets the surface
+    below it, the pixel down and to the right of the edge drops into a
+    violet-black groove; the part's own top-left edge gets a crisp warm
+    bevel pixel; the outer silhouette gets the warm key on its upper-left
+    rim and a cool bounce on its lower-right rim. Contact shadows and the
+    ground pool are left as they are. Applied only to the batch D icons,
+    so every approved icon stays byte-identical."""
+    im = im.convert("RGB")
+    src = im.copy().load()
+    px = im.load()
+    w, h = im.size
+
+    def solid(x, y):
+        return 0 <= x < w and 0 <= y < h and src[x, y] not in DEEP_GROUND and _lum(src[x, y]) > 14
+
+    for y in range(1, h - 1):
+        for x in range(1, w - 1):
+            c = src[x, y]
+            if not solid(x, y):
+                continue
+            a, b = src[x - 1, y - 1], src[x + 1, y + 1]
+            if not solid(x - 1, y - 1) and not solid(x - 1, y) and not solid(x, y - 1):
+                px[x, y] = _mix(c, DEEP_KEY, 0.30)              # outer rim, lit
+                continue
+            if not solid(x + 1, y + 1) and not solid(x + 1, y) and not solid(x, y + 1):
+                px[x, y] = _mix(c, DEEP_BOUNCE, 0.28)           # outer rim, bounce
+                continue
+            la, lc, lb = _lum(a), _lum(c), _lum(b)
+            if la - lc > 70:                                    # below a raised edge: groove
+                px[x, y] = _mix(c, DEEP_RECESS, 0.45)
+            elif lc - la > 70 and lc - lb > 25:                 # a raised part's top-left edge
+                px[x, y] = _mix(c, DEEP_KEY, 0.22)
+    return im
+
+
+def _cap_keep_accents(im, limit=64):
+    """The 64-colour cap, but saturated accent colours (an emblem, an LED,
+    a coloured stripe) are kept ahead of near-duplicate greys, so a small
+    accent is not folded into the grey around it."""
+    cols = sorted(im.getcolors(4096), reverse=True)
+    if len(cols) <= limit:
+        return im
+    sat = [c for n, c in cols if n >= 3 and max(c) - min(c) >= 50]
+    keep = (sat[:16] + [c for _, c in cols if c not in sat[:16]])[:limit]
+    ks = set(keep)
+    fold = {c: min(keep, key=lambda k: sum((a - b) ** 2 for a, b in zip(k, c))) for _, c in cols if c not in ks}
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            c = px[x, y]
+            if c in fold:
+                px[x, y] = fold[c]
+    return im
+
+
+def deep(fn):
+    """Wrap an icon function with the craft pass, then hold the 64-colour
+    cap and the #FDFBF7 ceiling."""
+    def run():
+        im = _cap_keep_accents(deepen(fn()), 64)
+        p = im.load()
+        for y in range(im.height):
+            for x in range(im.width):
+                r, g, b = p[x, y][:3]
+                if r >= 250 and g >= 250 and b >= 250:
+                    p[x, y] = DEEP_KEY
+        return im
+    run.__name__ = getattr(fn, "__name__", "deep")
+    return run
+
+# ------------------------------------------- batch D craft layer (Dec 9)
+R.update({
+    # the Dark Hero accent (owner's quality target): a cool violet
+    "dhviolet": [(28, 16, 52), (58, 34, 110), (104, 66, 186), (150, 112, 232), (204, 178, 250)],
+})
+
+
+def caps_row(ic, x, y, n, horiz=True, gap=5, m="alu"):
+    """Solid polymer capacitors from above: a dark rim, a bright scored top."""
+    for i in range(n):
+        cx, cy = (x + i * gap, y) if horiz else (x, y + i * gap)
+        bevel(ic, cx, cy, cx + 3, cy + 3, m, 2)
+        ic.put(cx + 1, cy + 1, m, 5)
+        ic.put(cx + 2, cy + 2, m, 1)
+
+
+def chokes_row(ic, x, y, n, horiz=True, gap=5):
+    """VRM chokes: small dark squares with a lit corner."""
+    for i in range(n):
+        cx, cy = (x + i * gap, y) if horiz else (x, y + i * gap)
+        bevel(ic, cx, cy, cx + 4, cy + 4, "chipb", 3)
+        ic.put(cx + 1, cy + 1, "chipb", 5)
+
+
+def traces(ic, x0, y0, x1, y1, m, v=4, step=7):
+    """Fine copper traces under the solder mask: broken runs and vias."""
+    for y in range(y0, y1, step):
+        for x in range(x0, x1):
+            if ic.p.get((x, y)) is None:
+                continue
+            if (x // 9 + y // step) % 3:
+                if (x + y) % 2 == 0 and ic.p.get((x, y)) == R[m][3]:
+                    ic.put(x, y, m, v)
+            elif x % 9 == 4 and ic.p.get((x, y)) == R[m][3]:
+                ic.put(x, y, "gold", 2)
+
+
+def screw(ic, x, y, m="steel"):
+    bevel(ic, x, y, x + 3, y + 3, m, 4)
+    ic.put(x + 1, y + 1, m, 1)
+
+
+def diag_stripes(ic, x0, y0, x1, y1, m, v=4, every=6):
+    """Fine diagonal accent lines across a cover (the Dark Hero look)."""
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            if (x - y) % every == 0:
+                ic.put(x, y, m, v)
+
+
+def chevron(ic, x, y, m="dhviolet"):
+    """The game's ">" emblem: a chevron, no letters (the owner's
+    quality target keeps a ">_" mark where the real board has its logo)."""
+    for d in range(5):
+        ic.put(x + d, y + d, m, 4)
+        ic.put(x + d, y + 8 - d, m, 4)
+        ic.put(x + d + 1, y + d, m, 3)
+        ic.put(x + d + 1, y + 8 - d, m, 2)
+    fill(ic, x + 9, y + 8, x + 14, y + 9, m, 4)
+
+
 def io_cover(ic, m, y1=56):
     """The plastic or metal shroud over the back-panel connectors that
     late-2010s boards carry, from above."""
@@ -3767,15 +3915,28 @@ def pch_cover(ic, x0, y0, s, m, style):
                     ic.put(x, y, m, 6 if len(R[m]) > 6 else 4)
 
 
+def board_craft(ic, m, caps=True):
+    """The batch D board finish: copper traces in the mask, a row of
+    polymer caps below the chipset, screws on the big heatsinks."""
+    traces(ic, 20, 22, 108, 106, m)
+    if caps:
+        caps_row(ic, 72, 98, 6)
+
+
 def b360():
     """A Chipwright B360 board (2018), LGA1151 v2, top-down. Sources: the
     reference sheet (LGA1151, four DDR4, one x16 with steel armour) and
     AnandTech's B360 coverage (no overclocking, display outputs for the
-    on-chip graphics). Landmarks: the green board, one steel x16, the VGA
-    and DVI on the shield, no VRM sinks, a small PCH. FLAG: colour."""
+    on-chip graphics). Landmarks: the green board with its traces, one
+    steel x16, the VGA and DVI on the shield, no VRM sinks (bare chokes
+    instead), a small PCH. FLAG: colour."""
     ic = Icon()
+
+    def extras(ic):
+        chokes_row(ic, 40, 26, 4, horiz=False, gap=6)
+        board_craft(ic, "mask70")
     return modern(ic, "lga", ["x1", "x16", "x1", "x1", "pci"], 4, board_m="mask70", video=True,
-                  dimm_m=("panel", "case_g"), pch=("alu", 9), vrm=None, m2s=(None,))
+                  dimm_m=("panel", "case_g"), pch=("alu", 9), vrm=None, m2s=(None,), ext=extras)
 
 
 def z390():
@@ -3783,11 +3944,20 @@ def z390():
     reference sheet (two thick M.2 heat spreaders, a pre-mounted I/O
     shield); AnandTech Z390 coverage (overclocking, big VRM sinks).
     Landmarks: the black board, the grey shroud over the back panel, the
-    big VRM blocks, two M.2 covers, steel x16 slots. FLAG: colours."""
+    big ribbed VRM blocks with screws, two M.2 covers, steel x16 slots.
+    FLAG: colours."""
     ic = Icon()
+
+    def extras(ic):
+        io_cover(ic, "case_g")
+        vrm_sink(ic, 37, 22, 51, 54, "case_g", "ribs")
+        vrm_sink(ic, 52, 20, 82, 27, "case_g", "ribs")
+        for (sx, sy) in ((39, 24), (39, 49), (77, 21)):
+            screw(ic, sx, sy)
+        board_craft(ic, "pcbblk")
     return modern(ic, "lga", ["x1", "x16", "x1", "x16", "x1", "x16"], 4, board_m="pcbblk",
-                  dimm_m=("steel", "panel"), pch=("case_g", 14), vrm="case_g", m2s=("case_g", "case_g"),
-                  sata_m="panel", ext=lambda ic: io_cover(ic, "case_g"))
+                  dimm_m=("steel", "panel"), pch=("case_g", 14), vrm=None, m2s=("case_g", "case_g"),
+                  sata_m="panel", ext=extras)
 
 
 def b450():
@@ -3810,6 +3980,7 @@ def b450():
         pch_cover(ic, 80, 76, 12, "steel", "square")
         for y in range(79, 86, 2):
             fill(ic, 82, y, 90, y + 1, "steel", 1)
+        board_craft(ic, "panel")
     return modern(ic, "am4", ["x1", "x16", "x1", "x1", "pci"], 4, board_m="panel", video=True,
                   dimm_m=("panel", "steel"), pch=(None, 0), vrm=None, m2s=(None,), ext=extras)
 
@@ -3829,6 +4000,9 @@ def x470():
         vrm_sink(ic, 37, 22, 51, 54, "copper", "stepped")
         vrm_sink(ic, 52, 20, 82, 28, "copper", "stepped")
         pch_cover(ic, 78, 74, 16, "copper", "chamfer")
+        for (sx, sy) in ((39, 24), (39, 49), (77, 22)):
+            screw(ic, sx, sy)
+        board_craft(ic, "pcbblk")
     return modern(ic, "am4", ["x1", "x16", "x1", "x16", "x1", "x1"], 4, board_m="pcbblk",
                   dimm_m=("copper", "panel"), pch=(None, 0), vrm=None, m2s=("copper",),
                   sata_m="panel", ext=extras)
@@ -3837,18 +4011,35 @@ def x470():
 def x570():
     """Abacus ROC Bullseye VIII Shadow Hero (2019), X570, AM4, top-down.
     Sources: the reference sheet (X570: an active mini-fan over the chipset
-    heatsink, PCIe 4.0); AnandTech's X570 coverage (the chipset's fan on
-    most first boards; premium boards in black with a big I/O shroud).
-    Landmarks: the black board, the round chipset fan in its heatsink, the
-    black shroud over the back panel, two M.2 covers, eight-layer look.
-    FLAG: the fan (the 2020 refresh of this line went fanless)."""
+    heatsink, PCIe 4.0); the owner's quality target (the Nov 30 Dark Hero
+    art: an all-black board, a big black I/O shroud and heatsinks scored
+    with fine diagonal lines, a violet ">" emblem where the real board has
+    its logo, no letters). Landmarks: the black board, the diagonally
+    scored black shroud and VRM blocks, the big diagonally scored
+    cover over the chipset and M.2 slots with its bright accent line and
+    violet ">" emblem, the round chipset fan. FLAG: the fan (kept, owner Dec 9; the
+    2020 refresh of this line went fanless)."""
     ic = Icon()
 
     def extras(ic):
         io_cover(ic, "black", 58)
-        fan_round(ic, 93, 86, 7, "case_g")
+        diag_stripes(ic, 22, 23, 34, 56, "black", 4)
+        vrm_sink(ic, 37, 22, 51, 54, "black", "chunky")
+        vrm_sink(ic, 52, 20, 82, 28, "black", "chunky")
+        diag_stripes(ic, 54, 22, 80, 26, "black", 5, 5)
+        cast(ic, 60, 66, 106, 104, "mask70", 0, 3)
+        bevel(ic, 60, 66, 106, 104, "black", 3)              # the big chipset and M.2 cover
+        bevel(ic, 62, 68, 104, 102, "black", 2)
+        diag_stripes(ic, 63, 69, 103, 101, "black", 4, 4)
+        for d in range(30):                                   # the bright diagonal accent
+            ic.put(66 + d, 98 - d, "steel", 5)
+            ic.put(67 + d, 98 - d, "steel", 3)
+        fan_round(ic, 95, 93, 7, "case_g")
+        for k in range(2):                                    # violet ">" emblem, two pixels thick
+            chevron(ic, 66 + k, 72)
+        board_craft(ic, "pcbblk", caps=False)
     return modern(ic, "am4", ["x16", "x1", "x16", "x1", "x16"], 4, board_m="pcbblk",
-                  dimm_m=("case_g", "panel"), pch=("black", 18), vrm="black", m2s=("black", "black"),
+                  dimm_m=("case_g", "panel"), pch=(None, 0), vrm=None, m2s=("black", "black"),
                   sata_m="panel", ext=extras)
 
 
@@ -3866,6 +4057,7 @@ def b550():
         vrm_sink(ic, 37, 24, 50, 54, "offwhite", "slats")
         vrm_sink(ic, 52, 20, 82, 27, "offwhite", "slats")
         pch_cover(ic, 84, 78, 12, "offwhite", "wide")
+        board_craft(ic, "pcbblk")
     return modern(ic, "am4", ["x16", "x1", "x1", "x16", "x1"], 4, board_m="pcbblk",
                   dimm_m=("white", "panel"), pch=(None, 0), vrm=None, m2s=("offwhite",),
                   sata_m="white", ext=extras)
@@ -3876,16 +4068,16 @@ def b550i():
     reference sheet (a 170 mm board, the stacked M.2 and audio heatsink
     tower, two DDR4 slots, Wi-Fi antenna sockets). Landmarks: the small
     square black board, the AM4 socket, two DIMMs, one x16, the tall
-    heatsink block in front of the socket, the two antenna posts on the
-    shield. Sized against ATX like b-z170i (about 60x60)."""
+    finned heatsink block in front of the socket, the two antenna posts on
+    the shield. Sized against ATX like b-z170i (about 60x60)."""
     ic = Icon()
 
     def extras(ic):
         bevel(ic, 22, 46, 30, 50, "gold", 3)                   # antenna posts
         bevel(ic, 22, 40, 30, 44, "gold", 3)
-        cast(ic, 52, 58, 74, 74, "mask70", 0, 2)
-        bevel(ic, 52, 58, 74, 74, "case_g", 3)                 # the heatsink tower
-        bevel(ic, 54, 60, 72, 72, "case_g", 5)
+        vrm_sink(ic, 52, 58, 74, 74, "case_g", "fins")         # the heatsink tower
+        screw(ic, 54, 60)
+        traces(ic, 20, 22, 76, 78, "pcbblk")
     return modern(ic, "am4", ["x16"], 2, form="itx", board_m="pcbblk", dimm_m=("case_g", "case_g"),
                   pch=(None, 0), vrm="case_g", sata_m="panel", ext=extras)
 
@@ -3905,6 +4097,9 @@ def z690():
         vrm_sink(ic, 54, 20, 82, 29, "steel", "chunky")
         lga1700_empty(ic, 58, 30)
         pch_cover(ic, 78, 72, 18, "steel", "ringed")
+        for (sx, sy) in ((39, 23), (39, 53), (78, 22)):
+            screw(ic, sx, sy, "alu")
+        board_craft(ic, "pcbblk")
     return modern(ic, None, ["x16", "x1", "x16", "x1", "x16"], 4, board_m="pcbblk",
                   dimm_m=("steel", "panel"), pch=(None, 0), vrm=None,
                   m2s=("steel", "steel"), sata_m="panel", ext=extras)
@@ -3926,6 +4121,8 @@ def z690d4():
         lga1700_empty(ic, 58, 30)
         bevel(ic, 48, 98, 70, 103, "case_g", 3)                # third M.2 cover
         pch_cover(ic, 80, 76, 13, "case_g", "square")
+        chokes_row(ic, 22, 26, 5, horiz=False, gap=6)
+        board_craft(ic, "pcbblk")
     return modern(ic, None, ["x16", "x1", "x16", "x1", "x1"], 4, board_m="pcbblk",
                   dimm_m=("case_g", "panel"), pch=(None, 0), vrm=None,
                   m2s=("case_g", "case_g"), sata_m="panel", ext=extras)
@@ -3976,6 +4173,10 @@ ICONS = {
     "bench/b-x570": x570, "bench/b-b550": b550, "bench/b-b550i": b550i, "bench/b-z690": z690,
     "bench/b-z690d4": z690d4,
 }
+# the batch D craft pass (owner, Dec 9: Dark Hero depth), batch D only
+BATCH_D = ["b-b360", "b-z390", "b-b450", "b-x470", "b-x570", "b-b550", "b-b550i", "b-z690", "b-z690d4"]
+for _id in BATCH_D:
+    ICONS["bench/" + _id] = deep(ICONS["bench/" + _id])
 
 
 def main(root, only=None):

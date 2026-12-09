@@ -86,8 +86,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from icon_batch0 import R, Icon  # noqa: E402
-from icon_batch3b_boards import bevel, cast, chip, fan_round, fill  # noqa: E402
-from icon_cpus_topdown import finish  # noqa: E402
+from icon_batch3b_boards import bevel, cast, chip, deep, fan_round, fill  # noqa: E402
+from icon_cpus_topdown import finish, with_detail  # noqa: E402
 from icon_gpus_topdown import bracket, bus_rule, can, card, de15, fingers, regulator, sleek  # noqa: E402
 from shrink_icons import save_small  # noqa: E402
 
@@ -2570,6 +2570,107 @@ for _kind, _ids in MIXED_CARDS.items():
         if _id in MIXED_BUS:
             _fn = bus_rule(_fn, MIXED_BUS[_id])
         ICONS["bench/" + _id] = sleek(_fn, _kind)
+
+
+
+# --------------------------- batch D craft layer (owner, Dec 9: Dark Hero depth)
+def _header(ic, x0, x1, y, m="gold"):
+    """A row of connector pins in a dark shroud (the IDE header seen from
+    above at the drive's back edge)."""
+    fill(ic, x0 - 1, y - 1, x1 + 1, y + 2, "chipb", 1)
+    for x in range(x0, x1, 2):
+        ic.put(x, y, m, 4)
+        ic.put(x, y + 1, m, 2)
+
+
+def _screws(ic, pts):
+    for (x, y) in pts:
+        bevel(ic, x, y, x + 3, y + 3, "steel", 4)
+        ic.put(x + 1, y + 1, "steel", 1)
+
+
+def _d_hdd(ic):
+    _header(ic, 44, 76, 95)
+    fill(ic, 80, 94, 88, 97, "offwhite", 3)                    # the power socket
+
+
+def _d_optical(ic):
+    _header(ic, 44, 84, 28)
+    _screws(ic, [(24, 32), (102, 32), (24, 76), (102, 76)])
+    fill(ic, 23, 85, 105, 85, "steel", 5)                      # lit bezel seam
+
+
+def _d_ls120(ic):
+    _header(ic, 48, 76, 42)
+    _screws(ic, [(38, 46), (88, 46)])
+
+
+def _d_usb(ic):
+    for y in range(22, 44):                                    # the plug's lit edge
+        ic.put(51, y, "silver", 5)
+        ic.put(77, y, "silver", 1)
+
+
+def _smd_row(ic, x0, x1, y, step=6, skip=()):
+    for x in range(x0, x1, step):
+        if any(a <= x <= b for a, b in skip):
+            continue
+        ic.put(x, y, "tinned", 4)
+        ic.put(x + 1, y, "chipb", 3)
+        ic.put(x + 2, y, "tinned", 2)
+
+
+def _d_dimm(kind):
+    keys = {"sdr": ((28, 35), (59, 66)), "ddr": ((51, 58),), "ddr2": ((64, 71),), "rimm": ((55, 72),)}[kind]
+
+    def detail(ic):
+        _smd_row(ic, 23, 104, 67, 6, keys)
+    return detail
+
+
+def _d_rimm(ic):
+    for x in range(26, 102):                                   # the spreader's folded lip
+        ic.put(x, 55, "alu", 5)
+        ic.put(x, 66, "alu", 1)
+
+
+def _d_simm(ic):
+    _smd_row(ic, 26, 104, 69, 8, ((58, 66),))
+
+
+def _d_trapdoor(ic):
+    _smd_row(ic, 34, 96, 72, 6)
+    bevel(ic, 58, 78, 64, 82, "silver", 4)                      # crystal
+
+
+def _d_soundcard(ic):
+    for i in range(4):                                         # electrolytic caps
+        cx = 64 + i * 8
+        bevel(ic, cx, 78, cx + 5, 83, "pblue", 2)
+        ic.put(cx + 2, 80, "pblue", 4)
+        ic.put(cx + 1, 79, "pblue", 5)
+    _smd_row(ic, 30, 100, 86, 7)
+
+
+def _d_sc55(ic):
+    _screws(ic, [(22, 38), (104, 38), (22, 66), (104, 66)])
+    for x in range(26, 102, 4):
+        ic.put(x, 41, "black", 4)
+
+
+MIXED_DETAIL = {
+    "d-16gp": _d_hdd, "d-75gxp": _d_hdd, "d-fireball": _d_hdd, "d-mpg": _d_hdd,
+    "r-dvd": _d_optical, "r-cdrw": _d_optical, "r-cd52": _d_optical, "r-ls120": _d_ls120,
+    "r-usbkey": _d_usb,
+    "m-a1200-fast8": _d_trapdoor, "m-edo": _d_simm, "m-pc66": _d_dimm("sdr"),
+    "m-pc100": _d_dimm("sdr"), "m-pc133": _d_dimm("sdr"), "m-rimm800": _d_rimm,
+    "m-ddr266": _d_dimm("ddr"), "m-ddr400": _d_dimm("ddr"), "m-ddr2-667": _d_dimm("ddr2"),
+    "s-sc55": _d_sc55, "s-sb16": _d_soundcard, "s-gus": _d_soundcard, "s-awe32": _d_soundcard,
+    "s-soundscape": _d_soundcard, "s-tropez": _d_soundcard, "s-awe64": _d_soundcard,
+    "s-vortex": _d_soundcard, "s-audiopci": _d_soundcard,
+}
+for _id, _fn in MIXED_DETAIL.items():
+    ICONS["bench/" + _id] = deep(with_detail(ICONS["bench/" + _id], _fn))
 
 
 def main(root, only=None):

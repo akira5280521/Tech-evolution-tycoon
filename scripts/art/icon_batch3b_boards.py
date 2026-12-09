@@ -23,8 +23,10 @@ b-nextcube, b-a4000), then b-430lx, b-nxvl, b-430nx, b-pm6100, b-430fx,
 b-440fx.
 Part B mini-batch 2 (1997-1999, signed off as-is, Dec 9): b-430tx, b-440lx, b-mvp3, b-440bx,
 b-imac, b-be6, b-amd750, b-820, b-bp6.
-Part B mini-batch 3 (2000-2003): b-kt7, b-815e, b-pro133a, b-845,
+Part B mini-batch 3 (2000-2003, signed off as-is, Dec 9): b-kt7, b-815e, b-pro133a, b-845,
 b-kt266a, b-850, b-8rda, b-875p, b-ic7.
+Part B mini-batch 4 (2003-2007): b-k8t800, b-nf3, b-nf4, b-915btx,
+b-nf3gb, b-lanparty, b-945p, b-p965, b-p35.
 
 Camera (owner, Dec 8, docs/game-rules.md "Camera and framing"): straight
 top-down for boards, straight front elevation for front-panel systems; no
@@ -2682,6 +2684,329 @@ def ic7():
     return light(ic)
 
 
+# ------------------------------------------- Part B mini-batch 4 (2003-2007)
+R.update({
+    # DFI LANParty black board (AnandTech, Legit Reviews: a black PCB with
+    # UV-reactive yellow and orange plastics)
+    "pcbblk": [(4, 4, 8), (10, 10, 16), (18, 18, 26), (28, 28, 38), (42, 42, 54), (62, 62, 76), (92, 92, 108)],
+    "uvy": [(70, 54, 6), (140, 112, 14), (206, 176, 30), (240, 216, 70), (252, 240, 150), (255, 252, 210)],
+    # Gigabyte's sea-blue board of the P35 years (bit-tech, Legit Reviews)
+    "seablue": [(4, 16, 30), (8, 30, 54), (14, 48, 82), (24, 70, 112), (40, 98, 144), (70, 134, 176), (120, 176, 206)],
+})
+
+
+def pcie_v(ic, x0, y0, y1, m="panel", latch=True):
+    """A PCI Express slot running front to back: the slot, its contact slit,
+    and (x16) the retention latch at the back end."""
+    slot_v(ic, x0, y0, x0 + 4, y1, m)
+    if latch:
+        bevel(ic, x0 - 1, y1 - 1, x0 + 5, y1 + 3, m, 4)
+
+
+def k8sock(ic, x0, y0):
+    """An Athlon 64 socket (754 or 939): the black heatsink retention frame
+    with its two clip tabs, the white socket and the Athlon 64 under its
+    rounded heat spreader."""
+    cast(ic, x0, y0 - 3, x0 + 28, y0 + 27, "mask70", 0, 2)
+    bevel(ic, x0, y0 - 3, x0 + 28, y0 + 27, "panel", 3)
+    fill(ic, x0 + 2, y0 - 1, x0 + 26, y0 + 25, "mask70", 1)
+    bevel(ic, x0 + 9, y0 - 5, x0 + 19, y0 - 2, "panel", 5)       # clip tabs
+    bevel(ic, x0 + 9, y0 + 26, x0 + 19, y0 + 29, "panel", 5)
+    zif(ic, x0 + 3, y0 + 1, 21, chip_in=False)
+    bevel(ic, x0 + 5, y0 + 3, x0 + 22, y0 + 20, "mask70", 4)
+    bevel(ic, x0 + 7, y0 + 5, x0 + 20, y0 + 18, "alu", 4)
+    for cx, cy in ((7, 5), (19, 5), (7, 17), (19, 17)):          # rounded corners
+        ic.put(x0 + cx, y0 + cy, "mask70", 4)
+
+
+def lga775(ic, x0, y0):
+    """LGA775 with its steel load plate closed over the processor: the
+    plate's frame, the heat spreader showing through, the lever down the
+    right side."""
+    cast(ic, x0, y0, x0 + 26, y0 + 26, "mask70", 0, 2)
+    bevel(ic, x0, y0, x0 + 24, y0 + 26, "panel", 2)              # socket body
+    bevel(ic, x0 + 1, y0 + 1, x0 + 23, y0 + 25, "steel", 4)      # load plate
+    bevel(ic, x0 + 5, y0 + 5, x0 + 19, y0 + 21, "alu", 4)        # heat spreader
+    for y in range(y0 + 1, y0 + 25):                             # the lever
+        ic.put(x0 + 25, y, "steel", 5)
+        ic.put(x0 + 26, y, "steel", 2)
+    ic.put(x0 + 12, y0 + 2, "steel", 1)                          # plate's tongue
+
+
+def heatpipe(ic, pts, m="cu"):
+    """A heat pipe along a path of points."""
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        for t in range(max(abs(bx - ax), abs(by - ay)) + 1):
+            x = ax + (bx - ax) * t // max(1, abs(bx - ax), abs(by - ay))
+            y = ay + (by - ay) * t // max(1, abs(bx - ax), abs(by - ay))
+            ic.put(x, y, m, 4)
+            ic.put(x + (1 if ay == by else 0), y + (1 if ax == bx else 0), m, 2)
+
+
+def k8t800():
+    """A VIA K8T800 board (2003), Socket 754, top-down. Sources: Hexus (VIA
+    keeps a north and south bridge pair for Athlon 64 where NVIDIA went to
+    one chip; Epox 8HDA3+); Ace's Hardware (Socket 754, single-channel
+    memory on the CPU); AnandTech (Abit KV8 PRO: Socket 754, a little
+    smaller than ATX). Landmarks: the Athlon 64 in its black K8 retention
+    frame, the north bridge heatsink and separate south bridge, three
+    DIMMs, AGP, five PCI. FLAG: board colour; layout."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    atx_slots(ic, 0, 5)
+    k8sock(ic, 56, 28)                                       # Socket 754
+    nb_sink(ic, 60, 62, 12)                                  # K8T800
+    for i in range(3):
+        dimm_v(ic, 92 + i * 6, 26, 70)
+    plcc(ic, 90, 82, 11)                                     # VT8237
+    ide(ic, 22, 26, 52)
+    ide(ic, 30, 26, 52)
+    return light(ic)
+
+
+def nf3():
+    """A Raster nFuse3 Ultra board (2004), Socket 939, top-down. Sources:
+    Hexus (nForce3 250: one chip; the 250Gb/Ultra brings Socket 939);
+    AnandTech (an nForce3-250 on Socket 939 is the Ultra; dual-channel
+    memory comes from the 939 processor). Landmarks: the Athlon 64 in its
+    K8 frame, the single chipset under a small fan beside the AGP slot,
+    four DIMMs in two coloured channel pairs, five PCI. FLAG: board colour;
+    DIMM colours."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    atx_slots(ic, 0, 5)
+    k8sock(ic, 56, 28)                                       # Socket 939
+    fan_round(ic, 68, 70, 6)                                 # nForce3 Ultra, one chip
+    for i in range(4):
+        dimm_v(ic, 86 + i * 6, 26, 70, m="pred" if i % 2 == 0 else "panel")
+    ide(ic, 22, 26, 52)
+    ide(ic, 30, 26, 52)
+    sata(ic, 90, 84)
+    sata(ic, 97, 84)
+    return light(ic)
+
+
+def nf4():
+    """A Raster nFuse4 board (2004), Socket 939 with PCI Express, top-down.
+    Sources: AnandTech (nForce4 is a single chip; Socket 939 Athlon 64,
+    four DDR DIMMs in dual channel); HotHardware nForce4 roundup (x16 and
+    x1 PCI Express slots beside plain PCI). Landmarks: the K8 frame round
+    the Athlon 64, the long PCI Express x16 slot with its latch, two x1
+    slots, three PCI, the chipset fan, four DIMMs, four SATA ports.
+    FLAG: board colour (drawn green to stand apart from the black DFI
+    LanFiesta); layout."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    x = 22
+    for _ in range(3):                                       # PCI
+        slot_v(ic, x, 66, x + 4, 100, "white")
+        x += 7
+    pcie_v(ic, x, 88, 104)                                   # x1
+    x += 7
+    pcie_v(ic, x, 60, 100, "pblue")                          # x16
+    x += 7
+    pcie_v(ic, x, 88, 104, latch=False)                      # x1
+    k8sock(ic, 58, 28)                                       # Socket 939
+    fan_round(ic, 72, 72, 6)                                 # nForce4
+    for i in range(4):
+        dimm_v(ic, 90 + i * 5, 26, 70, m="uvy" if i % 2 == 0 else "panel")
+    for i in range(2):
+        sata(ic, 88 + i * 7, 82)
+        sata(ic, 88 + i * 7, 92)
+    ide(ic, 22, 26, 52)
+    return light(ic)
+
+
+def btx915():
+    """A Chipwright D915GUX board (2004), on the game's BTX form, top-down.
+    Sources: AnandTech BTX preview (BTX moves the graphics slot toward the
+    middle, in line with the CPU and chipset, cooled by one thermal module);
+    Hexus (three strips across a BTX board: the slots, the core logic and
+    processor in the thermal module's airflow, the memory); HotHardware
+    (915G and LGA775 debut). Landmarks: the LGA775 load plate, the big
+    thermal module retention plate round it, the PCI Express x16 slot,
+    the 915G graphics chipset and its blue VGA port, four DIMMs, SATA.
+    FLAG: Intel's own D915GUX was ATX; drawn as BTX to match the game."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    for x in range(84, 106, 7):                              # slots on the right
+        slot_v(ic, x, 24, x + 4, 60, "white")
+    pcie_v(ic, 77, 24, 62, "panel")                          # x16 in line with the CPU
+    bevel(ic, 22, 18, 34, 24, "pblue", 3)                    # VGA
+    bevel(ic, 30, 26, 70, 60, "panel", 2)                    # thermal module plate
+    fill(ic, 32, 28, 68, 58, "mask70", 2)
+    lga775(ic, 38, 30)
+    nb_sink(ic, 46, 66, 12)                                  # 915G GMCH
+    plcc(ic, 64, 68, 10)                                     # ICH6
+    sata(ic, 64, 82)
+    sata(ic, 71, 82)
+    for i in range(4):                                       # memory at the far edge
+        bevel(ic, 22, 90 + i * 4, 104, 93 + i * 4, "panel", 2)
+        for x in range(24, 102, 6):
+            ic.put(x, 91 + i * 4, "chipb", 4)
+    return light(ic)
+
+
+def nf3gb():
+    """The Raster nFuse3 250Gb board (2004), Socket 754, top-down. Sources:
+    AnandTech (the Gb versions carry gigabit LAN and a firewall on the chip;
+    one chip in all); Hexus (plain 250 is Socket 754 only, AGP); Ace's
+    Hardware (MSI K8N Neo: gigabit on chip, eight USB). Landmarks: the
+    Athlon 64 in its K8 frame, the single chipset under its heatsink with
+    no south bridge, the gigabit PHY chip and RJ45 jack on the port row,
+    three DIMMs, AGP, five PCI. FLAG: board colour; layout."""
+    ic = Icon()
+    board(ic, 18, 24, 110, 108)
+    bevel(ic, 22, 18, 32, 26, "shield", 4)                   # RJ45 jack
+    fill(ic, 25, 20, 29, 24, "panel", 1)
+    bevel(ic, 36, 18, 44, 24, "panel", 3)                    # USB pair
+    atx_slots(ic, 0, 5)
+    k8sock(ic, 56, 32)                                       # Socket 754
+    heatsink(ic, 60, 66, 76, 80, 2)                          # nForce3 250Gb, one chip
+    plcc(ic, 24, 32, 9)                                      # gigabit PHY
+    for i in range(3):
+        dimm_v(ic, 92 + i * 6, 30, 72)
+    ide(ic, 38, 30, 54)
+    sata(ic, 90, 84)
+    sata(ic, 97, 84)
+    return light(ic)
+
+
+def lanparty():
+    """The DFY LanFiesta nF4 (2005), top-down. Sources: AnandTech (a black
+    board with UV-reactive yellow slots and IDE and floppy connectors,
+    yellow and orange DIMM slots; the CPU top centre and the DIMMs at the
+    top; two x16, one x4, one x1 and two PCI slots; IDE on the right);
+    Legit Reviews (the memory slots turned to lie across the top); Newegg
+    data sheet (a chipset heatsink with a fan; the socket between the
+    slots and the DIMMs). Landmarks: the black board, four yellow and
+    orange DIMMs across the top, the CPU in its frame below them, two
+    yellow x16 slots, the chipset fan, the yellow IDE headers on the right.
+    FLAG: chipset and SATA positions."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108, m="pcbblk")
+    for i in range(4):                                       # DIMMs across the top
+        y = 24 + i * 5
+        m = "uvy" if i % 2 == 0 else "amber"
+        cast(ic, 40, y, 104, y + 4, "mask70", 0)
+        bevel(ic, 40, y, 104, y + 4, m, 2)
+        bevel(ic, 38, y, 41, y + 4, "white", 3)
+        bevel(ic, 103, y, 106, y + 4, "white", 3)
+        for x in range(42, 102):
+            ic.put(x, y + 2, "mask70", 5 if (x - 42) % 6 > 1 else 3)
+    k8sock(ic, 50, 50)                                       # Socket 939, top centre
+    x = 22
+    for kind in ("pci", "x16", "x1", "x16", "pci"):          # yellow slots
+        if kind == "pci":
+            slot_v(ic, x, 70, x + 4, 104, "uvy")
+        elif kind == "x16":
+            pcie_v(ic, x, 62, 100, "uvy")
+        else:
+            pcie_v(ic, x, 90, 104, "uvy", latch=False)
+        x += 7
+    fan_round(ic, 66, 92, 6, "uvy")                          # chipset fan
+    ide(ic, 96, 56, 82, "uvy")                               # IDE on the right
+    ide(ic, 103, 56, 82, "uvy")
+    for i in range(2):
+        sata(ic, 84 + i * 7, 92, "amber")
+    return light(ic)
+
+
+def i945p():
+    """A Chipwright 945P board (2005), LGA775 with DDR2, top-down. Sources:
+    PCStats chipset table (the 955X/945 generation: LGA775, dual-channel
+    DDR2, one PCI Express x16); Intel ICH7 (SATA plus one IDE channel).
+    Landmarks: the LGA775 load plate and lever, four DDR2 DIMMs in channel
+    colours, the x16 slot, two x1 and three PCI, the MCH heatsink, the ICH7
+    with four SATA ports and an IDE header. FLAG: board colour; layout."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    x = 22
+    for kind in ("pci", "pci", "pci", "x1", "x16", "x1"):
+        if kind == "pci":
+            slot_v(ic, x, 66, x + 4, 100, "white")
+        elif kind == "x16":
+            pcie_v(ic, x, 60, 100)
+        else:
+            pcie_v(ic, x, 88, 104, latch=False)
+        x += 7
+    lga775(ic, 58, 26)
+    nb_sink(ic, 62, 60, 12)                                  # 945P MCH
+    for i in range(4):
+        dimm_v(ic, 88 + i * 5, 26, 70, m="pblue" if i % 2 == 0 else "panel")
+    for i in range(2):
+        sata(ic, 86 + i * 7, 82, "red")
+        sata(ic, 86 + i * 7, 92, "red")
+    ide(ic, 102, 78, 104)
+    ide(ic, 22, 26, 52)
+    return light(ic)
+
+
+def p965():
+    """A Chipwright P965 board (2006), top-down. Sources: PCStats (Intel
+    dropped IDE from the ICH8, so boards add a separate IDE chip); The
+    Register (a P965-class board with no IDE at all); AnandTech (four DDR2
+    DIMMs, one x16, three x1 and three PCI; four yellow ICH8 SATA ports,
+    two lavender JMicron ports beside the IDE header). Landmarks: the
+    LGA775, the heatpipe joining the north and south bridge coolers, four
+    DDR2 DIMMs, the slots, yellow SATA, the add-on IDE chip with its own
+    header. FLAG: board colour; heatpipe drawn as on high-end P965 boards."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    x = 22
+    for kind in ("pci", "pci", "pci", "x1", "x16", "x1", "x1"):
+        if kind == "pci":
+            slot_v(ic, x, 68, x + 4, 102, "white")
+        elif kind == "x16":
+            pcie_v(ic, x, 60, 100, "pblue")
+        else:
+            pcie_v(ic, x, 90, 104, latch=False)
+        x += 7
+    lga775(ic, 58, 24)
+    heatpipe(ic, [(70, 60), (84, 60), (84, 84)], "cu")
+    heatsink(ic, 62, 56, 76, 66, 2)                          # P965 MCH
+    heatsink(ic, 80, 82, 90, 92, 2)                          # ICH8
+    for i in range(4):
+        dimm_v(ic, 88 + i * 5, 24, 68, m="amber" if i % 2 == 0 else "panel")
+    for i in range(4):
+        sata(ic, 94 + (i % 2) * 7, 74 + (i // 2) * 9, "uvy")
+    sata(ic, 94, 94, "magenta")                              # JMicron ports
+    sata(ic, 101, 94, "magenta")
+    plcc(ic, 24, 30, 8)                                      # add-on IDE chip
+    ide(ic, 36, 26, 52, "lime")
+    return light(ic)
+
+
+def p35():
+    """A Chipwright P35 board (2007) on a sea-blue board, top-down. Sources:
+    bit-tech (Gigabyte's sea-blue P35 boards); Legit Reviews (a large north
+    bridge heatsink; four DDR2 DIMMs; PCI and PCI Express at bottom left:
+    three PCI, three x1, one x16); PCStats (eight SATA, six orange from the
+    ICH9R and two purple from an extra controller; black x1 slots).
+    Landmarks: the blue board, the LGA775, the big north bridge heatsink,
+    four DIMMs in two colour pairs, one x16, three black x1 and three PCI,
+    eight SATA ports. FLAG: DIMM colours."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108, m="seablue")
+    x = 22
+    for kind in ("pci", "x1", "pci", "x1", "pci", "x16", "x1"):
+        if kind == "pci":
+            slot_v(ic, x, 68, x + 4, 102, "white")
+        elif kind == "x16":
+            pcie_v(ic, x, 60, 100, "pblue")
+        else:
+            pcie_v(ic, x, 90, 104, latch=False)
+        x += 7
+    lga775(ic, 56, 24)
+    nb_sink(ic, 62, 56, 16)                                  # big P35 heatsink
+    for i in range(4):
+        dimm_v(ic, 88 + i * 5, 24, 68, m="uvy" if i % 2 == 0 else "amber")
+    for i in range(8):                                       # eight SATA
+        sata(ic, 84 + (i % 3) * 7 if i < 6 else 84 + (i - 6) * 7, 74 + (i // 3) * 9 if i < 6 else 94,
+             "amber" if i < 6 else "magenta")
+    return light(ic)
+
+
 ICONS = {
     "bench/b-altair": altair, "bench/b-altair680": altair680, "bench/b-imsai": imsai,
     "bench/b-orchard1": orchard1, "bench/b-orchard2": orchard2, "bench/b-orchard2p": orchard2p,
@@ -2709,6 +3034,9 @@ ICONS = {
     "bench/b-kt7": kt7, "bench/b-815e": i815e, "bench/b-pro133a": pro133a,
     "bench/b-845": i845, "bench/b-kt266a": kt266a, "bench/b-850": i850,
     "bench/b-8rda": rda8, "bench/b-875p": i875p, "bench/b-ic7": ic7,
+    "bench/b-k8t800": k8t800, "bench/b-nf3": nf3, "bench/b-nf4": nf4,
+    "bench/b-915btx": btx915, "bench/b-nf3gb": nf3gb, "bench/b-lanparty": lanparty,
+    "bench/b-945p": i945p, "bench/b-p965": p965, "bench/b-p35": p35,
 }
 
 

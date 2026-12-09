@@ -13,6 +13,8 @@ in the bench list's 1.4x crop. Highlights top out at warm white #FDFBF7,
 never pure white.
 
 Test batch approved Dec 9 (owner: the "approved top-down CPU standard").
+Batch 1 (1974-1984) signed off as-is Dec 9, with the glint kept off new
+dark plastic (sheen_min). Batch 2 (1985-1992) follows.
 The rest follow oldest first, nine at a time. Never re-run
 icon_batch3b_cpus.py over these: it would overwrite them.
 

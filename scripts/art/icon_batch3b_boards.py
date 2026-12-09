@@ -25,9 +25,10 @@ Part B mini-batch 2 (1997-1999, signed off as-is, Dec 9): b-430tx, b-440lx, b-mv
 b-imac, b-be6, b-amd750, b-820, b-bp6.
 Part B mini-batch 3 (2000-2003, signed off as-is, Dec 9): b-kt7, b-815e, b-pro133a, b-845,
 b-kt266a, b-850, b-8rda, b-875p, b-ic7.
-Part B mini-batch 4 (2003-2007, v1, no changes asked Dec 9): b-k8t800, b-nf3, b-nf4, b-915btx,
+Part B mini-batch 4 (2003-2007, v1 kept as-is, owner Dec 9): b-k8t800, b-nf3, b-nf4, b-915btx,
 b-nf3gb, b-lanparty, b-945p, b-p965, b-p35.
-Part B mini-batch 5 (2007-2008, the last of Part B, in release order):
+Part B mini-batch 5 (2007-2008, the last of Part B, in release order;
+signed off as-is Dec 9, including the six-DIMM X58):
 b-790fx, b-x48, b-p45, b-x58.
 
 Camera (owner, Dec 8, docs/game-rules.md "Camera and framing"): straight

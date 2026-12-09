@@ -6,7 +6,8 @@ Starter pass v2 signed off as-is Dec 9. Batches 2 (1982-1990) and 3
 toward Matrox blue-teal). Batch 4 (1998-1999) signed off as-is Dec 9.
 From Dec 9 the rest go out in 5-category mixed batches, oldest first
 (batch A: v-radeon, v-voodoo5; signed off as-is Dec 9). Batch B (9 a
-kind): v-gf3 to v-5870 (2001-2009).
+kind): v-gf3 to v-5870 (2001-2009). Dec 9: every card redrawn to sleek
+card proportions (see "sleek card proportions" below).
 
 v2 (owner, Dec 9): each card made recognisable at 64 px without text:
 VDM-1 on tan phenolic with a bright regulator, Dazzler's red-striped
@@ -875,6 +876,101 @@ ICONS = {
     "bench/v-6800": gf6800, "bench/v-x1800": x1800, "bench/v-8800": gf8800,
     "bench/v-gtx280": gtx280, "bench/v-4870": hd4870, "bench/v-5870": hd5870,
 }
+
+# ------------------------------------------------ sleek card proportions
+# Owner, Dec 9: cards were drawn too tall for their length (about 1.2-1.4
+# to 1). Each card is drawn as before, then mapped onto a band of real
+# expansion-card proportions (about 2-2.3 to 1): full-length cards keep
+# their length and go 40-86 (single slot) or 38-88 (two-slot coolers);
+# half-length cards go about 64-74 wide by 42 tall. Fans and other round
+# parts are redrawn round at the mapped size, not squashed.
+BANDS = {"single": (40, 86), "dual": (38, 88), "short": (43, 85)}
+SHORT_W = 72
+_Base = Icon
+
+
+class Sleek(_Base):
+    """An icon that maps every drawn pixel from the drawing's own box onto
+    the target box."""
+
+    def __init__(self, src, dst):
+        super().__init__()
+        (self.sx0, self.sy0, self.sx1, self.sy1), (self.dx0, self.dy0, self.dx1, self.dy1) = src, dst
+
+    def mx(self, x):
+        return self.dx0 + (x - self.sx0) * (self.dx1 - self.dx0) / max(1, self.sx1 - self.sx0)
+
+    def my(self, y):
+        return self.dy0 + (y - self.sy0) * (self.dy1 - self.dy0) / max(1, self.sy1 - self.sy0)
+
+    def map_pt(self, x, y):
+        return int(self.mx(x) + 0.5), int(self.my(y) + 0.5)
+
+    def put(self, x, y, m, s):
+        _Base.put(self, *self.map_pt(x, y), m, s)
+
+
+
+class _Direct:
+    """Draws straight onto a Sleek icon's pixels, unmapped."""
+
+    def __init__(self, ic):
+        self.ic = ic
+
+    def put(self, x, y, m, s):
+        _Base.put(self.ic, x, y, m, s)
+
+
+def sleek(fn, kind):
+    def draw():
+        g = fn.__globals__
+        saved = g["Icon"], g.get("fan_round")
+        made = []
+
+        class Probe(_Base):
+            def __init__(self):
+                super().__init__()
+                made.append(self)
+
+        g["Icon"] = Probe
+        try:
+            fn()
+        finally:
+            g["Icon"] = saved[0]
+        xs = [p[0] for p in made[0].p]
+        ys = [p[1] for p in made[0].p]
+        src = (min(xs), min(ys), max(xs), max(ys))
+        y0, y1 = BANDS[kind]
+        x1 = src[2] if kind != "short" or src[2] - src[0] <= SHORT_W else src[0] + SHORT_W
+        dst = (src[0], y0, x1, y1)
+
+        def fan(ic, cx, cy, r, m="black"):
+            if not isinstance(ic, Sleek):
+                return saved[1](ic, cx, cy, r, m)
+            k = min((ic.dy1 - ic.dy0) / max(1, ic.sy1 - ic.sy0), (ic.dx1 - ic.dx0) / max(1, ic.sx1 - ic.sx0))
+            saved[1](_Direct(ic), *ic.map_pt(cx, cy), max(5, int(r * k + 0.5)), m)
+
+        g["Icon"] = lambda: Sleek(src, dst)
+        if saved[1]:
+            g["fan_round"] = fan
+        try:
+            return fn()
+        finally:
+            g["Icon"] = saved[0]
+            if saved[1]:
+                g["fan_round"] = saved[1]
+    draw.__name__ = fn.__name__
+    return draw
+
+
+CARD_KIND = {
+    "dual": ["v-dazzler", "v-voodoo5", "v-6800", "v-x1800", "v-8800", "v-gtx280", "v-4870", "v-5870"],
+    "short": ["v-herc", "v-virge"],
+}
+for _name in list(ICONS):
+    _id = _name.split("/")[1]
+    _kind = next((k for k, ids in CARD_KIND.items() if _id in ids), "single")
+    ICONS[_name] = sleek(ICONS[_name], _kind)
 
 
 def main(root, only=None):

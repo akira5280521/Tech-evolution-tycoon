@@ -37,7 +37,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from icon_batch0 import R, Icon  # noqa: E402
 from icon_batch3b_boards import bevel, cast, chip, fan_round, fill  # noqa: E402
 from icon_cpus_topdown import finish  # noqa: E402
-from icon_gpus_topdown import bracket, can, card, fingers, regulator  # noqa: E402
+from icon_gpus_topdown import bracket, can, card, fingers, regulator, sleek  # noqa: E402
 from shrink_icons import save_small  # noqa: E402
 
 R.update({
@@ -767,19 +767,19 @@ def ro352():
     green board strip at the back, the black bezel, the empty space round
     it (its size is the point)."""
     ic = Icon()
-    drive_frame(ic, 36, 30, 92, 102, "black")
-    hda_cover(ic, 39, 40, 89, 92, "black")
-    for y in range(44, 90):
-        for x in range(42, 86):
-            d = ((x - 64) ** 2 + (y - 66) ** 2) ** 0.5
-            if 18 < d < 20:
-                ic.put(x, y, "black", 5 if x + y < 130 else 1)
-    bevel(ic, 38, 30, 90, 38, "pcbg", 3)                       # board strip
+    drive_frame(ic, 36, 40, 92, 96, "black")                   # 14 px shorter (owner, Dec 9)
+    hda_cover(ic, 39, 50, 89, 88, "black")
+    for y in range(52, 87):
+        for x in range(44, 85):
+            d = ((x - 64) ** 2 + (y - 69) ** 2) ** 0.5
+            if 15 < d < 17:
+                ic.put(x, y, "black", 5 if x + y < 133 else 1)
+    bevel(ic, 38, 40, 90, 48, "pcbg", 3)                       # board strip
     for i in range(5):
-        chip(ic, 41 + i * 10, 31, 6, 5)
-    bezel(ic, 36, 92, 96, "chipb", 6)
-    led(ic, 84, 98)
-    return finish(ic, [], [(37, 31), (38, 31), (40, 41)], sheen_min=150)
+        chip(ic, 41 + i * 10, 41, 6, 5)
+    bezel(ic, 36, 92, 90, "chipb", 6)
+    led(ic, 84, 92)
+    return finish(ic, [], [(37, 41), (38, 41), (40, 51)], sheen_min=150)
 
 
 def st225():
@@ -1063,29 +1063,29 @@ def localtalk():
     for the Mac's serial port). Landmarks: the small beige box, its two
     round ports, the cable and its round 8-pin plug."""
     ic = Icon()
-    drive_frame(ic, 40, 28, 98, 74, "beige")
-    bevel(ic, 44, 32, 94, 70, "beige", 4)
-    for (cx, cy) in ((45, 33), (90, 33), (45, 66), (90, 66)):
+    drive_frame(ic, 50, 36, 92, 70, "beige")                   # about 28% smaller (owner, Dec 9)
+    bevel(ic, 53, 39, 89, 67, "beige", 4)
+    for (cx, cy) in ((54, 40), (85, 40), (54, 63), (85, 63)):
         bevel(ic, cx, cy, cx + 3, cy + 3, "steel", 4)
-    fill(ic, 52, 64, 88, 66, "beige", 1)                       # seam
-    for cx in (56, 82):
-        for y in range(42, 62):
-            for x in range(cx - 9, cx + 10):
+    fill(ic, 58, 62, 84, 64, "beige", 1)                       # seam
+    for cx in (63, 79):
+        for y in range(45, 59):
+            for x in range(cx - 7, cx + 8):
                 d = ((x - cx) ** 2 + (y - 52) ** 2) ** 0.5
-                if d < 8:
-                    ic.put(x, y, "chipb", 1 if d > 6 else 0)
-                    if d < 5 and (x + y) % 3 == 0:
+                if d < 6:
+                    ic.put(x, y, "chipb", 1 if d > 4.5 else 0)
+                    if d < 3.6 and (x + y) % 3 == 0:
                         ic.put(x, y, "gold", 3)
-    for y in range(74, 96):                                    # cable
-        ic.put(68, y, "beige", 2)
-        ic.put(69, y, "beige", 0)
-    cast(ic, 60, 94, 78, 108, "mask70", 0, 2)
-    bevel(ic, 60, 94, 78, 108, "beige", 3)                     # round plug
-    fill(ic, 64, 98, 74, 104, "steel", 3)
-    for k in range(65, 74, 2):
-        ic.put(k, 100, "gold", 4)
-        ic.put(k, 102, "gold", 2)
-    return finish(ic, [], [(41, 29), (42, 29), (45, 33)], sheen_min=150)
+    for y in range(70, 88):                                    # cable
+        ic.put(70, y, "beige", 2)
+        ic.put(71, y, "beige", 0)
+    cast(ic, 64, 87, 78, 98, "mask70", 0, 2)
+    bevel(ic, 64, 87, 78, 98, "beige", 3)                      # round plug
+    fill(ic, 67, 90, 75, 95, "steel", 3)
+    for k in range(68, 75, 2):
+        ic.put(k, 91, "gold", 4)
+        ic.put(k, 93, "gold", 2)
+    return finish(ic, [], [(51, 37), (52, 37), (54, 40)], sheen_min=150)
 
 
 def ne2000():
@@ -1261,6 +1261,18 @@ ICONS = {
     "bench/n-ne2000": ne2000, "bench/n-3c509": n3c509, "bench/n-3c595": n3c595,
     "bench/n-pro1000": pro1000, "bench/n-orinoco": orinoco, "bench/n-wmp54g": wmp54g,
 }
+
+# Expansion cards and memory boards in this file get the same sleek card
+# proportions as the graphics cards (owner, Dec 9).
+MIXED_CARDS = {
+    "single": ["n-80103a", "n-micromodem", "m-4mcd", "m-16mcs", "s-echo2", "s-mockingboard",
+               "n-3c501", "n-tokenring", "n-ne2000", "n-pro1000", "n-orinoco", "n-wmp54g",
+               "m-cpq4", "m-cpq8"],
+    "short": ["n-3c509", "n-3c595", "m-cpq1", "m-cpq2"],
+}
+for _kind, _ids in MIXED_CARDS.items():
+    for _id in _ids:
+        ICONS["bench/" + _id] = sleek(ICONS["bench/" + _id], _kind)
 
 
 def main(root, only=None):

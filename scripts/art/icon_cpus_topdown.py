@@ -67,6 +67,9 @@ def finish(ic, shines=(), specs=(), sheen_min=0):
     bounce pool on the ground off the lower-right edges (the key light is
     warm from the top left), warm-white glints, a 64-colour cap, and no
     pure white anywhere (#FDFBF7 at most)."""
+    if hasattr(ic, "map_pt"):                                 # a card drawn to sleek proportions
+        shines = [((*ic.map_pt(b[0], b[1]), *ic.map_pt(b[2], b[3])), *rest) for (b, *rest) in shines]
+        specs = [ic.map_pt(x, y) for (x, y) in specs]
     im = light(ic).convert("RGB")
     for box, test, width, gap in shines:
         shine(im, box, test, width, gap)
@@ -1425,20 +1428,20 @@ def ci7920():
     notches top and bottom, the rectangular spreader with its side notches,
     the capacitor rows left and right."""
     ic = Icon()
-    x0, y0, w, h = 19, 28, 88, 74
+    x0, y0, w, h = 19, 21, 88, 86                              # bigger than LGA775 and LGA1156 (owner, Dec 9)
     cast(ic, x0, y0, x0 + w, y0 + h, "mask70", 0, 3)
     bevel(ic, x0, y0, x0 + w, y0 + h, "subgrn", 3)
     for yn in (y0, y0 + h - 4):
         fill(ic, x0 + 26, yn, x0 + 32, yn + 4, "mask70", 0)
     for side in (x0 + 4, x0 + w - 12):
-        for j in range(8):
+        for j in range(10):
             bevel(ic, side, y0 + 10 + j * 7, side + 7, y0 + 13 + j * 7, "vlbrown", 3)
     bevel(ic, x0 + 16, y0 + 8, x0 + w - 16, y0 + h - 8, "alu", 3)   # spreader
     bevel(ic, x0 + 20, y0 + 12, x0 + w - 20, y0 + h - 12, "alu", 4)
     for yn in (y0 + 8, y0 + h - 10):
         fill(ic, x0 + w // 2 - 4, yn, x0 + w // 2 + 4, yn + 2, "subgrn", 2)
     tri(ic, x0 + 3, y0 + h - 4)
-    return finish(ic, [((39, 40, 87, 90), lambda p: sum(p) > 380, 2, 12)], [(20, 29), (21, 29), (40, 41)])
+    return finish(ic, [((39, 33, 87, 95), lambda p: sum(p) > 380, 2, 12)], [(20, 22), (21, 22), (40, 34)])
 
 
 def cph2():

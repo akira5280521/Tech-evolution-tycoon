@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Lock } from "lucide-react";
 import MuseumIcon from "./MuseumIcon";
+import { ICON_FALLBACK, onIconError } from "@/lib/iconFallback";
 import { Link, Navigate, useLocation, useNavigate } from "@tanstack/react-router";
 import { REFINED, money } from "@/lib/gameConfig";
 import { businessIncomePerSecond, incomePerSecond } from "@/lib/empire";
@@ -71,7 +72,7 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
       <div data-part={part.id} data-part-future className="border-2 border-[var(--game-border)] bg-[var(--game-bg)] p-2" aria-label={`Unknown part from ${part.year}`}>
         <div className="flex items-start gap-2">
           <div className="relative h-14 w-14 shrink-0 overflow-hidden border-2 border-[var(--game-border-strong)] bg-[var(--game-card)]">
-            {part.icon && <MuseumIcon src={part.icon} shade="museum-sil" className="pixel-art h-full w-full scale-[1.4] object-contain" />}
+            {part.icon && <MuseumIcon src={part.icon} soon={!!part.iconSoon} shade="museum-sil" className="pixel-art h-full w-full scale-[1.4] object-contain" />}
             <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center font-pixel text-base text-[var(--game-muted)]">?</span>
           </div>
           <div className="min-w-0 flex-1">
@@ -121,7 +122,7 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
         {part.icon && (
           // The art leaves a wide empty border; zoom in so the part fills the box.
           <div data-icon-soon={part.iconSoon ? "" : undefined} className={`h-14 w-14 shrink-0 overflow-hidden border-2 border-[var(--game-border-strong)] bg-[var(--game-bg)] ${dim || part.iconSoon ? "opacity-60" : ""}`}>
-            <img src={part.icon} alt="" className="pixel-art h-full w-full scale-[1.4] object-contain" />
+            <img src={part.iconSoon ? ICON_FALLBACK : part.icon} alt="" onError={onIconError} className="pixel-art h-full w-full scale-[1.4] object-contain" />
           </div>
         )}
         <div className={`min-w-0 flex-1 ${dim ? "opacity-60" : ""}`}>

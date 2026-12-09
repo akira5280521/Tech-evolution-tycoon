@@ -27,6 +27,9 @@ test("prestige asks once, and CANCEL keeps the run (item 37)", async ({ page }) 
 
 test("empty lists say what to do next (item 38)", async ({ page }) => {
   await open(page, "/progress#museum", "late");
+  // MOTHERBOARDS shows the Museum-only workstations by year, so use MEMORY,
+  // where nothing is found yet in this save.
+  await page.click("[data-room='memory']");
   await expect(page.locator("[data-empty-hint='museum-room']")).toBeVisible();
   await page.locator("[data-search='museum'], input[placeholder='Search museum']").first().fill("zzzz-no-such-thing");
   await expect(page.getByText("No match. Try a maker, a model or a year")).toBeVisible();

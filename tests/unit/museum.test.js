@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { PARTS } from "../../src/lib/facilities.js";
-import { PERIPHERALS, WINGS, exhibitStatus, makerOf, museumDecades, decadeCounts, roomCounts, roomExhibits, roomFilters, sortExhibits } from "../../src/lib/museum.js";
+import { MUSEUM_BOARDS, PERIPHERALS, WINGS, exhibitStatus, makerOf, museumDecades, decadeCounts, roomCounts, roomExhibits, roomFilters, sortExhibits } from "../../src/lib/museum.js";
 import { RESEARCH } from "../../src/lib/research.js";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
 
@@ -13,10 +13,22 @@ const everyEra = BUSINESSES.map((b) => ({ id: b.id, owned: 1 }));
 const rooms = WINGS.flatMap((w) => w.rooms);
 
 test("every part and peripheral is in exactly one room, with a picture", () => {
-  for (const p of [...PARTS.filter((x) => !x.soon), ...PERIPHERALS]) {
+  for (const p of [...PARTS.filter((x) => !x.soon), ...PERIPHERALS, ...MUSEUM_BOARDS]) {
     const homes = rooms.filter((r) => r.match(p));
     assert.equal(homes.length, 1, `${p.id} is in ${homes.map((r) => r.id).join(", ") || "no room"}`);
-    assert.ok(existsSync(new URL(`../../public${p.icon}`, import.meta.url)), `${p.id} picture`);
+    // Art still queued for the art lane shows the ICON SOON placeholder.
+    if (p.iconSoon) assert.equal(p.icon, `/icons/bench/${p.id}.png`, `${p.id} keeps its icon hook`);
+    else assert.ok(existsSync(new URL(`../../public${p.icon}`, import.meta.url)), `${p.id} picture`);
+  }
+});
+
+test("the Museum-only workstations hang with the motherboards and open by year", () => {
+  assert.deepEqual(MUSEUM_BOARDS.map((p) => p.id), ["b-ss1", "b-indigo2", "b-indy"]);
+  const boards = rooms.find((r) => r.id === "boards");
+  for (const p of MUSEUM_BOARDS) {
+    assert.ok(boards.match(p), p.id);
+    assert.ok(!PARTS.some((x) => x.id === p.id), `${p.id} is not a bench part`);
+    assert.equal(exhibitStatus({ biz: [], techDone: [], facilities: {} }, p), "locked");
   }
 });
 

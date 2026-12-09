@@ -121,7 +121,7 @@ export const RESEARCH = [
   item({ id: "mem-ddr2", tab: "memory", year: 2003, name: "DDR2-533", spec: "DDR2, PC2-4200, the launch speed", rd: 28, durationMs: 60_000, prereq: "mem-ddr" }),
   item({ id: "mem-ddr3", tab: "memory", year: 2007, name: "DDR3-1066", spec: "DDR3, PC3-8500, the launch speed", rd: 32, durationMs: 70_000, prereq: "mem-ddr2" }),
   item({ id: "mem-ddr4", tab: "memory", year: 2014, name: "DDR4-2133", spec: "DDR4, PC4-17000, 17 GB/s at launch", rd: 40, durationMs: 80_000, prereq: "mem-ddr3" }),
-  item({ id: "mem-ddr5", tab: "memory", year: 2020, name: "DDR5-4800", spec: "DDR5, PC5-38400, 38.4 GB/s", rd: 64, durationMs: 120_000, prereq: "mem-ddr4" }),
+  item({ id: "mem-ddr5", tab: "memory", year: 2021, name: "DDR5-4800", spec: "DDR5, PC5-38400, 38.4 GB/s", rd: 64, durationMs: 120_000, prereq: "mem-ddr4" }),
   item({ id: "mem-ddr5-64", tab: "memory", year: 2022, name: "64 GB DDR5 RDIMM", spec: "Registered DDR5 for the first DDR5 servers", rd: 64, durationMs: 120_000, prereq: "mem-ddr5" }),
   item({ id: "mem-ddr5-128", tab: "memory", year: 2024, name: "128 GB DDR5-6400", spec: "Registered DDR5 at 6400 MT/s", rd: 72, durationMs: 130_000, prereq: "mem-ddr5-64" }),
   item({ id: "mem-ddr6", tab: "memory", year: 2024, name: "DDR6", spec: "Next memory module", rd: 0, durationMs: 0, prereq: "mem-ddr5", soon: true }),
@@ -310,7 +310,9 @@ function dateKey(id, year) {
   return (Number(year) || 0) * 12 + ((RELEASE_MONTH[id] || 6) - 1);
 }
 // The first part of a kind builds on a project from the main table.
-const CHAIN_START = { "board-altair": "case-s100", "case-atdesk": "case-plastic", "mod-300": "net-imp", "net-3c501": "net-eth", "drv-st506": "store-3380", "mem-4116": "mem-dram", "vid-cga": "cpu-8088", "vid-mda": "cpu-8088", "mon-5151": "cpu-8088", "snd-covox": "cpu-286", "pwr-at230": "pwr-at" };
+const CHAIN_START = { "board-altair": "case-s100", "case-atdesk": "case-plastic", "mod-300": "net-imp", "net-3c501": "net-eth", "drv-st506": "store-3380", "mem-4116": "mem-dram", "vid-cga": "cpu-8088", "vid-mda": "cpu-8088", "mon-5151": "cpu-8088", "snd-covox": "cpu-286", "pwr-at230": "pwr-at",
+  // The first stick of a memory type builds on that type's standard.
+  "mem-simm72-4": "mem-simm", "mem-ddr2-533": "mem-ddr2", "mem-ddr3-1066": "mem-ddr3" };
 
 // Kinds whose research chains by maker line (see below).
 const MAKER_LINES = ["board", "stick", "video", "accel", "sound", "addin"];

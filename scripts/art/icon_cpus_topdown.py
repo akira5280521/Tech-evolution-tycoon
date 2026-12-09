@@ -871,6 +871,175 @@ def cam5x86():
     fan_round(ic, 64, 64, 22)
     return finish(ic, [], [(29, 29), (30, 29), (37, 37)], sheen_min=150)
 
+# ------------------------------------------------- batch 4 (1996-1998)
+def zif_socket(ic, x0, y0, w, h, m="ivory"):
+    """A zero-force socket (Socket 7 / Super Socket 7) under the chip, with
+    its lever down the right side."""
+    cast(ic, x0, y0, x0 + w + 4, y0 + h, "mask70", 0, 3)
+    bevel(ic, x0, y0, x0 + w, y0 + h, m, 3)
+    for y in range(y0 + 2, y0 + h - 2):
+        ic.put(x0 + w + 2, y, "steel", 5)
+        ic.put(x0 + w + 3, y, "steel", 2)
+    bevel(ic, x0 + w + 1, y0, x0 + w + 5, y0 + 5, "steel", 3)
+
+
+def ck5():
+    """AMD K5 PR100 (1996), the 296-pin ceramic with its dark metal lid,
+    top-down. Sources: the sourced notes in icon_batch3b_cpus.py (296-pin
+    ceramic with metal lid). Landmarks: the cream package with a large
+    dark charcoal lid (dark where the P54C's slug is bright), the cut pin-1
+    corner. FLAG: lid colour."""
+    ic = Icon()
+    pga_top(ic, 24, 24, 80, 80, "cer")
+    cast(ic, 36, 36, 92, 92, "cer", 0)
+    bevel(ic, 36, 36, 92, 92, "bake", 3)
+    bevel(ic, 40, 40, 88, 88, "bake", 4)
+    return finish(ic, [], [(37, 37), (38, 37), (30, 25), (41, 41)], sheen_min=40)
+
+
+def c6x86():
+    """Cyrix 6x86 PR166+ (1996), copper spreader, in a cream socket,
+    top-down. Sources: the sourced notes in icon_batch3b_cpus.py (296-pin
+    ceramic with copper spreader, cream socket). Landmarks: the cream
+    Socket 7 and its lever, the dark ceramic, the copper spreader (the
+    Cx5x86 has no socket)."""
+    ic = Icon()
+    zif_socket(ic, 20, 20, 82, 86)
+    pga_top(ic, 26, 28, 70, 72, "bake")
+    cast(ic, 34, 36, 88, 92, "bake", 0)
+    bevel(ic, 34, 36, 88, 92, "cu", 3)
+    return finish(ic, [((34, 36, 88, 92), lambda p: p[0] > 150, 2, 9)], [(35, 37), (36, 37), (21, 21)])
+
+
+def c586mmx():
+    """Pentium MMX P55C 166 (1997) in a black Socket 7 on the board, its
+    heatsink half on, top-down. Sources: the sourced notes in
+    icon_batch3b_cpus.py (ceramic 296-pin with nickel slug, black Socket 7
+    on a green board, a finned heatsink half on). Landmarks: the green
+    board, the black socket and lever, the nickel slug, and a finned
+    aluminium heatsink slid over the right half."""
+    ic = Icon()
+    cast(ic, 19, 19, 106, 106, "mask70", 0, 3)
+    bevel(ic, 19, 19, 106, 106, "mask70", 3)
+    zif_socket(ic, 22, 26, 72, 76, "panel")
+    pga_top(ic, 28, 32, 60, 64, "cer")
+    bevel(ic, 38, 42, 78, 86, "alu", 4)                        # nickel slug
+    cast(ic, 64, 24, 103, 102, "mask70", 0, 3)
+    bevel(ic, 64, 24, 103, 102, "alu", 3)                      # heatsink, half on
+    for x in range(66, 102, 3):
+        for y in range(25, 101):
+            ic.put(x, y, "alu", 5)
+            ic.put(x + 1, y, "alu", 1)
+    return finish(ic, [((38, 42, 64, 86), lambda p: sum(p) > 380, 2, 9)], [(39, 43), (40, 43), (20, 20)])
+
+
+def ck6():
+    """AMD K6-200 (1997), the 321-pin ceramic with its large nickel spreader,
+    top-down. Sources: the sourced notes in icon_batch3b_cpus.py (321-pin
+    ceramic with large nickel heat spreader). Landmarks: the grey ceramic
+    rim, the nickel spreader nearly edge to edge, its gold pin-1 triangle.
+    Bare (the K6-2 sits in a socket)."""
+    ic = Icon()
+    pga_top(ic, 24, 24, 80, 80, "case_g")
+    cast(ic, 29, 29, 99, 99, "case_g", 0)
+    bevel(ic, 29, 29, 99, 99, "alu", 4)
+    for d in range(6):
+        for k in range(6 - d):
+            ic.put(31 + d, 97 - k, "gold", 3)
+    return finish(ic, [((29, 29, 99, 99), lambda p: sum(p) > 380, 2, 10)], [(30, 30), (31, 30), (30, 31)])
+
+
+def c6x86mx():
+    """Cyrix 6x86MX PR233 (1997) with its aluminium fan heatsink beside it,
+    top-down. Sources: the sourced notes in icon_batch3b_cpus.py (6x86MX,
+    same family, its aluminium fan heatsink beside it). Landmarks: the chip
+    with its copper spreader at the top left, the fan heatsink lifted off
+    and set down beside it at the lower right."""
+    ic = Icon()
+    pga_top(ic, 20, 20, 52, 52, "bake")
+    cast(ic, 26, 26, 66, 66, "bake", 0)
+    bevel(ic, 26, 26, 66, 66, "cu", 3)
+    cast(ic, 58, 58, 106, 106, "mask70", 0, 3)
+    bevel(ic, 58, 58, 106, 106, "alu", 3)                      # fan heatsink
+    for x in range(60, 105, 3):
+        for y in range(59, 105):
+            ic.put(x, y, "alu", 5)
+    fan_round(ic, 82, 82, 17, "black")
+    return finish(ic, [((26, 26, 66, 66), lambda p: p[0] > 150, 2, 9)], [(27, 27), (28, 27), (59, 59)])
+
+
+def cc6():
+    """IDT WinChip C6-200 (1997), plain ceramic with a small lid, top-down.
+    Sources: the sourced notes in icon_batch3b_cpus.py (plain ceramic, small
+    lid). Landmarks: a bright white plain ceramic square with a small steel
+    lid, the cut pin-1 corner; whiter and plainer than the rest of the
+    Socket 7 chips. FLAG: top finish."""
+    ic = Icon()
+    pga_top(ic, 26, 26, 76, 76, "offwhite")
+    cast(ic, 54, 54, 74, 74, "offwhite", 0)
+    bevel(ic, 54, 54, 74, 74, "steel", 4)
+    return finish(ic, [((26, 26, 102, 102), lambda p: sum(p) > 520, 2, 14)], [(27, 32), (28, 32), (55, 55)])
+
+
+def cppc750():
+    """PowerPC 750 (1997), the small ceramic ball grid array with its bare
+    die, top-down. Sources: the sourced notes in icon_batch3b_cpus.py (small
+    ceramic ball grid array, bare die). Landmarks: the smallest package of
+    the set, white ceramic, the dark blue bare die in the middle, a ring of
+    small capacitors, the pin-1 dot."""
+    ic = Icon()
+    x0, y0, s = 40, 40, 48
+    cast(ic, x0, y0, x0 + s, y0 + s, "mask70", 0, 3)
+    bevel(ic, x0, y0, x0 + s, y0 + s, "offwhite", 3)
+    bevel(ic, x0 + 14, y0 + 14, x0 + s - 14, y0 + s - 14, "pblue", 2)   # bare die
+    bevel(ic, x0 + 16, y0 + 16, x0 + s - 16, y0 + s - 16, "pblue", 3)
+    for i in range(6):                                         # capacitors
+        bevel(ic, x0 + 6 + i * 6, y0 + 5, x0 + 9 + i * 6, y0 + 8, "cu", 3)
+        bevel(ic, x0 + 6 + i * 6, y0 + s - 8, x0 + 9 + i * 6, y0 + s - 5, "cu", 3)
+    bevel(ic, x0 + 3, y0 + 3, x0 + 5, y0 + 5, "gold", 3)
+    return finish(ic, [], [(41, 41), (42, 41), (55, 55)])
+
+
+def c300a():
+    """Celeron 300A (1998), the SEPP card with no shell, lying flat, top-down.
+    Sources: the sourced notes in icon_batch3b_cpus.py (Celeron 300A SEPP,
+    bare green card, CPU under a small spreader; the 300A also came in the
+    PPGA socket package). Landmarks: the bare green card (no black shell,
+    unlike the P-II), the gold edge fingers and key, the small silver
+    spreader over the CPU, a row of small parts. FLAG: package."""
+    ic = Icon()
+    x0, y0, x1, y1 = 20, 36, 106, 86
+    cast(ic, x0, y0, x1, y1 + 4, "mask70", 0, 3)
+    bevel(ic, x0, y0, x1, y1, "mask70", 4)
+    for x in range(x0 + 6, x1 - 6):                            # gold edge fingers
+        if x in range(x0 + 50, x0 + 54):
+            continue
+        ic.put(x, y1, "gold", 3 if x % 2 else 1)
+        ic.put(x, y1 + 1, "gold", 4 if x % 2 else 2)
+        ic.put(x, y1 + 2, "gold", 2 if x % 2 else 0)
+    cast(ic, 50, 44, 78, 72, "mask70", 0)
+    bevel(ic, 50, 44, 78, 72, "alu", 4)                        # the spreader
+    for i in range(8):                                         # small parts
+        bevel(ic, 26 + i * 3, 50, 28 + i * 3, 53, "cu", 3)
+        bevel(ic, 84 + (i % 4) * 4, 50 + (i // 4) * 6, 86 + (i % 4) * 4, 53 + (i // 4) * 6, "chipb", 3)
+    for cx in (x0 + 4, x1 - 9):
+        bevel(ic, cx, y0 + 4, cx + 5, y0 + 9, "mask70", 0)    # retention holes
+    return finish(ic, [((50, 44, 78, 72), lambda p: sum(p) > 380, 2, 9)], [(21, 37), (22, 37), (51, 45)])
+
+
+def ck62():
+    """AMD K6-2 300 (1998), the K6's package in a cream Super Socket 7,
+    top-down. Sources: the sourced notes in icon_batch3b_cpus.py (the same
+    package in a cream Super Socket 7). Landmarks: the cream socket and
+    lever, the grey ceramic, the large nickel spreader; the bare K6's
+    package, socketed."""
+    ic = Icon()
+    zif_socket(ic, 20, 20, 82, 86)
+    pga_top(ic, 26, 28, 70, 72, "case_g")
+    cast(ic, 31, 33, 91, 95, "case_g", 0)
+    bevel(ic, 31, 33, 91, 95, "alu", 4)
+    return finish(ic, [((31, 33, 91, 95), lambda p: sum(p) > 380, 2, 10)], [(32, 34), (33, 34), (21, 21)])
+
 
 ICONS = {
     "bench/c-8080": c8080, "bench/c-6502": c6502, "bench/c-z80": cz80,
@@ -888,6 +1057,10 @@ ICONS = {
     "bench/c-486dx2": c486dx2, "bench/c-am486": cam486, "bench/c-586": c586,
     "bench/c-ppc601": cppc601, "bench/c-nx586": cnx586, "bench/c-p54c": cp54c,
     "bench/c-cx5x86": ccx5x86, "bench/c-586pro": c586pro, "bench/c-am5x86": cam5x86,
+    # batch 4 (1996-1998), oldest first
+    "bench/c-k5": ck5, "bench/c-6x86": c6x86, "bench/c-586mmx": c586mmx,
+    "bench/c-k6": ck6, "bench/c-6x86mx": c6x86mx, "bench/c-c6": cc6,
+    "bench/c-ppc750": cppc750, "bench/c-300a": c300a, "bench/c-k62": ck62,
 }
 
 

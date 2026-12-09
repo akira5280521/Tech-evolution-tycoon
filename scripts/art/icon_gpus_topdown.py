@@ -26,7 +26,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from icon_batch0 import Icon  # noqa: E402
-from icon_batch3b_boards import bevel, cast, chip, crystal, fill  # noqa: E402
+from icon_batch3b_boards import bevel, cast, chip, crystal, fan_round, fill  # noqa: E402
 from icon_cpus_topdown import finish  # noqa: E402
 from shrink_icons import save_small  # noqa: E402
 
@@ -373,6 +373,131 @@ def r4000():
             ic.put(x + 3, y, "tinned", 3)
     return finish(ic, [], [(25, 33), (26, 33), (21, 29)], sheen_min=150)
 
+# ------------------------------------------------- batch 3 (1992-1997)
+def heatsink_small(ic, x0, y0, s, fan=False):
+    """A small chip heatsink, with an optional little fan on top."""
+    cast(ic, x0, y0, x0 + s, y0 + s, "mask70", 0, 2)
+    bevel(ic, x0, y0, x0 + s, y0 + s, "alu", 3)
+    for x in range(x0 + 1, x0 + s - 1, 2):
+        for y in range(y0 + 1, y0 + s - 1):
+            ic.put(x, y, "alu", 5 if y < y0 + 3 else 4)
+            ic.put(x + 1, y, "alu", 1)
+    if fan:
+        fan_round(ic, x0 + s // 2, y0 + s // 2, s // 2 - 2, "black")
+
+
+def s3_928():
+    """S-Squared 928 (1992), a VL-Bus card. Sources: S3 86C928 VLB cards (a
+    long card with the extra VESA Local Bus fingers behind the ISA ones;
+    the 928 in a big QFP; VRAM chips; a DE-15). Landmarks: the longest
+    card of the batch, its two finger rows (ISA plus the separate VLB
+    extension), the big 928 chip, the VRAM rows. FLAG: board tint."""
+    ic = Icon()
+    card(ic, 24, 34, 106, 86, "mask70", 3)
+    bracket(ic, 20, 36, 86)
+    de15(ic, 23, 42)
+    fingers16(ic, 36, 74, 60, 86)                              # ISA 16-bit
+    fingers(ic, 80, 104, 86)                                   # VLB extension
+    bevel(ic, 76, 86, 80, 90, "mask70", 1)                     # the gap
+    big_qfp(ic, 36, 42, 24, "chipb")                           # 86C928
+    for r in range(2):                                         # VRAM
+        for i in range(4):
+            chip(ic, 66 + i * 9, 42 + r * 16, 6, 12)
+    can(ic, 38, 72, 12, 6)
+    return finish(ic, [], [(25, 35), (26, 35), (21, 31)], sheen_min=150)
+
+
+def virge():
+    """S-Squared ViRGE (1995), a short PCI card. Sources: S3 ViRGE cards (the
+    first mass-market 3D chip; a small PCI board; four EDO DRAM chips; the
+    ViRGE in a square QFP). Landmarks: the small card, the PCI fingers with
+    their key near the bracket end, one square chip and four RAM chips
+    beside it, the DE-15."""
+    ic = Icon()
+    card(ic, 24, 40, 84, 90, "pcbg", 3)
+    bracket(ic, 20, 42, 90)
+    de15(ic, 23, 48)
+    fingers(ic, 34, 80, 90, key=(40, 43))
+    big_qfp(ic, 40, 50, 22, "chipb")                           # ViRGE
+    for i in range(4):
+        chip(ic, 68, 46 + i * 10, 12, 7, under="pcbg")         # EDO DRAM
+    return finish(ic, [], [(25, 41), (26, 41), (21, 37)], sheen_min=150)
+
+
+def millennium():
+    """Matrocks Millennium (1995), PCI. Sources: Matrox Millennium photos
+    (the MGA-2064W, WRAM chips, a memory upgrade connector for more WRAM,
+    a big RAMDAC). Landmarks: the long dark-green card, the big MGA chip,
+    the row of WRAM, the long upgrade connector waiting for a module, the
+    RAMDAC. FLAG: board tint."""
+    ic = Icon()
+    card(ic, 24, 34, 106, 92, "mask70", 2)
+    bracket(ic, 20, 36, 92)
+    de15(ic, 23, 42)
+    fingers(ic, 40, 96, 92, key=(46, 49))
+    big_qfp(ic, 38, 42, 26, "chipb")                           # MGA-2064W
+    for i in range(4):                                         # WRAM
+        chip(ic, 70 + i * 9, 42, 6, 14)
+    bevel(ic, 68, 64, 104, 70, "panel", 3)                     # upgrade connector
+    for x in range(70, 103, 2):
+        ic.put(x, 67, "gold", 3)
+    big_qfp(ic, 40, 74, 12, "chipb")                           # RAMDAC
+    return finish(ic, [], [(25, 35), (26, 35), (21, 31)], sheen_min=150)
+
+
+def verite():
+    """Rendezvous V1000 (1996), PCI. Sources: Rendition Verite V1000 cards
+    (a programmable 3D chip, often under a small heatsink; four memory
+    chips). Landmarks: the purple-tinted card, the chip under its finned
+    heatsink, the four RAM chips in a square, the PCI fingers.
+    FLAG: board tint (chosen to tell it apart); heatsink."""
+    ic = Icon()
+    card(ic, 24, 38, 92, 90, "magenta", 0)
+    bracket(ic, 20, 40, 90)
+    de15(ic, 23, 46)
+    fingers(ic, 36, 88, 90, key=(42, 45))
+    heatsink_small(ic, 40, 46, 24)                             # V1000 under its sink
+    for i in range(4):
+        chip(ic, 70 + (i % 2) * 10, 46 + (i // 2) * 16, 7, 12)
+    return finish(ic, [], [(25, 39), (26, 39), (21, 35)], sheen_min=150)
+
+
+def riva128():
+    """Raster 128 (1997), AGP. Sources: NVIDIA RIVA 128 cards (an AGP card,
+    the RIVA chip under a heatsink with a small fan on many boards, SGRAM
+    chips). Landmarks: the AGP fingers with their offset key, the fan-topped
+    heatsink, the SGRAM in two pairs, the blue card. FLAG: board tint; the
+    fan."""
+    ic = Icon()
+    card(ic, 24, 36, 96, 90, "pcbb", 2)
+    bracket(ic, 20, 38, 90)
+    de15(ic, 23, 44)
+    fingers(ic, 44, 92, 90, key=(68, 71))
+    heatsink_small(ic, 38, 44, 26, fan=True)                   # RIVA 128
+    for i in range(4):
+        chip(ic, 72 + (i % 2) * 10, 44 + (i // 2) * 18, 7, 14, under="pcbb")
+    return finish(ic, [], [(25, 37), (26, 37), (21, 33)], sheen_min=150)
+
+
+def ragepro():
+    """Artix Rage Pro (1997), AGP. Sources: ATI Rage Pro cards (the Rage Pro
+    chip bare, without a heatsink; SGRAM; many with a round S-video TV-out
+    jack on the bracket). Landmarks: the bare square chip, the round black
+    S-video jack under the DE-15, the SGRAM row, the AGP fingers, the red
+    card. FLAG: board tint; TV-out."""
+    ic = Icon()
+    card(ic, 24, 36, 96, 90, "pred", 2)
+    bracket(ic, 20, 38, 90)
+    de15(ic, 23, 42)
+    bevel(ic, 22, 62, 31, 71, "chipb", 3)                      # S-video jack
+    ic.put(26, 66, "steel", 4)
+    fingers(ic, 44, 92, 90, key=(68, 71))
+    big_qfp(ic, 38, 44, 24, "chipb")                           # Rage Pro, bare
+    for i in range(4):
+        chip(ic, 68 + i * 7, 44, 5, 14, under="pred")
+    can(ic, 70, 70, 12, 6)
+    return finish(ic, [], [(25, 37), (26, 37), (21, 33)], sheen_min=150)
+
 
 ICONS = {
     "bench/v-vdm1": vdm1, "bench/v-dazzler": dazzler, "bench/v-videoterm": videoterm,
@@ -380,6 +505,9 @@ ICONS = {
     # batch 2 (1982-1990), oldest first
     "bench/v-colorplus": colorplus, "bench/v-ega": ega, "bench/v-vga": vga,
     "bench/v-et4000": et4000, "bench/v-r4000": r4000,
+    # batch 3 (1992-1997), oldest first
+    "bench/v-928": s3_928, "bench/v-virge": virge, "bench/v-millennium": millennium,
+    "bench/v-verite": verite, "bench/v-riva128": riva128, "bench/v-ragepro": ragepro,
 }
 
 

@@ -16,8 +16,11 @@ b-800xl, b-lisa, b-portable, b-tandy1000, b-pcjr, b-cpc464 (gate array
 shield box per the owner's tweak).
 Mini-batch 5 (1985-1987, approved Dec 8): b-c128, b-turbopc, b-iigs,
 b-macplus, b-1040st, b-pc1512, b-neat, b-a500, b-mac2.
-Mini-batch 6 (1987-1992, the last of Part A): b-ps2m50, b-a310, b-4dx2,
-b-420tx, b-vlb, b-a1200.
+Mini-batch 6 (1987-1992, the last of Part A, approved Dec 8): b-ps2m50,
+b-a310, b-4dx2, b-420tx, b-vlb, b-a1200.
+Part B mini-batch 1: the three Part A boards #224 added (b-a2000,
+b-nextcube, b-a4000), then b-430lx, b-nxvl, b-430nx, b-pm6100, b-430fx,
+b-440fx.
 
 Camera (owner, Dec 8, docs/game-rules.md "Camera and framing"): straight
 top-down for boards, straight front elevation for front-panel systems; no
@@ -1790,6 +1793,284 @@ def a1200():
     return light(ic)
 
 
+# ------------------------------------------- Part B mini-batch 1 (1987-1996)
+# The three Part A boards added by #224 (b-a2000, b-nextcube, b-a4000)
+# lead the batch, then the first six Part B boards.
+def heatsink_fins(ic, x0, y0, x1, y1):
+    """A finned aluminium heatsink seen from above: fin rows, a lit top
+    edge on each fin, a deep shadow between them."""
+    cast(ic, x0, y0, x1, y1, "mask70", 0, 3)
+    bevel(ic, x0, y0, x1, y1, "alu", 2)
+    for x in range(x0 + 1, x1 - 1, 3):
+        for y in range(y0 + 1, y1 - 1):
+            ic.put(x, y, "alu", 5 if y < y0 + 3 else 4)
+            ic.put(x + 1, y, "alu", 1)
+
+
+def riser(ic, x0, y0, y1, slots):
+    """A riser card standing up out of the board, seen from above, with its
+    long shadow and the slot connectors along its side."""
+    for y in range(y0, y1):
+        for d in range(1, 6):
+            if d < 3 or (y + d) % 2 == 0:
+                ic.put(x0 + 4 + d, y + 1, "mask70", 0)
+    bevel(ic, x0, y0, x0 + 5, y1, "mask70", 4)
+    for ys in slots:
+        bevel(ic, x0 + 5, ys, x0 + 9, ys + 14, "panel", 2)
+        for y in range(ys + 1, ys + 13, 2):
+            ic.put(x0 + 7, y, "gold", 3)
+
+
+def a2000():
+    """Amiga 2000 (1987), top-down. Sources: amiga.resource.cx (one CPU slot,
+    five Zorro II slots, a video slot, two AT and two XT ISA slots, all on
+    the motherboard; two AT ISA slots in line with Zorro II slots, the XT
+    and video slots not); Big Book of Amiga Hardware (100-pin Zorro II, an
+    86-pin CPU slot); Wikipedia (battery-backed clock on the board).
+    Landmarks: the five long Zorro II slots, the two ISA slots in line with
+    two of them, the two XT ISA slots and the video slot apart, the CPU
+    slot, the Fat Agnus, 68000 and Kickstart. FLAG: board colour; exact
+    slot order."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    for s in range(5):                                       # Zorro II
+        x = 22 + s * 8
+        slot_v(ic, x, 24, x + 4, 66)
+        if s in (2, 3):
+            slot_v(ic, x, 68, x + 4, 88)                     # ISA in line
+    for s in range(2):                                       # XT ISA, not in line
+        x = 64 + s * 8
+        slot_v(ic, x, 70, x + 4, 100)
+    slot_v(ic, 64, 24, 68, 56)                               # video slot
+    bevel(ic, 76, 24, 106, 28, "panel", 2)                   # CPU slot, along the back
+    for x in range(77, 105, 2):
+        ic.put(x, 26, "gold", 3)
+    plcc(ic, 76, 34, 14)                                     # Fat Agnus
+    chip(ic, 76, 54, 28, 6)                                  # 68000
+    chip(ic, 94, 34, 12, 6)                                  # Kickstart
+    chip(ic, 94, 44, 12, 5)                                  # Paula / Denise
+    return light(ic)
+
+
+def nextcube():
+    """NeXTcube (1990) 68040 system board, top-down. Sources: Wikipedia
+    (25 MHz 68040 with its FPU, a 56001 DSP, sixteen 30-pin SIMM slots; the
+    board fills one of four NeXTbus slots); BYTE via simson.net (a densely
+    packed, mostly surface-mount single board in one slot); comp.sys.next
+    (an NBIC chip by the NeXTbus connector); vintagecomputer.ca (board
+    top, ports, CPU). Landmarks: the 68040 PGA with its heatsink, the DSP,
+    sixteen SIMM slots, the NeXTbus connector along one edge, the NBIC,
+    the port row. FLAG: board colour; positions."""
+    ic = Icon()
+    board(ic, 22, 24, 110, 108)
+    bevel(ic, 18, 30, 23, 100, "panel", 2)                   # NeXTbus connector, left edge
+    for y in range(31, 99, 2):
+        ic.put(20, y, "gold", 3)
+        ic.put(21, y, "gold", 2)
+    plcc(ic, 28, 34, 10)                                     # NBIC by the connector
+    for x, w in ((46, 16), (66, 10), (80, 10), (94, 10)):    # SCSI, serial, DSP port
+        dshell(ic, x, 19, w)
+    heatsink_fins(ic, 44, 28, 66, 50)                        # 68040 under its heatsink
+    plcc(ic, 74, 30, 12)                                     # DSP56001
+    for r in range(2):                                       # sixteen 30-pin SIMMs
+        for i in range(8):
+            x = 30 + i * 10
+            bevel(ic, x, 58 + r * 24, x + 4, 80 + r * 24, "white", 2)
+            bevel(ic, x + 1, 59 + r * 24, x + 3, 79 + r * 24, "mask70", 4)
+            for y in range(60 + r * 24, 78 + r * 24, 3):
+                ic.put(x + 2, y, "chipb", 3)
+    return light(ic)
+
+
+def a4000():
+    """Amiga 4000 (1992), top-down. Sources: amiga.resource.cx (the CPU on a
+    card in the processor slot on most A4000s; Alice, Lisa, Paula, Ramsey,
+    Super Buster; four Zorro III slots, a video slot); Wikipedia (2 MB chip
+    and up to 16 MB fast RAM in 72-pin SIMMs; a 200-pin CPU slot; a 40-pin
+    IDE); retroisle (four or five 72-pin SIMM slots); Big Book of Amiga
+    Hardware (the slots sit on a daughterboard). Landmarks: the CPU card
+    standing in its slot, the Zorro daughterboard standing with its
+    connectors, the square Alice and Lisa, Paula and Ramsey, the five
+    SIMMs, the IDE header. FLAG: board colour; positions."""
+    ic = Icon()
+    board(ic, 18, 22, 110, 106)
+    riser(ic, 22, 26, 100, (30, 48, 66, 84))                 # the Zorro III daughterboard
+    card_top(ic, 40, 26, 66)                                 # the CPU card in its 200-pin slot
+    plcc(ic, 54, 28, 14)                                     # Alice
+    plcc(ic, 74, 28, 12)                                     # Lisa
+    plcc(ic, 92, 28, 10)                                     # Ramsey
+    chip(ic, 54, 48, 22, 6)                                  # Paula
+    chip(ic, 80, 48, 22, 6)                                  # Kickstart ROMs
+    for i in range(5):                                       # five 72-pin SIMMs
+        simm(ic, 54, 62 + i * 7, 106, 67 + i * 7, 12)
+    bevel(ic, 40, 74, 48, 100, "panel", 2)                   # IDE header
+    for y in range(75, 99, 2):
+        ic.put(42, y, "gold", 3)
+        ic.put(45, y, "gold", 3)
+    return light(ic)
+
+
+def b430lx():
+    """An Intel 430LX "Mercury" board (1993), modelled on Intel's own Batman
+    board, top-down. Sources: vogons (Batman's Revenge: Socket 4, 430LX,
+    256 KB L2, three PCI and five ISA slots, four RAM slots); Tom's
+    Hardware (Socket 4, 5 V, Pentium 60 and 66 only, "OverDrive Ready");
+    dosdays (the first Pentium chipset, PCI and FPM memory); th99 (board
+    330 x 218 mm). Landmarks: the Socket 4 with its Pentium, three white
+    PCI slots and five ISA slots, four 72-pin SIMMs, the L2 cache chips,
+    the chipset. FLAG: board colour; chip packages."""
+    ic = Icon()
+    board(ic, 18, 22, 110, 106)
+    for s in range(5):
+        x = 22 + s * 7
+        slot_v(ic, x, 26, x + 4, 70)
+    for s in range(3):
+        x = 58 + s * 7
+        slot_v(ic, x, 30, x + 4, 60, "white")
+    zif(ic, 82, 26, 20)                                      # Socket 4, Pentium 60
+    for i in range(4):
+        simm(ic, 80, 52 + i * 6, 106, 57 + i * 6, 6)
+    ram_bank(ic, 22, 78, 8, 7, 5, 9)                         # L2 cache
+    plcc(ic, 24, 90, 12)                                     # chipset
+    plcc(ic, 42, 90, 12)
+    return light(ic)
+
+
+def nxvl():
+    """A NexGen Nx586 VL-Bus board on the NxVL chip (1994), top-down.
+    Sources: NexGen VESA/ISA board manual (Nx586 P80-P100, the NxVL chipset,
+    256 KB write-back cache); retronn.de (Baby-AT, two VLB and seven ISA
+    slots, two shared; the NxVL as a ceramic chip; six PS/2 RAM slots to 192
+    MB); Microprocessor Report (the 82C206 beside the NxVL). Landmarks: the
+    Nx586 in its socket, the ceramic NxVL, two brown VLB extensions among
+    seven ISA slots, six SIMMs, the cache. FLAG: board colour; positions."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    for s in range(7):
+        x = 22 + s * 6
+        slot_v(ic, x, 24, x + 4, 62)
+        if s < 2:
+            slot_v(ic, x, 64, x + 4, 84, "vlbrown")
+    zif(ic, 68, 24, 18)                                      # Nx586
+    pga(ic, 92, 26, 14)                                      # NxVL, ceramic
+    for i in range(6):                                       # six 72-pin SIMMs
+        simm(ic, 66, 48 + i * 6, 106, 53 + i * 6, 8)
+    ram_bank(ic, 22, 90, 8, 6, 6, 8)                         # 256 KB cache
+    return light(ic)
+
+
+def b430nx():
+    """An Intel 430NX "Neptune" board (1994), modelled on Intel's Plato,
+    top-down. Sources: vogons (Premiere/PCI II "Plato": Socket 5, 430NX,
+    Baby AT, very like Batman); Tom's Hardware (Plato moved to Socket 5,
+    five ISA and three PCI slots, the first Intel board to sell a million);
+    dosdays (the chipset for the 90-133 MHz 3.3 V Pentiums); AOpen DP5
+    manual (82434NX and two 82433NX). Landmarks: the Socket 5 ZIF with its
+    Pentium, three PCI and five ISA slots, the 82434NX and two 82433NX,
+    the SIMMs, the L2 cache. FLAG: board colour; layout."""
+    ic = Icon()
+    board(ic, 18, 22, 110, 106)
+    for s in range(5):
+        x = 22 + s * 7
+        slot_v(ic, x, 26, x + 4, 70)
+    for s in range(3):
+        x = 58 + s * 7
+        slot_v(ic, x, 26, x + 4, 56, "white")
+    zif(ic, 82, 26, 20)                                      # Socket 5
+    for i in range(4):
+        simm(ic, 80, 52 + i * 6, 106, 57 + i * 6, 6)
+    plcc(ic, 22, 80, 14)                                     # 82434NX
+    plcc(ic, 42, 82, 10)                                     # 82433NX x2
+    plcc(ic, 56, 82, 10)
+    ram_bank(ic, 22, 98, 6, 7, 5, 9)                         # L2 cache
+    return light(ic)
+
+
+def pm6100():
+    """Power Macintosh 6100 (1994) logic board, top-down. Sources: Wikipedia
+    (PowerPC 601 at 60-66 MHz, the AV card and DOS card both sit in the
+    PDS); Apple specs (two 72-pin SIMM slots, 8 MB on the board, 256K L2
+    on the /66); everymac (one 601 PDS, a NuBus slot by adapter; AAUI-15
+    Ethernet); Performa 6100 service manual (rear panel: SCSI, Ethernet,
+    HDI-45 video, sound, ADB, modem, printer). Landmarks: the 601 under its
+    heatsink, the two SIMMs, the long PDS slot, the ROM, the rear port
+    row. FLAG: board colour; positions."""
+    ic = Icon()
+    board(ic, 18, 26, 110, 102)
+    for x, w in ((22, 18), (44, 12), (60, 14), (78, 8), (90, 8)):   # SCSI, AAUI, HDI-45, serial
+        dshell(ic, x, 20, w)
+    heatsink_fins(ic, 24, 34, 48, 56)                        # PowerPC 601
+    bevel(ic, 56, 34, 106, 39, "panel", 2)                   # the PDS
+    for x in range(57, 105, 2):
+        ic.put(x, 36, "gold", 3)
+    cast(ic, 56, 34, 106, 39, "mask70", 0)
+    for i in range(2):                                       # two 72-pin SIMMs
+        simm(ic, 56, 48 + i * 8, 106, 54 + i * 8, 10)
+    chip(ic, 24, 66, 24, 7)                                  # ROM
+    plcc(ic, 56, 70, 12)                                     # custom chips
+    plcc(ic, 74, 70, 12)
+    ram_bank(ic, 24, 84, 8, 8, 5, 10)                        # 8 MB on board
+    return light(ic)
+
+
+def b430fx():
+    """An Intel 430FX "Triton" board (1995), top-down. Sources: dosdays (the
+    first Intel chipset for EDO and pipeline burst cache, 128 MB, 64 MB
+    cacheable); hwupgrade.it (one 208-pin QFP and two 100-pin QFPs);
+    redhill.net.au (the brown COAST cache module slot); vogons/theretroweb
+    (a 430FX Socket 7 board with four PCI and three ISA slots); DFI manual
+    (four 72-pin SIMM sockets). Landmarks: the Socket 7 ZIF, four PCI and
+    three ISA slots, the brown COAST slot with its module, four SIMMs, the
+    three chipset QFPs. FLAG: board colour; typical layout."""
+    ic = Icon()
+    board(ic, 18, 22, 110, 106)
+    for s in range(3):
+        x = 22 + s * 7
+        slot_v(ic, x, 26, x + 4, 72)
+    for s in range(4):
+        x = 44 + s * 7
+        slot_v(ic, x, 26, x + 4, 58, "white")
+    zif(ic, 82, 26, 20)                                      # Socket 7
+    for i in range(4):
+        simm(ic, 80, 52 + i * 6, 106, 57 + i * 6, 6)
+    bevel(ic, 46, 66, 74, 70, "vlbrown", 2)                  # COAST slot, module in it
+    bevel(ic, 47, 64, 73, 67, "mask70", 4)
+    plcc(ic, 22, 82, 16)                                     # 208-pin QFP
+    plcc(ic, 44, 84, 11)                                     # two 100-pin QFPs
+    plcc(ic, 60, 84, 11)
+    return light(ic)
+
+
+def b440fx():
+    """An Intel 440FX "Natoma" Pentium Pro board (1996), top-down. Sources:
+    Wikipedia (82441FX and 82442FX, PIIX3; Socket 8); Microprocessor Report
+    (the 82441FX PMC and 82442FX DBX, PCI and ISA slots); vogonswiki (Socket
+    8 for the Pentium Pro; 440FX has no AGP or SDRAM); Pentium Pro
+    (a large rectangular Socket 8). Landmarks: the big rectangular Socket 8
+    with the two-cavity Pentium Pro, the PMC and two DBX chips, PIIX3,
+    PCI and ISA slots, SIMMs. FLAG: board colour; typical layout."""
+    ic = Icon()
+    board(ic, 18, 22, 110, 106)
+    for s in range(3):
+        x = 22 + s * 7
+        slot_v(ic, x, 26, x + 4, 72)
+    for s in range(4):
+        x = 44 + s * 7
+        slot_v(ic, x, 26, x + 4, 58, "white")
+    cast(ic, 76, 26, 106, 50, "mask70", 0, 3)                # Socket 8, white, rectangular
+    bevel(ic, 76, 26, 106, 50, "white", 3)
+    bevel(ic, 79, 29, 103, 47, "cer", 3)                     # the Pentium Pro package
+    bevel(ic, 81, 31, 91, 45, "gold", 3)                     # CPU die cavity
+    bevel(ic, 93, 31, 101, 45, "gold", 2)                    # L2 cache die cavity
+    for i in range(4):
+        simm(ic, 76, 56 + i * 6, 106, 61 + i * 6, 6)
+    plcc(ic, 22, 82, 16)                                     # 82441FX PMC
+    plcc(ic, 44, 84, 11)                                     # 82442FX DBX x2
+    plcc(ic, 60, 84, 11)
+    plcc(ic, 78, 84, 13)                                     # PIIX3
+    return light(ic)
+
+
 ICONS = {
     "bench/b-altair": altair, "bench/b-altair680": altair680, "bench/b-imsai": imsai,
     "bench/b-orchard1": orchard1, "bench/b-orchard2": orchard2, "bench/b-orchard2p": orchard2p,
@@ -1808,6 +2089,9 @@ ICONS = {
     "bench/b-neat": neat286, "bench/b-a500": a500, "bench/b-mac2": mac2,
     "bench/b-ps2m50": ps2m50, "bench/b-a310": a310, "bench/b-4dx2": gw4dx2,
     "bench/b-420tx": b420tx, "bench/b-vlb": vlb486, "bench/b-a1200": a1200,
+    "bench/b-a2000": a2000, "bench/b-nextcube": nextcube, "bench/b-a4000": a4000,
+    "bench/b-430lx": b430lx, "bench/b-nxvl": nxvl, "bench/b-430nx": b430nx,
+    "bench/b-pm6100": pm6100, "bench/b-430fx": b430fx, "bench/b-440fx": b440fx,
 }
 
 

@@ -16,6 +16,8 @@ const sticksFor = (b) => BENCH_STICKS.filter((s) => s.mem === b.mem && (!s.only 
 const cpusFor = (b) => BENCH_CPUS.filter((c) => cpuFitsBoard(c, b) === null);
 
 const NEW_BOARDS = ["b-815e", "b-pro133a", "b-nf3gb", "b-p45", "b-790fx-am3", "b-h55", "b-b460", "b-z490", "b-b560", "b-z590", "b-x870e", "b-a2000", "b-a4000", "b-nextcube"];
+// New boards whose art has landed (Part B mini-batch 1, Dec 8): out of ICON_QUEUE.
+const DRAWN = new Set(["b-a2000", "b-a4000", "b-nextcube"]);
 const NEW_CPUS = ["c-10900k", "c-11900k", "c-ph2-955"];
 const NEW_STICKS = ["m-simm72-4", "m-ddr333", "m-ddr2-533", "m-ddr3-1066", "m-ddr3-1866", "m-ddr3-2400", "m-ddr4-2400", "m-ddr4-3000", "m-ddr5-5200", "m-ddr5-5600", "m-ddr5-6400"];
 
@@ -172,7 +174,12 @@ test("boards carry a chipset code and an optional tier; Vendetta is the DDR4-360
 });
 
 test("every new part keeps its icon hook and shows ICON SOON until it is drawn", () => {
-  assert.deepEqual([...ICON_QUEUE].sort(), [...NEW_BOARDS, ...NEW_CPUS, ...NEW_STICKS].sort());
+  assert.deepEqual([...ICON_QUEUE].sort(), [...NEW_BOARDS, ...NEW_CPUS, ...NEW_STICKS].filter((id) => !DRAWN.has(id)).sort());
+  for (const id of DRAWN) {
+    const p = part(id);
+    assert.ok(!p.iconSoon, `${id} drawn, no ICON SOON`);
+    assert.ok(existsSync(new URL(`../../public${p.icon}`, import.meta.url)), `${id}: art file`);
+  }
   for (const id of ICON_QUEUE) {
     const p = part(id);
     assert.equal(p.icon, `/icons/bench/${id}.png`, id);

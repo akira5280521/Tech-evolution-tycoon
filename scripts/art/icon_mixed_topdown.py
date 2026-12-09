@@ -14,6 +14,9 @@ Mixed batch 1: r-8inch, r-sa400, d-st506 (storage); m-2102, m-2107,
 m-tms4030 (memory); n-80103a, n-micromodem, s-typetalk (networking and
 sound).
 
+Mixed batch 2 (with CPU batch 5 and card batch 4): the six oldest coolers,
+h-systemsaver to h-pal8045 (1981-2000).
+
 Usage: python3 scripts/art/icon_mixed_topdown.py [public/icons root]
 """
 import os
@@ -21,7 +24,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from icon_batch0 import R, Icon  # noqa: E402
-from icon_batch3b_boards import bevel, cast, chip, fill  # noqa: E402
+from icon_batch3b_boards import bevel, cast, chip, fan_round, fill  # noqa: E402
 from icon_cpus_topdown import finish  # noqa: E402
 from icon_gpus_topdown import can, card, fingers, regulator  # noqa: E402
 from shrink_icons import save_small  # noqa: E402
@@ -273,11 +276,154 @@ def typetalk():
     ic.put(92, 88, "ledred", 3)                              # power lamp
     return finish(ic, [], [(23, 37), (24, 37), (88, 48)], sheen_min=150)
 
+# ----------------------------------------------- mixed batch 2: cooling
+def fins(ic, x0, y0, x1, y1, m="alu", step=3, vertical=True):
+    """A block of heatsink fins seen from above: bright fin tops, dark gaps."""
+    cast(ic, x0, y0, x1, y1, "mask70", 0, 3)
+    bevel(ic, x0, y0, x1, y1, m, 3)
+    if vertical:
+        for x in range(x0 + 1, x1 - 1, step):
+            for y in range(y0 + 1, y1 - 1):
+                ic.put(x, y, m, 5 if y < y0 + 3 else 4)
+                ic.put(x + 1, y, m, 0)
+    else:
+        for y in range(y0 + 1, y1 - 1, step):
+            for x in range(x0 + 1, x1 - 1):
+                ic.put(x, y, m, 5 if x < x0 + 3 else 4)
+                ic.put(x, y + 1, m, 0)
+
+
+def systemsaver():
+    """Kenwick System Saver (1981), the fan that clipped onto the Apple II's
+    side, top-down. Sources: Kensington System Saver photos (a beige plastic
+    housing hooked over the Apple II case, a fan grille, a power switch and
+    surge-protected outlets at the back). Landmarks: the long beige housing,
+    its round fan grille, the rocker switch with its red lamp, the hook lip
+    along the edge. FLAG: switch colour."""
+    ic = Icon()
+    cast(ic, 22, 34, 106, 94, "mask70", 0, 3)
+    bevel(ic, 22, 34, 106, 94, "beige", 3)
+    bevel(ic, 22, 34, 106, 40, "beige", 1)                     # the hook lip
+    for y in range(44, 90):                                    # fan grille
+        for x in range(30, 76):
+            d = ((x - 52) ** 2 + (y - 67) ** 2) ** 0.5
+            if d < 21:
+                if int(d) % 4 == 0:
+                    ic.put(x, y, "beige", 0)
+                elif d < 6:
+                    ic.put(x, y, "beige", 1)
+    bevel(ic, 84, 50, 98, 66, "chipb", 3)                      # rocker switch
+    fill(ic, 87, 53, 95, 58, "ledred", 2)
+    fill(ic, 87, 59, 95, 60, "ledred", 4)
+    for oy in (72, 82):                                        # outlets
+        bevel(ic, 82, oy, 100, oy + 8, "drvbeige", 2)
+        fill(ic, 86, oy + 3, 87, oy + 5, "chipb", 0)
+        fill(ic, 95, oy + 3, 96, oy + 5, "chipb", 0)
+    return finish(ic, [], [(23, 41), (24, 41), (85, 51), (31, 46)], sheen_min=150)
+
+
+def clipsink():
+    """Clip-on heatsink (1989), top-down. Sources: clip-on 386/486 heatsinks
+    (a small square of aluminium fins held to the chip by a spring-wire
+    clip). Landmarks: the small silver fin block, the steel wire clip over
+    it, its two hooked ends."""
+    ic = Icon()
+    fins(ic, 38, 38, 90, 90, step=4)
+    for x in range(32, 97):                                    # wire clip
+        ic.put(x, 63, "steel", 5)
+        ic.put(x, 64, "steel", 2)
+    for y in range(56, 72):
+        ic.put(32, y, "steel", 4)
+        ic.put(96, y, "steel", 3)
+    return finish(ic, [], [(39, 39), (40, 39), (33, 63)])
+
+
+def fan586():
+    """586 heatsink and fan (1993), top-down. Sources: Socket 4/5/7 coolers (a
+    square aluminium sink with a small black fan screwed on top, its power
+    lead). Landmarks: the silver fin rim, the black fan frame and its round
+    fan, the four screws, the power lead."""
+    ic = Icon()
+    fins(ic, 30, 30, 98, 98, step=3)
+    bevel(ic, 36, 36, 92, 92, "black", 2)                      # fan frame
+    fan_round(ic, 64, 64, 24)
+    for (cx, cy) in ((38, 38), (88, 38), (38, 88), (88, 88)):
+        bevel(ic, cx, cy, cx + 3, cy + 3, "steel", 4)
+    for x in range(98, 108):                                   # power lead
+        ic.put(x, 50, "red", 2)
+        ic.put(x, 52, "black", 2)
+    return finish(ic, [], [(31, 31), (32, 31), (39, 39)], sheen_min=150)
+
+
+def slotcooler():
+    """Slot cartridge cooler (1997), top-down. Sources: Slot 1 and Slot A
+    coolers (a long finned aluminium sink matching the cartridge, two small
+    fans along it). Landmarks: the long silver fin block, two black fans
+    side by side, the clip rails at each end."""
+    ic = Icon()
+    fins(ic, 20, 40, 104, 88, step=3)
+    for cx in (43, 81):
+        bevel(ic, cx - 17, 47, cx + 17, 81, "black", 2)
+        fan_round(ic, cx, 64, 15)
+    for x0 in (20, 99):                                        # clip rails
+        bevel(ic, x0, 36, x0 + 5, 92, "panel", 3)
+    return finish(ic, [], [(21, 41), (22, 41), (28, 48)], sheen_min=150)
+
+
+def orb():
+    """Thermalbake Golden Orb (1999), top-down. Sources: Thermaltake Golden
+    Orb photos (a round gold-anodised cooler, radial fins round a central
+    fan). Landmarks: the round gold disc of radial fins, the fan in its
+    middle, the square base plate peeking out at the corners."""
+    ic = Icon()
+    import math
+    cast(ic, 30, 30, 98, 98, "mask70", 0, 3)
+    bevel(ic, 34, 34, 94, 94, "alu", 2)                        # base plate
+    cx, cy, r = 64, 64, 38
+    for y in range(cy - r - 2, cy + r + 3):
+        for x in range(cx - r - 2, cx + r + 3):
+            d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+            if d > r + 0.5:
+                continue
+            if d > r - 1:
+                ic.put(x, y, "gold", 1)
+                continue
+            a = math.atan2(y - cy, x - cx)
+            fin = int((a + math.pi) / (2 * math.pi) * 48) % 2
+            lit = x + y < cx + cy
+            ic.put(x, y, "gold", (4 if lit else 3) if fin else (1 if lit else 0))
+    fan_round(ic, cx, cy, 16)
+    return finish(ic, [((26, 26, 102, 102), lambda p: p[0] > 150 and p[2] < 150, 1, 9)], [(48, 34), (49, 34), (64, 50)], sheen_min=150)
+
+
+def pal8045():
+    """Beta Nova PAL8045 (2000), top-down. Sources: Alpha PAL8045 photos (a
+    tall copper-based aluminium sink with cross-cut pin fins and an 80 mm
+    fan on top). Landmarks: the big square 80 mm fan with its frame and four
+    corner holes, the grid of pin fins round its edge, the copper base
+    showing at the bottom. FLAG: fan colour."""
+    ic = Icon()
+    cast(ic, 22, 22, 106, 106, "mask70", 0, 3)
+    bevel(ic, 22, 22, 106, 106, "cu", 2)                       # copper base
+    bevel(ic, 25, 25, 103, 103, "alu", 3)                      # pin-fin block
+    for y in range(26, 102, 3):
+        for x in range(26, 102, 3):
+            ic.put(x, y, "alu", 5)
+            ic.put(x + 1, y + 1, "alu", 0)
+    bevel(ic, 30, 30, 98, 98, "black", 2)                      # 80 mm fan frame
+    for (cx, cy) in ((32, 32), (92, 32), (32, 92), (92, 92)):
+        bevel(ic, cx, cy, cx + 4, cy + 4, "black", 0)
+    fan_round(ic, 64, 64, 30)
+    return finish(ic, [], [(23, 23), (24, 23), (26, 26)], sheen_min=150)
+
 
 ICONS = {
     "bench/r-8inch": r8inch, "bench/r-sa400": sa400, "bench/d-st506": st506,
     "bench/m-2102": m2102, "bench/m-2107": m2107, "bench/m-tms4030": mtms4030,
     "bench/n-80103a": n80103a, "bench/n-micromodem": micromodem, "bench/s-typetalk": typetalk,
+    # mixed batch 2: cooling, oldest first
+    "bench/h-systemsaver": systemsaver, "bench/h-clip": clipsink, "bench/h-586fan": fan586,
+    "bench/h-slot": slotcooler, "bench/h-orb": orb, "bench/h-pal8045": pal8045,
 }
 
 

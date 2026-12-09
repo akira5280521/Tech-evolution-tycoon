@@ -1041,6 +1041,201 @@ def ck62():
     bevel(ic, 31, 33, 91, 95, "alu", 4)
     return finish(ic, [((31, 33, 91, 95), lambda p: sum(p) > 380, 2, 10)], [(32, 34), (33, 34), (21, 21)])
 
+# ------------------------------------------------- batch 5 (1999-2005)
+def slot_card(ic, x0, y0, x1, y1, key):
+    """A slot processor card lying flat: its board and gold edge fingers with
+    the key gap, plus the two retention holes."""
+    cast(ic, x0, y0, x1, y1 + 4, "mask70", 0, 3)
+    bevel(ic, x0, y0, x1, y1, "mask70", 4)
+    for x in range(x0 + 6, x1 - 6):
+        if key[0] <= x < key[1]:
+            continue
+        ic.put(x, y1, "gold", 3 if x % 2 else 1)
+        ic.put(x, y1 + 1, "gold", 4 if x % 2 else 2)
+        ic.put(x, y1 + 2, "gold", 2 if x % 2 else 0)
+    for cx in (x0 + 4, x1 - 9):
+        bevel(ic, cx, y0 + 4, cx + 5, y0 + 9, "mask70", 0)
+
+
+def cover_behind(ic, x0, y0, x1, y1):
+    """The SECC2 cover lying behind the card, showing as a black rim."""
+    cast(ic, x0, y0, x1, y1, "mask70", 0, 3)
+    bevel(ic, x0, y0, x1, y1, "secc", 2)
+
+
+def ck7():
+    """Athlon 600 (1999), the Slot A cartridge lying flat, top-down. Sources:
+    the sourced notes in icon_batch3b_cpus.py (Athlon Slot A card module,
+    matte charcoal shell, owner Dec 8). Landmarks: the charcoal shell with
+    its big raised plate and the two screw bosses, the gold fingers with
+    the key off to the other side from Slot 1's. FLAG: plate shape."""
+    ic = Icon()
+    x0, y0, x1, y1 = 20, 34, 106, 88
+    cast(ic, x0, y0, x1, y1 + 6, "mask70", 0, 3)
+    bevel(ic, x0, y0, x1, y1, "bake", 2)                       # charcoal shell
+    cast(ic, x0 + 10, y0 + 8, x1 - 10, y1 - 8, "bake", 0)
+    bevel(ic, x0 + 10, y0 + 8, x1 - 10, y1 - 8, "bake", 3)     # raised plate
+    for cx in (x0 + 16, x1 - 21):
+        bevel(ic, cx, y0 + 14, cx + 5, y0 + 19, "steel", 3)    # screw bosses
+    for x in range(x0 + 6, x1 - 6):
+        if x in range(x0 + 30, x0 + 34):
+            continue                                           # Slot A key
+        ic.put(x, y1, "gold", 3 if x % 2 else 1)
+        ic.put(x, y1 + 1, "gold", 4 if x % 2 else 2)
+        ic.put(x, y1 + 2, "gold", 2 if x % 2 else 0)
+    return finish(ic, [], [(21, 35), (22, 35), (31, 43), (37, 49)], sheen_min=40)
+
+
+def cp3():
+    """Pentium III 500 Katmai (1999), the SECC2 card side, top-down. Sources:
+    the sourced notes in icon_batch3b_cpus.py (the card side with the CPU
+    package and two cache chips, cover behind). Landmarks: the green card
+    on its black cover, the CPU package in the middle with a cache chip on
+    each side, the gold fingers."""
+    ic = Icon()
+    cover_behind(ic, 19, 30, 106, 84)
+    slot_card(ic, 22, 34, 102, 86, (72, 76))
+    bevel(ic, 30, 46, 44, 70, "chipb", 3)                      # cache chip
+    bevel(ic, 82, 46, 96, 70, "chipb", 3)                      # cache chip
+    bevel(ic, 50, 44, 76, 72, "pcbg", 3)                       # CPU package
+    bevel(ic, 56, 50, 70, 66, "alu", 4)                        # its lid
+    return finish(ic, [((56, 50, 70, 66), lambda p: sum(p) > 380, 2, 8)], [(19, 31), (20, 31), (57, 51)], sheen_min=150)
+
+
+def cp31000():
+    """Pentium III 1000 Coppermine (2000) on its SECC2 card, top-down.
+    Sources: the sourced notes in icon_batch3b_cpus.py (the game's part is
+    Slot 1; the card with only the bare die). Landmarks: the green card on
+    its black cover, no cache chips, the small dark bare die on its green
+    substrate in the middle, the fingers."""
+    ic = Icon()
+    cover_behind(ic, 19, 30, 106, 84)
+    slot_card(ic, 22, 34, 102, 86, (72, 76))
+    bevel(ic, 50, 46, 76, 70, "pcbg", 3)                       # substrate
+    bevel(ic, 58, 53, 68, 63, "pblue", 2)                      # bare die
+    for i in range(6):
+        bevel(ic, 30 + i * 4, 76, 32 + i * 4, 79, "cu", 3)     # caps
+    return finish(ic, [], [(19, 31), (20, 31), (59, 54)], sheen_min=150)
+
+
+def cp4a():
+    """Pentium 4 2.0 (2001), mPGA478, in a cream socket, top-down. Sources:
+    the sourced notes in icon_batch3b_cpus.py (mPGA478, a small square cap,
+    in a cream socket). Landmarks: the cream socket and lever, the green
+    organic package, the small square heat spreader (much smaller than the
+    package), the gold triangle."""
+    ic = Icon()
+    zif_socket(ic, 22, 22, 80, 84)
+    bevel(ic, 30, 30, 94, 98, "subgrn", 3)                     # mPGA478 package
+    cast(ic, 46, 48, 78, 80, "subgrn", 0)
+    bevel(ic, 46, 48, 78, 80, "alu", 4)                        # small cap
+    for d in range(6):
+        for k in range(6 - d):
+            ic.put(32 + d, 96 - k, "gold", 3)
+    return finish(ic, [((46, 48, 78, 80), lambda p: sum(p) > 380, 2, 9)], [(23, 23), (24, 23), (47, 49)])
+
+
+def cxp():
+    """Athlon XP 1800+ (2001) in a cream Socket A, top-down. Sources: the
+    sourced notes in icon_batch3b_cpus.py (brown organic package, bare die,
+    four pads, gold bridges, in a cream Socket A). Landmarks: the cream
+    socket and lever, the orange-brown organic package (the Thunderbird is
+    ceramic and bare), the bare die, four pads, the gold bridges."""
+    ic = Icon()
+    zif_socket(ic, 20, 20, 82, 86)
+    x0, y0, s = 28, 28, 70
+    bevel(ic, x0, y0, x0 + s, y0 + s, "vlbrown", 3)            # organic package
+    for px, py in ((8, 8), (s - 14, 8), (8, s - 14), (s - 14, s - 14)):
+        bevel(ic, x0 + px, y0 + py, x0 + px + 6, y0 + py + 6, "foam", 2)
+    bevel(ic, x0 + 26, y0 + 28, x0 + 44, y0 + 42, "pblue", 1)   # bare die
+    bevel(ic, x0 + 28, y0 + 30, x0 + 42, y0 + 40, "pblue", 2)
+    for i in range(8):
+        ic.put(x0 + 27 + i * 2, y0 + 24, "gold", 4)
+        ic.put(x0 + 27 + i * 2, y0 + 23, "gold", 2)
+    return finish(ic, [], [(21, 21), (22, 21), (x0 + 29, y0 + 31)], sheen_min=40)
+
+
+def cp4():
+    """Pentium 4 3.0C (2003), mPGA478 turned over, top-down. Sources: the
+    sourced notes in icon_batch3b_cpus.py (mPGA478 turned over: the pin
+    field). Landmarks: the green substrate, the dense field of gold pins
+    with the empty middle where its capacitors sit, the pin-1 corner."""
+    ic = Icon()
+    x0, y0, s = 24, 24, 80
+    cast(ic, x0, y0, x0 + s, y0 + s, "mask70", 0, 3)
+    bevel(ic, x0, y0, x0 + s, y0 + s, "subgrn", 3)
+    for y in range(y0 + 4, y0 + s - 3, 3):
+        for x in range(x0 + 4, x0 + s - 3, 3):
+            if x0 + 26 < x < x0 + s - 26 and y0 + 26 < y < y0 + s - 26:
+                continue
+            ic.put(x, y, "gold", 4)
+            ic.put(x + 1, y + 1, "gold", 1)
+    for i in range(5):                                         # middle capacitors
+        for j in range(5):
+            bevel(ic, x0 + 30 + i * 4, y0 + 30 + j * 4, x0 + 32 + i * 4, y0 + 32 + j * 4, "cu", 3)
+    for d in range(5):
+        for k in range(5 - d):
+            ic.put(x0 + d, y0 + k, "mask70", 0)
+    return finish(ic, [((24, 24, 104, 104), lambda p: p[0] > 150 and p[2] < 150, 1, 4)], [(25, 30), (26, 30), (30, 25)])
+
+
+def ca64():
+    """Athlon 64 (2003), the lidded 754/939 package, top-down. Sources: the
+    sourced notes in icon_batch3b_cpus.py (lidded 754/939 package, square
+    spreader). Landmarks: the green substrate, the big spreader with its
+    raised centre plateau and broad flange, the gold triangle; no notches
+    (the LGA775 parts have them)."""
+    ic = Icon()
+    x0, y0, s = 24, 24, 80
+    cast(ic, x0, y0, x0 + s, y0 + s, "mask70", 0, 3)
+    bevel(ic, x0, y0, x0 + s, y0 + s, "subgrn", 3)
+    cast(ic, x0 + 8, y0 + 8, x0 + s - 8, y0 + s - 8, "subgrn", 0)
+    bevel(ic, x0 + 8, y0 + 8, x0 + s - 8, y0 + s - 8, "alu", 3)   # flange
+    bevel(ic, x0 + 16, y0 + 16, x0 + s - 16, y0 + s - 16, "alu", 5)  # plateau
+    for d in range(7):
+        for k in range(7 - d):
+            ic.put(x0 + 3 + d, y0 + s - 4 - k, "gold", 3)
+    return finish(ic, [((40, 40, 88, 88), lambda p: sum(p) > 400, 2, 12)], [(41, 41), (42, 41), (33, 33)])
+
+
+def cp4560():
+    """Pentium 4 560 (2004), the LGA775 spreader with its side ears,
+    top-down. Sources: the sourced notes in icon_batch3b_cpus.py (LGA775
+    spreader with side ears). Landmarks: the green substrate with its two
+    notches, the spreader with a wide ear out to each side, the gold
+    triangle."""
+    ic = Icon()
+    x0, y0, s = 24, 24, 80
+    cast(ic, x0, y0, x0 + s, y0 + s, "mask70", 0, 3)
+    bevel(ic, x0, y0, x0 + s, y0 + s, "subgrn", 3)
+    for xn in (x0, x0 + s - 4):
+        fill(ic, xn, y0 + 24, xn + 4, y0 + 30, "mask70", 0)
+    cast(ic, x0 + 6, y0 + 30, x0 + s - 6, y0 + 50, "subgrn", 0)
+    bevel(ic, x0 + 6, y0 + 30, x0 + s - 6, y0 + 50, "alu", 3)  # the ears
+    bevel(ic, x0 + 16, y0 + 12, x0 + s - 16, y0 + s - 12, "alu", 4)  # spreader body
+    for d in range(6):
+        for k in range(6 - d):
+            ic.put(x0 + 3 + d, y0 + s - 4 - k, "gold", 3)
+    return finish(ic, [((40, 36, 88, 92), lambda p: sum(p) > 380, 2, 12)], [(41, 37), (42, 37), (31, 55)])
+
+
+def cx2():
+    """Athlon 64 X2 4800+ (2005), Socket 939, in a black socket with its
+    lever on a blue board, top-down. Sources: the sourced notes in
+    icon_batch3b_cpus.py (939, in a black socket with lever, blue board).
+    Landmarks: the blue board, the black socket and lever, the Athlon 64
+    spreader on its green substrate."""
+    ic = Icon()
+    cast(ic, 20, 20, 106, 106, "mask70", 0, 3)
+    bevel(ic, 20, 20, 106, 106, "pcbb", 3)
+    zif_socket(ic, 24, 24, 74, 78, "panel")
+    x0, y0, s = 30, 30, 62
+    bevel(ic, x0, y0, x0 + s, y0 + s, "subgrn", 3)
+    cast(ic, x0 + 6, y0 + 6, x0 + s - 6, y0 + s - 6, "subgrn", 0)
+    bevel(ic, x0 + 6, y0 + 6, x0 + s - 6, y0 + s - 6, "alu", 3)
+    bevel(ic, x0 + 12, y0 + 12, x0 + s - 12, y0 + s - 12, "alu", 5)
+    return finish(ic, [((42, 42, 80, 80), lambda p: sum(p) > 400, 2, 12)], [(20, 20), (21, 20), (43, 43)])
+
 
 ICONS = {
     "bench/c-8080": c8080, "bench/c-6502": c6502, "bench/c-z80": cz80,
@@ -1062,6 +1257,10 @@ ICONS = {
     "bench/c-k5": ck5, "bench/c-6x86": c6x86, "bench/c-586mmx": c586mmx,
     "bench/c-k6": ck6, "bench/c-6x86mx": c6x86mx, "bench/c-c6": cc6,
     "bench/c-ppc750": cppc750, "bench/c-300a": c300a, "bench/c-k62": ck62,
+    # batch 5 (1999-2005), oldest first
+    "bench/c-k7": ck7, "bench/c-p3": cp3, "bench/c-p3-1000": cp31000,
+    "bench/c-p4a": cp4a, "bench/c-xp": cxp, "bench/c-p4": cp4,
+    "bench/c-a64": ca64, "bench/c-p4560": cp4560, "bench/c-x2": cx2,
 }
 
 

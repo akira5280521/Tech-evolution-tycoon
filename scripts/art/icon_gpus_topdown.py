@@ -507,6 +507,67 @@ def ragepro():
     can(ic, 70, 70, 12, 6)
     return finish(ic, [], [(25, 37), (26, 37), (21, 33)], sheen_min=150)
 
+# ------------------------------------------------- batch 4 (1998-1999)
+def tnt():
+    """Raster TNT (1998), AGP. Sources: NVIDIA RIVA TNT cards (the TNT under a
+    small heatsink with a fan, 16 MB of SDRAM in eight chips, AGP).
+    Landmarks: the green card, the small fan-topped heatsink, eight memory
+    chips in two rows of four, the AGP fingers, the DE-15. FLAG: board
+    tint."""
+    ic = Icon()
+    card(ic, 24, 34, 100, 92, "mask70", 3)
+    bracket(ic, 20, 36, 92)
+    de15(ic, 23, 42)
+    fingers(ic, 44, 96, 92, key=(68, 71))
+    heatsink_small(ic, 36, 44, 24, fan=True)                   # TNT
+    for r in range(2):
+        for i in range(4):
+            chip(ic, 66 + i * 8, 44 + r * 20, 6, 14)
+    return finish(ic, [], [(25, 35), (26, 35), (21, 31)], sheen_min=150)
+
+
+def voodoo3():
+    """Threefold 3000 (1999), AGP. Sources: 3dfx Voodoo3 3000 cards (a big
+    black finned heatsink spanning the chip, no fan; SDRAM round it; a TV-out
+    jack on many). Landmarks: the wide black heatsink across the card, the
+    memory chips below it, the AGP fingers, the round TV-out jack.
+    FLAG: board tint; heatsink size."""
+    ic = Icon()
+    card(ic, 24, 32, 104, 92, "pcbb", 2)
+    bracket(ic, 20, 34, 92)
+    de15(ic, 23, 38)
+    bevel(ic, 22, 60, 31, 69, "chipb", 3)                      # TV-out
+    ic.put(26, 64, "steel", 4)
+    fingers(ic, 44, 100, 92, key=(68, 71))
+    cast(ic, 36, 38, 100, 66, "mask70", 0, 3)
+    bevel(ic, 36, 38, 100, 66, "black", 3)                     # the big black heatsink
+    for x in range(38, 99, 3):
+        for y in range(39, 65):
+            ic.put(x, y, "black", 5 if y < 42 else 4)
+            ic.put(x + 1, y, "black", 0)
+    for i in range(8):
+        chip(ic, 38 + i * 8, 72, 6, 12, under="pcbb")
+    return finish(ic, [], [(25, 33), (26, 33), (37, 39)], sheen_min=150)
+
+
+def gf256():
+    """Raster 256 (1999), AGP, the first chip sold as a GPU. Sources: NVIDIA
+    GeForce 256 reference cards (a large silver heatsink with a fan; memory
+    in an L round the chip). Landmarks: the big square silver fan heatsink,
+    the memory chips in an L round it, the AGP fingers, the dark green card.
+    FLAG: board tint."""
+    ic = Icon()
+    card(ic, 24, 32, 104, 92, "mask70", 2)
+    bracket(ic, 20, 34, 92)
+    de15(ic, 23, 40)
+    fingers(ic, 44, 100, 92, key=(68, 71))
+    heatsink_small(ic, 36, 38, 34, fan=True)                   # GeForce 256
+    for i in range(4):                                         # memory, the L
+        chip(ic, 76, 38 + i * 10, 12, 7)
+    for i in range(4):
+        chip(ic, 36 + i * 9, 78, 7, 10)
+    return finish(ic, [], [(25, 33), (26, 33), (37, 39)], sheen_min=150)
+
 
 ICONS = {
     "bench/v-vdm1": vdm1, "bench/v-dazzler": dazzler, "bench/v-videoterm": videoterm,
@@ -517,6 +578,8 @@ ICONS = {
     # batch 3 (1992-1997), oldest first
     "bench/v-928": s3_928, "bench/v-virge": virge, "bench/v-millennium": millennium,
     "bench/v-verite": verite, "bench/v-riva128": riva128, "bench/v-ragepro": ragepro,
+    # batch 4 (1998-1999), oldest first
+    "bench/v-tnt": tnt, "bench/v-voodoo3": voodoo3, "bench/v-gf256": gf256,
 }
 
 

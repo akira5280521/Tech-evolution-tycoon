@@ -45,10 +45,14 @@ const icon = (id) => `/icons/bench/${id}.png`;
 // memory it runs (memMax, MT/s; 0 before SDRAM), whether it can overclock the
 // CPU (oc) and whether memory is held to the CPU's rated speed (memLock), the
 // graphics slot (gpuSlot) and its PCI Express generation (pcie).
-function board(id, name, year, socket, supports, mem, slots, memMax, flags, gpuSlot, pcie, spec) {
+// `extra` holds the optional catalog fields: the real chipset code
+// (chipset: "Z490", "440BX") and the board's tier (tier: "entry" |
+// "mainstream" | "enthusiast"). Neither changes the price.
+function board(id, name, year, socket, supports, mem, slots, memMax, flags, gpuSlot, pcie, spec, extra = {}) {
   return {
     ...base, id, kind: "board", name, year, research: `board-${id.slice(2)}`, socket, supports, mem, slots, memMax,
     oc: flags.includes("oc"), memLock: flags.includes("lock"), gpuSlot, pcie, icon: icon(id), cost: price(year, 0.3), spec,
+    ...(extra.chipset ? { chipset: extra.chipset } : {}), ...(extra.tier ? { tier: extra.tier } : {}),
   };
 }
 // A CPU: socket(s), family (gen, what chipsets list), perf, the memory a PC
@@ -62,8 +66,28 @@ function cpu(id, name, year, research, sockets, gen, perf, ramMb, memSpeed, unlo
     memSpeed: memSpeed || null, unlocked: !!unlocked, pcie: pcie || 0, icon: icon(id), cost: price(year, 0.5), spec,
   };
 }
+// A memory stick costs its year's price (price(year, 0.06)) times a light
+// speed and capacity multiplier, so a faster or bigger stick of the same
+// year costs a little more. Each memory type is measured against its first
+// mainstream stick (STICK_BASE: MB, MT/s); the exponents are small and the
+// result is held between STICK_MULT.min and STICK_MULT.max, so late-era
+// prices never jump. Chip banks (dip) and a board's own memory keep the
+// plain year price.
+export const STICK_BASE = {
+  simm30: [1, 0], simm72: [8, 0], sdram: [32, 66], rdram: [128, 800],
+  ddr: [256, 266], ddr2: [512, 667], ddr3: [2048, 1333], ddr4: [8192, 2133], ddr5: [16384, 4800],
+};
+export const STICK_MULT = { capacity: 0.12, speed: 0.12, min: 0.85, max: 1.25 };
+export function stickPriceMult(mem, mb, speed, only = false) {
+  const ref = STICK_BASE[mem];
+  if (only || !ref) return 1;
+  const [baseMb, baseSpeed] = ref;
+  const cap = Math.pow(mb / baseMb, STICK_MULT.capacity);
+  const fast = baseSpeed && speed ? Math.pow(speed / baseSpeed, STICK_MULT.speed) : 1;
+  return Math.min(STICK_MULT.max, Math.max(STICK_MULT.min, cap * fast));
+}
 function stick(id, name, year, research, mem, mb, speed, spec) {
-  return { ...base, id, kind: "stick", name, year, research, mem, mb, speed, icon: icon(id), cost: price(year, 0.06), spec };
+  return { ...base, id, kind: "stick", name, year, research, mem, mb, speed, icon: icon(id), cost: price(year, 0.06 * stickPriceMult(mem, mb, speed)), spec };
 }
 
 const S7 = ["s7-single", "s7-split", "k62"];
@@ -198,7 +222,27 @@ export const BENCH_BOARDS = [
   board("b-imac", "Orchard iMac", 1998, "ppc750", ["ppc750"], "sdram", 2, 66, [], "none", 0, "1998: a 233 MHz PowerPC 750, 32 MB, a 15-inch screen and USB only, no floppy, in Bondi Blue."),
   board("b-bp6", "Bitty BP6 board", 1999, "s370", ["p2"], "sdram", 3, 100, ["oc"], "agp-3.3", 0, "1999: two Socket 370 sockets on a 440BX board, for a cheap dual-CPU PC."),
   board("b-850", "Chipwright 850 board", 2001, "s478", ["p4-400"], "rdram", 4, 800, [], "agp-1.5", 0, "2001: dual-channel RDRAM for the P4, on four RIMM slots."),
+  // RAM and chipset pass (Dec 8, 2026): boards that close a socket or era
+  // gap, the LGA1200 socket, and three 68k workstations for the bench.
+  board("b-815e", "Chipwright 815E board", 2000, "s370", ["p3"], "sdram", 3, 133, [], "agp-1.5", 0, "2000: Socket 370 for one P-III chip, PC133 memory and 4x AGP.", { chipset: "815E", tier: "mainstream" }),
+  board("b-pro133a", "Viable Chips Pro133A board", 2000, "s370", ["p2", "p3"], "sdram", 3, 133, ["oc"], "agp-1.5", 0, "2000: a single Socket 370 with PC133 and 4x AGP, for the 300A and the P-III.", { chipset: "Apollo Pro133A", tier: "mainstream" }),
+  board("b-nf3gb", "Raster nForce3 250Gb board", 2004, "s754", ["k8"], "ddr", 3, 400, ["oc"], "agp-1.5", 0, "2004: Socket 754 with gigabit networking on the chipset and AGP 8x.", { chipset: "nForce3 250Gb", tier: "mainstream" }),
+  board("b-p45", "Chipwright P45 board", 2008, "lga775", ["c2", "c2-45"], "ddr2", 4, 1066, ["oc"], "pcie", 2, "2008: DDR2 and PCI Express 2.0 graphics for the 45 nm chips, at a mainstream price.", { chipset: "P45", tier: "mainstream" }),
+  board("b-790fx-am3", "Alder 790FX AM3 board", 2009, "am3", ["ph2-am3"], "ddr3", 4, 1600, ["oc"], "pcie", 2, "2009: the 790FX chipset on the new AM3 socket, with DDR3 for the AM3 chips.", { chipset: "790FX", tier: "enthusiast" }),
+  board("b-h55", "Chipwright H55 board", 2010, "lga1156", ["lynnfield"], "ddr3", 4, 1333, ["lock"], "pcie", 2, "2010: LGA1156 with no overclocking and memory at rated speed.", { chipset: "H55", tier: "entry" }),
+  board("b-b460", "Chipwright B460 board", 2020, "lga1200", ["cml"], "ddr4", 4, 2933, ["lock"], "pcie", 3, "2020: LGA1200 on a budget: no overclocking, memory held to the CPU's rating.", { chipset: "B460", tier: "entry" }),
+  board("b-z490", "Chipwright Z490 board", 2020, "lga1200", ["cml", "rkl"], "ddr4", 4, 4800, ["oc"], "pcie", 3, "2020: the new LGA1200 socket for the ten-core 10900K, with overclocking.", { chipset: "Z490", tier: "enthusiast" }),
+  board("b-b560", "Chipwright B560 board", 2021, "lga1200", ["cml", "rkl"], "ddr4", 4, 4400, [], "pcie", 4, "2021: memory may run past rated speed on a B board for the first time; the CPU stays locked.", { chipset: "B560", tier: "mainstream" }),
+  board("b-z590", "Chipwright Z590 board", 2021, "lga1200", ["cml", "rkl"], "ddr4", 4, 5000, ["oc"], "pcie", 4, "2021: PCI Express 4.0 from the CPU with the 11000-series chips.", { chipset: "Z590", tier: "enthusiast" }),
+  board("b-x870e", "Alder X870E board", 2024, "am5", ["zen4", "zen5"], "ddr5", 4, 8000, ["oc"], "pcie", 5, "2024: USB4 on every board and faster DDR5 for the 9000-series chips.", { chipset: "X870E", tier: "enthusiast" }),
+  board("b-a2000", "Commodious Amiga 2000", 1987, "68000", ["68000"], "dip", 4, 0, [], "none", 0, "1987: a 7.16 MHz 68000 and 1 MB in a big desktop case with Zorro II card slots; 9 MB at most with Fast RAM cards."),
+  board("b-a4000", "Commodious Amiga 4000", 1992, "68040", ["68040"], "simm72", 4, 0, [], "none", 0, "1992: a 25 MHz 68040, 2 MB of Chip RAM, AGA graphics and four 72-pin SIMM slots for up to 16 MB of Fast RAM."),
+  board("b-nextcube", "Sequel Cube", 1990, "68040", ["68040"], "simm30", 16, 0, [], "none", 0, "1990: a 25 MHz 68040, 8 MB to start and sixteen 30-pin SIMM slots for up to 64 MB, in a one-foot magnesium cube."),
 ];
+
+// The real chipset of the boards whose name doesn't say it (catalog only).
+const CHIPSET = { "b-be6": "440BX", "b-bp6": "440BX", "b-kt7": "KT133", "b-915btx": "915G", "b-x58c": "X58", "b-zenith": "X399" };
+for (const b of BENCH_BOARDS) if (CHIPSET[b.id]) b.chipset = CHIPSET[b.id];
 
 // Drive connections, for the drive stage: fastest IDE mode (MB/s, 0 for none;
 // 16 is PIO mode 4), SATA generation (1 = 1.5 Gbit/s, 2 = 3, 3 = 6) and M.2
@@ -219,6 +263,8 @@ const DRIVES = {
   "b-x670e": [0, 3, 5], "b-b650": [0, 3, 4], "b-a620": [0, 3, 4], "b-z890": [0, 3, 5],
   "b-430nx": [16, 0, 0], "b-820": [66, 0, 0],
   "b-4dx2": [16, 0, 0], "b-420tx": [16, 0, 0], "b-bp6": [66, 0, 0], "b-850": [100, 0, 0], "b-imac": [33, 0, 0],
+  "b-815e": [100, 0, 0], "b-pro133a": [66, 0, 0], "b-nf3gb": [133, 1, 0], "b-p45": [133, 2, 0], "b-790fx-am3": [133, 2, 0], "b-h55": [133, 2, 0],
+  "b-b460": [0, 3, 3], "b-z490": [0, 3, 3], "b-b560": [0, 3, 4], "b-z590": [0, 3, 4], "b-x870e": [0, 3, 5],
 };
 for (const b of BENCH_BOARDS) {
   const [ide, sata, m2] = DRIVES[b.id] || [0, 0, 0];
@@ -268,6 +314,7 @@ export const BENCH_CPUS = [
   cpu("c-i7920", "Chipwright i7-920", 2008, "cpu-i7920", "lga1366", "nehalem", 15, 3072, { ddr3: 1066 }, false, 2, "2008: four cores, eight threads, memory controller on the chip."),
   cpu("c-ph2", "Alder X4 940", 2009, "cpu-ph2", "am2", "ph2", 14.5, 4096, { ddr2: 1066 }, true, 2, "2009: four cores at 3 GHz; an AM2+ chip only."),
   cpu("c-i7860", "Chipwright i7-860", 2009, "cpu-i7860", "lga1156", "lynnfield", 15.5, 4096, { ddr3: 1333 }, false, 2, "2009: PCI Express on the chip itself."),
+  cpu("c-ph2-955", "Alder X4 955", 2009, "cpu-ph2-955", "am3", "ph2-am3", 15, 4096, { ddr2: 1066, ddr3: 1333 }, true, 2, "2009: four cores at 3.2 GHz, unlocked; the first of its line on the AM3 socket, with DDR3."),
   cpu("c-1100t", "Alder X6 1100T", 2010, "cpu-1100t", ["am3", "am2"], "ph2-am3", 16, 4096, { ddr2: 1066, ddr3: 1333 }, true, 2, "2010: six cores; fits AM2+ and AM3 boards, with DDR2 or DDR3."),
   cpu("c-2600k", "Chipwright i7-2600K", 2011, "cpu-2600k", "lga1155", "snb", 17, 8192, { ddr3: 1333 }, true, 2, "2011: graphics on the chip, 3.4 GHz, unlocked."),
   cpu("c-fx8150", "Alder FX-8150", 2011, "cpu-fx8150", "am3", "bulldozer", 17, 8192, { ddr3: 1866 }, true, 2, "2011: eight cores in four pairs."),
@@ -306,12 +353,15 @@ export const BENCH_CPUS = [
   cpu("c-8502", "Moth Tech 8502", 1985, "cpu-8502", "8502", "8502", 0.9, 0.128, null, false, 0, "1985: a 6510 that runs at 2 MHz, for the Commodious 128."),
   cpu("c-arm2", "Oaken ARM2", 1986, "cpu-arm2", "arm2", "arm2", 1.4, 1, null, false, 0, "1986: 8 MHz, about 30,000 transistors and 4 MIPS; the first ARM chip in a computer you could buy."),
   cpu("c-68030", "Rotorola 68030", 1987, "cpu-68030", "68ec020", "68030", 1.9, 4, null, false, 0, "1987: a memory manager on the chip, 16 to 50 MHz; fits the Amiga 1200 on a trapdoor CPU card."),
-  cpu("c-68040", "Rotorola 68040", 1990, "cpu-68040", "68ec020", "68040", 2.6, 8, null, false, 0, "1990: floating point and 8 KB of cache on the chip, 25 to 40 MHz; fits the Amiga 1200 on a CPU card."),
+  cpu("c-68040", "Rotorola 68040", 1990, "cpu-68040", ["68ec020", "68040"], "68040", 2.6, 8, null, false, 0, "1990: floating point and 8 KB of cache on the chip, 25 to 40 MHz; the Amiga 4000 and the Sequel Cube, or the Amiga 1200 on a CPU card."),
   cpu("c-486dx2", "Chipwright 486DX2-66", 1992, "cpu-486dx2", "486", "486", 3, 8, null, false, 0, "1992: a 486 doubling its 33 MHz bus to 66 MHz inside, 1.2 million transistors."),
   cpu("c-ppc601", "Rotorola PowerPC 601", 1993, "cpu-ppc601", "ppc601", "ppc601", 3.3, 8, null, false, 0, "1993: the first PowerPC, 50 to 80 MHz, 2.8 million transistors."),
   cpu("c-am5x86", "Alder 5x86-133", 1995, "cpu-am5x86", "486", "486", 3.3, 8, null, false, 0, "1995: a 486 at 133 MHz, rated against a 75 MHz 586, for old 486 boards."),
   cpu("c-ppc750", "Rotorola PowerPC 750", 1997, "cpu-ppc750", "ppc750", "ppc750", 5, 32, null, false, 0, "1997: the G3, 233 to 300 MHz at launch, with a fast back-side cache."),
-  cpu("c-p3-1000", "Chipwright P-III 1000", 2000, "cpu-p3-1000", "slot1", "p3", 6.1, 128, null, false, 0, "2000: 1 GHz with 256 KB of full-speed cache on the chip; the first Chipwright chip at 1 GHz."),
+  cpu("c-p3-1000", "Chipwright P-III 1000", 2000, "cpu-p3-1000", ["slot1", "s370"], "p3", 6.1, 128, null, false, 0, "2000: 1 GHz with 256 KB of full-speed cache on the chip, as a Slot 1 cartridge or a Socket 370 chip; the first Chipwright chip at 1 GHz."),
+  // LGA1200 (RAM and chipset pass, Dec 8, 2026).
+  cpu("c-10900k", "Chipwright i9-10900K", 2020, "cpu-10900k", "lga1200", "cml", 27, 32768, { ddr4: 2933 }, true, 3, "2020: ten cores and twenty threads, up to 5.3 GHz, on the new LGA1200 socket."),
+  cpu("c-11900k", "Chipwright i9-11900K", 2021, "cpu-11900k", "lga1200", "rkl", 28, 32768, { ddr4: 3200 }, true, 4, "2021: eight newer, wider cores up to 5.3 GHz, and PCI Express 4.0."),
 ];
 
 export const BENCH_STICKS = [
@@ -336,8 +386,8 @@ export const BENCH_STICKS = [
   stick("m-ddr4a", "8 GB DDR4-2133", 2014, "mem-ddr4", "ddr4", 8192, 2133, "2014: PC4-17000, the first DDR4 speed."),
   stick("m-ddr4-2666", "8 GB DDR4-2666", 2016, "mem-ddr4-2666", "ddr4", 8192, 2666, "2016: PC4-21300."),
   stick("m-ddr4b", "16 GB DDR4-3200", 2017, "mem-ddr4-3200", "ddr4", 16384, 3200, "2017: PC4-25600."),
-  stick("m-ddr4c", "16 GB DDR4-3600", 2019, "mem-ddr4-3600", "ddr4", 16384, 3600, "2019: a fast kit that AM4 chips liked."),
-  stick("m-ddr5a", "16 GB DDR5-4800", 2020, "mem-ddr5", "ddr5", 16384, 4800, "2020: two 32-bit channels on each stick."),
+  stick("m-ddr4c", "Vendetta 16 GB DDR4-3600", 2019, "mem-ddr4-3600", "ddr4", 16384, 3600, "2019: a fast kit that AM4 chips liked: one 16 GB stick at CL18 and 1.35 V, under a black low-profile heatspreader."),
+  stick("m-ddr5a", "16 GB DDR5-4800", 2021, "mem-ddr5", "ddr5", 16384, 4800, "2021: two 32-bit channels on each stick; DDR5 reached the shops with the 12000-series chips."),
   stick("m-ddr5b", "32 GB DDR5-6000", 2022, "mem-ddr5-6000", "ddr5", 32768, 6000, "2022: PC5-48000."),
   stick("m-ddr5c", "32 GB DDR5-7200", 2023, "mem-ddr5-7200", "ddr5", 32768, 7200, "2023: a fast kit for boards that can run it."),
   stick("m-2102", "1 KB of 2102 chips", 1972, "mem-2102", "dip", 0.001, 0, "1972: eight 1 Kbit static chips, no refresh needed; the Altair's first memory cards used them."),
@@ -363,6 +413,19 @@ export const BENCH_STICKS = [
   Object.assign(stick("m-a1200-fast8", "8 MB trapdoor Fast RAM card", 1993, "mem-a1200-fast8", "dip", 8, 0, "1993: 8 MB, the most a plain 68EC020 card could address (24-bit addressing); accelerator cards for the 68030 and 68040 went higher."), { only: ["b-a1200"], maxOwn: 1, icon: icon("m-a1200-fast8") }),
   stick("m-simm256", "256 KB 30-pin SIMM", 1986, "mem-simm256", "simm30", 0.256, 0, "1986: nine chips on a small card, with a parity bit."),
   stick("m-rimm800", "128 MB PC800 RIMM", 1999, "mem-rimm800", "rdram", 128, 800, "1999: RDRAM at 800 MT/s on a narrow 16-bit channel, for the 820 board."),
+  // RAM and chipset pass (Dec 8, 2026): a stick for each board and CPU
+  // rating that had none.
+  stick("m-simm72-4", "4 MB 72-pin SIMM", 1992, "mem-simm72-4", "simm72", 4, 0, "1992: a 32-bit 72-pin card of fast page mode memory, 4 MB."),
+  stick("m-ddr333", "512 MB DDR-333", 2002, "mem-ddr333", "ddr", 512, 333, "2002: PC2700, the DDR speed added in 2002."),
+  stick("m-ddr2-533", "512 MB DDR2-533", 2004, "mem-ddr2-533", "ddr2", 512, 533, "2004: PC2-4200, DDR2's launch speed."),
+  stick("m-ddr3-1066", "1 GB DDR3-1066", 2007, "mem-ddr3-1066", "ddr3", 1024, 1066, "2007: PC3-8500, DDR3's launch speed."),
+  stick("m-ddr3-1866", "4 GB DDR3-1866", 2011, "mem-ddr3-1866", "ddr3", 4096, 1866, "2011: PC3-14900."),
+  stick("m-ddr3-2400", "8 GB DDR3-2400", 2013, "mem-ddr3-2400", "ddr3", 8192, 2400, "2013: an overclocking kit for the fastest DDR3 boards."),
+  stick("m-ddr4-2400", "8 GB DDR4-2400", 2016, "mem-ddr4-2400", "ddr4", 8192, 2400, "2016: PC4-19200."),
+  stick("m-ddr4-3000", "16 GB DDR4-3000", 2016, "mem-ddr4-3000", "ddr4", 16384, 3000, "2016: an overclocking kit for the 100- and 200-series boards."),
+  stick("m-ddr5-5200", "16 GB DDR5-5200", 2022, "mem-ddr5-5200", "ddr5", 16384, 5200, "2022: PC5-41600."),
+  stick("m-ddr5-5600", "16 GB DDR5-5600", 2022, "mem-ddr5-5600", "ddr5", 16384, 5600, "2022: PC5-44800."),
+  stick("m-ddr5-6400", "32 GB DDR5-6400", 2022, "mem-ddr5-6400", "ddr5", 32768, 6400, "2022: PC5-51200."),
 ];
 
 // --- Stage 2: power draw, form factors, card buses -------------------------
@@ -375,20 +438,21 @@ const CPU_WATTS = {
   "c-am486": 5, "c-586": 15, "c-nx586": 12, "c-cx5x86": 6, "c-586pro": 35, "c-k5": 15, "c-6x86": 20, "c-586mmx": 17,
   "c-k6": 20, "c-6x86mx": 20, "c-c6": 12, "c-p2": 43, "c-300a": 20, "c-k62": 17, "c-mii": 20, "c-mp6": 20, "c-k7": 50,
   "c-p3": 28, "c-tbird": 54, "c-p4a": 75, "c-xp": 66, "c-p4": 82, "c-p4560": 115, "c-a64": 89, "c-x2": 110, "c-dual": 95, "c-e6600": 65,
-  "c-q6600": 105, "c-phenom": 95, "c-q9650": 95, "c-i7920": 130, "c-ph2": 125, "c-i7860": 95, "c-1100t": 125,
+  "c-q6600": 105, "c-phenom": 95, "c-q9650": 95, "c-i7920": 130, "c-ph2": 125, "c-i7860": 95, "c-ph2-955": 125, "c-1100t": 125,
   "c-2600k": 95, "c-fx8150": 125, "c-3770k": 77, "c-4770k": 84, "c-4790k": 88, "c-6700k": 91, "c-7700k": 91,
   "c-1800x": 95, "c-1950x": 180, "c-8700k": 95, "c-2700x": 105, "c-2990wx": 250, "c-9900k": 95, "c-3950x": 105,
   "c-5950x": 105, "c-12900k": 241, "c-7950x": 170, "c-13900k": 253, "c-14900k": 253, "c-9950x": 170, "c-285k": 250,
+  "c-10900k": 125, "c-11900k": 125,
 };
 // Cores (the real count; 1 for every chip before 2005).
 const CORES = {
-  "c-x2": 2, "c-dual": 2, "c-e6600": 2, "c-q6600": 4, "c-phenom": 4, "c-q9650": 4, "c-i7920": 4, "c-ph2": 4, "c-i7860": 4,
+  "c-x2": 2, "c-dual": 2, "c-e6600": 2, "c-q6600": 4, "c-phenom": 4, "c-q9650": 4, "c-i7920": 4, "c-ph2": 4, "c-i7860": 4, "c-ph2-955": 4,
   "c-1100t": 6, "c-2600k": 4, "c-fx8150": 8, "c-3770k": 4, "c-4770k": 4, "c-4790k": 4, "c-6700k": 4, "c-7700k": 4,
   "c-1800x": 8, "c-1950x": 16, "c-8700k": 6, "c-2700x": 8, "c-2990wx": 32, "c-9900k": 8, "c-3950x": 16, "c-5950x": 16,
-  "c-12900k": 16, "c-7950x": 16, "c-13900k": 24, "c-14900k": 24, "c-9950x": 16, "c-285k": 24,
+  "c-10900k": 10, "c-11900k": 8, "c-12900k": 16, "c-7950x": 16, "c-13900k": 24, "c-14900k": 24, "c-9950x": 16, "c-285k": 24,
 };
 // Chipwright chips with graphics on the chip (a weak stand-in for a card).
-const ON_CHIP_GRAPHICS = ["c-2600k", "c-3770k", "c-4770k", "c-4790k", "c-6700k", "c-7700k", "c-8700k", "c-9900k", "c-12900k", "c-13900k", "c-14900k", "c-285k", "c-7950x", "c-9950x"];
+const ON_CHIP_GRAPHICS = ["c-2600k", "c-3770k", "c-4770k", "c-4790k", "c-6700k", "c-7700k", "c-8700k", "c-9900k", "c-10900k", "c-11900k", "c-12900k", "c-13900k", "c-14900k", "c-285k", "c-7950x", "c-9950x"];
 for (const c of BENCH_CPUS) {
   c.watts = CPU_WATTS[c.id] || 10;
   c.cores = CORES[c.id] || 1;
@@ -407,9 +471,10 @@ const BUILTIN = {
   "b-imsai": 0, "b-orchard2p": 38, "b-coco": 0, "b-zx80": 0, "b-zx81": 0, "b-ti994a": 0, "b-bbcb": 0, "b-osborne": 0, "b-pc9801": 0, "b-zxspectrum": 0,
   "b-800xl": 0, "b-lisa": 150, "b-portable": 0, "b-tandy1000": 54, "b-pcjr": 0, "b-cpc464": 0, "b-c128": 0, "b-turbopc": 135, "b-iigs": 60, "b-macplus": 60,
   "b-1040st": 0, "b-pc1512": 0, "b-a500": 0, "b-mac2": 230, "b-ps2m50": 94, "b-a310": 0, "b-a1200": 0, "b-pm6100": 0, "b-imac": 0,
+  "b-a2000": 0, "b-a4000": 0, "b-nextcube": 0,
 };
 // Whole computers with the screen in the case: no display to add.
-const OWN_SCREEN = ["b-pet", "b-trs80m3", "b-mac128", "b-osborne", "b-lisa", "b-portable", "b-cpc464", "b-macplus", "b-pc1512", "b-imac"];
+const OWN_SCREEN = ["b-pet", "b-trs80m3", "b-mac128", "b-osborne", "b-lisa", "b-portable", "b-cpc464", "b-macplus", "b-pc1512", "b-imac", "b-nextcube"];
 // Cassette ports, for the tape decks: Commodious machines took only their own
 // Datasette, the Atomari its own SIO recorder; the rest took a plain recorder.
 const TAPE = {
@@ -429,6 +494,7 @@ const OWN_VIDEO = {
   "b-portable": ["composite"], "b-tandy1000": ["ttl", "composite"], "b-pcjr": ["ttl", "composite"], "b-cpc464": [], "b-c128": ["composite", "ttl"],
   "b-iigs": ["composite"], "b-macplus": [], "b-1040st": ["composite"], "b-pc1512": [], "b-a500": ["composite"], "b-mac2": ["vga"], "b-ps2m50": ["vga"],
   "b-a310": ["composite"], "b-a1200": ["composite"], "b-pm6100": ["vga"], "b-imac": [],
+  "b-a2000": ["composite"], "b-a4000": ["composite"], "b-nextcube": [],
 };
 // Expansion slots of the whole computers: the Altair's S-100 card cage, the
 // Orchard II's eight slots, the Model I's expansion edge, the PC's five ISA.
@@ -440,6 +506,8 @@ const OWN_BUS = {
   "b-zxspectrum": [], "b-800xl": [], "b-lisa": [], "b-portable": ["isa8"], "b-tandy1000": ["isa8"], "b-pcjr": [], "b-cpc464": [], "b-c128": [],
   "b-turbopc": ["isa8"], "b-iigs": ["apple"], "b-macplus": ["mac"], "b-1040st": [], "b-pc1512": ["isa8"], "b-a500": [], "b-mac2": ["mac"], "b-ps2m50": [],
   "b-a310": [], "b-a1200": [], "b-pm6100": ["mac"], "b-imac": [],
+  // The Amigas' Zorro slots and the Cube's own card slots have no cards in the game yet.
+  "b-a2000": [], "b-a4000": [], "b-nextcube": [],
 };
 // What came in the box, shown greyed as "Included with this board" on its tab.
 export const BOARD_INCLUDED = {
@@ -507,6 +575,9 @@ export const BOARD_INCLUDED = {
   "b-a1200": { case: "Wedge case with the keyboard and floppy drive", psu: "External supply brick", video: "AGA graphics: 256 colors from 16.8 million", sound: "Paula: four sampled voices in stereo", drive: "880 KB floppy drive" },
   "b-pm6100": { case: "A flat pizza-box desktop case", psu: "Supply inside the case", video: "Video on the board, out to a Mac monitor", sound: "16-bit stereo sound" },
   "b-imac": { case: "A translucent Bondi Blue all-in-one case", psu: "Supply inside the case", screen: "15-inch color screen, up to 1024 by 768", sound: "Stereo speakers in the front", drive: "CD-ROM drive, and no floppy" },
+  "b-a2000": { case: "Big desktop case with a separate keyboard and room for cards", psu: "Supply inside the case", video: "OCS graphics, 4,096 colors, out to a monitor", sound: "Paula: four sampled voices in stereo", drive: "880 KB floppy drive" },
+  "b-a4000": { case: "Desktop case with a separate keyboard", psu: "Supply inside the case", video: "AGA graphics: 256 colors from 16.8 million", sound: "Paula: four sampled voices in stereo", drive: "1.76 MB high-density floppy drive" },
+  "b-nextcube": { case: "A one-foot black magnesium cube", psu: "Supply inside the cube", screen: "17-inch grayscale display, 1120 by 832 in four grays", sound: "A DSP56001 signal processor and CD-quality stereo out" },
 };
 const MICRO = ["b-a320", "b-h610", "b-b150", "b-h67", "b-h87", "b-a620"];
 const ITX = ["b-z170i", "b-b550i", "b-z790i"];
@@ -914,19 +985,19 @@ export const BENCH_COOLERS = [
   cooler("h-cnps7000", "Zillman CNPS7000", 2003, "cool-cnps7000", ["socketa", "s478", "s754", "s939", "lga775"], 115, 105, "2003: a copper flower of fins, from a maker that went bankrupt in 2014."),
   cooler("h-ninja", "Sickle Ninja", 2005, "cool-ninja", ["s754", "s939", "lga775", "am2"], 130, 155, "2005: a heatpipe tower quiet enough to run with no fan."),
   cooler("h-212", "Cooler Mister Hyper 212", 2008, "cool-212", ["lga775", "lga1366", "lga1156", "am2", "am3"], 150, 160, "2008: a cheap heatpipe tower that sold for over a decade."),
-  cooler("h-d14", "Nocturne NH-D14", 2009, "cool-d14", [...LGA_OLD, "am2", "am3", "lga1151", "lga1151v2", "am4"], 190, 160, "2009: two towers and two fans; new mounting kits kept it going."),
+  cooler("h-d14", "Nocturne NH-D14", 2009, "cool-d14", [...LGA_OLD, "am2", "am3", "lga1151", "lga1151v2", "lga1200", "am4"], 190, 160, "2009: two towers and two fans; new mounting kits kept it going."),
   cooler("h-d15", "Nocturne NH-D15", 2014, "cool-d15", ["lga1155", "lga1150", "lga1366", ...LGA_NEW, "am3", "am4", "am5"], 220, 165, "2014: the big twin tower many water coolers couldn't beat."),
   cooler("h-tr4", "Nocturne NH-U14S TR4-SP3", 2017, "cool-tr4", ["tr4"], 250, 165, "2017: a cold plate as big as the Threadripper chip."),
   cooler("h-wraith", "Alder Wraith Prism", 2018, "cool-wraith", ["am4", "am5"], 105, 90, "2018: the boxed cooler that came with the 2700X, with a lit ring."),
-  cooler("h-drp4", "Be Calm Dark Rock Pro 4", 2018, "cool-drp4", ["lga1150", "lga1151", "lga1151v2", "lga1700", "am4", "am5"], 240, 163, "2018: a black twin tower built to be quiet."),
-  cooler("h-pa120", "Thermalwrite Peerless Assassin 120", 2021, "cool-pa120", ["lga1151v2", "lga1700", "lga1851", "am4", "am5"], 245, 155, "2021: a cheap twin tower that cooled like the dear ones."),
+  cooler("h-drp4", "Be Calm Dark Rock Pro 4", 2018, "cool-drp4", ["lga1150", "lga1151", "lga1151v2", "lga1200", "lga1700", "am4", "am5"], 240, 163, "2018: a black twin tower built to be quiet."),
+  cooler("h-pa120", "Thermalwrite Peerless Assassin 120", 2021, "cool-pa120", ["lga1151v2", "lga1200", "lga1700", "lga1851", "am4", "am5"], 245, 155, "2021: a cheap twin tower that cooled like the dear ones."),
   cooler("h-d15g2", "Nocturne NH-D15 G2", 2024, "cool-d15g2", ["lga1700", "lga1851", "am4", "am5"], 260, 168, "2024: the twin tower redone for hotter chips."),
   aio("a-h50", "Coresail H50", 2009, "cool-h50", ["lga775", "lga1366", "lga1156", "lga1155", "am2", "am3"], 150, 120, "2009: a sealed water loop with a 120 mm radiator, nothing to fill."),
   aio("a-h100", "Coresail H100", 2011, "cool-h100", ["lga775", "lga1366", "lga1156", "lga1155", "lga1150", "am3"], 220, 240, "2011: a 240 mm radiator."),
   aio("a-x61", "Nexzy Kraken X61", 2014, "cool-x61", ["lga1150", "lga1155", "lga1151", "lga1366", "am3"], 250, 280, "2014: a 280 mm radiator."),
-  aio("a-h150", "Coresail H150i Pro", 2018, "cool-h150", ["lga1150", "lga1151", "lga1151v2", "am4", "tr4"], 300, 360, "2018: a 360 mm radiator."),
-  aio("a-lf420", "Antarctic Liquid Freezer II 420", 2019, "cool-lf420", ["lga1151", "lga1151v2", "lga1700", "am4", "am5", "tr4"], 350, 420, "2019: a 420 mm radiator with a fan on the pump for the board."),
-  aio("a-x73", "Nexzy Kraken X73", 2019, "cool-x73", ["lga1151v2", "lga1700", "am4", "am5", "tr4"], 300, 360, "2019: a 360 mm radiator."),
+  aio("a-h150", "Coresail H150i Pro", 2018, "cool-h150", ["lga1150", "lga1151", "lga1151v2", "lga1200", "am4", "tr4"], 300, 360, "2018: a 360 mm radiator."),
+  aio("a-lf420", "Antarctic Liquid Freezer II 420", 2019, "cool-lf420", ["lga1151", "lga1151v2", "lga1200", "lga1700", "am4", "am5", "tr4"], 350, 420, "2019: a 420 mm radiator with a fan on the pump for the board."),
+  aio("a-x73", "Nexzy Kraken X73", 2019, "cool-x73", ["lga1151v2", "lga1200", "lga1700", "am4", "am5", "tr4"], 300, 360, "2019: a 360 mm radiator."),
   aio("a-lf3", "Antarctic Liquid Freezer III 360", 2024, "cool-lf3", ["lga1700", "lga1851", "am4", "am5"], 330, 360, "2024: a 360 mm radiator with a contact frame for LGA1700."),
   cooler("h-systemsaver", "Kenwick System Saver", 1981, "cool-systemsaver", ["6502"], 4, 0, "1981: a fan and surge protector that clipped to the side of an Orchard II."),
   cooler("h-vapochill", "Aseptic VapoChill", 2001, "cool-vapochill", ["socketa", "s478", "slot1"], 200, 60, "2001: a case with a compressor that chills the CPU below freezing, the first phase-change cooler sold for PCs."),
@@ -993,8 +1064,8 @@ const MULTI = {
 };
 for (const card of BENCH_CARDS) card.multi = MULTI[card.id] || null;
 const BOTH = ["b-x58", "b-x58c", "b-p55", "b-p67", "b-z68", "b-z77", "b-z87", "b-z97", "b-z170", "b-z270", "b-z370", "b-z390", "b-990fx",
-  "b-x370", "b-x470", "b-x570", "b-x399", "b-zenith", "b-z690", "b-z690d4", "b-z790", "b-x670e", "b-z890"];
-const CF_ONLY = ["b-p35", "b-790fx", "b-x48", "b-890fx", "b-b350", "b-b450", "b-b550"];
+  "b-x370", "b-x470", "b-x570", "b-x399", "b-zenith", "b-z690", "b-z690d4", "b-z790", "b-x670e", "b-z890", "b-z490", "b-z590"];
+const CF_ONLY = ["b-p35", "b-790fx", "b-x48", "b-890fx", "b-b350", "b-b450", "b-b550", "b-p45", "b-790fx-am3"];
 for (const b of BENCH_BOARDS) b.multi = BOTH.includes(b.id) ? ["sli", "cf"] : CF_ONLY.includes(b.id) ? ["cf"] : b.id === "b-lanparty" ? ["sli"] : [];
 // Which board support a card's link needs.
 export const MULTI_FAMILY = { sli: "sli", nvlink: "sli", cf: "cf", xdma: "cf" };
@@ -1068,7 +1139,7 @@ const LOST_TO = { "r-hddvd": "med-bd", "n-tokenring": "net-100", "b-915btx": "ca
 
 export const BENCH_PARTS = [...BENCH_BOARDS, ...BENCH_CPUS, ...BENCH_STICKS, ...BENCH_CACHES, ...BENCH_CARDS, ...BENCH_MONITORS, ...BENCH_BRIDGES, ...BENCH_ACCELS, ...BENCH_ADDINS, ...BENCH_SOUND, ...BENCH_PSUS, ...BENCH_CASES, ...BENCH_FPUS, ...BENCH_DRIVES, ...BENCH_MEDIA, ...BENCH_NET, ...BENCH_MODEMS, ...BENCH_COOLERS];
 // The most memory these boards really took, in MB, however it is split.
-const MEM_CAP = { "b-deskpro": 10, "b-a310": 4, "b-a1200": 10 };
+const MEM_CAP = { "b-deskpro": 10, "b-a310": 4, "b-a1200": 10, "b-a2000": 9, "b-a4000": 16, "b-nextcube": 64 };
 for (const b of BENCH_BOARDS) if (MEM_CAP[b.id]) b.memCap = MEM_CAP[b.id];
 for (const part of BENCH_PARTS) if (LOST_TO[part.id]) part.retiredBy = LOST_TO[part.id];
 // Parts added from the 2026 hardware audit. Their icons are first drafts
@@ -1079,6 +1150,15 @@ export const AUDIT_PARTS = new Set([
   // Second audit, P1.
   "p-atx12v", "m-2107", "m-tms4030", "m-4027", "m-4mcd", "m-16mcs", "b-1040st", "b-420tx", "b-4dx2", "b-800xl", "b-850", "b-a1200", "b-a310", "b-a500", "b-bbcb", "b-bp6", "b-c128", "b-coco", "b-cpc464", "b-iigs", "b-imac", "b-imsai", "b-lisa", "b-mac2", "b-macplus", "b-neat", "b-orchard2p", "b-osborne", "b-pc1512", "b-pc9801", "b-pcjr", "b-pm6100", "b-portable", "b-ps2m50", "b-tandy1000", "b-ti994a", "b-turbopc", "b-zx80", "b-zx81", "b-zxspectrum", "c-486dx2", "c-65c816", "c-68020", "c-68030", "c-68040", "c-6809", "c-8502", "c-am5x86", "c-arm2", "c-p3-1000", "c-ppc601", "c-ppc750", "d-7200-10", "d-hardcard", "d-st412", "h-vapochill", "o-hst", "o-vicmodem", "r-12mb", "r-1541", "r-810", "r-usbkey", "s-sc55", "v-4870", "v-millennium", "v-ti4600", "y-1084s",
 ]);
+
+// Parts from the RAM and chipset pass (Dec 8, 2026) whose art isn't drawn
+// yet: each keeps its own icon hook (/icons/bench/<id>.png) for the art
+// lane, and shows the greyed ICON SOON tile (the placeholder picture) until
+// that file exists. The Museum-only workstations are in museum.js.
+export const ICON_QUEUE = new Set([
+  "b-815e", "b-pro133a", "b-nf3gb", "b-p45", "b-790fx-am3", "b-h55", "b-b460", "b-z490", "b-b560", "b-z590", "b-x870e", "b-a2000", "b-a4000", "b-nextcube", "c-10900k", "c-11900k", "c-ph2-955", "m-simm72-4", "m-ddr333", "m-ddr2-533", "m-ddr3-1066", "m-ddr3-1866", "m-ddr3-2400", "m-ddr4-2400", "m-ddr4-3000", "m-ddr5-5200", "m-ddr5-5600", "m-ddr5-6400",
+]);
+for (const part of BENCH_PARTS) if (ICON_QUEUE.has(part.id)) part.iconSoon = true;
 
 // R&D a second for each point of CPU perf at full memory. Tuned in the
 // simulation so the bench adds about a tenth of what the research servers make.

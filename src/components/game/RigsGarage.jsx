@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { HUB_ROUTE } from "@/lib/hub";
+import { onIconError } from "@/lib/iconFallback";
 import {
   RIGS_CAP,
   RIGS_ICON,
@@ -24,6 +25,7 @@ function RigThumb({ thumbs, name }) {
           key={`${part.id}-${i}`}
           src={part.icon}
           alt=""
+          onError={onIconError}
           width={i === 0 ? 40 : 28}
           height={i === 0 ? 40 : 28}
           className={`pixel-art object-contain ${i === 0 ? "h-10 w-10" : "h-7 w-7"}`}
@@ -42,7 +44,7 @@ function PartLine({ slots }) {
       {slots.filter((slot) => slot.name !== "—").map((part) => (
         <span key={part.slot} className="flex min-w-0 items-center gap-1">
           {part.icon ? (
-            <img src={part.icon} alt="" width={16} height={16} className="pixel-art h-4 w-4 shrink-0 border border-[var(--game-border-strong)] bg-[var(--game-bg)] object-contain" />
+            <img src={part.icon} alt="" onError={onIconError} width={16} height={16} className="pixel-art h-4 w-4 shrink-0 border border-[var(--game-border-strong)] bg-[var(--game-bg)] object-contain" />
           ) : null}
           <span className="font-pixel text-[0.45rem] leading-4 text-[var(--game-muted)]">{part.slot}</span>
           <span className="font-term text-base leading-4 text-[var(--game-fg)]">{part.name}</span>

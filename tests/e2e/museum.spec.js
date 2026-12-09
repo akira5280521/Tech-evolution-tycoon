@@ -74,7 +74,8 @@ test("decade chips, room renames, and the 1940s gap", async ({ page }) => {
   await page.click("[data-room='boards']");
   const tiles = page.locator("[data-museum-grid] [data-exhibit]");
   expect(await tiles.count()).toBeGreaterThan(0);
-  const years = await tiles.locator("span").allTextContents();
+  // The year label, not the empty NEW dot on pieces not opened yet.
+  const years = await tiles.locator("span:not([data-new-dot])").allTextContents();
   expect(years.every((y) => y === "1990s" || (Number(y) >= 1990 && Number(y) <= 1999))).toBe(true);
 });
 
@@ -128,4 +129,12 @@ test("pieces you don't own are dark silhouettes; owned ones are in full color", 
     return g.getImageData(0, 0, 1, 1).data[3];
   });
   expect(clear).toBe(0);
+});
+
+test("Museum-only workstations hang in MOTHERBOARDS with the ICON SOON placeholder", async ({ page }) => {
+  await open(page, "/more#museum", "late");
+  await page.click("[data-room='boards']");
+  const tile = page.locator("[data-exhibit='b-indy']");
+  await expect(tile).toHaveAttribute("data-status", "seen");
+  await expect(tile.locator("img[data-icon-soon]")).toHaveAttribute("src", "/icons/placeholder-era.svg");
 });

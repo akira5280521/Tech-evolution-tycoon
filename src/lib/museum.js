@@ -30,6 +30,17 @@ export const PERIPHERALS = [
   { id: "ms-superlight", kind: "mouse", name: "Logiclick G Pro X Featherweight", year: 2020, spec: "2020: wireless and only 63 grams." },
 ].map((p) => ({ ...p, icon: `/icons/museum/${p.id}.png`, museumOnly: true }));
 
+// Workstations that are only exhibits (RAM and chipset pass, Dec 8, 2026):
+// their CPUs (SPARC, MIPS) have no bench board, so they hang in the
+// MOTHERBOARDS room and open when the player's year reaches theirs. Each keeps
+// its icon hook (/icons/bench/<id>.png) for the art lane and shows the ICON
+// SOON placeholder until it is drawn.
+export const MUSEUM_BOARDS = [
+  { id: "b-ss1", kind: "board", name: "Sunrise SPARCstation 1", year: 1989, spec: "1989: a 20 MHz SPARC chip and up to 64 MB on 30-pin SIMMs fitted in fours, in a flat pizza-box case; a Unix workstation on a desk." },
+  { id: "b-indigo2", kind: "board", name: "Silicon Pictures Indigo2", year: 1992, spec: "1992: a MIPS R4000 and twelve 72-pin SIMM slots filled in fours, in a teal desktop case built for 3D graphics work." },
+  { id: "b-indy", kind: "board", name: "Silicon Pictures Indy", year: 1993, spec: "1993: a 100 MHz MIPS R4000PC, 16 or 32 MB to start and up to 256 MB, and a video camera on top as standard; the low-cost graphics workstation." },
+].map((p) => ({ ...p, icon: `/icons/bench/${p.id}.png`, iconSoon: true, museumOnly: true }));
+
 const benchKinds = (...kinds) => (p) => (p.fits || []).includes("bench") && kinds.includes(p.kind);
 
 // Compact section-bar labels. PERIPHERALS is abbreviated so four tabs fit
@@ -62,7 +73,7 @@ export const WINGS = [
     id: "parts",
     name: "PC PARTS",
     rooms: [
-      { id: "boards", name: "MOTHERBOARDS", match: benchKinds("board") },
+      { id: "boards", name: "MOTHERBOARDS", match: (p) => benchKinds("board")(p) || (p.museumOnly && p.kind === "board") },
       { id: "cpus", name: "CPUS", match: benchKinds("cpu", "fpu") },
       { id: "memory", name: "MEMORY", match: benchKinds("stick", "cache") },
       { id: "graphics", name: "GRAPHICS", match: benchKinds("video", "bridge", "accel") },
@@ -122,7 +133,7 @@ export const STATUS_LABEL = { owned: "IN USE", open: "RESEARCHED", retired: "OUT
 export function roomItems(roomId) {
   for (const wing of WINGS) {
     const room = wing.rooms.find((r) => r.id === roomId);
-    if (room) return [...PARTS, ...PERIPHERALS].filter((p) => !p.soon && room.match(p)).sort((a, b) => a.year - b.year);
+    if (room) return [...PARTS, ...PERIPHERALS, ...MUSEUM_BOARDS].filter((p) => !p.soon && room.match(p)).sort((a, b) => a.year - b.year);
   }
   return [];
 }
@@ -149,9 +160,10 @@ export function wingCounts(state, wing, { decade = null } = {}) {
   );
 }
 
-// Every hardware exhibit (parts and peripherals, nothing still "coming soon").
+// Every hardware exhibit (parts, peripherals and the Museum-only
+// workstations, nothing still "coming soon").
 export function allExhibits() {
-  return [...PARTS.filter((p) => !p.soon), ...PERIPHERALS];
+  return [...PARTS.filter((p) => !p.soon), ...PERIPHERALS, ...MUSEUM_BOARDS];
 }
 
 // Decade chips run from the earliest exhibit through the latest, inclusive,

@@ -1248,6 +1248,7 @@ export const SOCKET_NAMES = {
   socketa: "Socket A", s478: "Socket 478", s754: "Socket 754", s939: "Socket 939", lga775: "LGA775", am2: "AM2+",
   lga1366: "LGA1366", lga1155: "LGA1155", am3: "AM3+", lga1150: "LGA1150", lga1151: "LGA1151",
   am4: "AM4", tr4: "TR4", lga1156: "LGA1156", lga1151v2: "LGA1151 (300-series)", lga1700: "LGA1700", am5: "AM5", lga1851: "LGA1851",
+  lga1200: "LGA1200", 68040: "68040",
 };
 const PSU_FORM_NAMES = { xt: "an XT", at: "an AT", atx: "an ATX", matx: "an ATX", eatx: "an ATX", itx: "an ATX or SFX", sfx: "an SFX" };
 export const MEM_NAMES = {

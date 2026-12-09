@@ -24,8 +24,6 @@ from icon_batch3b_boards import bevel, cast, fill, light, shine  # noqa: E402
 from shrink_icons import save_small  # noqa: E402
 
 R.update({
-    # purple-grey ceramic of the early 8080 packages
-    "cerpur": [(30, 22, 40), (58, 46, 72), (92, 78, 104), (128, 114, 134), (166, 152, 166), (204, 192, 198)],
     # the green organic substrate under an LGA775 heat spreader
     "subgrn": [(6, 22, 14), (12, 40, 24), (22, 62, 36), (36, 88, 50), (60, 120, 70), (100, 160, 104)],
     # the SECC cartridge's dark grey shell
@@ -128,47 +126,47 @@ def dip(ic, body, legs, lid=None, seal=None, top=24, bottom=104, x0=46, x1=82, d
 
 
 def c8080():
-    """8080 (1974) in its purple-grey ceramic DIP with the gold lid over the
-    die, top-down. Sources: Intel 8080 photos (C8080A: a 40-pin ceramic
-    DIP, gold lid, gold-plated legs). Landmarks: the long DIP, the gold lid,
-    the pin-1 notch and dot, the gold legs. FLAG: package colour (both
-    purple-grey and white ceramic versions were made)."""
+    """8080 (1974), the C8080A in its side-brazed ivory ceramic DIP, top-down.
+    Sources: the sourced notes in icon_batch3b_cpus.py (side-brazed warm
+    ivory ceramic DIP40, a dark seal line, gold lid, gold leads); Intel
+    8080 photos. Landmarks: the long DIP, the gold lid, the dark seal
+    lines, gold legs, the pin-1 notch and dot. FLAG: exact ceramic tint."""
     ic = Icon()
-    dip(ic, "cerpur", "gold", lid="gold")
+    dip(ic, "ivory", "gold", lid="gold", seal="chipb")
     return finish(ic, [((53, 48, 76, 82), lambda p: p[0] > 150 and p[2] < 150, 2, 7)], [(54, 49), (55, 49), (54, 50)])
 
 
 def c6502():
-    """6502 (1975) in a white ceramic DIP, top-down. Sources: MOS 6502
-    photos (40-pin DIP; early parts in white ceramic, later in plastic).
-    Landmarks: the ivory body, tinned legs, the notch and pin-1 dot.
-    FLAG: ceramic over plastic, chosen so it does not match the 8088."""
+    """6502 (1975), the first "MCS" 6502 in white ceramic, top-down. Sources:
+    the sourced notes in icon_batch3b_cpus.py (white ceramic DIP40, plain
+    top); MOS 6502 photos. Landmarks: the plain white body with no lid or
+    seal line, tinned legs, the notch and pin-1 dot."""
     ic = Icon()
-    dip(ic, "ivory", "tinned")
+    dip(ic, "offwhite", "tinned")
     return finish(ic, [((47, 25, 82, 104), lambda p: sum(p) > 240, 2, 14)], [(47, 25), (48, 25), (47, 26)])
 
 
 def cz80():
-    """Z80 (1976) in a grey-black CERDIP, top-down. Sources: Zilog Z80
-    photos (40-pin DIP; ceramic CERDIP with the glass seal showing along
-    the sides, and plastic). Landmarks: the dark ceramic body, the pale
-    glass seal lines down both sides, tinned legs, the notch. FLAG:
-    CERDIP over plastic."""
-    ic = Icon()
-    dip(ic, "cerdip", "tinned", seal="silk")
-    return finish(ic, [], [(48, 26), (49, 26)])
-
-
-def c8088():
-    """8088 (1979) in a black plastic DIP, top-down. Sources: Intel 8088
-    photos (40-pin plastic DIP, as in the IBM PC). Landmarks: the black
-    moulded body with its ejector-pin circles at both ends, tinned legs,
-    the notch and pin-1 dot. No markings."""
+    """Z80 (1976) in black plastic, top-down. Sources: the sourced notes in
+    icon_batch3b_cpus.py (black plastic DIP40, tinned leads); Zilog Z80
+    photos. Landmarks: the black moulded body with its two ejector-pin
+    circles, tinned legs, the notch and pin-1 dot. No markings."""
     ic = Icon()
     dip(ic, "chipb", "tinned")
     for cy in (38, 84):                                       # moulding marks
         bevel(ic, 59, cy, 69, cy + 8, "chipb", 1)
     return finish(ic, [], [(47, 25), (48, 25)])
+
+
+def c8088():
+    """8088 (1979) as in the IBM PC, in a CERDIP, top-down. Sources: the
+    sourced notes in icon_batch3b_cpus.py (CERDIP40: ivory ceramic halves
+    with the darker glass seal line, no lid); Intel 8088 photos. Landmarks:
+    the ivory body, the dark seal lines down both sides, tinned legs, the
+    notch and pin-1 dot. FLAG: exact tint."""
+    ic = Icon()
+    dip(ic, "cer", "tinned", seal="chipb")
+    return finish(ic, [], [(48, 26), (49, 26)])
 
 
 def c286():
@@ -247,8 +245,9 @@ def cp2():
 
 
 def ctbird():
-    """Athlon Thunderbird (2000), Socket A, top-down. Sources: AMD
-    Thunderbird photos (ceramic Socket A package; the bare die in the middle
+    """Athlon Thunderbird (2000), Socket A, top-down. Sources: the sourced
+    notes in icon_batch3b_cpus.py (brown ceramic Socket A package, bare die,
+    four pads, bridge dots); AMD Thunderbird photos (ceramic Socket A package; the bare die in the middle
     with four foam pads at the corners; the L1 bridges near the die; a
     pin-1 marker at one corner). Landmarks: the ceramic square, the dark
     bare die, the four foam pads, the gold bridge dots, the pin-1 corner.
@@ -256,7 +255,7 @@ def ctbird():
     ic = Icon()
     x0, y0, s = 24, 24, 80
     cast(ic, x0, y0, x0 + s, y0 + s, "mask70", 0, 3)
-    bevel(ic, x0, y0, x0 + s, y0 + s, "cer", 2)
+    bevel(ic, x0, y0, x0 + s, y0 + s, "brownp", 3)
     for px, py in ((10, 10), (s - 16, 10), (10, s - 16), (s - 16, s - 16)):
         bevel(ic, x0 + px, y0 + py, x0 + px + 6, y0 + py + 6, "foam", 2)
     bevel(ic, x0 + 30, y0 + 32, x0 + 50, y0 + 48, "pblue", 1)  # bare die

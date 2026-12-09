@@ -140,6 +140,8 @@ Errata and decisions for "Claude - Per-Item Hardware Art Reference Sheet (SotN 1
 
 Mapped by the row's own icon path where that names a catalog part (94), by name and spec where the row uses the sheet's own memory IDs or another spelling (22), and left unmapped where the catalog has no such part (21: sheet-only capacities and parts the game does not have). Unmapped rows need no art; they are listed so the sheet can be cleaned.
 
+The 22 name-and-spec mappings were approved by the owner on Dec 9, 2026. Mappings 1-21 match the catalog part's capacity, type and speed exactly. frontier maps to the in-game id "frontier", which is a facility (src/lib/facilities.js) and a compute record (src/lib/compute.js), not a bench part in src/lib/benchParts.js.
+
 | Sheet ID | Sheet name | Sheet icon stem | Catalog ID | Matched by |
 |---|---|---|---|---|
 | kaabnavz | MOS 6510 | c-6510 | c-6510 | icon path |
@@ -278,4 +280,4 @@ Mapped by the row's own icon path where that names a catalog part (94), by name 
 | asciblue | Inland ASCI Blue Pacific (IBM ASCI Blue Pacific RS/6000) | asciblue | no catalog part | none |
 | earthsim | NEC Earth Simulator Supercomputer (NEC SX-6 Vector) | earthsim | earthsim | icon path |
 | bluegene | Inland Blue Gene/L Supercomputer (IBM Blue Gene/L) | bluegene | bgl | name and spec |
-| frontier | HPE Cray Frontier Supercomputer (OLCF Frontier ExaFLOPS) | frontier | frontier | name and spec |
+| frontier | HPE Cray Frontier Supercomputer (OLCF Frontier ExaFLOPS) | frontier | frontier (facility, not a bench part) | name and spec |

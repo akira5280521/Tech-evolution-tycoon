@@ -1,0 +1,1822 @@
+"""Icon batch 3b, boards, redone in mini-batches of 8-10 (owner, Dec 8, 2026).
+Each board is composed by hand in its own function from its checked
+layout: no shared board renderer, no auto-placed parts, no text. The source
+notes for each board are in its docstring; anything not confirmed is
+marked FLAG.
+
+Mini-batch 1 (1975-1979, approved Dec 8): b-altair, b-altair680, b-imsai,
+b-orchard1, b-orchard2, b-orchard2p, b-pet, b-trs80, b-ti994.
+Mini-batch 2 (1980-1984, approved Dec 8): b-trs80m3 (tan on the next pass,
+owner), b-vic20, b-c64, b-orchard2e, b-5150, b-5160, b-at, b-deskpro86,
+b-mac128.
+Mini-batch 3 (1980-1989, approved Dec 8): b-amiga1000, b-520st, b-ps2m30,
+b-deskpro, b-deskpro386s, b-deskpro486, b-coco, b-zx81, b-ti994a.
+Mini-batch 4 (1981-1984, approved Dec 8): b-bbcb, b-pc9801, b-zxspectrum,
+b-800xl, b-lisa, b-portable, b-tandy1000, b-pcjr, b-cpc464 (gate array
+shield box per the owner's tweak).
+Mini-batch 5 (1985-1987, approved Dec 8): b-c128, b-turbopc, b-iigs,
+b-macplus, b-1040st, b-pc1512, b-neat, b-a500, b-mac2.
+Mini-batch 6 (1987-1992, the last of Part A): b-ps2m50, b-a310, b-4dx2,
+b-420tx, b-vlb, b-a1200.
+
+Camera (owner, Dec 8, docs/game-rules.md "Camera and framing"): straight
+top-down for boards, straight front elevation for front-panel systems; no
+three-quarter views. About five bold landmarks, all inside x and y 18-110
+(the bench list zooms 1.4x and shows only that middle area), readable at
+128, at 64 px and in that crop.
+
+Light (Symphony of the Night): a warm key light from the top left with
+half-step dithered falloff to the bottom right, raised parts lit on their
+top and left edges and dark on their bottom and right, a cast shadow down
+and right, the outline, and a cold 1 px rim on the right and lower right.
+
+Usage: python3 scripts/art/icon_batch3b_boards.py [public/icons]
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from icon_batch0 import N, R, RIM, SHADOW, Icon  # noqa: E402
+from icon_batch1 import cap_colours, floor_shadow  # noqa: E402
+import icon_batch2  # noqa: E402,F401
+import icon_batch3  # noqa: E402,F401
+import icon_batch3c  # noqa: E402,F401
+import icon_batch3b_cpus  # noqa: E402,F401
+from shrink_icons import save_small  # noqa: E402
+
+R.update({
+    # deep 1970s solder mask (owner, Dec 8: dark green on all nine boards)
+    "mask70": [(3, 12, 12), (6, 24, 20), (10, 38, 28), (16, 56, 38), (28, 80, 50), (54, 116, 70), (96, 156, 96)],
+    # tinned copper showing through on the Apple I (owner: yellow/tan traces)
+    "tinned": [(40, 34, 18), (84, 70, 34), (138, 116, 58), (190, 166, 96), (232, 214, 150)],
+    "silk": [(70, 84, 78), (130, 146, 132), (196, 206, 190), (236, 240, 226)],
+    "sprague": [(6, 14, 46), (14, 32, 92), (28, 62, 150), (62, 112, 206), (130, 176, 240), (206, 226, 255)],
+    "panel": [(5, 5, 9), (12, 12, 18), (22, 22, 30), (34, 34, 46), (54, 54, 70), (86, 86, 104)],
+    "ledred": [(70, 6, 10), (150, 16, 20), (230, 40, 36), (255, 120, 100), (255, 200, 180)],
+    "paddle_r": [(48, 6, 12), (104, 14, 22), (170, 32, 36), (222, 76, 70), (252, 150, 128), (255, 210, 190)],
+    "paddle_b": [(8, 12, 46), (16, 34, 104), (30, 66, 170), (74, 120, 224), (150, 186, 250), (212, 228, 255)],
+    "imsai_blue": [(6, 14, 40), (12, 30, 78), (22, 52, 122), (40, 82, 166), (80, 126, 206), (150, 186, 236)],
+    "chipb": [(6, 6, 12), (12, 12, 20), (22, 22, 32), (36, 36, 50), (58, 58, 76), (92, 94, 112)],
+    "cer": [(60, 46, 58), (110, 96, 100), (164, 150, 140), (212, 200, 180), (240, 232, 210), (252, 248, 236)],
+    "case_g": [(26, 28, 40), (54, 58, 74), (88, 92, 106), (128, 132, 142), (170, 172, 176), (210, 210, 206), (238, 236, 226)],
+    "shield": [(30, 32, 44), (62, 66, 82), (104, 108, 120), (150, 152, 158), (196, 196, 194), (232, 230, 220), (252, 250, 240)],
+    "ribbon": [(60, 60, 70), (110, 110, 118), (160, 160, 164), (206, 206, 204)],
+    # the brown VL-Bus extension connector (Wikipedia: "often colored a distinctive brown")
+    "vlbrown": [(30, 18, 10), (58, 36, 20), (92, 60, 34), (128, 88, 52), (168, 122, 78), (206, 160, 110)],
+    # phenolic tan/brown board (owner, Dec 8: the TRS-80 Model III)
+    "phenolic": [(34, 22, 12), (62, 42, 22), (98, 70, 36), (138, 104, 58), (176, 142, 88), (212, 184, 130), (238, 220, 176)],
+})
+
+NOLIGHT = {"ledred"}
+BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
+
+
+# --------------------------------------------------------------- 2D helpers
+def fill(ic, x0, y0, x1, y1, m, st):
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            ic.put(x, y, m, st)
+
+
+def bevel(ic, x0, y0, x1, y1, m, base=2):
+    """A raised flat part seen straight on: top row and left column catch
+    the key light, bottom row and right column fall into shadow."""
+    fill(ic, x0, y0, x1, y1, m, base)
+    for x in range(x0, x1):
+        ic.put(x, y0, m, base + 2)
+        ic.put(x, y1 - 1, m, base - 1)
+    for y in range(y0 + 1, y1 - 1):
+        ic.put(x0, y, m, base + 1)
+        ic.put(x1 - 1, y, m, base - 1)
+
+
+def cast(ic, x0, y0, x1, y1, m, st=0, d=1):
+    """The shadow a raised part casts down and right onto the surface below."""
+    for y in range(y0 + d, y1 + d):
+        ic.put(x1 - 1 + d, y, m, st)
+    for x in range(x0 + d, x1 + d):
+        ic.put(x, y1 - 1 + d, m, st)
+
+
+def drop(ic, x0, y0, x1, y1, d=3):
+    """The whole board's shadow on the ground, down and right."""
+    for y in range(y0 + d, y1 + d):
+        for x in range(x0 + d, x1 + d):
+            if x >= x1 or y >= y1:
+                ic.raw(x, y, SHADOW)
+
+
+def board(ic, x0, y0, x1, y1, m="mask70", holes=True):
+    drop(ic, x0, y0, x1, y1)
+    bevel(ic, x0, y0, x1, y1, m, 3)
+    if holes:
+        for (x, y) in ((x0 + 2, y0 + 2), (x1 - 4, y0 + 2), (x0 + 2, y1 - 4), (x1 - 4, y1 - 4)):
+            fill(ic, x, y, x + 2, y + 2, "steel", 5)
+            ic.put(x + 1, y + 1, "steel", 2)
+
+
+def chip(ic, x0, y0, w, h, m="chipb", legs=True, under="mask70"):
+    """A DIP seen from above: legs along both long sides, pin-1 notch."""
+    cast(ic, x0, y0, x0 + w, y0 + h, under, 0)
+    bevel(ic, x0, y0, x0 + w, y0 + h, m, 2)
+    if legs:
+        if w >= h:
+            for x in range(x0 + 1, x0 + w - 1, 2):
+                ic.put(x, y0 - 1, "steel", 5)
+                ic.put(x, y0 + h, "steel", 3)
+        else:
+            for y in range(y0 + 1, y0 + h - 1, 2):
+                ic.put(x0 - 1, y, "steel", 5)
+                ic.put(x0 + w, y, "steel", 3)
+    if w >= h:
+        ic.put(x0, y0 + h // 2, m, 0)
+    else:
+        ic.put(x0 + w // 2, y0, m, 0)
+
+
+def gold_edge(ic, x0, y0, x1, y1, m="mask70"):
+    """A card edge: board tab with gold fingers."""
+    bevel(ic, x0, y0, x1, y1, m, 3)
+    for x in range(x0 + 1, x1 - 1, 2):
+        for y in range(y0 + 1, y1 - 1):
+            ic.put(x, y, "gold", 4 if y == y0 + 1 else 3)
+
+
+def light(ic):
+    """Key light from the top left with half-step dithered falloff, a warm
+    graze on upper edges, then the outline and the cold 1 px rim."""
+    look = {}
+    for m, r in R.items():
+        for i, col in enumerate(r):
+            look.setdefault(col, (m, i))
+    keep = dict(ic.p)
+    for (x, y), col in keep.items():
+        if col == SHADOW or col not in look:
+            continue
+        m, i = look[col]
+        if m in NOLIGHT:
+            continue
+        t = (x * 0.6 + y * 0.4) / N
+        d = (0.5 - t) * 5.0
+        base = int(d // 1)
+        hs = base + (1 if (d - base) * 16 > BAYER[y % 4][x % 4] else 0)
+        up = (x, y - 1) not in keep or keep[(x, y - 1)] == SHADOW
+        if up and x < N * 0.6:
+            hs += 2
+        r = R[m]
+        lo = max(0, min(len(r) - 1, i + hs // 2))
+        if hs % 2 and lo + 1 < len(r):
+            a, b = r[lo], r[lo + 1]
+            ic.raw(x, y, tuple((a[j] + b[j]) // 2 for j in range(3)))
+        else:
+            ic.raw(x, y, r[lo])
+    shadow = {q for q, col in ic.p.items() if col == SHADOW}
+    for q in shadow:
+        del ic.p[q]
+    ic.outline()
+    ink = (R["ink"][0], R["ink"][2])
+    rows, cols = {}, {}
+    for (x, y), col in ic.p.items():
+        if col in ink:
+            continue
+        rows[y] = max(rows.get(y, -1), x)
+        cols[x] = max(cols.get(x, -1), y)
+    for y, x in rows.items():
+        ic.raw(x, y, RIM[1] if y % 3 else RIM[0])
+    for x, y in cols.items():
+        if x > N * 0.55 and ic.p.get((x, y)) not in RIM:
+            ic.raw(x, y, RIM[0])
+    from PIL import Image
+    im = Image.new("RGB", (N, N), (13, 14, 32))
+    px = im.load()
+    for (x, y) in shadow:
+        if (x, y) not in ic.p:
+            px[x, y] = SHADOW
+    for (x, y), col in ic.p.items():
+        px[x, y] = col
+    return im
+
+
+def shine(im, box, test, width=2, gap=8):
+    """Diagonal shine bands on polished metal, after the light pass."""
+    px = im.load()
+    x0, y0, x1, y1 = box
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            if (x + y) % (width + gap) < width and test(px[x, y]):
+                r, g, b = px[x, y]
+                k = 0.5 if (x + y) % (width + gap) == 0 else 0.3
+                px[x, y] = (int(r + (252 - r) * k), int(g + (250 - g) * k), int(b + (236 - b) * k))
+    return im
+
+
+# ------------------------------------------------- mini-batch 1: elevations
+def altair():
+    """Altair 8800 (1975), front elevation of the CPU card standing in the
+    backplane. Sources: Computer History Museum images (green boards);
+    TechRepublic / Vintage-Computer.com (4-slot backplane boards chained);
+    NeoTeo (the CPU card's 8080 is a white ceramic chip). Landmarks: the
+    CPU card face with the white 8080, the regulator heatsink on its top
+    edge, the taller memory card showing above it from the slot behind,
+    the black slot connector and the backplane edge below. FLAG: the
+    chained backplanes run away from the viewer and can't show in an
+    elevation; chip counts simplified to large parts."""
+    ic = Icon(); floor_shadow(ic, 64, 104, 46, 4)
+    bevel(ic, 26, 20, 102, 30, "mask70", 2)                  # memory card behind, its top
+    for x in range(30, 98, 12):
+        chip(ic, x, 22, 9, 6, legs=False)
+    bevel(ic, 18, 94, 110, 100, "mask70", 3)                 # backplane edge
+    bevel(ic, 22, 88, 106, 95, "panel", 2)                   # slot connector
+    for x in range(24, 104, 2):
+        ic.put(x, 89, "gold", 3)
+    bevel(ic, 24, 32, 104, 90, "mask70", 3)                  # the CPU card
+    chip(ic, 32, 50, 30, 9, "cer")                           # 8080
+    chip(ic, 70, 50, 14, 8)
+    chip(ic, 32, 68, 14, 7)
+    chip(ic, 52, 68, 14, 7)
+    chip(ic, 72, 68, 14, 7)
+    for x in range(84, 100):                                 # regulator heatsink fins
+        for y in range(34, 46):
+            ic.put(x, y, "alu", 5 if y == 34 else (4 if x % 3 == 0 else 2))
+    cast(ic, 84, 34, 100, 46, "mask70", 0)
+    for x in range(26, 102, 2):                              # gold fingers into the slot
+        ic.put(x, 87, "gold", 4)
+    return light(ic)
+
+
+def altair680():
+    """Altair 680 (1975), front elevation of the front-panel board on the
+    main board. Sources: Smithsonian (blue and grey cabinet, black face);
+    MITS sheets (almost all circuitry on one large board; the front-panel
+    board on a 100-contact edge connector; switches and LEDs for 16 address
+    and 8 data lines); AtariAge (about 25 switches); owner, Dec 8 (dark green
+    mask on both boards). Landmarks: the panel board, its LED strip, the
+    toggle row, the 100-contact connector under it, the main board's edge
+    and its tallest part (the regulator heatsink) behind. FLAG: 24 toggles
+    drawn."""
+    ic = Icon(); floor_shadow(ic, 64, 104, 46, 4)
+    fill(ic, 84, 38, 100, 50, "alu", 3)                      # regulator heatsink behind the panel
+    for x in range(84, 100, 3):
+        for y in range(38, 50):
+            ic.put(x, y, "alu", 5 if y == 38 else 1)
+    bevel(ic, 18, 94, 110, 100, "mask70", 3)                 # main board edge
+    bevel(ic, 20, 86, 108, 95, "panel", 2)                   # 100-contact edge connector
+    for x in range(22, 106, 2):
+        ic.put(x, 87, "gold", 3)
+    bevel(ic, 18, 46, 110, 88, "mask70", 3)                  # the front-panel board
+    bevel(ic, 21, 52, 107, 60, "panel", 1)                   # LED strip
+    for i in range(24):
+        x = 23 + int(i * 3.55)
+        ic.put(x, 55, "ledred", 3 if i % 3 == 0 else 2)
+        ic.put(x + 1, 55, "ledred", 1)
+        ic.put(x, 56, "ledred", 1)
+        ic.put(x, 57, "ledred", 0)
+        ic.put(x + 1, 54, "ledred", 0)
+        fill(ic, x - 1, 78, x + 3, 81, "steel", 2)           # toggle bushing
+        ic.put(x - 1, 78, "steel", 4)
+        for y in range(68, 78):                              # the bat handle, up
+            ic.put(x, y, "steel", 6 if y < 70 else 4)
+            ic.put(x + 1, y, "steel", 3 if y < 70 else 2)
+        cast(ic, x, 68, x + 2, 78, "mask70", 1)
+    return light(ic)
+
+
+def imsai():
+    """IMSAI 8080 (1975), front elevation. Sources: Bonhams (22 alternating
+    red and blue switches, numerous LEDs, 22-slot motherboard); retrocmp.de
+    (paddles in coloured groups, black-masked LEDs); IMSAI brochures (the
+    front panel board CP-A, the blue case). Landmarks: the blue case frame,
+    the black LED panel, an LED over each paddle, the 22 red and blue
+    paddles in groups, the lower switch rail. FLAG: LEDs drawn one per
+    paddle (the real panel also has status and data rows)."""
+    ic = Icon(); floor_shadow(ic, 64, 104, 46, 4)
+    bevel(ic, 18, 30, 110, 98, "imsai_blue", 3)              # the case front
+    bevel(ic, 21, 36, 107, 92, "panel", 2)                   # the black panel
+    bevel(ic, 23, 46, 105, 54, "panel", 1)                   # LED window
+    grp = [0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1]
+    for i in range(22):
+        x = 23 + int(i * 3.75)
+        ic.put(x + 1, 49, "ledred", 3 if i % 3 == 0 else 2)
+        ic.put(x + 1, 50, "ledred", 1)
+        m = "paddle_r" if grp[i] == 0 else "paddle_b"
+        bevel(ic, x, 64, x + 3, 82, m, 3)                    # the paddle, standing out of the panel
+        ic.put(x + 1, 64, m, 5)
+        cast(ic, x, 64, x + 3, 82, "panel", 0)
+    bevel(ic, 22, 84, 106, 88, "alu", 2)                     # the switch rail
+    return light(ic)
+
+
+# --------------------------------------------------- mini-batch 1: top-down
+def orchard1():
+    """Apple I (1976), straight top-down. Sources: Apple-1 registry /
+    Wikipedia (a long board, 23 x 11 in, chips in a neat grid; three large
+    axial capacitors lying on their sides, usually blue Sprague; a
+    prototyping area); owner, Dec 8 (medium-dark green mask, yellow/tan
+    tinned traces, white silkscreen outlines, the capacitors in the top-left
+    power corner, the prototyping patch on the right). Landmarks: the three
+    blue capacitors, the outlined chip grid, the ceramic 6502, the tan
+    prototyping patch, tan traces. FLAG: about 60 chips shown as 11."""
+    ic = Icon()
+    board(ic, 18, 42, 110, 86)
+    for y in (60, 79):                                       # tan trace runs
+        for x in range(21, 88):
+            if x % 11 < 8:
+                ic.put(x, y, "tinned", 2)
+    for x in (47, 70):
+        for y in range(45, 83):
+            if y % 9 < 6:
+                ic.put(x, y, "tinned", 2)
+    for i in range(3):                                       # three blue Sprague capacitors
+        y = 45 + i * 5
+        for x in range(21, 43):
+            for k, st in enumerate((4, 3, 2, 1)):
+                ic.put(x, y + k, "sprague", st if 21 < x < 42 else st - 1)
+        ic.put(22, y, "sprague", 5)
+        ic.put(23, y, "sprague", 5)
+        cast(ic, 21, y, 43, y + 4, "mask70", 0)
+    for row in range(3):                                     # the chip grid, white silk outlines
+        for col in range(3):
+            x, y = 50 + col * 13, 45 + row * 8
+            for xx in range(x - 1, x + 11):
+                ic.put(xx, y - 1, "silk", 2)
+            chip(ic, x, y, 10, 4)
+    chip(ic, 22, 64, 24, 6, "cer")                           # the 6502
+    chip(ic, 22, 74, 10, 4)
+    chip(ic, 35, 74, 10, 4)
+    bevel(ic, 89, 45, 107, 83, "tinned", 2)                  # the prototyping patch
+    for y in range(47, 82, 2):
+        for x in range(91, 106, 2):
+            ic.put(x, y, "tinned", 0)
+    return light(ic)
+
+
+def _apple2(ic):
+    """The Apple II main board (1979 Reference Manual: large and green,
+    about eighty ICs, three rows of eight RAM sockets, eight gold-toothed
+    slots across the back, each running front to back). Top-down with the
+    back (the slots) at the top. FLAG: RAM drawn as 3 rows of 5 large
+    sockets (24 on the real board)."""
+    board(ic, 22, 22, 106, 106)
+    for s in range(8):                                       # the eight slots
+        x = 28 + s * 10
+        bevel(ic, x, 26, x + 4, 46, "panel", 2)
+        for y in range(27, 45, 2):
+            ic.put(x + 1, y, "gold", 4)
+            ic.put(x + 2, y, "gold", 2)
+        cast(ic, x, 26, x + 4, 46, "mask70", 0)
+    chip(ic, 28, 54, 26, 6, "cer")                           # the 6502
+    chip(ic, 60, 54, 16, 6)
+    chip(ic, 82, 54, 16, 6)
+    for row in range(3):                                     # the RAM rows
+        for i in range(5):
+            chip(ic, 28 + i * 15, 70 + row * 11, 12, 5)
+
+
+def orchard2():
+    """Apple II (1977), all eight slots empty as it shipped. Sources: the
+    1979 Apple II Reference Manual; Wikipedia."""
+    ic = Icon()
+    _apple2(ic)
+    return light(ic)
+
+
+def orchard2p():
+    """Apple II Plus (1979): the same main board (the Plus changed ROMs, not
+    the board), as usually filled: the 16 KB language card in slot 0
+    (apple-history.com) and the disk controller card in slot 6 (Wikipedia),
+    seen from above as card tops with their long shadows, the disk card's
+    grey ribbon running off the back."""
+    ic = Icon()
+    _apple2(ic)
+    for s in (0, 6):
+        x = 28 + s * 10
+        for y in range(27, 50):                              # the tall card's long shadow, down and right
+            for d in range(1, 6):
+                if d < 3 or (x + d + y) % 2 == 0:
+                    ic.put(x + 4 + d, y + 2, "mask70", 0)
+        bevel(ic, x, 24, x + 5, 48, "mask70", 4)             # the card's top edge, standing up
+        for y in range(25, 47, 4):
+            ic.put(x + 2, y, "gold", 3)                      # its top-edge parts catching light
+    x = 28 + 6 * 10
+    for y in range(17, 34):                                  # the grey ribbon off the disk card
+        for k in range(7):
+            ic.put(x - 1 + k, y, "ribbon", 3 if 0 < k < 6 else 1)
+        if y % 2 == 0:
+            for k in range(1, 6, 2):
+                ic.put(x - 1 + k, y, "ribbon", 2)
+    return light(ic)
+
+
+def pet():
+    """PET 2001 (1977), top-down. Sources: Wikipedia (four card-edge ports
+    on the main board: memory expansion, second cassette, user port,
+    IEEE-488); vintagecomputers.sdfeu.org; owner, Dec 8 (deep 1970s green;
+    early 2001-8 board with 6550 static RAM in rows along the front edge,
+    the 40-pin MOS cluster, four card edges along the rear). Landmarks: the
+    four gold card edges at the back, the four 40-pin chips, the 6550 RAM
+    rows at the front. FLAG: RAM shown as 8 large chips."""
+    ic = Icon()
+    board(ic, 20, 28, 108, 104)
+    for (x0, w) in ((24, 14), (42, 22), (68, 16), (88, 12)):   # the four card edges
+        gold_edge(ic, x0, 21, x0 + w, 29)
+    for (x, y, m) in ((26, 40, "cer"), (66, 40, "chipb"), (26, 52, "chipb"), (66, 52, "chipb")):
+        chip(ic, x, y, 34, 7, m)
+    for row in range(2):                                     # the 6550 static RAM
+        for i in range(4):
+            chip(ic, 26 + i * 20, 74 + row * 12, 16, 6)
+    im = light(ic)
+    return shine(im, (20, 18, 110, 30), lambda p: p[0] > 150 and p[2] < 120)
+
+
+def trs80():
+    """TRS-80 Model I (1977), top-down with the keyboard unit's lid off.
+    Sources: Wikipedia (the computer is in the keyboard unit); Deskthority
+    (Alps or Hi-Tek keyboard); classiccmp (no numeric keypad on early units,
+    a nameplate in its place); owner, Dec 8 (dark green board, keyboard
+    header, Z80 and ROM/RAM rows, rear card-edge port, silver-grey case).
+    Landmarks: the rear gold card edge, the Z80 and ROMs, the white keyboard
+    header, the grey key plate with four rows of keys, the nameplate.
+    FLAG: 10-11 keys per row drawn (up to 12 on the real one)."""
+    ic = Icon()
+    board(ic, 18, 26, 110, 102)
+    gold_edge(ic, 70, 20, 100, 27)                           # rear card edge
+    chip(ic, 24, 32, 30, 7)                                  # the Z80
+    chip(ic, 60, 32, 18, 7)                                  # ROMs
+    chip(ic, 84, 32, 18, 7)
+    for i in range(6):                                       # RAM row
+        chip(ic, 24 + i * 14, 45, 11, 5)
+    bevel(ic, 22, 54, 106, 58, "white", 2)                   # keyboard header
+    for x in range(23, 105, 2):
+        ic.put(x, 55, "steel", 2)
+    bevel(ic, 20, 60, 108, 100, "case_g", 3)                 # the key plate
+    for r, n in enumerate((11, 11, 10, 10)):
+        y = 63 + r * 8
+        for j in range(n):
+            x = 23 + r * 2 + j * 6
+            cast(ic, x, y, x + 5, y + 5, "case_g", 0)
+            bevel(ic, x, y, x + 5, y + 5, "keycap", 3)
+    bevel(ic, 38, 94, 74, 98, "keycap", 3)                   # space bar
+    bevel(ic, 92, 64, 105, 92, "alu", 3)                     # the nameplate
+    return light(ic)
+
+
+def ti994():
+    """TI-99/4 (1979), top-down. Sources: oldcomputers.net (cartridges plug
+    in at the front); ti994.com; AtariAge (RF shielding over the board);
+    owner, Dec 8 (brushed silver stamped steel shield over a dark green
+    board, the dark cartridge port at the side, the rear peripheral edge
+    connector out of the shield). Landmarks: the shield with three stamped
+    ribs, the cartridge port with its gold contacts at the side, the gold
+    rear edge connector, the green board lip."""
+    ic = Icon()
+    board(ic, 20, 28, 108, 104)
+    gold_edge(ic, 46, 21, 76, 29)                            # rear edge connector
+    cast(ic, 24, 32, 94, 100, "mask70", 0, 2)
+    bevel(ic, 24, 32, 94, 100, "shield", 3)                  # the shield
+    for y in (48, 64, 80):                                   # stamped ribs
+        for x in range(30, 88):
+            ic.put(x, y, "shield", 6)
+            ic.put(x, y + 1, "shield", 1)
+    for y in range(36, 97, 2):                               # brushed grain
+        for x in range(28, 91, 5):
+            ic.put(x + (y % 4), y, "shield", 2)
+    bevel(ic, 94, 44, 104, 80, "panel", 2)                   # the cartridge port, side
+    fill(ic, 96, 47, 102, 77, "panel", 0)
+    for y in range(48, 76, 2):
+        ic.put(98, y, "gold", 3)
+        ic.put(99, y, "gold", 2)
+    im = light(ic)
+    return shine(im, (24, 32, 94, 100), lambda p: p[0] > 120 and abs(p[0] - p[2]) < 40, width=3, gap=14)
+
+
+# ------------------------------------------------ mini-batch 2 (1980-1984)
+def slot_v(ic, x0, y0, x1, y1, m="panel"):
+    """An edge connector seen from above, running front to back, with its
+    gold contact slit."""
+    cast(ic, x0, y0, x1, y1, "mask70", 0)
+    bevel(ic, x0, y0, x1, y1, m, 2)
+    mid = (x0 + x1) // 2
+    for y in range(y0 + 1, y1 - 1):
+        ic.put(mid, y, "gold", 3 if y % 2 else 1)
+
+
+def socket(ic, x0, y0, w, h):
+    """An empty DIP socket: a frame with its two rows of holes."""
+    bevel(ic, x0, y0, x0 + w, y0 + h, "panel", 3)
+    fill(ic, x0 + 2, y0 + 2, x0 + w - 2, y0 + h - 2, "panel", 0)
+    for x in range(x0 + 1, x0 + w - 1, 2):
+        ic.put(x, y0 + 1, "steel", 4)
+        ic.put(x, y0 + h - 2, "steel", 2)
+
+
+def dipsw(ic, x0, y0, n=8):
+    """A DIP switch block: dark body, a white lever per switch."""
+    bevel(ic, x0, y0, x0 + n * 2 + 1, y0 + 6, "panel", 2)
+    for i in range(n):
+        x = x0 + 1 + i * 2
+        ic.put(x, y0 + (1 if i % 3 else 3), "white", 5)
+        ic.put(x, y0 + (2 if i % 3 else 4), "white", 3)
+
+
+def ram_bank(ic, x0, y0, n, w=5, h=4, pitch=6, under="mask70"):
+    for i in range(n):
+        chip(ic, x0 + i * pitch, y0, w, h, legs=False, under=under)
+
+
+def din(ic, x0, y0):
+    """A DIN socket at the back edge, seen from above: steel shell."""
+    bevel(ic, x0, y0, x0 + 9, y0 + 7, "steel", 3)
+    fill(ic, x0 + 3, y0 + 2, x0 + 6, y0 + 5, "panel", 0)
+
+
+def dshell(ic, x0, y0, w):
+    """A D-sub at the back edge, seen from above: its steel shell."""
+    bevel(ic, x0, y0, x0 + w, y0 + 5, "steel", 3)
+    for x in range(x0 + 2, x0 + w - 2, 2):
+        ic.put(x, y0 + 2, "panel", 1)
+
+
+def card_top(ic, x0, y0, y1, m="mask70"):
+    """A card standing in a slot, seen from above: its top edge and the
+    long shadow it throws down and right."""
+    for y in range(y0, y1):
+        for d in range(1, 5):
+            if d < 3 or (x0 + d + y) % 2 == 0:
+                ic.put(x0 + 3 + d, y + 1, "mask70", 0)
+    bevel(ic, x0, y0, x0 + 4, y1, m, 4)
+    for y in range(y0 + 2, y1 - 1, 5):
+        ic.put(x0 + 1, y, "gold", 4)
+
+
+def trs80m3():
+    """TRS-80 Model III (1980), main logic board, top-down, on a phenolic
+    tan/brown board (owner, Dec 8). Sources: trs-80.com (Z80A at 2.03 MHz,
+    4K-48K RAM, Model III BASIC in 14K ROM); Wikipedia (released mid-1980,
+    the Model I's successor). Landmarks: the Z80A, the three ROMs, three 16K
+    RAM banks, the white video and keyboard headers, the gold edge for the
+    disk controller. FLAG: header and edge positions not confirmed by a
+    text source."""
+    ic = Icon()
+    pb = "phenolic"
+    board(ic, 18, 24, 110, 104, pb)
+    gold_edge(ic, 70, 18, 102, 25, pb)                       # edge for the disk controller board
+    chip(ic, 24, 32, 30, 7, under=pb)                        # Z80A
+    for i in range(3):                                       # ROMs
+        chip(ic, 60 + i * 15, 32, 12, 6, under=pb)
+    for b in range(3):                                       # three 16K banks of eight
+        ram_bank(ic, 24, 50 + b * 10, 8, 8, 5, 10, under=pb)
+    bevel(ic, 24, 86, 60, 91, "white", 2)                    # keyboard header
+    bevel(ic, 66, 86, 104, 91, "white", 2)                   # video header
+    for x in list(range(25, 59, 2)) + list(range(67, 103, 2)):
+        ic.put(x, 88, "steel", 2)
+    return light(ic)
+
+
+def vic20():
+    """VIC-20 (1981), VIC-1001 style main board, top-down. Sources:
+    retroisle.com (user port 12-pin edge, cartridge slot, cassette port;
+    a CR board with the 6502 in the bottom right and 4116 RAMs);
+    c64-wiki (the expansion port is a 44-contact edge at the back);
+    commodore-info.com (the large black heatsink for the 5 V regulator on
+    the right, moved out on later boards); Wikipedia (the 6560/6561 VIC,
+    5 KB SRAM). Landmarks: the wide gold expansion edge and the user and
+    cassette edges at the back, the black regulator heatsink, the VIC and
+    6502, the two VIAs. FLAG: board colour not confirmed."""
+    ic = Icon()
+    board(ic, 18, 26, 110, 102)
+    gold_edge(ic, 22, 19, 56, 27)                            # expansion port (44 contacts)
+    gold_edge(ic, 62, 19, 82, 27)                            # user port
+    gold_edge(ic, 88, 19, 100, 27)                           # cassette
+    bevel(ic, 88, 36, 106, 92, "black", 3)                   # regulator heatsink, right side
+    for y in range(38, 91, 3):
+        for x in range(89, 105):
+            ic.put(x, y, "black", 5 if x < 92 else 4)
+    cast(ic, 88, 36, 106, 92, "mask70", 0, 2)
+    chip(ic, 24, 36, 32, 8, "cer")                           # 6560 VIC
+    chip(ic, 24, 80, 28, 7)                                  # 6502
+    chip(ic, 24, 52, 22, 6)                                  # VIA
+    chip(ic, 52, 52, 22, 6)                                  # VIA
+    for i in range(3):                                       # BASIC, KERNAL and character ROMs
+        chip(ic, 24 + i * 20, 66, 17, 5)
+    chip(ic, 60, 80, 12, 6)                                  # 2 x 4116 RAM
+    chip(ic, 74, 80, 10, 6)
+    return light(ic)
+
+
+def c64():
+    """Commodore 64 (1982), breadbin board ASSY 326298, top-down. Sources:
+    C64 Service Manual (326298 board; VIC-II, SID, 6510, PLA, two CIAs;
+    user, serial, cartridge, video, cassette ports, two joystick ports);
+    portcommodore.com (the earliest boards had a cardboard and tinfoil
+    shield); allaboutcircuits.com teardown (the RAM chips bottom left, the
+    VIC in the middle). Landmarks: the shield box over the VIC-II in the
+    middle, the RAM bank bottom left, the cartridge and user port edges at
+    the back, the two joystick ports on the right side, the silver RF
+    modulator. FLAG: board colour and shield finish not confirmed."""
+    ic = Icon()
+    board(ic, 18, 26, 108, 102)
+    gold_edge(ic, 22, 19, 50, 27)                            # cartridge port
+    gold_edge(ic, 70, 19, 94, 27)                            # user port
+    bevel(ic, 54, 20, 66, 27, "steel", 4)                    # RF modulator can at the back
+    cast(ic, 54, 20, 66, 27, "mask70", 0)
+    dshell(ic, 101, 40, 9)                                   # joystick ports on the right
+    dshell(ic, 101, 54, 9)
+    cast(ic, 44, 38, 80, 66, "mask70", 0, 2)
+    bevel(ic, 44, 38, 80, 66, "shield", 3)                   # the shield box over the VIC-II
+    for y in range(42, 63, 5):
+        for x in range(48, 77):
+            ic.put(x, y, "shield", 5 if x < 60 else 4)
+    chip(ic, 22, 34, 18, 6)                                  # 6510
+    chip(ic, 22, 46, 18, 6)                                  # PLA
+    chip(ic, 84, 34, 14, 6)                                  # CIA
+    chip(ic, 84, 46, 14, 6)                                  # CIA
+    chip(ic, 84, 60, 14, 6, "cer")                           # SID
+    for r in range(2):                                       # the RAM bank, bottom left
+        ram_bank(ic, 22, 76 + r * 10, 4, 7, 5, 9)
+    chip(ic, 60, 76, 16, 5)                                  # ROMs
+    chip(ic, 60, 86, 16, 5)
+    return light(ic)
+
+
+def orchard2e():
+    """Apple IIe (1983), top-down. Sources: Wikipedia (seven Apple II slots
+    with 50-pin card edges; an auxiliary slot with a 60-pin edge; 64 KB on
+    the board; a much cleaner board); iFixit (chips cut from 120 to 31);
+    Apple IIe manual (the seven slots along the rear, the AUX CONNECTOR on
+    the left side of the board). Landmarks: the seven rear slots, the aux
+    slot on the left running across, the two big custom chips (MMU, IOU),
+    the 6502, eight 64K RAM chips. FLAG: board colour; MMU/IOU sizes."""
+    ic = Icon()
+    board(ic, 18, 22, 110, 106)
+    for s in range(7):                                       # seven slots across the back
+        x = 44 + s * 9
+        slot_v(ic, x, 26, x + 4, 46)
+    bevel(ic, 22, 54, 50, 58, "panel", 2)                    # aux slot, left side, running across
+    for x in range(23, 49):
+        ic.put(x, 56, "gold", 3 if x % 2 else 1)
+    cast(ic, 22, 54, 50, 58, "mask70", 0)
+    chip(ic, 56, 54, 26, 7, "cer")                           # 6502
+    chip(ic, 22, 66, 30, 8)                                  # MMU
+    chip(ic, 58, 66, 30, 8)                                  # IOU
+    ram_bank(ic, 24, 84, 8, 8, 5, 10)                        # eight 4164 RAM
+    bevel(ic, 30, 96, 80, 100, "white", 2)                   # keyboard connector at the front
+    return light(ic)
+
+
+def ibm5150():
+    """IBM PC 5150 (1981), 64-256 KB system board, top-down. Sources:
+    lo-tech.co.uk (8088 at 4.77 MHz, an 8087 socket, five slots, four banks
+    of nine RAM chips, 9 x 13 in, keyboard and cassette DIN sockets, two
+    DIP switch blocks); raspberrypi.com (the 8087 socket right above the
+    CPU); pcworld.com (RAM lower right, five slots lower left in their
+    photo); dosdays.co.uk (ROMs in the middle column). Landmarks: five
+    slots, the 8088 with the empty 8087 socket, four RAM banks of nine, two
+    DIP switch blocks, the keyboard and cassette DIN sockets. FLAG: board
+    colour; DIP switch colours."""
+    ic = Icon()
+    board(ic, 18, 28, 110, 100)
+    for s in range(5):                                       # five slots, rear left
+        x = 22 + s * 8
+        slot_v(ic, x, 32, x + 4, 62)
+    din(ic, 98, 29)                                          # keyboard
+    din(ic, 86, 29)                                          # cassette
+    socket(ic, 64, 36, 20, 6)                                # empty 8087 socket
+    chip(ic, 64, 46, 20, 6)                                  # 8088
+    for i in range(5):                                       # ROMs, middle column
+        chip(ic, 92, 42 + i * 5, 12, 3, legs=False)
+    for b in range(4):                                       # four banks of nine
+        ram_bank(ic, 50, 70 + b * 7, 9, 5, 4, 6)
+    dipsw(ic, 22, 70)                                        # SW1
+    dipsw(ic, 22, 82)                                        # SW2
+    return light(ic)
+
+
+def ibm5160():
+    """IBM PC/XT 5160 (1983), top-down. Sources: Wikipedia (slots up from
+    five to eight; the 8087 socket kept); dosdays.co.uk (one DIP switch
+    block on the XT; the slots closer together, two of them short);
+    minuszerodegrees.net (the 8087 socket U4 by the power connectors);
+    lo-tech.co.uk (8088 at 4.77 MHz, four RAM banks). Landmarks: eight
+    closer slots with the two short ones, the 8088 and 8087 socket by the
+    white power connectors, four RAM banks, one DIP switch block, the
+    keyboard DIN (no cassette port). FLAG: board colour; which two slots
+    are the short ones."""
+    ic = Icon()
+    board(ic, 18, 28, 110, 100)
+    for s in range(8):
+        x = 22 + s * 6
+        slot_v(ic, x, 32, x + 4, 50 if s == 7 else 62)       # slot 8 short (behind the drive bay)
+    din(ic, 98, 29)                                          # keyboard only
+    bevel(ic, 74, 30, 92, 35, "white", 2)                    # power connectors
+    socket(ic, 74, 40, 20, 6)                                # 8087 socket
+    chip(ic, 74, 50, 20, 6)                                  # 8088
+    chip(ic, 98, 42, 8, 12, legs=False)                      # ROM pair
+    for b in range(4):
+        ram_bank(ic, 50, 70 + b * 7, 9, 5, 4, 6)
+    dipsw(ic, 22, 76)
+    return light(ic)
+
+
+def ibm5170():
+    """IBM PC/AT 5170 (1984), type 1 board, top-down. Sources: IBM AT
+    Technical Reference via manualslib (about 30.5 x 35 cm; eight slots,
+    six with a 36-pin and a 62-pin card-edge socket, two with the 62-pin
+    only; 512K subsystem); pcjs.org (80287 socket); dosdays.co.uk (a
+    battery-backed clock on the board). Landmarks: six two-part 16-bit
+    slots and two 8-bit slots, the square 80286 carrier, the 80287
+    socket, the RAM banks, the keyboard DIN. FLAG: board colour; which
+    two slots are 8-bit; RAM drawn as 4 rows of 9."""
+    ic = Icon()
+    board(ic, 20, 20, 108, 108)
+    for s in range(8):
+        x = 24 + s * 8
+        slot_v(ic, x, 24, x + 4, 46)
+        if s not in (0, 6):
+            slot_v(ic, x, 48, x + 4, 60)                     # the 36-pin extension
+    din(ic, 96, 21)
+    cast(ic, 88, 66, 104, 82, "mask70", 0, 2)
+    bevel(ic, 88, 66, 104, 82, "cer", 3)                     # 80286 in its square carrier
+    bevel(ic, 92, 70, 100, 78, "gold", 3)
+    socket(ic, 88, 88, 16, 6)                                # 80287 socket
+    for b in range(4):
+        ram_bank(ic, 24, 68 + b * 9, 9, 5, 5, 6)
+    return light(ic)
+
+
+def deskpro86():
+    """Compaq Deskpro (1984, 8086), top-down. Sources: seasip.info (eight
+    expansion slots; a power-out socket for the monitor beside them; the
+    floppy controller carries the printer port); Computer History Museum
+    brochure (six slots free for the buyer, 640K possible on the board);
+    th99 (8086 at 8 MHz, 8087 option, board 332 x 333 mm); VCFed forum
+    (RAM banks 0/1 socketed, 2/3 soldered). Landmarks: eight slots with the
+    display card and floppy card standing in two, the 8086 and 8087 socket,
+    four RAM banks, the monitor power-out socket at the back. FLAG: board
+    colour; which slots the two factory cards use."""
+    ic = Icon()
+    board(ic, 20, 20, 108, 108)
+    for s in range(8):
+        x = 24 + s * 7
+        slot_v(ic, x, 24, x + 4, 58)
+    for s in (0, 1):                                         # display and floppy cards
+        card_top(ic, 24 + s * 7, 22, 60)
+    din(ic, 92, 21)                                          # monitor power-out
+    socket(ic, 86, 36, 18, 6)                                # 8087 socket
+    chip(ic, 86, 46, 18, 6)                                  # 8086
+    for b in range(4):                                       # banks 0/1 socketed, 2/3 soldered
+        if b < 2:
+            for i in range(9):
+                socket(ic, 24 + i * 8, 66 + b * 9, 6, 5)
+                chip(ic, 25 + i * 8, 67 + b * 9, 4, 3, legs=False)
+        else:
+            ram_bank(ic, 24, 66 + b * 9, 9, 6, 5, 8)
+    return light(ic)
+
+
+def mac128():
+    """Macintosh 128K (1984) logic board, top-down. Sources: iFixit
+    teardown (MC68000G8, sixteen 4264 RAM chips soldered, two ROMs, the
+    IWM, the 8530 SCC); Wikipedia (sixteen 64K x 1 DRAMs; no slots);
+    Apple support spec style (DB-19 floppy, DE-9 serial ports). Landmarks:
+    the long 64-pin 68000, sixteen RAM in two rows, the two ROMs, the IWM
+    and SCC, the row of steel port shells along the back. FLAG: board
+    colour; port order along the back."""
+    ic = Icon()
+    board(ic, 18, 30, 110, 98)
+    for x, w in ((22, 12), (38, 10), (52, 10), (66, 14), (84, 10)):
+        dshell(ic, x, 24, w)                                 # mouse, two serial, floppy, audio
+    chip(ic, 22, 40, 44, 7, "cer")                           # 68000, 64 pins
+    chip(ic, 72, 40, 14, 6)                                  # ROM
+    chip(ic, 90, 40, 14, 6)                                  # ROM
+    chip(ic, 72, 52, 14, 6)                                  # IWM
+    chip(ic, 90, 52, 14, 6)                                  # SCC
+    for r in range(2):                                       # sixteen RAM chips
+        ram_bank(ic, 22, 72 + r * 10, 8, 8, 5, 10)
+    return light(ic)
+
+
+# ------------------------------------------------ mini-batch 3 (1980-1989)
+def plcc(ic, x0, y0, s, m="chipb", under="mask70"):
+    """A square chip with legs on all four sides (PLCC or flat pack)."""
+    cast(ic, x0, y0, x0 + s, y0 + s, under, 0)
+    bevel(ic, x0, y0, x0 + s, y0 + s, m, 2)
+    for k in range(1, s - 1, 2):
+        ic.put(x0 + k, y0 - 1, "steel", 5)
+        ic.put(x0 + k, y0 + s, "steel", 3)
+        ic.put(x0 - 1, y0 + k, "steel", 5)
+        ic.put(x0 + s, y0 + k, "steel", 3)
+    ic.put(x0 + 2, y0 + 2, m, 0)
+
+
+def pga(ic, x0, y0, s, lid=True):
+    """A ceramic PGA seen from above, with its gold lid."""
+    cast(ic, x0, y0, x0 + s, y0 + s, "mask70", 0, 2)
+    bevel(ic, x0, y0, x0 + s, y0 + s, "cer", 3)
+    if lid:
+        q = s // 4
+        bevel(ic, x0 + q, y0 + q, x0 + s - q, y0 + s - q, "gold", 3)
+
+
+def pga_socket(ic, x0, y0, s):
+    """An empty PGA socket: a grid of holes."""
+    bevel(ic, x0, y0, x0 + s, y0 + s, "white", 2)
+    for y in range(y0 + 2, y0 + s - 1, 2):
+        for x in range(x0 + 2, x0 + s - 1, 2):
+            if not (x0 + 5 < x < x0 + s - 6 and y0 + 5 < y < y0 + s - 6):
+                ic.put(x, y, "panel", 0)
+
+
+def edge_side(ic, x0, y0, x1, y1, m="mask70"):
+    """A card edge running down the board's right side."""
+    bevel(ic, x0, y0, x1, y1, m, 3)
+    for y in range(y0 + 1, y1 - 1, 2):
+        for x in range(x0 + 1, x1 - 1):
+            ic.put(x, y, "gold", 4 if x == x0 + 1 else 3)
+
+
+def crystal(ic, x0, y0):
+    """The clock crystal: a small steel can lying flat."""
+    cast(ic, x0, y0, x0 + 9, y0 + 4, "mask70", 0)
+    bevel(ic, x0, y0, x0 + 9, y0 + 4, "steel", 4)
+    ic.put(x0 + 1, y0 + 1, "steel", 6)
+
+
+def amiga1000():
+    """Amiga 1000 (1985, NTSC board), top-down. Sources:
+    amiga.resource.cx (Agnus, Denise, Paula; on NTSC boards the WCS sits on
+    a daughterboard; side expansion connector); Wikipedia (68000 at 7.16
+    MHz, 256 KB ROM-loaded WCS, 256 KB chip RAM); de.ifixit (the mezzanine
+    daughterboard with 256 KB). Landmarks: the WCS daughterboard riding on
+    top, the long 68000, the three custom chips, the chip-RAM rows, the
+    gold side expansion edge on the right, the D-sub ports at the back.
+    FLAG: board and daughterboard colours; chip and port placement."""
+    ic = Icon()
+    board(ic, 18, 28, 104, 102)
+    edge_side(ic, 103, 66, 110, 98)                          # side expansion connector
+    dshell(ic, 24, 22, 18)                                   # serial / parallel / video
+    dshell(ic, 46, 22, 16)
+    dshell(ic, 66, 22, 14)
+    for r in range(4):                                       # chip RAM, left
+        ram_bank(ic, 22, 36 + r * 8, 3, 7, 5, 9)
+    chip(ic, 22, 72, 44, 7)                                  # 68000
+    for i in range(3):                                       # Agnus, Denise, Paula
+        chip(ic, 22 + i * 26, 86, 22, 6)
+    cast(ic, 54, 34, 100, 66, "mask70", 0, 3)                # the WCS daughterboard, raised
+    bevel(ic, 54, 34, 100, 66, "mask70", 4)
+    for r in range(2):
+        ram_bank(ic, 58, 38 + r * 9, 5, 7, 5, 8, under="mask70")
+    chip(ic, 58, 56, 16, 5)
+    chip(ic, 78, 56, 16, 5)
+    crystal(ic, 74, 74)
+    im = light(ic)
+    return shine(im, (18, 18, 110, 110), lambda p: p[0] > 90 and abs(p[0] - p[2]) < 30 and abs(p[0] - p[1]) < 30, width=1, gap=5)
+
+
+def st520():
+    """Atari 520ST (1985), top-down with the RF shield lifted. Sources:
+    retrotechcollection wiki (68000 at 8 MHz, 512 KB; Shifter, GLUE, MMU and
+    DMA custom chips; 192 KB TOS in six 32 KB ROMs on the 520STM);
+    computinghistory.org.uk (40-way cartridge edge, two 5-pin DIN MIDI
+    ports); pcworld.com (the shield, and a small metal box near the board's
+    centre on the 1040STf). Landmarks: the two MIDI DINs at the back, the
+    long 68000, the six ROMs, the square GLUE and MMU, the small inner
+    shield box, the RAM rows. FLAG: board colour; GLUE/MMU packages; the
+    inner box is from a 1040STf teardown."""
+    ic = Icon()
+    board(ic, 18, 26, 110, 104)
+    din(ic, 84, 20)                                          # MIDI in
+    din(ic, 96, 20)                                          # MIDI out
+    dshell(ic, 24, 20, 18)                                   # printer / modem
+    dshell(ic, 46, 20, 12)
+    chip(ic, 22, 34, 44, 7)                                  # 68000
+    for i in range(6):                                       # six TOS ROMs
+        chip(ic, 22 + i * 8, 48, 6, 9, legs=False)
+    plcc(ic, 74, 34, 12)                                     # GLUE
+    plcc(ic, 92, 34, 12)                                     # MMU
+    cast(ic, 72, 54, 104, 70, "mask70", 0, 2)                # the small inner shield box
+    bevel(ic, 72, 54, 104, 70, "shield", 3)
+    for x in range(75, 102, 4):
+        ic.put(x, 58, "shield", 6)
+    for r in range(2):                                       # 16 RAM chips
+        ram_bank(ic, 22, 78 + r * 10, 8, 8, 5, 10)
+    return light(ic)
+
+
+def ps2m30():
+    """IBM PS/2 Model 30 (1987), top-down. Sources: Wikipedia (8 MHz 8086;
+    three 8-bit ISA slots on a riser card standing in the middle of the
+    board, cards running parallel to it; VLSI gate arrays for parallel,
+    serial, mouse, keyboard, floppy, disk and on-board MCGA graphics);
+    ardent-tool.com (an 8087 socket; a 3 V lithium battery soldered to the
+    board). Landmarks: the riser card standing in the centre with its three
+    slot connectors, the 8086 and 8087 socket, the square gate arrays, the
+    lithium battery, the port shells at the back. FLAG: board colour;
+    memory not drawn (layout unconfirmed)."""
+    ic = Icon()
+    board(ic, 18, 26, 110, 104)
+    for x, w in ((24, 16), (44, 18), (66, 12)):              # MCGA, parallel, serial
+        dshell(ic, x, 20, w)
+    for y in range(30, 98):                                  # the riser's long shadow
+        for d in range(1, 6):
+            if d < 3 or (y + d) % 2 == 0:
+                ic.put(60 + 3 + d, y + 1, "mask70", 0)
+    bevel(ic, 58, 28, 63, 98, "mask70", 4)                   # the riser card, standing
+    for y0 in (34, 54, 74):                                  # its three slot connectors
+        bevel(ic, 63, y0, 67, y0 + 16, "panel", 2)
+        for y in range(y0 + 1, y0 + 15, 2):
+            ic.put(65, y, "gold", 3)
+    for (x, y) in ((24, 36), (40, 36), (24, 54), (40, 54)):  # gate arrays
+        plcc(ic, x, y, 11)
+    chip(ic, 76, 36, 24, 6)                                  # 8086
+    socket(ic, 76, 48, 24, 6)                                # 8087 socket
+    cast(ic, 80, 80, 102, 88, "mask70", 0)
+    bevel(ic, 80, 80, 102, 88, "steel", 4)                   # lithium battery, lying
+    ic.put(81, 81, "steel", 6)
+    return light(ic)
+
+
+def deskpro386():
+    """Compaq Deskpro 386 (1986), top-down. Sources: dfarq.homeip.net and
+    ardent-tool.com (a 32-bit memory slot, four full-size 8/16-bit slots,
+    three 8-bit slots, two full size and one half size; the 1 MB memory
+    board ships in the 32-bit slot); Wikipedia (16 MHz 80386). Landmarks:
+    the 32-bit memory board standing in its own slot, the four two-part
+    16-bit slots, the three 8-bit slots (one short), the ceramic 386 PGA
+    with its gold lid, the ROM pair. FLAG: board colour; slot order."""
+    ic = Icon()
+    board(ic, 18, 22, 110, 106)
+    slot_v(ic, 22, 26, 27, 74)                               # the 32-bit memory slot
+    card_top(ic, 22, 24, 76)                                 # with its memory board standing
+    for s in range(4):                                       # four 16-bit slots
+        x = 32 + s * 8
+        slot_v(ic, x, 26, x + 4, 52)
+        slot_v(ic, x, 54, x + 4, 66)
+    for s in range(3):                                       # three 8-bit slots, the last short
+        x = 64 + s * 8
+        slot_v(ic, x, 26, x + 4, 40 if s == 2 else 52)
+    pga(ic, 84, 60, 20)                                      # 80386
+    chip(ic, 30, 84, 16, 6)                                  # ROM pair
+    chip(ic, 52, 84, 16, 6)
+    return light(ic)
+
+
+def deskpro386s():
+    """Compaq Deskpro 386s (1988), top-down. Sources: thecomputerarchive
+    brochure (the first PC on the 16 MHz 386SX); th99 (board 332 x 333 mm,
+    80387SX option, VGA, IDE, floppy, parallel, serial and bus-mouse ports
+    on the board, a proprietary memory card slot); ardent-tool.com (switch
+    blocks SW1-SW3); a 386s spec sheet (four expansion slots). Landmarks:
+    four 16-bit slots, the memory card standing in its slot, the square
+    386SX flat pack, the empty 80387SX socket, three DIP switch blocks,
+    the port row at the back. FLAG: board colour; slot count from one
+    secondary source."""
+    ic = Icon()
+    board(ic, 20, 24, 108, 108)
+    for x, w in ((58, 14), (76, 16), (96, 10)):              # VGA, parallel, serial
+        dshell(ic, x, 19, w)
+    for s in range(4):
+        x = 24 + s * 8
+        slot_v(ic, x, 26, x + 4, 54)
+        slot_v(ic, x, 56, x + 4, 68)
+    card_top(ic, 58, 28, 66)                                 # memory card
+    plcc(ic, 76, 40, 14)                                     # 386SX
+    pga_socket(ic, 76, 60, 14)                               # 80387SX socket
+    for i in range(3):
+        dipsw(ic, 26 + i * 20, 92, 6)
+    return light(ic)
+
+
+def deskpro486():
+    """Compaq Deskpro 486/25 (1989), top-down. Sources: ardent-tool.com
+    (system board assembly 001532; the 486 at U10 and a Weitek 4167 socket
+    at U12; two system ROMs); an Apple competitive brief (25 MHz 486 with a
+    cache controller and 128K of static RAM); Wikipedia (one of the first
+    two EISA machines). Landmarks: the EISA slots, the 486 PGA with its
+    gold lid, the empty Weitek socket, the cache SRAM rows, the ROM pair.
+    FLAG: board colour; slot count (six drawn); cache chip count."""
+    ic = Icon()
+    board(ic, 20, 20, 108, 108)
+    for s in range(6):
+        x = 24 + s * 8
+        slot_v(ic, x, 24, x + 5, 70)
+    pga(ic, 76, 26, 22)                                      # 80486
+    pga_socket(ic, 78, 54, 18)                               # Weitek 4167 socket
+    for r in range(2):                                       # cache SRAM
+        ram_bank(ic, 24, 78 + r * 9, 6, 7, 5, 9)
+    chip(ic, 82, 80, 16, 5)                                  # ROMs
+    chip(ic, 82, 90, 16, 5)
+    return light(ic)
+
+
+def coco():
+    """TRS-80 Color Computer (1980), top-down. Sources: Wikipedia (6809E at
+    0.895 MHz, MC6847 video); Color Computer Technical Reference (the
+    MC6883 SAM); Sams Computerfacts (a row of RAM chips); the Color
+    Computer 2 service manual and Tandy bulletins (cartridge connector J6,
+    RS232 connector, joysticks, PCB shield); the MC-10 service manual (the
+    MC1372 RF modulator). Landmarks: the gold cartridge edge on the right,
+    the DIN sockets at the back, the row of big 40-pin chips (6809E, SAM,
+    VDG, two PIAs), the RAM row, the steel RF modulator can. FLAG: board
+    colour; exact chip placement."""
+    ic = Icon()
+    board(ic, 18, 26, 104, 102)
+    edge_side(ic, 103, 42, 110, 82)                          # cartridge connector
+    for i in range(4):                                       # RS232, joysticks, cassette
+        din(ic, 22 + i * 12, 20)
+    chip(ic, 22, 36, 24, 7)                                  # 6809E
+    chip(ic, 22, 50, 24, 7)                                  # SAM
+    chip(ic, 52, 36, 24, 7)                                  # VDG
+    chip(ic, 52, 50, 24, 7)                                  # PIA
+    chip(ic, 52, 64, 24, 7)                                  # PIA
+    cast(ic, 82, 32, 98, 50, "mask70", 0, 2)
+    bevel(ic, 82, 32, 98, 50, "steel", 4)                    # RF modulator can
+    ram_bank(ic, 22, 82, 8, 7, 7, 10)                        # 8 RAM chips
+    crystal(ic, 84, 60)
+    im = light(ic)
+    return shine(im, (18, 18, 110, 110), lambda p: p[0] > 90 and abs(p[0] - p[2]) < 30 and abs(p[0] - p[1]) < 30, width=1, gap=5)
+
+
+def zx81():
+    """Sinclair ZX81 (1981), top-down. Sources: Wikipedia (four chips: Z80A,
+    the Ferranti ULA, an 8 KB ROM and 1 KB RAM; the edge connector at the
+    back is an extension of the board); TechRepublic teardown (one 4118 or
+    two 2118/2114 RAMs; the 7805 regulator on a metal square heatsink);
+    retroisle.com (44-pin edge; RF output); worldofspectrum.org (the
+    keyboard tails plug into the board). Landmarks: the four chips, the
+    gold edge at the back, the metal heatsink, the RF modulator can, the
+    two keyboard tails. FLAG: board colour; positions."""
+    ic = Icon()
+    board(ic, 22, 30, 106, 98)
+    gold_edge(ic, 30, 22, 74, 31)                            # the edge connector
+    chip(ic, 30, 42, 26, 8)                                  # ULA
+    chip(ic, 30, 58, 26, 8)                                  # Z80A
+    chip(ic, 62, 42, 16, 7)                                  # 8 KB ROM
+    chip(ic, 62, 58, 14, 7)                                  # 1 KB RAM
+    cast(ic, 84, 38, 100, 54, "mask70", 0, 2)
+    bevel(ic, 84, 38, 100, 54, "alu", 4)                     # regulator heatsink
+    cast(ic, 84, 62, 100, 78, "mask70", 0, 2)
+    bevel(ic, 84, 62, 100, 78, "steel", 4)                   # RF modulator
+    for x0 in (34, 58):                                      # the two keyboard tails
+        for y in range(82, 97):
+            for k in range(16):
+                ic.put(x0 + k, y, "ribbon", 3 if k % 3 else 1)
+    return light(ic)
+
+
+def ti994a():
+    """TI-99/4A (1981), top-down with its shield off. Sources: Wikipedia
+    (TMS9900 at 3 MHz, TMS9918A video, TMS9919 sound, 16 KB); unige.ch
+    Tech Pages (TMS9901 interface; side port; cartridge port);
+    connectorbook.com (the 44-contact side port on the right side);
+    Hackaday / 8-Bit Guy (the cartridge interface front right); rigpix.com
+    (36-pin cartridge edge, DE-9 cassette and joystick ports). Landmarks:
+    the long 64-pin TMS9900, the 9918A with its eight video RAMs, the
+    9901 and 9919, the gold side port on the right, the cartridge port at
+    the front right. FLAG: board colour; shield not shown."""
+    ic = Icon()
+    board(ic, 18, 26, 104, 102)
+    edge_side(ic, 103, 38, 110, 72)                          # side port
+    dshell(ic, 26, 20, 12)                                   # cassette
+    dshell(ic, 44, 20, 12)                                   # joystick
+    chip(ic, 22, 34, 52, 8)                                  # TMS9900, 64 pins
+    chip(ic, 22, 50, 24, 7)                                  # TMS9918A
+    for r in range(2):                                       # video RAM
+        ram_bank(ic, 52, 50 + r * 8, 4, 8, 5, 10)
+    chip(ic, 22, 66, 20, 6)                                  # TMS9901
+    chip(ic, 22, 78, 16, 6)                                  # TMS9919
+    bevel(ic, 70, 84, 100, 96, "panel", 2)                   # cartridge port
+    fill(ic, 72, 88, 98, 92, "panel", 0)
+    for x in range(73, 98, 2):
+        ic.put(x, 89, "gold", 3)
+        ic.put(x, 90, "gold", 2)
+    return light(ic)
+
+
+# ------------------------------------------------ mini-batch 4 (1981-1984)
+def idc(ic, x0, y0, w, h=5):
+    """A boxed IDC header: black shroud, two rows of pins."""
+    cast(ic, x0, y0, x0 + w, y0 + h, "mask70", 0)
+    bevel(ic, x0, y0, x0 + w, y0 + h, "panel", 2)
+    for x in range(x0 + 1, x0 + w - 1, 2):
+        ic.put(x, y0 + 1, "gold", 3)
+        ic.put(x, y0 + h - 2, "gold", 2)
+
+
+def heatsink(ic, x0, y0, x1, y1, fins=3):
+    """A flat aluminium heatsink plate seen from above, ribbed."""
+    cast(ic, x0, y0, x1, y1, "mask70", 0, 2)
+    bevel(ic, x0, y0, x1, y1, "alu", 4)
+    for y in range(y0 + 2, y1 - 1, fins):
+        for x in range(x0 + 1, x1 - 1):
+            ic.put(x, y, "alu", 2)
+
+
+def bbcb():
+    """BBC Micro Model B (1981), top-down. Sources: 8bs.com mapped board
+    (6502A, the video ULA); Wikipedia and computinghistory.org.uk (2 MHz
+    6502A, 32 KB RAM, printer, RS-423, user port, 1 MHz bus and Tube);
+    cpcwiki (four 16 KB paged ROM sockets on board); moca.ncl.ac.uk (the
+    rear row: UHF, video, RGB, RS423, cassette, analogue in, Econet; the
+    underside row: Tube, user port, printer, disc drive). Landmarks: the
+    four sideways ROM sockets, the rear DIN row, the boxed IDC headers along
+    the front, the 6502A and video ULA, sixteen RAM chips. FLAG: board
+    colour; chip positions."""
+    ic = Icon()
+    board(ic, 18, 26, 110, 100)
+    for i in range(5):                                       # rear DIN row
+        din(ic, 22 + i * 11, 20)
+    dshell(ic, 80, 20, 16)                                   # analogue in
+    chip(ic, 22, 34, 24, 7)                                  # 6502A
+    plcc(ic, 52, 34, 12)                                     # video ULA
+    chip(ic, 70, 34, 22, 6)                                  # 6845
+    for r in range(2):                                       # 16 RAM chips
+        ram_bank(ic, 22, 50 + r * 9, 8, 7, 5, 9)
+    for i in range(4):                                       # four sideways ROM sockets
+        socket(ic, 22 + i * 18, 70, 15, 6)
+    chip(ic, 23, 71, 13, 4, legs=False)                      # BASIC in the first
+    for x, w in ((22, 18), (44, 18), (66, 14), (84, 20)):    # Tube, user, printer, disc headers
+        idc(ic, x, 88, w)
+    return light(ic)
+
+
+def pc9801():
+    """NEC PC-9801 (1982), top-down. Sources: IPSJ computer museum (a 5 MHz
+    uPD8086 and two uPD7220 graphic display controllers); giantbomb (one
+    GDC for graphics, one for text); tvtropes (an 8087 socket); oguchi-rd
+    schematics (memory in 4164 chips by eighteens, with parity);
+    necretro.org and Wikipedia (C-bus slots). Landmarks: the two GDCs side
+    by side, the 8086 and 8087 socket, two rows of nine RAM chips, the
+    C-bus slots. FLAG: board colour; C-bus slot count (four drawn) and
+    whether they sit on the board or a riser."""
+    ic = Icon()
+    board(ic, 18, 22, 110, 106)
+    for s in range(4):                                       # C-bus slots
+        x = 22 + s * 8
+        slot_v(ic, x, 26, x + 5, 66)
+    chip(ic, 60, 28, 24, 7, "cer")                           # uPD7220 GDC, graphics
+    chip(ic, 60, 40, 24, 7, "cer")                           # uPD7220 GDC, text
+    chip(ic, 90, 28, 14, 18, legs=False)                     # 8086
+    socket(ic, 90, 50, 14, 14)                               # 8087 socket
+    for r in range(2):                                       # 2 x 9 RAM (4164 with parity)
+        ram_bank(ic, 22, 76 + r * 10, 9, 7, 6, 9)
+    return light(ic)
+
+
+def zxspectrum():
+    """Sinclair ZX Spectrum 48K (1982), issue 3 board, top-down. Sources:
+    the Spectrum hardware manual plate (video modulator, ULA, Z80 CPU,
+    heatsink, ROM, video and program memory, 32K additional memory);
+    allaboutcircuits.com teardown (Z80 and D23128C ROM; the edge connector
+    above the Z80; the 7805 with its large heatsink); worldofspectrum.org
+    (issue 3 heatsink visible through the edge connector slot); derek
+    fountain (lower 16K in eight 4116s); service manual (5- and 8-way
+    keyboard ribbon connectors). Landmarks: the aluminium heatsink, the
+    ULA, Z80 and ROM, the lower and upper RAM rows, the modulator can, the
+    gold edge connector, the two keyboard connectors. FLAG: board colour."""
+    ic = Icon()
+    board(ic, 18, 28, 110, 102)
+    gold_edge(ic, 40, 20, 86, 29)                            # edge connector
+    heatsink(ic, 22, 32, 36, 98)                             # the long heatsink, left
+    chip(ic, 42, 34, 24, 8)                                  # ULA
+    chip(ic, 42, 48, 24, 7)                                  # Z80A
+    chip(ic, 72, 34, 16, 7)                                  # ROM
+    cast(ic, 92, 34, 106, 50, "mask70", 0, 2)
+    bevel(ic, 92, 34, 106, 50, "steel", 4)                   # modulator
+    ram_bank(ic, 42, 64, 8, 6, 6, 8)                         # lower 16K
+    ram_bank(ic, 42, 78, 8, 6, 6, 8)                         # upper 32K
+    bevel(ic, 44, 92, 56, 96, "white", 2)                    # keyboard connectors
+    bevel(ic, 62, 92, 82, 96, "white", 2)
+    return light(ic)
+
+
+def atari800xl():
+    """Atari 800XL (1983), top-down with the RF plate off. Sources: ANTIC
+    magazine 1984 (under the RF plate the major chips run along the front:
+    GTIA, ANTIC, the 6502 and PIA, with POKEY above PIA; the parallel bus
+    just above the cartridge slot at the back); 800XL service manual (6502C,
+    ANTIC, GTIA, POKEY, PIA, MMU, 64 KB, a single cartridge slot); iFixit
+    (two controller ports on the right side). Landmarks: the cartridge slot
+    and parallel bus edge at the back, the front row of four big chips,
+    POKEY over PIA, the two controller ports on the right, the RAM row.
+    FLAG: board colour."""
+    ic = Icon()
+    board(ic, 18, 26, 104, 104)
+    gold_edge(ic, 44, 20, 84, 27)                            # parallel bus
+    bevel(ic, 30, 30, 92, 38, "panel", 2)                    # cartridge slot
+    for x in range(32, 90, 2):
+        ic.put(x, 34, "gold", 3)
+    dshell(ic, 102, 44, 8)                                   # controller ports, right side
+    dshell(ic, 102, 58, 8)
+    ram_bank(ic, 22, 46, 8, 8, 6, 10)                        # 64K RAM
+    chip(ic, 82, 72, 20, 7)                                  # POKEY, above PIA
+    for i, m in enumerate(("chipb", "chipb", "cer", "chipb")):   # GTIA, ANTIC, 6502C, PIA along the front
+        chip(ic, 22 + i * 20, 88, 18, 7, m)
+    return light(ic)
+
+
+def lisa():
+    """Apple Lisa (1983), the card cage seen from above. Sources: Lisa
+    Emulator Project (the motherboard slides in from the back and holds the
+    I/O, CPU and two memory cards; serial, parallel, mouse and video ports
+    are on it; three expansion slots on the left); Byte via guidebookgallery
+    (four boards in a sandwich, colour-coded); Apple specs (68000 at 5 MHz,
+    three Lisa slots, two memory card slots). Landmarks: the four tall
+    cards standing side by side, the three empty expansion slots on the
+    left, the port shells at the back. FLAG: board and card colours; the
+    colour coding is not drawn."""
+    ic = Icon()
+    board(ic, 18, 26, 110, 102)
+    for x, w in ((60, 14), (78, 14), (96, 10)):              # serial, parallel, video
+        dshell(ic, x, 20, w)
+    for s in range(3):                                       # three expansion slots, left
+        x = 22 + s * 8
+        slot_v(ic, x, 30, x + 5, 96)
+    for i, x in enumerate((50, 62, 76, 90)):                 # I/O, CPU, two memory cards
+        slot_v(ic, x, 32, x + 5, 98)
+        for y in range(32, 98):                              # long shadow of each tall card
+            for d in range(1, 6):
+                if d < 3 or (x + d + y) % 2 == 0:
+                    ic.put(x + 4 + d, y + 2, "mask70", 0)
+        bevel(ic, x, 30, x + 5, 96, "mask70", 4)
+        for y in range(34, 94, 6):
+            ic.put(x + 2, y, "gold", 4 if i < 2 else 3)
+    return light(ic)
+
+
+def compaq_portable():
+    """Compaq Portable (1983), system board top-down. Sources: oldcomputers
+    and Wikipedia (8088 at 4.77 MHz, 128K to 640K); dosdays.co.uk (five
+    slots, two filled at the factory by the display card and the floppy
+    controller); seasip.info (five slots; the floppy card carries the
+    printer port; two banks of motherboard switches on the original);
+    BYTE, Jan 1983 (three slots free). Landmarks: five slots with the two
+    factory cards standing, the 8088, four RAM banks, two DIP switch
+    blocks. FLAG: board colour; which slots the factory cards use."""
+    ic = Icon()
+    board(ic, 18, 26, 110, 102)
+    for s in range(5):
+        x = 22 + s * 9
+        slot_v(ic, x, 30, x + 4, 62)
+    for s in (0, 1):
+        card_top(ic, 22 + s * 9, 28, 64)
+    chip(ic, 72, 32, 20, 6)                                  # 8088
+    socket(ic, 72, 42, 20, 6)                                # 8087 socket
+    for b in range(4):
+        ram_bank(ic, 22, 70 + b * 7, 9, 5, 4, 6)
+    dipsw(ic, 80, 72)
+    dipsw(ic, 80, 84)
+    return light(ic)
+
+
+def tandy1000():
+    """Tandy 1000 (1984), top-down. Sources: carleton.ca and tvtropes (8088
+    at 4.77 MHz, 128 KB, three 8-bit ISA slots, SN76496 three-voice sound);
+    computinghistory.org.uk (an 8-pin DIN keyboard port and two 6-pin DIN
+    joystick ports on the front; a proprietary edge-card printer
+    connector). Landmarks: three ISA slots, the keyboard and joystick DINs
+    along the front, the printer card edge at the back, the 8088, the
+    SN76496, the RAM rows. FLAG: board colour; slot side."""
+    ic = Icon()
+    board(ic, 18, 26, 110, 100)
+    gold_edge(ic, 74, 20, 98, 27)                            # printer card edge
+    for s in range(3):
+        x = 22 + s * 10
+        slot_v(ic, x, 30, x + 5, 70)
+    chip(ic, 56, 32, 22, 7)                                  # 8088
+    chip(ic, 84, 34, 16, 6)                                  # SN76496
+    for r in range(2):                                       # 128K
+        ram_bank(ic, 56, 48 + r * 9, 6, 6, 5, 8)
+    for i in range(3):                                       # keyboard and joystick DINs, front
+        din(ic, 56 + i * 14, 93)
+    return light(ic)
+
+
+def pcjr():
+    """IBM PCjr (1984), top-down. Sources: Wikipedia (8088 at 4.77 MHz,
+    64 KB, two ROM cartridge slots on the front, sidecar modules on the
+    side; SN76496 sound); boginjr.com (no ISA; four custom card slots, each
+    for one PCjr part); TechRepublic (memory/display, floppy controller,
+    modem, power boards); vtda.org (the sidecar connector). Landmarks: the
+    two wide cartridge slots at the front, the custom card slots, the
+    sidecar edge on the right, the 8088, the 64K RAM. FLAG: board colour;
+    positions."""
+    ic = Icon()
+    board(ic, 18, 24, 104, 104)
+    edge_side(ic, 103, 36, 110, 78)                          # sidecar bus
+    for s in range(4):                                       # custom card slots
+        x = 22 + s * 9
+        slot_v(ic, x, 28, x + 5, 60)
+    chip(ic, 62, 30, 22, 7)                                  # 8088
+    chip(ic, 62, 44, 16, 6)                                  # SN76496
+    ram_bank(ic, 62, 56, 4, 8, 5, 9)                         # 64K
+    for i in range(2):                                       # two cartridge slots, front
+        bevel(ic, 24 + i * 40, 86, 58 + i * 40, 96, "panel", 2)
+        fill(ic, 26 + i * 40, 90, 56 + i * 40, 92, "panel", 0)
+        for x in range(27 + i * 40, 56 + i * 40, 2):
+            ic.put(x, 90, "gold", 3)
+    return light(ic)
+
+
+def cpc464():
+    """Amstrad CPC 464 (1984), version 1 board, top-down. Sources: cpcwiki
+    (the board is about 405 x 152 mm, long and narrow; the 40007 gate array
+    normally hidden from view); Wikipedia (Z80 at 4 MHz, 64 KB, 6845 with a
+    gate array, AY-3-8912; owner, Dec 8: the gate array sits under a flat
+    tin-plate shield box); CPC464 manual via manualslib (edge connectors
+    for expansion and printer, 9-pin joystick D-sub); rigpix (50-pin
+    expansion and 34-pin printer edges, 6-pin DIN for RGB). Landmarks: the
+    long narrow board, the two gold edges at the back, the gate array's
+    shield box, the Z80, ROM, AY and 8255, eight RAM chips, the DIN and
+    joystick port. FLAG: board colour."""
+    ic = Icon()
+    board(ic, 18, 42, 110, 86)
+    gold_edge(ic, 22, 36, 50, 43)                            # expansion, 50 pins
+    gold_edge(ic, 56, 36, 76, 43)                            # printer, 34 pins
+    din(ic, 82, 36)                                          # RGB
+    dshell(ic, 96, 37, 10)                                   # joystick
+    cast(ic, 22, 48, 40, 64, "mask70", 0, 2)                 # gate array under its flat tin-plate shield box
+    bevel(ic, 22, 48, 40, 64, "shield", 4)
+    ic.put(23, 49, "shield", 6)
+    chip(ic, 46, 48, 22, 6)                                  # Z80
+    chip(ic, 74, 48, 16, 6)                                  # ROM
+    chip(ic, 94, 48, 12, 6)                                  # AY-3-8912
+    chip(ic, 46, 58, 22, 5)                                  # 8255
+    chip(ic, 74, 58, 22, 5)                                  # 6845
+    ram_bank(ic, 22, 72, 8, 8, 6, 11)                        # 64K
+    return light(ic)
+
+
+# ------------------------------------------------ mini-batch 5 (1985-1987)
+def simm(ic, x0, y0, x1, y1, chips=8):
+    """A 30-pin SIMM standing in its socket, seen from above: the socket,
+    the module's top edge, a row of its chip tops."""
+    bevel(ic, x0, y0, x1, y1, "white", 2)                    # socket
+    bevel(ic, x0 + 1, y0 + 1, x1 - 1, y0 + 3, "mask70", 4)  # module top edge
+    for x in range(x0 + 2, x1 - 2, max(2, (x1 - x0) // chips)):
+        ic.put(x, y0 + 1, "chipb", 3)
+
+
+def c128():
+    """Commodore 128 (1985), top-down with the RF shield off. Sources:
+    Wikipedia (8502 at 1-2 MHz and a Z80 for CP/M; two video chips, the
+    VIC-IIe and the VDC; an RF shield with fingers touching the major
+    chips); c64-wiki and computinghistory (128 KB in two banks; the 8563
+    VDC with 16 KB of its own video RAM); C128 service manual (PCB top and
+    bottom shields; cartridge, user, serial ports). Landmarks: the two CPUs
+    side by side, the VDC with its video RAM, VIC-IIe and SID, the
+    cartridge and user port edges at the back, the RAM banks. FLAG: board
+    colour; positions."""
+    ic = Icon()
+    board(ic, 18, 26, 110, 104)
+    gold_edge(ic, 22, 20, 50, 27)                            # cartridge port
+    gold_edge(ic, 70, 20, 94, 27)                            # user port
+    dshell(ic, 54, 20, 12)                                   # RGBI
+    chip(ic, 22, 34, 22, 7)                                  # 8502
+    chip(ic, 50, 34, 22, 7)                                  # Z80
+    chip(ic, 80, 34, 22, 7, "cer")                           # 8563 VDC
+    ram_bank(ic, 80, 46, 2, 8, 5, 12)                        # its 16 KB video RAM
+    chip(ic, 22, 48, 22, 7)                                  # VIC-IIe
+    chip(ic, 50, 48, 22, 7)                                  # SID
+    plcc(ic, 22, 60, 10)                                     # MMU
+    for r in range(2):                                       # 128 KB in two banks
+        ram_bank(ic, 22, 78 + r * 10, 8, 8, 5, 10)
+    return light(ic)
+
+
+def turbopc():
+    """PC's Limited Turbo PC (1985), the ARC Turbo board, top-down. Sources:
+    vintagecomputer.net and kennettclassic.com (an XT clone; ARC made the
+    first Turbo PC motherboard; the maker's first model); ithistory.org (a
+    turbo button taking the 8088 from 4.77 to 8 MHz); a Dell forum note
+    (a DIP switch could hold turbo on). Landmarks: eight XT slots, the 8088
+    and 8087 socket, the turbo crystal pair, four RAM banks, the DIP switch
+    block, the keyboard DIN. FLAG: board colour; slot count and layout
+    follow XT clones of the time (dosdays), not this exact board."""
+    ic = Icon()
+    board(ic, 18, 28, 110, 100)
+    for s in range(8):
+        x = 22 + s * 6
+        slot_v(ic, x, 32, x + 4, 62)
+    din(ic, 98, 29)
+    chip(ic, 74, 36, 20, 6)                                  # 8088
+    socket(ic, 74, 46, 20, 6)                                # 8087 socket
+    crystal(ic, 74, 56)                                      # 4.77 MHz
+    crystal(ic, 86, 56)                                      # turbo clock
+    for b in range(4):
+        ram_bank(ic, 22, 68 + b * 7, 9, 5, 4, 6)
+    dipsw(ic, 80, 72)
+    return light(ic)
+
+
+def iigs():
+    """Apple IIGS (1986), top-down. Sources: Wikipedia (65C816, the Mega II,
+    the Ensoniq 5503 DOC; seven slots like the IIe and a memory expansion
+    slot); inCider, Oct 1986 (slots along the rear, a dedicated eighth slot;
+    256K as two sets of four 256K-bit chips; the game I/O socket); Wikiwand
+    (64 KB DOC RAM); reference.org (a 3.6 V lithium battery). Landmarks: the
+    seven rear slots, the memory expansion slot, the Mega II and FPI, the
+    65C816, the DOC with its RAM, the eight RAM chips, the battery. FLAG:
+    board colour; positions."""
+    ic = Icon()
+    board(ic, 18, 22, 110, 106)
+    for s in range(7):
+        x = 46 + s * 9
+        slot_v(ic, x, 26, x + 4, 46)
+    slot_v(ic, 22, 26, 40, 30)                               # memory expansion slot, across
+    plcc(ic, 22, 54, 14)                                     # Mega II
+    plcc(ic, 42, 54, 14)                                     # FPI
+    chip(ic, 64, 54, 22, 7)                                  # 65C816
+    chip(ic, 64, 66, 20, 6)                                  # Ensoniq DOC
+    ram_bank(ic, 90, 54, 2, 8, 6, 10)                        # DOC RAM
+    for r in range(2):                                       # two sets of four
+        ram_bank(ic, 22, 80 + r * 10, 4, 8, 6, 11)
+    cast(ic, 76, 82, 100, 92, "mask70", 0)
+    bevel(ic, 76, 82, 100, 92, "steel", 4)                   # lithium battery
+    return light(ic)
+
+
+def macplus():
+    """Macintosh Plus (1986) logic board, top-down. Sources: Wikipedia (8
+    MHz 68000; four SIMM slots, shipped with four 256 KB SIMMs; the first
+    Mac SCSI port; DE-9 mouse); hardwaresecrets (the NCR 5380 SCSI
+    controller added to a 512K-style board); Apple specs (DB-19 floppy,
+    DB-25 SCSI); lowendmac (mini DIN-8 serial ports). Landmarks: the four
+    SIMMs, the long 68000, the 5380, the IWM and ROMs, the port row at the
+    back. FLAG: board colour; port order."""
+    ic = Icon()
+    board(ic, 18, 28, 110, 100)
+    dshell(ic, 22, 22, 20)                                   # SCSI DB-25
+    dshell(ic, 46, 22, 14)                                   # floppy DB-19
+    din(ic, 64, 22)                                          # two serial mini DIN-8
+    din(ic, 76, 22)
+    dshell(ic, 90, 22, 10)                                   # mouse DE-9
+    chip(ic, 22, 36, 44, 7, "cer")                           # 68000
+    plcc(ic, 74, 36, 12)                                     # NCR 5380
+    chip(ic, 90, 36, 14, 6)                                  # IWM
+    chip(ic, 22, 50, 16, 6)                                  # ROMs
+    chip(ic, 44, 50, 16, 6)
+    for i in range(4):                                       # four SIMMs
+        simm(ic, 22, 62 + i * 9, 106, 68 + i * 9, 16)
+    return light(ic)
+
+
+def st1040():
+    """Atari 1040STf (1986), top-down with the shield lifted. Sources:
+    homecomputermuseum.nl and computinghistory.org.uk (1 MB on board; the
+    power supply and a double-sided drive moved inside the case);
+    PCWorld teardown (nearly everything under sheet-metal shielding; the
+    power supply assembly at the left); retrotechcollection (68000, GLUE,
+    MMU, Shifter, DMA). Landmarks: the shielded supply block on the left,
+    the 68000, the square GLUE and MMU, the ROMs, the 1 MB of RAM, the
+    MIDI DINs. FLAG: board colour; RAM chip count drawn as 32."""
+    ic = Icon()
+    board(ic, 18, 26, 110, 104)
+    din(ic, 86, 20)                                          # MIDI
+    din(ic, 98, 20)
+    cast(ic, 20, 28, 40, 102, "mask70", 0, 2)
+    bevel(ic, 20, 28, 40, 102, "shield", 3)                  # the internal supply, shielded
+    for y in range(32, 100, 6):
+        for x in range(23, 37):
+            ic.put(x, y, "shield", 5 if x < 30 else 4)
+    chip(ic, 44, 32, 40, 7)                                  # 68000
+    plcc(ic, 88, 32, 10)                                     # GLUE
+    plcc(ic, 88, 46, 10)                                     # MMU
+    for i in range(2):                                       # TOS ROMs
+        chip(ic, 44 + i * 12, 44, 9, 7, legs=False)
+    for r in range(4):                                       # 1 MB
+        ram_bank(ic, 44, 62 + r * 9, 8, 6, 5, 8)
+    return light(ic)
+
+
+def pc1512():
+    """Amstrad PC1512 (1986), top-down. Sources: dosdays.co.uk (board
+    MC0032B: three 8-bit ISA slots top right; serial and parallel D-subs,
+    a monitor DIN and a keyboard DIN along the top; an unpopulated 128 KB
+    expansion area); moca.ncl.ac.uk (the 8086-2 just above the hole in the
+    middle of the board, the empty 8087 socket above it); ctrl-alt-rees
+    (512 KB soldered in the left two banks); Wikipedia (16 more 4164s for
+    640 KB). Landmarks: the three slots, the port row, the 8086 and 8087
+    socket, the soldered RAM banks, the empty RAM sockets, the board hole.
+    FLAG: board colour."""
+    ic = Icon()
+    board(ic, 18, 26, 110, 104)
+    dshell(ic, 22, 20, 18)                                   # serial
+    dshell(ic, 44, 20, 18)                                   # parallel
+    din(ic, 66, 20)                                          # monitor
+    din(ic, 78, 20)                                          # keyboard
+    for s in range(3):                                       # three ISA slots, top right
+        y = 32 + s * 8
+        bevel(ic, 66, y, 106, y + 4, "panel", 2)
+        for x in range(67, 105):
+            ic.put(x, y + 2, "gold", 3 if x % 2 else 1)
+        cast(ic, 66, y, 106, y + 4, "mask70", 0)
+    socket(ic, 66, 60, 22, 6)                                # 8087 socket
+    chip(ic, 66, 70, 22, 6)                                  # 8086
+    fill(ic, 72, 82, 80, 90, "panel", 0)                     # the hole in the board
+    for b in range(2):                                       # 512 KB soldered, left banks
+        for r in range(4):
+            ram_bank(ic, 22 + b * 22, 34 + r * 8, 3, 6, 5, 7)
+    for r in range(2):                                       # empty 128 KB area
+        for i in range(8):
+            socket(ic, 22 + i * 5, 74 + r * 9, 4, 6)
+    return light(ic)
+
+
+def neat286():
+    """A 286 board on the Chips & Technologies NEAT chipset (1986), top-down.
+    Sources: Wikipedia (CS8221: 82C211, 82C212, 82C215 and the 82C206 IPC,
+    four chips); dosdays.co.uk (the four large square chips are the NEAT
+    chipset; a NEAT board with six 16-bit and two 8-bit ISA slots; two BIOS
+    ROMs); C&T data book (about 24 logic chips plus memory); vogons (SIPP
+    banks of nine chips). Landmarks: the four square NEAT chips, the 286
+    and empty 287 socket, six two-part 16-bit and two 8-bit slots, the
+    SIPP memory banks, the ROM pair. FLAG: board colour; this is a typical
+    NEAT board, not one maker's."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    for s in range(8):
+        x = 22 + s * 7
+        slot_v(ic, x, 24, x + 4, 48)
+        if s < 6:
+            slot_v(ic, x, 50, x + 4, 62)
+    plcc(ic, 82, 26, 12)                                     # 286
+    socket(ic, 82, 44, 22, 6)                                # 287 socket
+    for i, (x, y) in enumerate(((24, 70), (42, 70), (24, 88), (42, 88))):   # 82C211/212/215/206
+        plcc(ic, x, y, 13)
+    for r in range(4):                                       # SIPP banks
+        bevel(ic, 62, 60 + r * 9, 104, 64 + r * 9, "white", 2)
+        ram_bank(ic, 63, 61 + r * 9, 9, 3, 2, 4)
+    chip(ic, 62, 98, 18, 5)                                  # BIOS ROMs
+    chip(ic, 84, 98, 18, 5)
+    return light(ic)
+
+
+def a500():
+    """Amiga 500 (1987), Rev 6A board, top-down. Sources: amiga.resource.cx
+    (socketed 68000; Fat Agnus, Denise, Paula, Gary; one trapdoor slot and
+    one side expansion connector); bigbookofamigahardware (86-pin side
+    slot, 56-pin trapdoor slot, Kickstart as a single 40-pin DIL);
+    Wikipedia (the 86-pin edge on the left side behind a cover);
+    retroisle.com (Rev 6A, ASSY 312510). Landmarks: the square Fat Agnus,
+    the long socketed 68000, Denise and Paula, the Kickstart ROM, the side
+    edge on the left, the trapdoor connector, the chip RAM. FLAG: board
+    colour; chip RAM count."""
+    ic = Icon()
+    board(ic, 24, 24, 110, 104)
+    bevel(ic, 18, 44, 25, 82, "mask70", 3)                   # side expansion edge, left
+    for y in range(45, 81, 2):
+        for x in range(19, 24):
+            ic.put(x, y, "gold", 4 if x == 19 else 3)
+    for x, w in ((30, 18), (52, 14), (70, 12)):              # rear ports
+        dshell(ic, x, 18, w)
+    plcc(ic, 30, 34, 18)                                     # Fat Agnus in its socket
+    chip(ic, 54, 32, 44, 7)                                  # 68000, socketed
+    chip(ic, 54, 44, 22, 6)                                  # Denise
+    chip(ic, 80, 44, 22, 6)                                  # Paula
+    chip(ic, 30, 60, 22, 6)                                  # Kickstart ROM
+    chip(ic, 58, 58, 18, 6)                                  # CIAs
+    chip(ic, 80, 58, 18, 6)
+    ram_bank(ic, 30, 74, 4, 10, 6, 13)                       # chip RAM
+    idc(ic, 30, 90, 40, 6)                                   # trapdoor connector
+    return light(ic)
+
+
+def mac2():
+    """Macintosh II (1987) logic board, top-down. Sources: grinnell.edu (the
+    68020 and the smaller 68881 under grey metal lids; six NuBus slots on
+    the left, eight SIMM slots on the right); Apple specs (16 MHz 68020,
+    68881, six NuBus slots, eight 30-pin SIMM slots in groups of four);
+    lowendmac (two ADB ports, two DIN-8 serial ports, DB-25 SCSI). Landmarks:
+    six long NuBus connectors, eight SIMMs, the 68020 and 68881 with their
+    grey lids, the port row. FLAG: board colour."""
+    ic = Icon()
+    board(ic, 18, 24, 110, 106)
+    for x, w in ((62, 18), (84, 8), (94, 8)):                # SCSI, serial
+        dshell(ic, x, 18, w)
+    for s in range(6):                                       # NuBus (96-pin, three rows)
+        x = 22 + s * 6
+        slot_v(ic, x, 30, x + 4, 100)
+    for i in range(8):                                       # eight SIMMs, right
+        simm(ic, 62, 56 + i * 6, 106, 61 + i * 6, 12)
+    cast(ic, 62, 30, 80, 48, "mask70", 0, 2)
+    bevel(ic, 62, 30, 80, 48, "cer", 3)                      # 68020 PGA
+    bevel(ic, 66, 34, 76, 44, "steel", 4)                    # its grey lid
+    cast(ic, 88, 32, 102, 46, "mask70", 0, 2)
+    bevel(ic, 88, 32, 102, 46, "cer", 3)                     # 68881
+    bevel(ic, 91, 35, 99, 43, "steel", 4)
+    return light(ic)
+
+
+# ------------------------------------------------ mini-batch 6 (1987-1992)
+def zif(ic, x0, y0, s, chip_in=True):
+    """A white ZIF socket with its lever, a ceramic 486 in it."""
+    cast(ic, x0, y0, x0 + s + 3, y0 + s, "mask70", 0, 2)
+    bevel(ic, x0, y0, x0 + s, y0 + s, "white", 3)
+    for y in range(y0 + 1, y0 + s - 1):                      # the lever down the right side
+        ic.put(x0 + s, y, "steel", 4)
+        ic.put(x0 + s + 1, y, "steel", 2)
+    if chip_in:
+        pga(ic, x0 + 2, y0 + 2, s - 4)
+
+
+def ps2m50():
+    """IBM PS/2 Model 50 (1987), type 1 system board, top-down. Sources:
+    Wikipedia (four Micro Channel slots; two SIMM slots of 512 KB on the 50);
+    ardent-tool.com (10 MHz 80286, an 80287 socket; ports for keyboard,
+    mouse, serial, parallel and VGA); th99 (board 355 x 304 mm); dosdays
+    (the 50Z later shrank the board and moved parts to risers). Landmarks:
+    four Micro Channel slots, the 286 and empty 287 socket, two SIMMs, the
+    VGA logic, the port row with two mini-DINs. FLAG: board colour; slot
+    and SIMM positions."""
+    ic = Icon()
+    board(ic, 18, 24, 110, 104)
+    din(ic, 22, 18)                                          # keyboard, mouse
+    din(ic, 34, 18)
+    for x, w in ((48, 18), (70, 18), (92, 14)):              # parallel, serial, VGA
+        dshell(ic, x, 18, w)
+    for s in range(4):                                       # Micro Channel slots
+        x = 22 + s * 9
+        slot_v(ic, x, 30, x + 4, 76)
+    plcc(ic, 64, 32, 14)                                     # 80286
+    socket(ic, 84, 34, 20, 6)                                # 80287 socket
+    for i in range(2):                                       # two SIMMs
+        simm(ic, 62, 52 + i * 9, 106, 58 + i * 9, 9)
+    plcc(ic, 64, 76, 12)                                     # VGA logic
+    chip(ic, 84, 76, 18, 6)                                  # ROMs
+    chip(ic, 84, 88, 18, 6)
+    return light(ic)
+
+
+def a310():
+    """Acorn Archimedes A310 (1987), top-down. Sources: Wikipedia (ARM2 with
+    the MEMC, VIDC and IOC chipset); chrisacorns (8 MHz ARM2, MEMC1, 1 MB;
+    the A310 board with the 1 MB of RAM at the top and the keyboard
+    connector top left; podules need a backplane); computinghistory (A305
+    and A310 shipped without a backplane); retro-kit (three 100 uF tantalum
+    decoupling capacitors). Landmarks: the four square chips (ARM2, MEMC,
+    VIDC, IOC), the RAM rows at the top, the keyboard connector top left,
+    the empty backplane socket, the ROMs, the tantalums. FLAG: board
+    colour; chip packages; port row."""
+    ic = Icon()
+    board(ic, 18, 22, 110, 106)
+    bevel(ic, 22, 26, 34, 31, "white", 2)                    # keyboard connector, top left
+    for r in range(2):                                       # 1 MB at the top
+        ram_bank(ic, 40, 26 + r * 8, 8, 6, 5, 8)
+    for i, (x, y) in enumerate(((24, 46), (44, 46), (64, 46), (84, 46))):   # ARM2, MEMC, VIDC, IOC
+        plcc(ic, x, y, 14 if i else 12)
+    for i in range(4):                                       # ROMs
+        chip(ic, 24 + i * 14, 70, 10, 5, legs=False)
+    idc(ic, 24, 86, 40, 6)                                   # backplane socket, empty
+    for i in range(3):                                       # three tantalum capacitors
+        bevel(ic, 74 + i * 8, 88, 79 + i * 8, 93, "vlbrown", 3)
+    return light(ic)
+
+
+def gw4dx2():
+    """Gateway 2000 4DX2-66V (1992), top-down. Sources: vogons (Gateway used
+    Micronics boards; the "V" meant VL-Bus; up to 256 KB cache; an Intel
+    OverDrive socket 2 on a Micronics VLB board); Wikipedia (a VLB slot is
+    an extra connector in line with an ISA slot, often brown); game spec
+    (eight 30-pin SIMMs). Landmarks: the white ZIF socket with the 486DX2,
+    eight 30-pin SIMMs, ISA slots with two brown VL-Bus extensions, the
+    cache SRAM row, the battery. FLAG: board colour; which Micronics board
+    and its exact layout."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    for s in range(6):
+        x = 22 + s * 7
+        slot_v(ic, x, 24, x + 4, 60)
+        if s < 2:
+            slot_v(ic, x, 62, x + 4, 84, "vlbrown")          # VL-Bus extensions
+    zif(ic, 70, 24, 20)                                      # OverDrive socket with the DX2
+    for i in range(8):                                       # eight 30-pin SIMMs
+        simm(ic, 66, 50 + i * 5, 106, 54 + i * 5, 8)
+    ram_bank(ic, 22, 90, 8, 6, 6, 8)                         # cache SRAM
+    cast(ic, 96, 92, 104, 100, "mask70", 0)
+    bevel(ic, 96, 92, 104, 100, "sprague", 3)                # battery
+    return light(ic)
+
+
+def b420tx():
+    """A 486 board on Intel's 420TX "Saturn" (1992), top-down. Sources:
+    os2museum.com (Intel's first PCI chipset: 82423TX and 82424TX as the
+    northbridge, 82378IB as the southbridge; a Socket 2 board with three PCI
+    slots); Microprocessor Report, Dec 1992 (CDC and SIO in 208-pin QFPs,
+    the DPU in a 160-pin QFP; optional cache; an OverDrive socket; six ISA
+    slots); vogons (a 420TX board with 5 ISA and 3 PCI slots). Landmarks:
+    three white PCI slots beside five ISA slots, the three square QFP
+    chips, the ZIF socket with its 486, eight SIMMs. FLAG: board colour;
+    this is a typical 420TX board, not one maker's."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    for s in range(5):                                       # ISA
+        x = 22 + s * 7
+        slot_v(ic, x, 24, x + 4, 72)
+    for s in range(3):                                       # PCI, white, offset
+        x = 58 + s * 7
+        slot_v(ic, x, 30, x + 4, 62, "white")
+    plcc(ic, 24, 80, 16)                                     # 82424TX CDC
+    plcc(ic, 46, 82, 13)                                     # 82423TX DPU
+    plcc(ic, 66, 80, 16)                                     # 82378IB SIO
+    zif(ic, 82, 24, 20)
+    for i in range(4):
+        simm(ic, 88, 50 + i * 6, 106, 55 + i * 6, 4)
+    for i in range(4):
+        simm(ic, 88, 74 + i * 6, 106, 79 + i * 6, 4)
+    return light(ic)
+
+
+def vlb486():
+    """A typical 486 VL-Bus board (1992), top-down. Sources: Wikipedia (most
+    VLB PCs have two or three VLB-capable ISA slots out of five or six; the
+    extension is in line and often brown); infania.net (eight 30-pin SIMM
+    sockets in banks of four; the level two cache chips; the keyboard
+    connector, BIOS ROM, power connector, RTC module); dosdays (a board
+    with six 16-bit ISA, three of them VLB, one 8-bit; two cache banks).
+    Landmarks: the white ZIF socket with its 486, three brown VLB
+    extensions, eight 30-pin SIMMs in two banks, two cache banks, the BIOS
+    ROM, the RTC module. FLAG: board colour; typical layout, not one
+    maker's."""
+    ic = Icon()
+    board(ic, 18, 20, 110, 108)
+    for s in range(7):
+        x = 22 + s * 6
+        slot_v(ic, x, 24, x + 4, 60 if s < 6 else 50)
+        if s < 3:
+            slot_v(ic, x, 62, x + 4, 82, "vlbrown")
+    zif(ic, 68, 24, 20)
+    for b in range(2):                                       # two banks of four SIMMs
+        for i in range(4):
+            simm(ic, 64, 50 + b * 22 + i * 5, 106, 54 + b * 22 + i * 5, 8)
+    for b in range(2):                                       # two cache banks in sockets
+        for i in range(4):
+            socket(ic, 22 + i * 10, 88 + b * 9, 8, 6)
+    bevel(ic, 64, 96, 74, 104, "black", 3)                   # RTC module
+    chip(ic, 80, 98, 20, 5)                                  # BIOS
+    return light(ic)
+
+
+def a1200():
+    """Amiga 1200 (1992), top-down. Sources: amiga.resource.cx (68EC020 at
+    14 MHz soldered to the board; Alice and Lisa; a 150-pin trapdoor slot, a
+    PCMCIA slot; a 44-pin IDE header and a 34-pin floppy header; DB23
+    floppy, two DB9, RCA ports); bigbookofamigahardware (Kickstart in two
+    40-pin ROMs; the Budgie bus controller); A1200 functional spec (Alice,
+    Lisa, Paula, Gayle, Budgie); jamesskingdom (the PCMCIA slot at the
+    left). Landmarks: the square Alice and Lisa, the 68EC020, the two
+    Kickstart ROMs, the 150-pin trapdoor edge, the PCMCIA slot on the left,
+    the IDE and floppy headers, the rear ports. FLAG: board colour; chip
+    RAM chip count."""
+    ic = Icon()
+    board(ic, 26, 26, 110, 104)
+    bevel(ic, 18, 40, 27, 84, "panel", 2)                    # PCMCIA slot, left
+    fill(ic, 20, 42, 25, 82, "panel", 0)
+    for y in range(43, 82, 2):
+        ic.put(22, y, "gold", 3)
+    for x, w in ((30, 16), (50, 14), (68, 8), (80, 8)):      # DB23, DB25, two DB9
+        dshell(ic, x, 20, w)
+    plcc(ic, 30, 34, 16)                                     # Alice
+    plcc(ic, 52, 34, 13)                                     # Lisa
+    plcc(ic, 72, 34, 10)                                     # 68EC020
+    chip(ic, 88, 34, 16, 6)                                  # Paula
+    chip(ic, 30, 58, 22, 6)                                  # Kickstart ROMs
+    chip(ic, 56, 58, 22, 6)
+    plcc(ic, 84, 50, 8)                                      # Budgie
+    plcc(ic, 96, 50, 8)                                      # Gayle
+    ram_bank(ic, 30, 70, 4, 10, 6, 13)                       # chip RAM
+    idc(ic, 84, 66, 22, 5)                                   # IDE 44-pin
+    idc(ic, 84, 76, 18, 5)                                   # floppy 34-pin
+    gold_edge(ic, 30, 88, 100, 96)                           # 150-pin trapdoor edge
+    return light(ic)
+
+
+ICONS = {
+    "bench/b-altair": altair, "bench/b-altair680": altair680, "bench/b-imsai": imsai,
+    "bench/b-orchard1": orchard1, "bench/b-orchard2": orchard2, "bench/b-orchard2p": orchard2p,
+    "bench/b-pet": pet, "bench/b-trs80": trs80, "bench/b-ti994": ti994,
+    "bench/b-trs80m3": trs80m3, "bench/b-vic20": vic20, "bench/b-c64": c64,
+    "bench/b-orchard2e": orchard2e, "bench/b-5150": ibm5150, "bench/b-5160": ibm5160,
+    "bench/b-at": ibm5170, "bench/b-deskpro86": deskpro86, "bench/b-mac128": mac128,
+    "bench/b-amiga1000": amiga1000, "bench/b-520st": st520, "bench/b-ps2m30": ps2m30,
+    "bench/b-deskpro": deskpro386, "bench/b-deskpro386s": deskpro386s, "bench/b-deskpro486": deskpro486,
+    "bench/b-coco": coco, "bench/b-zx81": zx81, "bench/b-ti994a": ti994a,
+    "bench/b-bbcb": bbcb, "bench/b-pc9801": pc9801, "bench/b-zxspectrum": zxspectrum,
+    "bench/b-800xl": atari800xl, "bench/b-lisa": lisa, "bench/b-portable": compaq_portable,
+    "bench/b-tandy1000": tandy1000, "bench/b-pcjr": pcjr, "bench/b-cpc464": cpc464,
+    "bench/b-c128": c128, "bench/b-turbopc": turbopc, "bench/b-iigs": iigs,
+    "bench/b-macplus": macplus, "bench/b-1040st": st1040, "bench/b-pc1512": pc1512,
+    "bench/b-neat": neat286, "bench/b-a500": a500, "bench/b-mac2": mac2,
+    "bench/b-ps2m50": ps2m50, "bench/b-a310": a310, "bench/b-4dx2": gw4dx2,
+    "bench/b-420tx": b420tx, "bench/b-vlb": vlb486, "bench/b-a1200": a1200,
+}
+
+
+def main(root, only=None):
+    for name, fn in ICONS.items():
+        if only and name not in only:
+            continue
+        save_small(cap_colours(fn(), 64), os.path.join(root, f"{name}.png"))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "public", "icons"))

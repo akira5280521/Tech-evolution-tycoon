@@ -30,7 +30,9 @@ const OLD_NEAR_COPIES = ["Creatix", "Corsar", "Motorala", "Samsong", "NEZ", "Mit
   // Dec 8, 2026: real product lines replaced by parody ones (icon batch 3).
   "ROG Swift", "Blaster", "Radeon", "NVLink", "IntelliMouse",
   // Dec 8, 2026: the second product-line pass (Model M stays: a generic model name).
-  "BlackWidow", "DeathAdder", "Magic Keyboard", "MouseMan", "Superlight", "SLI", "CrossFire"];
+  "BlackWidow", "DeathAdder", "Magic Keyboard", "MouseMan", "Superlight", "SLI", "CrossFire",
+  // Dec 8, 2026: board product lines (batch 3b boards).
+  "Crosshair", "Dark Hero", "Zenith Extreme", "Classified", "LanParty", "nForce", "nForce2", "nForce3", "nForce4"];
 
 const words = (list) => new RegExp(`(?<![A-Za-z0-9])(${list.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![A-Za-z0-9])`);
 const REAL = words(REAL_COMPANIES);

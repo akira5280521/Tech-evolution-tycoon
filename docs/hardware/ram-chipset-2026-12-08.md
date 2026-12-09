@@ -40,7 +40,7 @@ not change board prices.
 | --- | --- | --- | --- | --- |
 | b-815e | Chipwright 815E board | 2000 Jun | s370 | Intel 815E (June 2000), PC133, AGP 4x |
 | b-pro133a | Viable Chips Pro133A board | 2000 Jun | s370 | VIA Apollo Pro133A, single Socket 370 (ASUS CUV4X class) |
-| b-nf3gb | Raster nForce3 250Gb board | 2004 Mar | s754 | second Socket 754 board after the K8T800 |
+| b-nf3gb | Raster nFuse3 250Gb board | 2004 Mar | s754 | second Socket 754 board after the K8T800 |
 | b-p45 | Chipwright P45 board | 2008 Jun | lga775 | mainstream DDR2, PCI Express 2.0 |
 | b-790fx-am3 | Alder 790FX AM3 board | 2009 Apr | am3 | first AM3 board; AM3 CPU from Apr 2009: c-ph2-955 Alder X4 955 (added Dec 8, 2026) |
 | b-h55 | Chipwright H55 board | 2010 Jan | lga1156 | locked LGA1156 next to P55 |

@@ -44,7 +44,7 @@ univac hewlett
 PRODUCT_LINES = """
 radeon geforce nvlink blaster pentium athlon ryzen xeon celeron thinkpad iphone ipad macintosh playstation
 xbox voodoo epyc threadripper quadro titan intellimouse blackwidow deathadder mouseman
-superlight crossfire
+superlight crossfire crosshair nforce lanparty classified
 """.split()
 
 

@@ -136,7 +136,6 @@ export default function RigsHub() {
   const plant = (id) => HUB_ITEMS.find((item) => item.id === id);
   return (
     <ScreenShell title={HUB_LABEL} subtitle={cleanCompanyName(state.companyName) ? `${companyName(state)}: your company, floor by floor.` : "Your company, floor by floor."}>
-      <HqLobby lobby={lobby} />
       <div data-hq-floors data-picked={lobby.picked || undefined} onClickCapture={lobby.onClickCapture} className="space-y-3">
         <Floor id="boost" floor={floorInfo("boost").floor} title={floorInfo("boost").title} icon={Zap} to="/boost" dot={(dots.boost || []).length > 0}>
           <RoomTile id="boost-now" label="NOW" to="/boost" hash="now" />
@@ -191,6 +190,9 @@ export default function RigsHub() {
           <RoomTile id="game-businesses" label="BUSINESSES" to="/" />
           <RoomTile id="game-refinery" label="REFINERY" to="/warehouse" hash="refinery" locked={!refiningOpen(state)} need="Integrated Circuits" />
         </Floor>
+        {/* The lobby is the ground floor (G in HQ_DIRECTORY): below 1F and
+            above B1, as the building reads (tester, Dec 9, 2026). */}
+        <HqLobby lobby={lobby} />
         <Floor id="progress" floor={floorInfo("progress").floor} title={floorInfo("progress").title} icon={Trophy} to="/progress">
           <RoomTile id="progress-runs" label="RUNS" to="/progress" hash="runs" />
           <RoomTile id="progress-badges" label="BADGES" to="/progress" hash="badges" />

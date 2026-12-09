@@ -47,16 +47,29 @@ test("a renovating workbench shows its bar and the decade's news, and opens its 
   expectClean(seen);
 });
 
-test("with the workbench built, 3F opens and the Crypto wing becomes the next expansion", async ({ page }) => {
+// The Crypto wing opens with Tablets (2010): in the 1970s it stays hidden,
+// with no "Needs Tablets this run" teaser (tester, Dec 9, 2026). It shows
+// as the next expansion from Smartphones, one era before.
+test("with the workbench built in the 1970s, 3F opens and no future wing is teased", async ({ page }) => {
   const seen = await open(page, "/rigs", save("homepc", { roomsBuilt: ["servers", "bench"] }));
   await tipsOff(page);
   await expect(page.locator("[data-hq-floor='bench'] [data-hub-item='bench']")).not.toHaveAttribute("data-locked", "");
+  await expect(page.locator("[data-floor-flavor='bench']")).toContainText("soldering iron");
+  await expect(page.locator("[data-floor-flavor='plants']")).toContainText("Disk packs");
+  await expect(page.locator("[data-hq-expansion]")).toHaveCount(0);
+  await expect(page.getByText("4F CRYPTO WING")).toHaveCount(0);
+  await expect(page.getByText("Needs Tablets this run")).toHaveCount(0);
+  await expect(page.locator("[data-hub-item='mine'], [data-hub-item='cluster']")).toHaveCount(0);
+  expectClean(seen);
+});
+
+test("from Smartphones the Crypto wing becomes the next expansion", async ({ page }) => {
+  const seen = await open(page, "/rigs", save("phones", { roomsBuilt: ["servers", "bench"] }));
+  await tipsOff(page);
   const next = page.locator("[data-hq-expansion]");
   await expect(next).toHaveCount(1);
   await expect(next).toHaveAttribute("data-hq-expansion", "mine");
   await expect(next).toContainText("4F CRYPTO WING");
   await expect(page.locator("[data-hub-item='cluster']")).toHaveCount(0);
-  await expect(page.locator("[data-floor-flavor='bench']")).toContainText("soldering iron");
-  await expect(page.locator("[data-floor-flavor='plants']")).toContainText("Disk packs");
   expectClean(seen);
 });

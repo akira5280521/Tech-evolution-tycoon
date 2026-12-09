@@ -278,10 +278,13 @@ export function TabLabel({ text, short }) {
 // tabs: [{ id, label, short?, dot?, locked? }]. A locked tab is greyed with "Coming soon".
 export function SubTabs({ tabs, active, onPick, name = "menu" }) {
   return (
-    // Five tabs (BOOST with CONTRACTS, Dec 7, 2026) share one row at phone
-    // width: five columns, a tighter gap and padding; TabLabel shrinks or
-    // shortens any label that still doesn't fit. Other menus are unchanged.
-    <div data-sub-tabs={name} role="tablist" className={`grid ${tabs.length === 5 ? "grid-cols-5 gap-1.5" : `gap-2 ${tabs.length >= 4 ? "grid-cols-4" : tabs.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}`}>
+    // Five tabs (BOOST with CONTRACTS, Dec 7, 2026): one row of five when
+    // the labels fit, else three columns over two rows (.subtabs-five in
+    // index.css; Dec 9, 2026, labels were clipped on a phone). TabLabel
+    // still shrinks or shortens a label that is a little too wide. Other
+    // menus are unchanged.
+    <div className={tabs.length === 5 ? "subtabs-five-wrap" : undefined}>
+    <div data-sub-tabs={name} role="tablist" className={tabs.length === 5 ? "subtabs-five" : `grid gap-2 ${tabs.length >= 4 ? "grid-cols-4" : tabs.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
       {tabs.map((tab) => (
         <button
           key={tab.id}
@@ -305,6 +308,7 @@ export function SubTabs({ tabs, active, onPick, name = "menu" }) {
           {tab.dot && <span data-sub-tab-dot aria-label="ready" className="absolute -right-1 -top-1 h-2.5 w-2.5 border border-black bg-[var(--game-danger)]" />}
         </button>
       ))}
+    </div>
     </div>
   );
 }

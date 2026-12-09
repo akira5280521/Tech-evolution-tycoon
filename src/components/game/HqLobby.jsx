@@ -8,7 +8,7 @@ import { useReducedMotion } from "./roomFrame";
 // you arrive), so the flag lives here, not in a ref.
 let letThrough = false;
 
-// The lobby at the top of HQ. Tap the picture to look up at the ceiling and
+// The lobby on HQ's ground floor, between 1F and B1. Tap the picture to look up at the ceiling and
 // sign, or tap a floor: the lobby grows, the floor you picked lights up, and
 // then you go in. With Reduce motion (or ROOM ANIMATIONS off) the picture
 // never grows and a floor opens at once.
@@ -62,7 +62,7 @@ export default function HqLobby({ lobby }) {
   const rows = lobby.open ? LOBBY_FULL_ROWS : LOBBY_REST_ROWS;
   const ms = lobby.reduce ? 0 : LOBBY_GROW_MS;
   return (
-    <section data-hq-lobby data-lobby-era={era} data-lobby-open={lobby.open ? "" : undefined} className="mb-3">
+    <section data-hq-lobby data-lobby-era={era} data-lobby-open={lobby.open ? "" : undefined}>
       <button
         type="button"
         data-lobby-toggle

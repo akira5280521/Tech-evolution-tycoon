@@ -1,4 +1,4 @@
-// The HQ lobby picture (Andrew, Dec 5, 2026): a 360x240 pixel lobby at the top
+// The HQ lobby picture (Andrew, Dec 5, 2026): a 360x240 pixel lobby on the ground floor
 // of HQ, one per decade. It shows rows 40-239 at rest (the same 200 rows as the
 // floor strips); a tap grows the window to the full 240 rows (+20%), pinned to
 // the floor, so the ceiling and the company sign slide into view. The lobby

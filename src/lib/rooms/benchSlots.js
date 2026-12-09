@@ -1,4 +1,5 @@
-import { BUILT_CASE_SLOT } from "./benchCases.js";
+import { BUILT_CASE_SLOT, builtBoardSlot } from "./benchCases.js";
+import { BENCH_PARTS } from "../benchParts.js";
 // PC Build Bench layered room. Converted from the approved slots.json
 // (360×200). Sprite URLs live under /rooms/bench/. Later-era TECH is not
 // in this den — only in-era bench parts appear, when the player actually
@@ -786,3 +787,8 @@ export const BENCH_ROOM = {
 
 // The case the player built with (see benchCases.js).
 BENCH_ROOM.slots.push(BUILT_CASE_SLOT);
+// A PC with no case stands its board on the desk (see benchCases.js).
+BENCH_ROOM.slots.push(builtBoardSlot(
+  BENCH_PARTS.filter((p) => p.kind === "board").map((p) => p.id),
+  BENCH_PARTS.filter((p) => p.kind === "case").map((p) => p.id),
+));

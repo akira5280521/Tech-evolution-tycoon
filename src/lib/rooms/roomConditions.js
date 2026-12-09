@@ -53,6 +53,16 @@ export function conditionMet(state, condition, fallbackFacilityId, ctx = {}) {
     if (condition.maxParts != null && n > condition.maxParts) return false;
     if (!condition.generatorId && condition.maxOwned != null && n > condition.maxOwned) return false;
   }
+  // anyParts: at least one of these parts owned; noParts: none of them
+  // (the bench room's built-board slot: a board, and no case drawn).
+  if (Array.isArray(condition.anyParts)) {
+    const fac = condition.facilityId || fallbackFacilityId;
+    if (!condition.anyParts.some((id) => partOwned(state, fac, id) > 0)) return false;
+  }
+  if (Array.isArray(condition.noParts)) {
+    const fac = condition.facilityId || fallbackFacilityId;
+    if (condition.noParts.some((id) => partOwned(state, fac, id) > 0)) return false;
+  }
   const research = condition.researchId || condition.research;
   if (research && !researchDone(state, research)) return false;
   if (condition.upgradeId || condition.upgradeKind) {

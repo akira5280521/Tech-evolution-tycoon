@@ -101,11 +101,11 @@ test("tutorial, How to Play and the HQ tip mention the lobby and B1", () => {
   const how = readFileSync(new URL("../../src/lib/howto.js", import.meta.url), "utf8");
   const tips = readFileSync(new URL("../../src/lib/tips.js", import.meta.url), "utf8");
   const more = readFileSync(new URL("../../src/components/game/MorePage.jsx", import.meta.url), "utf8");
-  assert.match(tut, /lobby picture on top/);
+  assert.match(tut, /lobby picture on the ground floor between 1F and B1/);
   assert.match(tut, /Archives in the basement \(B1\)/);
   assert.match(tut, /the lobby grows as you head in/);
-  assert.match(how, /LOBBY picture on top of HQ follows the decade/);
+  assert.match(how, /LOBBY picture on HQ's ground floor \(between 1F and B1\) follows the decade/);
   assert.match(how, /B1 ARCHIVES/);
   assert.match(tips, /The lobby changes with your era/);
-  assert.match(more, /A lobby picture tops HQ/);
+  assert.match(more, /lobby picture sits on the ground floor, between 1F and B1/);
 });

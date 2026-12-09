@@ -9,6 +9,7 @@
 // room as built (settleStages), so nothing is renovated twice.
 import { FACILITY_UNLOCK, facilityNeed, facilityUnlocked, roomJob } from "./facilities.js";
 import { playerYear } from "./eraYear.js";
+import { BUSINESSES } from "./gameConfig.js";
 
 // Top floor first, as the building reads. `id` is the HQ card's
 // data-hq-floor (existing ids kept so links and tests stay stable).
@@ -31,7 +32,10 @@ export function floorInfo(id) {
 // history: the workbench floor (Home Computers), then the machine room's
 // Crypto wing (the mine) and AI wing (the cluster).
 export const HQ_EXPANSIONS = [
-  { id: "bench", facilityId: "bench", floorId: "bench", label: "3F WORKBENCH & ASSEMBLY" },
+  // The workbench is the building's first renovation and is teased from the
+  // start (owner, Dec 6, 2026); the wings wait until they are one era away
+  // (expansionInReach).
+  { id: "bench", facilityId: "bench", floorId: "bench", label: "3F WORKBENCH & ASSEMBLY", teaseEarly: true },
   { id: "mine", facilityId: "mine", floorId: "plants", label: "4F CRYPTO WING" },
   { id: "cluster", facilityId: "cluster", floorId: "plants", label: "4F AI WING" },
 ];
@@ -45,12 +49,27 @@ export function expansionStatus(state, exp) {
   return "locked";
 }
 
+// A locked wing is only teased once the company is one era away from
+// it: the business just before the one that opens it is owned this run
+// (Tablets opens the Crypto wing, so it shows from Smartphones on). Before
+// that a far-future wing ("4F CRYPTO WING, Needs Tablets" in 1977) would
+// leak the timeline (tester, Dec 9, 2026; docs/game-rules.md, Timeline
+// integrity).
+export function expansionInReach(state, exp) {
+  if (exp.teaseEarly) return true;
+  const index = BUSINESSES.findIndex((b) => b.id === FACILITY_UNLOCK[exp.facilityId]);
+  if (index <= 0) return true;
+  const prev = BUSINESSES[index - 1].id;
+  const at = BUSINESSES.findIndex((b) => b.id === prev);
+  return (Number(state?.biz?.[at]?.owned) || 0) >= 1;
+}
+
 // What HQ shows of each expansion: built ones as normal rooms, and the
 // FIRST one not built yet as the single next available expansion (with its
-// renovation bar once it is being built). Locked ones after it stay hidden
-// (two or more steps away). One that is already open out of order (the AI
-// wing before the mine's research) still shows its renovation: open rooms
-// are never hidden.
+// renovation bar once it is being built), once it is within one era
+// (expansionInReach). Locked ones after it stay hidden (two or more steps
+// away). One that is already open out of order (the AI wing before the
+// mine's research) still shows its renovation: open rooms are never hidden.
 export function hqExpansions(state) {
   let nextShown = false;
   return HQ_EXPANSIONS.map((exp) => {
@@ -58,7 +77,7 @@ export function hqExpansions(state) {
     if (status === "built") return { ...exp, status, show: true, next: false };
     const next = !nextShown;
     nextShown = true;
-    return { ...exp, status, show: next || status === "renovating", next };
+    return { ...exp, status, show: (next && (status === "renovating" || expansionInReach(state, exp))) || status === "renovating", next };
   });
 }
 

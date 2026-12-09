@@ -16,7 +16,8 @@ Test batch approved Dec 9 (owner: the "approved top-down CPU standard").
 Batch 1 (1974-1984) signed off as-is Dec 9, with the glint kept off new
 dark plastic (sheen_min). Batch 2 (1985-1992) v2 (owner, Dec 9): 68030 top
 side up with its gold lid, Cx486DLC on charcoal, 386SX and Am386 bare,
-ARM2 on a blue carrier in a tan socket, 68040 with a lighter cap.
+ARM2 on a blue carrier in a tan socket, 68040 with a lighter cap; signed
+off as-is Dec 9, with the GPU starter pass v2. Batch 3 (1992-1995) next.
 The rest follow oldest first, nine at a time. Never re-run
 icon_batch3b_cpus.py over these: it would overwrite them.
 
@@ -28,7 +29,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from icon_batch0 import R, Icon  # noqa: E402
 from icon_batch1 import cap_colours  # noqa: E402
-from icon_batch3b_boards import bevel, cast, fill, light, shine  # noqa: E402
+from icon_batch3b_boards import bevel, cast, fan_round, fill, light, shine  # noqa: E402
 from shrink_icons import save_small  # noqa: E402
 
 R.update({
@@ -699,6 +700,177 @@ def c68040():
         bevel(ic, x0 + cx, y0 + cy, x0 + cx + 3, y0 + cy + 3, "steel", 3)
     return finish(ic, [((45, 45, 82, 82), lambda p: sum(p) > 300, 2, 10)], [(22, 22), (23, 22), (22, 23), (46, 46), (47, 46)], sheen_min=40)
 
+# ------------------------------------------------- batch 3 (1992-1995)
+def pga_top(ic, x0, y0, w, h, body, chamfer=True):
+    """A ceramic package seen top side up: the body, its edge bevel and the
+    cut pin-1 corner."""
+    cast(ic, x0, y0, x0 + w, y0 + h, "mask70", 0, 3)
+    bevel(ic, x0, y0, x0 + w, y0 + h, body, 3)
+    if chamfer:
+        for d in range(6):
+            for k in range(6 - d):
+                ic.put(x0 + d, y0 + k, "mask70", 0)
+
+
+def c486dx2():
+    """486DX2-66 (1992) under the black finned heatsink many shipped with,
+    top-down. Sources: the sourced notes in icon_batch3b_cpus.py (168-pin
+    ceramic PGA with the black finned heatsink). Landmarks: the cream PGA
+    edge showing round a black anodised heatsink with its rows of fins and
+    the clip across it. FLAG: heatsink model."""
+    ic = Icon()
+    pga_top(ic, 24, 24, 80, 80, "cer")
+    cast(ic, 30, 30, 98, 98, "mask70", 0, 2)
+    bevel(ic, 30, 30, 98, 98, "black", 3)                       # heatsink base
+    for y in range(33, 96, 4):                                  # fin rows
+        for x in range(33, 96):
+            ic.put(x, y, "black", 5)
+            ic.put(x, y + 1, "black", 4)
+            ic.put(x, y + 2, "black", 0)
+    bevel(ic, 26, 60, 102, 66, "steel", 4)                      # the clip
+    return finish(ic, [((26, 60, 102, 66), lambda p: sum(p) > 200, 2, 10)], [(25, 25), (26, 25), (27, 61)], sheen_min=150)
+
+
+def cam486():
+    """Am486DX2-66 (1993), the 168-pin ceramic PGA with its plain grey top,
+    top-down. Sources: the sourced notes in icon_batch3b_cpus.py (ceramic
+    168-pin PGA, plain grey top). Landmarks: the mid-grey square, its darker
+    seal outline round the cavity, the gold pin-1 triangle; grey where the
+    386 and 68020 are cream. FLAG: exact grey."""
+    ic = Icon()
+    pga_top(ic, 26, 26, 76, 76, "case_g", chamfer=False)
+    bevel(ic, 40, 40, 88, 88, "case_g", 1)                      # seal outline
+    bevel(ic, 42, 42, 86, 86, "case_g", 2)                      # plain, a shade darker
+    for d in range(7):
+        for k in range(7 - d):
+            ic.put(29 + d, 98 - k, "gold", 3)
+    return finish(ic, [((26, 26, 102, 102), lambda p: sum(p) > 300, 2, 14)], [(27, 27), (28, 27), (43, 43)])
+
+
+def c586():
+    """Pentium P5 60/66 (1993) in the cream zero-force Socket 4, top-down.
+    Sources: the sourced notes in icon_batch3b_cpus.py (273-pin ceramic PGA
+    with a gold-toned heat slug, owner Dec 8, in the cream zero-force
+    Socket 4). Landmarks: the cream socket with its lever down the right,
+    the ceramic package, the big gold-toned heat slug."""
+    ic = Icon()
+    cast(ic, 20, 22, 104, 106, "mask70", 0, 3)
+    bevel(ic, 20, 22, 100, 106, "ivory", 3)                     # Socket 4
+    for y in range(24, 104):                                    # its lever
+        ic.put(102, y, "steel", 5)
+        ic.put(103, y, "steel", 2)
+    bevel(ic, 99, 22, 105, 27, "steel", 3)
+    pga_top(ic, 26, 28, 68, 72, "cer")
+    cast(ic, 40, 44, 80, 84, "cer", 0)
+    bevel(ic, 40, 44, 80, 84, "gold", 3)                        # heat slug
+    return finish(ic, [((40, 44, 80, 84), lambda p: p[0] > 150 and p[2] < 150, 2, 7)], [(41, 45), (42, 45), (21, 23)])
+
+
+def cppc601():
+    """PowerPC 601 (1993), the 304-lead ceramic quad flat pack, top-down.
+    Sources: the sourced notes in icon_batch3b_cpus.py (304-lead ceramic QFP,
+    gold leads and lid). Landmarks: a white ceramic square ringed by a
+    dense fringe of gold gull-wing leads, the gold lid, the pin-1 corner;
+    gold leads where the plastic QFPs are tinned. FLAG: lid colour."""
+    ic = Icon()
+    x0, y0, s = 34, 34, 60
+    cast(ic, x0 - 7, y0 - 7, x0 + s + 7, y0 + s + 7, "mask70", 0, 3)
+    for i in range(0, s - 2, 2):
+        for d in range(1, 8):
+            st = 4 if d < 3 else 3 if d < 6 else 2
+            ic.put(x0 + 1 + i, y0 - d, "gold", st)
+            ic.put(x0 + 1 + i, y0 + s + d - 1, "gold", st - 1)
+            ic.put(x0 - d, y0 + 1 + i, "gold", st)
+            ic.put(x0 + s + d - 1, y0 + 1 + i, "gold", st - 1)
+    bevel(ic, x0, y0, x0 + s, y0 + s, "offwhite", 3)
+    for d in range(5):
+        for k in range(5 - d):
+            ic.put(x0 + d, y0 + k, "mask70", 0)
+    cast(ic, x0 + 14, y0 + 14, x0 + s - 14, y0 + s - 14, "offwhite", 0)
+    bevel(ic, x0 + 14, y0 + 14, x0 + s - 14, y0 + s - 14, "gold", 3)
+    return finish(ic, [((48, 48, 80, 80), lambda p: p[0] > 150 and p[2] < 150, 2, 7)], [(49, 49), (50, 49), (35, 40)])
+
+
+def cnx586():
+    """NexGen Nx586 (1994), the 463-pin ceramic PGA, 5 cm square, pin side
+    up, top-down. Sources: the sourced notes in icon_batch3b_cpus.py (463-pin
+    ceramic PGA, 5 cm square). Landmarks: the biggest square of the batch,
+    a dense full grid of gold pins on white ceramic, the pin-1 key.
+    FLAG: shown pin side up because its top finish is unconfirmed."""
+    ic = Icon()
+    x0, y0, s = 21, 21, 85
+    cast(ic, x0, y0, x0 + s, y0 + s, "mask70", 0, 3)
+    bevel(ic, x0, y0, x0 + s, y0 + s, "offwhite", 3)
+    for y in range(y0 + 4, y0 + s - 3, 3):
+        for x in range(x0 + 4 + (1 if (y // 3) % 2 else 0), x0 + s - 3, 3):
+            ic.put(x, y, "gold", 4)
+            ic.put(x + 1, y + 1, "gold", 1)
+    for d in range(6):
+        ic.put(x0 + 2 + d, y0 + 2, "gold", 3)
+        ic.put(x0 + 2, y0 + 2 + d, "gold", 3)
+    return finish(ic, [((21, 21, 106, 106), lambda p: sum(p) > 500, 2, 12)], [(22, 22), (23, 22), (22, 23)])
+
+
+def cp54c():
+    """Pentium P54C 100 (1994), the 296-pin staggered ceramic PGA with its
+    nickel heat slug, top-down. Sources: the sourced notes in
+    icon_batch3b_cpus.py (296-pin staggered ceramic PGA, nickel slug).
+    Landmarks: the bare cream package (no socket, unlike the P5), the big
+    bright nickel slug, the cut pin-1 corner."""
+    ic = Icon()
+    pga_top(ic, 24, 24, 80, 80, "cer")
+    cast(ic, 38, 38, 90, 90, "cer", 0)
+    bevel(ic, 38, 38, 90, 90, "alu", 4)                         # nickel slug
+    return finish(ic, [((38, 38, 90, 90), lambda p: sum(p) > 380, 2, 10)], [(39, 39), (40, 39), (39, 40), (30, 25)])
+
+
+def ccx5x86():
+    """Cyrix 5x86-100 (1995), the 168-pin PGA with its copper heat spreader,
+    top-down. Sources: the sourced notes in icon_batch3b_cpus.py (168-pin
+    PGA with copper heat spreader). Landmarks: the copper plate covering
+    most of the top, the dark ceramic rim round it, the pin-1 corner."""
+    ic = Icon()
+    pga_top(ic, 26, 26, 76, 76, "bake")
+    cast(ic, 32, 32, 96, 96, "bake", 0)
+    bevel(ic, 32, 32, 96, 96, "cu", 3)                          # copper spreader
+    return finish(ic, [((32, 32, 96, 96), lambda p: p[0] > 150, 2, 9)], [(33, 33), (34, 33), (33, 34)])
+
+
+def c586pro():
+    """Pentium Pro (1995), the wide two-cavity package with its big metal
+    top, top-down. Sources: the sourced notes in icon_batch3b_cpus.py (wide
+    two-cavity package with its big metal top). Landmarks: the only
+    oblong ceramic package of the set, the big metal lid over both
+    cavities, the ceramic step down one side, the pin-1 corner.
+    FLAG: top colour."""
+    ic = Icon()
+    pga_top(ic, 18, 30, 88, 70, "cer")
+    cast(ic, 24, 36, 100, 94, "cer", 0)
+    bevel(ic, 24, 36, 100, 94, "alu", 4)                        # metal top
+    for x in range(62, 64):                                     # seam between cavities
+        for y in range(38, 92):
+            ic.put(x, y, "alu", 2)
+    return finish(ic, [((24, 36, 100, 94), lambda p: sum(p) > 380, 2, 12)], [(25, 37), (26, 37), (25, 38)])
+
+
+def cam5x86():
+    """Am5x86-133 (1995) under its boxed cooler, top-down. Sources: the
+    sourced notes in icon_batch3b_cpus.py (the boxed cooler: bare aluminium
+    fins, black fan shroud, owner Dec 8). Landmarks: the bare aluminium fin
+    block, the black square shroud on top with its round fan, the cream PGA
+    edge below. FLAG: exact cooler model."""
+    ic = Icon()
+    pga_top(ic, 24, 24, 80, 80, "cer")
+    cast(ic, 28, 28, 100, 100, "mask70", 0, 2)
+    bevel(ic, 28, 28, 100, 100, "alu", 3)                       # fin block
+    for x in range(30, 99, 3):
+        for y in range(29, 99):
+            ic.put(x, y, "alu", 5)
+            ic.put(x + 1, y, "alu", 1)
+    bevel(ic, 36, 36, 92, 92, "black", 2)                       # fan shroud
+    fan_round(ic, 64, 64, 22)
+    return finish(ic, [], [(29, 29), (30, 29), (37, 37)], sheen_min=150)
+
 
 ICONS = {
     "bench/c-8080": c8080, "bench/c-6502": c6502, "bench/c-z80": cz80,
@@ -712,6 +884,10 @@ ICONS = {
     "bench/c-386": c386, "bench/c-8502": c8502, "bench/c-arm2": carm2,
     "bench/c-68030": c68030, "bench/c-386sx": c386sx, "bench/c-68040": c68040,
     "bench/c-am386": cam386, "bench/c-486sx": c486sx, "bench/c-cx486dlc": ccx486dlc,
+    # batch 3 (1992-1995), oldest first
+    "bench/c-486dx2": c486dx2, "bench/c-am486": cam486, "bench/c-586": c586,
+    "bench/c-ppc601": cppc601, "bench/c-nx586": cnx586, "bench/c-p54c": cp54c,
+    "bench/c-cx5x86": ccx5x86, "bench/c-586pro": c586pro, "bench/c-am5x86": cam5x86,
 }
 
 

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Graphics card icons, flat face-on, starter pass (owner, Dec 9, 2026).
 
+Starter pass v2 signed off as-is Dec 9. Batch 2 (1982-1990) follows.
+
 v2 (owner, Dec 9): each card made recognisable at 64 px without text:
 VDM-1 on tan phenolic with a bright regulator, Dazzler's red-striped
 ribbon in view, the Videoterm's ceramic 6845 and crystal can, and MDA,
@@ -24,7 +26,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from icon_batch0 import Icon  # noqa: E402
-from icon_batch3b_boards import bevel, cast, chip, crystal  # noqa: E402
+from icon_batch3b_boards import bevel, cast, chip, crystal, fill  # noqa: E402
 from icon_cpus_topdown import finish  # noqa: E402
 from shrink_icons import save_small  # noqa: E402
 
@@ -224,10 +226,160 @@ def hercules():
     can(ic, 68, 40, 6, 10)
     return finish(ic, [], [(25, 33), (26, 33), (21, 29)], sheen_min=150)
 
+# ------------------------------------------------- batch 2 (1982-1990)
+def fingers16(ic, x0, x1, split, y):
+    """16-bit ISA fingers: the 8-bit row, the gap, the extension row."""
+    fingers(ic, x0, split, y)
+    fingers(ic, split + 4, x1, y)
+
+
+def big_qfp(ic, x0, y0, s, body="chipb"):
+    """A large square chip in a quad flat pack (a gate array or graphics
+    controller), with its fine tinned leads and pin-1 dot."""
+    cast(ic, x0 - 2, y0 - 2, x0 + s + 2, y0 + s + 2, "mask70", 0, 2)
+    for i in range(1, s, 2):
+        for d in (1, 2):
+            ic.put(x0 + i, y0 - d, "tinned", 4 - d)
+            ic.put(x0 + i, y0 + s + d - 1, "tinned", 2)
+            ic.put(x0 - d, y0 + i, "tinned", 4 - d)
+            ic.put(x0 + s + d - 1, y0 + i, "tinned", 2)
+    bevel(ic, x0, y0, x0 + s, y0 + s, body, 3)
+    bevel(ic, x0 + 2, y0 + 2, x0 + 5, y0 + 5, body, 0)
+
+
+def de15(ic, x, y0):
+    """A DE-15 VGA port seen edge-on on the bracket: a taller shell with its
+    blue insert."""
+    bevel(ic, x, y0, x + 7, y0 + 14, "steel", 3)
+    fill(ic, x + 2, y0 + 2, x + 5, y0 + 12, "pblue", 2)
+
+
+def colorplus():
+    """Planetronics ColorPlus (1982), full length, 8-bit ISA. Sources:
+    Plantronics ColorPlus photos (a CGA-compatible card with double the
+    display RAM for 16 colours at 320 x 200; DE-9 and an RCA jack on the
+    bracket; a DIP switch block). Landmarks: the long bright-green card, two
+    full rows of RAM (double the CGA's), the red DIP switch block, the RCA
+    jack. FLAG: board tint."""
+    ic = Icon()
+    card(ic, 24, 32, 106, 92, "pcbg", 3)
+    bracket(ic, 20, 34, 92)
+    bevel(ic, 24, 38, 30, 50, "steel", 2)                      # DE-9
+    bevel(ic, 23, 58, 32, 67, "steel", 4)                      # RCA
+    ic.put(27, 62, "panel", 0)
+    fingers(ic, 42, 102, 92, key=(70, 73))
+    for r in range(2):                                         # 32 KB of RAM
+        dip_row(ic, 36, 38 + r * 16, 10, 5, 12, 1)
+    chip(ic, 36, 74, 26, 8, under="pcbg")                      # 6845
+    bevel(ic, 70, 74, 92, 82, "pred", 3)                       # DIP switches
+    for x in range(72, 91, 3):
+        ic.put(x, 76, "offwhite", 3)
+    return finish(ic, [], [(25, 33), (26, 33), (21, 29)], sheen_min=150)
+
+
+def ega():
+    """Inland EGA card (1984), full length, 8-bit ISA. Sources: IBM Enhanced
+    Graphics Adapter photos (a full-length card; its extra video memory on
+    a piggyback daughterboard on standoffs; the DIP switches and DE-9 on
+    the bracket). Landmarks: the long card with the smaller memory board
+    riding on top of it and its shadow, the switches on the bracket, the
+    fingers. FLAG: daughterboard drawn fitted."""
+    ic = Icon()
+    card(ic, 24, 30, 106, 94)
+    bracket(ic, 20, 32, 94)
+    bevel(ic, 24, 36, 30, 48, "steel", 2)                      # DE-9
+    bevel(ic, 24, 54, 30, 70, "pred", 3)                       # DIP switches
+    for y in range(56, 69, 3):
+        ic.put(27, y, "offwhite", 3)
+    fingers(ic, 42, 102, 94, key=(70, 73))
+    dip_row(ic, 36, 76, 10, 5, 10, 1)
+    for r in range(2):                                         # chips under the piggyback
+        dip_row(ic, 36, 38 + r * 16, 4, 5, 12, 2)
+    for y in range(36, 70):                                    # daughterboard's shadow
+        for d in range(1, 5):
+            ic.put(104 + d - 4, y + d, "mask70", 0)
+    card(ic, 66, 34, 104, 68, "mask70", 4)                     # the memory piggyback
+    dip_row(ic, 70, 38, 5, 5, 11, 2)
+    dip_row(ic, 70, 54, 5, 5, 11, 2)
+    for (cx, cy) in ((67, 35), (101, 35), (67, 65), (101, 65)):
+        bevel(ic, cx, cy, cx + 3, cy + 3, "gold", 3)           # standoffs
+    return finish(ic, [], [(25, 31), (26, 31), (21, 27), (67, 35)], sheen_min=150)
+
+
+def vga():
+    """Inland VGA card (1987), 16-bit ISA. Sources: IBM VGA (256 colours at
+    320 x 200; one custom gate array doing most of the work; the DE-15
+    analogue port that replaced the digital DE-9). Landmarks: the blue
+    card, the 16-bit two-part finger row, the big square gate array, the
+    RAMDAC, the eight memory chips, the DE-15 on the bracket.
+    FLAG: board tint; IBM's own VGA was on the PS/2 board."""
+    ic = Icon()
+    card(ic, 24, 32, 102, 92, "pcbb", 2)
+    bracket(ic, 20, 34, 92)
+    de15(ic, 23, 40)
+    fingers16(ic, 40, 100, 72, 92)
+    big_qfp(ic, 40, 40, 26, "chipb")                           # gate array
+    big_qfp(ic, 76, 42, 12, "chipb")                           # RAMDAC
+    for i in range(8):                                         # video memory
+        chip(ic, 38 + i * 7, 74, 5, 11, under="pcbb")
+    can(ic, 82, 62, 10, 6)
+    return finish(ic, [], [(25, 33), (26, 33), (21, 29)], sheen_min=150)
+
+
+def et4000():
+    """Zeng Labs ET4000 (1989), 16-bit ISA. Sources: Tseng Labs ET4000 cards
+    (one of the fastest ISA graphics chips; a large square ET4000 QFP, a
+    separate RAMDAC, eight DRAM chips, a DE-15 port). Landmarks: the
+    shorter black card, the big square ET4000, the RAMDAC, two rows of four
+    RAM chips, the DE-15, the two-part fingers. FLAG: board tint."""
+    ic = Icon()
+    card(ic, 24, 34, 92, 92, "pcbblk", 3)
+    bracket(ic, 20, 36, 92)
+    de15(ic, 23, 42)
+    fingers16(ic, 38, 90, 64, 92)
+    big_qfp(ic, 38, 42, 28, "chipb")                           # ET4000
+    bevel(ic, 72, 44, 86, 54, "chipb", 3)                      # RAMDAC
+    for r in range(2):
+        for i in range(2):
+            chip(ic, 72 + i * 7, 58 + r * 14, 5, 10, under="pcbblk")
+    for i in range(4):
+        chip(ic, 38 + i * 7, 76, 5, 10, under="pcbblk")
+    can(ic, 74, 82, 10, 5)
+    return finish(ic, [], [(25, 35), (26, 35), (21, 31)], sheen_min=150)
+
+
+def r4000():
+    """Zeng Labs ET4000AX (1990), 16-bit ISA SVGA. Sources: ET4000AX cards
+    (1024 x 768 SVGA; the AX chip with up to 1 MB of DRAM, often with empty
+    sockets to add the second half). Landmarks: the dark red card, the big
+    ET4000AX, the filled memory bank beside a row of empty DIP sockets
+    waiting for an upgrade, the DE-15, the two-part fingers.
+    FLAG: board tint; the empty sockets."""
+    ic = Icon()
+    card(ic, 24, 32, 100, 92, "pred", 2)
+    bracket(ic, 20, 34, 92)
+    de15(ic, 23, 40)
+    fingers16(ic, 40, 98, 70, 92)
+    big_qfp(ic, 38, 40, 26, "chipb")                           # ET4000AX
+    bevel(ic, 70, 40, 84, 50, "chipb", 3)                      # RAMDAC
+    for i in range(4):                                         # fitted memory
+        chip(ic, 38 + i * 7, 74, 5, 12, under="pred")
+    for i in range(4):                                         # empty sockets
+        x = 68 + i * 7
+        bevel(ic, x, 58, x + 5, 86, "panel", 3)
+        fill(ic, x + 1, 60, x + 4, 84, "panel", 0)
+        for y in range(60, 84, 3):
+            ic.put(x + 1, y, "tinned", 3)
+            ic.put(x + 3, y, "tinned", 3)
+    return finish(ic, [], [(25, 33), (26, 33), (21, 29)], sheen_min=150)
+
 
 ICONS = {
     "bench/v-vdm1": vdm1, "bench/v-dazzler": dazzler, "bench/v-videoterm": videoterm,
     "bench/v-mda": mda, "bench/v-cga": cga, "bench/v-herc": hercules,
+    # batch 2 (1982-1990), oldest first
+    "bench/v-colorplus": colorplus, "bench/v-ega": ega, "bench/v-vga": vga,
+    "bench/v-et4000": et4000, "bench/v-r4000": r4000,
 }
 
 

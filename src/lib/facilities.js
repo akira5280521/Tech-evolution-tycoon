@@ -2069,6 +2069,35 @@ export function benchListOrder(reached, { counts = {}, showAll = false, shown = 
   return { parts: keep, hiddenOld: reached.length - keep.length };
 }
 
+// What buying a bench part takes off the bench: every part whose count drops
+// (replaced, or no longer fitting), with the half-price money back. Nothing
+// is kept as a spare: what comes out is sold back (SELL_BACK) at once. Used
+// for the swap line on each part and the install toast, so the player sees
+// where a replaced drive or board goes (tester, Dec 9, 2026).
+export function benchSwapOut(counts, partId) {
+  const fit = fitPart(counts || {}, "bench", partId);
+  if (fit.reason) return { out: [], refund: 0 };
+  const out = [];
+  for (const p of PARTS) {
+    const before = counts?.[p.id] || 0;
+    const after = fit.counts[p.id] || 0;
+    if (p.id !== partId && after < before) out.push({ part: p, n: before - after });
+  }
+  return { out, refund: fit.refund };
+}
+
+// "Drive:" in the bench's build summary. Before 1980 the only drives are
+// removable (a floppy drive is a "media" part, not a "drive"), so a 1977 PC
+// with its Shoegart SA-400 on the bench read "Drive: none" (tester, Dec 9,
+// 2026). The hard disk comes first when there is one; the removable drive
+// is named either way.
+export function benchDriveText(row) {
+  if (!row?.board) return "";
+  const disk = row.drive ? `${row.drive.name}, ${row.driveText}, ${Number((row.driveMbs || 0).toFixed(1))} MB/s` : "";
+  const removable = row.media ? `${row.media.name} (removable)` : "";
+  return [disk, removable].filter(Boolean).join(" + ") || "none";
+}
+
 // The buy button of a part that won't go in this build says so instead of a
 // price, so a fit problem never looks like a money problem.
 export function misfitLabel(part, reason) {

@@ -257,7 +257,7 @@ const HOW_TO = [
     id: "facilities",
     title: `FACILITIES (${HUB_LABEL})`,
     lines: [
-      "HQ (beside BUY AMOUNT) is the menu for every area: Research Servers, the PC Build Bench, the Bitbark Mine, the training cluster, and the Hardware Museum. Tap a card to open that area. A lobby picture tops HQ and grows when you tap it or a floor.",
+      "HQ (beside BUY AMOUNT) is the menu for every area: Research Servers, the PC Build Bench, the Bitbark Mine, the training cluster, and the Hardware Museum. Tap a card to open that area. The lobby picture sits on the ground floor, between 1F and B1, and grows when you tap it or a floor.",
       "Each plant has its own page. Research servers make R&D points; later plants add a little income. Parts need their TECH project, and are lost when you prestige.",
     ],
   },

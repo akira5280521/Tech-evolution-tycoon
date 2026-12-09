@@ -41,10 +41,18 @@ test("while the workbench renovates it is the only expansion shown", () => {
   assert.deepEqual(hqExpansions(s).filter((e) => e.show).map((e) => e.id), ["bench"]);
 });
 
-test("once built, the next one along becomes the expansion", () => {
-  const s = { biz: upTo("homepc"), roomsBuilt: ["servers", "bench"], stages: [] };
+test("once built, the next one along becomes the expansion, shown from the era before it", () => {
+  const s = { biz: upTo("phones"), roomsBuilt: ["servers", "bench"], stages: [] };
   assert.equal(nextExpansion(s).id, "mine");
   assert.deepEqual(hqExpansions(s).filter((e) => e.show).map((e) => [e.id, e.status]), [["bench", "built"], ["mine", "locked"]]);
+});
+
+test("a far-future wing stays hidden: no 4F CRYPTO WING in 1977 (tester, Dec 9, 2026)", () => {
+  const s = { biz: upTo("homepc"), roomsBuilt: ["servers", "bench"], stages: [] };
+  assert.equal(nextExpansion(s).id, "mine");
+  assert.deepEqual(hqExpansions(s).filter((e) => e.show).map((e) => e.id), ["bench"]);
+  // one era short of Tablets (Smartphones not owned yet): still hidden
+  assert.deepEqual(hqExpansions({ ...s, biz: upTo("cloud") }).filter((e) => e.show).map((e) => e.id), ["bench"]);
 });
 
 test("an open room is never hidden, even out of order (AI wing before the mine's research)", () => {

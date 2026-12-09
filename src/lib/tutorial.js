@@ -110,7 +110,7 @@ export const TUTORIAL_STEPS = [
   {
     id: "hq",
     title: "HEADQUARTERS",
-    text: `Tap ${HUB_LABEL} (beside BUY AMOUNT, or in the bar below). ${HUB_LABEL} is your company building: a lobby picture on top, then one card per department, floor by floor, with the Archives in the basement (B1).`,
+    text: `Tap ${HUB_LABEL} (beside BUY AMOUNT, or in the bar below). ${HUB_LABEL} is your company building: one card per department, floor by floor, with the lobby picture on the ground floor between 1F and B1 and the Archives in the basement (B1).`,
     target: "[data-open-facilities]",
     done: (s) => !!(s.tutorial?.opened || []).includes("hq"),
   },

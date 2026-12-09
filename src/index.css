@@ -928,3 +928,23 @@ html[data-contrast="high"][data-colorblind="on"] {
   background-size: 32px 16px;
   image-rendering: pixelated;
 }
+
+/* Five sub-tabs (BOOST): one row only when the whole labels fit, else three
+   columns over two rows (tester, Dec 9, 2026: "UPGRA" and "PREST" were
+   clipped on a phone). The breakpoint is in rem, so a phone's larger text
+   setting wraps the row too. The red ready dots sit on each tab's corner
+   and move with it. */
+.subtabs-five-wrap {
+  container-type: inline-size;
+}
+.subtabs-five {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+@container (min-width: 23rem) {
+  .subtabs-five {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.375rem;
+  }
+}

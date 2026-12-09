@@ -12,6 +12,8 @@
 // Whole computers with a built-in case (Power Mac 6100, iMac) have their own
 // fronts here too; they are drawn when that board is in the bench stock.
 
+import { BOARD_FRONTS, BOARD_GENERIC } from "./benchBoards.js";
+
 // [width, height] of each sprite in room units (the room is 360 x 200).
 export const CASE_FRONTS = {
   "k-570x": [43, 62],
@@ -81,3 +83,39 @@ export const BUILT_CASE_SLOT = {
     };
   }),
 };
+
+// A PC built with no case part (a bare or whole-computer board, as every
+// 1970s board is) drew an empty desk while the PC was built and online
+// (tester, Dec 9, 2026). This slot stands the board itself on the desk
+// where a case would be, cut from its icon by
+// scripts/art/bench_board_fronts.py. Any case on the bench wins (its own
+// slot draws it), and a board with a front of its own (CASE_FRONTS) is drawn
+// there. A board whose icon isn't drawn yet shows the generic board.
+const FRONTED = new Set(Object.keys(CASE_FRONTS).filter((id) => id.startsWith("b-")));
+
+const boardVariant = (id, [w, h], sprite, condition) => ({
+  sprite,
+  unlockId: id,
+  x: Math.round(CASE_CENTER_X - w / 2),
+  y: CASE_BOTTOM_Y - h,
+  w,
+  h,
+  condition,
+});
+
+export function builtBoardSlot(boardIds, caseIds) {
+  const CASE_IDS = [...caseIds];
+  const bare = boardIds.filter((id) => !FRONTED.has(id));
+  const generic = boardVariant(null, BOARD_GENERIC, "/rooms/bench/sprites/boards/generic.png", { anyParts: bare, noParts: CASE_IDS });
+  delete generic.unlockId;
+  return {
+    id: "built-board",
+    flavor: false,
+    z: 20,
+    variantRule: "last match wins",
+    variants: [
+      generic,
+      ...Object.entries(BOARD_FRONTS).map(([id, size]) => boardVariant(id, size, `/rooms/bench/sprites/boards/${id.slice(2)}.png`, { partId: id, noParts: CASE_IDS })),
+    ],
+  };
+}

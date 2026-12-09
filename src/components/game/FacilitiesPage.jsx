@@ -35,6 +35,8 @@ import {
   benchIncluded,
   benchTabSoon,
   benchListOrder,
+  benchSwapOut,
+  benchDriveText,
   misfitLabel,
   cpuBoardNote,
   roomJob,
@@ -112,6 +114,11 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
   // Mine cards and frames show the frame slots in use.
   const mineSlots = facilityId === "mine" && (part.kind === "gpu" || part.kind === "frame") ? { used: mineCards(plantCounts), cap: mineCapacity(plantCounts) } : null;
   const installs = stageJobs(state).filter((j) => j.kind === "install" && j.facilityId === facilityId && j.partId === part.id);
+  // Bench parts are one of a kind (sticks aside): show IN THIS PC instead of a
+  // x0/x1 count, and name what a purchase would swap out and where it goes.
+  const benchOne = facilityId === "bench" && part.kind !== "stick";
+  const swap = facilityId === "bench" && !(benchOne && owned > 0) && open && !lock && !part.soon && !fit.reason ? benchSwapOut(plantCounts, part.id) : null;
+  const swapN = swap ? swap.out.reduce((n, x) => n + x.n, 0) : 0;
   return (
     <div data-part={part.id} data-best-part={best ? "" : undefined} data-help-scope className={`border-2 ${best ? "border-[var(--game-accent)]" : "border-[var(--game-border)]"} bg-[var(--game-bg)] p-2 data-[part-focus]:border-[var(--game-accent)] data-[part-focus]:shadow-[0_0_0_2px_var(--game-accent)]`}>
       {best && <p className="mb-1 font-pixel text-[0.5rem] leading-4 text-[var(--game-accent)]">BEST NEXT PART</p>}
@@ -144,11 +151,20 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
           )}
         </div>
         <span className="flex shrink-0 flex-col items-end">
-          <span className="font-term text-base leading-5 text-[var(--game-accent)]">×{owned}</span>
+          {benchOne ? (
+            owned > 0 && <span data-bench-in-pc className="border-2 border-[var(--game-success)] px-1 font-pixel text-[0.45rem] leading-3 text-[var(--game-success)]">IN PC</span>
+          ) : (
+            <span className="font-term text-base leading-5 text-[var(--game-accent)]">×{owned}</span>
+          )}
           {maxed && <span data-part-maxed-badge className="border-2 border-[var(--game-success)] px-1 font-pixel text-[0.45rem] leading-3 text-[var(--game-success)]">MAX</span>}
         </span>
         <ItemHelp kind="part" id={`${facilityId}:${part.id}`} state={state} name={part.name} className="-mr-1 -mt-2.5" />
       </div>
+      {swap?.out.length > 0 && (
+        <p data-bench-swap={swap.out.map((x) => x.part.id).join(" ")} className="mt-1 break-words font-term text-base leading-5 text-[var(--game-muted)]">
+          Swaps out the {swap.out.map((x) => (x.n > 1 ? `${x.n} x ${x.part.name}` : x.part.name)).join(", the ")}: {swapN === 1 ? "it comes" : "they come"} off the bench and {swapN === 1 ? "sells" : "sell"} back at half price, {money(swap.refund)}.
+        </p>
+      )}
       {facilityId === "servers" && part.kind === "server" && (
         <div className={dim ? "opacity-60" : ""}>
           <MachineSpecBars bars={specBars(part)} real={machineSpec(part.id)?.real} />
@@ -196,7 +212,7 @@ function PartValue({ state, facilityId, part, business }) {
   const v = partValue(state, facilityId, part.id, business);
   if (!v) return null;
   const fit = fitPart(state.facilities?.[facilityId] || {}, facilityId, part.id);
-  const note = fit.note ? ` Buying it ${fit.note}; what comes out sells back at half price.` : "";
+  const note = fit.note && facilityId !== "bench" ? ` Buying it ${fit.note}; what comes out sells back at half price.` : "";
   let text;
   let good = false;
   if (v.maxed) text = facilityId === "bench" ? "On the bench." : "At the most you can own.";
@@ -351,7 +367,7 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
             {row.board && (!row.board.builtin || row.board.builtinWatts > 0) ? ` · Power: ${Math.round(row.draw)} W of ${row.supply || 0} W` : row.board ? " · Power: the computer's own supply" : ""}
             {row.link ? ` · PCIe ${row.link}.0` : ""}
             {row.cpu && row.cpu.watts > 5 ? ` · Cooling: ${row.cooler ? `${row.cooler.name}, ${row.coolCap} W for ${Math.round(row.heat)} W` : row.board?.builtin ? "the computer's own" : "none"}` : ""}
-            {row.board ? ` · Drive: ${row.drive ? `${row.drive.name}, ${row.driveText}, ${Number(row.driveMbs.toFixed(1))} MB/s` : "none"}` : ""}
+            {row.board ? ` · Drive: ${benchDriveText(row)}` : ""}
           </p>
         )}
         {open && !research && !bench && row.gpus > 0 && (
@@ -392,6 +408,11 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
               </button>
             ))}
           </div>
+        )}
+        {open && bench && (
+          <p data-bench-swap-rule className="mt-2 break-words font-term text-base leading-5 text-[var(--game-muted)]">
+            A PC takes one of each part (memory sticks aside). Buying a new one swaps out the old: it comes off the bench and sells back at half price. The bench keeps no spares.
+          </p>
         )}
         {research && open && <h3 data-machines-head className="mt-3 font-status text-lg font-bold leading-6 text-[var(--game-fg)]">MACHINES</h3>}
         {research && open && (
@@ -448,8 +469,15 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
               open={partPlantOpen(state, facility.id, part)}
               cash={cash}
               onBuy={() => {
+                // What comes out is read before the purchase, from the bench
+                // as it stands, so the toast names the part just installed and
+                // the parts it replaced, with the money actually paid back.
+                const out = facility.id === "bench" ? benchSwapOut(counts, part.id).out : [];
                 const done = onBuy(facility.id, part.id);
-                if (done?.ok && done.refund > 0) toast(`${part.name} installed`, { description: `It ${done.note}. ${money(done.refund)} back for the old sticks.` });
+                if (!done?.ok) return;
+                const back = done.refund > 0 ? `, sold back at half price: ${money(done.refund)}` : "";
+                if (out.length) toast(`${part.name} installed`, { description: `Out: the ${out.map((x) => (x.n > 1 ? `${x.n} x ${x.part.name}` : x.part.name)).join(", the ")}${back}.` });
+                else if (done.refund > 0) toast(`${part.name} installed`, { description: `It ${done.note}${back}.` });
               }}
               facilityId={facility.id}
               state={state}

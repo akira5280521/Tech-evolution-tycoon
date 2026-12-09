@@ -1958,68 +1958,82 @@ def ls120():
 def deskstar16gp():
     """Inland Deskstar 16GP (1997), 3.5-inch IDE, top-down. Sources: the
     reference sheet (a 3.5-inch ATA drive, a cast top with ribbing, the
-    40-pin header) and IBM Deskstar photos (a grey lid with a raised
+    40-pin header) and IBM Deskstar photos (a bright lid with a raised
     plateau over the platters and the label beside it). Landmarks: the
-    grey lid with its raised plateau, the label to its left, the ribbed
-    strip, the board edge; 3.5-inch size. Same Deskstar line as d-75gxp."""
+    bright lid with its ribbed raised plateau, the white label to its
+    left, the board edge; 3.5-inch size. Same Deskstar line as d-75gxp,
+    which has the dark coated lid (owner, Dec 9: break up the drive
+    clones)."""
     ic = Icon()
-    drive35(ic, 36, 38, 92, 98, "steel", label=False)
+    drive35(ic, 36, 38, 92, 98, "alu", label=False)
     bevel(ic, 42, 44, 58, 80, "offwhite", 4)                   # label
+    cast(ic, 60, 44, 86, 86, "mask70", 0, 2)
     bevel(ic, 60, 44, 86, 86, "steel", 4)                      # raised plateau
     for y in range(48, 84, 3):
-        fill(ic, 63, y, 83, y + 1, "steel", 2)
+        fill(ic, 63, y, 83, y + 1, "steel", 1)
     return finish(ic, [((60, 44, 86, 86), lambda p: sum(p) > 380, 2, 10)], [(37, 39), (38, 39), (61, 45)], sheen_min=150)
 
 
 def deskstar75gxp():
     """Inland Deskstar 75GXP (2000), 3.5-inch IDE, top-down. Sources: the
     reference sheet (a thick multi-platter chassis, a breather hole with a
-    silver seal); IBM Deskstar photos (the raised plateau and side label).
-    Landmarks: the Deskstar plateau with its ribs, the darker label, the
-    round silver breather seal; 3.5-inch size. Same line as d-16gp: the
-    seal and darker label tell it apart."""
+    silver seal); IBM Deskstar 75GXP photos (the dark coated lid with the
+    Deskstar plateau). Landmarks: the near-black coated lid, its ribbed
+    plateau, the round silver breather seal, the board edge; 3.5-inch
+    size. Same line as d-16gp (bright lid)."""
     ic = Icon()
-    drive35(ic, 36, 38, 92, 98, "steel", label=False)
-    bevel(ic, 42, 44, 58, 70, "chipb", 3)                      # dark label
-    bevel(ic, 60, 44, 86, 86, "steel", 4)
+    drive35(ic, 36, 38, 92, 98, "black", label=False)
+    bevel(ic, 42, 44, 58, 64, "offwhite", 3)                   # small label
+    cast(ic, 60, 44, 86, 86, "mask70", 0, 2)
+    bevel(ic, 60, 44, 86, 86, "black", 4)
     for y in range(48, 84, 3):
-        fill(ic, 63, y, 83, y + 1, "steel", 2)
-    for y in range(72, 88):                                    # breather seal
+        fill(ic, 63, y, 83, y + 1, "black", 2)
+    for y in range(68, 86):                                    # breather seal
         for x in range(42, 58):
-            d = ((x - 50) ** 2 + (y - 80) ** 2) ** 0.5
+            d = ((x - 50) ** 2 + (y - 77) ** 2) ** 0.5
             if d < 6.5:
-                ic.put(x, y, "silver", 1 if d > 5.5 else (5 if x + y < 128 else 3))
-    return finish(ic, [((60, 44, 86, 86), lambda p: sum(p) > 380, 2, 10)], [(37, 39), (38, 39), (61, 45)], sheen_min=150)
+                ic.put(x, y, "silver", 1 if d > 5.5 else (5 if x + y < 125 else 3))
+    return finish(ic, [], [(37, 39), (38, 39), (61, 45)], sheen_min=150)
 
 
 def fireball():
     """Quantumble Fireball Plus KA (1999), 3.5-inch IDE, top-down. Sources:
     the reference sheet (a rubber shock bumper round the drive, the Molex
-    plug); Quantum Fireball photos (a bright lid with its label across the
-    middle). Landmarks: the dark rubber bumpers on all four corners, the
-    bright lid, the wide label band, the board edge; 3.5-inch size."""
+    plug); Quantum Fireball photos (a lid pressed with a long recessed
+    channel, the label across the middle). Landmarks: the dark rubber
+    bumpers on all four corners, the long recessed channel down the lid,
+    the wide label band; 3.5-inch size."""
     ic = Icon()
     drive35(ic, 36, 38, 92, 98, "alu", label=False)
-    bevel(ic, 42, 56, 86, 74, "offwhite", 4)
+    bevel(ic, 46, 42, 82, 88, "alu", 1)                        # recessed channel
+    bevel(ic, 48, 44, 80, 86, "alu", 2)
+    bevel(ic, 42, 58, 86, 72, "offwhite", 4)
     for (cx, cy) in ((34, 36), (84, 36), (34, 88), (84, 88)):  # shock bumpers
         bevel(ic, cx, cy, cx + 10, cy + 12, "panel", 3)
-    return finish(ic, [((39, 41, 89, 92), lambda p: sum(p) > 420, 2, 10)], [(35, 37), (36, 37), (43, 57)], sheen_min=150)
+    return finish(ic, [], [(35, 37), (36, 37), (43, 59)], sheen_min=150)
 
 
 def mpg3409():
     """Fujisan MPG3409AT (2000), 3.5-inch IDE, top-down. Sources: Fujitsu
-    MPG photos (a lid pressed with a big round dish over the platters, a
-    small label below it). Landmarks: the round pressed dish filling the
-    lid, the small label at the bottom, the board edge; 3.5-inch size."""
+    MPG photos (a warm cast lid pressed with a big round dish over the
+    platters, a small label below it). Landmarks: the deep round dish
+    with its shaded near rim and bright far rim, the spindle boss, the small amber label
+    at the bottom, the board edge; 3.5-inch size."""
     ic = Icon()
-    drive35(ic, 36, 38, 92, 98, "alu", label=False)
-    for y in range(42, 86):
+    drive35(ic, 36, 38, 92, 98, "cast", label=False)
+    for y in range(40, 86):
         for x in range(40, 88):
             d = ((x - 64) ** 2 + (y - 62) ** 2) ** 0.5
-            if 19 < d < 21:
-                ic.put(x, y, "alu", 2 if x + y < 126 else 5)
-    bevel(ic, 46, 84, 82, 90, "amber", 4)                      # small label
-    return finish(ic, [((44, 44, 84, 80), lambda p: sum(p) > 420, 2, 10)], [(37, 39), (38, 39), (52, 48)], sheen_min=150)
+            if d < 19:
+                ic.put(x, y, "cast", 3)
+            elif d < 21:
+                ic.put(x, y, "cast", 1 if x + y < 126 else 5)
+    for y in range(57, 68):                                    # the spindle boss
+        for x in range(59, 70):
+            if ((x - 64) ** 2 + (y - 62) ** 2) ** 0.5 < 5:
+                ic.put(x, y, "steel", 5 if x + y < 126 else 2)
+    bevel(ic, 46, 84, 82, 90, "amber", 4)
+    return finish(ic, [], [(37, 39), (38, 39), (61, 58)], sheen_min=150)
 
 
 def optical(ic, bezel="beige", dome=True):
@@ -2039,72 +2053,87 @@ def optical(ic, bezel="beige", dome=True):
 def dvdrom():
     """DVD-ROM drive (1997), 5.25-inch IDE, top-down. Sources: the
     reference sheet (a beige 5.25-inch bezel, a motorised tray; its logo
-    left off); first-generation DVD-ROM photos (a plain steel top with a
-    stamped rectangular plate). Landmarks: the steel top with a stamped
-    rectangle (no dome), the beige bezel with the tray, a big eject button
-    in the middle; 5.25-inch size."""
+    left off); first-generation DVD-ROM photos (a plain steel top with
+    stamped plates). Landmarks: the two raised
+    stamped plates side by side (no dome), the beige
+    bezel, the big eject button; 5.25-inch size."""
     ic = Icon()
     optical(ic, dome=False)
-    bevel(ic, 34, 34, 94, 76, "steel", 4)
-    bevel(ic, 38, 38, 90, 72, "steel", 3)
+    for xa in (30, 66):                                        # two stamped plates
+        cast(ic, xa, 32, xa + 32, 78, "mask70", 0, 2)
+        bevel(ic, xa, 32, xa + 32, 78, "steel", 4)
+        bevel(ic, xa + 4, 36, xa + 28, 74, "steel", 3)
     bevel(ic, 88, 90, 102, 95, "beige", 1)
     led(ic, 80, 92, "lime")
-    return finish(ic, [((34, 34, 94, 76), lambda p: sum(p) > 380, 2, 12)], [(23, 27), (24, 27), (35, 35)], sheen_min=150)
+    return finish(ic, [((30, 32, 98, 78), lambda p: sum(p) > 400, 2, 12)], [(23, 27), (24, 27), (31, 33)], sheen_min=150)
 
 
 def cdrw():
     """CD-RW drive (1998), 5.25-inch IDE, top-down. Sources: the reference
     sheet (beige bezel, two lamps: amber write and green read, the tray's
-    emergency eject hole). Landmarks: the steel top with its disc dome and
-    a pressed bar across the back, the beige bezel with two lamps side by
-    side and the pin hole; 5.25-inch size."""
+    emergency eject hole); CD writer photos (a top pressed with long ribs
+    front to back). Landmarks: the five long pressed ribs running front to
+    back (no dome), the beige bezel with two lamps side by side and the pin
+    hole; 5.25-inch size."""
     ic = Icon()
-    optical(ic)
-    bevel(ic, 30, 30, 98, 34, "steel", 4)                      # pressed bar
+    optical(ic, dome=False)
+    for x in range(32, 100, 13):                               # pressed ribs
+        bevel(ic, x, 32, x + 6, 80, "steel", 4)
+        fill(ic, x + 6, 33, x + 7, 81, "steel", 1)
     led(ic, 26, 92, "amber")
     led(ic, 31, 92, "lime")
-    ic.put(40, 93, "mask70", 0)                                # eject pin hole
+    ic.put(40, 93, "mask70", 0)
     bevel(ic, 92, 90, 102, 95, "beige", 1)
-    return finish(ic, [], [(23, 27), (24, 27), (31, 31)], sheen_min=150)
+    return finish(ic, [], [(23, 27), (24, 27), (33, 33)], sheen_min=150)
 
 
 def cd52():
     """52x CD-ROM drive (2000), 5.25-inch IDE, top-down. Sources: late
-    CD-ROM drive photos (the black bezel common by 2000, a steel top with
-    a deep pressed ring and four ribs). Landmarks: the black bezel, the
-    deep pressed ring on the steel top, the ribs either side; 5.25-inch
-    size. FLAG: bezel colour (beige and black were both sold)."""
+    CD-ROM drive photos (the black bezel common by 2000, a steel top with a
+    deep pressed ring and ribs either side). Landmarks: the deep pressed
+    ring round a sunken centre, the short ribs down both sides, the black
+    bezel; 5.25-inch size. FLAG: bezel colour (beige and black were both
+    sold)."""
     ic = Icon()
-    optical(ic, bezel="panel")
-    for x in (28, 100):
+    optical(ic, bezel="panel", dome=False)
+    for y in range(30, 84):
+        for x in range(36, 94):
+            d = ((x - 64) ** 2 + (y - 56) ** 2) ** 0.5
+            if d < 19:
+                ic.put(x, y, "steel", 2)
+            elif d < 23:
+                ic.put(x, y, "steel", 5 if x + y < 120 else 1)
+    for x in (26, 98):
         for y in range(34, 78, 5):
-            fill(ic, x, y, x + 4, y + 1, "steel", 2)
+            fill(ic, x, y, x + 5, y + 2, "steel", 1)
     led(ic, 26, 92, "lime")
-    bevel(ic, 32, 91, 38, 96, "chipb", 3)                      # headphone jack
+    bevel(ic, 32, 91, 38, 96, "chipb", 3)
     bevel(ic, 92, 90, 102, 95, "steel", 3)
-    return finish(ic, [], [(23, 27), (24, 27), (42, 35)], sheen_min=150)
+    return finish(ic, [], [(23, 27), (24, 27), (47, 41)], sheen_min=150)
 
 
 def usbkey():
     """Inland 8 MB USB key (2000), top-down. Sources: the reference sheet
     (the Trek ThumbDrive: a translucent blue body, the bare silver USB A
-    plug, a lanyard hole). Landmarks: the long translucent blue body with
-    the board showing through, the silver plug with its two windows, the
-    lanyard hole; a compact part drawn to fill the safe zone."""
+    plug). Landmarks: the wide translucent blue body with the board seen
+    through it, the bright steel plug with its two latch holes; a compact part drawn to fill the safe zone. No
+    lanyard, cap or cable."""
     ic = Icon()
-    x0, x1 = 50, 78
-    cast(ic, x0, 22, x1, 106, "mask70", 0, 3)
-    bevel(ic, x0 + 3, 22, x1 - 3, 46, "silver", 3)             # the plug
-    for wx in (x0 + 7, x1 - 12):
-        fill(ic, wx, 28, wx + 5, 32, "mask70", 0)
-    bevel(ic, x0, 44, x1, 106, "pblue", 4)                     # translucent body
-    bevel(ic, x0 + 6, 50, x1 - 6, 92, "pblue", 2)              # board seen through it
-    bevel(ic, x0 + 9, 56, x1 - 9, 70, "pblue", 0)
-    bevel(ic, x0 + 9, 74, x1 - 9, 82, "pblue", 0)
-    for y in range(52, 90, 3):
-        ic.put(x0 + 7, y, "gold", 2)
-    fill(ic, 62, 97, 66, 101, "mask70", 0)                     # lanyard hole
-    return finish(ic, [((x0, 44, x1, 106), lambda p: p[2] > 150, 2, 10)], [(x0 + 1, 45), (x0 + 2, 45), (x0 + 4, 23)], sheen_min=120)
+    x0, x1 = 44, 84
+    cast(ic, x0, 20, x1, 108, "mask70", 0, 3)
+    bevel(ic, x0 + 6, 20, x1 - 6, 46, "silver", 4)             # the plug
+    bevel(ic, x0 + 7, 21, x1 - 7, 45, "silver", 5)
+    for wx in (x0 + 11, x1 - 17):                              # the two latch holes
+        fill(ic, wx, 25, wx + 6, 27, "black", 0)
+    fill(ic, x0 + 7, 40, x1 - 7, 41, "silver", 2)              # crimp line
+    bevel(ic, x0, 44, x1, 108, "pblue", 4)                     # translucent body
+    bevel(ic, x0 + 7, 52, x1 - 7, 96, "pblue", 2)
+    bevel(ic, x0 + 11, 58, x1 - 11, 74, "pblue", 0)
+    bevel(ic, x0 + 11, 78, x1 - 11, 88, "pblue", 0)
+    for y in range(54, 94, 3):
+        ic.put(x0 + 8, y, "gold", 2)
+        ic.put(x1 - 9, y, "gold", 2)
+    return finish(ic, [((x0, 44, x1, 108), lambda p: p[2] > 150, 2, 10)], [(x0 + 1, 45), (x0 + 2, 45), (x0 + 8, 22)], sheen_min=120)
 
 
 # -------------------------------------------- 5-category batch D: memory
@@ -2238,26 +2267,28 @@ def ddr266():
 
 def ddr400():
     """512 MB DDR-400 (2003), 184-pin, top-down. Sources: DDR-400 module
-    photos (eight chips grouped four and four either side of the notch,
-    the SPD chip, many on black boards by then). Landmarks: the black
-    stick, the two groups of four chips, the single notch, the SPD chip.
-    Same family as m-ddr266. FLAG: board colour varied by maker."""
+    photos (a green board, eight long TSOP chips grouped four and four
+    either side of the single notch, the SPD chip). Landmarks: the green
+    stick, the two groups of four long chips, the single notch, the SPD
+    chip. Same DDR1 family as m-ddr266 (eight chips evenly spaced); the
+    grouping and SPD chip tell it apart (owner, Dec 9: green with TSOPs)."""
     ic = Icon()
-    dimm(ic, "ddr", 0, board="pcbblk", spd=True)
-    for i, cx in enumerate((22, 31, 40, 49, 64, 73, 82, 91)):
-        chip(ic, cx, 55, 7, 11, m="chipb", under="pcbblk")
+    dimm(ic, "ddr", 0, spd=True)
+    for cx in (21, 29, 37, 45, 64, 72, 80, 88):
+        chip(ic, cx, 55, 6, 11, m="chipb", under="mask70")
     return finish(ic, [], [(19, 53), (20, 53)], sheen_min=150)
 
 
 def ddr2_667():
     """512 MB DDR2-667 (2005), 240-pin, top-down. Sources: DDR2 module
     photos (small square FBGA chips instead of long TSOPs, the notch near
-    the middle, the SPD chip). Landmarks: the green stick, eight small
-    square chips, the notch near the middle, the SPD chip."""
+    the middle, the SPD chip; black boards were common by then). Landmarks:
+    the black stick, eight small square chips, the notch near the middle,
+    the SPD chip. FLAG: board colour (green and black both sold)."""
     ic = Icon()
-    dimm(ic, "ddr2", 0, spd=True)
+    dimm(ic, "ddr2", 0, board="pcbblk", spd=True)
     for cx in (22, 32, 42, 52, 72, 82, 92, 102):
-        bevel(ic, cx - 2, 56, cx + 5, 64, "chipb", 3)
+        bevel(ic, cx - 2, 56, cx + 5, 64, "chipb", 4)
         ic.put(cx - 1, 57, "chipb", 5)
     return finish(ic, [], [(19, 53), (20, 53)], sheen_min=150)
 

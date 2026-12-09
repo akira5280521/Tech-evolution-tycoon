@@ -3697,6 +3697,76 @@ def lga1700_empty(ic, x0, y0):
         ic.put(x0 + 24, y, "steel", 2)
 
 
+def vrm_sink(ic, x0, y0, x1, y1, m, style):
+    """A VRM heatsink block from above, with a hard shadow and a profile
+    that reads at 64 px: fins (deep vertical fins), ribs (horizontal ribs),
+    slats (diagonal cuts), chunky (a thick block with a raised top and
+    deep grooves), stepped (a two-level block)."""
+    cast(ic, x0, y0, x1, y1, "mask70", 0, 3)
+    bevel(ic, x0, y0, x1, y1, m, 2)
+    if style == "fins":
+        for x in range(x0 + 1, x1 - 1):
+            for y in range(y0 + 1, y1 - 1):
+                ic.put(x, y, m, 5 if (x - x0) % 3 == 0 else (3 if (x - x0) % 3 == 1 else 0))
+    elif style == "ribs":
+        for y in range(y0 + 1, y1 - 1):
+            for x in range(x0 + 1, x1 - 1):
+                ic.put(x, y, m, 5 if (y - y0) % 3 == 0 else (3 if (y - y0) % 3 == 1 else 0))
+    elif style == "slats":
+        bevel(ic, x0 + 1, y0 + 1, x1 - 1, y1 - 1, m, 4)
+        for y in range(y0 + 2, y1 - 2):
+            for x in range(x0 + 2, x1 - 2):
+                if (x + y) % 5 == 0:
+                    ic.put(x, y, m, 1)
+                elif (x + y) % 5 == 1:
+                    ic.put(x, y, m, 6 if len(R[m]) > 6 else 5)
+    elif style == "chunky":
+        bevel(ic, x0 + 2, y0 + 2, x1 - 2, y1 - 2, m, 5)
+        step = 6 if (x1 - x0) > (y1 - y0) else 0
+        if step:
+            for x in range(x0 + 6, x1 - 3, 6):
+                fill(ic, x, y0 + 1, x + 1, y1 - 1, m, 0)
+        else:
+            for y in range(y0 + 6, y1 - 3, 6):
+                fill(ic, x0 + 1, y, x1 - 1, y + 1, m, 0)
+    elif style == "stepped":
+        bevel(ic, x0 + 1, y0 + 1, x1 - 1, y1 - 1, m, 3)
+        w, h = x1 - x0, y1 - y0
+        bevel(ic, x0 + w // 4, y0 + h // 4, x1 - w // 4, y1 - h // 4, m, 5)
+
+
+def pch_cover(ic, x0, y0, s, m, style):
+    """The chipset heatsink or cover, by family: square (a plain plate with
+    a lit bevel), chamfer (a plate with its corners cut at 45 degrees),
+    wide (a long low cover running toward the slots), ringed (a plate with
+    a raised ring)."""
+    cast(ic, x0, y0, x0 + s, y0 + s, "mask70", 0, 3)
+    if style == "wide":
+        cast(ic, x0 - 14, y0, x0 + s, y0 + s, "mask70", 0, 3)
+        bevel(ic, x0 - 14, y0, x0 + s, y0 + s, m, 3)
+        bevel(ic, x0 - 12, y0 + 2, x0 + s - 2, y0 + s - 2, m, 5)
+        for x in range(x0 - 10, x0 + s - 3, 4):
+            fill(ic, x, y0 + 3, x + 1, y0 + s - 3, m, 1)
+        return
+    bevel(ic, x0, y0, x0 + s, y0 + s, m, 3)
+    bevel(ic, x0 + 2, y0 + 2, x0 + s - 2, y0 + s - 2, m, 5)
+    if style == "chamfer":
+        for d in range(5):
+            for k in range(5 - d):
+                for (cx, cy, sx, sy) in ((x0, y0, 1, 1), (x0 + s - 1, y0, -1, 1),
+                                         (x0, y0 + s - 1, 1, -1), (x0 + s - 1, y0 + s - 1, -1, -1)):
+                    ic.put(cx + sx * d, cy + sy * k, "pcbblk", 2)
+    elif style == "ringed":
+        c = s / 2
+        for y in range(y0 + 2, y0 + s - 2):
+            for x in range(x0 + 2, x0 + s - 2):
+                d = ((x - x0 - c) ** 2 + (y - y0 - c) ** 2) ** 0.5
+                if c - 5 < d < c - 3:
+                    ic.put(x, y, m, 1)
+                elif c - 3 <= d < c - 2 and x + y > x0 + y0 + s:
+                    ic.put(x, y, m, 6 if len(R[m]) > 6 else 4)
+
+
 def b360():
     """A Chipwright B360 board (2018), LGA1151 v2, top-down. Sources: the
     reference sheet (LGA1151, four DDR4, one x16 with steel armour) and
@@ -3725,30 +3795,43 @@ def b450():
     sheet (AM4, an extended VRM heatsink, a dark grey brushed finish) and
     AnandTech's B450 coverage (display outputs for the APUs, one x16).
     Landmarks: the charcoal board with brushed lines, the AM4 socket and
-    brackets, the long VRM sink, the VGA and DVI on the shield. Kept apart
-    from b-b350 (all black, two x16) by the brushed grey and the outputs."""
+    brackets, the two deep-finned steel VRM sinks in an L, the square
+    finned PCH sink, the VGA and DVI on the shield. Kept apart from b-b350
+    (all black, two x16) by the brushed grey, the fins and the outputs."""
     ic = Icon()
 
-    def brushed(ic):
+    def extras(ic):
         for y in range(70, 104, 3):
             for x in range(60, 80):
                 if (x + y) % 4 == 0:
                     ic.put(x, y, "case_g", 3)
+        vrm_sink(ic, 36, 24, 50, 54, "steel", "fins")
+        vrm_sink(ic, 52, 20, 82, 27, "steel", "fins")
+        pch_cover(ic, 80, 76, 12, "steel", "square")
+        for y in range(79, 86, 2):
+            fill(ic, 82, y, 90, y + 1, "steel", 1)
     return modern(ic, "am4", ["x1", "x16", "x1", "x1", "pci"], 4, board_m="panel", video=True,
-                  dimm_m=("panel", "steel"), pch=("steel", 11), vrm="steel", m2s=(None,), ext=brushed)
+                  dimm_m=("panel", "steel"), pch=(None, 0), vrm=None, m2s=(None,), ext=extras)
 
 
 def x470():
     """An Alder X470 board (2018), AM4, top-down. Sources: the reference
     sheet (multi-zone VRM heatsinks, an integrated I/O shroud); AnandTech's
     X470 coverage (two x16 slots for x8/x8). Landmarks: the black board,
-    the bronze shroud over the back panel joined to the bronze VRM sinks,
-    two x16 slots, an M.2 cover. FLAG: colours (bronze trim per one
-    maker's line; others used silver or red)."""
+    the tall bronze shroud over the back panel, the two stepped bronze VRM
+    blocks, the chamfered bronze PCH plate, two x16 slots, an M.2 cover.
+    FLAG: colours (bronze trim per one maker's line; others used silver or
+    red)."""
     ic = Icon()
+
+    def extras(ic):
+        io_cover(ic, "copper", 60)
+        vrm_sink(ic, 37, 22, 51, 54, "copper", "stepped")
+        vrm_sink(ic, 52, 20, 82, 28, "copper", "stepped")
+        pch_cover(ic, 78, 74, 16, "copper", "chamfer")
     return modern(ic, "am4", ["x1", "x16", "x1", "x16", "x1", "x1"], 4, board_m="pcbblk",
-                  dimm_m=("copper", "panel"), pch=("copper", 13), vrm="copper", m2s=("copper",),
-                  sata_m="panel", ext=lambda ic: io_cover(ic, "copper"))
+                  dimm_m=("copper", "panel"), pch=(None, 0), vrm=None, m2s=("copper",),
+                  sata_m="panel", ext=extras)
 
 
 def x570():
@@ -3772,13 +3855,20 @@ def x570():
 def b550():
     """An Alder B550 board (2020), AM4, top-down. Sources: the reference
     sheet (a passive, silent PCH sink; the top x16 at PCIe 4.0 and a bottom
-    x16 at 3.0). Landmarks: the black board, white heatsinks and trim (a
-    common B550 look), the top steel x16 and the plain bottom x16, the
-    passive PCH sink. FLAG: colours."""
+    x16 at 3.0). Landmarks: the black board, the white shroud, the white
+    VRM sinks cut with diagonal slats, the long low white PCH cover running
+    toward the slots, the top steel x16 and the plain bottom x16. FLAG:
+    colours."""
     ic = Icon()
+
+    def extras(ic):
+        io_cover(ic, "offwhite", 50)
+        vrm_sink(ic, 37, 24, 50, 54, "offwhite", "slats")
+        vrm_sink(ic, 52, 20, 82, 27, "offwhite", "slats")
+        pch_cover(ic, 84, 78, 12, "offwhite", "wide")
     return modern(ic, "am4", ["x16", "x1", "x1", "x16", "x1"], 4, board_m="pcbblk",
-                  dimm_m=("white", "panel"), pch=("offwhite", 13), vrm="offwhite", m2s=("offwhite",),
-                  sata_m="white", ext=lambda ic: io_cover(ic, "offwhite", 50))
+                  dimm_m=("white", "panel"), pch=(None, 0), vrm=None, m2s=("offwhite",),
+                  sata_m="white", ext=extras)
 
 
 def b550i():
@@ -3804,31 +3894,40 @@ def z690():
     """A Chipwright Z690 board (2021), LGA1700, top-down. Sources: the
     reference sheet (the long LGA1700 socket, four DDR5, huge aluminium VRM
     blocks); AnandTech's Z690 coverage. Landmarks: the black board, the
-    tall rectangular socket plate (unlike the square LGA1151 plate), the
-    chunky VRM blocks, three M.2 covers, steel x16. FLAG: colours."""
+    tall rectangular socket plate, the chunky grooved steel VRM blocks
+    joined to the steel shroud, the big ringed steel PCH plate, two M.2
+    covers, steel x16. FLAG: colours."""
     ic = Icon()
 
     def extras(ic):
-        lga1700_empty(ic, 58, 24)
+        io_cover(ic, "steel", 58)
+        vrm_sink(ic, 37, 21, 54, 58, "steel", "chunky")
+        vrm_sink(ic, 54, 20, 82, 29, "steel", "chunky")
+        lga1700_empty(ic, 58, 30)
+        pch_cover(ic, 78, 72, 18, "steel", "ringed")
     return modern(ic, None, ["x16", "x1", "x16", "x1", "x16"], 4, board_m="pcbblk",
-                  dimm_m=("steel", "panel"), pch=("steel", 14), vrm="steel",
-                  m2s=("steel", "steel"), sata_m="panel",
-                  ext=lambda ic: (extras(ic), io_cover(ic, "steel", 58)))
+                  dimm_m=("steel", "panel"), pch=(None, 0), vrm=None,
+                  m2s=("steel", "steel"), sata_m="panel", ext=extras)
 
 
 def z690d4():
     """A Chipwright Z690 DDR4 board (2021), LGA1700, top-down. Sources: the
     reference sheet (LGA1700, four DDR4 slots, triple armoured M.2 covers).
-    Landmarks: the black board, the tall LGA1700 plate, the three M.2
-    covers, grey DIMM slots, dark grey VRM blocks. Same Z690 family as
-    b-z690 (steel): the darker grey and third M.2 cover tell it apart."""
+    Landmarks: the black board, the tall LGA1700 plate, the dark grey
+    horizontally ribbed VRM sinks (no shroud), three M.2 covers, a plain
+    square PCH plate, grey DIMM slots. Same Z690 family as b-z690 (chunky
+    steel blocks and shroud): the ribbed dark sinks and the third M.2 cover
+    tell it apart."""
     ic = Icon()
 
     def extras(ic):
-        lga1700_empty(ic, 58, 24)
+        vrm_sink(ic, 36, 22, 50, 56, "case_g", "ribs")
+        vrm_sink(ic, 52, 20, 82, 27, "case_g", "ribs")
+        lga1700_empty(ic, 58, 30)
         bevel(ic, 48, 98, 70, 103, "case_g", 3)                # third M.2 cover
+        pch_cover(ic, 80, 76, 13, "case_g", "square")
     return modern(ic, None, ["x16", "x1", "x16", "x1", "x1"], 4, board_m="pcbblk",
-                  dimm_m=("case_g", "panel"), pch=("case_g", 14), vrm="case_g",
+                  dimm_m=("case_g", "panel"), pch=(None, 0), vrm=None,
                   m2s=("case_g", "case_g"), sata_m="panel", ext=extras)
 
 

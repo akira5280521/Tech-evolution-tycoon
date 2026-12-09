@@ -86,8 +86,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from icon_batch0 import R, Icon  # noqa: E402
-from icon_batch3b_boards import bevel, cast, chip, fan_round, fill  # noqa: E402
-from icon_cpus_topdown import finish  # noqa: E402
+from icon_batch3b_boards import bevel, cast, chip, deep, fan_round, fill  # noqa: E402
+from icon_cpus_topdown import finish, with_detail  # noqa: E402
 from icon_gpus_topdown import bracket, bus_rule, can, card, de15, fingers, regulator, sleek  # noqa: E402
 from shrink_icons import save_small  # noqa: E402
 
@@ -1848,6 +1848,660 @@ def sbpro():
     return finish(ic, [], [(25, 33), (26, 33), (35, 43)], sheen_min=150)
 
 
+# ------------------------------------------- 5-category batch D: storage
+def ls120():
+    """Imitation LS-120 SuperDisk (1997), 3.5-inch internal, top-down.
+    Sources: the reference sheet (a 3.5-inch floppy-size bezel, the soft
+    electronic eject button; its emblem left off, no text); Imation LS-120
+    drive photos (a steel top with a large round motor plate under it, a
+    wide slot with a dark flap). Landmarks: the steel body with its round
+    pressed plate (the floppy drive has ribs), the beige bezel with a wide
+    dark flap, the round eject button; 3.5-inch size. FLAG: bezel colour."""
+    ic = Icon()
+    drive_frame(ic, 36, 40, 92, 96, "steel")
+    for y in range(44, 84):
+        for x in range(42, 88):
+            d = ((x - 64) ** 2 + (y - 63) ** 2) ** 0.5
+            if 15 < d < 18:
+                ic.put(x, y, "steel", 5 if x + y < 126 else 1)
+            elif d <= 15:
+                ic.put(x, y, "steel", 4 if (x + y) % 4 else 3)
+    bevel(ic, 36, 86, 92, 96, "beige", 3)
+    bevel(ic, 40, 88, 78, 93, "panel", 2)                      # the dark flap
+    for y in range(88, 94):                                    # round eject button
+        for x in range(80, 88):
+            if ((x - 83.5) ** 2 + (y - 90.5) ** 2) ** 0.5 < 3:
+                ic.put(x, y, "beige", 1 if x + y > 174 else 4)
+    led(ic, 88, 88, "amber")
+    return finish(ic, [], [(37, 41), (38, 41), (52, 52)], sheen_min=150)
+
+
+# -------------------------------------------- 5-category batch D: memory
+def a1200fast8():
+    """8 MB trapdoor Fast RAM card (1993), top-down. Sources: A1200 trapdoor
+    RAM card photos (the same small card as the 4 MB one, with twice the
+    DRAM: sixteen chips in two dense rows, the coin cell, the FPU socket).
+    Landmarks: the gold edge connector down the left side, two full rows of
+    narrow chips, the coin cell, the empty FPU socket. Same family as
+    m-a1200-fast4 (eight wide chips); the dense rows tell it apart."""
+    ic = Icon()
+    cast(ic, 26, 26, 102, 98, "mask70", 0, 3)
+    bevel(ic, 26, 26, 102, 98, "mask70", 3)
+    for y in range(30, 95, 2):
+        ic.put(26, y, "gold", 4)
+        ic.put(27, y, "gold", 3)
+        ic.put(28, y, "gold", 2)
+    for r in range(2):
+        for i in range(8):
+            chip(ic, 34 + i * 8, 32 + r * 20, 5, 15)
+    for y in range(76, 94):
+        for x in range(36, 54):
+            d = ((x - 45) ** 2 + (y - 85) ** 2) ** 0.5
+            if d < 8:
+                ic.put(x, y, "silver", 4 if x + y < 130 else 2)
+    bevel(ic, 66, 76, 92, 94, "drvbeige", 2)
+    fill(ic, 70, 80, 88, 90, "mask70", 1)
+    return finish(ic, [], [(27, 27), (28, 27), (39, 79)], sheen_min=150)
+
+
+# --------------------------------------------- 5-category batch D: sound
+def sc55():
+    """Rolando SC-55 (1991), the MIDI sound module, top-down. Sources: the
+    reference sheet (a half-rack black desktop unit, the wide orange
+    backlit display, two volume dials); Roland SC-55 photos (a black box
+    with the sloped front panel). Landmarks: the black top with its vent
+    slots, the front panel strip along the bottom edge with the orange
+    display and two dials. External boxes stay top-down (rulebook)."""
+    ic = Icon()
+    drive_frame(ic, 20, 36, 108, 94, "black")
+    for x in range(26, 102, 4):                                # vent slots
+        fill(ic, x, 42, x + 2, 60, "black", 1)
+    bevel(ic, 20, 72, 108, 94, "panel", 3)                     # front panel
+    bevel(ic, 46, 76, 82, 88, "amber", 3)                      # the display
+    fill(ic, 48, 78, 80, 86, "amber", 4)
+    for cx in (30, 96):                                        # dials
+        for y in range(76, 90):
+            for x in range(cx - 6, cx + 7):
+                if ((x - cx) ** 2 + (y - 83) ** 2) ** 0.5 < 5.5:
+                    ic.put(x, y, "steel", 4 if x + y < cx + 83 else 2)
+    return finish(ic, [], [(21, 37), (22, 37), (47, 77)], sheen_min=150)
+
+
+# ------------------------------------------- 5-category batch D: storage
+def ls120():
+    """Imitation LS-120 SuperDisk (1997), 3.5-inch internal, top-down.
+    Sources: the reference sheet (a 3.5-inch floppy-size bezel, the soft
+    electronic eject button; its emblem left off, no text); Imation LS-120
+    drive photos (a steel top with a large round motor plate under it, a
+    wide slot with a dark flap). Landmarks: the steel body with its round
+    pressed plate (the floppy drive has ribs), the beige bezel with a wide
+    dark flap, the round eject button; 3.5-inch size. FLAG: bezel colour."""
+    ic = Icon()
+    drive_frame(ic, 36, 40, 92, 96, "steel")
+    for y in range(44, 84):
+        for x in range(42, 88):
+            d = ((x - 64) ** 2 + (y - 63) ** 2) ** 0.5
+            if 15 < d < 18:
+                ic.put(x, y, "steel", 5 if x + y < 126 else 1)
+            elif d <= 15:
+                ic.put(x, y, "steel", 4 if (x + y) % 4 else 3)
+    bevel(ic, 36, 86, 92, 96, "beige", 3)
+    bevel(ic, 40, 88, 78, 93, "panel", 2)                      # the dark flap
+    for y in range(88, 94):                                    # round eject button
+        for x in range(80, 88):
+            if ((x - 83.5) ** 2 + (y - 90.5) ** 2) ** 0.5 < 3:
+                ic.put(x, y, "beige", 1 if x + y > 174 else 4)
+    led(ic, 88, 88, "amber")
+    return finish(ic, [], [(37, 41), (38, 41), (52, 52)], sheen_min=150)
+
+
+def deskstar16gp():
+    """Inland Deskstar 16GP (1997), 3.5-inch IDE, top-down. Sources: the
+    reference sheet (a 3.5-inch ATA drive, a cast top with ribbing, the
+    40-pin header) and IBM Deskstar photos (a bright lid with a raised
+    plateau over the platters and the label beside it). Landmarks: the
+    bright lid with its ribbed raised plateau, the white label to its
+    left, the board edge; 3.5-inch size. Same Deskstar line as d-75gxp,
+    which has the dark coated lid (owner, Dec 9: break up the drive
+    clones)."""
+    ic = Icon()
+    drive35(ic, 36, 38, 92, 98, "alu", label=False)
+    bevel(ic, 42, 44, 58, 80, "offwhite", 4)                   # label
+    cast(ic, 60, 44, 86, 86, "mask70", 0, 2)
+    bevel(ic, 60, 44, 86, 86, "steel", 4)                      # raised plateau
+    for y in range(48, 84, 3):
+        fill(ic, 63, y, 83, y + 1, "steel", 1)
+    return finish(ic, [((60, 44, 86, 86), lambda p: sum(p) > 380, 2, 10)], [(37, 39), (38, 39), (61, 45)], sheen_min=150)
+
+
+def deskstar75gxp():
+    """Inland Deskstar 75GXP (2000), 3.5-inch IDE, top-down. Sources: the
+    reference sheet (a thick multi-platter chassis, a breather hole with a
+    silver seal); IBM Deskstar 75GXP photos (the dark coated lid with the
+    Deskstar plateau). Landmarks: the near-black coated lid, its ribbed
+    plateau, the round silver breather seal, the board edge; 3.5-inch
+    size. Same line as d-16gp (bright lid)."""
+    ic = Icon()
+    drive35(ic, 36, 38, 92, 98, "black", label=False)
+    bevel(ic, 42, 44, 58, 64, "offwhite", 3)                   # small label
+    cast(ic, 60, 44, 86, 86, "mask70", 0, 2)
+    bevel(ic, 60, 44, 86, 86, "black", 4)
+    for y in range(48, 84, 3):
+        fill(ic, 63, y, 83, y + 1, "black", 2)
+    for y in range(68, 86):                                    # breather seal
+        for x in range(42, 58):
+            d = ((x - 50) ** 2 + (y - 77) ** 2) ** 0.5
+            if d < 6.5:
+                ic.put(x, y, "silver", 1 if d > 5.5 else (5 if x + y < 125 else 3))
+    return finish(ic, [], [(37, 39), (38, 39), (61, 45)], sheen_min=150)
+
+
+def fireball():
+    """Quantumble Fireball Plus KA (1999), 3.5-inch IDE, top-down. Sources:
+    the reference sheet (a rubber shock bumper round the drive, the Molex
+    plug); Quantum Fireball photos (a lid pressed with a long recessed
+    channel, the label across the middle). Landmarks: the dark rubber
+    bumpers on all four corners, the long recessed channel down the lid,
+    the wide label band; 3.5-inch size."""
+    ic = Icon()
+    drive35(ic, 36, 38, 92, 98, "alu", label=False)
+    bevel(ic, 46, 42, 82, 88, "alu", 1)                        # recessed channel
+    bevel(ic, 48, 44, 80, 86, "alu", 2)
+    bevel(ic, 42, 58, 86, 72, "offwhite", 4)
+    for (cx, cy) in ((34, 36), (84, 36), (34, 88), (84, 88)):  # shock bumpers
+        bevel(ic, cx, cy, cx + 10, cy + 12, "panel", 3)
+    return finish(ic, [], [(35, 37), (36, 37), (43, 59)], sheen_min=150)
+
+
+def mpg3409():
+    """Fujisan MPG3409AT (2000), 3.5-inch IDE, top-down. Sources: Fujitsu
+    MPG photos (a warm cast lid pressed with a big round dish over the
+    platters, a small label below it). Landmarks: the deep round dish
+    with its shaded near rim and bright far rim, the spindle boss, the small amber label
+    at the bottom, the board edge; 3.5-inch size."""
+    ic = Icon()
+    drive35(ic, 36, 38, 92, 98, "cast", label=False)
+    for y in range(40, 86):
+        for x in range(40, 88):
+            d = ((x - 64) ** 2 + (y - 62) ** 2) ** 0.5
+            if d < 19:
+                ic.put(x, y, "cast", 3)
+            elif d < 21:
+                ic.put(x, y, "cast", 1 if x + y < 126 else 5)
+    for y in range(57, 68):                                    # the spindle boss
+        for x in range(59, 70):
+            if ((x - 64) ** 2 + (y - 62) ** 2) ** 0.5 < 5:
+                ic.put(x, y, "steel", 5 if x + y < 126 else 2)
+    bevel(ic, 46, 84, 82, 90, "amber", 4)
+    return finish(ic, [], [(37, 39), (38, 39), (61, 58)], sheen_min=150)
+
+
+def optical(ic, bezel="beige", dome=True):
+    """A 5.25-inch half-height optical drive from above: the steel top, the
+    bezel along the front edge with the tray line."""
+    drive_frame(ic, 22, 26, 106, 96, "steel")
+    if dome:
+        for y in range(32, 82):
+            for x in range(34, 96):
+                d = ((x - 64) ** 2 + (y - 56) ** 2) ** 0.5
+                if 21 < d < 23:
+                    ic.put(x, y, "steel", 5 if x + y < 120 else 2)
+    bevel(ic, 22, 84, 106, 98, bezel, 3)
+    fill(ic, 30, 88, 84, 89, bezel, 1)
+
+
+def dvdrom():
+    """DVD-ROM drive (1997), 5.25-inch IDE, top-down. Sources: the
+    reference sheet (a beige 5.25-inch bezel, a motorised tray; its logo
+    left off); first-generation DVD-ROM photos (a plain steel top with
+    stamped plates). Landmarks: the two raised
+    stamped plates side by side (no dome), the beige
+    bezel, the big eject button; 5.25-inch size."""
+    ic = Icon()
+    optical(ic, dome=False)
+    for xa in (30, 66):                                        # two stamped plates
+        cast(ic, xa, 32, xa + 32, 78, "mask70", 0, 2)
+        bevel(ic, xa, 32, xa + 32, 78, "steel", 4)
+        bevel(ic, xa + 4, 36, xa + 28, 74, "steel", 3)
+    bevel(ic, 88, 90, 102, 95, "beige", 1)
+    led(ic, 80, 92, "lime")
+    return finish(ic, [((30, 32, 98, 78), lambda p: sum(p) > 400, 2, 12)], [(23, 27), (24, 27), (31, 33)], sheen_min=150)
+
+
+def cdrw():
+    """CD-RW drive (1998), 5.25-inch IDE, top-down. Sources: the reference
+    sheet (beige bezel, two lamps: amber write and green read, the tray's
+    emergency eject hole); CD writer photos (a top pressed with long ribs
+    front to back). Landmarks: the five long pressed ribs running front to
+    back (no dome), the beige bezel with two lamps side by side and the pin
+    hole; 5.25-inch size."""
+    ic = Icon()
+    optical(ic, dome=False)
+    for x in range(32, 100, 13):                               # pressed ribs
+        bevel(ic, x, 32, x + 6, 80, "steel", 4)
+        fill(ic, x + 6, 33, x + 7, 81, "steel", 1)
+    led(ic, 26, 92, "amber")
+    led(ic, 31, 92, "lime")
+    ic.put(40, 93, "mask70", 0)
+    bevel(ic, 92, 90, 102, 95, "beige", 1)
+    return finish(ic, [], [(23, 27), (24, 27), (33, 33)], sheen_min=150)
+
+
+def cd52():
+    """52x CD-ROM drive (2000), 5.25-inch IDE, top-down. Sources: late
+    CD-ROM drive photos (the black bezel common by 2000, a steel top with a
+    deep pressed ring and ribs either side). Landmarks: the deep pressed
+    ring round a sunken centre, the short ribs down both sides, the black
+    bezel; 5.25-inch size. FLAG: bezel colour (beige and black were both
+    sold)."""
+    ic = Icon()
+    optical(ic, bezel="panel", dome=False)
+    for y in range(30, 84):
+        for x in range(36, 94):
+            d = ((x - 64) ** 2 + (y - 56) ** 2) ** 0.5
+            if d < 19:
+                ic.put(x, y, "steel", 2)
+            elif d < 23:
+                ic.put(x, y, "steel", 5 if x + y < 120 else 1)
+    for x in (26, 98):
+        for y in range(34, 78, 5):
+            fill(ic, x, y, x + 5, y + 2, "steel", 1)
+    led(ic, 26, 92, "lime")
+    bevel(ic, 32, 91, 38, 96, "chipb", 3)
+    bevel(ic, 92, 90, 102, 95, "steel", 3)
+    return finish(ic, [], [(23, 27), (24, 27), (47, 41)], sheen_min=150)
+
+
+def usbkey():
+    """Inland 8 MB USB key (2000), top-down. Sources: the reference sheet
+    (the Trek ThumbDrive: a translucent blue body, the bare silver USB A
+    plug). Landmarks: the wide translucent blue body with the board seen
+    through it, the bright steel plug with its two latch holes; a compact part drawn to fill the safe zone. No
+    lanyard, cap or cable."""
+    ic = Icon()
+    x0, x1 = 44, 84
+    cast(ic, x0, 20, x1, 108, "mask70", 0, 3)
+    bevel(ic, x0 + 6, 20, x1 - 6, 46, "silver", 4)             # the plug
+    bevel(ic, x0 + 7, 21, x1 - 7, 45, "silver", 5)
+    for wx in (x0 + 11, x1 - 17):                              # the two latch holes
+        fill(ic, wx, 25, wx + 6, 27, "black", 0)
+    fill(ic, x0 + 7, 40, x1 - 7, 41, "silver", 2)              # crimp line
+    bevel(ic, x0, 44, x1, 108, "pblue", 4)                     # translucent body
+    bevel(ic, x0 + 7, 52, x1 - 7, 96, "pblue", 2)
+    bevel(ic, x0 + 11, 58, x1 - 11, 74, "pblue", 0)
+    bevel(ic, x0 + 11, 78, x1 - 11, 88, "pblue", 0)
+    for y in range(54, 94, 3):
+        ic.put(x0 + 8, y, "gold", 2)
+        ic.put(x1 - 9, y, "gold", 2)
+    return finish(ic, [((x0, 44, x1, 108), lambda p: p[2] > 150, 2, 10)], [(x0 + 1, 45), (x0 + 2, 45), (x0 + 8, 22)], sheen_min=120)
+
+
+# -------------------------------------------- 5-category batch D: memory
+def a1200fast8():
+    """8 MB trapdoor Fast RAM card (1993), top-down. Sources: A1200 trapdoor
+    RAM card photos (the same small card as the 4 MB one, with twice the
+    DRAM: sixteen chips in two dense rows, the coin cell, the FPU socket).
+    Landmarks: the gold edge connector down the left side, two full rows of
+    narrow chips, the coin cell, the empty FPU socket. Same family as
+    m-a1200-fast4 (eight wide chips); the dense rows tell it apart."""
+    ic = Icon()
+    cast(ic, 26, 26, 102, 98, "mask70", 0, 3)
+    bevel(ic, 26, 26, 102, 98, "mask70", 3)
+    for y in range(30, 95, 2):
+        ic.put(26, y, "gold", 4)
+        ic.put(27, y, "gold", 3)
+        ic.put(28, y, "gold", 2)
+    for r in range(2):
+        for i in range(8):
+            chip(ic, 34 + i * 8, 32 + r * 20, 5, 15)
+    for y in range(76, 94):
+        for x in range(36, 54):
+            d = ((x - 45) ** 2 + (y - 85) ** 2) ** 0.5
+            if d < 8:
+                ic.put(x, y, "silver", 4 if x + y < 130 else 2)
+    bevel(ic, 66, 76, 92, 94, "drvbeige", 2)
+    fill(ic, 70, 80, 88, 90, "mask70", 1)
+    return finish(ic, [], [(27, 27), (28, 27), (39, 79)], sheen_min=150)
+
+
+def medo():
+    """16 MB EDO SIMM (1995), 72-pin, top-down. Sources: the reference sheet
+    (a 72-pin stick, eight SOJ chips, small bypass capacitors along the top
+    edge). Landmarks: the green stick with eight larger chips, the row of
+    capacitors above them, the off-centre notch. Same 72-pin family as
+    m-simm72 (twelve small chips on blue-green)."""
+    ic = Icon()
+    simm(ic, 72, 20, 54, ["chipb"] * 8, board="mask70", chip_w=7)
+    for x in range(30, 104, 9):
+        fill(ic, x, 55, x + 2, 56, "silver", 3)
+    return finish(ic, [], [(21, 55), (22, 55)], sheen_min=150)
+
+
+def dimm(ic, kind, chips, board="mask70", chip_m="chipb", chip_w=7, spd=False, y0=52, x0=18):
+    """A DIMM lying flat (92 px for 133 mm, the reference sheet's scale):
+    the stick, the gold contacts, the generation's keys (sdr: two notches;
+    ddr: one off-centre; ddr2: one near the middle; rimm: two close in the
+    middle), the side latch notches."""
+    w, h = 92, 21
+    cast(ic, x0, y0, x0 + w, y0 + h, "mask70", 0, 3)
+    bevel(ic, x0, y0, x0 + w, y0 + h, board, 3)
+    keys = {"sdr": (13, 44), "ddr": (36,), "ddr2": (49,), "rimm": (40, 50)}[kind]
+    for x in range(x0 + 3, x0 + w - 2):
+        if any(k - 1 <= x - x0 <= k + 2 for k in keys):
+            continue
+        if (x - x0) % 2:
+            ic.put(x, y0 + h - 4, "gold", 4)
+            ic.put(x, y0 + h - 3, "gold", 3)
+            ic.put(x, y0 + h - 2, "gold", 2)
+    for k in keys:
+        fill(ic, x0 + k - 1, y0 + h - 5, x0 + k + 3, y0 + h, "mask70", 0)
+    for yy in range(y0 + 7, y0 + 11):                          # side latch notches
+        ic.put(x0, yy, "mask70", 0)
+        ic.put(x0 + w - 1, yy, "mask70", 0)
+    n = len(chips) if isinstance(chips, list) else chips
+    span = w - 12
+    for i in range(n):
+        cx = x0 + 6 + i * span // n
+        chip(ic, cx, y0 + 3, chip_w, h - 10, m=chip_m, under=board)
+    if spd:
+        chip(ic, x0 + w - 9, y0 + 12, 4, 3, m=chip_m, under=board)
+
+
+def pc66():
+    """32 MB PC66 DIMM (1997), 168-pin, top-down. Sources: the reference
+    sheet (a full-length 168-pin DIMM, the two asymmetric keying notches,
+    four TSOP chips). Landmarks: the long green stick, four chips spaced
+    wide, the two notches. Same 168-pin family as m-pc100 and m-pc133."""
+    ic = Icon()
+    dimm(ic, "sdr", 4, chip_w=10)
+    return finish(ic, [], [(19, 53), (20, 53)], sheen_min=150)
+
+
+def pc100():
+    """64 MB PC100 DIMM (1998), 168-pin, top-down. Sources: the reference
+    sheet (eight TSOP chips and the small SPD chip, two notches).
+    Landmarks: the green stick, eight chips, the SPD chip by the right end,
+    the two notches. Same family as m-pc66: eight chips and the SPD chip
+    tell it apart."""
+    ic = Icon()
+    dimm(ic, "sdr", 8, spd=True)
+    return finish(ic, [], [(19, 53), (20, 53)], sheen_min=150)
+
+
+def pc133():
+    """128 MB PC133 DIMM (1999), 168-pin, top-down. Sources: the reference
+    sheet (a dense module, decoupling capacitors in a row, two notches).
+    Landmarks: the darker blue-green stick, nine chips, the line of small
+    capacitors under them, the two notches. Same family as m-pc100."""
+    ic = Icon()
+    dimm(ic, "sdr", 9, board="teal", chip_w=6, spd=False)
+    for x in range(24, 106, 4):
+        ic.put(x, 65, "silver", 3)
+    return finish(ic, [], [(19, 53), (20, 53)], sheen_min=150)
+
+
+def rimm800():
+    """128 MB PC800 RIMM (1999), 184-pin, top-down. Sources: the reference
+    sheet (a full-cover aluminium heat spreader clamped over the module,
+    two notches close together in the middle). Landmarks: the long silver
+    spreader covering the chips, its clip rivets, the gold contacts with
+    the twin centre notches."""
+    ic = Icon()
+    dimm(ic, "rimm", 0)
+    bevel(ic, 20, 53, 108, 68, "alu", 4)                        # the spreader
+    bevel(ic, 24, 56, 104, 65, "alu", 3)
+    for rx in (30, 63, 96):
+        bevel(ic, rx, 58, rx + 3, 61, "steel", 4)
+    return finish(ic, [((20, 53, 108, 68), lambda p: sum(p) > 420, 2, 12)], [(21, 54), (22, 54), (25, 57)], sheen_min=150)
+
+
+def ddr266():
+    """256 MB DDR-266 (2000), 184-pin, top-down. Sources: the reference
+    sheet (a 184-pin DDR DIMM, one off-centre notch, eight TSOP-66 chips).
+    Landmarks: the green stick, eight long chips, the single notch left of
+    centre. Same DDR family as m-ddr400."""
+    ic = Icon()
+    dimm(ic, "ddr", 8, chip_w=8)
+    return finish(ic, [], [(19, 53), (20, 53)], sheen_min=150)
+
+
+def ddr400():
+    """512 MB DDR-400 (2003), 184-pin, top-down. Sources: DDR-400 module
+    photos (a green board, eight long TSOP chips grouped four and four
+    either side of the single notch, the SPD chip). Landmarks: the green
+    stick, the two groups of four long chips, the single notch, the SPD
+    chip. Same DDR1 family as m-ddr266 (eight chips evenly spaced); the
+    grouping and SPD chip tell it apart (owner, Dec 9: green with TSOPs)."""
+    ic = Icon()
+    dimm(ic, "ddr", 0, spd=True)
+    for cx in (21, 29, 37, 45, 64, 72, 80, 88):
+        chip(ic, cx, 55, 6, 11, m="chipb", under="mask70")
+    return finish(ic, [], [(19, 53), (20, 53)], sheen_min=150)
+
+
+def ddr2_667():
+    """512 MB DDR2-667 (2005), 240-pin, top-down. Sources: DDR2 module
+    photos (small square FBGA chips instead of long TSOPs, the notch near
+    the middle, the SPD chip; black boards were common by then). Landmarks:
+    the black stick, eight small square chips, the notch near the middle,
+    the SPD chip. FLAG: board colour (green and black both sold)."""
+    ic = Icon()
+    dimm(ic, "ddr2", 0, board="pcbblk", spd=True)
+    for cx in (22, 32, 42, 52, 72, 82, 92, 102):
+        bevel(ic, cx - 2, 56, cx + 5, 64, "chipb", 4)
+        ic.put(cx - 1, 57, "chipb", 5)
+    return finish(ic, [], [(19, 53), (20, 53)], sheen_min=150)
+
+
+# --------------------------------------------- 5-category batch D: sound
+def sc55():
+    """Rolando SC-55 (1991), the MIDI sound module, top-down. Sources: the
+    reference sheet (a half-rack black desktop unit, the wide orange
+    backlit display, two volume dials); Roland SC-55 photos (a black box
+    with the sloped front panel). Landmarks: the black top with its vent
+    slots, the front panel strip along the bottom edge with the orange
+    display and two dials. External boxes stay top-down (rulebook)."""
+    ic = Icon()
+    drive_frame(ic, 20, 36, 108, 94, "black")
+    for x in range(26, 102, 4):                                # vent slots
+        fill(ic, x, 42, x + 2, 60, "black", 1)
+    bevel(ic, 20, 72, 108, 94, "panel", 3)                     # front panel
+    bevel(ic, 46, 76, 82, 88, "amber", 3)                      # the display
+    fill(ic, 48, 78, 80, 86, "amber", 4)
+    for cx in (30, 96):                                        # dials
+        for y in range(76, 90):
+            for x in range(cx - 6, cx + 7):
+                if ((x - cx) ** 2 + (y - 83) ** 2) ** 0.5 < 5.5:
+                    ic.put(x, y, "steel", 4 if x + y < cx + 83 else 2)
+    return finish(ic, [], [(21, 37), (22, 37), (47, 77)], sheen_min=150)
+
+
+def wave_header(ic, x, y, n=13):
+    """A two-row pin header (the wavetable daughterboard connector)."""
+    bevel(ic, x, y, x + n * 2 + 2, y + 6, "panel", 3)
+    for k in range(n):
+        ic.put(x + 2 + k * 2, y + 2, "gold", 3)
+        ic.put(x + 2 + k * 2, y + 4, "gold", 3)
+
+
+def simm_socket(ic, x0, y0, x1):
+    """An empty 30-pin SIMM socket lying along the card."""
+    bevel(ic, x0, y0, x1, y0 + 5, "offwhite", 3)
+    fill(ic, x0 + 2, y0 + 2, x1 - 2, y0 + 3, "mask70", 0)
+
+
+def sb16():
+    """Creativox Blare 16 (1992), 16-bit ISA, top-down. Sources: the
+    reference sheet (the DSP chip, the FM chip, the 26-pin wavetable
+    header). Landmarks: the green card, the big square DSP, the FM chip,
+    the two-row wavetable header near the top edge, the joystick socket,
+    the 16-bit fingers. Creativox family with s-awe32 and s-awe64."""
+    ic = Icon()
+    card(ic, 24, 32, 106, 90, "mask70", 3)
+    bracket(ic, 20, 34, 90)
+    de15(ic, 23, 40)
+    jack(ic, 21, 66)
+    fingers(ic, 40, 90, 90)
+    bevel(ic, 36, 46, 54, 64, "chipb", 3)                      # DSP
+    bevel(ic, 60, 50, 70, 62, "chipb", 3)                      # FM chip
+    wave_header(ic, 70, 36)
+    for i in range(4):
+        chip(ic, 78 + (i % 2) * 12, 52 + (i // 2) * 14, 8, 10)
+    return finish(ic, [], [(25, 33), (26, 33), (37, 47)], sheen_min=150)
+
+
+def gus():
+    """Gravy UltraSound (1992), 16-bit ISA, top-down. Sources: the
+    reference sheet (the red board, the big square wavetable processor,
+    the DRAM expansion sockets). Landmarks: the red card (unlike any other
+    sound card in the set), the big square chip, the four memory sockets
+    in a row, the 16-bit fingers."""
+    ic = Icon()
+    card(ic, 24, 32, 106, 90, "red", 2)
+    bracket(ic, 20, 34, 90)
+    jack(ic, 21, 44)
+    jack(ic, 21, 56)
+    de15(ic, 23, 66)
+    fingers(ic, 40, 90, 90)
+    bevel(ic, 38, 42, 60, 64, "chipb", 3)                      # the wavetable chip
+    for k in range(39, 60, 2):
+        ic.put(k, 41, "tinned", 3)
+        ic.put(k, 64, "tinned", 2)
+    for i in range(4):                                         # memory sockets
+        bevel(ic, 66 + i * 9, 40, 72 + i * 9, 56, "offwhite", 3)
+        fill(ic, 68 + i * 9, 42, 70 + i * 9, 54, "mask70", 0)
+    for i in range(3):
+        chip(ic, 66 + i * 12, 66, 8, 10)
+    return finish(ic, [], [(25, 33), (26, 33), (39, 43)], sheen_min=150)
+
+
+def awe32():
+    """Creativox AWE32 (1994), 16-bit ISA, top-down. Sources: Sound Blaster
+    AWE32 photos (a very long card, the big square wavetable chip, two
+    30-pin SIMM sockets for sample RAM, the IDE header). Landmarks: the
+    full-length green card, the two white SIMM sockets along the top edge,
+    the big chip, the long header. Creativox family with s-sb16."""
+    ic = Icon()
+    card(ic, 24, 32, 106, 90, "mask70", 3)
+    bracket(ic, 20, 34, 90)
+    de15(ic, 23, 40)
+    jack(ic, 21, 66)
+    fingers(ic, 40, 90, 90)
+    simm_socket(ic, 30, 36, 74)
+    simm_socket(ic, 30, 44, 74)
+    bevel(ic, 80, 38, 100, 58, "chipb", 3)                     # wavetable chip
+    bevel(ic, 36, 56, 52, 72, "chipb", 3)                      # DSP
+    bevel(ic, 58, 64, 102, 70, "panel", 3)                     # IDE header
+    for x in range(60, 101, 2):
+        ic.put(x, 67, "gold", 3)
+    return finish(ic, [], [(25, 33), (26, 33), (81, 39)], sheen_min=150)
+
+
+def soundscape():
+    """Unsoniq Soundscape (1994), 16-bit ISA, top-down. Sources: Ensoniq
+    Soundscape photos (a green card with the wavetable chip and two big
+    sample ROM chips side by side, a daughterboard header). Landmarks: the
+    two long ROM chips standing side by side, the square synth chip, the
+    joystick socket, the 16-bit fingers."""
+    ic = Icon()
+    card(ic, 24, 32, 106, 90, "pcbg", 3)
+    bracket(ic, 20, 34, 90)
+    de15(ic, 23, 40)
+    jack(ic, 21, 66)
+    fingers(ic, 40, 90, 90)
+    for x in (36, 50):                                         # sample ROMs
+        bevel(ic, x, 38, x + 10, 74, "chipb", 3)
+        bevel(ic, x + 3, 40, x + 7, 43, "chipb", 1)
+    bevel(ic, 68, 44, 86, 62, "chipb", 3)
+    for i in range(3):
+        chip(ic, 92, 40 + i * 12, 8, 8)
+    return finish(ic, [], [(25, 33), (26, 33), (37, 39)], sheen_min=150)
+
+
+def tropez():
+    """Tortoise Beach Tropez (1995), 16-bit ISA, top-down. Sources: the
+    reference sheet (a dark green card, the wavetable synth chip, three
+    30-pin SIMM sockets, the MIDI port). Landmarks: the dark green card,
+    three white SIMM sockets stacked at the far end, the square synth chip,
+    the MIDI socket on the bracket."""
+    ic = Icon()
+    card(ic, 24, 32, 106, 90, "subgrn", 3)
+    bracket(ic, 20, 34, 90)
+    bevel(ic, 21, 38, 28, 50, "panel", 4)                      # MIDI socket
+    jack(ic, 21, 66)
+    fingers(ic, 40, 90, 90)
+    for k in range(3):
+        simm_socket(ic, 70, 36 + k * 8, 104)
+    bevel(ic, 36, 42, 56, 62, "chipb", 3)
+    for i in range(3):
+        chip(ic, 36 + i * 11, 68, 7, 10)
+    return finish(ic, [], [(25, 33), (26, 33), (37, 43)], sheen_min=150)
+
+
+def awe64():
+    """Creativox AWE64 (1996), 16-bit ISA, half-length, top-down. Sources:
+    Sound Blaster AWE64 photos (a much shorter card than the AWE32, one big
+    combined chip, the wavetable chip and no SIMM sockets). Landmarks: the
+    short green card, two square chips side by side, the 16-bit fingers.
+    Creativox family: short, where s-awe32 is full length."""
+    ic = Icon()
+    card(ic, 24, 32, 106, 90, "mask70", 3)
+    bracket(ic, 20, 34, 90)
+    de15(ic, 23, 40)
+    jack(ic, 21, 66)
+    fingers(ic, 40, 90, 90)
+    bevel(ic, 38, 44, 60, 66, "chipb", 3)
+    bevel(ic, 68, 44, 88, 64, "chipb", 3)
+    for i in range(3):
+        chip(ic, 40 + i * 14, 72, 8, 8)
+    return finish(ic, [], [(25, 33), (26, 33), (39, 45)], sheen_min=150)
+
+
+def vortex():
+    """Aurora Vortex (1997), PCI, top-down. Sources: Aureal Vortex AU8820
+    reference card photos (a short card, the large square audio chip with
+    fine legs on four sides, a codec chip, the CD-in headers along the top
+    edge). Landmarks: the big square chip with legs on all four sides, the
+    small codec, the white CD headers, the PCI fingers. FLAG: board colour
+    varied by maker."""
+    ic = Icon()
+    card(ic, 24, 32, 106, 90, "pcbb", 3)
+    bracket(ic, 20, 34, 90)
+    jack(ic, 21, 42)
+    jack(ic, 21, 54)
+    de15(ic, 23, 66)
+    fingers(ic, 40, 90, 90)
+    bevel(ic, 44, 44, 70, 70, "chipb", 3)
+    for k in range(46, 69, 2):
+        ic.put(k, 43, "tinned", 3)
+        ic.put(k, 70, "tinned", 2)
+        ic.put(43, k, "tinned", 3)
+        ic.put(70, k, "tinned", 2)
+    bevel(ic, 78, 56, 88, 66, "chipb", 3)                      # codec
+    for x in (78, 92):
+        bevel(ic, x, 36, x + 9, 42, "offwhite", 3)
+    return finish(ic, [], [(25, 33), (26, 33), (45, 45)], sheen_min=150)
+
+
+def audiopci():
+    """Unsoniq AudioPCI (1997), PCI, short, top-down. Sources: Ensoniq
+    AudioPCI ES1370 photos (a small, nearly empty card: one square audio
+    chip, a codec, a crystal, a few capacitors). Landmarks: the short sparse
+    green card, the single square chip, the small codec and the silver
+    crystal, the PCI fingers."""
+    ic = Icon()
+    card(ic, 24, 32, 106, 90, "mask70", 3)
+    bracket(ic, 20, 34, 90)
+    jack(ic, 21, 42)
+    jack(ic, 21, 54)
+    de15(ic, 23, 66)
+    fingers(ic, 40, 90, 90)
+    bevel(ic, 46, 46, 68, 68, "chipb", 3)
+    bevel(ic, 78, 50, 88, 60, "chipb", 3)
+    bevel(ic, 78, 66, 90, 71, "silver", 4)                     # crystal
+    return finish(ic, [], [(25, 33), (26, 33), (47, 47)], sheen_min=150)
+
+
 ICONS = {
     "bench/r-8inch": r8inch, "bench/r-sa400": sa400, "bench/d-st506": st506,
     "bench/m-2102": m2102, "bench/m-2107": m2107, "bench/m-tms4030": mtms4030,
@@ -1879,6 +2533,16 @@ ICONS = {
     "bench/s-covox": covox, "bench/s-adlib": adlib, "bench/s-cms": cms,
     "bench/s-mt32": mt32, "bench/s-lapc": lapc, "bench/s-sb": sb1,
     "bench/s-dss": dss, "bench/s-pas": pas, "bench/s-sbpro": sbpro,
+    # 5-category batch D: storage, memory and sound, oldest first
+    "bench/r-ls120": ls120, "bench/d-16gp": deskstar16gp, "bench/r-dvd": dvdrom,
+    "bench/r-cdrw": cdrw, "bench/d-fireball": fireball, "bench/d-75gxp": deskstar75gxp,
+    "bench/d-mpg": mpg3409, "bench/r-cd52": cd52, "bench/r-usbkey": usbkey,
+    "bench/m-a1200-fast8": a1200fast8, "bench/m-edo": medo, "bench/m-pc66": pc66,
+    "bench/m-pc100": pc100, "bench/m-pc133": pc133, "bench/m-rimm800": rimm800,
+    "bench/m-ddr266": ddr266, "bench/m-ddr400": ddr400, "bench/m-ddr2-667": ddr2_667,
+    "bench/s-sc55": sc55, "bench/s-sb16": sb16, "bench/s-gus": gus, "bench/s-awe32": awe32,
+    "bench/s-soundscape": soundscape, "bench/s-tropez": tropez, "bench/s-awe64": awe64,
+    "bench/s-vortex": vortex, "bench/s-audiopci": audiopci,
 }
 
 # Expansion cards and memory boards in this file get the same sleek card
@@ -1886,8 +2550,9 @@ ICONS = {
 MIXED_CARDS = {
     "single": ["n-80103a", "n-micromodem", "m-4mcd", "m-16mcs", "s-echo2", "s-mockingboard",
                "n-3c501", "n-tokenring", "n-ne2000", "n-pro1000", "n-orinoco", "n-wmp54g",
-               "m-cpq4", "m-cpq8", "d-hardcard", "s-lapc", "s-sb", "s-pas", "s-sbpro"],
-    "short": ["n-3c509", "n-3c595", "m-cpq1", "m-cpq2", "s-adlib", "s-cms"],
+               "m-cpq4", "m-cpq8", "d-hardcard", "s-lapc", "s-sb", "s-pas", "s-sbpro",
+               "s-sb16", "s-gus", "s-awe32", "s-soundscape", "s-tropez", "s-vortex"],
+    "short": ["n-3c509", "n-3c595", "m-cpq1", "m-cpq2", "s-adlib", "s-cms", "s-awe64", "s-audiopci"],
 }
 # the bus of each bracket card here (benchParts.js), for the edge-connector
 # rule in icon_gpus_topdown.py; S-100 and Apple II cards keep their rows
@@ -1896,6 +2561,8 @@ MIXED_BUS = {
     "n-3c595": "pci", "n-pro1000": "pci", "n-orinoco": "pci", "n-wmp54g": "pci",
     "d-hardcard": "isa8", "s-adlib": "isa8", "s-cms": "isa8", "s-lapc": "isa8", "s-sb": "isa8",
     "s-pas": "isa16", "s-sbpro": "isa8",
+    "s-sb16": "isa16", "s-gus": "isa16", "s-awe32": "isa16", "s-soundscape": "isa16",
+    "s-tropez": "isa16", "s-awe64": "isa16", "s-vortex": "pci", "s-audiopci": "pci",
 }
 for _kind, _ids in MIXED_CARDS.items():
     for _id in _ids:
@@ -1903,6 +2570,107 @@ for _kind, _ids in MIXED_CARDS.items():
         if _id in MIXED_BUS:
             _fn = bus_rule(_fn, MIXED_BUS[_id])
         ICONS["bench/" + _id] = sleek(_fn, _kind)
+
+
+
+# --------------------------- batch D craft layer (owner, Dec 9: Dark Hero depth)
+def _header(ic, x0, x1, y, m="gold"):
+    """A row of connector pins in a dark shroud (the IDE header seen from
+    above at the drive's back edge)."""
+    fill(ic, x0 - 1, y - 1, x1 + 1, y + 2, "chipb", 1)
+    for x in range(x0, x1, 2):
+        ic.put(x, y, m, 4)
+        ic.put(x, y + 1, m, 2)
+
+
+def _screws(ic, pts):
+    for (x, y) in pts:
+        bevel(ic, x, y, x + 3, y + 3, "steel", 4)
+        ic.put(x + 1, y + 1, "steel", 1)
+
+
+def _d_hdd(ic):
+    _header(ic, 44, 76, 95)
+    fill(ic, 80, 94, 88, 97, "offwhite", 3)                    # the power socket
+
+
+def _d_optical(ic):
+    _header(ic, 44, 84, 28)
+    _screws(ic, [(24, 32), (102, 32), (24, 76), (102, 76)])
+    fill(ic, 23, 85, 105, 85, "steel", 5)                      # lit bezel seam
+
+
+def _d_ls120(ic):
+    _header(ic, 48, 76, 42)
+    _screws(ic, [(38, 46), (88, 46)])
+
+
+def _d_usb(ic):
+    for y in range(22, 44):                                    # the plug's lit edge
+        ic.put(51, y, "silver", 5)
+        ic.put(77, y, "silver", 1)
+
+
+def _smd_row(ic, x0, x1, y, step=6, skip=()):
+    for x in range(x0, x1, step):
+        if any(a <= x <= b for a, b in skip):
+            continue
+        ic.put(x, y, "tinned", 4)
+        ic.put(x + 1, y, "chipb", 3)
+        ic.put(x + 2, y, "tinned", 2)
+
+
+def _d_dimm(kind):
+    keys = {"sdr": ((28, 35), (59, 66)), "ddr": ((51, 58),), "ddr2": ((64, 71),), "rimm": ((55, 72),)}[kind]
+
+    def detail(ic):
+        _smd_row(ic, 23, 104, 67, 6, keys)
+    return detail
+
+
+def _d_rimm(ic):
+    for x in range(26, 102):                                   # the spreader's folded lip
+        ic.put(x, 55, "alu", 5)
+        ic.put(x, 66, "alu", 1)
+
+
+def _d_simm(ic):
+    _smd_row(ic, 26, 104, 69, 8, ((58, 66),))
+
+
+def _d_trapdoor(ic):
+    _smd_row(ic, 34, 96, 72, 6)
+    bevel(ic, 58, 78, 64, 82, "silver", 4)                      # crystal
+
+
+def _d_soundcard(ic):
+    for i in range(4):                                         # electrolytic caps
+        cx = 64 + i * 8
+        bevel(ic, cx, 78, cx + 5, 83, "pblue", 2)
+        ic.put(cx + 2, 80, "pblue", 4)
+        ic.put(cx + 1, 79, "pblue", 5)
+    _smd_row(ic, 30, 100, 86, 7)
+
+
+def _d_sc55(ic):
+    _screws(ic, [(22, 38), (104, 38), (22, 66), (104, 66)])
+    for x in range(26, 102, 4):
+        ic.put(x, 41, "black", 4)
+
+
+MIXED_DETAIL = {
+    "d-16gp": _d_hdd, "d-75gxp": _d_hdd, "d-fireball": _d_hdd, "d-mpg": _d_hdd,
+    "r-dvd": _d_optical, "r-cdrw": _d_optical, "r-cd52": _d_optical, "r-ls120": _d_ls120,
+    "r-usbkey": _d_usb,
+    "m-a1200-fast8": _d_trapdoor, "m-edo": _d_simm, "m-pc66": _d_dimm("sdr"),
+    "m-pc100": _d_dimm("sdr"), "m-pc133": _d_dimm("sdr"), "m-rimm800": _d_rimm,
+    "m-ddr266": _d_dimm("ddr"), "m-ddr400": _d_dimm("ddr"), "m-ddr2-667": _d_dimm("ddr2"),
+    "s-sc55": _d_sc55, "s-sb16": _d_soundcard, "s-gus": _d_soundcard, "s-awe32": _d_soundcard,
+    "s-soundscape": _d_soundcard, "s-tropez": _d_soundcard, "s-awe64": _d_soundcard,
+    "s-vortex": _d_soundcard, "s-audiopci": _d_soundcard,
+}
+for _id, _fn in MIXED_DETAIL.items():
+    ICONS["bench/" + _id] = deep(with_detail(ICONS["bench/" + _id], _fn))
 
 
 def main(root, only=None):

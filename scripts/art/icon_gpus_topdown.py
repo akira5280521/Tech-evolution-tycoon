@@ -84,8 +84,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from icon_batch0 import R, Icon  # noqa: E402
-from icon_batch3b_boards import bevel, cast, chip, crystal, fan_round, fill  # noqa: E402
-from icon_cpus_topdown import finish  # noqa: E402
+from icon_batch3b_boards import bevel, cast, chip, crystal, deep, fan_round, fill  # noqa: E402
+from icon_cpus_topdown import finish, with_detail  # noqa: E402
 from shrink_icons import save_small  # noqa: E402
 
 
@@ -1132,6 +1132,134 @@ def rx5700xt():
     return finish(ic, [], [(25, 41), (26, 41), (31, 53)], sheen_min=150)
 
 
+def fins(ic, x0, y0, x1, y1, m="black"):
+    """An exposed fin stack seen from above: fine vertical blades."""
+    bevel(ic, x0, y0, x1, y1, m, 0)
+    for x in range(x0 + 1, x1 - 1, 2):
+        for y in range(y0 + 1, y1 - 1):
+            ic.put(x, y, m, 3 if y < (y0 + y1) // 2 else 2)
+
+
+def rtx3080():
+    """Raster 3080 (2020), PCI Express. Sources: NVIDIA GeForce RTX 3080
+    Founders Edition photos (a dark gunmetal die-cast frame in an X, one
+    axial fan at the bracket end on this side, the flow-through fin stack
+    showing at the far end, the angled 12-pin plug in the middle of the top
+    edge). Landmarks: the dark frame with its silver V bars, the single
+    fan, the exposed fins at the far end, the small plug."""
+    ic = Icon()
+    shroud(ic, 24, 40, 106, 86, "case_g", 2)
+    bracket(ic, 20, 42, 86)
+    pcie_fingers(ic, 32, 92, 86)
+    fins(ic, 74, 44, 102, 82)
+    for d in range(22):                                        # the silver V bars
+        ic.put(64 + d // 3, 42 + d, "silver", 4)
+        ic.put(64 + d // 3, 84 - d, "silver", 3)
+    fan_round(ic, 44, 63, 17)
+    pwr_plug(ic, 60, 33, 3, 2)
+    return finish(ic, [], [(25, 41), (26, 41), (64, 43)], sheen_min=150)
+
+
+def rtx4090():
+    """Raster 4090 (2022), PCI Express. Sources: NVIDIA GeForce RTX 4090
+    Founders Edition photos (the same X frame family as the 3080 but
+    lighter dark-silver, a bigger fan at the bracket end, the flow-through
+    fins at the far end, the 16-pin plug). Landmarks: the silver frame
+    round a black core, the bigger fan, the fins, a wider plug. Same
+    family as v-3080; the lighter frame and bigger fan tell it apart."""
+    ic = Icon()
+    shroud(ic, 24, 40, 106, 86, "silver", 2)
+    bracket(ic, 20, 42, 86)
+    pcie_fingers(ic, 32, 92, 86)
+    bevel(ic, 27, 43, 103, 83, "black", 2)
+    fins(ic, 76, 45, 101, 81)
+    for d in range(20):
+        ic.put(66 + d // 3, 44 + d, "silver", 4)
+        ic.put(66 + d // 3, 82 - d, "silver", 3)
+    fan_round(ic, 46, 63, 19)
+    pwr_plug(ic, 60, 33, 4, 2)
+    return finish(ic, [((24, 40, 106, 86), lambda p: sum(p) > 420, 2, 12)], [(25, 41), (26, 41), (66, 45)], sheen_min=150)
+
+
+def rx6800xt():
+    """Alder 6800 XT (2020), PCI Express. Sources: AMD Radeon RX 6800 XT
+    reference photos (three axial fans in a row on a dark grey shroud, a
+    brushed silver plate between them, a thin red stripe along the top
+    edge, two 8-pin plugs). Landmarks: the three fans, the silver plates
+    between them, the red stripe."""
+    ic = Icon()
+    shroud(ic, 24, 40, 106, 86, "case_g", 3)
+    bracket(ic, 20, 42, 86)
+    pcie_fingers(ic, 32, 92, 86)
+    bevel(ic, 26, 44, 104, 82, "silver", 3)
+    for x in range(26, 104):
+        ic.put(x, 41, "red", 3)
+    for cx in (40, 65, 90):
+        fan_round(ic, cx, 63, 12)
+    pwr_plug(ic, 78, 32, 4)
+    pwr_plug(ic, 92, 32, 4)
+    return finish(ic, [((26, 44, 104, 82), lambda p: sum(p) > 420, 2, 12)], [(25, 41), (27, 45), (28, 45)], sheen_min=150)
+
+
+def rx7900xtx():
+    """Alder 7900 XTX (2022), PCI Express. Sources: AMD Radeon RX 7900 XTX
+    reference photos (three fans on an angular black shroud, three short
+    red stripes at the far end, two 8-pin plugs). Landmarks: the black
+    shroud with its angled facets, the three fans, the three red bars at
+    the far end. Kept apart from v-6800xt by the black body and the bars."""
+    ic = Icon()
+    shroud(ic, 24, 40, 106, 86, "black", 3)
+    bracket(ic, 20, 42, 86)
+    pcie_fingers(ic, 32, 92, 86)
+    for d in range(10):                                        # angled facets
+        fill(ic, 26 + d, 42 + d, 104 - d, 43 + d, "black", 4 if d < 3 else 3)
+    for k in range(3):
+        fill(ic, 98, 50 + k * 10, 104, 55 + k * 10, "red", 3)
+    for cx in (38, 61, 84):
+        fan_round(ic, cx, 64, 11, "case_g")
+    pwr_plug(ic, 78, 32, 4)
+    pwr_plug(ic, 92, 32, 4)
+    return finish(ic, [], [(25, 41), (26, 41), (27, 43)], sheen_min=150)
+
+
+def arc_a770():
+    """Chipwright A770 (2022), PCI Express. Sources: Intel Arc A770 Limited
+    Edition photos (a matte black shroud, two fans, a diffused light strip
+    running diagonally between them, an 8-pin and a 6-pin plug).
+    Landmarks: the matte black body, the two fans, the glowing diagonal
+    strip between them."""
+    ic = Icon()
+    shroud(ic, 24, 40, 106, 86, "black", 2)
+    bracket(ic, 20, 42, 86)
+    pcie_fingers(ic, 32, 92, 86)
+    for d in range(38):                                        # the light strip
+        for w in range(3):
+            ic.put(56 + d // 2 + w, 44 + d, "blueglow", 4 - w)
+    fan_round(ic, 42, 63, 15, "case_g")
+    fan_round(ic, 88, 63, 15, "case_g")
+    pwr_plug(ic, 76, 32, 4)
+    pwr_plug(ic, 90, 32, 3)
+    return finish(ic, [], [(25, 41), (57, 45), (58, 45)], sheen_min=150)
+
+
+def arc_b580():
+    """Chipwright B580 (2024), PCI Express. Sources: Intel Arc B580 Limited
+    Edition photos (a two-fan dark grey shroud with a flat centre plate, a
+    pale edge strip along the top, one 8-pin plug). Landmarks: the two
+    fans set far apart, the flat raised plate between them, the pale top
+    strip. Same Arc family as v-a770; no diagonal light, a flat plate."""
+    ic = Icon()
+    shroud(ic, 24, 40, 106, 86, "case_g", 2)
+    bracket(ic, 20, 42, 86)
+    pcie_fingers(ic, 32, 92, 86)
+    fill(ic, 26, 41, 104, 43, "offwhite", 3)
+    bevel(ic, 54, 48, 76, 80, "case_g", 4)                     # centre plate
+    fan_round(ic, 40, 64, 13, "black")
+    fan_round(ic, 90, 64, 13, "black")
+    pwr_plug(ic, 84, 32, 4)
+    return finish(ic, [((54, 48, 76, 80), lambda p: sum(p) > 300, 2, 10)], [(27, 41), (28, 41), (55, 49)], sheen_min=150)
+
+
 ICONS = {
     "bench/v-vdm1": vdm1, "bench/v-dazzler": dazzler, "bench/v-videoterm": videoterm,
     "bench/v-mda": mda, "bench/v-cga": cga, "bench/v-herc": hercules,
@@ -1153,6 +1281,9 @@ ICONS = {
     "bench/v-gtx480": gtx480, "bench/v-7970": hd7970, "bench/v-gtx680": gtx680,
     "bench/v-290x": r290x, "bench/v-gtx980": gtx980, "bench/v-1080": gtx1080,
     "bench/v-vega64": vega64, "bench/v-2080": rtx2080, "bench/v-5700xt": rx5700xt,
+    # 5-category batch D (2020-2024, the last of the cards)
+    "bench/v-3080": rtx3080, "bench/v-6800xt": rx6800xt, "bench/v-a770": arc_a770,
+    "bench/v-4090": rtx4090, "bench/v-7900xtx": rx7900xtx, "bench/v-b580": arc_b580,
 }
 # ---------------------------------------- the edge-connector rule (Dec 9)
 def contacts(ic, x0, x1, y, pitch, width=1):
@@ -1328,7 +1459,7 @@ def sleek(fn, kind):
 CARD_KIND = {
     "dual": ["v-dazzler", "v-voodoo5", "v-6800", "v-x1800", "v-8800", "v-gtx280", "v-4870", "v-5870",
              "v-gtx480", "v-7970", "v-gtx680", "v-290x", "v-gtx980", "v-1080", "v-vega64", "v-2080",
-             "v-5700xt"],
+             "v-5700xt", "v-3080", "v-6800xt", "v-a770", "v-4090", "v-7900xtx", "v-b580"],
     "short": ["v-herc", "v-virge"],
 }
 # each bracket card's bus (benchParts.js); S-100 and Apple II cards keep theirs
@@ -1342,12 +1473,74 @@ BUS = {
     "v-5870": "pcie",
     "v-gtx480": "pcie", "v-7970": "pcie", "v-gtx680": "pcie", "v-290x": "pcie", "v-gtx980": "pcie",
     "v-1080": "pcie", "v-vega64": "pcie", "v-2080": "pcie", "v-5700xt": "pcie",
+    "v-3080": "pcie", "v-6800xt": "pcie", "v-a770": "pcie", "v-4090": "pcie", "v-7900xtx": "pcie",
+    "v-b580": "pcie",
 }
 for _name in list(ICONS):
     _id = _name.split("/")[1]
     _kind = next((k for k, ids in CARD_KIND.items() if _id in ids), "single")
     _fn = bus_rule(ICONS[_name], BUS[_id]) if _id in BUS else ICONS[_name]
     ICONS[_name] = sleek(_fn, _kind)
+
+
+
+# --------------------------- batch D craft layer (owner, Dec 9: Dark Hero depth)
+def fan_groove(ic, cx, cy, r, m="black"):
+    """The dark recess round a fan and a lit hub cap, matched to the round
+    fan a sleek card draws (same centre and scaled radius)."""
+    put = ic.put
+    if isinstance(ic, Sleek):
+        k = min((ic.dy1 - ic.dy0) / max(1, ic.sy1 - ic.sy0), (ic.dx1 - ic.dx0) / max(1, ic.sx1 - ic.sx0))
+        cx, cy = ic.map_pt(cx, cy)
+        r = max(5, int(r * k + 0.5))
+
+        def put(x, y, mm, s):
+            _Base.put(ic, x, y, mm, s)
+    for y in range(cy - r - 3, cy + r + 4):
+        for x in range(cx - r - 3, cx + r + 4):
+            d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+            if r + 1.4 < d < r + 2.6:
+                put(x, y, m, 0)
+            elif d < 1.2:
+                put(x, y, "silver", 5)
+
+
+def shroud_edges(ic, x0, y0, x1, y1, m):
+    """A crisp lit top edge and a dark lower lip on a cooler shroud, and
+    four corner screws."""
+    for x in range(x0 + 2, x1 - 1):
+        ic.put(x, y0 + 1, m, 5 if len(R[m]) > 5 else 4)
+        ic.put(x, y1 - 1, m, 0)
+    for (sx, sy) in ((x0 + 2, y0 + 3), (x1 - 4, y0 + 3), (x0 + 2, y1 - 4), (x1 - 4, y1 - 4)):
+        ic.put(sx, sy, "steel", 5)
+        ic.put(sx + 1, sy + 1, "steel", 1)
+
+
+def bracket_vents(ic):
+    for y in range(46, 82, 4):
+        ic.put(21, y, "steel", 0)
+        ic.put(21, y + 1, "steel", 0)
+
+
+def _card(m, fans):
+    def detail(ic):
+        shroud_edges(ic, 24, 40, 106, 86, m)
+        bracket_vents(ic)
+        for (cx, cy, r) in fans:
+            fan_groove(ic, cx, cy, r)
+    return detail
+
+
+GPU_DETAIL = {
+    "v-3080": _card("case_g", [(44, 63, 17)]),
+    "v-4090": _card("silver", [(46, 63, 19)]),
+    "v-6800xt": _card("case_g", [(40, 63, 12), (65, 63, 12), (90, 63, 12)]),
+    "v-7900xtx": _card("black", [(38, 64, 11), (61, 64, 11), (84, 64, 11)]),
+    "v-a770": _card("black", [(42, 63, 15), (88, 63, 15)]),
+    "v-b580": _card("case_g", [(40, 64, 13), (90, 64, 13)]),
+}
+for _id, _fn in GPU_DETAIL.items():
+    ICONS["bench/" + _id] = deep(with_detail(ICONS["bench/" + _id], _fn))
 
 
 def main(root, only=None):

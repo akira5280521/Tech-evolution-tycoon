@@ -88,7 +88,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from icon_batch0 import R, Icon  # noqa: E402
 from icon_batch1 import cap_colours  # noqa: E402
-from icon_batch3b_boards import bevel, cast, fan_round, fill, light, shine  # noqa: E402
+from icon_batch3b_boards import bevel, cast, deep, fan_round, fill, light, shine  # noqa: E402
 from shrink_icons import save_small  # noqa: E402
 
 R.update({
@@ -111,12 +111,33 @@ CONTACT = [(5, 5, 14), (9, 10, 24)]                        # soft contact shadow
 BAYER4 = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 
 
+_PRE = []
+
+
+def with_detail(fn, detail):
+    """Batch D (owner, Dec 9: Dark Hero craft): draw an extra layer of
+    true-to-the-part detail (caps, chokes, screws, grain, grooves) on the
+    icon just before it is lit and finished. Only batch D icons use it,
+    so the approved icons are untouched."""
+    def run():
+        _PRE.append(detail)
+        try:
+            return fn()
+        finally:
+            if _PRE and _PRE[-1] is detail:
+                _PRE.pop()
+    run.__name__ = getattr(fn, "__name__", "detail")
+    return run
+
+
 def finish(ic, shines=(), specs=(), sheen_min=0):
     """Light the icon, then the touches that make the SotN look on a small
     part: diagonal shine bands on polished metal and glossy plastic, a cool
     bounce pool on the ground off the lower-right edges (the key light is
     warm from the top left), warm-white glints, a 64-colour cap, and no
     pure white anywhere (#FDFBF7 at most)."""
+    if _PRE:                                                  # batch D detail layer (with_detail)
+        _PRE[-1](ic)
     if hasattr(ic, "map_pt"):                                 # a card drawn to sleek proportions
         shines = [((*ic.map_pt(b[0], b[1]), *ic.map_pt(b[2], b[3])), *rest) for (b, *rest) in shines]
         specs = [ic.map_pt(x, y) for (x, y) in specs]
@@ -1727,6 +1748,219 @@ def c1950x():
     return finish(ic, [((36, 42, 90, 88), lambda p: sum(p) > 400, 2, 12)], [(19, 27), (20, 27), (37, 43)], sheen_min=150)
 
 
+# ------------------------------------- 5-category batch D (2017-2022 CPUs)
+def am4_lid(ic, x0, s, sub="subgrn", lid="alu", notch=6):
+    """The AM4 package lid up: the square substrate, the big lid with a
+    notch in the middle of each side and a small cut-out at each corner."""
+    lga_sub(ic, x0, x0, s, s, m=sub, notches=False)
+    a, b = x0 + 4, x0 + s - 4
+    bevel(ic, a, a, b, b, lid, 3)
+    bevel(ic, a + 4, a + 4, b - 4, b - 4, lid, 4)
+    m = (a + b) // 2
+    for c in (m - 17, m + 11):
+        fill(ic, c, a, c + notch, a + 3, sub, 2)
+        fill(ic, c, b - 3, c + notch, b, sub, 2)
+        fill(ic, a, c, a + 3, c + notch, sub, 2)
+        fill(ic, b - 3, c, b, c + notch, sub, 2)
+    for cx, cy in ((a, a), (b - 3, a), (a, b - 3), (b - 3, b - 3)):
+        fill(ic, cx, cy, cx + 3, cy + 3, sub, 2)
+    return a, b
+
+
+# ------------------------------------- 5-category batch D (2017-2022 CPUs)
+def am4_lid(ic, x0, s, sub="subgrn", lid="alu", notch=6):
+    """The AM4 package lid up: the square substrate, the big lid with a
+    notch in the middle of each side and a small cut-out at each corner."""
+    lga_sub(ic, x0, x0, s, s, m=sub, notches=False)
+    a, b = x0 + 4, x0 + s - 4
+    bevel(ic, a, a, b, b, lid, 3)
+    bevel(ic, a + 4, a + 4, b - 4, b - 4, lid, 4)
+    m = (a + b) // 2
+    for c in (m - 17, m + 11):
+        fill(ic, c, a, c + notch, a + 3, sub, 2)
+        fill(ic, c, b - 3, c + notch, b, sub, 2)
+        fill(ic, a, c, a + 3, c + notch, sub, 2)
+        fill(ic, b - 3, c, b, c + notch, sub, 2)
+    for cx, cy in ((a, a), (b - 3, a), (a, b - 3), (b - 3, b - 3)):
+        fill(ic, cx, cy, cx + 3, cy + 3, sub, 2)
+    return a, b
+
+
+def c8700k():
+    """Core i7-8700K (2017), LGA1151 v2, standalone, top-down. Sources: the
+    reference sheet (Coffee Lake: thin green substrate, the spreader with
+    its stepped lip); Intel Coffee Lake top photos (a short row of surface
+    capacitors left of the spreader). Landmarks: the green substrate with
+    the two top notches, the lipped spreader, the column of small brown
+    capacitors on its left, pin 1 top left. Same family as c-7700k (lip),
+    kept apart by the green substrate and the capacitor column."""
+    ic = Icon()
+    x0, y0, s = 24, 24, 80
+    tabs_lid(ic, x0, y0, s, tab=False)
+    bevel(ic, x0 + 14, y0 + 10, x0 + s - 10, y0 + s - 10, "alu", 2)   # the lip
+    bevel(ic, x0 + 20, y0 + 16, x0 + s - 16, y0 + s - 16, "alu", 4)
+    for j in range(7):
+        bevel(ic, x0 + 5, y0 + 18 + j * 7, x0 + 10, y0 + 22 + j * 7, "vlbrown", 3)
+    tri(ic, x0 + 3, y0 + 3, 5, up=False)
+    return finish(ic, [((44, 40, 90, 88), lambda p: sum(p) > 380, 2, 12)], [(25, 30), (26, 30), (45, 41)])
+
+
+def c9900k():
+    """Core i9-9900K (2018), LGA1151 v2, soldered, standalone, top-down.
+    Sources: the reference sheet (thicker soldered spreader, wider than the
+    7700K's); Intel Coffee Lake Refresh photos (the spreader nearly
+    edge to edge, a dark substrate rim). Landmarks: the dark teal rim, the
+    near-full-width thick spreader with a bevelled edge and a raised
+    centre plate, the notches, a big gold pin-1 triangle."""
+    ic = Icon()
+    x0, y0, s = 24, 24, 80
+    tabs_lid(ic, x0, y0, s, sub="teal", tab=False)
+    bevel(ic, x0 + 6, y0 + 7, x0 + s - 6, y0 + s - 6, "steel", 3)    # thick bevelled edge
+    bevel(ic, x0 + 9, y0 + 10, x0 + s - 9, y0 + s - 9, "alu", 3)
+    bevel(ic, x0 + 18, y0 + 19, x0 + s - 18, y0 + s - 18, "alu", 5)  # raised plate
+    tri(ic, x0 + 2, y0 + 2, 6, up=False)
+    return finish(ic, [((42, 43, 86, 86), lambda p: sum(p) > 420, 2, 12)], [(25, 30), (26, 30), (43, 44)])
+
+
+def c2700x():
+    """Ryzen 7 2700X (2018), AM4, standalone, top-down. Sources: the
+    reference sheet (the AM4 lid, gold corner triangle); AMD Zen+ photos
+    (the same notched lid as the 1800X). Landmarks: the green substrate,
+    the notched lid, pin 1 top left, and a fine engraved frame round the
+    lid's face. Same family as c-1800x; the frame tells them apart."""
+    ic = Icon()
+    a, b = am4_lid(ic, 22, 84)
+    for t in range(a + 10, b - 10):
+        ic.put(t, a + 10, "alu", 2)
+        ic.put(t, b - 11, "alu", 2)
+        ic.put(a + 10, t, "alu", 2)
+        ic.put(b - 11, t, "alu", 2)
+    tri(ic, a + 4, a + 4, 6, up=False)
+    return finish(ic, [((30, 30, 98, 98), lambda p: sum(p) > 400, 2, 12)], [(23, 23), (24, 23), (31, 31)])
+
+
+def c3950x():
+    """Ryzen 9 3950X (2019), AM4, standalone, top-down. Sources: the
+    reference sheet (the AM4 lid on a darker substrate); AMD Matisse photos
+    (the same notched lid). Landmarks: the dark teal substrate, the notched
+    lid with a brushed band across its middle, pin 1 top left. Same AM4
+    family as the 1800X and 2700X; the darker substrate and the brushed
+    band tell it apart."""
+    ic = Icon()
+    a, b = am4_lid(ic, 22, 84, sub="teal")
+    for y in range(a + 24, b - 24):
+        for x in range(a + 6, b - 6):
+            if (x + 2 * y) % 5 == 0:
+                ic.put(x, y, "alu", 3)
+    tri(ic, a + 4, a + 4, 6, up=False)
+    return finish(ic, [((30, 30, 98, 98), lambda p: sum(p) > 400, 2, 12)], [(23, 23), (24, 23), (31, 31)])
+
+
+def c5950x():
+    """Ryzen 9 5950X (2020), AM4, standalone, top-down. Sources: the
+    reference sheet (AM4 lid, gold triangle); AMD Vermeer photos (the
+    notched lid, darker nickel). Landmarks: the green substrate, the darker
+    notched lid with a raised square plate in its centre, pin 1 top left.
+    Same AM4 family; the darker lid and centre plate tell it apart."""
+    ic = Icon()
+    a, b = am4_lid(ic, 22, 84, lid="steel")
+    bevel(ic, a + 18, a + 18, b - 18, b - 18, "steel", 5)
+    tri(ic, a + 4, a + 4, 7, up=False)
+    return finish(ic, [((30, 30, 98, 98), lambda p: sum(p) > 360, 2, 12)], [(23, 23), (24, 23), (49, 49)])
+
+
+def tr_carrier(ic, sub="subgrn"):
+    """The Threadripper package in its orange carrier frame (kept, owner
+    Dec 9)."""
+    cast(ic, 18, 26, 106, 104, "mask70", 0, 3)
+    bevel(ic, 18, 26, 106, 104, "amber", 2)
+    bevel(ic, 20, 28, 104, 102, "amber", 3)
+    for xh in (18, 102):
+        bevel(ic, xh, 52, xh + 4, 78, "amber", 1)
+    bevel(ic, 28, 34, 96, 96, sub, 3)
+    bevel(ic, 32, 38, 92, 92, "alu", 3)
+    bevel(ic, 36, 42, 88, 88, "alu", 4)
+
+
+def c2990wx():
+    """Threadripper 2990WX (2018), TR4, in its orange carrier frame,
+    top-down. Sources: the sourced notes in icon_batch3b_cpus.py (the
+    carrier frame); AMD Colfax photos (the same TR4 lid, 32 cores under
+    it). Landmarks: the orange frame with rails and handle tabs, the big
+    lid with two parallel raised ridges, the green substrate edge. Same
+    family as c-1950x (one ridge); the twin ridges tell it apart."""
+    ic = Icon()
+    tr_carrier(ic, sub="teal")
+    bevel(ic, 40, 52, 84, 60, "alu", 5)                        # twin ridges
+    bevel(ic, 40, 70, 84, 78, "alu", 5)
+    tri(ic, 30, 36, 5, up=False)
+    return finish(ic, [((36, 42, 90, 88), lambda p: sum(p) > 400, 2, 12)], [(19, 27), (20, 27), (37, 43)], sheen_min=150)
+
+
+def lga1700(ic, sub="subgrn", lid="alu"):
+    """LGA1700: the long rectangular substrate (45 x 37.5 mm) with two key
+    notches in each long side, the spreader with its narrow waist (wings
+    at each end), pin 1 top left."""
+    x0, y0, x1, y1 = 18, 30, 110, 100
+    cast(ic, x0, y0, x1, y1, "mask70", 0, 3)
+    bevel(ic, x0, y0, x1, y1, sub, 3)
+    for xn in (x0 + 18, x1 - 24):
+        fill(ic, xn, y0, xn + 6, y0 + 4, "mask70", 0)
+        fill(ic, xn, y1 - 4, xn + 6, y1, "mask70", 0)
+    bevel(ic, x0 + 8, y0 + 8, x0 + 24, y1 - 8, lid, 3)            # end wings
+    bevel(ic, x1 - 24, y0 + 8, x1 - 8, y1 - 8, lid, 3)
+    bevel(ic, x0 + 16, y0 + 14, x1 - 16, y1 - 14, lid, 4)          # the main face
+    tri(ic, x0 + 3, y0 + 3, 6, up=False)
+    return x0, y0, x1, y1
+
+
+def c12900k():
+    """Core i9-12900K (2021), LGA1700, standalone, top-down. Sources: the
+    reference sheet (rectangular Alder Lake package, spreader with end
+    wings); Intel Alder Lake top photos. Landmarks: the long rectangle
+    (the only non-square socket in the set), the notched long sides, the
+    winged spreader, pin 1 top left."""
+    ic = Icon()
+    lga1700(ic)
+    return finish(ic, [((34, 44, 94, 86), lambda p: sum(p) > 400, 2, 12)], [(19, 31), (20, 31), (35, 45)])
+
+
+def c13900k():
+    """Core i9-13900K (2022), LGA1700, standalone, top-down. Sources: the
+    reference sheet (Raptor Lake: the same LGA1700 package); Intel photos.
+    Landmarks: the long rectangle with notched sides, the winged spreader
+    on a darker teal substrate, a raised plate in the centre of the face.
+    Same family as c-12900k; the teal substrate and raised plate tell it
+    apart."""
+    ic = Icon()
+    x0, y0, x1, y1 = lga1700(ic, sub="teal")
+    bevel(ic, x0 + 26, y0 + 22, x1 - 26, y1 - 22, "alu", 5)      # raised centre plate
+    return finish(ic, [((34, 44, 94, 86), lambda p: sum(p) > 400, 2, 12)], [(19, 31), (20, 31), (35, 45)])
+
+
+def c7950x():
+    """Ryzen 9 7950X (2022), AM5 (LGA), standalone, top-down. Sources: the
+    reference sheet (AM5 lid); AMD Raphael photos (the lid's eight
+    cut-outs, two in each side, with surface capacitors showing in them).
+    Landmarks: the square green substrate with two side notches, the lid
+    with its eight deep cut-outs and the brown capacitors inside them, pin
+    1 top left. Unlike any other lid in the set."""
+    ic = Icon()
+    lga_sub(ic, 22, 22, 84, 84)
+    a, b = 26, 102
+    bevel(ic, a, a, b, b, "alu", 3)
+    bevel(ic, a + 4, a + 4, b - 4, b - 4, "alu", 4)
+    for c in (38, 76):                                         # the eight cut-outs
+        for (x, y, w, h) in ((c, a, 14, 10), (c, b - 10, 14, 10), (a, c, 10, 14), (b - 10, c, 10, 14)):
+            fill(ic, x, y, x + w, y + h, "subgrn", 2)
+            for k in range(3):
+                cx = x + 2 + k * 4 if w > h else x + 3
+                cy = y + 3 if w > h else y + 2 + k * 4
+                bevel(ic, cx, cy, cx + 3, cy + 3, "vlbrown", 3)
+    tri(ic, a + 4, a + 4, 6, up=False)
+    return finish(ic, [((40, 40, 90, 90), lambda p: sum(p) > 400, 2, 12)], [(23, 23), (24, 23), (41, 41)])
+
+
 ICONS = {
     "bench/c-8080": c8080, "bench/c-6502": c6502, "bench/c-z80": cz80,
     "bench/c-8088": c8088, "bench/c-286": c286, "bench/c-486": c486,
@@ -1761,7 +1995,77 @@ ICONS = {
     "bench/c-2600k": c2600k, "bench/c-fx8150": cfx8150, "bench/c-3770k": c3770k,
     "bench/c-4770k": c4770k, "bench/c-4790k": c4790k, "bench/c-6700k": c6700k,
     "bench/c-7700k": c7700k, "bench/c-1800x": c1800x, "bench/c-1950x": c1950x,
+    # 5-category batch D (2017-2022)
+    "bench/c-8700k": c8700k, "bench/c-2700x": c2700x, "bench/c-2990wx": c2990wx,
+    "bench/c-9900k": c9900k, "bench/c-3950x": c3950x, "bench/c-5950x": c5950x,
+    "bench/c-12900k": c12900k, "bench/c-7950x": c7950x, "bench/c-13900k": c13900k,
 }
+# --------------------------- batch D craft layer (owner, Dec 9: Dark Hero depth)
+def grain(ic, x0, y0, x1, y1, m="alu", hi=5, lo=None):
+    """Fine lapped grain on a heat spreader: sparse diagonal steps."""
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            k = (x * 3 + y * 7) % 23
+            if k == 0:
+                ic.put(x, y, m, hi)
+            elif k == 11 and lo is not None:
+                ic.put(x, y, m, lo)
+
+
+def smd(ic, x, y, n, horiz=True, gap=5):
+    """Tiny surface-mount capacitors: a brown body with tinned ends."""
+    for i in range(n):
+        cx, cy = (x + i * gap, y) if horiz else (x, y + i * gap)
+        if horiz:
+            ic.put(cx, cy, "tinned", 4)
+            ic.put(cx + 1, cy, "vlbrown", 4)
+            ic.put(cx + 2, cy, "tinned", 2)
+        else:
+            ic.put(cx, cy, "tinned", 4)
+            ic.put(cx, cy + 1, "vlbrown", 4)
+            ic.put(cx, cy + 2, "tinned", 2)
+
+
+def _d_lga1151(ic):
+    grain(ic, 46, 42, 86, 86)
+    smd(ic, 42, 99, 9)
+
+
+def _d_am4(ic):
+    grain(ic, 32, 32, 96, 96)
+    for x in range(36, 92):                                    # the lid's machined edge
+        ic.put(x, 99, "alu", 1)
+
+
+def _d_tr(ic):
+    for x in range(24, 101, 2):                                # carrier rails
+        ic.put(x, 30, "amber", 4)
+        ic.put(x, 100, "amber", 1)
+    grain(ic, 38, 44, 86, 86)
+    for sx, sy in ((22, 30), (100, 30), (22, 96), (100, 96)):
+        bevel(ic, sx, sy, sx + 3, sy + 3, "steel", 4)
+
+
+def _d_lga1700(ic):
+    grain(ic, 36, 46, 92, 84)
+    smd(ic, 28, 34, 7, gap=7)
+    smd(ic, 28, 95, 7, gap=7)
+
+
+def _d_am5(ic):
+    grain(ic, 40, 40, 90, 90)
+    for x in range(38, 92):
+        ic.put(x, 99, "alu", 1)
+
+
+CPU_DETAIL = {
+    "c-8700k": _d_lga1151, "c-9900k": _d_lga1151, "c-2700x": _d_am4, "c-3950x": _d_am4,
+    "c-5950x": _d_am4, "c-2990wx": _d_tr, "c-12900k": _d_lga1700, "c-13900k": _d_lga1700,
+    "c-7950x": _d_am5,
+}
+for _id, _fn in CPU_DETAIL.items():
+    ICONS["bench/" + _id] = deep(with_detail(ICONS["bench/" + _id], _fn))
+
 
 
 def main(root, only=None):

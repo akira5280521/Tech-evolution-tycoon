@@ -14,7 +14,9 @@ never pure white.
 
 Test batch approved Dec 9 (owner: the "approved top-down CPU standard").
 Batch 1 (1974-1984) signed off as-is Dec 9, with the glint kept off new
-dark plastic (sheen_min). Batch 2 (1985-1992) follows.
+dark plastic (sheen_min). Batch 2 (1985-1992) v2 (owner, Dec 9): 68030 top
+side up with its gold lid, Cx486DLC on charcoal, 386SX and Am386 bare,
+ARM2 on a blue carrier in a tan socket, 68040 with a lighter cap.
 The rest follow oldest first, nine at a time. Never re-run
 icon_batch3b_cpus.py over these: it would overwrite them.
 
@@ -556,16 +558,28 @@ def c8502():
 
 
 def carm2():
-    """ARM2 (1986), the VLSI VL86C010 in an 84-pin PLCC, top-down. Sources:
-    the sourced notes in icon_batch3b_cpus.py (84-pin plastic PLCC).
-    Landmarks: a large black square with twenty-one J-leads a side, the
-    chamfered pin-1 corner and dot, soldered on a slice of green board.
-    FLAG: soldered here; socketed versions also existed."""
+    """ARM2 (1986), the VLSI VL86C010 in an 84-pin PLCC, top-down (v2).
+    Sources: the sourced notes in icon_batch3b_cpus.py (84-pin plastic
+    PLCC). Landmarks: a large black square with twenty-one J-leads a side,
+    the chamfered pin-1 corner and dot, seated in a tan PLCC socket on a
+    blue carrier board, so it reads apart from the bare 386SX and Am386.
+    FLAG: the socket and carrier colour."""
     ic = Icon()
-    board_patch(ic, 22, 22, 106, 106)
-    x0, y0, s = 34, 34, 60
+    cast(ic, 21, 21, 106, 106, "mask70", 0, 3)
+    bevel(ic, 21, 21, 106, 106, "pcbb", 3)                     # blue carrier board
+    for y in range(24, 106, 5):
+        for x in range(22, 28):
+            ic.put(x, y, "pcbb", 5)
+        for x in range(99, 104):
+            ic.put(x, y, "pcbb", 5)
+    x0, y0, s = 38, 38, 52
+    bevel(ic, x0 - 9, y0 - 9, x0 + s + 9, y0 + s + 9, "beige", 3)   # tan PLCC socket
+    fill(ic, x0 - 5, y0 - 5, x0 + s + 5, y0 + s + 5, "beige", 0)
+    for d in range(8):
+        for k in range(8 - d):
+            ic.put(x0 - 9 + d, y0 - 9 + k, "pcbb", 1)
     for i in range(21):
-        p = x0 + 3 + round(i * 2.7)
+        p = x0 + 2 + round(i * 2.4)
         for d in (1, 2):
             ic.put(p, y0 - d, "tinned", 4 - d)
             ic.put(p, y0 + s + d - 1, "tinned", 2)
@@ -574,44 +588,59 @@ def carm2():
     bevel(ic, x0, y0, x0 + s, y0 + s, "chipb", 3)
     for d in range(6):
         for k in range(6 - d):
-            ic.put(x0 + d, y0 + k, "mask70", 3)
+            ic.put(x0 + d, y0 + k, "beige", 0)
     bevel(ic, x0 + 8, y0 + 8, x0 + 12, y0 + 12, "chipb", 0)
-    bevel(ic, x0 + 24, y0 + 24, x0 + 36, y0 + 36, "chipb", 4)
-    return finish(ic, [], [(41, 35), (42, 35), (23, 23), (24, 23)], sheen_min=40)
+    bevel(ic, x0 + 20, y0 + 20, x0 + 32, y0 + 32, "chipb", 4)
+    return finish(ic, [], [(21, 21), (22, 21), (30, 30), (45, 39)], sheen_min=40)
 
 
 def c68030():
-    """MC68030 (1987), the 128-pin ceramic PGA, pin side up, top-down.
+    """MC68030 (1987), the 128-pin ceramic PGA, top side up, top-down (v2).
     Sources: the sourced notes in icon_batch3b_cpus.py (128-pin ceramic PGA
-    with its gold lid); Motorola MC68030 photos. Landmarks: the full grid
-    of gold pins (no lid in the middle, unlike the 486), the pin-1 key.
-    FLAG: pin side shown so it reads apart from the 68020's gold top."""
+    with its gold lid); Motorola MC68030 photos. Landmarks: a slightly
+    larger ceramic square than the 68020 with a darker seal ring framing
+    its square gold lid, the cut pin-1 corner. Continues the 68020's family
+    look; the v1 pin-side view read too close to the Cx486DLC."""
     ic = Icon()
-    pin_side(ic, 28, 28, 72, 0, full=True)
-    return finish(ic, [((28, 28, 100, 100), lambda p: sum(p) > 200, 2, 10)], [(29, 29), (30, 29), (29, 30)])
+    x0, y0, s = 24, 24, 80
+    cast(ic, x0, y0, x0 + s, y0 + s, "mask70", 0, 3)
+    bevel(ic, x0, y0, x0 + s, y0 + s, "cer", 3)
+    for d in range(7):                                        # chamfered pin-1 corner
+        for k in range(7 - d):
+            ic.put(x0 + d, y0 + k, "mask70", 0)
+    bevel(ic, x0 + 18, y0 + 18, x0 + s - 18, y0 + s - 18, "cer", 1)   # seal ring
+    cast(ic, x0 + 21, y0 + 21, x0 + s - 21, y0 + s - 21, "cer", 0)
+    bevel(ic, x0 + 21, y0 + 21, x0 + s - 21, y0 + s - 21, "gold", 3)
+    return finish(ic, [((45, 45, 83, 83), lambda p: p[0] > 150 and p[2] < 150, 2, 7)], [(46, 46), (47, 46), (46, 47), (32, 25)])
 
 
 def c386sx():
-    """386SX (1988) in the 100-pin plastic quad flat pack, top-down. Sources:
-    the sourced notes in icon_batch3b_cpus.py (100-pin plastic QFP).
-    Landmarks: the oblong black body, fine gull-wing leads on all four
-    sides (more on the long sides), the cut pin-1 corner and dot, soldered
-    on a slice of green board (oblong, where the Am386 is square)."""
+    """386SX (1988) in the 100-pin plastic quad flat pack, bare, top-down (v2).
+    Sources: the sourced notes in icon_batch3b_cpus.py (100-pin plastic QFP;
+    the package is oblong, 14 x 20 mm). Landmarks: the clearly oblong black
+    body, fine gull-wing leads on all four sides (more on the long sides),
+    the cut pin-1 corner and dot. No carrier board (v2)."""
     ic = Icon()
-    board_patch(ic, 28, 22, 100, 106)
-    qfp(ic, 40, 32, 48, 64, 20, 30)
-    return finish(ic, [], [(44, 33), (45, 33), (41, 36), (29, 23)], sheen_min=150)
+    qfp(ic, 44, 26, 40, 76, 16, 34, lead=5)
+    bevel(ic, 56, 56, 72, 72, "chipb", 4)                     # mould gate
+    return finish(ic, [], [(48, 27), (49, 27), (45, 30), (57, 57)], sheen_min=0)
 
 
 def cam386():
-    """Am386DX-40 (1991) in its 132-pin plastic quad flat pack, soldered on
-    the board, top-down. Sources: the sourced notes in icon_batch3b_cpus.py
-    (the common 132-pin PQFP). Landmarks: the square black body, the fine
-    leads on four sides, the cut pin-1 corner, the green board under it."""
+    """Am386DX-40 (1991) in its 132-pin plastic quad flat pack, bare,
+    top-down (v2). Sources: the sourced notes in icon_batch3b_cpus.py (the
+    common 132-pin PQFP). Landmarks: the square black body with its
+    moulded corner bumpers, long gull-wing leads on four sides, the cut
+    pin-1 corner and dot. No carrier board (v2)."""
     ic = Icon()
-    board_patch(ic, 24, 24, 104, 104)
-    qfp(ic, 40, 40, 48, 48, 24, 24)
-    return finish(ic, [], [(44, 41), (45, 41), (25, 25)], sheen_min=150)
+    qfp(ic, 36, 36, 56, 56, 28, 28, lead=6)
+    for (cx, cy) in ((32, 32), (88, 32), (32, 88), (88, 88)):  # corner bumpers
+        bevel(ic, cx, cy, cx + 8, cy + 8, "chipb", 2)
+    bevel(ic, 58, 58, 70, 70, "chipb", 4)
+    for (cx, cy) in ((42, 78), (78, 42)):                     # ejector-pin circles
+        bevel(ic, cx, cy, cx + 7, cy + 7, "chipb", 1)
+        ic.put(cx + 3, cy + 3, "chipb", 5)
+    return finish(ic, [], [(40, 37), (41, 37), (37, 40), (59, 59)], sheen_min=0)
 
 
 def c486sx():
@@ -627,14 +656,25 @@ def c486sx():
 
 
 def ccx486dlc():
-    """Cyrix Cx486DLC (1992), the 132-pin ceramic PGA for the 386 socket, pin
-    side up, top-down. Sources: the sourced notes in icon_batch3b_cpus.py
-    (132-pin ceramic PGA, drawn on its pin side to show the 386-style pin
-    rows). Landmarks: three rings of gold pins round a bare ceramic middle
-    (no lid on the pin side, unlike the 486), the pin-1 key."""
+    """Cyrix Cx486DLC (1992), the 132-pin PGA for the 386 socket, pin side
+    up, on dark charcoal ceramic, top-down (v2). Sources: the sourced notes
+    in icon_batch3b_cpus.py (132-pin ceramic PGA, drawn on its pin side to
+    show the 386-style pin rows); Cyrix Cx486DLC photos (dark ceramic).
+    Landmarks: the charcoal square, three rings of bright gold pins round a
+    bare middle (no lid, unlike the 486), the pin-1 key. FLAG: tint."""
     ic = Icon()
-    pin_side(ic, 26, 26, 76, 3, body="cer")
-    return finish(ic, [((26, 26, 102, 102), lambda p: p[0] > 200 and p[2] > 180, 2, 18)], [(27, 27), (28, 27), (27, 28)])
+    pin_side(ic, 26, 26, 76, 3, body="bake")
+    bevel(ic, 48, 48, 80, 80, "bake", 2)                       # the bare middle, a step down
+    bevel(ic, 56, 56, 72, 72, "bake", 5)                       # the ceramic standoff pad
+    bevel(ic, 60, 60, 68, 68, "cer", 1)
+    for x in range(28, 101):                                   # edge bevel of the package
+        ic.put(x, 99, "bake", 1)
+        ic.put(99, x, "bake", 1)
+        ic.put(x, 27, "bake", 4)
+        ic.put(27, x, "bake", 4)
+    for (cx, cy) in ((29, 99), (99, 29), (99, 99)):           # corner pads
+        ic.put(cx, cy, "gold", 2)
+    return finish(ic, [((26, 26, 102, 102), lambda p: p[0] > 150 and p[2] < 150, 1, 5)], [(27, 27), (28, 27), (27, 28), (49, 49)], sheen_min=0)
 
 
 def c68040():
@@ -650,12 +690,14 @@ def c68040():
     bevel(ic, x0, y0, x0 + s, y0 + s, "bake", 3)
     bevel(ic, x0 + 10, y0 + 10, x0 + s - 10, y0 + s - 10, "bake", 4)   # seal ring
     bevel(ic, x0 + 13, y0 + 13, x0 + s - 13, y0 + s - 13, "bake", 2)
+    cast(ic, x0 + 24, y0 + 24, x0 + s - 24, y0 + s - 24, "bake", 0)
+    bevel(ic, x0 + 24, y0 + 24, x0 + s - 24, y0 + s - 24, "alu", 3)   # the cap (v2: lighter)
     for d in range(7):
         for k in range(7 - d):
             ic.put(x0 + 3 + d, y0 + s - 4 - k, "gold", 3)
     for (cx, cy) in ((6, 6), (s - 9, 6), (s - 9, s - 9)):      # corner standoffs
         bevel(ic, x0 + cx, y0 + cy, x0 + cx + 3, y0 + cy + 3, "steel", 3)
-    return finish(ic, [], [(22, 22), (23, 22), (22, 23), (32, 32), (33, 32)], sheen_min=40)
+    return finish(ic, [((45, 45, 82, 82), lambda p: sum(p) > 300, 2, 10)], [(22, 22), (23, 22), (22, 23), (46, 46), (47, 46)], sheen_min=40)
 
 
 ICONS = {

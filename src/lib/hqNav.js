@@ -1,6 +1,7 @@
 // Where BACK goes from each screen, and which bottom-bar tab is current when
 // a department was opened from HQ rather than from its own tab.
 import { HUB_ROUTE } from "./hub.js";
+import { HQ_DIRECTORY } from "./hqFloors.js";
 
 export { HUB_ROUTE };
 
@@ -156,4 +157,39 @@ export function handleBackButton(App, canGoBack, root = typeof document !== "und
     exitApp: () => App?.exitApp?.(),
   });
   return action;
+}
+
+// The HQ floor bar (Dec 9, 2026): one tap to any floor from any department
+// screen. Floors come from HQ_DIRECTORY (top floor first, the lobby left
+// out: it is a picture, not a screen); `to` is the floor's main screen.
+const FLOOR_ROUTES = {
+  boost: "/boost",
+  plants: "/facilities/servers",
+  bench: "/facilities/bench",
+  rd: "/research",
+  game: "/",
+  progress: "/progress",
+  storage: "/warehouse",
+};
+
+export function floorLinks() {
+  return [
+    { id: "hq", label: "HQ", to: HUB_ROUTE },
+    ...HQ_DIRECTORY.filter((f) => FLOOR_ROUTES[f.id]).map((f) => ({ id: f.id, label: f.floor, title: f.title, to: FLOOR_ROUTES[f.id] })),
+  ];
+}
+
+// The HQ floor a screen belongs to ("hq" for the hub, null for screens that
+// aren't on a floor, such as MORE and SETTINGS).
+export function floorForPath(pathname) {
+  const path = normPath(pathname);
+  if (path === HUB_ROUTE) return "hq";
+  if (path === "/") return "game";
+  if (path.startsWith("/boost") || path.startsWith("/board")) return "boost";
+  if (path.startsWith("/facilities/bench") || path.startsWith("/garage")) return "bench";
+  if (path.startsWith("/facilities")) return "plants";
+  if (path.startsWith("/research") || path.startsWith("/tech")) return "rd";
+  if (path.startsWith("/progress") || path.startsWith("/runs") || path.startsWith("/badges") || path.startsWith("/museum")) return "progress";
+  if (path.startsWith("/warehouse")) return "storage";
+  return null;
 }

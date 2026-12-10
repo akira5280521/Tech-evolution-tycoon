@@ -10,7 +10,7 @@ import { playerYear } from "./eraYear.js";
 export const PERIPHERALS = [
   { id: "kb-asr33", kind: "keyboard", name: "Teletypo Model 33 ASR", year: 1963, spec: "1963: a printing terminal with a paper-tape punch; many early computers were run from one." },
   { id: "kb-modelf", kind: "keyboard", name: "Inland Model F", year: 1981, spec: "1981: the PC's first keyboard, buckling springs under every key, 83 keys." },
-  { id: "kb-modelm", kind: "keyboard", name: "Inland Model M", year: 1985, spec: "1985: the 101-key layout most keyboards still follow, built like a tank. The 101-key board shipped from 1986." },
+  { id: "kb-modelm", kind: "keyboard", name: "Inland Model M", year: 1985, spec: "1985: Inland's Model M family began; from 1986 the PC AT and XT shipped with the 101-key layout most keyboards still follow, built like a tank." },
   { id: "kb-extended", kind: "keyboard", name: "Orchard Extended Keyboard", year: 1987, spec: "1987: a heavy, loved keyboard on the Desktop Bus." },
   { id: "kb-natural", kind: "keyboard", name: "Microsquish Natural Keyboard", year: 1994, spec: "1994: split down the middle and tilted to ease the wrists." },
   { id: "kb-g15", kind: "keyboard", name: "Logiclick G15", year: 2005, spec: "2005: a gaming keyboard with a small screen above the keys." },
@@ -18,7 +18,7 @@ export const PERIPHERALS = [
   { id: "kb-k70", kind: "keyboard", name: "Coresail K70", year: 2013, spec: "2013: an aluminium plate with a light under every key." },
   { id: "kb-magic", kind: "keyboard", name: "Orchard Wonder Keyboard", year: 2015, spec: "2015: thin, wireless and charged over its cable." },
   { id: "kb-60he", kind: "keyboard", name: "Hooting 60HE", year: 2022, spec: "2022: magnetic switches that sense how far each key is pressed." },
-  { id: "ms-wooden", kind: "mouse", name: "Stanbridge wooden mouse", year: 1964, spec: "1964: a wooden box on two metal wheels. Built 1964, shown publicly Dec 9, 1968." },
+  { id: "ms-wooden", kind: "mouse", name: "Stanbridge wooden mouse", year: 1964, spec: "1964: a wooden box on two metal wheels, built by Engelbart's team; shown to the public on 9 December 1968." },
   { id: "ms-alto", kind: "mouse", name: "Copyrox Alto mouse", year: 1973, spec: "1973: three buttons, for the first computer with windows on its screen." },
   { id: "ms-lisa", kind: "mouse", name: "Orchard Lisa mouse", year: 1983, spec: "1983: one button and a ball, for an office computer that cost $9,995." },
   { id: "ms-green", kind: "mouse", name: "Microsquish Mouse", year: 1983, spec: "1983: two green buttons, sold on a card for the PC." },

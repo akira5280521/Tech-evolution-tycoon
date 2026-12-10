@@ -24,3 +24,11 @@ test("every socket name gets a/an and no message says 'a A' or 'a 8'", () => {
 test("the bench tells you an AM4 CPU needs 'an AM4' board", () => {
   assert.equal(fitPart({}, "bench", "c-1800x").reason, "Needs a board with an AM4 socket.");
 });
+
+test("the CPU ? box says 'an AM3+ board' and 'an AM4 board'", async () => {
+  const { itemInfo } = await import("../../src/lib/itemInfo.js");
+  const text = (id) => JSON.stringify(itemInfo("part", `bench:${id}`, { facilities: {} }));
+  assert.match(text("c-fx8150"), /It needs an AM3\+ board/);
+  assert.match(text("c-1800x"), /It needs an AM4 board/);
+  assert.doesNotMatch(text("c-fx8150"), /needs a AM/);
+});

@@ -52,6 +52,7 @@ import {
   effectiveCycleMs,
   ensureSupply,
   finishTimedWork,
+  rewindBoostClock,
   resolveDilemma,
   describeEffects,
   isDilemmaId,
@@ -99,6 +100,10 @@ const SAVE_INTERVAL_MS = 5000;
 // timer per row lands each lap on time), so the tick only settles laps and
 // updates the screen: 4 a second is plenty and was 10, which cost battery.
 const TICK_MS = 250;
+// Badge checks while time passes (actions check at once through the save).
+const BADGE_EVERY_MS = 5000;
+// A clock that moves back by more than this while the game is open.
+const CLOCK_BACK_MS = 1000;
 const RENDER_MS = 250;
 // Cash and R&D points move every tick, but the screen only needs a fresh
 // number about once a second. Payouts and finished projects still paint immediately.
@@ -493,6 +498,9 @@ function loadSave() {
       state.goalsDone = state.goalsDone || [];
       settleGoals(state, { pay: false, migrate: true });
     }
+    // Opened on a phone whose clock is behind the save: timed boosts keep the
+    // time they had left.
+    if (Number.isFinite(data.lastSeen) && data.lastSeen > Date.now()) rewindBoostClock(state, data.lastSeen - Date.now());
     const rawAway = Math.max(Date.now() - (data.lastSeen || Date.now()), 0);
     const elapsed = Math.min(rawAway, offlineCapMs(state));
     let offlineGain = 0;
@@ -652,6 +660,10 @@ export function useGame() {
 
   useEffect(() => {
     let lastWall = Date.now();
+    let lastBadges = 0;
+    // Refilled in full on every return to the screen (onVisibility). Kept as
+    // it is on purpose (owner, Dec 9, 2026): it decides what short background
+    // trips pay, which is economy. tests/unit/clockGuards.test.js pins it.
     let awayBudget = OFFLINE_CAP_MS;
     const dueTimers = new Map();
 
@@ -786,6 +798,7 @@ export function useGame() {
       void cancelCapNotification();
       if (!s.hiddenAt) return;
       const now = Date.now();
+      if (s.hiddenAt > now + CLOCK_BACK_MS) rewindBoostClock(s, s.hiddenAt - now);
       const rawAway = Math.max(0, now - s.hiddenAt);
       s.hiddenAt = 0;
       payAway(s, rawAway, Math.min(rawAway, offlineCapMs(s)), now);
@@ -803,7 +816,17 @@ export function useGame() {
     const tick = () => {
       const wall = Date.now();
       if (stateRef.current.hiddenAt) return;
-      collectBadges(stateRef.current);
+      // Badges are worked out from the whole state: every few seconds is
+      // enough while time passes (BADGE_EVERY_MS). Player actions still count
+      // at once, through the save they trigger (pack -> collectBadges).
+      if (wall - lastBadges >= BADGE_EVERY_MS || wall < lastBadges) {
+        lastBadges = wall;
+        collectBadges(stateRef.current);
+      }
+      // The clock moved back while the game is open: timed boosts keep the
+      // time they had left (rewindBoostClock); stages and lab timers settle
+      // themselves in finishTimedWork.
+      if (wall < lastWall - CLOCK_BACK_MS) rewindBoostClock(stateRef.current, lastWall - wall);
       const raw = Math.max(0, wall - lastWall);
       lastWall = wall;
       // A stalled timer or a clock moved forward while the game is on screen

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { toast } from "sonner";
 import { HUB_ROUTE } from "@/lib/hub";
 import { onIconError } from "@/lib/iconFallback";
 import {
@@ -7,6 +8,7 @@ import {
   benchCounts,
   benchHasParts,
   readRigs,
+  rigMessage,
   rigStats,
   rigsOpen,
 } from "@/lib/rigs";
@@ -70,12 +72,14 @@ export default function RigsGarage() {
         : "Stores a copy of the current build in SAVED BUILDS.";
 
   const onSave = () => {
-    saveBenchRig?.();
+    const done = saveBenchRig?.();
+    if (done && !done.ok) toast(rigMessage(done.reason));
   };
 
   const onDelete = (id, name) => {
     if (!window.confirm(`Delete ${name}?\n\nThis only removes the saved copy. The PC on the bench is not changed.`)) return;
-    deleteBenchRig?.(id);
+    const done = deleteBenchRig?.(id);
+    if (done && !done.ok) toast(rigMessage(done.reason));
   };
 
   return (

@@ -74,3 +74,18 @@ test("FIELD ENGINEERS is greyed out before Mainframes", async ({ page }) => {
   await expect(page.locator("[data-action='buy-field-engineers']")).toBeDisabled();
   expectClean(seen);
 });
+
+// Dec 9, 2026: a clock moved back must not leave an install waiting days.
+test("an install saved with the clock two days ahead restarts from now with its own length", async ({ page }) => {
+  const now = Date.now();
+  const ahead = now + 2 * 86400e3;
+  const seen = await open(page, "/facilities/servers", through("minis", {
+    facilities: { servers: { tab601: 1, s360: 1, mgset: 2, roomac: 2 }, bench: {}, mine: {}, cluster: {} },
+    stages: [{ id: "x", kind: "install", facilityId: "servers", partId: "s360", set: "mainframe", startedAt: ahead, readyAt: ahead + 120e3 }],
+  }));
+  await expect(page.locator("[data-part='s360'] [data-installing]")).toHaveAttribute("data-installing", "1");
+  await expect.poll(async () => (await saved(page))?.stages?.[0]?.startedAt ?? Infinity).toBeLessThan(now + 60e3);
+  const job = (await saved(page)).stages[0];
+  expect(job.readyAt - job.startedAt).toBe(120e3);
+  expectClean(seen);
+});

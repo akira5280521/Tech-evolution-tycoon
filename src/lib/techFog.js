@@ -18,8 +18,12 @@ export function yearReachedAt(index) {
 }
 
 // Earliest ladder index at which the company year first covers `year`.
+// A year that isn't a finite number (undefined, NaN, text) reads as the start
+// of the ladder, and a year past the last era reads as the last era, so a bad
+// catalog entry can never index outside BUSINESSES.
 export function eraIndexForYear(year) {
-  const need = Number(year) || 0;
+  const need = Number(year);
+  if (!Number.isFinite(need) || !BUSINESSES.length) return 0;
   for (let i = 0; i < BUSINESSES.length; i++) {
     if (yearReachedAt(i) >= need) return i;
   }

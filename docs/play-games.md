@@ -4,7 +4,7 @@ The game uses Play Games Services v2 for an optional sign-in and one cloud
 save slot. The project id in `strings.xml` switches it on: `TycoonApp`
 starts the SDK only when that string is a numeric id, and sign-in and cloud
 save go through `PlayGamesPlugin`, which reads the same check. A build with
-an empty id (web, or a sideload copy built that way) shows "comes with the
+an empty id (the web build, or a local test build) shows "comes with the
 Google Play version" in More > Settings > Account.
 
 ## What's set up

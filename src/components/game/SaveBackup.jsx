@@ -187,6 +187,11 @@ export default function SaveBackup({ state, onExport, onImport }) {
               This code holds an empire with {money(pending.summary.career)} career earnings, {count(pending.summary.investors)} investors
               {pending.summary.forks ? `, ${pending.summary.forks} timeline fork${pending.summary.forks === 1 ? "" : "s"}` : ""} and {pending.summary.eras} era{pending.summary.eras === 1 ? "" : "s"}, saved {savedLabel(pending.summary.savedAt)}.
             </p>
+            {pending.summary.newerVersion ? (
+              <p data-save-newer className="font-term text-lg leading-6 text-[var(--game-accent)]">
+                This code was made by a newer version of the game. It loads, and keeps the extra data this version doesn't use, so a later update still finds it.
+              </p>
+            ) : null}
             <p className="font-term text-lg leading-6 text-[var(--game-danger)]">
               Restoring replaces your current empire ({money(state.careerEarnings || 0)} career earnings). This can't be undone, so export your current save first if you want to keep it.
             </p>

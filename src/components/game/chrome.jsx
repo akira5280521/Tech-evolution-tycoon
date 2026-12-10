@@ -9,7 +9,8 @@ import { inGameMonth } from "@/lib/research";
 import { monthName } from "@/lib/releaseMonths";
 import { PREFS_EVENT } from "@/lib/gamePrefs";
 import { HUB_LABEL, HUB_ROUTE } from "@/lib/hub";
-import { backTarget, parseDest } from "@/lib/hqNav";
+import { backTarget, floorForPath, floorLinks, parseDest } from "@/lib/hqNav";
+import { HQ_EXPANSIONS, expansionStatus } from "@/lib/hqFloors";
 import { barWidth, progressLabel } from "@/lib/progress";
 import BottomTabs from "./BottomTabs";
 import { ItemHelp, TipCard } from "./HintSheet";
@@ -162,21 +163,55 @@ export function Embedded({ children }) {
   return <EmbedCtx.Provider value={true}>{children}</EmbedCtx.Provider>;
 }
 
-// Where you are, from HQ (T3 item 32): "HQ > PC BUILD BENCH". HQ is a link
-// back to the hub from any menu.
-function Breadcrumb({ title, via }) {
+// Where you are, from HQ (T3 item 32; floor bar Dec 9, 2026): one tap to any
+// HQ floor, HQ first and then 5F down to B2, with this screen's floor lit and
+// a floor that isn't built yet (3F before Home Computers) dimmed. Every
+// button is at least 48 x 48; on a narrow phone or with large text the row
+// wraps onto a second line, so no floor is ever off screen.
+function Breadcrumb({ title }) {
+  const { state } = useGameState();
+  const location = useLocation();
+  const here = floorForPath(location.pathname);
   const name = String(title || "").replace(/\s+/g, " ").trim();
+  const benchBuilt = expansionStatus(state, HQ_EXPANSIONS[0]) === "built";
   return (
-    <nav data-breadcrumb aria-label="Where you are" className="mb-1 flex min-w-0 flex-wrap items-center gap-1 font-pixel text-[0.5rem] leading-5 text-[var(--game-muted)]">
-      <Link to={HUB_ROUTE} data-back-hq className="hit48 relative inline-block underline decoration-dotted hover:text-[var(--game-accent)]">{HUB_LABEL}</Link>
-      {via && <><span aria-hidden="true">&gt;</span><span>{via}</span></>}
-      <span aria-hidden="true">&gt;</span>
-      <span className="min-w-0 break-words text-[var(--game-fg)]">{name}</span>
+    <nav data-breadcrumb data-floor-bar aria-label={`HQ floors. You are in ${name}`} className="mb-1 flex flex-wrap gap-1">
+      {floorLinks().map((f) => {
+        const current = f.id === here;
+        const locked = f.id === "bench" && !benchBuilt;
+        const base = "inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center border-2 px-1 font-pixel text-[0.55rem]";
+        if (locked) {
+          return (
+            <span key={f.id} data-floor-link={f.id} data-floor-locked="" aria-disabled="true" title={`${f.label} ${f.title}: not built yet`} className={`${base} border-[var(--game-border)] text-[var(--game-dim)] opacity-50`}>
+              {f.label}
+            </span>
+          );
+        }
+        const look = current
+          ? "border-[var(--game-accent)] bg-[var(--game-accent)] text-black"
+          : f.id === "hq"
+            ? "border-[var(--game-border-strong)] bg-[var(--game-panel)] text-[var(--game-accent)] underline decoration-dotted"
+            : "border-[var(--game-border-strong)] bg-[var(--game-panel)] text-[var(--game-fg)]";
+        return (
+          <Link
+            key={f.id}
+            to={f.to}
+            data-floor-link={f.id}
+            data-back-hq={f.id === "hq" ? "" : undefined}
+            data-floor-current={current ? "" : undefined}
+            aria-current={current ? "page" : undefined}
+            aria-label={f.title ? `${f.label} ${f.title}` : f.label}
+            className={`${base} ${look}`}
+          >
+            {f.label}
+          </Link>
+        );
+      })}
     </nav>
   );
 }
 
-export default function ScreenShell({ title, subtitle, children, backTo, titleIcon, crumbVia, floor } = {}) {
+export default function ScreenShell({ title, subtitle, children, backTo, titleIcon, floor } = {}) {
   const embedded = useContext(EmbedCtx);
   const { state } = useGameState();
   const location = useLocation();
@@ -190,7 +225,7 @@ export default function ScreenShell({ title, subtitle, children, backTo, titleIc
       {/* The page title scrolls away; only money and the ticker stay. */}
       <header className="safe-x border-b-2 border-[var(--game-border)] bg-[var(--game-bg)] px-3 pb-3 pt-2">
         <div className="mx-auto max-w-4xl">
-          {title !== HUB_LABEL && <Breadcrumb title={title} via={crumbVia} />}
+          {title !== HUB_LABEL && <Breadcrumb title={title} />}
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-center gap-2.5">
               {titleIcon && (

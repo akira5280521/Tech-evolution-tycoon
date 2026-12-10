@@ -1137,3 +1137,37 @@ in 0.0.18, or that is merged for 0.0.19, is not repeated here.
   id, so new rows can go anywhere. Re-run the pacing sim after, and
   re-check investor milestones and first-prestige timing, so live saves
   aren't re-paced after launch.
+
+## Backlog details (Dec 9, 2026; queued, not started)
+
+More detail for four queued items already named above. None of them is in
+the game yet; each needs the owner's design call (and a pacing check where it
+touches income) before work starts. Play Store and Play Games items are in
+their own parked section.
+
+- **Era market and supply waves** (with item 2, history events). A wave is
+  a short, announced swing in one material's price or supply, tied to a real
+  event of that era: the 1973 and 1979 oil shocks (plastics and power), the
+  1988 DRAM shortage, the 2011 Thai floods (hard drives), the 2017-2018 and
+  2021 graphics-card squeezes, the 2021 chip shortage. One wave at a time,
+  a ticker headline when it starts and ends, the effect and its length shown
+  up front, and nothing a player can lose permanently. It builds on the
+  existing shortages (`nextShortageAt`), not a second system.
+- **"Which Came First?" history checkpoints** (with item 2). Now and then a
+  card asks which of two real events or machines came first (the Orchard II
+  or the Paddle Arts 2600; the first transistor or ENIAC), drawn only from
+  history cards the player has already found, so it never spoils an era. A
+  right answer pays a small token bonus; a wrong one shows the dates and
+  costs nothing. Questions are written from `history.js` and the Museum's
+  launch days, with their dates checked.
+- **Screen theme palettes** (item 3). Unlockable colour themes from the
+  displays of each era: green and amber phosphor, the 4-colour CGA palette,
+  16-colour EGA, a VGA grey desktop, and a modern dark theme. Each keeps the
+  colorblind-safe pairs (`docs/game-rules.md`) and the same contrast for
+  text, and changes colours only (no layout).
+- **Build-bench compatibility and bottleneck hints** (phase 3). The bench
+  already names the bottleneck. The next step is a short reason under a part
+  that won't fit (the wrong socket, slot, memory type or power plug, with the
+  part it needs), and a "what would help most" line that points at the one
+  upgrade that lifts the bench score the most. Reads the catalog's real
+  compatibility; changes no part data or prices.

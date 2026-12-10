@@ -530,10 +530,6 @@ function fabsToday(state, now) {
 }
 
 // TECH research speed from the clean room (1 when it isn't running).
-export function cleanRoomSpeed(state, now = Date.now()) {
-  return now > 0 && now < (state?.lab?.cleanUntil || 0) ? LAB_CLEAN.speed : 1;
-}
-
 function patentsToday(state, now) {
   const lab = state.lab || blankLab();
   return lab.patentDay === dayHelpers(now).localDayKey ? lab.patents || 0 : 0;
@@ -979,10 +975,6 @@ export function isMastered(state, index) {
 
 export function masteredCount(state) {
   return BUSINESSES.reduce((n, _, i) => n + (isMastered(state, i) ? 1 : 0), 0);
-}
-
-export function establishedCount(state) {
-  return (state.biz || []).reduce((n, st) => n + (st && st.owned > 0 ? 1 : 0), 0);
 }
 
 // Eras no longer make R&D points (0.0.29): research machines in HQ > RESEARCH SERVERS
@@ -1434,9 +1426,30 @@ export function buyUpgrade(state, index, kind, now = Date.now()) {
   return true;
 }
 
+// The lab's overclock, cool-down and clean-room timers never run longer than
+// one real timer, even when the clock moves back while the game is open
+// (cleanLab does the same on load). A no-op while the clock runs forward.
+export function settleLabClock(state, now) {
+  const lab = state?.lab;
+  if (!lab || !Number.isFinite(now)) return;
+  if (lab.overclockUntil > now + LAB_OVERCLOCK.ms) lab.overclockUntil = now + LAB_OVERCLOCK.ms;
+  if (lab.coolUntil > now + LAB_OVERCLOCK.ms + LAB_OVERCLOCK.coolMs) lab.coolUntil = now + LAB_OVERCLOCK.ms + LAB_OVERCLOCK.coolMs;
+  if (lab.cleanUntil > now + LAB_CLEAN.ms) lab.cleanUntil = now + LAB_CLEAN.ms;
+}
+
+// The clock moved back by `ms` (the tick saw an earlier time than before, or
+// a save is opened on a phone set behind it). Timed boosts stack, so there is
+// no fixed longest length to clamp to: their end moves back by the same
+// amount, which keeps exactly the time that was left.
+export function rewindBoostClock(state, ms) {
+  if (!state || !(ms > 0)) return;
+  if (state.boostUntil > 0) state.boostUntil = Math.max(0, state.boostUntil - ms);
+}
+
 export function finishTimedWork(state, now) {
   const notes = [];
   if (!Number.isFinite(now) || now < 1e11) return notes;
+  settleLabClock(state, now);
   // Servers coming online, rooms being built, the bench PC being set up.
   notes.push(...settleStages(state, now));
   // Mid-game ladder rungs (T5 item 43).
@@ -2194,6 +2207,24 @@ export const HEADLINES = [
   { era: "vr", text: "VISOR Q2 SHIPS WITHOUT A CABLE" },
   { era: "chatbots", text: "PARLANCE HITS A MILLION SIGN-UPS IN FIVE DAYS" },
   { era: "supercluster", text: "SUPERCLUSTER BOOKS THE WHOLE POWER STATION" },
+  // Dec 9, 2026: era-tagged lines with the approved parody makers only
+  // (Abacus, Artix, Alder, Raster, Blare, Rayon, Lazer, Logiclick, WiseMouse,
+  // Zaffre, Vendetta, Chipwright, Coresail, Seabird, Sequel); real dates.
+  { era: "cpu", text: "CHIPWRIGHT 4004 SHIPS IN A SIXTEEN-PIN PACKAGE" },
+  { era: "homepc", text: "SEABIRD PUTS FIVE MEGABYTES IN A FLOPPY-SIZED BAY" },
+  { era: "workstations", text: "SEQUEL CUBE ARRIVES IN A ONE-FOOT MAGNESIUM BOX" },
+  { era: "multimedia", text: "BLARE 16 BRINGS CD-QUALITY SOUND TO THE DESK" },
+  { era: "accel3d", text: "WISEMOUSE ADDS A WHEEL BETWEEN THE BUTTONS" },
+  { era: "gpu", text: "RASTER CALLS ITS NEW CHIP A GRAPHICS PROCESSING UNIT" },
+  { era: "gpu", text: "ALDER CROSSES ONE GIGAHERTZ FIRST" },
+  { era: "gpu", text: "ARTIX RAYON ARRIVES WITH 32 MB OF DDR" },
+  { era: "gpu", text: "LAZER MOUSE BUILT FOR THE LAN PARTY CROWD" },
+  { era: "rgb", text: "CORESAIL KEYBOARD LIGHTS EVERY KEY" },
+  { era: "rgb", text: "VENDETTA KITS GO LOW-PROFILE FOR BIG COOLERS" },
+  { era: "rgb", text: "ZAFFRE CARD SHIPS WITH THREE FANS AND A BACKPLATE" },
+  { era: "ai", text: "RASTER CARDS SOLD TO THE TRAINING LABS BY THE RACK" },
+  { era: "vr", text: "LOGICLICK MOUSE SLIMS DOWN TO SIXTY-THREE GRAMS" },
+  { era: "vr", text: "ABACUS BOARD WALKS OUT WITH A CHIPSET FAN" },
   { era: "prestige", text: "INVESTORS ASK IF THE TIMELINE CAN BE FORKED" },
 ];
 

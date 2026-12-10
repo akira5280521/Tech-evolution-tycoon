@@ -1,0 +1,746 @@
+# Real-world counterparts for every catalog item, read by scripts/catalog/build-catalog.mjs.
+# id<TAB>counterpart<TAB>source. Real names live only in docs; the game keeps parody names.
+# Sources: grok-catalog-1208 = Grok's catalog at main 2733eea (Dec 8, 2026);
+# grok-ram-chipset-1208 = Grok's RAM & chipset final list (Dec 8, 2026);
+# claude-1210 = added Dec 10, 2026 for the chipset batch parts neither list covered.
+# The 26 rows in real-counterparts-2026-12-09.md override this file.
+id	counterpart	source
+a-apoc3d	VideoLogic Apocalypse 3D	grok-catalog-1208
+a-apocalypse	VideoLogic Apocalypse 3Dx	grok-catalog-1208
+a-blaster2	Creative 3D Blaster V2	grok-catalog-1208
+a-h100	Corsair H100	grok-catalog-1208
+a-h150	Corsair H150i Pro	grok-catalog-1208
+a-h50	Corsair H50	grok-catalog-1208
+a-lf3	Arctic Liquid Freezer III 360	grok-catalog-1208
+a-lf420	Arctic Liquid Freezer II 420	grok-catalog-1208
+a-m3d	Matrox m3D	grok-catalog-1208
+a-monster	Diamond Multimedia Monster 3D	grok-catalog-1208
+a-obsidian	Quantum3D 3D Obsidian2 X-24	grok-catalog-1208
+a-righteous	Orchid Righteous 3D	grok-catalog-1208
+a-voodoo2	Diamond Multimedia Monster 3D II	grok-catalog-1208
+a-x61	NZXT Kraken X61	grok-catalog-1208
+a-x73	NZXT Kraken X73	grok-catalog-1208
+alpha8400	DEC AlphaServer 8400	grok-catalog-1208
+altra	Ampere Altra 1U	grok-catalog-1208
+as400	IBM AS/400	grok-catalog-1208
+asciRed	Intel ASCI Red	grok-catalog-1208
+b-1040st	Atari 1040ST	grok-catalog-1208
+b-420tx	Intel 420TX board	grok-catalog-1208
+b-430fx	Intel 430FX board	grok-catalog-1208
+b-430lx	Intel 430LX board	grok-catalog-1208
+b-430nx	Intel 430NX board	grok-catalog-1208
+b-430tx	Intel 430TX board	grok-catalog-1208
+b-440bx	Intel 440BX board	grok-catalog-1208
+b-440fx	Intel 440FX board	grok-catalog-1208
+b-440lx	Intel 440LX board	grok-catalog-1208
+b-4dx2	Gateway 2000 4DX2-66V board	grok-catalog-1208
+b-5150	IBM PC board	grok-catalog-1208
+b-5160	IBM PC/XT board	grok-catalog-1208
+b-520st	Atari 520ST	grok-catalog-1208
+b-790fx	AMD 790FX board	grok-catalog-1208
+b-800xl	Atari 800XL	grok-catalog-1208
+b-820	Intel 820 board	grok-catalog-1208
+b-845	Intel 845 board	grok-catalog-1208
+b-850	Intel 850 board	grok-catalog-1208
+b-875p	Intel 875P board	grok-catalog-1208
+b-890fx	AMD 890FX board	grok-catalog-1208
+b-8rda	EPoX 8RDA+ board	grok-catalog-1208
+b-915btx	Intel D915GUX board	grok-catalog-1208
+b-945p	Intel 945P board	grok-catalog-1208
+b-990fx	AMD 990FX board	grok-catalog-1208
+b-a1200	Commodore Amiga 1200	grok-catalog-1208
+b-a310	Acorn Archimedes A310	grok-catalog-1208
+b-a320	AMD A320 board	grok-catalog-1208
+b-a500	Commodore Amiga 500	grok-catalog-1208
+b-a620	AMD A620 board	grok-catalog-1208
+b-altair	MITS Altair 8800 board	grok-catalog-1208
+b-altair680	MITS Altair 680 board	grok-catalog-1208
+b-amd750	AMD 750 board	grok-catalog-1208
+b-amiga1000	Commodore Amiga 1000	grok-catalog-1208
+b-at	IBM PC/AT board	grok-catalog-1208
+b-atari800	Atari 800	grok-catalog-1208
+b-b150	Intel B150 board	grok-catalog-1208
+b-b350	AMD B350 board	grok-catalog-1208
+b-b360	Intel B360 board	grok-catalog-1208
+b-b450	AMD B450 board	grok-catalog-1208
+b-b550	AMD B550 board	grok-catalog-1208
+b-b550i	AMD B550-I mini-ITX board	grok-catalog-1208
+b-b650	AMD B650 board	grok-catalog-1208
+b-b660	Intel B660 board	grok-catalog-1208
+b-bbcb	Acorn Broadcast Micro B	grok-catalog-1208
+b-be6	Abit BE6 board	grok-catalog-1208
+b-bp6	Abit BP6 board	grok-catalog-1208
+b-c128	Commodore 128	grok-catalog-1208
+b-c64	Commodore 64	grok-catalog-1208
+b-coco	Tandy/Radio Shack Color Computer	grok-catalog-1208
+b-cpc464	Amstrad CPC 464	grok-catalog-1208
+b-deskpro	Compaq Deskpro 386 board	grok-catalog-1208
+b-deskpro386s	Compaq Deskpro 386s board	grok-catalog-1208
+b-deskpro486	Compaq Deskpro 486/25 board	grok-catalog-1208
+b-deskpro86	Compaq Deskpro board	grok-catalog-1208
+b-h610	Intel H610 board	grok-catalog-1208
+b-h67	Intel H67 board	grok-catalog-1208
+b-h87	Intel H87 board	grok-catalog-1208
+b-ic7	Abit IC7-MAX3 board	grok-catalog-1208
+b-iigs	Apple IIGS	grok-catalog-1208
+b-imac	Apple iMac	grok-catalog-1208
+b-imsai	IMSAI 8080	grok-catalog-1208
+b-k8t800	VIA K8T800 Socket 754 board	grok-catalog-1208
+b-kt266a	VIA KT266A board	grok-catalog-1208
+b-kt7	Abit KT7 board	grok-catalog-1208
+b-lanparty	DFI LanParty nF4 board	grok-catalog-1208
+b-lisa	Apple Lisa	grok-catalog-1208
+b-mac128	Apple Macintosh board	grok-catalog-1208
+b-mac2	Apple Macintosh II	grok-catalog-1208
+b-macplus	Apple Macintosh Plus	grok-catalog-1208
+b-mvp3	VIA MVP3 board	grok-catalog-1208
+b-neat	Chips and Technologies NEAT board	grok-catalog-1208
+b-nf3	NVIDIA nForce3 Ultra board	grok-catalog-1208
+b-nf4	NVIDIA nForce4 board	grok-catalog-1208
+b-nxvl	NexGen NxVL board	grok-catalog-1208
+b-orchard1	Apple I board	grok-catalog-1208
+b-orchard2	Apple II board	grok-catalog-1208
+b-orchard2e	Apple IIe board	grok-catalog-1208
+b-orchard2p	Apple II Plus	grok-catalog-1208
+b-osborne	Osborne 1	grok-catalog-1208
+b-p35	Intel P35 board	grok-catalog-1208
+b-p55	Intel P55 board	grok-catalog-1208
+b-p67	Intel P67 board	grok-catalog-1208
+b-p965	Intel P965 board	grok-catalog-1208
+b-pc1512	Amstrad PC1512	grok-catalog-1208
+b-pc9801	NEC PC-9801	grok-catalog-1208
+b-pcjr	IBM PCjr	grok-catalog-1208
+b-pet	Commodore PET 2001	grok-catalog-1208
+b-pm6100	Apple Power Macintosh 6100	grok-catalog-1208
+b-portable	Compaq Portable	grok-catalog-1208
+b-ps2m30	IBM PS/2 Model 30 board	grok-catalog-1208
+b-ps2m50	IBM PS/2 Model 50	grok-catalog-1208
+b-tandy1000	Tandy/Radio Shack 1000	grok-catalog-1208
+b-ti994	Texas Instruments TI-99/4 board	grok-catalog-1208
+b-ti994a	Texas Instruments TI-99/4A	grok-catalog-1208
+b-trs80	Tandy/Radio Shack Model I board	grok-catalog-1208
+b-trs80m3	Tandy/Radio Shack Model III board	grok-catalog-1208
+b-turbopc	Dell Turbo PC	grok-catalog-1208
+b-vic20	Commodore VIC-20	grok-catalog-1208
+b-vlb	486 VL-Bus board (standard or generic part)	grok-catalog-1208
+b-x370	AMD X370 board	grok-catalog-1208
+b-x399	AMD X399 board	grok-catalog-1208
+b-x470	AMD X470 board	grok-catalog-1208
+b-x48	Intel X48 board	grok-catalog-1208
+b-x570	AMD X570 board	grok-catalog-1208
+b-x58	Intel X58 board	grok-catalog-1208
+b-x58c	EVGA X58 Classified	grok-catalog-1208
+b-x670e	AMD X670E board	grok-catalog-1208
+b-z170	Intel Z170 board	grok-catalog-1208
+b-z170i	ASUS Z170I mini-ITX board	grok-catalog-1208
+b-z270	Intel Z270 board	grok-catalog-1208
+b-z370	Intel Z370 board	grok-catalog-1208
+b-z390	Intel Z390 board	grok-catalog-1208
+b-z68	Intel Z68 board	grok-catalog-1208
+b-z690	Intel Z690 board	grok-catalog-1208
+b-z690d4	Intel Z690 DDR4 board	grok-catalog-1208
+b-z77	Intel Z77 board	grok-catalog-1208
+b-z790	Intel Z790 board	grok-catalog-1208
+b-z790i	ASUS Z790-I mini-ITX board	grok-catalog-1208
+b-z87	Intel Z87 board	grok-catalog-1208
+b-z890	Intel Z890 board	grok-catalog-1208
+b-z97	Intel Z97 board	grok-catalog-1208
+b-zenith	ASUS Zenith Extreme	grok-catalog-1208
+b-zx80	Sinclair ZX80	grok-catalog-1208
+b-zx81	Sinclair ZX81	grok-catalog-1208
+b-zxspectrum	Sinclair ZX Spectrum	grok-catalog-1208
+barracuda2	Seagate Barracuda ST12550N	grok-catalog-1208
+beowulf	Beowulf cluster (standard or generic part)	grok-catalog-1208
+bgl	IBM Blue Gene/L	grok-catalog-1208
+bladeB2	(generic) Blade B2	grok-catalog-1208
+bladecenter	IBM BladeCenter	grok-catalog-1208
+br-cf	ATI CrossFire bridge	grok-catalog-1208
+br-hbsli	NVIDIA SLI HB bridge	grok-catalog-1208
+br-nvlink	NVIDIA NVLink bridge	grok-catalog-1208
+br-sli	NVIDIA SLI bridge	grok-catalog-1208
+c-1100t	AMD X6 1100T	grok-catalog-1208
+c-12900k	Intel i9-12900K	grok-catalog-1208
+c-13900k	Intel i9-13900K	grok-catalog-1208
+c-14900k	Intel i9-14900K	grok-catalog-1208
+c-1800x	AMD 1800X	grok-catalog-1208
+c-1950x	AMD 1950X	grok-catalog-1208
+c-2600k	Intel i7-2600K	grok-catalog-1208
+c-2700x	AMD 2700X	grok-catalog-1208
+c-285k	Intel Ultra 9 285K	grok-catalog-1208
+c-286	Intel 286	grok-catalog-1208
+c-2990wx	AMD 2990WX	grok-catalog-1208
+c-300a	Intel 300A	grok-catalog-1208
+c-3770k	Intel i7-3770K	grok-catalog-1208
+c-386	Intel 386	grok-catalog-1208
+c-386sx	Intel 386SX	grok-catalog-1208
+c-3950x	AMD 3950X	grok-catalog-1208
+c-4770k	Intel i7-4770K	grok-catalog-1208
+c-4790k	Intel i7-4790K	grok-catalog-1208
+c-486	Intel 486	grok-catalog-1208
+c-486dx2	Intel 486DX2-66	grok-catalog-1208
+c-486sx	Intel 486SX	grok-catalog-1208
+c-586	Intel 586	grok-catalog-1208
+c-586mmx	Intel 586 MMX	grok-catalog-1208
+c-586pro	Intel 586 Pro	grok-catalog-1208
+c-5950x	AMD 5950X	grok-catalog-1208
+c-6502	MOS Technology 6502	grok-catalog-1208
+c-6510	MOS Technology 6510	grok-catalog-1208
+c-65c816	WDC 65C816	grok-catalog-1208
+c-6700k	Intel i7-6700K	grok-catalog-1208
+c-6800	Motorola 6800	grok-catalog-1208
+c-68000	Motorola 68000	grok-catalog-1208
+c-68020	Motorola 68020	grok-catalog-1208
+c-68030	Motorola 68030	grok-catalog-1208
+c-68040	Motorola 68040	grok-catalog-1208
+c-6809	Motorola 6809	grok-catalog-1208
+c-6x86	Cyrix 6x86 PR166+	grok-catalog-1208
+c-6x86mx	Cyrix 6x86MX PR233	grok-catalog-1208
+c-7700k	Intel i7-7700K	grok-catalog-1208
+c-7950x	AMD 7950X	grok-catalog-1208
+c-8080	Intel 8080	grok-catalog-1208
+c-8086	Intel 8086	grok-catalog-1208
+c-8088	Intel 8088	grok-catalog-1208
+c-8502	MOS Technology 8502	grok-catalog-1208
+c-8700k	Intel i7-8700K	grok-catalog-1208
+c-9900k	Intel i9-9900K	grok-catalog-1208
+c-9950x	AMD 9950X	grok-catalog-1208
+c-a64	AMD Athlon 64 (Socket 939)	grok-catalog-1208
+c-am386	AMD 386DX-40	grok-catalog-1208
+c-am486	AMD 486DX2-66	grok-catalog-1208
+c-am5x86	AMD 5x86-133	grok-catalog-1208
+c-arm2	Acorn ARM2	grok-catalog-1208
+c-c6	IDT/Centaur C6-200	grok-catalog-1208
+c-cx486dlc	Cyrix 486DLC	grok-catalog-1208
+c-cx5x86	Cyrix 5x86-100	grok-catalog-1208
+c-dual	Intel Pentium D 820	grok-catalog-1208
+c-e6600	Intel E6600	grok-catalog-1208
+c-fx8150	AMD FX-8150	grok-catalog-1208
+c-i7860	Intel i7-860	grok-catalog-1208
+c-i7920	Intel i7-920	grok-catalog-1208
+c-k5	AMD K5 PR100	grok-catalog-1208
+c-k6	AMD K6-200	grok-catalog-1208
+c-k62	AMD K6-2 300	grok-catalog-1208
+c-k7	AMD K7 600	grok-catalog-1208
+c-mii	Cyrix MII-300	grok-catalog-1208
+c-mp6	Rise mP6 266	grok-catalog-1208
+c-nx586	NexGen Nx586	grok-catalog-1208
+c-p2	Intel P-II 300	grok-catalog-1208
+c-p3	Intel P-III 500	grok-catalog-1208
+c-p3-1000	Intel P-III 1000	grok-catalog-1208
+c-p4	Intel P4 3.0C	grok-catalog-1208
+c-p4560	Intel P4 560	grok-catalog-1208
+c-p4a	Intel Pentium 4 2.0 (Willamette Socket 478)	grok-catalog-1208
+c-p54c	Intel 586 100	grok-catalog-1208
+c-ph2	AMD X4 940	grok-catalog-1208
+c-phenom	AMD Phenom X4 9600	grok-catalog-1208
+c-ppc601	Motorola PowerPC 601	grok-catalog-1208
+c-ppc750	Motorola PowerPC 750	grok-catalog-1208
+c-q6600	Intel Q6600	grok-catalog-1208
+c-q9650	Intel Q9650	grok-catalog-1208
+c-tbird	AMD T-1000	grok-catalog-1208
+c-tms9900	Texas Instruments TMS9900	grok-catalog-1208
+c-v20	NEC V20	grok-catalog-1208
+c-x2	AMD X2 4800+	grok-catalog-1208
+c-xp	AMD 1800+	grok-catalog-1208
+c-z80	Zilog Z80	grok-catalog-1208
+c90	Cray C90	grok-catalog-1208
+calx	Calxeda EnergyCore box	grok-catalog-1208
+cdc6600	Control Data 6600	grok-catalog-1208
+cdc7600	Control Data 7600	grok-catalog-1208
+cdu	CoolIT Rack DCLC CHx650 coolant unit (docs/hardware/icons-gd51-2026-12-04.md)	grok-catalog-1208
+cheetah15	Seagate Cheetah X15	grok-catalog-1208
+chiller	Chilled-water loop (standard or generic part)	grok-catalog-1208
+cm2	Thinking Machines CM-2	grok-catalog-1208
+cm5	Thinking Machines CM-5	grok-catalog-1208
+corkboard	Google corkboard tray	grok-catalog-1208
+crac	Computer-room air unit (standard or generic part)	grok-catalog-1208
+cray1	Cray 1	grok-catalog-1208
+cray2	Cray 2	grok-catalog-1208
+crayex	Cray EX	grok-catalog-1208
+d-10tb	Seagate 10TB	grok-catalog-1208
+d-16gp	IBM Deskstar 16GP	grok-catalog-1208
+d-18tb	Seagate Exos 18TB	grok-catalog-1208
+d-24tb	Seagate 24TB	grok-catalog-1208
+d-3tb	Seagate Barracuda XT 3TB	grok-catalog-1208
+d-7200-10	Seagate Barracuda 7200.10	grok-catalog-1208
+d-75gxp	IBM Deskstar 75GXP	grok-catalog-1208
+d-7k1000	Hitachi Deskstar 7K1000	grok-catalog-1208
+d-840pro	Samsung 840 Pro	grok-catalog-1208
+d-850evo	Samsung 850 Evo	grok-catalog-1208
+d-900p	Intel Optane 900P	grok-catalog-1208
+d-950pro	Samsung 950 Pro	grok-catalog-1208
+d-970evo	Samsung 970 Evo Plus	grok-catalog-1208
+d-980pro	Samsung 980 Pro	grok-catalog-1208
+d-990pro	Samsung 990 Pro	grok-catalog-1208
+d-caviar	Western Digital Caviar 21600	grok-catalog-1208
+d-cp3044	Conner CP-3044	grok-catalog-1208
+d-dm9	Maxtor DiamondMax Plus 9	grok-catalog-1208
+d-fireball	Quantum Fireball Plus KA	grok-catalog-1208
+d-hardcard	Plus Development Hardcard	grok-catalog-1208
+d-lps540	Quantum ProDrive LPS 540	grok-catalog-1208
+d-mp600	Corsair MP600	grok-catalog-1208
+d-mpg	Fujitsu MPG3409AT	grok-catalog-1208
+d-mx500	Crucial MX500	grok-catalog-1208
+d-raptor	Western Digital Raptor	grok-catalog-1208
+d-ro352	Rodime RO352	grok-catalog-1208
+d-sn850	Western Digital Black SN850	grok-catalog-1208
+d-spinpoint	Samsung SpinPoint F1	grok-catalog-1208
+d-st225	Seagate ST-225	grok-catalog-1208
+d-st412	Seagate ST-412	grok-catalog-1208
+d-st506	Seagate ST-506	grok-catalog-1208
+d-t700	Crucial T700	grok-catalog-1208
+d-vertex	OCZ Vertex	grok-catalog-1208
+d-vraptor	Western Digital VelociRaptor	grok-catalog-1208
+d-x25m	Intel X25-M	grok-catalog-1208
+ddr4_16	16 GB DDR4-2400 (standard or generic part)	grok-catalog-1208
+ddr4_32	32 GB DDR4-2400 (standard or generic part)	grok-catalog-1208
+ddr5_128	128 GB DDR5-6400 (standard or generic part)	grok-catalog-1208
+ddr5_64	64 GB DDR5-4800 (standard or generic part)	grok-catalog-1208
+deepblue	IBM Deep Blue	grok-catalog-1208
+disk10k	9 GB SCSI disk (standard or generic part)	grok-catalog-1208
+disk3380	IBM 3380 disk	grok-catalog-1208
+disk3390	IBM 3390 disk	grok-catalog-1208
+dl380	Compaq ProLiant DL380	grok-catalog-1208
+dlc	Direct liquid cooling (standard or generic part)	grok-catalog-1208
+e10k	Sun Enterprise 10000	grok-catalog-1208
+earthsim	NEC Earth Simulator	grok-catalog-1208
+f-287	Intel 287	grok-catalog-1208
+f-387	Intel 387	grok-catalog-1208
+f-8087	Intel 8087	grok-catalog-1208
+f-fasmath	Cyrix FasMath 83D87	grok-catalog-1208
+fans	Case fans (standard or generic part)	grok-catalog-1208
+faserver	NetApp FAServer	grok-catalog-1208
+flasharray	Pure Storage FlashArray//m	grok-catalog-1208
+fluorinert	Fluorinert exchanger (standard or generic part)	grok-catalog-1208
+freeair	Free-air evaporative cooling (standard or generic part)	grok-catalog-1208
+freon	Freon cooling unit (standard or generic part)	grok-catalog-1208
+fugaku	Fujitsu Fugaku	grok-catalog-1208
+generator	Caterpillar standby generator	grok-catalog-1208
+h-212	Cooler Master Hyper 212	grok-catalog-1208
+h-586fan	586 heatsink and fan (standard or generic part)	grok-catalog-1208
+h-clip	Clip-on heatsink (standard or generic part)	grok-catalog-1208
+h-cnps7000	Zalman CNPS7000	grok-catalog-1208
+h-d14	Noctua NH-D14	grok-catalog-1208
+h-d15	Noctua NH-D15	grok-catalog-1208
+h-d15g2	Noctua NH-D15 G2	grok-catalog-1208
+h-drp4	be quiet! Dark Rock Pro 4	grok-catalog-1208
+h-ninja	Scythe Ninja	grok-catalog-1208
+h-orb	Thermaltake Golden Orb	grok-catalog-1208
+h-pa120	Thermalright Peerless Assassin 120	grok-catalog-1208
+h-pal8045	Alpha Novatech PAL8045	grok-catalog-1208
+h-slot	Slot cartridge cooler (standard or generic part)	grok-catalog-1208
+h-systemsaver	Kensington System Saver	grok-catalog-1208
+h-tr4	Noctua NH-U14S TR4-SP3	grok-catalog-1208
+h-vapochill	Asetek VapoChill	grok-catalog-1208
+h-wraith	AMD Wraith Prism	grok-catalog-1208
+hdd1t	1 TB disk (standard or generic part)	grok-catalog-1208
+he6	Hitachi Ultrastar He6	grok-catalog-1208
+hotaisle	Hot-aisle containment (standard or generic part)	grok-catalog-1208
+ibm1401	IBM 1401	grok-catalog-1208
+ibm3081	IBM 3081	grok-catalog-1208
+ibm3090	IBM 3090	grok-catalog-1208
+ibm650	IBM 650	grok-catalog-1208
+ibm701	IBM 701	grok-catalog-1208
+ibm704	IBM 704	grok-catalog-1208
+ibm7090	IBM 7090	grok-catalog-1208
+immersion	Immersion tank (standard or generic part)	grok-catalog-1208
+iodrive	Fusion-io ioDrive	grok-catalog-1208
+k-570x	Corsair Crystal 570X	grok-catalog-1208
+k-800d	Corsair Obsidian 800D	grok-catalog-1208
+k-900d	Corsair 900D	grok-catalog-1208
+k-airflow	Airflow mid-tower (standard or generic part)	grok-catalog-1208
+k-atdesk	AT desktop case (standard or generic part)	grok-catalog-1208
+k-attower	AT tower case (standard or generic part)	grok-catalog-1208
+k-atxfull	ATX full tower (standard or generic part)	grok-catalog-1208
+k-atxmid	ATX mid-tower (standard or generic part)	grok-catalog-1208
+k-babyat	Baby AT mini-tower (standard or generic part)	grok-catalog-1208
+k-btx	Intel BTX tower	grok-catalog-1208
+k-cosmos	Cooler Master Cosmos 1000	grok-catalog-1208
+k-defines	Fractal Design Define S	grok-catalog-1208
+k-h440	NZXT H440	grok-catalog-1208
+k-haf932	Cooler Master HAF 932	grok-catalog-1208
+k-itx	Mini-ITX case (standard or generic part)	grok-catalog-1208
+k-lancool	Lian Li Lancool II Mesh	grok-catalog-1208
+k-m1	NCASE M1	grok-catalog-1208
+k-matx	Micro-ATX case (standard or generic part)	grok-catalog-1208
+k-mesh	Mesh full tower (standard or generic part)	grok-catalog-1208
+k-meshifyc	Fractal Design Meshify C	grok-catalog-1208
+k-north	Fractal Design North	grok-catalog-1208
+k-northxl	Fractal Design North XL	grok-catalog-1208
+k-nr200	Cooler Master NR200	grok-catalog-1208
+k-o11	Lian Li O11 Dynamic	grok-catalog-1208
+k-o11v	Lian Li O11 Vision	grok-catalog-1208
+k-o11xl	Lian Li O11 Dynamic XL	grok-catalog-1208
+k-p180	Antec P180	grok-catalog-1208
+k-pc60	Lian Li PC-60	grok-catalog-1208
+k-phantom	NZXT Phantom	grok-catalog-1208
+k-r4	Fractal Design Define R4	grok-catalog-1208
+k-sonata	Antec Sonata	grok-catalog-1208
+k-stacker	Cooler Master Stacker	grok-catalog-1208
+k-torture	Danger Den Torture Rack	grok-catalog-1208
+k-xaser	Thermaltake Xaser III	grok-catalog-1208
+k-xt	IBM XT case	grok-catalog-1208
+k-y60	HYTE Y60	grok-catalog-1208
+kcomputer	Fujitsu K	grok-catalog-1208
+l-3705	IBM 3705	grok-catalog-1208
+l-ags	Cisco AGS router	grok-catalog-1208
+l-cat5000	Cisco Catalyst 5000	grok-catalog-1208
+l-cat6500	Cisco Catalyst 6500	grok-catalog-1208
+l-edr	Mellanox Switch-IB	grok-catalog-1208
+l-etherswitch	Kalpana EtherSwitch	grok-catalog-1208
+l-is4	Mellanox InfiniScale IV	grok-catalog-1208
+l-nexus5000	Cisco Nexus 5000	grok-catalog-1208
+l-nvlink	NVIDIA NVLink bridge	grok-catalog-1208
+l-nvswitch	NVIDIA NVSwitch	grok-catalog-1208
+l-quantum	Mellanox Quantum	grok-catalog-1208
+l-synoptix	SynOptics 10BASE-T hub	grok-catalog-1208
+l-thicknet	Thicknet transceiver (standard or generic part)	grok-catalog-1208
+l-tokenring	IBM Token Ring MAU	grok-catalog-1208
+labfan	Rack fan (standard or generic part)	grok-catalog-1208
+liquid	360 mm liquid (standard or generic part)	grok-catalog-1208
+lto1	LTO Consortium LTO-1	grok-catalog-1208
+m-16mcs	MITS 88-16MCS 16K board	grok-catalog-1208
+m-2102	1 KB of 2102 chips (standard or generic part)	grok-catalog-1208
+m-2107	4 KB of 2107 chips (standard or generic part)	grok-catalog-1208
+m-4027	4 KB of 4027 chips (standard or generic part)	grok-catalog-1208
+m-4096	4 KB of 4096 chips (standard or generic part)	grok-catalog-1208
+m-4116	16 KB of 4116 chips (standard or generic part)	grok-catalog-1208
+m-41256	256 KB of 41256 chips (standard or generic part)	grok-catalog-1208
+m-4164	64 KB of 4164 chips (standard or generic part)	grok-catalog-1208
+m-4mcd	MITS 88-4MCD 4K board	grok-catalog-1208
+m-a1200-chip	Commodore Amiga 1200 2 MB Chip RAM (docs/hardware/board-memory-2026-12-03.md)	grok-catalog-1208
+m-a1200-fast4	Amiga 1200 trapdoor Fast RAM card, 4 MB (docs/hardware/board-memory-2026-12-03.md)	grok-catalog-1208
+m-a1200-fast8	Amiga 1200 trapdoor Fast RAM card, 8 MB (docs/hardware/board-memory-2026-12-03.md)	grok-catalog-1208
+m-a310-1	Acorn Archimedes A310 stock 1 MB (docs/hardware/board-memory-2026-12-03.md)	grok-catalog-1208
+m-a310-4	Acorn Archimedes A310 4 MB third-party upgrade (docs/hardware/board-memory-2026-12-03.md)	grok-catalog-1208
+m-cpq1	Compaq Deskpro 386 32-bit system memory board (docs/hardware/board-memory-2026-12-03.md)	grok-catalog-1208
+m-cpq2	Compaq Deskpro 386 32-bit system memory board (docs/hardware/board-memory-2026-12-03.md)	grok-catalog-1208
+m-cpq4	Compaq Deskpro 386 4-8 MB piggyback memory board (docs/hardware/board-memory-2026-12-03.md)	grok-catalog-1208
+m-cpq8	Compaq Deskpro 386 4-8 MB piggyback memory board (docs/hardware/board-memory-2026-12-03.md)	grok-catalog-1208
+m-ddr2	1 GB DDR2-800 (standard or generic part)	grok-catalog-1208
+m-ddr2-1066	2 GB DDR2-1066 (standard or generic part)	grok-catalog-1208
+m-ddr2-667	512 MB DDR2-667 (standard or generic part)	grok-catalog-1208
+m-ddr266	256 MB DDR-266 (standard or generic part)	grok-catalog-1208
+m-ddr3a	2 GB DDR3-1333 (standard or generic part)	grok-catalog-1208
+m-ddr3b	8 GB DDR3-1600 (standard or generic part)	grok-catalog-1208
+m-ddr3c	8 GB DDR3-2133 (standard or generic part)	grok-catalog-1208
+m-ddr4-2666	8 GB DDR4-2666 (standard or generic part)	grok-catalog-1208
+m-ddr400	512 MB DDR-400 (standard or generic part)	grok-catalog-1208
+m-ddr4a	8 GB DDR4-2133 (standard or generic part)	grok-catalog-1208
+m-ddr4b	16 GB DDR4-3200 (standard or generic part)	grok-catalog-1208
+m-ddr4c	16 GB DDR4-3600 (standard or generic part)	grok-catalog-1208
+m-ddr5a	16 GB DDR5-4800 (standard or generic part)	grok-catalog-1208
+m-ddr5b	32 GB DDR5-6000 (standard or generic part)	grok-catalog-1208
+m-ddr5c	32 GB DDR5-7200 (standard or generic part)	grok-catalog-1208
+m-edo	16 MB EDO SIMM (standard or generic part)	grok-catalog-1208
+m-pc100	64 MB PC100 DIMM (standard or generic part)	grok-catalog-1208
+m-pc133	128 MB PC133 DIMM (standard or generic part)	grok-catalog-1208
+m-pc66	32 MB PC66 DIMM (standard or generic part)	grok-catalog-1208
+m-rimm800	128 MB PC800 RIMM (standard or generic part)	grok-catalog-1208
+m-simm1	1 MB 30-pin SIMM (standard or generic part)	grok-catalog-1208
+m-simm256	256 KB 30-pin SIMM (standard or generic part)	grok-catalog-1208
+m-simm4	4 MB 30-pin SIMM (standard or generic part)	grok-catalog-1208
+m-simm72	8 MB 72-pin SIMM (standard or generic part)	grok-catalog-1208
+m-tms4030	4 KB of TMS4030 chips (standard or generic part)	grok-catalog-1208
+mark1	Ferranti Mark 1	grok-catalog-1208
+mgset	Motor-generator set (standard or generic part)	grok-catalog-1208
+microvax	DEC MicroVAX II	grok-catalog-1208
+n-3c501	3Com EtherLink	grok-catalog-1208
+n-3c509	3Com EtherLink III	grok-catalog-1208
+n-3c595	3Com Fast EtherLink	grok-catalog-1208
+n-7260	Intel 7260 Wi-Fi	grok-catalog-1208
+n-80103a	Hayes 80-103A	grok-catalog-1208
+n-aqc107	Aquantia AQC107	grok-catalog-1208
+n-ax200	Intel AX200	grok-catalog-1208
+n-be200	Intel BE200	grok-catalog-1208
+n-killer	Bigfoot Networks Killer NIC	grok-catalog-1208
+n-localtalk	Apple LocalTalk	grok-catalog-1208
+n-micromodem	Hayes Micromodem II	grok-catalog-1208
+n-ne2000	Novell NE2000	grok-catalog-1208
+n-orinoco	Lucent Orinoco	grok-catalog-1208
+n-pro1000	Intel PRO/1000	grok-catalog-1208
+n-tokenring	IBM Token Ring card	grok-catalog-1208
+n-wmp54g	Linksys WMP54G	grok-catalog-1208
+nearline	StorageTek Nearline silo	grok-catalog-1208
+o-1200	Hayes Smartmodem 1200	grok-catalog-1208
+o-14k	U.S. Robotics Sportster 14,400	grok-catalog-1208
+o-2400	Hayes Smartmodem 2400	grok-catalog-1208
+o-28k	U.S. Robotics Sportster 28,800	grok-catalog-1208
+o-300	Hayes Smartmodem 300	grok-catalog-1208
+o-56k	U.S. Robotics 56K	grok-catalog-1208
+o-cat	Novation CAT	grok-catalog-1208
+o-hst	U.S. Robotics Courier HST	grok-catalog-1208
+o-vicmodem	Commodore VICModem	grok-catalog-1208
+ocp1	Open Compute Project 1.0 server	grok-catalog-1208
+origin2000	SGI Origin 2000	grok-catalog-1208
+p-1000	1000 W 80 Plus Platinum (standard or generic part)	grok-catalog-1208
+p-1200	1200 W 80 Plus Titanium (standard or generic part)	grok-catalog-1208
+p-1600	1600 W ATX 3.1 supply (standard or generic part)	grok-catalog-1208
+p-500	500 W 80 Plus supply (standard or generic part)	grok-catalog-1208
+p-750	750 W 80 Plus Gold (standard or generic part)	grok-catalog-1208
+p-at150	192 W AT supply (standard or generic part)	grok-catalog-1208
+p-at230	230 W AT supply (standard or generic part)	grok-catalog-1208
+p-atx12v	300 W ATX12V supply (standard or generic part)	grok-catalog-1208
+p-atx250	250 W ATX supply (standard or generic part)	grok-catalog-1208
+p-atx3	1000 W ATX 3.0 supply (standard or generic part)	grok-catalog-1208
+p-atx400	400 W ATX supply (standard or generic part)	grok-catalog-1208
+p-sf1000	Corsair SF1000	grok-catalog-1208
+p-sf750	Corsair SF750	grok-catalog-1208
+p-sfx450	SilverStone 450 W SFX supply	grok-catalog-1208
+p-xt130	130 W XT supply (standard or generic part)	grok-catalog-1208
+pack2311	IBM 2311 pack	grok-catalog-1208
+pack3330	IBM 3330 pack	grok-catalog-1208
+pdp1	DEC PDP-1	grok-catalog-1208
+pdp10	DEC PDP-10	grok-catalog-1208
+pdp1120	DEC 11/20	grok-catalog-1208
+pdp8	DEC PDP-8	grok-catalog-1208
+pe2950	Dell PowerEdge 2950	grok-catalog-1208
+pod	Backblaze Storage Pod	grok-catalog-1208
+psu1200	1200 W supply (standard or generic part)	grok-catalog-1208
+psu1600	1600 W supply (standard or generic part)	grok-catalog-1208
+psu400	400 W supply (standard or generic part)	grok-catalog-1208
+psu750	750 W supply (standard or generic part)	grok-catalog-1208
+psuAT	192 W AT supply (standard or generic part)	grok-catalog-1208
+q-coast256	256 KB COAST module (standard or generic part)	grok-catalog-1208
+q-coast512	512 KB COAST module (standard or generic part)	grok-catalog-1208
+q-ext80	Apple Extended 80-Column Card	grok-catalog-1208
+r-12mb	IBM 1.2 MB drive	grok-catalog-1208
+r-144	3.5-inch 1.44 MB drive (standard or generic part)	grok-catalog-1208
+r-1541	Commodore 1541	grok-catalog-1208
+r-360k	5.25-inch 360 KB drive (standard or generic part)	grok-catalog-1208
+r-810	Atari 810	grok-catalog-1208
+r-8inch	IBM 8-inch floppy drive	grok-catalog-1208
+r-atari410	Atari 410 Program Recorder	grok-catalog-1208
+r-bd	Blu-ray drive (standard or generic part)	grok-catalog-1208
+r-cd2x	Creative CD-ROM 2x	grok-catalog-1208
+r-cd52	52x CD-ROM drive (standard or generic part)	grok-catalog-1208
+r-cdrw	CD-RW drive (standard or generic part)	grok-catalog-1208
+r-ctr41	Tandy/Radio Shack CTR-41	grok-catalog-1208
+r-datasette	Commodore Datasette	grok-catalog-1208
+r-disk2	Apple Disk II	grok-catalog-1208
+r-dvd	DVD-ROM drive (standard or generic part)	grok-catalog-1208
+r-dvdrw	DVD-RW drive (standard or generic part)	grok-catalog-1208
+r-ez135	SyQuest EZ135	grok-catalog-1208
+r-hddvd	HD DVD drive (standard or generic part)	grok-catalog-1208
+r-jaz	Iomega Jaz	grok-catalog-1208
+r-ls120	Imation LS-120	grok-catalog-1208
+r-sa400	Shugart SA-400	grok-catalog-1208
+r-usbkey	IBM 8 MB USB key	grok-catalog-1208
+r-zip	Iomega Zip 100	grok-catalog-1208
+r710	Dell PowerEdge R710	grok-catalog-1208
+rack-4u8	Super Micro SYS-4027GR-TR 4U 8-GPU server (/workspace/audits/mine-rig-room-plan-2026-12-03.md)	grok-catalog-1208
+rack-t12	Alphacool Mining Rig 12 (/workspace/audits/mine-rig-room-plan-2026-12-03.md)	grok-catalog-1208
+rack-t8	Rosewill R2030002-0118 8-GPU open-air frame (/workspace/audits/mine-rig-room-plan-2026-12-03.md)	grok-catalog-1208
+rack1	(generic) Rack R1	grok-catalog-1208
+rack2u	(generic) 2U	grok-catalog-1208
+rack4	(generic) Rack R4	grok-catalog-1208
+ramac	IBM 350 disk	grok-catalog-1208
+raster1080	NVIDIA 1080	grok-catalog-1208
+raster3060	NVIDIA 3060	grok-catalog-1208
+raster3090	NVIDIA 3090	grok-catalog-1208
+raster4090	NVIDIA 4090	grok-catalog-1208
+rdhx	IBM Rear Door Heat eXchanger	grok-catalog-1208
+rlx	RLX Technologies ServerBlade 324	grok-catalog-1208
+roadrunner	IBM Roadrunner	grok-catalog-1208
+roomac	Room air conditioner (standard or generic part)	grok-catalog-1208
+s-adlib	AdLib Music Card	grok-catalog-1208
+s-ae5	Creative AE-5	grok-catalog-1208
+s-ae7	Creative AE-7	grok-catalog-1208
+s-audigy	Creative Audigy	grok-catalog-1208
+s-audigy2	Creative Audigy 2	grok-catalog-1208
+s-audiopci	Ensoniq AudioPCI	grok-catalog-1208
+s-awe32	Creative AWE32	grok-catalog-1208
+s-awe64	Creative AWE64	grok-catalog-1208
+s-cms	Creative Music System	grok-catalog-1208
+s-covox	Covox Speech Thing	grok-catalog-1208
+s-dss	Disney Sound Source	grok-catalog-1208
+s-echo2	Street Electronics Echo II	grok-catalog-1208
+s-gus	Gravis UltraSound	grok-catalog-1208
+s-lapc	Roland LAPC-I	grok-catalog-1208
+s-live	Creative Live	grok-catalog-1208
+s-mockingboard	Sweet Micro Systems Mockingboard	grok-catalog-1208
+s-mt32	Roland MT-32	grok-catalog-1208
+s-mx300	Diamond Multimedia Monster Sound MX300	grok-catalog-1208
+s-pas	Media Vision Pro Audio Spectrum	grok-catalog-1208
+s-sb	Creative Blaster 1.0	grok-catalog-1208
+s-sb16	Creative Blaster 16	grok-catalog-1208
+s-sbpro	Creative Blaster Pro	grok-catalog-1208
+s-sc55	Roland SC-55	grok-catalog-1208
+s-soundscape	Ensoniq Soundscape	grok-catalog-1208
+s-stx	ASUS Xonar Essence STX	grok-catalog-1208
+s-tropez	Turtle Beach Tropez	grok-catalog-1208
+s-typetalk	Votrax Type 'N Talk	grok-catalog-1208
+s-vortex	Aureal Vortex	grok-catalog-1208
+s-vortex2	Aureal Vortex2	grok-catalog-1208
+s-xfi	Creative X-Fi	grok-catalog-1208
+s-xmeridian	Auzentech X-Meridian	grok-catalog-1208
+s-z	Creative Z	grok-catalog-1208
+s-zxr	Creative ZxR	grok-catalog-1208
+s360	IBM 360/50	grok-catalog-1208
+sa-ap120b	Floating Point Systems AP-120B	grok-catalog-1208
+sa-c870	NVIDIA C870	grok-catalog-1208
+sa-cs1	Cerebras CS-1	grok-catalog-1208
+sa-csx600	ClearSpeed X620	grok-catalog-1208
+sa-fps164	Floating Point Systems FPS-164	grok-catalog-1208
+sa-gb200	NVIDIA GB200 NVL72 rack	grok-catalog-1208
+sa-k20x	NVIDIA K20X	grok-catalog-1208
+sa-m2050	NVIDIA M2050	grok-catalog-1208
+sa-mi250x	AMD Instinct MI250X	grok-catalog-1208
+sa-mi300x	AMD Instinct MI300X	grok-catalog-1208
+sc-5160	Intel Zeon 5160	grok-catalog-1208
+sc-e52670	Intel Zeon E5-2670	grok-catalog-1208
+sc-epic7601	AMD EPYC 7601	grok-catalog-1208
+sc-epyc7742	AMD EPYC 7742	grok-catalog-1208
+sc-optimon	AMD Optimon 244	grok-catalog-1208
+sc-power4	IBM POWER4	grok-catalog-1208
+sc-ppro	Intel 586 Pro 200 (server)	grok-catalog-1208
+sc-x5570	Intel Zeon X5570	grok-catalog-1208
+sc-zeon400	Intel Zeon 400	grok-catalog-1208
+sm-2361	IBM 2361 core storage	grok-catalog-1208
+sm-core	Core memory plane (standard or generic part)	grok-catalog-1208
+sm-ddr3r	16 GB DDR3 RDIMM (standard or generic part)	grok-catalog-1208
+sm-fbdimm	1 GB DDR2 FB-DIMM (standard or generic part)	grok-catalog-1208
+sm-mos145	IBM 370/145 MOS memory	grok-catalog-1208
+sm-rdimm	128 MB PC100 RDIMM (standard or generic part)	grok-catalog-1208
+smartups	APC Smart-UPS 1400	grok-catalog-1208
+ssd2t	2 TB SSD (standard or generic part)	grok-catalog-1208
+symm	EMC Storage Symmetrix 4200	grok-catalog-1208
+systempro	Compaq SystemPro	grok-catalog-1208
+t2000	Sun Fire T2000	grok-catalog-1208
+t3d	Cray T3D	grok-catalog-1208
+t3e	Cray T3E	grok-catalog-1208
+t90	Cray T90	grok-catalog-1208
+tab601	IBM 601 Multiplying Punch	grok-catalog-1208
+tandem	Tandem NonStop	grok-catalog-1208
+tape	Tape drive (standard or generic part)	grok-catalog-1208
+tape3480	IBM 3480 cartridge	grok-catalog-1208
+tensorA100	NVIDIA A100	grok-catalog-1208
+tensorB200	NVIDIA B200	grok-catalog-1208
+tensorH100	NVIDIA H100	grok-catalog-1208
+tensorP100	NVIDIA P100	grok-catalog-1208
+tensorV100	NVIDIA V100	grok-catalog-1208
+thumper	Sun Fire X4500	grok-catalog-1208
+tower	Tower cooler (standard or generic part)	grok-catalog-1208
+towerT4	(generic) Tower T4	grok-catalog-1208
+ups	Battery UPS (standard or generic part)	grok-catalog-1208
+v-1080	NVIDIA 1080	grok-catalog-1208
+v-2080	NVIDIA 2080	grok-catalog-1208
+v-290x	AMD 290X	grok-catalog-1208
+v-3080	NVIDIA 3080	grok-catalog-1208
+v-4090	NVIDIA 4090	grok-catalog-1208
+v-4870	ATI HD 4870	grok-catalog-1208
+v-5700xt	AMD 5700 XT	grok-catalog-1208
+v-5870	ATI 5870	grok-catalog-1208
+v-6800	NVIDIA 6800 Ultra	grok-catalog-1208
+v-6800xt	AMD 6800 XT	grok-catalog-1208
+v-7900xtx	AMD 7900 XTX	grok-catalog-1208
+v-7970	AMD 7970	grok-catalog-1208
+v-8800	NVIDIA 8800	grok-catalog-1208
+v-928	S3 928	grok-catalog-1208
+v-9700	ATI 9700 Pro	grok-catalog-1208
+v-a770	Intel A770	grok-catalog-1208
+v-b580	Intel B580	grok-catalog-1208
+v-cga	IBM CGA card	grok-catalog-1208
+v-colorplus	Plantronics ColorPlus	grok-catalog-1208
+v-dazzler	Cromemco Dazzler	grok-catalog-1208
+v-ega	IBM EGA card	grok-catalog-1208
+v-et4000	Tseng Labs ET4000	grok-catalog-1208
+v-gf256	NVIDIA 256	grok-catalog-1208
+v-gf3	NVIDIA 3	grok-catalog-1208
+v-gtx280	NVIDIA GTX 280	grok-catalog-1208
+v-gtx480	NVIDIA GTX 480	grok-catalog-1208
+v-gtx680	NVIDIA GTX 680	grok-catalog-1208
+v-gtx980	NVIDIA GTX 980	grok-catalog-1208
+v-herc	Hercules Graphics Card	grok-catalog-1208
+v-mda	IBM Monochrome Display Adapter	grok-catalog-1208
+v-millennium	Matrox Millennium	grok-catalog-1208
+v-r4000	Tseng Labs ET4000AX	grok-catalog-1208
+v-radeon	ATI Radeon DDR	grok-catalog-1208
+v-ragepro	ATI Rage Pro	grok-catalog-1208
+v-riva128	NVIDIA 128	grok-catalog-1208
+v-ti4600	NVIDIA 4 Ti 4600	grok-catalog-1208
+v-tnt	NVIDIA TNT	grok-catalog-1208
+v-vdm1	Processor Technology VDM-1	grok-catalog-1208
+v-vega64	AMD Vega 64	grok-catalog-1208
+v-verite	Rendition V1000	grok-catalog-1208
+v-vga	IBM VGA card	grok-catalog-1208
+v-videoterm	Videx Videoterm	grok-catalog-1208
+v-virge	S3 ViRGE	grok-catalog-1208
+v-voodoo3	3dfx 3000	grok-catalog-1208
+v-voodoo5	3dfx 5500	grok-catalog-1208
+v-x1800	ATI X1800 XT	grok-catalog-1208
+vax780	DEC 11/780	grok-catalog-1208
+x-4k60	Elgato 4K60 Pro	grok-catalog-1208
+x-88sio	MITS 88-SIO	grok-catalog-1208
+x-aboveboard	Intel Above Board	grok-catalog-1208
+x-aha1540	Adaptec AHA-1540	grok-catalog-1208
+x-fasttrak	Promise FastTrak66	grok-catalog-1208
+x-hd60	Elgato HD60 Pro	grok-catalog-1208
+x-langcard	Apple Language Card	grok-catalog-1208
+x-mpu401	Roland MPU-401	grok-catalog-1208
+x-physx	Ageia PhysX P1	grok-catalog-1208
+x-raid5805	Adaptec RAID 5805	grok-catalog-1208
+x-sixpak	AST Research SixPakPlus	grok-catalog-1208
+x-softcard	Microsoft Z-80 SoftCard	grok-catalog-1208
+x-trsei	Tandy/Radio Shack Expansion Interface	grok-catalog-1208
+x-wintv	Hauppauge WinTV	grok-catalog-1208
+x-wintvhd	Hauppauge WinTV-HVR-2250	grok-catalog-1208
+x-wintvpci	Hauppauge WinTV PCI	grok-catalog-1208
+xc30	Cray XC30	grok-catalog-1208
+xk7	Cray XK7	grok-catalog-1208
+xmp	Cray X-MP/48	grok-catalog-1208
+xt3	Cray XT3	grok-catalog-1208
+xt5	Cray XT5	grok-catalog-1208
+y-1084s	Commodore 1084S	grok-catalog-1208
+y-1701	Commodore 1701	grok-catalog-1208
+y-17sf	Sony Multiscan 17sf	grok-catalog-1208
+y-2001fp	Dell 2001FP	grok-catalog-1208
+y-3007	Dell 3007WFP	grok-catalog-1208
+y-5151	IBM 5151 display	grok-catalog-1208
+y-5153	IBM 5153 color display	grok-catalog-1208
+y-5154	IBM 5154 enhanced display	grok-catalog-1208
+y-8513	IBM 8513 color display	grok-catalog-1208
+y-adm3a	Lear Siegler ADM-3A	grok-catalog-1208
+y-aw3423	Alienware AW3423DW	grok-catalog-1208
+y-fw900	Sony GDM-FW900	grok-catalog-1208
+y-mon3	Apple Monitor III	grok-catalog-1208
+y-ms3d	NEC MultiSync 3D	grok-catalog-1208
+y-multisync	NEC MultiSync	grok-catalog-1208
+y-p2715q	Dell P2715Q	grok-catalog-1208
+y-pg278q	ASUS ROG Swift PG278Q	grok-catalog-1208
+y-pg27uq	ASUS ROG Swift PG27UQ	grok-catalog-1208
+y-pg32	ASUS ROG Swift PG32UCDM	grok-catalog-1208
+y-supermod	M&R Enterprises Sup'R'Mod II	grok-catalog-1208
+y-trsvd	Tandy/Radio Shack Video Display	grok-catalog-1208
+y-vg236h	ASUS VG236H	grok-catalog-1208
+ymp	Cray Y-MP	grok-catalog-1208
+z16	IBM z16	grok-catalog-1208
+z900	IBM z900	grok-catalog-1208
+b-a2000	Commodore Amiga 2000	grok-ram-chipset-1208
+b-a4000	Commodore Amiga 4000/040	grok-ram-chipset-1208
+b-b460	Intel B460	grok-ram-chipset-1208
+b-b560	Intel B560	grok-ram-chipset-1208
+b-nextcube	NeXTcube (N1000A, 25 MHz 68040)	grok-ram-chipset-1208
+b-z490	Intel Z490	grok-ram-chipset-1208
+b-z590	Intel Z590	grok-ram-chipset-1208
+c-10900k	Intel Core i9-10900K (Comet Lake-S)	grok-ram-chipset-1208
+c-11900k	Intel Core i9-11900K (Rocket Lake-S)	grok-ram-chipset-1208
+m-ddr2-533	PC2-4200 DIMM (DDR2 introduced Q2 2003 at 400 and 533; Wikipedia DDR2)	grok-ram-chipset-1208
+m-ddr3-1066	PC3-8500 DIMM (DDR3 released 2007; Wikipedia DDR3)	grok-ram-chipset-1208
+m-ddr3-1866	PC3-14900 DIMM (JEDEC DDR3-1866)	grok-ram-chipset-1208
+m-ddr3-2400	DDR3-2400 XMP kit module. Real DDR3-2400 kits were announced earlier: G.Skill Trident X DDR3-2400, Apr 2012 (G.Skill announcement 2012-04-23)	grok-ram-chipset-1208
+m-ddr333	PC2700 DIMM (DDR SDRAM spec Release 2, May 2002; Wikipedia DDR)	grok-ram-chipset-1208
+m-ddr4-2400	PC4-19200 DIMM (JEDEC DDR4-2400)	grok-ram-chipset-1208
+m-ddr4-3000	DDR4-3000 XMP kit module (typical Z170/Z270 kit)	grok-ram-chipset-1208
+m-ddr5-5200	PC5-41600 DIMM (JEDEC DDR5-5200, Wikipedia DDR5 standards list)	grok-ram-chipset-1208
+m-ddr5-5600	PC5-44800 DIMM (JEDEC DDR5-5600)	grok-ram-chipset-1208
+m-ddr5-6400	PC5-51200 kit module (JEDEC DDR5-6400)	grok-ram-chipset-1208
+m-simm72-4	Generic 4 MB 72-pin fast-page-mode SIMM (Wikipedia SIMM: 72-pin standard sizes include 4 MB)	grok-ram-chipset-1208
+b-790fx-am3	AMD 790FX chipset board (Socket AM3)	claude-1210
+b-815e	Intel 815E chipset board (Socket 370)	claude-1210
+b-h55	Intel H55 chipset board (LGA1156)	claude-1210
+b-nf3gb	NVIDIA nForce3 250Gb chipset board (Socket 754)	claude-1210
+b-p45	Intel P45 chipset board (LGA775)	claude-1210
+b-pro133a	VIA Apollo Pro133A chipset board (Socket 370)	claude-1210
+b-x870e	AMD X870E chipset board (Socket AM5)	claude-1210
+c-ph2-955	AMD Phenom II X4 955 Black Edition (Deneb)	claude-1210

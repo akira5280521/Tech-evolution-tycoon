@@ -1,6 +1,6 @@
 // The HQ floor bar (Dec 9, 2026): one tap to any floor, the current floor
-// lit, 3F dimmed until the workbench is built, 48 px buttons that fit any
-// phone by scrolling the row, not the page.
+// lit, 3F dimmed until the workbench is built, 48 px buttons that wrap onto
+// a second line on narrow phones, so every floor stays on screen.
 import { test, expect } from "@playwright/test";
 import { expectClean, open, tipsOff } from "./helpers.js";
 
@@ -32,7 +32,7 @@ test("3F is dimmed and not a link before the workbench is built", async ({ page 
 });
 
 for (const [w, h] of [[320, 640], [412, 915]]) {
-  test(`floor buttons are 48 px and the page never scrolls sideways at ${w}px`, async ({ page }) => {
+  test(`floor buttons are 48 px, all on screen, and the page never scrolls sideways at ${w}px`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });
     const seen = await open(page, "/warehouse", "late");
     await tipsOff(page);
@@ -42,7 +42,7 @@ for (const [w, h] of [[320, 640], [412, 915]]) {
       expect(bh).toBeGreaterThanOrEqual(48);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
-    await expect(page.locator("[data-floor-bar] [data-floor-current]")).toBeInViewport();
+    for (const el of await page.locator("[data-floor-bar] [data-floor-link]").all()) await expect(el).toBeInViewport();
     expectClean(seen);
   });
 }

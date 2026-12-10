@@ -166,66 +166,47 @@ export function Embedded({ children }) {
 // Where you are, from HQ (T3 item 32; floor bar Dec 9, 2026): one tap to any
 // HQ floor, HQ first and then 5F down to B2, with this screen's floor lit and
 // a floor that isn't built yet (3F before Home Computers) dimmed. Every
-// button is at least 48 x 48. HQ stays put; on a narrow phone the floors
-// scroll sideways and start with the current floor in view.
+// button is at least 48 x 48; on a narrow phone or with large text the row
+// wraps onto a second line, so no floor is ever off screen.
 function Breadcrumb({ title }) {
   const { state } = useGameState();
   const location = useLocation();
   const here = floorForPath(location.pathname);
-  const rowRef = useRef(null);
   const name = String(title || "").replace(/\s+/g, " ").trim();
   const benchBuilt = expansionStatus(state, HQ_EXPANSIONS[0]) === "built";
-  useEffect(() => {
-    const row = rowRef.current;
-    const lit = row?.querySelector("[data-floor-current]");
-    if (!row || !lit) return;
-    // Scroll only as far as needed to show the lit floor (nearest edge).
-    const right = lit.offsetLeft + lit.offsetWidth; // the row is its offsetParent
-    row.scrollLeft = right > row.clientWidth ? right - row.clientWidth : 0;
-  }, [here]);
   return (
-    <nav data-breadcrumb data-floor-bar aria-label={`HQ floors. You are in ${name}`} className="mb-1">
-      <div className="flex gap-1">
-        {floorLinks().slice(0, 1).map((f) => (
+    <nav data-breadcrumb data-floor-bar aria-label={`HQ floors. You are in ${name}`} className="mb-1 flex flex-wrap gap-1">
+      {floorLinks().map((f) => {
+        const current = f.id === here;
+        const locked = f.id === "bench" && !benchBuilt;
+        const base = "inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center border-2 px-1 font-pixel text-[0.55rem]";
+        if (locked) {
+          return (
+            <span key={f.id} data-floor-link={f.id} data-floor-locked="" aria-disabled="true" title={`${f.label} ${f.title}: not built yet`} className={`${base} border-[var(--game-border)] text-[var(--game-dim)] opacity-50`}>
+              {f.label}
+            </span>
+          );
+        }
+        const look = current
+          ? "border-[var(--game-accent)] bg-[var(--game-accent)] text-black"
+          : f.id === "hq"
+            ? "border-[var(--game-border-strong)] bg-[var(--game-panel)] text-[var(--game-accent)] underline decoration-dotted"
+            : "border-[var(--game-border-strong)] bg-[var(--game-panel)] text-[var(--game-fg)]";
+        return (
           <Link
             key={f.id}
             to={f.to}
             data-floor-link={f.id}
-            data-back-hq=""
-            aria-label="HQ"
-            className="inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center border-2 border-[var(--game-border-strong)] bg-[var(--game-panel)] px-1 font-pixel text-[0.55rem] text-[var(--game-accent)] underline decoration-dotted"
+            data-back-hq={f.id === "hq" ? "" : undefined}
+            data-floor-current={current ? "" : undefined}
+            aria-current={current ? "page" : undefined}
+            aria-label={f.title ? `${f.label} ${f.title}` : f.label}
+            className={`${base} ${look}`}
           >
             {f.label}
           </Link>
-        ))}
-        <div ref={rowRef} className="relative flex min-w-0 flex-1 gap-1 overflow-x-auto">
-          {floorLinks().slice(1).map((f) => {
-            const current = f.id === here;
-            const locked = f.id === "bench" && !benchBuilt;
-            const base = "inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center border-2 px-1 font-pixel text-[0.55rem]";
-            if (locked) {
-              return (
-                <span key={f.id} data-floor-link={f.id} data-floor-locked="" aria-disabled="true" title={`${f.label} ${f.title}: not built yet`} className={`${base} border-[var(--game-border)] text-[var(--game-dim)] opacity-50`}>
-                  {f.label}
-                </span>
-              );
-            }
-            return (
-              <Link
-                key={f.id}
-                to={f.to}
-                data-floor-link={f.id}
-                data-floor-current={current ? "" : undefined}
-                aria-current={current ? "page" : undefined}
-                aria-label={f.title ? `${f.label} ${f.title}` : f.label}
-                className={`${base} ${current ? "border-[var(--game-accent)] bg-[var(--game-accent)] text-black" : "border-[var(--game-border-strong)] bg-[var(--game-panel)] text-[var(--game-fg)]"}`}
-              >
-                {f.label}
-              </Link>
-            );
-          })}
-        </div>
-      </div>
+        );
+      })}
     </nav>
   );
 }

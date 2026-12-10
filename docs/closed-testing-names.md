@@ -96,7 +96,7 @@ does not schedule them into the current build.
 | Parody | Maps to | Used on |
 | --- | --- | --- |
 | Zaffre | Sapphire (the board maker; approved by Andrew Nov 30, 2026) | Zaffre 280X Noxic (`v-zaffre280x`), Zaffre 6900 XT Noxic (`v-zaffre6900xt`) |
-| Noxic | Sapphire's Toxic edition (approved by Andrew Nov 30, 2026) | Same two cards. Andrew picked "Zaffre 280X Noxic" over "Toxin" on Dec 10, 2026 |
+| Noxic | Sapphire's Toxic edition (approved by Andrew Nov 30, 2026) | Same two cards. Andrew picked "Zaffre 280X Noxic" over "Zaffre 280X Venom" and the older "Toxic" mockup name on Dec 10, 2026 |
 
 Model numbers stay real (280X, 6900 XT). The real maker and edition names
 (Sapphire, Toxic) and the real chip brands (Radeon, ATI) never appear in

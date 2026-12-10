@@ -684,7 +684,8 @@ export const BENCH_CARDS = [
   card("v-ti4600", "Raster 4 Ti 4600", 2002, "vid-ti4600", "agp", "1.5", 0, 8.4, 35, "none", 215, "2002: DirectX 8.1, 128 MB, the fastest card of early 2002."),
   // Zaffre GPUs (Dec 10, 2026): Zaffre = Sapphire, Noxic = Sapphire's Toxic
   // edition (Andrew approved both, Nov 30, 2026; Andrew picked "Zaffre 280X
-  // Noxic" over "Toxin" on Dec 10, 2026). Real specs in
+  // Noxic" over "Zaffre 280X Venom" and the older "Toxic"
+  // mockup name on Dec 10, 2026). Real specs in
   // docs/hardware/zaffre-gpus-2026-12-10.md. Their art is queued for Claude's
   // art lane: iconSoon below shows the ICON SOON placeholder.
   card("v-zaffre280x", "Zaffre 280X Noxic", 2013, "vid-zaffre280x", "pcie", null, 3, 22, 250, "8pin", 308, "2013: a factory-overclocked Tahiti card with 3 GB of GDDR5 on a 384-bit bus, a triple-fan cooler and two 8-pin plugs."),

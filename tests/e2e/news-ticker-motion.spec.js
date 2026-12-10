@@ -51,6 +51,25 @@ function moves(frames) {
   return out;
 }
 
+// The same moves, each divided by how many display frames passed between the
+// two samples (the gap measured in 60 Hz display frames). Under a loaded full test
+// run the sampling page itself can miss a frame, and the ticker then shows a
+// double step that it really took over two frames (Dec 9, 2026: 0.82 even
+// in the full run, 3/3 alone). A real stutter is still caught: it changes the
+// move within one frame, and worstStray checks the motion against time.
+function movesPerFrame(frames) {
+  const gap = 1000 / 60; // one display frame at 60 Hz
+  const out = [];
+  for (let i = 1; i < frames.length; i++) {
+    const n = Math.max(1, Math.round((frames[i].t - frames[i - 1].t) / gap));
+    for (const [id, now] of Object.entries(frames[i].at)) {
+      const before = frames[i - 1].at[id];
+      if (before) out.push(Math.round(((before.x - now.x) * DPR * 100) / n) / 100);
+    }
+  }
+  return out;
+}
+
 // How far (device px) any headline strays from steady motion at one speed,
 // measured against time, so a frame the test page missed is not a jump.
 function worstStray(frames) {
@@ -82,8 +101,10 @@ test("ticker headlines are small layers moving in whole device pixels", async ({
   const page = await phone(browser);
   const seen = await open(page, "/", "early");
   await tipsOff(page);
-  await page.waitForTimeout(800);
-  const frames = await sample(page, 2000);
+  // Let the page settle (fonts, the first headline layers) before measuring.
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(1500);
+  const frames = await sample(page, 3000);
   const items = frames.flatMap((f) => Object.values(f.at));
   expect(items.length).toBeGreaterThan(0);
   for (const it of items) {
@@ -98,7 +119,7 @@ test("ticker headlines are small layers moving in whole device pixels", async ({
     .evaluateAll((els) => Math.max(0, ...els.map((e) => e.getBoundingClientRect().width)));
   expect(widest * DPR).toBeLessThan(4096);
   // An even cadence: nearly every frame moves the same whole number of pixels.
-  const all = moves(frames);
+  const all = movesPerFrame(frames);
   const step = mode(all);
   expect(step).toBeGreaterThan(0);
   expect(Number.isInteger(step)).toBe(true);

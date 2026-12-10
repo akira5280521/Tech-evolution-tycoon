@@ -986,7 +986,9 @@ export function establishedCount(state) {
 }
 
 // Eras no longer make R&D points (0.0.29): research machines in HQ > RESEARCH SERVERS
-// do, starting with the starter machine. Kept so callers and old math read 0.
+// do, starting with the starter machine. Kept so old math reads 0. Time away
+// is banked by replayAway -> advanceResearch, which returns what it added
+// (replayAway's `data`); never use this for the Welcome Back R&D line.
 // eslint-disable-next-line no-unused-vars
 export function dataPerSecond(state) {
   return 0;
@@ -1205,7 +1207,7 @@ export function gateHoldTarget(state) {
 export function replayAway(state, elapsed, end, rate = 1, options = {}) {
   const gains = new Array(BUSINESSES.length).fill(0);
   let facilityGain = 0;
-  if (!(elapsed > 0)) return { gain: 0, rows: [] };
+  if (!(elapsed > 0)) return { gain: 0, rows: [], data: 0 };
   const start = end - elapsed;
   const slices = Math.max(1, Math.min(AWAY_SLICES, Math.floor(Number(options.slices)) || AWAY_SLICES));
   const step = elapsed / slices;
@@ -1259,8 +1261,10 @@ export function replayAway(state, elapsed, end, rate = 1, options = {}) {
     }
   }
   noteFacilityNews(state, businessIncomePerSecond(state, end));
-  // The servers bank at most what their disks hold while you're away.
-  advanceResearch(state, elapsed, rate, awayBankCap(state));
+  // The servers bank at most what their disks hold while you're away. What
+  // they banked is the Welcome Back report's R&D line (`data`).
+  const banked = {};
+  advanceResearch(state, elapsed, rate, awayBankCap(state), banked);
   const rows = [];
   let gain = 0;
   gains.forEach((amount, i) => {
@@ -1296,7 +1300,7 @@ export function replayAway(state, elapsed, end, rate = 1, options = {}) {
       held = { era: target.id, amount: extra };
     }
   }
-  return { gain, rows, short, full, held };
+  return { gain, rows, short, full, held, data: banked.banked || 0 };
 }
 
 export function creditAmount(state, amount, now = 0) {

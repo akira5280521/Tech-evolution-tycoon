@@ -830,12 +830,19 @@ function finishResearch(state, id) {
 // rate: share of the plant's R&D output (OFFLINE_RATE while away). The
 // project timer itself runs on the real clock, like upgrade installs.
 // cap: the most R&D this call may add (awayBankCap for a stretch away).
-export function advanceResearch(state, ms, rate = 1, cap = Infinity) {
+// `out`, when given, gets `banked`: the R&D points this call really added
+// (after the away cap and RD_CAP), for the Welcome Back report.
+export function advanceResearch(state, ms, rate = 1, cap = Infinity, out = null) {
+  if (out) out.banked = 0;
   if (!state || !(ms > 0) || !Number.isFinite(ms)) return false;
   noteCompanyYear(state);
   const made = serverOutput(state).perSecond * (ms / 1000) * (rate > 0 ? rate : 0);
   const gain = Math.min(made, cap >= 0 ? cap : 0);
-  if (gain > 0) state.data = Math.min(RD_CAP, (Number(state.data) || 0) + gain);
+  if (gain > 0) {
+    const before = Number(state.data) || 0;
+    state.data = Math.min(RD_CAP, before + gain);
+    if (out) out.banked = Math.max(0, state.data - before);
+  }
   let finished = false;
   for (const slot of ["techJob", "techJob2"]) {
     const job = readTechJob(state[slot]);

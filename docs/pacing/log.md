@@ -75,3 +75,48 @@ Times are America/Chicago (CT).
 ## 2026-12-03, CT — perk points paid at the start, board memory data (priority batch 2 follow-up)
 
 - Perk R&D points are now deducted when the research starts (Andrew, 4:32 PM CT), and the three boards (Deskpro 386, A310, A1200) got their real memory parts. The sim never buys perks and its bench build is unchanged, so the pace did not move. Rerun on the rebased tip (sim wall time 331s): nonstop first prestige 6h 5m, Quantum 3d 4h, first fork 6d 10h; casual first prestige 1d 11h, Quantum 10d 22h, fork not reached in the 21-day cap.
+
+## 2026-12-08, 11:05 AM CT — PR 1 (Safety & Save Fixes), after 0.0.36
+
+0.0.36 (versionCode 36) is in Google Play closed-testing review from main 56eed68. It is a Play AAB only: sideload APKs and GitHub releases were dropped on Dec 8, 2026. Main stays frozen; this PR is opened against it and not merged. No version bump and no save-format change (SAVE_VERSION stays 20).
+
+### Fixes
+
+- **OPEN ERA can't lock after a clock change.** `readEraBuild` (gameConfig.js) only capped `readyAt` at `startedAt` + 10 min. It never checked `startedAt` against now, and `eraCanOpen` is false while any `eraBuild` exists. A bar started with the clock ahead, then the clock moved back, kept every later OPEN ERA locked until the clock caught up. `settleEraBuildClock` restarts such a bar from now with its own length, at most `ERA_BUILD.maxMs`, both on load (`readEraBuild(raw, now)`) and on every tick (`finishEraBuild`).
+- **Newer saves aren't downgraded.** `migrateSave` accepted any version and the next write stamped v20, which dropped every field this build doesn't read. A save with version > SAVE_VERSION is now loaded as-is with `newerVersion` set. None of the `prior < N` upgrade steps run on it. Each write keeps its version (`stampNewerSave`) and its unknown top-level fields. The untouched original text is kept once in `pc-tycoon-save-newer-v1` (`keepNewerSave`). Limit: unknown fields inside objects this build rewrites (facilities, tutorial, biz rows) aren't carried. They can still be recovered from that key.
+- **The Welcome Back R&D line works.** `useGame` worked out `dataGain` from `dataPerSecond`, which has returned 0 since 0.0.29, so `report.data` was always 0 and WelcomeBack.jsx never showed "+N R&D points". `advanceResearch` now reports what it really banked (after `awayBankCap` and `RD_CAP`), `replayAway` returns it as `data`, and both away paths (cold load and back from the background) use it. Added a How to Play line (MORE > HOW TO PLAY > WHILE YOU'RE AWAY): research servers keep making R&D points at half speed, up to what their disks can hold. WelcomeBack.jsx is unchanged.
+- **Old-save coverage.** The `prior < 11` ... `prior < 20` research and plant steps moved unchanged from useGame.js into `src/lib/saveUpgrades.js` (`upgradeSaveResearch`), so node tests can run them. New fixtures in `tests/fixtures/old-saves.json` cover v12, v13, v14, v15, v16, v18 and v19. Each is built from a shipped save and conformed to the schema of the last commit that wrote that save version: v12 c44cd6e, v13 cf0630f, v14 ddd46e1, v15 c806028, v16 6e8b511, v18 b013257, v19 e0aee38. That means only the fields that build's `pack()` wrote, plus the research, part and era ids it knew. Each fixture loads in its own build's `migrateSave` as that version. Scenarios:
+  - v12 and v13: punch-card rescue.
+  - v14: date-order research gap and a saved rig.
+  - v15: Cray-1 with Freon.
+  - v16: a running TECH job and no queue.
+  - v18: Chippewa 1 and 2 without their coolers.
+  - v19: the 2016 mine with more cards than the crates hold.
+  - v18 and v19 were dev-only versions inside 0.0.32; 0.0.33 shipped v20.
+
+### Save and clock invariants, verified by tests
+
+1. Every save version from 11 to 20 has a stored fixture, and each loads in the game (e2e `oldsaves.spec.js`) and in node (`oldSaveUpgrades.test.js`).
+2. Loading never drops finished research or owned servers. After the load, no finished project is missing a prerequisite.
+3. Upgrade steps are "older than vN", run oldest first, and are safe to repeat. A v20 save, or one from a newer build, gets none of them.
+4. A save with version > 20 is never written back with a lower version. Its unknown top-level fields survive every write, prestige and fork included. Reset or a new game clears that.
+5. After load and after every tick, `eraBuild.startedAt <= now` and `eraBuild.readyAt - now <= ERA_BUILD.maxMs` (10 min). A set-up bar can block OPEN ERA for at most 10 minutes, whatever the clock does.
+6. Already true before this PR: time away is `max(0, now - lastSeen)`, capped by `offlineCapMs`, so a clock moved back pays nothing and never a negative amount. A row's `commissionUntil` is capped at `now + commissionMs` on load. An unreadable save is left alone and autosave pauses.
+7. Welcome Back `data` equals the R&D points the replay actually added.
+
+Not covered here: other saved timers also use wall-clock end times and could wait out a clock moved back. These are the `researchJob`, `upgradeJob`, `projectJob` and `refineJob` start and ready times (gameSave.js `job()` checks only readyAt >= startedAt), stage timers, `shortage.until`, `recall.until` and `boostUntil`. They are candidates for a later safety PR. Also deferred, as agreed: offline project speed (research.js `job.progressMs` line), the 24h/48h away caps, and extreme edge cases.
+
+### docs/roadmap.md against the release state (Dec 8, 2026)
+
+`docs/roadmap.md` was last edited Nov 30, 2026 and is well behind:
+- "Done" stops at 0.0.14.
+- "In progress" still lists PR #119 (HQ rooms, merged long ago) and PR #67 (Play Games achievements; still open, last updated Nov 20).
+- "Now: Closed testing" still names 0.0.18 as the current build.
+- The 0.0.11 updater and 0.0.13 APK lines are history, because sideload builds are dropped.
+
+It was left unedited in this PR. Updating it is Andrew's call. Items still open by the roadmap's own lists, with a check against `src/`:
+- **Closed testing:** approve the remaining parody names; tester bug and balance fixes; hold Buy to preview +$/s (not in src); colorblind colors (some code exists, so check); a token reward for beating your best time to an era; Play Games sign-in and cloud save console steps; Play Games achievements (PR #67 open); 12 testers for 14 days, then the production application.
+- **Phase 1:** generations on more rows (Mainframes and later rows); history events step 2 (headlines, pioneers, trivia).
+- **Phase 2:** era looks and sound (no era themes in src); Focus era (not in src).
+- **Phase 3:** the workbench and parts catalog steps 1–2 are largely built (Build Bench). Still check: monitors, the jumper puzzle, optical drives, boot screens (not in src), colours and collecting, period build challenges.
+- **Phase 4:** garage-to-campus HQ (in progress: HQ floors and rooms); rival companies; anniversaries (started); Museum completion and vintage parts; desk scene; more research uses for data; a third prestige layer; parts as materials (see the Dec 5 materials proposal); software track; Space Age world (only the `src/lib/worldSpace.js` draft exists); free-build mode; translations.

@@ -79,12 +79,38 @@ function finiteNumber(n, fallback = 0) {
   return n;
 }
 
+// A save written by a NEWER build than this one (a closed-testing rollback, an
+// older phone restoring a cloud or pasted save, a backup from a later build).
+// It is loaded as-is: none of this build's upgrade steps run on it (they are
+// all "older than N"), the fields this build knows are read normally, and
+// `newerVersion` marks it. On write, stampNewerSave keeps its version number
+// and every top-level field this build doesn't know, so a later build finds
+// its own data still there instead of a silently downgraded v20 save. The
+// untouched original is also kept once in NEWER_KEY (keepNewerSave).
+export function newerSaveVersion(data) {
+  const v = Number(data?.version);
+  return Number.isFinite(v) && v > SAVE_VERSION ? Math.floor(v) : null;
+}
+
+// The save about to be written, re-stamped for a newer save loaded this
+// session: its version (never lowered) and its unknown top-level fields, with
+// this build's values winning for every field it writes itself.
+export function stampNewerSave(packed, newer) {
+  if (!packed || !newer || !(newer.version > SAVE_VERSION)) return packed;
+  const extra = newer.extra && typeof newer.extra === "object" ? newer.extra : {};
+  const kept = {};
+  for (const [key, value] of Object.entries(extra)) if (!(key in packed)) kept[key] = value;
+  return { ...kept, ...packed, version: Math.max(newer.version, SAVE_VERSION) };
+}
+
 // Return a save the game can load: finite, non-negative fields, progress kept
 // inside one cycle, and v1 investor banks divided by 1000. Null when the
-// payload isn't an object.
+// payload isn't an object. A newer-build save loads the same way, with
+// `newerVersion` set (see newerSaveVersion).
 export function migrateSave(data) {
   if (!data || typeof data !== "object") return null;
   const version = Number.isFinite(data.version) ? data.version : 1;
+  const newerVersion = newerSaveVersion(data);
   let investors = finiteNumber(data.investors, 0);
   if (version < 2) investors = Math.floor(investors / V1_INVESTOR_DIVISOR);
   else investors = Math.floor(investors);
@@ -183,6 +209,7 @@ export function migrateSave(data) {
   const briefingDay = typeof data.briefingDay === "string" && /^\d{4}-\d{2}-\d{2}$/.test(data.briefingDay) ? data.briefingDay : null;
   return {
     version: SAVE_VERSION,
+    newerVersion,
     cash: finiteNumber(data.cash, 0),
     lifetime: finiteNumber(data.lifetime, 0),
     investors,
@@ -268,6 +295,21 @@ export function readSaveSlot(storage = typeof window !== "undefined" ? window.lo
     return data ? { status: "ok", data, raw } : { status: "corrupt", raw };
   } catch {
     return { status: "corrupt", raw };
+  }
+}
+
+// The untouched text of a newer-build save, kept once (the first time this
+// build meets that version) so it can always be recovered by hand.
+export const NEWER_KEY = "pc-tycoon-save-newer-v1";
+export function keepNewerSave(raw, version, storage = typeof window !== "undefined" ? window.localStorage : null) {
+  if (typeof raw !== "string" || !raw || !storage || !(version > SAVE_VERSION)) return false;
+  try {
+    const prev = JSON.parse(storage.getItem(NEWER_KEY) || "null");
+    if (prev && prev.version >= version) return false;
+    storage.setItem(NEWER_KEY, JSON.stringify({ version, at: Date.now(), raw }));
+    return true;
+  } catch {
+    return false;
   }
 }
 

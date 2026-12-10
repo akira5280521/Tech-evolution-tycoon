@@ -1048,8 +1048,20 @@ export function openEra(state, index, now = Date.now()) {
   return true;
 }
 
+// A set-up that "started" after `now` means the device clock moved back
+// (or a save came from a phone set ahead). Left alone, readyAt sits in the
+// future and eraCanOpen stays false until the clock catches up, which can lock
+// OPEN ERA for days. Restart the bar from now with its own length (at most
+// ERA_BUILD.maxMs), so it never waits longer than one real set-up.
+export function settleEraBuildClock(build, now = Date.now()) {
+  if (!build || !Number.isFinite(now) || !(build.startedAt > now)) return build;
+  const ms = Math.min(Math.max(0, build.readyAt - build.startedAt), ERA_BUILD.maxMs);
+  return { ...build, startedAt: now, readyAt: now + ms };
+}
+
 // The era being set up, once its bar is full: open it. Returns its id.
 export function finishEraBuild(state, now = Date.now()) {
+  if (state?.eraBuild) state.eraBuild = settleEraBuildClock(state.eraBuild, now);
   const b = state?.eraBuild;
   if (!b || now < b.readyAt) return null;
   state.eraBuild = null;
@@ -1057,14 +1069,15 @@ export function finishEraBuild(state, now = Date.now()) {
   return b.id;
 }
 
-// Save reader: a known era with sane times, or none.
-export function readEraBuild(raw) {
+// Save reader: a known era with sane times, or none. A start time in the
+// future (clock moved back since the save) restarts the bar from `now`.
+export function readEraBuild(raw, now = Date.now()) {
   if (!raw || typeof raw !== "object") return null;
   if (!BUSINESSES.some((cfg) => cfg.id === raw.id)) return null;
   const startedAt = Number(raw.startedAt);
   const readyAt = Number(raw.readyAt);
   if (!Number.isFinite(startedAt) || !Number.isFinite(readyAt) || readyAt < startedAt) return null;
-  return { id: raw.id, startedAt, readyAt: Math.min(readyAt, startedAt + ERA_BUILD.maxMs) };
+  return settleEraBuildClock({ id: raw.id, startedAt, readyAt: Math.min(readyAt, startedAt + ERA_BUILD.maxMs) }, now);
 }
 
 export function formatFlow(flow) {

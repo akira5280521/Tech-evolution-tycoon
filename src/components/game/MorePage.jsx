@@ -279,7 +279,7 @@ const HOW_TO = [
   {
     id: "away",
     title: "WHILE YOU'RE AWAY",
-    lines: ["Close the app or switch away and businesses with a manager keep earning at half speed, for up to 24 hours. Keep the game open to earn twice as much. You'll see what they made when you come back."],
+    lines: ["Close the app or switch away and businesses with a manager keep earning at half speed, for up to 24 hours. Keep the game open to earn twice as much. Research servers keep making R&D points at the same half speed, up to what their disks can hold. You'll see what they made, and the R&D points, when you come back."],
   },
 ];
 

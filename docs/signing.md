@@ -2,8 +2,8 @@
 
 The release key that used to be committed here (`android/keystore/release.keystore`
 and the passwords in `android/keystore.properties`) was public. Treat it as
-compromised: anyone could sign an APK that Android accepts as an update to a
-sideloaded install. This file covers moving to a private key.
+compromised: anyone could have signed an APK that Android accepts as an update to
+an old sideloaded install. This file covers moving to a private key.
 
 ## 0. Back up the old key first
 
@@ -42,7 +42,7 @@ keyPassword=...
 or, on a build server or cloud agent, set environment variables:
 `TET_KEYSTORE_FILE`, `TET_KEYSTORE_PASSWORD`, `TET_KEY_ALIAS`, `TET_KEY_PASSWORD`.
 
-When a keystore is configured, the release build signs with it the same way as before. If neither the properties file nor `TET_KEYSTORE_FILE` is set, `assembleSideloadRelease` writes an unsigned APK instead. Debug builds don't need a key.
+When a keystore is configured, the release build signs with it the same way as before. If neither the properties file nor `TET_KEYSTORE_FILE` is set, `bundlePlayRelease` leaves the bundle unsigned, and Play Console won't accept it. Debug builds don't need a key.
 
 ## 3. Remove the old key from git history
 
@@ -59,13 +59,12 @@ it safe again. Rotating to the new key (steps 1-2) is the real fix.
 
 ## 4. What players see
 
-The Play application id is `tech.evolution.tycoon`. `applicationId` and the Capacitor `appId` use that id. The Java namespace stays `com.techevolutiontycoon.game`. The updater checks the downloaded APK's package name and signing certificates against the installed application id, and the FileProvider authority is `${applicationId}.fileprovider`. Play detection still treats installer `com.android.vending` as a Play install. This id does not replace a phone that has `com.techevolutiontycoon.game` installed. Those players export a Save Backup from the old app, install this one, and import the backup.
+The Play application id is `tech.evolution.tycoon`. `applicationId` and the Capacitor `appId` use that id. The Java namespace stays `com.techevolutiontycoon.game`. The FileProvider authority is `${applicationId}.fileprovider`. Play detection still treats installer `com.android.vending` as a Play install. This id does not replace a phone that has `com.techevolutiontycoon.game` installed. Those players export a Save Backup from the old app, install this one, and import the backup.
 
-- **Sideloaded installs:** Android won't update an app with an APK signed by a
-  different key. Players must uninstall and reinstall once, which clears local
-  progress. Since 0.0.12 they can carry their save across: More → Settings → Save Backup → Export Save before uninstalling, then Restore From a Code after installing.
-  The in-app updater will (correctly) refuse the new-key APK with a "didn't pass
-  the safety check" message, so say "reinstall from GitHub" in the release notes.
+- **Old sideloaded installs** (sideload APKs were retired in 0.0.36): Android
+  won't update them from Play, because the signing key differs. Those players
+  export their save (More → Settings → Save Backup → Export Save), uninstall,
+  install from Google Play, and Restore From a Code.
 - **Google Play installs:** Play re-signs with Google's app signing key, so
   players are not affected. If the old key was ever used as the Play upload key,
   ask Play Console support to reset the upload key and register the new one.

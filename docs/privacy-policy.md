@@ -1,10 +1,9 @@
 # Privacy Policy: Tech Evolution Tycoon
 
-Last updated: 20 November 2026
+Last updated: 10 December 2026
 
 This policy covers the Tech Evolution Tycoon game for Android (package
-`tech.evolution.tycoon`), whether you install it from Google Play or from the
-game's GitHub releases. "We" and "the developer" mean the independent
+`tech.evolution.tycoon`), which is available only from Google Play. "We" and "the developer" mean the independent
 developer who makes the game.
 
 ## In short
@@ -15,8 +14,8 @@ developer who makes the game.
   unless you choose to include it in feedback you send.
 - If you **choose** to sign in with **Google Play Games**, Google stores a cloud
   copy of your save under your Google account.
-- Copies installed from **GitHub** check GitHub for updates. That check sends
-  nothing about you.
+- Google Play delivers updates. The game doesn't check for or download updates
+  itself.
 - If you **choose** to send feedback, your email app opens with a message you
   can read and edit before sending. Nothing is sent unless you send it.
 
@@ -60,7 +59,7 @@ some actions; you can turn **Vibration** off in Settings.
 
 ## Google Play Games (optional)
 
-On copies installed from Google Play you can sign in with Google Play Games in
+You can sign in with Google Play Games in
 More > Settings > Account. You don't have to: every part of the game works
 without signing in.
 
@@ -82,27 +81,9 @@ To delete the cloud save, remove the game's data from your Google Play Games
 profile or your Google Account settings. To stop using it, sign out of Play
 Games or turn off Auto cloud save.
 
-## Update checks (GitHub copies only)
-
-Copies installed from the game's GitHub releases check whether a newer version
-exists by asking GitHub (`api.github.com`) for the latest release. The request
-contains no save, name, account or advertising ID, and the developer doesn't
-receive it. GitHub handles it under its own privacy statement:
-https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
-
-If you tap **Update**, the game downloads the new version from GitHub and opens
-Android's installer.
-
-Copies installed from Google Play do not do any of this. Google Play delivers
-their updates.
-
 ## Permissions
 
-- **Internet:** used for the optional Play Games cloud save, and on GitHub
-  copies for the update check and download.
-- **Install other apps** (GitHub copies only): lets the game hand a downloaded
-  update to Android's installer when you tap Update. The Google Play version
-  does not have this permission.
+- **Internet:** used only for the optional Play Games sign-in and cloud save.
 - **Notifications:** asked for only when you turn on the away-time reminder.
 - **Vibration:** for light feedback on taps; can be turned off in Settings.
 - **Run at startup:** lets Android keep a reminder you turned on after the
@@ -128,7 +109,7 @@ information.
 
 Your save stays on your device unless you choose Play Games cloud save, which
 Google protects as part of its own service. Connections the game makes to
-Google and GitHub use encrypted HTTPS.
+Google use encrypted HTTPS.
 
 ## Changes to this policy
 

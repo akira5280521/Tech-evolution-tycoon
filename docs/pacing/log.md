@@ -120,3 +120,60 @@ It was left unedited in this PR. Updating it is Andrew's call. Items still open 
 - **Phase 2:** era looks and sound (no era themes in src); Focus era (not in src).
 - **Phase 3:** the workbench and parts catalog steps 1–2 are largely built (Build Bench). Still check: monitors, the jumper puzzle, optical drives, boot screens (not in src), colours and collecting, period build challenges.
 - **Phase 4:** garage-to-campus HQ (in progress: HQ floors and rooms); rival companies; anniversaries (started); Museum completion and vintage parts; desk scene; more research uses for data; a third prestige layer; parts as materials (see the Dec 5 materials proposal); software track; Space Age world (only the `src/lib/worldSpace.js` draft exists); free-build mode; translations.
+
+## 2026-12-08, CT — Pace sim: servers on (PR 2, opt-in profile)
+
+(Kept as its own appended section so it doesn't collide with PR #217's PR 1 entry in this file.)
+
+- Why: the bot only ever ran the six starter Inland 601s. `tryServerRd` kept parts with `rd > 0` (only `tab601` has it; real machines use `work`), and research followed the era-gate chains only, so no `srv-`/`pwr-`/`cool-` project started and no machine opened. Plan: `/workspace/audits/pace-sim-plan-2026-12-08.md`.
+- What: a new opt-in `servers: true` profile in `src/lib/paceSim.js` (CLI `--servers`, side by side with `--compare`). The legacy profiles are unchanged; `npm run sim:pace` output is byte-identical to main 56eed68 (sha256 `11dfe0f2...b74a` both). No game balance, offline speed or cap changes; sim code only.
+- How the servers-on bot plays (after the starter Inland 601s, once the servers room is built):
+  - Research: the era-gate project first when it can start (as before); otherwise make the best open machine runnable (its power, cooling, disk, rack network), then a bigger disk or network if the room is short with nothing to buy, then the machine or the better power/cooling unit that adds the most R&D a second per dollar over the best buy already open, per R&D point of research still to do. Machine research waits when an era-gate project the lab can start is at least half paid for.
+  - Buying: fix the room's first shortage when the cash is there; then buy the machine with the best R&D a second per dollar, valued with its full support bundle (`bundleValue`: the game's own `purchasePart` + `plantShort` on a copy of the save, up to 64 support parts; the shop's `partValue` gives up after 16, which hid every first rack server). Spend up to max(15 min of income, 10% of cash) per machine bundle, at most 2 machines installing at once, one look a sim minute. Materials the next era's bill needs are never spent.
+- Results (`docs/pacing/servers-on-2026-12-08.md`, wall time about 25 min for both modes):
+
+| Profile | Milestone | Starter-only (legacy) | Servers on | Drift |
+|---|---|---|---|---|
+| Nonstop | First prestige | 6h 1m | 6h 23m | +22m (+6%) |
+| Nonstop | Quantum | 3d 4h | 1d 19h | -1d 8h (-43%) |
+| Nonstop | First fork | 6d 10h | 4d 10h | -1d 23h (-31%) |
+| Casual | First prestige | 1d 11h | 1d 11h | 0 |
+| Casual | Quantum | 9d 20h | 11d 7h | +1d 11h (+15%) |
+| Casual | First fork | not reached (21-day cap) | 18d 5h | reached |
+
+- Nonstop: early eras +3-7% (cash goes into machines), then the extra R&D clears the research-bound late gates: Quantum 43% sooner. Casual: Supercomputers arrives 3d 15h vs 1d 2h (cash spent on machines in short sessions slows the $25B earn gate), so Quantum is later, but the fork is now reached (18d 5h).
+- 4F machines installed per era, servers on, nonstop (exact counts at the era's first arrival; peak = most while it was the newest era, any run; tab/room/rack; tier = hqFill density tier 1, 2, 3 = 3-7, 4 = 8+):
+
+```
+Mainframes (1951) @ 47m: arrival 6 (tab 6, room 0, rack 0) tier 3 tab 1931; peak 7 (tab 6, room 1, rack 0) tier 3 room 1951
+Germanium Refinery (1948) @ 51m: arrival 6 (tab 6, room 0, rack 0) tier 3 tab 1931; peak 8 (tab 6, room 2, rack 0) tier 4 room 1951
+Transistors (1954) @ 54m: arrival 6 (tab 6, room 0, rack 0) tier 3 tab 1931; peak 10 (tab 6, room 4, rack 0) tier 4 room 1954
+Silicon Still (1959) @ 57m: arrival 6 (tab 6, room 0, rack 0) tier 3 tab 1931; peak 13 (tab 6, room 7, rack 0) tier 4 room 1959
+Wafer Bench (1960) @ 1h 4m: arrival 6 (tab 6, room 0, rack 0) tier 3 tab 1931; peak 31 (tab 6, room 25, rack 0) tier 4 room 1959
+Integrated Circuits (1965) @ 1h 56m: arrival 23 (tab 6, room 17, rack 0) tier 4 room 1959; peak 31 (tab 6, room 25, rack 0) tier 4 room 1959
+Minicomputers (1965) @ 1h 57m: arrival 24 (tab 6, room 18, rack 0) tier 4 room 1959; peak 32 (tab 6, room 26, rack 0) tier 4 room 1959
+Microprocessors (1971) @ 2h 1m: arrival 24 (tab 6, room 18, rack 0) tier 4 room 1959; peak 50 (tab 6, room 44, rack 0) tier 4 room 1970
+Home Computers (1977) @ 3h 47m: arrival 49 (tab 6, room 43, rack 0) tier 4 room 1967; peak 56 (tab 6, room 50, rack 0) tier 4 room 1967
+Game Consoles (1977) @ 4h 37m: arrival 56 (tab 6, room 50, rack 0) tier 4 room 1967; peak 69 (tab 6, room 63, rack 0) tier 4 room 1977
+Supercomputers (1982) @ 5h 11m: arrival 60 (tab 6, room 54, rack 0) tier 4 room 1967; peak 78 (tab 6, room 72, rack 0) tier 4 room 1977
+Workstations (1985) @ 6h 8m: arrival 68 (tab 6, room 62, rack 0) tier 4 room 1967; peak 80 (tab 6, room 74, rack 0) tier 4 room 1985
+Laptops (1988) @ 11h 55m: arrival 71 (tab 6, room 65, rack 0) tier 4 room 1967; peak 80 (tab 6, room 74, rack 0) tier 4 room 1985
+Dial-up Web (1991) @ 17h 22m: arrival 71 (tab 6, room 65, rack 0) tier 4 room 1967; peak 80 (tab 6, room 74, rack 0) tier 4 room 1985
+Multimedia PCs (1993) @ 17h 32m: arrival 71 (tab 6, room 65, rack 0) tier 4 room 1967; peak 81 (tab 6, room 75, rack 0) tier 4 room 1985
+3D Accelerators (1996) @ 17h 53m: arrival 77 (tab 6, room 71, rack 0) tier 4 room 1967; peak 84 (tab 6, room 78, rack 0) tier 4 room 1977
+Graphics Cards (1999) @ 23h 57m: arrival 77 (tab 6, room 71, rack 0) tier 4 room 1985; peak 87 (tab 6, room 81, rack 0) tier 4 room 1985
+Cloud Datacenters (2006) @ 1d: arrival 77 (tab 6, room 71, rack 0) tier 4 room 1985; peak 91 (tab 6, room 85, rack 0) tier 4 room 1985
+Smartphones (2007) @ 1d 7h: arrival 91 (tab 6, room 85, rack 0) tier 4 room 1985; peak 105 (tab 6, room 99, rack 0) tier 4 room 1985
+Tablets (2010) @ 1d 12h: arrival 97 (tab 6, room 91, rack 0) tier 4 room 1985; peak 110 (tab 6, room 104, rack 0) tier 4 room 1985
+RGB Battlestations (2015) @ 1d 12h: arrival 110 (tab 6, room 104, rack 0) tier 4 room 1985; peak 116 (tab 6, room 110, rack 0) tier 4 room 1985
+AI Accelerators (2016) @ 1d 12h: arrival 116 (tab 6, room 110, rack 0) tier 4 room 1985; peak 148 (tab 6, room 142, rack 0) tier 4 room 1985
+Quantum Servers (2019) @ 1d 19h: arrival 128 (tab 6, room 122, rack 0) tier 4 room 1985; peak 170 (tab 6, room 164, rack 0) tier 4 rack 1995
+VR Headsets (2020) @ 2d 7h: arrival 170 (tab 6, room 164, rack 0) tier 4 rack 1995; peak 280 (tab 6, room 274, rack 0) tier 4 rack 1995
+Chatbots (2022) @ 4d 2h: arrival 280 (tab 6, room 274, rack 0) tier 4 rack 1995; peak 285 (tab 6, room 279, rack 0) tier 4 rack 1995
+```
+
+  Eras before Mainframes are 0-6 tabulators (6 from Jacquard Loom on). The casual table is in `servers-on-2026-12-08.md`.
+- What the counts say for the 4F bands (1-2 / 3-7 / 8+): with a bot that buys machines, the room passes 8 machines 21 minutes after Mainframes (first Mark 1 at 1h 8m, 8+ at 1h 8m because the six tabulators count) and stays far above 8 for the rest of the game (peak 285). Tiers 1-2 never show in a servers-on run; tier 3 only shows with tabulators alone. The bot never buys a rack-group server (1989+): by the game's own costs a room machine plus its generator and air conditioner keeps beating a first rack server with its supplies, fans and network. The "rack" look still appears from 1995 because hqFill picks the family by the newest machine's year (a 1995 room-group supercomputer).
+- Bot behaviour notes: "machines installing" is the most common wait (2 at a time); no stalls past the 21-day cap in either profile. Final room counts read 0 because the last state is the fresh run right after the fork.
+- Checks: lint clean; unit 771/771 (763 on main + 8 new in `tests/unit/paceSimServers.test.js`); legacy `npm run sim:pace` byte-identical to main; e2e not needed (only `src/lib/paceSim.js`, `scripts/sim/pace.js`, tests and docs changed; CI runs it anyway).
+- Not decided: whether servers-on becomes the pacing baseline (it moves nonstop Quantum 3d 4h -> 1d 19h and casual 9d 20h -> 11d 7h). The legacy profile stays the comparable baseline until Andrew says otherwise.

@@ -3,10 +3,13 @@
 //   npm run sim:pace
 //   node scripts/sim/pace.mjs --out docs/pacing/baseline-2026-11-24.md
 //   node scripts/sim/pace.mjs --profile active
+//   node scripts/sim/pace.js --servers            (opt-in servers-on bot)
+//   node scripts/sim/pace.js --compare            (starter-only vs servers on,
+//                                                  plus 4F machines per era)
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { formatDuration, reportMarkdown, runPacing, runProfile } from "../../src/lib/paceSim.js";
+import { compareMarkdown, formatDuration, machineLines, reportMarkdown, runCompare, runPacing, runProfile } from "../../src/lib/paceSim.js";
 
 function arg(name, fallback = null) {
   const i = process.argv.indexOf(`--${name}`);
@@ -19,32 +22,60 @@ const profile = arg("profile");
 const title = arg("title", "Pacing report");
 const note = arg("note", "");
 const out = arg("out");
+const servers = process.argv.includes("--servers");
+const compare = process.argv.includes("--compare");
+
+function writeOut(md) {
+  if (out) {
+    const path = resolve(out);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, md);
+    console.log(`wrote ${path}`);
+  } else {
+    process.stdout.write(md);
+  }
+}
+
+if (compare) {
+  const cmp = runCompare();
+  for (const [mode, run] of [["starter-only", cmp.base], ["servers on", cmp.on]]) {
+    for (const [label, r] of [["active", run.active], ["idle", run.idle]]) {
+      console.log(`${mode} ${label}: prestige ${formatDuration(r.firstPrestige)}, quantum ${formatDuration(r.quantum)}, fork ${formatDuration(r.firstFork)} (${r.stopped}, ${r.steps} steps)`);
+    }
+  }
+  writeOut(compareMarkdown(cmp, { title }));
+  console.error(`sim finished in ${((Date.now() - started) / 1000).toFixed(1)}s`);
+  process.exit(0);
+}
 
 let run;
 if (profile === "active" || profile === "idle") {
-  const one = runProfile(profile);
+  const one = runProfile(profile, { servers });
   run = { active: profile === "active" ? one : null, idle: profile === "idle" ? one : null, startedAt: one && 0 };
   const r = one;
   console.log(`${profile}: prestige ${formatDuration(r.firstPrestige)}, quantum ${formatDuration(r.quantum)}, fork ${formatDuration(r.firstFork)} (${r.stopped}, ${r.steps} steps)`);
 } else {
-  run = runPacing();
+  run = runPacing({ servers });
   for (const [label, r] of [["active", run.active], ["idle", run.idle]]) {
     console.log(`${label}: prestige ${formatDuration(r.firstPrestige)}, quantum ${formatDuration(r.quantum)}, fork ${formatDuration(r.firstFork)} (${r.stopped}, ${r.steps} steps)`);
   }
 }
 
-const md = reportMarkdown(run.active && run.idle ? run : {
+let md = reportMarkdown(run.active && run.idle ? run : {
   active: run.active || run.idle,
   idle: run.idle || run.active,
 }, { title, note });
 
-if (out) {
-  const path = resolve(out);
-  mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, md);
-  console.log(`wrote ${path}`);
-} else {
-  process.stdout.write(md);
+// Servers on: one line per era of 4F machines installed.
+if (servers) {
+  const parts = [md];
+  for (const [label, r] of [["Nonstop (active)", run.active], ["Casual (idle sessions)", run.idle]]) {
+    if (!r) continue;
+    parts.push(`## ${label}: 4F machines installed per era (servers on)\n\n\`\`\`\n${machineLines(r).join("\n")}\n\`\`\`\n`);
+  }
+  md = parts.join("\n");
 }
+
+writeOut(md);
 
 console.error(`sim finished in ${((Date.now() - started) / 1000).toFixed(1)}s`);

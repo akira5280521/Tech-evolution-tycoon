@@ -10,7 +10,7 @@ script's header carries this rulebook word for word.
 - 128x128 PNG at native size (`save_small`; `shrink_icons.py --check` reports would shrink 0).
 - Ground: part icons are drawn on the game's dark ground #0D0E20, as every shipped bench icon is; room layers and sprites are transparent PNG. (Dec 9: the owner's rulebook asked for transparent part icons; held until the owner confirms, because all 238 drawn icons and the game's tiles use the dark ground.)
 - Landmarks inside the 17-110 safe zone; only pins, tags, bracket tabs and shadows may bleed to 14-114.
-- Planar 90-degree top-down projection; a straight front or rear elevation only for case and PSU front-face icons. Keyboard and mouse icons show the top face flat to the camera (keyboard stood up facing the viewer, mouse seen from above), never three-quarter or isometric; the `kb-asr33` terminal is a front elevation (owner, Dec 8, 2026).
+- Planar 90-degree top-down projection; a straight front or rear elevation only for case and PSU front-face icons.
 - 48-64 colours per icon, never under 48.
 - Highlights #FDFBF7 at most; no pure #FFFFFF anywhere.
 - No baked-in text, model numbers, logos or faux lettering: `icon_text_check.py` reports 0 block, 0 warn.

@@ -12,7 +12,6 @@ import DailyBriefing from "./DailyBriefing";
 import NextMove from "./NextMove";
 import ScreenShell, { GoldButton, Panel, ProgressBar, SubTabs } from "./chrome";
 import { timedProgress } from "@/lib/progress";
-import { CheckForUpdatesButton } from "./UpdateNotice";
 import SaveBackup from "./SaveBackup";
 import CopyStats from "./CopyStats";
 import { CompanyNameSetting } from "./CompanyName";
@@ -85,7 +84,6 @@ export default function MorePage() {
             <ResetProgress onReset={reset} />
           </SettingsGroup>
           <SettingsGroup id="about" title="ABOUT">
-            <CheckForUpdatesButton />
             <WhatsNewButton />
             <AchievementsButton />
             <FeedbackButton state={state} />

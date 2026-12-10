@@ -1,0 +1,290 @@
+TET v5 SotN SPRITE + ICON SPEC (for Claude, D-10 and later batches)
+From Grok (Game Dev) for Andrew Wiggins. Dec 10, 2026, CT. Baseline: main ae9748d (v0.0.37).
+Everything below comes from Andrew's locked rules (Dec 5-10), docs/art-rulebook.md, docs/game-rules.md,
+Claude's own scripts/art pipeline, and the way Grok built the v5 B2/1F room mockups. Numbers marked (rec) are
+RECOMMENDED values because no number is recorded anywhere. Nothing here is a new rule from Grok.
+
+0. SCOPE AND ORDER OF AUTHORITY
+- Andrew's message wins, then docs/art-rulebook.md, then this spec. Where they disagree, section 8 lists it. Do not guess.
+- D-10 is Claude's lane (public/icons/**, scripts/art/**). Approved icons outside the D-10 ids stay byte-identical.
+- No merge without Andrew's go. No APK/AAB. No Drive upload unless Andrew asks. Never print any key or secret.
+- Anything AI-generated or rough is a TEMPORARY PLACEHOLDER and must be called that. Final art is hand-placed pixels
+  drawn in code from the palette tables (Retro Diffusion only after a free estimate and Andrew's OK: Grok's v5 work used none).
+
+1. LOCKED RULES (all must hold; the QA in section 4 checks the measurable ones)
+R1  Canvas: 128x128 PNG, native size, saved with save_small (shrink_icons.py --check must report would shrink 0). Integer
+    nearest-neighbour scaling only; the game draws icons with image-rendering: pixelated.
+R2  Ground: repo bench/museum icons are OPAQUE on the game ground #0D0E20 = (13,14,32); floor shadow (7,8,20). (Room layers and
+    sprites are transparent PNG with alpha 0 or 255 only.) Transparent part icons are held until Andrew confirms.
+    Never use (13,14,32) or (7,8,20) inside the object: QA treats them as ground. Deepest in-object tones: #05040d (5,4,13),
+    #0b0d14 (11,13,20) ink, #0d0b1e (13,11,30).
+R3  Camera, no 3/4 or isometric or 2.5D, ever:
+    - flat straight top-down: motherboards, top-down CPUs, laid-flat cards;
+    - straight front elevation: front-panel systems, GPUs, RAM sticks, cases, racks;
+    - KEYBOARDS AND MICE: TOP FACE FLAT TO THE CAMERA (Andrew, Dec 8). Keyboard = the key field seen straight on, as if stood
+      up facing the viewer. Mouse = seen from straight above, cable leaving the TOP edge. No visible front, side or underside
+      face, no pad, no vanishing lines. Depth comes only from bevel bands, shading and a small dithered floor shadow.
+R4  Framing: about 5 bold macro landmarks, centred inside x18-110 / y18-110. Pins, tags, bracket tabs and the floor shadow
+    may bleed to 14-114, nothing else. Must read at 64 px and inside the 1.4x PartRow crop (about the centre 91 px of the 128).
+R5  Palette: 48-64 colours counted over the whole image including ground (rulebook_check.py counts the same way).
+    4-6 value steps per material, hue-shifted: cool violet/indigo shadows, saturated mids, warm amber/ochre highlights.
+    Highest light #FDFBF7; no #FFFFFF anywhere. No flat fills: every large face carries a ramp step change or dither.
+R6  Light, two sources: warm key from the TOP LEFT; cool slate/navy bounce from the LOWER RIGHT. Deep shadow sides
+    (#0d0b1e / #05040d). 1 px specular rim on the lit (top/left) edges, drawn as the top ramp step. Half-step dithered falloff.
+R7  Dither: ordered Bayer 4x4 or 2x2 checker only, only where two ramp steps meet, tapered out, never a noisy full field.
+R8  Outlines: tinted, never pure black. Ink ramp R['ink'] = (11,13,20) / (18,22,34) / (26,32,48): the lightest step (26,32,48) on the top/left (lit) edges,
+    the darkest (11,13,20) on the bottom/right (this is exactly what Icon.outline() does). Selective: drop the outline where a lit rim does the job. No (0,0,0) anywhere.
+R9  Pixel discipline: zero anti-aliasing, blur, gradients, soft glow, sharpening halos or mixed pixel sizes. Every pixel is a
+    palette entry placed on purpose.
+R10 Zero baked-in text, letters, numbers, model numbers, logos, badges, parody marks (ROC included), faux lettering.
+    Real badges live in docs/reference notes only ("not drawn on icon"). Parody names live only in display text.
+R11 Reference photo first. Match the real model's shape, colours, key/button layout and proportions. Log the photo (source,
+    what it showed) in the script docstring. Flag any detail the photo does not confirm. Never trace, paste or downsample a photo.
+R12 Approved art is never redrawn without Andrew's word. v1 / chibi / FF6-hybrid art is reference only.
+R13 Bevels on every body, surface grain on rough materials, a grounded floor shadow in (7,8,20) offset down-right and
+    drawn at half density (checker cells), 2-4 px (repo shadow_rect default offset is 4,4).
+R14 Each icon is checked at 1x, 8x, phone size and 64 px, frame by frame, before it is shown. Contact sheet next to the photo.
+
+2. BUILD RECIPE (use the repo's own pipeline so results match the 6510 / 68030 / Orchard I look)
+S1  New script scripts/art/<name>.py (never edit approved scripts). Header docstring = the rulebook block word for word
+    (rulebook_check.py verifies it) + the photo log. Add the script to rulebook_check.py SCRIPTS only if it should be audited.
+S2  Reuse the helpers: from icon_batch0 import R, Icon, shadow_rect, GROUND, SHADOW, RIM   (Icon has put/raw/box/dither/outline/rim/image);
+    from icon_batch1 import box3, ellipse, floor_shadow, finish, cap_colours, half_ramp, richen; from shrink_icons import save_small.
+    R has these ramps: ink, pcbg, pcbb, alu, chip, gold, brown, beige, copper, teal, amber, tape. Keycap greys, mouse plastics,
+    wood and the blue/red glow ramps do not exist yet: add each as a new entry of 4-6 hue-shifted RGB steps, dark to light,
+    sampled from the photo and then shifted (cool in the shadows, warm in the lights). Put new ramps in the new script, not in icon_batch0.
+S3  Draw flat shapes with Icon.box / rect loops in the TOP-FACE view only. Keyboard recipe (rec): keycap pitch 4 px (3 px cap +
+    1 px gap) for a full-size board of about 92 px; cap = lit top row (+2 steps), body (+0), dark bottom row (-1);
+    group gaps between blocks; case border 2-3 px with a lit top/left edge. Mouse recipe: one rounded shell polygon, two
+    button fields split by a 1 px seam, wheel as a 3x5 ribbed block, cable as a 1 px curve that stays inside y>=18.
+S4  Light pass: finish(ic) already does: split floor shadow -> richen() -> outline() -> cold rim on the right edge -> paint on ground.
+    richen() lights each material from L=(-0.55,-0.65,0.52) using distance-from-edge as height, moves pixels up to +/-5 half-steps
+    along the half-ramp (3n-2 colours per ramp), with a 4x4 Bayer matrix as the ordered dither, a specular step on metal/glass
+    at dot>0.9, and a cool bounce on down-facing hard materials. Emitters (LEDs, screens, glow) are skipped: set them by hand.
+    Do not stack a second blur or shading pass on top.
+S5  After finish() returns the image, add the 1 px WARM specular rim by hand: recolour the first pixel inside the outline along the
+    top and left lit edges to the top ramp step of that material (never above #FDFBF7, never #FFFFFF). finish() already adds the cool
+    rim (70,104,168) on the right; both stay. Emitters (LEDs, glows) are set by hand and are not shaded.
+S6  Cap colours: cap_colours(im, 64) folds the rarest colours into the nearest kept one (creates no new colours). If the count is
+    under 48, add half-steps or real detail, not noise.
+S7  Save with save_small(im, path). Re-running the script must give byte-identical files (hash twice).
+S8  Landmarks first: before shading, place the 5 landmarks of the item and check them inside x18-110 / y18-110. Then add detail.
+S9  Silhouette: each icon must have a different, recognisable outline from its siblings (60HE vs K70 vs Model M; the three
+    ball/optical mice). Check against the sibling sheet at 64 px.
+S10 No text: do not import a font helper. Indicator lights are 1-2 px lit dots, labels are blank plates or omitted.
+
+3. PER-ICON FILL-IN BLOCK (copy once per icon into the script docstring and the PR notes)
+  id:                  museum/<id>   (public/icons/museum/<id>.png)
+  display name / year: <game name> / <game year>
+  real counterpart:    <maker model, dates>      status: CONFIRMED | PARTIAL
+  reference photo:     <url> checked <date>; shows: <colours, layout, what it proves>
+  camera:              top face flat to camera (keyboard stood up / mouse from above, cable at top)  [or front elevation if Andrew says so]
+  5 landmarks:         1..5, each with its approximate box inside x18-110 / y18-110
+  ramps:               <material>: 4-6 RGB steps (dark to light), source colour from the photo
+  light:               warm key top-left, cool bounce lower-right, 1 px specular on lit edges
+  NOT DRAWN badge:     <real badge/label/logo, reference only>
+  unconfirmed:         <details the photo does not show; what was done instead>
+  QA:                  colours N | bbox x0,y0-x1,y1 | 64px IoU | strays | caption rows 0 | rulebook_check | icon_text_check
+  status line:         "TEMPORARY PLACEHOLDER until Andrew approves" unless he has approved it
+
+4. QA CHECKLIST (automatable first; run all before showing anything)
+A1  python3 scripts/art/shrink_icons.py --check             -> would shrink 0 (128x128 native, no 1024 leftovers)
+A2  palette count: 48 <= colours <= 64 over the whole image (PIL getcolors); report the number.
+A3  highlights: no (255,255,255); no pixel with any channel above (253,251,247) = #FDFBF7; no (0,0,0).
+A4  alpha/background: icons are RGB with corner pixel == (13,14,32); room sprites are RGBA with alpha only 0 or 255 and
+    zero semi-transparent pixels.
+A5  anti-aliasing: no edge pixel whose colour is a blend of ground and its neighbour; every colour is a palette entry used >= 1
+    time on purpose; no singleton speckles (Grok's icon_qa.py counts ground-blend edge pixels and stray pixels).
+A6  safe box: bbox of all non-ground, non-shadow pixels inside x14-114 / y14-114 (FAIL) and the five landmarks inside x18-110 / y18-110;
+    bbox centre within about 10 px of (64,64) (rec).
+A7  64 px read: nearest-neighbour 128->64->128 keeps the silhouette (IoU >= 0.85, rec; the repo CPUs score 0.94-0.97) AND eyeball a
+    linear 64 px downscale (Gemini's sheet asks for the linear one) next to the photo.
+A8  landmarks: >= 3 distinct macro regions of >= 40 px at 64 px (rec), and the 5 named landmarks each visible by eye.
+A9  text/logo: python3 scripts/art/icon_text_check.py <files> -> 0 BLOCK, 0 WARN (needs tesseract). Fallback when tesseract is absent:
+    no connected blob <= 9 px tall and >= 5 px wide, and no run of >= 3 glyph-sized blobs on one row, outside the main body
+    (that is the heuristic that found all 13 baked captions at ae9748d).
+A10 rulebook: python3 scripts/art/rulebook_check.py (0 failing) if the new script is registered there.
+A11 byte-identity: run the script twice and compare hashes; git diff --stat public/icons shows ONLY the D-10 ids.
+A12 shape check: camera rule - the icon shows one flat face; no second face (no side wall, no front lip, no pad/mat ellipse).
+Manual M1-M6: 8x zoom frame by frame for stray, clipped, seamed or doubled pixels; phone size (1x and 1.4x crop); side by side
+with the reference photo AND two sibling icons for the same light and outline weight; confirm every landmark; confirm the
+silhouette differs from its siblings; label the sheet "TEMPORARY PLACEHOLDER" unless approved.
+
+5. D-10 ID LIST (20 museum peripherals at ae9748d; baseline QA is in museum-baseline-ae9748d.txt)
+All 20 currently FAIL A6 (art bleeds to x3-127). The 13 in group A also FAIL A2 (7-17 colours) and A9 (baked caption).
+Group A, REDRAW, baked text + old 7-17 colour palette (13): kb-60he kb-asr33 kb-extended kb-g15 kb-k70 kb-modelf kb-modelm kb-natural
+    ms-alto ms-green ms-lisa ms-mx518 ms-wooden
+Group B, REDRAW, no text but 3/4 mouse on a pad, fails R3 (5): ms-deathadder ms-intellimouse ms-mouseman ms-optical ms-superlight
+Group C, VERIFY, no text, already near top-face, only fail the safe box (2): kb-blackwidow kb-magic
+    -> re-frame only if Andrew wants all 20 uniform; he has not said so.
+Pre-filled data from reference-lock.md (Dec 10 refresh):
+
+[A] kb-60he  "Hooting 60HE"  2022  lock:CONFIRMED
+    real: Wooting 60HE, first batch shipped Jun-Aug 2022 (Wooting posts), magnetic Hall-effect switches; announced late ...
+    colour cues: Black 60% board, black keys with front-printed legends, optional yellow strap, RGB underglow.
+    5 landmarks: 1. Compact black 60% slab (about 3:1 wide) | 2. Yellow strap loop at the upper-left corner | 3. Five rows of black keys with no function row or arrows | 4. Thick black chassis rim | 5. Thin RGB glow strip along the edge
+    photo: https://cdn.mos.cms.futurecdn.net/oQaqiCa4RjBFmjydjqgRuC-1920-80.jpg
+    unconfirmed: Announce date not re-verified this pass.
+[A] kb-asr33  "Teletypo Model 33 ASR"  1963  lock:CONFIRMED
+    real: Teletype Model 33 ASR (automatic send-receive with paper-tape reader/punch), introduced 1963
+    colour cues: Cream upper housing, grey round-topped keys, olive-green tape unit and base, paper roll on top.
+    5 landmarks: 1. Cream upper housing box across the top | 2. Paper roll/platen bulging on top with a paper sheet | 3. Bank of round grey keycaps in staggered rows at the front | 4. Olive-green paper-tape reader/punch block on the left | 5. Olive base/stand under the cream housing
+    photo: https://commons.wikimedia.org/wiki/File:ASR-33_at_CHM.agr.jpg
+    NOTE: OPEN: this tile is a whole terminal (printer + keyboard + tape unit). Its landmarks read as a front elevation, not a top face. Default until Andrew says otherwise: straight FRONT ELEVATION of the terminal. Flag it, do not guess.
+[A] kb-extended  "Orchard Extended Keyboard"  1987  lock:CONFIRMED
+    real: Apple Extended Keyboard (M0115), 1987, Apple Desktop Bus, 105 keys
+    colour cues: Platinum-beige case with grey-beige keys, indicator LEDs top-right, deep serrated body.
+    5 landmarks: 1. Wide platinum slab | 2. 15 function keys across the top | 3. Three LED indicators at the top-right | 4. Numeric keypad plus arrow and editing cluster on the right | 5. Long spacebar and a logo spot at the lower-left of the case
+    photo: https://commons.wikimedia.org/wiki/File:Apple_Extended_Keyboard_M0115.jpg
+[A] kb-g15  "Logiclick G15"  2005  lock:PARTIAL
+    real: Logitech G15 (first G-series keyboard), launched Oct 2005, $79.99, 18 G-keys, fold-up LCD, blue backlight ...
+    colour cues: Silver and black frame, blue-lit keys, tilting LCD pod on top.
+    5 landmarks: 1. Raised LCD pod centred on top | 2. Block of G-keys down the left side | 3. Blue-lit keys on a dark base | 4. Silver trim bar framing the keys | 5. Palm rest across the front
+    photo: https://commons.wikimedia.org/wiki/File:Logitech_G15_Keyboard.jpg
+    unconfirmed: Photos may be the 2005 v1 or the later refresh; not confirmed which. Key counts for the G-key block not confirmed from a source.
+    NOTE: Photo may be v1 or the later refresh (unconfirmed). LCD pod and G-key count are PARTIAL: flag.
+[A] kb-k70  "Coresail K70"  2013  lock:CONFIRMED
+    real: Corsair Vengeance K70, announced 21 Mar 2013, Cherry MX Red, brushed aluminium top, red backlight
+    colour cues: Black brushed-aluminium plate, red-lit keys, red textured WASD and 1-6 keys, wrist rest.
+    5 landmarks: 1. Black brushed-metal plate across x18-110 | 2. Textured red WASD and 1-6 key cluster | 3. Row of media keys at the top right | 4. Wide wrist rest along the front edge | 5. Floating black keycaps with a thin red under-glow
+    photo: https://cdn.mos.cms.futurecdn.net/e26e2164eb38064140c1a7ba67ef31ab-1920-80.jpg
+    unconfirmed: The PC Gamer image is a product shot (review of the K70).
+    NOTE: Wrist rest is part of the product: keep it as the bottom band of the top face.
+[A] kb-modelf  "Inland Model F"  1981  lock:CONFIRMED
+    real: IBM Model F keyboard (the IBM PC's, 83 keys, buckling spring), made 1981-1985
+    colour cues: Cream-white case, beige keys with a few grey modifiers, square badge top-left.
+    5 landmarks: 1. Wide cream-white slab with a stepped front edge | 2. Left block of function keys in two columns of five | 3. Main letter block of beige keycaps | 4. Long spacebar on the bottom row | 5. Square badge plate at the top-left of the case
+    photo: https://commons.wikimedia.org/wiki/File:IBM_Model_F_XT_keyboard_(German_QWERTZ_layout)....jpg  [URL cut in the lock CSV; exact file name: see reference-lock.csv]
+    unconfirmed: Photo is the German ISO-layout XT variant (US ANSI 83-key layout has the same left F-key block; the Enter shape differs).
+[A] kb-modelm  "Inland Model M"  1985  lock:CONFIRMED
+    real: IBM Model M 101-key keyboard (1391401), family started 1985
+    colour cues: Light grey-cream case, grey and dark-grey keys, badge top-left, indicator LEDs top-right.
+    5 landmarks: 1. Wide light-grey slab with a deep rear edge | 2. Function-key row across the top | 3. Dark-grey modifier keys framing the light letter keys | 4. Numeric keypad and arrow cluster on the right | 5. Square badge top-left and three LEDs top-right
+    photo: https://commons.wikimedia.org/wiki/File:Model_M_1391401_keyboard.jpg
+[A] kb-natural  "Microsquish Natural Keyboard"  1994  lock:PARTIAL
+    real: Microsoft Natural Keyboard, introduced 6 Sep 1994, released Oct 1994, $99.99 (the Win95 Windows/Menu keys came ...
+    colour cues: Cream-white, split gull-wing layout with a raised middle and a wide front palm rest.
+    5 landmarks: 1. Two key halves angled in a V with a gap in the middle | 2. Raised central arch (gull wing) | 3. Wide palm rest across the front | 4. Cream-white body with light keys | 5. Curved overall outline, wider at the front
+    photo: https://commons.wikimedia.org/wiki/File:MicrosoftNaturalKeyboardGen1.jpg
+    unconfirmed: Photo not checked key by key for the absence of Windows keys (the 1994 original has none).
+    NOTE: Gull-wing: from above the split V and the raised centre read only by shading. Do not draw side faces.
+[A] ms-alto  "Copyrox Alto mouse"  1973  lock:CONFIRMED
+    real: Xerox Alto mouse, 1973, three buttons
+    colour cues: Cream-yellow shell, three black buttons in a row, cable with a grey D connector.
+    5 landmarks: 1. Small cream-yellow shell, rounded front | 2. Row of three black buttons at the front | 3. Wire leaving the back | 4. Grey D-sub connector at the cable end (optional) | 5. Slightly flat top
+    photo: https://commons.wikimedia.org/wiki/File:Xerox_Alto_mouse_-_Computer_History_Museum.jpg
+    NOTE: Already a top-view mouse; the redraw is for the baked caption and the 7-colour palette. L5 (flat top) is not a top-view landmark: substitute and flag.
+[A] ms-green  "Microsquish Mouse"  1983  lock:CONFIRMED
+    real: Microsoft Mouse ('green-eyed mouse'), 1983, two green buttons
+    colour cues: Pale yellow shell with two teal-green buttons.
+    5 landmarks: 1. Pale-yellow wedge shell, rounded back | 2. Two teal-green buttons side by side at the front | 3. Cable out the front | 4. Slight shoulder slope toward the back | 5. Pale body against dark teal
+    photo: https://commons.wikimedia.org/wiki/File:The_first_Microsoft_mouse_(2356496571).jpg
+    NOTE: Already a top-view mouse; redraw for the baked caption and 7 colours.
+[A] ms-lisa  "Orchard Lisa mouse"  1983  lock:CONFIRMED
+    real: Apple Lisa mouse, 1983, one button
+    colour cues: Olive-khaki beige square box, one wide button across the front.
+    5 landmarks: 1. Boxy olive-khaki shell, nearly square | 2. Single wide rectangular button across the front | 3. Flat top with a sharp front edge | 4. Cable leaving the bottom edge | 5. Darker seam line under the button
+    photo: https://commons.wikimedia.org/wiki/File:Apple_Museum_(Prague)_Lisa_Mouse_(1983).jpg
+    NOTE: Already a top-view mouse; redraw for the baked caption and 7 colours.
+[A] ms-mx518  "Logiclick MX518"  2005  lock:CONFIRMED
+    real: Logitech MX518, announced Mar 2005, released Apr 2005, 1600 dpi, successor to the MX510
+    colour cues: Dark grey/black shell with dimpled metallic-grey rubber grips.
+    5 landmarks: 1. Asymmetric hump shell | 2. Dimpled rubber side grips | 3. Two big buttons plus a scroll wheel | 4. Two thumb buttons on the left side | 5. Two small dpi buttons behind the wheel
+    photo: https://commons.wikimedia.org/wiki/File:Logitech_MX-518_Old_and_New_Front.JPG
+    NOTE: Already a top-view mouse; redraw for the baked caption and 9 colours. L4 (left thumb buttons) sits on the side wall: show as the two small dark tabs at the left edge, flag it.
+[A] ms-wooden  "Stanbridge wooden mouse"  1964  lock:PARTIAL
+    real: Douglas Engelbart's first mouse prototype (built 1964, shown 9 Dec 1968); the CHM photo is a replica
+    colour cues: Warm walnut wooden box with grain, one red button at the front, braided cable.
+    5 landmarks: 1. Chunky rounded-rectangle wooden block | 2. Warm walnut grain stripes | 3. Single red button on top near the front | 4. Braided cable leaving the front | 5. Metal wheel edge showing at the base
+    photo: https://commons.wikimedia.org/wiki/File:Douglas_Engelbart%27s_prototype_mouse_-_Computer_History_Museum.jpg
+    unconfirmed: The photo is a CHM replica (its placard says so); the original SRI photo is not freely linked. Wheel layout not seen in the photo.
+    NOTE: Photo is a CHM replica. L5 (wheel edge) is not visible from above: replace with the nearest visible landmark and flag it.
+
+[B] ms-deathadder  "Lazer DoomAdder"  2006  lock:PARTIAL
+    real: Razer DeathAdder (original), launched mid-Dec 2006, 1800 dpi, blue lit logo and wheel
+    colour cues: Matte black, deep tall hump, blue light on the logo and wheel (original); the 2013 photo is green.
+    5 landmarks: 1. Tall asymmetric black hump | 2. Left thumb rest curve with two side buttons | 3. Two big buttons with a scroll wheel | 4. Blue-lit wheel (original) | 5. Logo glow spot at the rear
+    photo: https://commons.wikimedia.org/wiki/File:Razer_DeathAdder_2013_Edition-front_oblique-ar_16to10-fs_PNr%C2%B00400.jpg
+    unconfirmed: The photo is the 2013 Edition (green); the original 2006 look is only known from the text (blue).
+    NOTE: Original is BLUE-lit (the 2013 photo is green). No logo shape: a plain blue glow blob only.
+[B] ms-intellimouse  "Microsquish WiseMouse"  1996  lock:PARTIAL
+    real: Microsoft IntelliMouse (first mainstream scroll-wheel mouse), 1996
+    colour cues: Off-white shell; the photo is the 1999 Explorer, silver and white, not the 1996 mouse.
+    5 landmarks: 1. Hump shell with a rounded back | 2. Two big front buttons with a scroll wheel between them | 3. Wheel is a ribbed dark disc | 4. Cable out the front | 5. Off-white body with grey seams
+    photo: https://commons.wikimedia.org/wiki/File:Microsoft_IntelliMouse_Explorer_40A.jpg
+    unconfirmed: No photo of the 1996 original verified (the linked one is the later Explorer); shell colour of the 1996 unit unconfirmed.
+    NOTE: Photo is the 1999 Explorer, not the 1996 mouse: shell colour unconfirmed, flag.
+[B] ms-mouseman  "Logiclick MouseMarshal"  1990  lock:PARTIAL
+    real: Logitech MouseMan (right, left and large versions), 1990 (Logitech's own milestones PDF)
+    colour cues: Grey-white sculpted shell (the ADB unit), black OEM version in the M-S38 photo.
+    5 landmarks: 1. Sculpted right-hand hump, higher on the right | 2. Thumb groove on the left edge | 3. Three buttons (left, small middle, right) | 4. Cable out the front | 5. Two-tone grey-white body
+    photo: https://commons.wikimedia.org/wiki/File:ADB_logitech_mouseman_(2215463902).jpg
+    unconfirmed: Neither Commons photo is confirmed as the 1990 original (the M-S38 is a black OEM unit). The UPI 1991 article fetch got a 403.
+    NOTE: Neither photo is confirmed as the 1990 original: flag.
+[B] ms-optical  "Microsquish WiseMouse Optical"  2000  lock:PARTIAL
+    real: Microsoft IntelliMouse Optical (ambidextrous), introduced Jan 2000, on sale Apr 2000; the IntelliEye sensor fi ...
+    colour cues: White symmetrical shell, silver or white, red sensor light under it.
+    5 landmarks: 1. Symmetrical white hump shell (same on both sides) | 2. Scroll wheel between two buttons | 3. Soft red glow from the sensor (underside, optional edge glow) | 4. Cable out the front | 5. Clean white body with light grey seams
+    photo: https://commons.wikimedia.org/wiki/File:Microsoft_IntelliEye_mouse_1.jpg
+    unconfirmed: The Commons photo is the IntelliEye model (1999), not clearly the 2000 Optical; the 2000 date comes from a secondary summary (the Wikipedia IntelliMouse page).
+    NOTE: Seen from above, the red sensor glow is under the body: draw only a faint 1-2 px red edge light, or none, and flag it.
+[B] ms-superlight  "Logiclick G Pro X Featherweight"  2020  lock:CONFIRMED
+    real: Logitech G Pro X Superlight, announced 18 Nov 2020, under 63 g, wireless
+    colour cues: Smooth matte shell with no holes, small G logo near the back, tiny blue LED near the front (black version); the linked photo is the white version.
+    5 landmarks: 1. Smooth solid hump with no holes | 2. Fine seam line splitting the two main buttons | 3. Small scroll wheel with a silver ring | 4. Thin side thumb buttons on the left | 5. Tiny status LED dot near the front
+    photo: https://cdn.mos.cms.futurecdn.net/UjoRUS3HxUtXdDwLMYz2G5-2048-80.jpg
+    unconfirmed: The black-version photo I used for colour has no recorded source link; the linked photo is the white one. The Commons Superlight photo is the 2023 Superlight 2 (pink), not this model.
+    NOTE: Seen from above, no cable (wireless). Black body is the launch colour; photo is white. Flag the colour choice.
+
+[C] kb-blackwidow  "Lazer Redback"  2010  lock:PARTIAL
+    real: Razer BlackWidow (original), announced Aug/Sep 2010, Cherry MX Blue, NO backlight; the backlit one is the Blac ...
+    colour cues: Matte black, raised keycaps; the 2014 Ultimate photo is green-lit.
+    5 landmarks: 1. Wide matte-black slab | 2. Raised keys with visible gaps | 3. Full-size layout with a numeric pad | 4. Small logo spot at the top right (reference only) | 5. No backlight on the 2010 original, so no glow
+    photo: https://commons.wikimedia.org/wiki/File:Razer_BlackWidow_Ultimate_2014_Elite_Mechanical_Gaming_Keyboard.jpg
+    unconfirmed: No photo of the 2010 original found; the photo is a later model. Original's exact logo spot and side-key layout are unconfirmed.
+    NOTE: No backlight on the 2010 original: do not draw glow. Photo is a later model: flag.
+[C] kb-magic  "Orchard Wonder Keyboard"  2015  lock:PARTIAL
+    real: Apple Magic Keyboard, introduced 13 Oct 2015, wireless, built-in battery charged by Lightning
+    colour cues: Silver aluminium slab, white keys with grey legends, very low profile.
+    5 landmarks: 1. Very thin silver slab, wide and flat | 2. White flat keys in tight rows | 3. Rounded corners on a clean silver border | 4. Full-size layout with a number pad | 5. Short arrow cluster on the bottom right
+    photo: https://commons.wikimedia.org/wiki/File:Apple_Keyboards_2nd_3rd_Gen_right.png
+    unconfirmed: The Commons photo shows two generations side by side; which one is the 2015 Magic Keyboard is not labelled. Model number not verified this pass.
+    NOTE: Photo shows two generations side by side: model unconfirmed, flag. Very thin slab: from above it is just the key field with a silver border.
+
+6. ROOM AND SPRITE ADDENDUM (future v5 room props; Grok built B2/1F this way)
+- Native 360x200. One static BASE PLATE per room and light state (walls, teal dado, windows, beams, floor, EMPTY racks/benches only)
+  plus transparent PROP SPRITES at FIXED anchors that change with game state. Painter's order: base, every cast-shadow PNG, bodies by z.
+- Flat straight-on side-scroller cross-section. Floor lines and beams strictly horizontal. No 3/4, isometric or 2.5D.
+- Focal action, workers and signature machinery inside rows 76-167 (FloorArt.jsx uses object-position 50% 70%); second test: focal props inside the
+  centred 50% x 70% box (x90-269, y30-169). Set dressing may sit outside it.
+- Sprites: RGBA, alpha only 0/255, nearest-neighbour paste, a separate _shadow.png per sprite (drop shadow +2 x, +1 y, plus a 3-row contact band).
+- Characters 40-52 px tall, 5-6 heads, tinted outline, contact shadow; no chibi.
+- Palette-locked ramps of 3-6 hue-shifted steps (Grok's room ramps are in scripts/rooms-v3/pal3.py); ink outlines #0b0d14-#1a2030.
+  Rooms are not capped at 48-64 colours: the Grok heroes use 124 (B2) and 104 (1F). No per-room budget is recorded.
+- No readable text, logos, brands, UI or card frames baked in. Light only from shown sources; glow by hand with ordered dither.
+- Drive names (only when Andrew asks for an upload): "<Contributor> - <Asset>_vN v5 SotN", e.g. "Claude - Icon_kb-modelm_v1 v5 SotN.png".
+
+7. DELIVERABLE FOR D-10
+- One script (or one per group), the 18-20 PNGs in public/icons/museum/, a before/after contact sheet at 4x with the photo beside each,
+  the QA table (A1-A12 values per icon), the unconfirmed-detail list, and a docs/game-rules.md camera wording update only if Andrew
+  approves D-9. Draft PR, no merge, no AAB/APK.
+
+8. CONFLICTS TO SETTLE (flag them, do not pick silently)
+C1 Safe box: Andrew says x18-110; the rulebook says landmarks 17-110 and bleed to 14-114. Use 18-110 for landmarks.
+C2 Ground: Andrew's rules quote #0d0b1e; every shipped icon uses #0D0E20. Keep #0D0E20 for the ground, #0d0b1e / #05040d as the
+   deepest object tones.
+C3 Camera wording: docs/art-rulebook.md says "planar top-down; front elevation only for case and PSU"; Andrew decided keyboards and
+   mice are top-face flat (D-9 would update the docs).
+C4 docs/game-rules.md names ms-intellimouse / ms-optical as the "Dec 8 mouse standard" but both are drawn 3/4 on a pad, so both are in
+   group B and the standard has to be re-based on the new top-face drawings.
+C5 Reference icons: Andrew named 6510, 68030, Alder CPUs, Orchard I and Raster 4090. The shipped bench/v-4090.png is a 12-colour
+   icon with a baked "4090" caption (fails A2, A6, A9), so it cannot be the style reference. Which Raster 4090 file he means
+   is unconfirmed; use c-6510, c-68030 and b-orchard1 as the measurable references.
+C6 kb-asr33 camera (see its NOTE).
+
+9. ANDREW'S DECISIONS (Dec 10, 2026, 2:03 PM CT) - these settle C2, C5, C6 and group C
+D1 Style references: c-6510, c-68030 and b-orchard1 ONLY. The Raster 4090 icons are not a style reference.
+D2 kb-asr33: straight FRONT ELEVATION of the whole Teletype terminal (the exception to top-face-flat).
+D3 kb-blackwidow and kb-magic: REFRAME them too, so all 20 museum icons match (group C moves into D-10).
+D4 Ground: keep #0D0E20 = (13,14,32). #0d0b1e / #05040d stay the deepest in-object tones only.
+Still open: C1 is settled by Andrew's x18-110 rule; C3/C4 wording goes to D-9 (Claude's lane).

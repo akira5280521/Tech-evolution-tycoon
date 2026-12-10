@@ -1,0 +1,86 @@
+FAIL kb-60he.png {'colours_all': 15, 'bbox': (20, 9, 118, 95), 'iou_64': 0.967, 'macro_regions_64px': 4, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: 15 colours (rulebook 48-64, counted over the whole image incl. ground)
+   FAIL: object bbox (20, 9, 118, 95) outside 14-114
+   FAIL: caption-like text rows at y [(9, 17)] (>=3 glyph-sized blobs on one baseline outside the main object)
+   warn: bbox centre (69,52) is >10 px off 64,64 (rec)
+   warn: top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)
+FAIL kb-asr33.png {'colours_all': 17, 'bbox': (19, 9, 113, 103), 'iou_64': 0.964, 'macro_regions_64px': 6, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: 17 colours (rulebook 48-64, counted over the whole image incl. ground)
+   FAIL: object bbox (19, 9, 113, 103) outside 14-114
+   FAIL: caption-like text rows at y [(9, 17)] (>=3 glyph-sized blobs on one baseline outside the main object)
+FAIL kb-blackwidow.png {'colours_all': 61, 'bbox': (3, 7, 124, 95), 'iou_64': 0.963, 'macro_regions_64px': 4, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: object bbox (3, 7, 124, 95) outside 14-114
+   warn: bbox centre (64,51) is >10 px off 64,64 (rec)
+FAIL kb-extended.png {'colours_all': 14, 'bbox': (8, 9, 127, 97), 'iou_64': 0.97, 'macro_regions_64px': 8, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: 14 colours (rulebook 48-64, counted over the whole image incl. ground)
+   FAIL: object bbox (8, 9, 127, 97) outside 14-114
+   FAIL: caption-like text rows at y [(9, 17)] (>=3 glyph-sized blobs on one baseline outside the main object)
+   warn: bbox centre (68,53) is >10 px off 64,64 (rec)
+FAIL kb-g15.png {'colours_all': 16, 'bbox': (8, 9, 127, 107), 'iou_64': 0.975, 'macro_regions_64px': 5, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: 16 colours (rulebook 48-64, counted over the whole image incl. ground)
+   FAIL: object bbox (8, 9, 127, 107) outside 14-114
+   FAIL: caption-like text rows at y [(9, 17)] (>=3 glyph-sized blobs on one baseline outside the main object)
+FAIL kb-k70.png {'colours_all': 15, 'bbox': (8, 9, 127, 97), 'iou_64': 0.975, 'macro_regions_64px': 9, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: 15 colours (rulebook 48-64, counted over the whole image incl. ground)
+   FAIL: object bbox (8, 9, 127, 97) outside 14-114
+   FAIL: caption-like text rows at y [(9, 17)] (>=3 glyph-sized blobs on one baseline outside the main object)
+   warn: bbox centre (68,53) is >10 px off 64,64 (rec)
+FAIL kb-magic.png {'colours_all': 51, 'bbox': (7, 43, 120, 91), 'iou_64': 0.964, 'macro_regions_64px': 4, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: object bbox (7, 43, 120, 91) outside 14-114
+FAIL kb-modelf.png {'colours_all': 14, 'bbox': (8, 9, 127, 97), 'iou_64': 0.973, 'macro_regions_64px': 8, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: 14 colours (rulebook 48-64, counted over the whole image incl. ground)
+   FAIL: object bbox (8, 9, 127, 97) outside 14-114
+   FAIL: caption-like text rows at y [(9, 17)] (>=3 glyph-sized blobs on one baseline outside the main object)
+   warn: bbox centre (68,53) is >10 px off 64,64 (rec)
+FAIL kb-modelm.png {'colours_all': 14, 'bbox': (8, 9, 127, 97), 'iou_64': 0.972, 'macro_regions_64px': 5, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: 14 colours (rulebook 48-64, counted over the whole image incl. ground)
+   FAIL: brighter than #FDFBF7: [(np.uint8(255), np.uint8(255), np.uint8(250))]
+   FAIL: object bbox (8, 9, 127, 97) outside 14-114
+   FAIL: caption-like text rows at y [(9, 17)] (>=3 glyph-sized blobs on one baseline outside the main object)
+   warn: bbox centre (68,53) is >10 px off 64,64 (rec)
+FAIL kb-natural.png {'colours_all': 15, 'bbox': (8, 9, 127, 91), 'iou_64': 0.971, 'macro_regions_64px': 3, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: 15 colours (rulebook 48-64, counted over the whole image incl. ground)
+   FAIL: object bbox (8, 9, 127, 91) outside 14-114
+   FAIL: caption-like text rows at y [(9, 17)] (>=3 glyph-sized blobs on one baseline outside the main object)
+   warn: bbox centre (68,50) is >10 px off 64,64 (rec)
+   warn: top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)
+FAIL ms-alto.png {'colours_all': 7, 'bbox': (33, 9, 93, 119), 'iou_64': 0.929, 'macro_regions_64px': 2, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: 7 colours (rulebook 48-64, counted over the whole image incl. ground)
+   FAIL: object bbox (33, 9, 93, 119) outside 14-114
+   FAIL: caption-like text rows at y [(111, 119), (113, 119)] (>=3 glyph-sized blobs on one baseline outside the main object)
+   warn: only 2 macro regions (>=40 px at 64 px); Andrew wants about 5 bold landmarks (rec: >=3)
+   warn: top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)
+FAIL ms-deathadder.png {'colours_all': 49, 'bbox': (13, 3, 116, 112), 'iou_64': 0.948, 'macro_regions_64px': 4, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: object bbox (13, 3, 116, 112) outside 14-114
+FAIL ms-green.png {'colours_all': 7, 'bbox': (43, 9, 85, 119), 'iou_64': 0.952, 'macro_regions_64px': 2, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: 7 colours (rulebook 48-64, counted over the whole image incl. ground)
+   FAIL: pure #FFFFFF present
+   FAIL: brighter than #FDFBF7: [(np.uint8(255), np.uint8(255), np.uint8(255))]
+   FAIL: object bbox (43, 9, 85, 119) outside 14-114
+   FAIL: caption-like text rows at y [(112, 119)] (>=3 glyph-sized blobs on one baseline outside the main object)
+   warn: only 2 macro regions (>=40 px at 64 px); Andrew wants about 5 bold landmarks (rec: >=3)
+   warn: top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)
+FAIL ms-intellimouse.png {'colours_all': 48, 'bbox': (13, 3, 116, 112), 'iou_64': 0.953, 'macro_regions_64px': 8, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: object bbox (13, 3, 116, 112) outside 14-114
+FAIL ms-lisa.png {'colours_all': 7, 'bbox': (33, 9, 93, 119), 'iou_64': 0.932, 'macro_regions_64px': 2, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: 7 colours (rulebook 48-64, counted over the whole image incl. ground)
+   FAIL: object bbox (33, 9, 93, 119) outside 14-114
+   FAIL: caption-like text rows at y [(111, 119), (113, 119)] (>=3 glyph-sized blobs on one baseline outside the main object)
+   warn: only 2 macro regions (>=40 px at 64 px); Andrew wants about 5 bold landmarks (rec: >=3)
+   warn: top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)
+FAIL ms-mouseman.png {'colours_all': 53, 'bbox': (13, 3, 116, 112), 'iou_64': 0.954, 'macro_regions_64px': 10, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: object bbox (13, 3, 116, 112) outside 14-114
+FAIL ms-mx518.png {'colours_all': 9, 'bbox': (42, 9, 85, 119), 'iou_64': 0.95, 'macro_regions_64px': 1, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: 9 colours (rulebook 48-64, counted over the whole image incl. ground)
+   FAIL: object bbox (42, 9, 85, 119) outside 14-114
+   FAIL: caption-like text rows at y [(111, 119)] (>=3 glyph-sized blobs on one baseline outside the main object)
+   warn: only 1 macro regions (>=40 px at 64 px); Andrew wants about 5 bold landmarks (rec: >=3)
+FAIL ms-optical.png {'colours_all': 64, 'bbox': (13, 3, 116, 112), 'iou_64': 0.946, 'macro_regions_64px': 5, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: object bbox (13, 3, 116, 112) outside 14-114
+FAIL ms-superlight.png {'colours_all': 51, 'bbox': (13, 35, 116, 112), 'iou_64': 0.95, 'macro_regions_64px': 5, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: object bbox (13, 35, 116, 112) outside 14-114
+FAIL ms-wooden.png {'colours_all': 12, 'bbox': (27, 9, 99, 119), 'iou_64': 0.936, 'macro_regions_64px': 2, 'stray_pixels': 0, 'aa_edge_pixels': 0}
+   FAIL: 12 colours (rulebook 48-64, counted over the whole image incl. ground)
+   FAIL: object bbox (27, 9, 99, 119) outside 14-114
+   FAIL: caption-like text rows at y [(111, 119), (113, 119)] (>=3 glyph-sized blobs on one baseline outside the main object)
+   warn: only 2 macro regions (>=40 px at 64 px); Andrew wants about 5 bold landmarks (rec: >=3)

@@ -76,3 +76,14 @@ test("the ? boxes describe the Zaffre cards", () => {
   assert.match(b.text, /16 GB of GDDR6 and a 360 mm all-in-one liquid cooler/);
   assert.match(b.text, /PCI Express 4\.0 card, 270 mm, 360 W/);
 });
+
+// In this file, not parodyNames.test.js, so it doesn't clash with the
+// chipset backfill draft (#236), which adds its own test at that file's end.
+test("Zaffre and Noxic are the Sapphire and Toxic parodies on the two Zaffre GPUs", async () => {
+  const by = Object.fromEntries(BENCH_CARDS.map((c) => [c.id, c]));
+  assert.equal(by["v-zaffre280x"].name, "Zaffre 280X Noxic");
+  assert.equal(by["v-zaffre6900xt"].name, "Zaffre 6900 XT Noxic");
+  const { readFileSync } = await import("node:fs");
+  const guard = readFileSync(new URL("./parodyNames.test.js", import.meta.url), "utf8");
+  for (const w of ['"Sapphire"', '"ATI"', '"Toxic"']) assert.ok(guard.includes(w), `${w} in the parody guard`);
+});

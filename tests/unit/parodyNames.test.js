@@ -72,13 +72,3 @@ test("the RAM and chipset pass names no real product line", async () => {
   const bad = (await strings()).filter((s) => LINES.test(s.text));
   assert.deepEqual(bad.map((s) => `${s.path}: ${s.text}`), []);
 });
-
-test("Zaffre and Noxic are the Sapphire and Toxic parodies on the two Zaffre GPUs", async () => {
-  const { BENCH_CARDS } = await import("../../src/lib/benchParts.js");
-  const by = Object.fromEntries(BENCH_CARDS.map((c) => [c.id, c]));
-  assert.equal(by["v-zaffre280x"].name, "Zaffre 280X Noxic");
-  assert.equal(by["v-zaffre6900xt"].name, "Zaffre 6900 XT Noxic");
-  const REAL_BEHIND = words(["Sapphire", "Toxic", "Radeon", "ATI"]);
-  const zaffre = (await strings()).filter((s) => /Zaffre|Noxic/.test(s.text) && REAL_BEHIND.test(s.text));
-  assert.deepEqual(zaffre.map((s) => `${s.path}: ${s.text}`), []);
-});

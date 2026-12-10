@@ -694,6 +694,18 @@ export function buyFieldEngineers(state) {
 
 // Called with the game clock: start building rooms whose plant just opened,
 // and finish jobs whose time is up. Returns notes for the news.
+// A stage that "started" after `now` means the device clock moved back (or a
+// save came from a phone set ahead). Left alone, readyAt sits in the future
+// and the room or install waits until the clock catches up. Restart it from
+// now with its own length, the same rule as the era set-up bar
+// (settleEraBuildClock in gameConfig.js), so it never waits longer than one
+// real stage.
+export function settleStageClock(job, now) {
+  if (!job || !Number.isFinite(now) || !(job.startedAt > now)) return job;
+  const ms = Math.max(0, (Number(job.readyAt) || 0) - job.startedAt);
+  return { ...job, startedAt: now, readyAt: now + ms };
+}
+
 export function settleStages(state, now) {
   const notes = [];
   if (!state || !Number.isFinite(now)) return notes;
@@ -706,7 +718,8 @@ export function settleStages(state, now) {
     addJob(state, { id: `room-${id}-${now}`, kind: "room", facilityId: id, partId: null, set: "room", startedAt: now, readyAt: now + ms });
   }
   const left = [];
-  for (const j of state.stages) {
+  for (const raw of state.stages) {
+    const j = settleStageClock(raw, now);
     if (now < j.readyAt) {
       left.push(j);
       continue;

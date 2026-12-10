@@ -1426,9 +1426,30 @@ export function buyUpgrade(state, index, kind, now = Date.now()) {
   return true;
 }
 
+// The lab's overclock, cool-down and clean-room timers never run longer than
+// one real timer, even when the clock moves back while the game is open
+// (cleanLab does the same on load). A no-op while the clock runs forward.
+export function settleLabClock(state, now) {
+  const lab = state?.lab;
+  if (!lab || !Number.isFinite(now)) return;
+  if (lab.overclockUntil > now + LAB_OVERCLOCK.ms) lab.overclockUntil = now + LAB_OVERCLOCK.ms;
+  if (lab.coolUntil > now + LAB_OVERCLOCK.ms + LAB_OVERCLOCK.coolMs) lab.coolUntil = now + LAB_OVERCLOCK.ms + LAB_OVERCLOCK.coolMs;
+  if (lab.cleanUntil > now + LAB_CLEAN.ms) lab.cleanUntil = now + LAB_CLEAN.ms;
+}
+
+// The clock moved back by `ms` (the tick saw an earlier time than before, or
+// a save is opened on a phone set behind it). Timed boosts stack, so there is
+// no fixed longest length to clamp to: their end moves back by the same
+// amount, which keeps exactly the time that was left.
+export function rewindBoostClock(state, ms) {
+  if (!state || !(ms > 0)) return;
+  if (state.boostUntil > 0) state.boostUntil = Math.max(0, state.boostUntil - ms);
+}
+
 export function finishTimedWork(state, now) {
   const notes = [];
   if (!Number.isFinite(now) || now < 1e11) return notes;
+  settleLabClock(state, now);
   // Servers coming online, rooms being built, the bench PC being set up.
   notes.push(...settleStages(state, now));
   // Mid-game ladder rungs (T5 item 43).

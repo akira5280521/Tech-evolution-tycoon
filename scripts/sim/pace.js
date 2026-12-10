@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Headless pacing run against the live game logic.
 //   npm run sim:pace
-//   node scripts/sim/pace.mjs --out docs/pacing/baseline-2026-11-24.md
-//   node scripts/sim/pace.mjs --profile active
+//   node scripts/sim/pace.js --out docs/pacing/baseline-2026-11-24.md
+//   node scripts/sim/pace.js --profile active
 //   node scripts/sim/pace.js --servers            (opt-in servers-on bot)
 //   node scripts/sim/pace.js --compare            (starter-only vs servers on,
 //                                                  plus 4F machines per era)
@@ -15,6 +15,22 @@ function arg(name, fallback = null) {
   const i = process.argv.indexOf(`--${name}`);
   if (i < 0) return fallback;
   return process.argv[i + 1] ?? fallback;
+}
+
+const HELP = `Pacing simulator: runs the live game logic headless and reports era times.
+
+  node scripts/sim/pace.js                      both profiles (about 20 min)
+  node scripts/sim/pace.js --profile active     one profile (about 6 min)
+  node scripts/sim/pace.js --servers            opt-in bot that buys research machines
+  node scripts/sim/pace.js --compare            starter-only vs servers on, plus 4F machines per era
+  node scripts/sim/pace.js --out <file.md>      also write the report as markdown
+      --title "<text>" --note "<text>"          heading and note for --out
+
+Save the full output to a file (> /tmp/pace.txt); the era table is at the end.`;
+
+if (process.argv.includes("--help") || process.argv.includes("-h")) {
+  console.log(HELP);
+  process.exit(0);
 }
 
 const started = Date.now();

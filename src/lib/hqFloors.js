@@ -158,7 +158,3 @@ export function stateFloorFlavor(state, floorId) {
   return floorFlavor(floorId, playerYear(state));
 }
 
-// The business whose era opens an expansion (for tests and copy).
-export function expansionEra(exp) {
-  return FACILITY_UNLOCK[exp.facilityId] || null;
-}

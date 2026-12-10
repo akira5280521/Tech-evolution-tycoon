@@ -201,6 +201,23 @@ export function saveRig(state) {
   return { ok: true, rig };
 }
 
+// What to tell the player when saving or deleting a build is refused
+// (saveRig / deleteRig reasons). Unknown reasons get a plain retry line.
+export function rigMessage(reason) {
+  switch (reason) {
+    case "locked":
+      return "SAVED BUILDS opens with Home Computers this run.";
+    case "empty":
+      return "Build a PC on the Bench first, then save it.";
+    case "full":
+      return `SAVED BUILDS is full (${RIGS_CAP}). Delete one to save another.`;
+    case "missing":
+      return "That build was already deleted.";
+    default:
+      return "Couldn't change your saved builds. Try again.";
+  }
+}
+
 export function deleteRig(state, id) {
   if (!state || typeof id !== "string") return { ok: false, reason: "no-state" };
   const list = readRigs(state.rigs);

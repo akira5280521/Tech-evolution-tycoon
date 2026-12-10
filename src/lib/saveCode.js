@@ -145,5 +145,8 @@ export function summarize(save) {
     forks: Number.isFinite(forks) && forks >= 0 ? Math.floor(forks) : 0,
     eras: owned,
     savedAt,
+    // Set when the code came from a newer build than this one (migrateSave's
+    // newerVersion): it loads, and keeps its version and extra fields.
+    newerVersion: Number.isFinite(save?.newerVersion) ? save.newerVersion : null,
   };
 }

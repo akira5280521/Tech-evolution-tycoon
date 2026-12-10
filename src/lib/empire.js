@@ -530,10 +530,6 @@ function fabsToday(state, now) {
 }
 
 // TECH research speed from the clean room (1 when it isn't running).
-export function cleanRoomSpeed(state, now = Date.now()) {
-  return now > 0 && now < (state?.lab?.cleanUntil || 0) ? LAB_CLEAN.speed : 1;
-}
-
 function patentsToday(state, now) {
   const lab = state.lab || blankLab();
   return lab.patentDay === dayHelpers(now).localDayKey ? lab.patents || 0 : 0;
@@ -979,10 +975,6 @@ export function isMastered(state, index) {
 
 export function masteredCount(state) {
   return BUSINESSES.reduce((n, _, i) => n + (isMastered(state, i) ? 1 : 0), 0);
-}
-
-export function establishedCount(state) {
-  return (state.biz || []).reduce((n, st) => n + (st && st.owned > 0 ? 1 : 0), 0);
 }
 
 // Eras no longer make R&D points (0.0.29): research machines in HQ > RESEARCH SERVERS

@@ -310,14 +310,17 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
   every batch after it: boards, CPUs, RAM, GPUs, cards, cases and racks,
   peripherals): no three-quarter or isometric views. Each icon is either
   a straight top-down view (motherboards, CPUs seen from above, cards
-  laid flat) or a straight front elevation (front-panel systems such as
-  the IMSAI and Altair 680, GPUs, RAM sticks, cases and racks,
-  peripherals). About five bold landmarks per item, all inside x 18-110
+  laid flat, and bare keyboards and mice drawn top face flat) or a
+  straight front elevation (front-panel systems such as the IMSAI and
+  Altair 680, GPUs, RAM sticks, cases and racks, and terminals such as
+  the `kb-asr33` Teletype, which is a whole machine, not a bare keyboard;
+  camera rule for keyboards and mice set Dec 10, 2026). About five bold landmarks per item, all inside x 18-110
   and y 18-110, because the bench list zooms icons 1.4x and shows only
   that middle area. Each icon must read at 128, at 64 px and in that crop.
   Fine sub-pixel clutter is left out. Light: warm top-left key, deep
   shadow sides, a 1 px specular rim, half-step dithered falloff, 48-64
   colours, no blur. No text or parody markings in icons, as above.
+  Icon ground: `#0D0E20` (the same dark ground for every item icon).
 - Save at the drawn size, never enlarged (`save_small` in
   `scripts/art/shrink_icons.py`). Icons are 128 x 128 like their neighbours.
 - **Shared Drive**: uploads to the "Tech evolution tycoon project" folder

@@ -114,7 +114,7 @@ export const PARTS = [
   // Mining frames: each adds card slots to the mine (the crates that come
   // with it hold MINE_CRATE_SLOTS). Researched, then bought with cash.
   { id: "rack-4u8", kind: "frame", name: "Gridbay SYS-4027GR-TR", icon: "/icons/parts/rack-4u8.png", fits: ["mine"], year: 2013, research: "rack-4u8", cost: 1_200_000_000, coef: 1.35, slots: 8, maker: "GRIDBAY", spec: "A 4U server for eight double-width cards, up to four 1,600 W supplies. Built for GPU computing, and it holds a mine's cards as well." },
-  { id: "rack-t6", kind: "frame", name: "6-card T-slot frame", icon: "/icons/parts/rack-t6.png", fits: ["mine"], year: 2014, research: "rack-t6", cost: 400_000_000, coef: 1.35, slots: 6, maker: "T-SLOT", spec: "An open frame of aluminium extrusion for six cards on risers. Miners bolted these together before shops sold them." },
+  { id: "rack-t6", kind: "frame", name: "6-card T-slot frame", icon: "/icons/parts/rack-t6.png", fits: ["mine"], year: 2014, research: "rack-t6", cost: 400_000_000, coef: 1.35, slots: 6, maker: "T-SLOT", spec: "An open frame of aluminium extrusion for six cards on risers. Miners bolted these together until ready-made T-slot trays went on sale in January 2014." },
   { id: "rack-t8", kind: "frame", name: "Rosewon't R2030002-0118", icon: "/icons/parts/rack-t8.png", fits: ["mine"], year: 2018, research: "rack-t8", cost: 800_000_000, coef: 1.35, slots: 8, maker: "ROSEWON'T", spec: "An open-air steel frame for eight cards, two ATX supplies and five 120 mm fans. It stacks." },
   { id: "rack-t12", kind: "frame", name: "Alphawarm Mining Rig 12", icon: "/icons/parts/rack-t12.png", fits: ["mine"], year: 2018, research: "rack-t12", cost: 1_500_000_000, coef: 1.35, slots: 12, maker: "ALPHAWARM", spec: "An open steel frame for twelve cards on two trays, two boards and four supplies. It takes 360 mm radiators too." },
   { id: "raster1080", kind: "gpu", name: "Raster 1080 compute card", icon: "/icons/parts/raster1080.png", fits: ["mine", "cluster"], year: 2016, research: "card-1080", cost: 2_000_000_000, coef: 1.55, watts: 180, vram: 8, work: 9, spec: "8 GB GDDR5X, 180 W, 8.9 TFLOPS FP32. A 1080-class card." },
@@ -126,7 +126,7 @@ export const PARTS = [
   { id: "tensorA100", kind: "gpu", name: "Raster A100", icon: "/icons/parts/tensorA100.png", fits: ["cluster"], year: 2020, research: "card-a100", cost: 220_000_000_000, coef: 1.55, watts: 400, vram: 80, work: 78, spec: "80 GB HBM2e, 400 W, 19.5 TFLOPS FP32 and 156 TFLOPS TF32. An A100 80 GB." },
   { id: "tensorH100", kind: "gpu", name: "Raster H100", icon: "/icons/parts/tensorH100.png", fits: ["cluster"], year: 2022, research: "card-h100", cost: 700_000_000_000, coef: 1.55, watts: 700, vram: 80, work: 160, spec: "80 GB HBM3, 700 W, 67 TFLOPS FP32 and about 990 TFLOPS TF32. An H100 SXM." },
   { id: "tensorB200", kind: "gpu", name: "Raster B200", icon: "/icons/parts/tensorB200.png", fits: ["cluster"], year: 2024, research: "card-b200", cost: 2_200_000_000_000, coef: 1.55, watts: 1000, vram: 192, work: 400, spec: "192 GB HBM3e, about 1,000 W, two dies on one package. A B200-class board." },
-  { id: "ddr3_2", kind: "ram", gen: "DDR3", name: "2 GB DDR3-1333 mining stick", icon: "/icons/bench/m-ddr3a.png", fits: ["mine"], year: 2008, research: "mem-ddr3-1333", cost: 50_000_000, coef: 1.4, gb: 2, spec: "2 GB DDR3-1333 desktop stick (unbuffered), PC3-10600. Two fill a 2011 mining board." },
+  { id: "ddr3_2", kind: "ram", gen: "DDR3", name: "2 GB DDR3-1333 mining stick", icon: "/icons/bench/m-ddr3a.png", fits: ["mine"], year: 2007, research: "mem-ddr3-1333", cost: 50_000_000, coef: 1.4, gb: 2, spec: "2 GB DDR3-1333 desktop stick (unbuffered), PC3-10600. Two fill a 2011 mining board." },
   { id: "ddr4_16", kind: "ram", gen: "DDR4", name: "16 GB DDR4-2400", icon: "/icons/parts/ddr4_32.png", fits: ["mine"], year: 2014, research: "mem-ddr4", cost: 150_000_000, coef: 1.4, gb: 16, spec: "16 GB DDR4-2400 desktop stick (unbuffered), PC4-19200." },
   { id: "ddr4_32", kind: "ram", gen: "DDR4", name: "32 GB DDR4-2400", icon: "/icons/parts/ddr4_32.png", fits: ["cluster"], year: 2014, research: "mem-ddr4", cost: 600_000_000, coef: 1.4, gb: 32, spec: "32 GB DDR4-2400 registered server stick (RDIMM), PC4-19200." },
   { id: "ddr5_64", kind: "ram", gen: "DDR5", name: "64 GB DDR5-4800", icon: "/icons/parts/ddr5_64.png", fits: ["cluster"], year: 2022, research: "mem-ddr5-64", cost: 4_000_000_000, coef: 1.4, gb: 64, spec: "64 GB DDR5-4800 registered server stick (RDIMM), PC5-38400." },
@@ -1253,6 +1253,19 @@ export function fitPart(counts, facilityId, partId) {
 
 // --- The PC build bench ----------------------------------------------------
 
+// "a" or "an" before a socket name, by how it is said: "an AM4", "an LGA1700",
+// "an 8080", "an Nx586", but "a Socket 7", "a 6502", "a PowerPC 750".
+const VOWEL_LETTERS = new Set(["A", "E", "F", "H", "I", "L", "M", "N", "O", "R", "S", "X"]);
+export function withArticle(name) {
+  const s = String(name ?? "").trim();
+  if (!s) return s;
+  let an;
+  if (/^\d/.test(s)) an = /^(8|11\d?\b|18)/.test(s);
+  else if (/^[A-Z][a-z]{2,}/.test(s)) an = /^[AEIOU]/.test(s); // a word: Amiga, Socket, Slot
+  else an = VOWEL_LETTERS.has(s[0].toUpperCase()); // letters said one by one: LGA, AM4, TR4
+  return `${an ? "an" : "a"} ${s}`;
+}
+
 export const SOCKET_NAMES = {
   8080: "8080", 6800: "6800", 6502: "6502", 6510: "6510", z80: "Z80", tms9900: "TMS9900", 8086: "8086", 8088: "8088", 68000: "68000",
   6809: "6809", 8502: "8502", "65c816": "65C816", 68020: "68020", "68ec020": "Amiga 1200 CPU", arm2: "ARM2", ppc601: "PowerPC 601", ppc750: "PowerPC 750", s370: "Socket 370",
@@ -1282,7 +1295,7 @@ export function cpuFitsBoard(chip, board) {
 function cpuMisfit(chip, board) {
   const why = cpuFitsBoard(chip, board);
   if (!why) return null;
-  if (why === "socket") return `Needs a board with a ${SOCKET_NAMES[chip.socket]} socket; this board has ${SOCKET_NAMES[board.socket]}.`;
+  if (why === "socket") return `Needs a board with ${withArticle(SOCKET_NAMES[chip.socket])} socket; this board has ${SOCKET_NAMES[board.socket]}.`;
   if (why === "chipset") return `The ${board.name}'s chipset doesn't support this CPU.`;
   return `This CPU can't use the ${MEM_NAMES[board.mem]} memory on this board.`;
 }
@@ -1406,7 +1419,7 @@ function fitBench(counts, part) {
   }
   if (part.kind === "cpu") {
     if ((counts[part.id] || 0) > 0) return { reason: "Already on the bench." };
-    if (!boardNow) return { reason: `Needs a board with a ${SOCKET_NAMES[part.socket]} socket.` };
+    if (!boardNow) return { reason: `Needs a board with ${withArticle(SOCKET_NAMES[part.socket])} socket.` };
     const misfit = cpuMisfit(part, boardNow);
     if (misfit) return { reason: misfit };
     for (const c of benchHas(counts, "cpu")) takeOut(c, `replaces the ${c.name}`);
@@ -1521,7 +1534,7 @@ function fitBench(counts, part) {
     return { counts: next, refund, note: notes.join("; ") || null };
   }
   if (part.kind === "fpu") {
-    if (!boardNow || boardNow.fpu !== part.fpu) return { reason: `Needs a board with a ${part.fpu} socket.` };
+    if (!boardNow || boardNow.fpu !== part.fpu) return { reason: `Needs a board with ${withArticle(part.fpu)} socket.` };
     for (const x of benchHas(counts, "fpu")) takeOut(x, `replaces the ${x.name}`);
     next[part.id] = 1;
     return { counts: next, refund, note: notes.join("; ") || null };

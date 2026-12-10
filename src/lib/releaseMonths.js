@@ -37,7 +37,7 @@ export const RELEASE_MONTH = {
   "mem-ddr5": 11, "mem-ddr5-64": 11, "mem-ddr5-128": 11, "mem-ddr6": 12,
   "mem-4116": 6, "mem-4164": 6, "mem-41256": 6, "mem-simm4": 6, "mem-simm72": 6, "mem-edo": 6,
   "cache-coast256": 6, "cache-coast512": 6, "mem-pc66": 6, "mem-pc100": 6, "mem-pc133": 9, "mem-ddr400": 6,
-  "mem-ddr2-667": 6, "mem-ddr2-800": 6, "mem-ddr2-1066": 6, "mem-ddr3-1333": 6, "mem-ddr3-1600": 6,
+  "mem-ddr2-667": 6, "mem-ddr2-800": 6, "mem-ddr2-1066": 6, "mem-ddr3-1333": 9, "mem-ddr3-1600": 6,
   "mem-ddr3-2133": 6, "mem-ddr4-2666": 6, "mem-ddr4-3200": 6, "mem-ddr4-3600": 6, "mem-ddr5-6000": 6,
   "mem-ddr5-7200": 6,
   // RAM and chipset pass (Dec 8, 2026).

@@ -374,6 +374,8 @@
 html[data-paused] .cycle-shimmer::before,
 html[data-paused] .cycle-fill,
 html[data-paused] .tile-run::after,
+html[data-paused] .prestige-ready::after,
+html[data-paused] .hint-glow::after,
 html[data-paused] .coach-spot::after {
   animation-play-state: paused;
 }
@@ -724,19 +726,33 @@ html[data-contrast="high"][data-colorblind="on"] {
   }
 }
 
-/* The prestige button glows once a prestige would double your investors. */
+/* The prestige button glows once a prestige would double your investors.
+   The glow is a ring on its own layer that fades in and out (opacity, run
+   by the GPU), like .tile-run; animating the button's box-shadow repainted
+   it every frame on Android WebView (Dec 9, 2026). */
+.prestige-ready {
+  position: relative;
+}
+.prestige-ready::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  box-shadow: 0 0 0 3px var(--game-violet);
+  opacity: 0;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .prestige-ready {
+  .prestige-ready::after {
     animation: prestige-ready 1.6s ease-in-out infinite;
   }
 }
 @keyframes prestige-ready {
   0%,
   100% {
-    box-shadow: 3px 3px 0 0 #000;
+    opacity: 0;
   }
   50% {
-    box-shadow: 0 0 0 3px var(--game-violet), 3px 3px 0 0 #000;
+    opacity: 1;
   }
 }
 
@@ -841,14 +857,28 @@ html[data-contrast="high"][data-colorblind="on"] {
   text-align: center;
 }
 
-/* The header lightbulb's soft glow when nothing is earning (T3 item 64). */
-@keyframes hint-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 210, 90, 0); }
-  50% { box-shadow: 0 0 8px 2px rgba(255, 210, 90, 0.55); }
+/* The header lightbulb's soft glow when nothing is earning (T3 item 64).
+   A glow layer on ::after (::before is the 48 px hit area) that fades and
+   grows with opacity and transform, run by the GPU; the old box-shadow
+   animation repainted every frame on Android WebView (Dec 9, 2026). */
+.hint-glow { color: var(--game-accent); }
+.hint-glow::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  box-shadow: 0 0 8px 2px rgba(255, 210, 90, 0.55);
+  opacity: 0;
 }
-.hint-glow { animation: hint-glow 2.4s ease-in-out infinite; color: var(--game-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .hint-glow::after { animation: hint-glow 2.4s ease-in-out infinite; }
+}
+@keyframes hint-glow {
+  0%, 100% { opacity: 0; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .hint-glow { animation: none; box-shadow: 0 0 6px 1px rgba(255, 210, 90, 0.45); }
+  .hint-glow::after { opacity: 0.8; }
 }
 
 /* Tap feedback (T4 item 35): a button sinks a little while pressed. Uses the

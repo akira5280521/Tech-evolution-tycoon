@@ -2,11 +2,76 @@
 
 Planned updates, in order. Each one is meant to ship on its own. Nothing in
 "Next" or "Later" is in the game yet. Longer designs live in
-[`docs/ideas.md`](ideas.md). When an item ships, move it to "Done"
-and list the next items under "Coming soon" in the release notes (see
-`docs/release-notes-template.md`).
+[`docs/ideas.md`](ideas.md), which also keeps a Built list. When an item
+ships, move it to "Done" and list the next items under "Coming soon" in the
+release notes (see `docs/release-notes-template.md`).
+
+Refreshed Dec 8, 2026, to match the real state: 0.0.36 is in Google Play
+closed testing, and releases are the Play AAB only. Brought up to date with
+main on Dec 9, 2026 (everything merged since 0.0.36 is under "Merged since
+0.0.36" below).
 
 ## Done
+
+Every release up to 0.0.36, newest first. Player-facing notes for each are
+in `docs/releases/`. The detailed notes kept from earlier versions of this
+roadmap are in the appendix at the end.
+
+- **0.0.36** (main 56eed68; version bump #212, Dec 7). Google Play closed
+  testing, uploaded and sent for review Dec 8, 2026. **Play AAB only.**
+  HQ floor directory 5F to B2 with the next-expansion card (#203), the B2
+  warehouse, 1F refinery, 4F disk storage and 5F contract desk (#205), the
+  end-of-shift briefing and one-row BOOST tabs (#207), soft era caps,
+  Design B (#208), the 4F and 3F floor lines (#211), the v5 SotN B2, 1F and
+  4F rooms (#213, #214), the Loom test clock (#210) and the ideas.md tidy
+  (#209).
+- **0.0.35** (#196, Dec 5): the HQ lobby picture for each decade with the
+  Archives on B1 (#193), the HQ BACK fix (#188), the cooling alert matching
+  the heat bar (#192), a smoother Android news ticker (#194), the run
+  calendar stopping at 2024 (#195).
+- **0.0.34** (#191, Dec 5): the 12 findings from the 0.0.33 audit (#189),
+  a smoother game screen on Android (#190). A damaged save asks before it
+  is replaced, and clock changes no longer pay extra time away.
+- **0.0.33** (#186, Dec 5): the Bitbark mine rig room (#182), the server
+  storage room and flat Cray sprites (#181), room animations (#184, #185),
+  bench art for the iMac and Power Mac 6100 (#183), the frame maker names
+  Rosewon't and Alphawarm (#187).
+- **0.0.32** (#162, Nov 30): away-time reminders on the phone, no layout
+  jumps at FULL, correct number rollover, the Model I floppy needing the
+  Expansion Interface.
+- **0.0.31** and **0.0.30** (Nov 26; #152 and #151): HQ and navigation,
+  R&D reorganized with TECH and a research queue, room Status panels,
+  staged installs, naming the company, colorblind-safe colors, Away
+  Shifts, the OPEN ERA set-up bar and rolling save backups. Earlier the
+  same week: Ahead of History, the Museum RECORDS wing, product recalls
+  and anniversary weeks (#120-#123).
+- **0.0.29** (#118, Nov 22): Museum room badges, Today in History, R&D
+  only from research machines, managers switched on or off.
+- **0.0.28** (#114, Nov 21): the PC build bench, six new eras
+  (Supercomputers, Workstations, Laptops, Multimedia PCs, 3D Accelerators,
+  Tablets), the Hardware Museum, material bins, real shortages.
+- **0.0.27** (#90, Nov 20): the mine and cluster rebalance, the away bank
+  for R&D, tester tools, old-save fixtures.
+- **0.0.25-0.0.26** (#83, #86, Nov 20): new pixel art and icons, "?" on
+  every item, R&D pacing, six bottom-bar buttons.
+- **0.0.24** (#80, Nov 19): Facilities (research servers, mine, cluster),
+  the Tech timeline, one R&D currency.
+- **0.0.23** (#74, Nov 19): starter goals, eight new eras filling the
+  timeline gaps (Relay Computers to AI Accelerators).
+- **0.0.22**: buy modes that buy what they say, round milestones, investor
+  milestones, the prestige guide, the first-prestige screen, challenges
+  after the first prestige.
+- **0.0.19-0.0.21**: landscape fixes, Research as a main tab, materials
+  used per machine, history-following world events, the new-player
+  tutorial, auto-rotate, half rate while away, Play Games sign-in fix.
+- **0.0.18**: own 10 of an era to open the next, the Jacquard Loom,
+  one-time tips and How to Play sections.
+- **0.0.17**: the guided tutorial, the Timber Camp.
+- **0.0.15-0.0.16**: eras in historical order with four material rows,
+  Play Games sign-in and cloud save (off until set up). The last GitHub
+  release (v0.0.15) is from this period.
+
+Earlier, as written before Dec 8, 2026:
 
 - **0.0.9** - NEXT buy, eight boardroom dilemmas, six new mega-projects, more
   headlines, What's New / Coming Soon in the updater.
@@ -27,20 +92,90 @@ and list the next items under "Coming soon" in the release notes (see
 - **0.0.14** - Maintenance release. Needs a fresh install: export your save
   first, then import it. Gameplay unchanged.
 
-## To change
+## Now: Closed testing (pre-launch), as of Dec 8, 2026
 
-Nothing open. The display and polish list from playtesting and the layout
-test shipped in 0.0.13 (see Done).
+The current closed-test build is **0.0.36 (versionCode 36)**: main 56eed68,
+uploaded to Google Play closed testing ("Closed testing - Test build .19")
+and sent for review on Dec 8, 2026. Google still needs at least 12 testers
+opted in for 14 days in a row before an application for production. See
+`docs/play-store/console-checklist.md`. Phase 1 starts when the game is
+live on Google Play after all testing.
 
-## In progress
+**Distribution:** Google Play only, as a Play AAB. Sideload APKs and GitHub
+releases were dropped on Dec 8, 2026. The last GitHub release is v0.0.15.
+Main (0.0.36) stays frozen while the current PRs settle.
 
-- **HQ rooms** (Cursor, PR #119): side-on rooms in the 32-bit style for
-  HQ, changing with the era and what you've unlocked. The PC bench and
-  research server rooms come first; the mine and AI cluster rooms show
-  "Coming soon" until their art is done. This is the start of item 14,
-  the garage-to-campus HQ.
-- **Play Games achievements** (PR #67): on hold until the achievement ids
-  are set up in Play Console.
+### Merged since 0.0.36 (on main, not yet in a build)
+
+- **Icon art:** batches 0, 1, 2 and 3 with parody product-line names
+  (#215, #216, #218, #219, #221), the top-down CPU batches 3b and the
+  Master Art Rulebook (#223, #228), the 2009-2017 boards (#225, #227).
+- **Catalog:** the RAM and chipset pass, 11 sticks, LGA1200, Socket 370,
+  gap boards and 68k workstations (#224); duplicate display names, the
+  EPYC spelling check and the WiseMouse Optical year (#222); the
+  real-world counterparts of 26 items recorded in
+  `docs/hardware/real-counterparts-2026-12-09.md` (#230).
+- **Fixes:** the Dec 1977 findings (#226).
+- **Safety and save fixes (#217)** and the **servers-on pace-sim mode
+  (#220)**, rebased onto main and merged Dec 9 (see Queued work).
+- **WebView polish:** the prestige and hint glows run on their own GPU
+  layer instead of repainting every frame; the HIDE and dice buttons are
+  48 px wide (this PR).
+- **Roadmap:** the parked Play Games Services items (#231, below).
+
+### Queued work (after 0.0.36)
+
+In this order. Each is its own branch and PR, and nothing merges without
+Andrew's OK.
+
+- **PR 1: Safety & Save Fixes (#217, merged Dec 9).** An era set-up bar saved with
+  the clock ahead restarts from now, so OPEN ERA can't lock. A save from a
+  newer build keeps its version and unknown fields. The Welcome Back R&D
+  line shows the R&D servers banked while away. Adds old-save fixtures for
+  v12-v16, v18 and v19, and records the save and clock invariants and a
+  roadmap check in `docs/pacing/log.md`. Andrew chose (Dec 8) to keep the
+  newer-save behavior as built: load and keep playing.
+- **PR 2: servers-on pace-sim mode (#220, merged Dec 9).** The pacing bot in `src/lib/paceSim.js`
+  stopped at its six starter research machines and only followed era-gate
+  chains, so it never bought the real server machines. PR 2 adds a
+  purchasing loop behind a flag. Buying servers will shift the pace
+  baselines, so it needs Andrew's pace call.
+- **Later: timer backward-clock safety PR.** Other saved timers still use
+  wall-clock end times and can wait out a clock that was moved back:
+  `researchJob`, `upgradeJob`, `projectJob`, `refineJob`, stage timers,
+  `shortage.until`, `recall.until` and `boostUntil`. Queued, not started.
+- **Deferred:** offline project speed (project timers advance by the
+  full elapsed time while away, with no away rate, `research.js`
+  `progressMs` line) and the two different away caps
+  (up to 48h+ on load and hide/show, 24h on a visible stall or clock jump).
+
+### Open pull requests
+
+- **#229** Icon batch D (Claude): 51 top-down icons, parked in review
+  until the Dark Hero / Noxie recipe pass; the 17 ICON_QUEUE parts follow
+  in the next art batch.
+- **#67** was closed Dec 9: main already has the 11 live Play Games
+  achievement ids; any new achievements are built fresh on main in the
+  Play Games Services pass below.
+
+### Closed-testing items still open
+
+Checked against `src/` on main 56eed68 (Dec 8):
+
+- **Play Games sign-in and cloud save:** the Play Console steps in
+  `docs/play-games.md`.
+- **Play Games achievements:** built fresh in the Play Games Services pass (parked below; #67 closed).
+- **Parody company names:** the parody name-check tests are on main, and
+  near-copy maker names were swapped in 0.0.33 (#187). The approval list
+  is `docs/closed-testing-names.md`; check it before calling this done.
+- **Bug and balance fixes from testers:** ongoing.
+- **Hold Buy to preview "+$X per second":** not found in `src/`.
+- **12 testers for 14 days,** then the production application.
+
+Done since the old list: colorblind colors and naming the company
+(0.0.30), the RESEARCH DONE notification switch, starter goals (0.0.23),
+the first-prestige screen and abandoning a challenge (0.0.22), lab
+projects, and the eras that fill the timeline gaps (0.0.23, 0.0.28).
 
 ## Parked: Play Games Services (after the hardware art bundle)
 
@@ -70,7 +205,289 @@ Parked until the hardware item art bundle is finalized; docs only for now.
    proxy returned through a promise), and that fix is already on main
    through `claude/play-games-checking`. That branch can be deleted.
 
-## Merged for 0.0.30
+## How the order was chosen
+
+1. **Closed testing first**, while the Play launch is under way (see Now):
+   real icons, parody names, tester fixes, sound and settings, investor
+   milestones, Play Games, starter goals, Research lab projects and the rest
+   of the tab tidy-up, the early history events, chip generations and the
+   era arrival screen, and the missing eras (relay computers, mainframes,
+   minicomputers, game consoles, the web, cloud and datacenters,
+   smartphones, AI accelerators). Chip generations and those new eras are
+   paced in closed testing, on the 0.0.22 numbers, so live saves aren't
+   re-paced after launch. Investor milestones go out before launch for the
+   same reason.
+2. **After launch, Phase 1.** Generations on more rows (item 1), then history
+   events step 2 with headlines, pioneers and trivia (item 2). Chip
+   generations and the era arrival screen moved to closed testing.
+3. **Then history on what's already there:** a look and sound for each era
+   (item 3) and Focus era (item 4). The missing eras moved to closed testing
+   so that pacing change happens once, before launch. Saves store rows by era
+   id since 0.0.15, so new eras are safe to add there.
+4. **Then the Workbench and parts** (items 5-13), in the order the parts
+   appeared in history, as far as their links allow.
+5. **Long-term systems last** (items 14-24), once there is enough content to
+   collect and replay.
+
+Each numbered item is roughly one release. Items marked "small" can be
+folded into a neighbouring release.
+
+## Next: phase 1, after launch
+
+Starts when the game is live on Google Play after all testing. First
+post-launch content. [Design](ideas.md#more-row-generations).
+
+1. **Generations on more rows**, using the same system. Parody company
+   names, real model numbers and specs. In year order inside each row:
+   - **Mainframes** (the row opens in closed testing, c. 1951): UNIVAC I
+     (1951), the mid-1950s machines, CDC 6600 (delivered September 1964),
+     System/360 (announced 7 April 1964, first delivered April 1965),
+     Cray-1 (delivered 4 March 1976). The 6600 and System/360 share 1964;
+     the 6600 was delivered first, so it comes first. The Cray-1 is the
+     later supercomputer generation on this same row.
+   - **Home Computers:** the Altair 8800 kit (1975) first, then the 8-bit
+     micro (1977), office PC (1981), graphical desktop (1984) and laptop
+     (late 1980s). Once generations are on, one owned shows the 1975 kit.
+   - **Smartphones:** Motorola DynaTAC brick phone (1983), then 1990s
+     feature and flip phones, then the 2007 smartphone, then the 4G
+     phablet (early 2010s), wearables (fitness trackers and smartwatches,
+     c. 2015) and the foldable (2019). The 2015 wearables come before the
+     2019 foldable. The closed-testing row is the 2007 phone; with generations
+     on, the row starts as the 1983 brick and reaches that phone later.
+     The 1990s feature phones come before the 2007 phone.
+   - **RGB Battlestations** (era c. 2015): glass-panel RGB tower
+     (mid-2010s), custom liquid loop, compact small-form-factor build
+     (2020s). The LAN-party tower predates this era's 2015 date, so it
+     belongs to the history events instead.
+   [Design](ideas.md#more-row-generations).
+
+**Status (Dec 8, 2026):** seven historical contracts are in the game
+(`docs/ideas.md`, Built list). Moon program guidance is still an idea.
+
+2. **History events, step 2, with headlines, pioneers and trivia.** The
+   rest of the history events, each tied to its eras and in the order they
+   happened: Ethernet (the 1973 experimental network, then the 1980
+   standard), TCP/IP flag day (1 January 1983), the 1983 video game crash,
+   floppies to CDs (early-mid 1990s), Wi-Fi (802.11 in 1997, 802.11b in
+   1999) and home broadband, LAN parties (late 1990s-2000s), the
+   bad-capacitor years (about 2000-2007), the hard-drive shortage (2011
+   floods), the memory price spike (2017-2018), GPU mining rushes
+   (2017-2018 and 2021) and the 2021 chip shortage; plus contracts for the
+   later eras ("Moon program: 150 Integrated Circuits", 1960s). One event
+   at a time, fixed effects shown up front. Text-only extras in the same
+   release: more headlines per era (the ticker already follows the era
+   being built, since 0.0.17), pioneer notes on history cards (Ada
+   Lovelace, Grace Hopper and others), kept factual, with managers staying
+   fictional job titles, and "Which came first?" trivia as an occasional
+   dilemma paying a bonus for a right answer.
+   [Design](ideas.md#hardware-history-events).
+
+## Next: phase 2, history on what's already there
+
+3. **A look and sound for each era.** Unlockable screen themes (green
+   phosphor terminal, beige desktop, CRT, neon RGB) and era sounds. Music
+   follows the furthest era for now (PC speaker beeps, early FM synth,
+   wavetable/MIDI, CD audio, modern mix); the Workbench sound card takes
+   over later (item 11). Sound pause and separate volume sliders are in
+   closed testing, not here. Original sounds only; no real logos or startup sounds.
+   [Design](ideas.md#sound-and-music).
+
+4. **Focus era.** At the start of a run, pick one era to get x3 for that
+    run (rush the early chain or boost a late era; no chance). Best times
+    per era, with a small token reward for beating one, live on the stats
+    page in closed testing. [Design](ideas.md#mid-game).
+
+## Next: phase 3, the PC workbench
+
+**Rules for all parts:** parody or fictional names only, including for
+defunct companies and product lines; real dates and specs; parts fit only
+where they fit in real life; no chance-based outcomes; locked parts stay
+"???". Check every date against a source before shipping.
+
+**Status (Dec 8, 2026, checked against `src/`):** items 5 and 6 are
+built as the Build Bench (0.0.28) and the PC bench and Rigs garage
+(0.0.30). Monitors, optical drives, modems, network and sound cards and
+second-card bridges are bench parts. No jumper puzzle or boot screen was
+found in `src/`.
+
+5. **PC workbench.** A Workbench view on the Boost tab with part slots
+    (processor, graphics, memory, storage, display, cooling, power supply,
+    case). A finished build gives an empire-wide bonus that grows with the
+    build. The build is drawn as a layered pixel-art PC: each installed part
+    swaps its own layer (cooler, graphics card, memory, drives, monitor),
+    and the Case slot changes the look by period (beige desktop box, beige
+    tower, black tower with a window, glass RGB case), with see-through
+    cases showing the parts. About 45 sprites on one grid to start; placeholder
+    shapes until the art exists; the sprite list is in
+    `docs/art/pc-build-sprites.md`. [Design](ideas.md#pc-workbench).
+
+6. **Parts catalog, step 1: the core build.** Workbench parts from parody
+    makers, real dates and specs, real compatibility (rules above). Slots:
+    motherboard, processor, graphics, memory, storage, power supply, cooling
+    and case, plus a parts bin and the Bench Score.
+    - **Motherboard** sets everything else: its form factor (AT 1984, ATX
+      1995, micro-ATX 1997, mini-ITX 2001) decides the number of memory and
+      expansion slots and which cases it fits; its socket, memory type, drive
+      connectors and graphics bus decide which parts install.
+    - **Processors** fit by socket or slot type (several makers' chips shared
+      one socket in the mid-1990s; the 1997-1999 cartridge slots were
+      maker-specific). **Graphics cards** fit by bus (ISA, local bus, PCI, AGP,
+      PCI Express).
+    - **Memory** by real type: 30-pin and 72-pin SIMMs, DIMMs, DDR (2000),
+      DDR2 (2003), DDR3 (2007), DDR4 (2014), DDR5 (2020). Early boards need
+      SIMMs in matched sets to work at all; from the early 2000s a matched
+      pair gives a small dual-channel bonus.
+    - **Storage and cables, from the start:** room-sized disk units of the
+      1950s that held a few megabytes, early PC hard drives of a few to tens
+      of megabytes on two ribbon cables each, then wider single cables, IDE
+      ribbons (two drives per cable), SATA (2003), SSDs and M.2 sticks. Each
+      drive needs the matching connector on the board. Floppy and tape too.
+    - **Cooling** from bare heatsinks to fans, tower coolers, homemade water
+      kits and ready-made liquid coolers. It sets the overclock cap.
+    - **Power supply and overclocking:** every part has a real-style power
+      draw and the Power Supply slot sets the wattage and plugs (two 6-pin
+      board plugs in the early PC and AT years, 20-pin with ATX in 1995, an
+      extra 4-pin processor plug in 2000, 24-pin from 2003-04, then graphics
+      card plugs), so a supply only fits boards of its time; a part that would
+      overload the supply won't install, and the game says why ("needs 550 W,
+      your supply gives 300 W"). Overclock levels (Stock, Mild, Strong,
+      Extreme) add a small bonus (about 5-15% at most); the top level allowed
+      is the lower of spare wattage and cooling tier. Fixed outcomes shown up
+      front, no random crashes.
+    - **Bench Score** for the whole build (generic name; the well-known
+      benchmark names are trademarks). Performance parts raise it; the
+      weakest part and power or cooling limits hold it back. The income bonus
+      comes from score bands, so it stays small and predictable.
+    - **Parts bin:** every part collected stays available to swap back in;
+      parts that don't fit the current board are greyed out with the reason.
+    [Design](ideas.md#parts-catalog).
+
+7. **Monitors.** From green and amber text screens (late 1970s-80s) to
+    color CRTs (640x480 in 1987), bigger CRTs, flat LCDs (mid-2000s),
+    high-refresh screens (2010s) and OLED, with real resolution steps capping
+    what a strong graphics card adds. First after the core build because the
+    screen is the oldest part of the picture. VR/AR headsets are a branch of
+    this display slot, in year order with those screens: a developer kit in
+    the style of the Oculus DK1 (2012; first units shipped in 2013), then
+    consumer headsets from 2016, before OLED. Parody maker names, with the
+    real model numbers and specs. A headset installs in the display slot once
+    its year is reached, the same way a monitor does.
+    [Design](ideas.md#monitors-and-cooling).
+
+8. **Parts catalog, step 2: expansion slots** (the PC's add-in slots date
+    from 1981). In the order they appeared: modem cards (1980s to the
+    dial-up years of the 1990s), network cards (1980s offices, then the
+    LAN-party years), add-in sound cards (essential from the
+    late 1980s, optional once sound moved onto boards around 2000), then a
+    second graphics card (it only pays off with late-1990s to 2010s parts,
+    when running two cards was a real thing, then fades as it did; linked
+    the way it really was: a ribbon inside the case in 1998, a bridge on top
+    from 2004, the red maker's external cable in 2005, then ribbon bridges,
+    then through the board itself from 2013, under generic names). Number of
+    slots comes from the motherboard. [Design](ideas.md#expansion-slots).
+
+9. **Jumper puzzle** (small, with item 8): from the first PCs (1981) until
+    plug-and-play (about 1995), set jumpers and DIP switches and sort out
+    two cards wanting the same setting. Fixed answers; goes away once plug-and-play arrives.
+    [Design](ideas.md#jumper-puzzle).
+
+10. **Optical drives.** CD-ROM drives reached home PCs in the late 1980s
+    and early 1990s, then the 1x-to-52x speed race, burners (late 1990s),
+    DVD, Blu-ray (late 2000s), then fading out in the 2010s. They share IDE
+    cables with hard drives, jumpered as master or slave, so they follow the
+    jumper puzzle. [Design](ideas.md#optical-drives).
+
+11. **Boot screens and hardware sound.** A short start-up screen per era
+    (memory count-up, beep, parody OS logo) when the Workbench PC powers on.
+    The installed sound card now picks the music style, and parts make
+    their sounds: floppy grind on save, drive seek clicks, modem handshake,
+    CRT thunk and whine, fan hum that rises with overclock, era keyboard
+    clacks. After sound cards and optical drives, since the music styles
+    need them (CD audio needs a CD drive). [Design](ideas.md#boot-screens).
+
+12. **Parts catalog, step 3: colors and collecting.** Period color schemes
+    as cosmetic variants (green boards in the '90s, red or blue gaming
+    boards in the 2000s, black in the 2010s, colored memory heat spreaders,
+    RGB). They add to the Bench Score's collection points and the Museum,
+    not to earnings. Made by recoloring sprites, so little extra art. Case
+    lighting follows the real order: window panels, cold cathode tubes in
+    the early-mid 2000s (one color per tube), single-color LED fans, then
+    RGB and finally per-LED RGB. [Design](ideas.md#colors-and-collecting).
+
+13. **Period build challenges**: "Build a 1996 gaming PC" with only parts
+    from that year, for a badge and a Museum card, plus a weekly one that is
+    the same for everyone (full reward even when late). Last in this phase
+    because it needs the whole catalog. [Design](ideas.md#period-build-challenges).
+
+## Later: phase 4, long term
+
+In this order. [Design](ideas.md#long-term).
+
+14. **Garage-to-campus HQ**: a picture of the company that grows with
+    lifetime earnings: garage, office park, campus, space-age HQ. **In
+    progress:** the HQ lobby by decade (#193, 0.0.35), the floor directory
+    (#203) and the v5 SotN B2, 1F and 4F rooms (#213, #214) shipped in 0.0.36.
+
+15. **Parody rival companies** racing through history at a fixed, visible
+    pace; beating one to an era pays a bonus and a Museum card.
+
+16. **History anniversaries** on the real calendar: a short event with a
+    fixed cosmetic or Museum card on the day. **Started:** Today in History
+    in the Museum (0.0.28) and anniversary weeks (0.0.30).
+
+17. **Museum completion**: a timeline wall; finishing an era's set pays.
+    Vintage parts (retired parts become "vintage" after a fixed number of
+    game years) go on its shelves. [Design](ideas.md#vintage-parts).
+
+18. **Desk scene**: keyboards (clicky, then rubber-dome, then the mechanical
+    comeback), mice (ball, then optical around 1999), modems (300 baud to
+    56k in 1998, then broadband) and speakers around the PC.
+    [Design](ideas.md#desk-scene).
+
+19. **More research uses for data**: era research (a small permanent
+    per-era upgrade ladder that keeps soaking up data), archive research
+    (reveal one "???" Museum card or generation early, name and year only)
+    and forecasting (see the next event or dilemma a few minutes ahead).
+    Fixed prices, no chance. [Design](ideas.md#tab-layout).
+
+20. **Third prestige layer** ("Legacy" or similar) kept through everything:
+    starting eras, Workbench slots, challenge modes.
+
+21. **Parts as materials**: later eras use up chips, memory and drives made
+    by earlier rows, so the supply chain matters again. Biggest balance
+    change of the hardware ideas; needs full pacing tests.
+    [Design](ideas.md#parts-as-materials).
+
+22. **Software track**: rows for programming languages, operating systems
+    and game eras alongside the hardware, each boosting the other.
+
+23. **Space Age world**, using the draft in `src/lib/worldSpace.js`.
+
+24. **Free-build mode** after the last era, with everything collected.
+
+Also, whenever the text settles: translations.
+
+## Appendix: detailed notes from earlier roadmap versions
+
+Kept as written before Dec 8, 2026. Some headings say "Ships in" for
+versions that have since shipped; see "Done" above for what shipped when.
+
+### To change
+
+Nothing open. The display and polish list from playtesting and the layout
+test shipped in 0.0.13 (see Done).
+
+### In progress
+
+- **HQ rooms** (Cursor, PR #119): side-on rooms in the 32-bit style for
+  HQ, changing with the era and what you've unlocked. The PC bench and
+  research server rooms come first; the mine and AI cluster rooms show
+  "Coming soon" until their art is done. This is the start of item 14,
+  the garage-to-campus HQ.
+- **Play Games achievements** (PR #67): on hold until the achievement ids
+  are set up in Play Console.
+
+### Merged for 0.0.30
 
 - **Ahead of History** (#120): every run has a calendar that moves through
   real history; opening an era before it really arrived puts you years
@@ -88,7 +505,7 @@ Parked until the hardware item art bundle is finalized; docs only for now.
 - **Anniversary weeks** (#123): for the week of 16 real launch days, that
   era's row earns x1.25, with a banner on the game screen.
 
-## Ships in 0.0.28
+### Ships in 0.0.28
 
 - **Part value on every row.** Each Facilities part shows what it would add
   right now (cash a second and share for the mine and cluster, R&D a second
@@ -299,7 +716,7 @@ Parked until the hardware item art bundle is finalized; docs only for now.
   are museum-only and open by year. View-only.
 - **Space Age plan.** How to add it, in stages: `docs/space-age-plan.md`.
 
-## Shipped in 0.0.25-0.0.26
+### Shipped in 0.0.25-0.0.26
 
 - **R&D pacing.** Eras make 0.001 R&D a second each (was 0.008); research
   servers are the main source (0.005 per unit of work; a starter rack makes
@@ -328,7 +745,7 @@ Parked until the hardware item art bundle is finalized; docs only for now.
   on a tap outside, stays clear of the money panel, ticker and tab bar, and
   moves (or nudges the page) so it doesn't cover that item's BUY or Hire.
 
-## Ships in 0.0.27
+### Ships in 0.0.27
 
 - **Mine and cluster rebalance.** One full Raster 3060 used to hit the 0.5%
   cap, so every other part added nothing. Now a plant's share is
@@ -360,7 +777,7 @@ Parked until the hardware item art bundle is finalized; docs only for now.
   against the Android web bundle; build it first with `npm run android:bundle`)
   run on every pull request in `.github/workflows/tests.yml`.
 
-## Earlier: after 0.0.22
+### Earlier: after 0.0.22
 
 - **One research currency: R&D points.** The research servers and the eras
   now fill the same pool (the save field stays `data`), and specialties,
@@ -393,7 +810,7 @@ Parked until the hardware item art bundle is finalized; docs only for now.
   indicator stays. The Investors text uses the full width on phones.
 - Next up for review: the research tech tree (layer 2).
 
-## Ships in 0.0.22
+### Ships in 0.0.22
 
 - **Buy buttons buy what they say.** ×10 and ×100 always buy that many and
   MAX buys everything affordable; they used to stop at the next milestone,
@@ -428,7 +845,7 @@ Parked until the hardware item art bundle is finalized; docs only for now.
 - **Challenges** open after the first prestige (a Speedrun started before
   it couldn't be won), and an active challenge can be abandoned.
 
-## Ships in 0.0.19
+### Ships in 0.0.19
 
 PRs #48-#50 shipped in the uploaded 0.0.19 Play bundle (versionCode 19).
 This release is 0.0.20 (versionCode 20) and adds PR #47.
@@ -477,7 +894,7 @@ This release is 0.0.20 (versionCode 20) and adds PR #47.
   factories over 15 minutes to 24 hours (49-50% of open) and in the app
   (51%).
 
-## In 0.0.18
+### In 0.0.18
 
 - **Own 10 of an era to open the next one.** Before, buying one opened the
   next era, and the pacing sim showed players reaching Microprocessors in
@@ -534,7 +951,7 @@ This release is 0.0.20 (versionCode 20) and adds PR #47.
   How to Play). Page headers on Boost, Board, Runs, Badges and More stay at
   the top while scrolling instead of sliding under the status bar.
 
-## In 0.0.17
+### In 0.0.17
 
 - **Tutorial for new players:** an 8-step guided start on the Game screen
   (tap, buy, a new row, materials, hire a manager, the first history era).
@@ -552,7 +969,7 @@ This release is 0.0.20 (versionCode 20) and adds PR #47.
   1890 cards were made from trees. Save v6; existing players with a Paper
   Mill get a Timber Camp started with its manager.
 
-## In the closed test build (0.0.15-0.0.16)
+### In the closed test build (0.0.15-0.0.16)
 
 
 - Eras in historical order: Sand Quarry, Copper Seam, **Paper Mill**, Punch
@@ -573,34 +990,7 @@ This release is 0.0.20 (versionCode 20) and adds PR #47.
 - The app id is now `tech.evolution.tycoon` (Play Console). Sideloaded
   copies can't update in place: export the save, install, import.
 
-## How the order was chosen
-
-1. **Closed testing first**, while the Play launch is under way (see Now):
-   real icons, parody names, tester fixes, sound and settings, investor
-   milestones, Play Games, starter goals, Research lab projects and the rest
-   of the tab tidy-up, the early history events, chip generations and the
-   era arrival screen, and the missing eras (relay computers, mainframes,
-   minicomputers, game consoles, the web, cloud and datacenters,
-   smartphones, AI accelerators). Chip generations and those new eras are
-   paced in closed testing, on the 0.0.22 numbers, so live saves aren't
-   re-paced after launch. Investor milestones go out before launch for the
-   same reason.
-2. **After launch, Phase 1.** Generations on more rows (item 1), then history
-   events step 2 with headlines, pioneers and trivia (item 2). Chip
-   generations and the era arrival screen moved to closed testing.
-3. **Then history on what's already there:** a look and sound for each era
-   (item 3) and Focus era (item 4). The missing eras moved to closed testing
-   so that pacing change happens once, before launch. Saves store rows by era
-   id since 0.0.15, so new eras are safe to add there.
-4. **Then the Workbench and parts** (items 5-13), in the order the parts
-   appeared in history, as far as their links allow.
-5. **Long-term systems last** (items 14-24), once there is enough content to
-   collect and replay.
-
-Each numbered item is roughly one release. Items marked "small" can be
-folded into a neighbouring release.
-
-## Now: Closed testing (pre-launch)
+#### Earlier "Now: Closed testing" list (before Dec 8, 2026)
 
 The 0.0.18 Play bundle is the current closed-test build. Google still needs
 at least 12 testers opted in for 14 days in a row, then an application for
@@ -747,230 +1137,3 @@ in 0.0.18, or that is merged for 0.0.19, is not repeated here.
   id, so new rows can go anywhere. Re-run the pacing sim after, and
   re-check investor milestones and first-prestige timing, so live saves
   aren't re-paced after launch.
-
-## Next: phase 1, after launch
-
-Starts when the game is live on Google Play after all testing. First
-post-launch content. [Design](ideas.md#more-row-generations).
-
-1. **Generations on more rows**, using the same system. Parody company
-   names, real model numbers and specs. In year order inside each row:
-   - **Mainframes** (the row opens in closed testing, c. 1951): UNIVAC I
-     (1951), the mid-1950s machines, CDC 6600 (delivered September 1964),
-     System/360 (announced 7 April 1964, first delivered April 1965),
-     Cray-1 (delivered 4 March 1976). The 6600 and System/360 share 1964;
-     the 6600 was delivered first, so it comes first. The Cray-1 is the
-     later supercomputer generation on this same row.
-   - **Home Computers:** the Altair 8800 kit (1975) first, then the 8-bit
-     micro (1977), office PC (1981), graphical desktop (1984) and laptop
-     (late 1980s). Once generations are on, one owned shows the 1975 kit.
-   - **Smartphones:** Motorola DynaTAC brick phone (1983), then 1990s
-     feature and flip phones, then the 2007 smartphone, then the 4G
-     phablet (early 2010s), wearables (fitness trackers and smartwatches,
-     c. 2015) and the foldable (2019). The 2015 wearables come before the
-     2019 foldable. The closed-testing row is the 2007 phone; with generations
-     on, the row starts as the 1983 brick and reaches that phone later.
-     The 1990s feature phones come before the 2007 phone.
-   - **RGB Battlestations** (era c. 2015): glass-panel RGB tower
-     (mid-2010s), custom liquid loop, compact small-form-factor build
-     (2020s). The LAN-party tower predates this era's 2015 date, so it
-     belongs to the history events instead.
-   [Design](ideas.md#more-row-generations).
-
-2. **History events, step 2, with headlines, pioneers and trivia.** The
-   rest of the history events, each tied to its eras and in the order they
-   happened: Ethernet (the 1973 experimental network, then the 1980
-   standard), TCP/IP flag day (1 January 1983), the 1983 video game crash,
-   floppies to CDs (early-mid 1990s), Wi-Fi (802.11 in 1997, 802.11b in
-   1999) and home broadband, LAN parties (late 1990s-2000s), the
-   bad-capacitor years (about 2000-2007), the hard-drive shortage (2011
-   floods), the memory price spike (2017-2018), GPU mining rushes
-   (2017-2018 and 2021) and the 2021 chip shortage; plus contracts for the
-   later eras ("Moon program: 150 Integrated Circuits", 1960s). One event
-   at a time, fixed effects shown up front. Text-only extras in the same
-   release: more headlines per era (the ticker already follows the era
-   being built, since 0.0.17), pioneer notes on history cards (Ada
-   Lovelace, Grace Hopper and others), kept factual, with managers staying
-   fictional job titles, and "Which came first?" trivia as an occasional
-   dilemma paying a bonus for a right answer.
-   [Design](ideas.md#hardware-history-events).
-
-## Next: phase 2, history on what's already there
-
-3. **A look and sound for each era.** Unlockable screen themes (green
-   phosphor terminal, beige desktop, CRT, neon RGB) and era sounds. Music
-   follows the furthest era for now (PC speaker beeps, early FM synth,
-   wavetable/MIDI, CD audio, modern mix); the Workbench sound card takes
-   over later (item 11). Sound pause and separate volume sliders are in
-   closed testing, not here. Original sounds only; no real logos or startup sounds.
-   [Design](ideas.md#sound-and-music).
-
-4. **Focus era.** At the start of a run, pick one era to get x3 for that
-    run (rush the early chain or boost a late era; no chance). Best times
-    per era, with a small token reward for beating one, live on the stats
-    page in closed testing. [Design](ideas.md#mid-game).
-
-## Next: phase 3, the PC workbench
-
-**Rules for all parts:** parody or fictional names only, including for
-defunct companies and product lines; real dates and specs; parts fit only
-where they fit in real life; no chance-based outcomes; locked parts stay
-"???". Check every date against a source before shipping.
-
-5. **PC workbench.** A Workbench view on the Boost tab with part slots
-    (processor, graphics, memory, storage, display, cooling, power supply,
-    case). A finished build gives an empire-wide bonus that grows with the
-    build. The build is drawn as a layered pixel-art PC: each installed part
-    swaps its own layer (cooler, graphics card, memory, drives, monitor),
-    and the Case slot changes the look by period (beige desktop box, beige
-    tower, black tower with a window, glass RGB case), with see-through
-    cases showing the parts. About 45 sprites on one grid to start; placeholder
-    shapes until the art exists; the sprite list is in
-    `docs/art/pc-build-sprites.md`. [Design](ideas.md#pc-workbench).
-
-6. **Parts catalog, step 1: the core build.** Workbench parts from parody
-    makers, real dates and specs, real compatibility (rules above). Slots:
-    motherboard, processor, graphics, memory, storage, power supply, cooling
-    and case, plus a parts bin and the Bench Score.
-    - **Motherboard** sets everything else: its form factor (AT 1984, ATX
-      1995, micro-ATX 1997, mini-ITX 2001) decides the number of memory and
-      expansion slots and which cases it fits; its socket, memory type, drive
-      connectors and graphics bus decide which parts install.
-    - **Processors** fit by socket or slot type (several makers' chips shared
-      one socket in the mid-1990s; the 1997-1999 cartridge slots were
-      maker-specific). **Graphics cards** fit by bus (ISA, local bus, PCI, AGP,
-      PCI Express).
-    - **Memory** by real type: 30-pin and 72-pin SIMMs, DIMMs, DDR (2000),
-      DDR2 (2003), DDR3 (2007), DDR4 (2014), DDR5 (2020). Early boards need
-      SIMMs in matched sets to work at all; from the early 2000s a matched
-      pair gives a small dual-channel bonus.
-    - **Storage and cables, from the start:** room-sized disk units of the
-      1950s that held a few megabytes, early PC hard drives of a few to tens
-      of megabytes on two ribbon cables each, then wider single cables, IDE
-      ribbons (two drives per cable), SATA (2003), SSDs and M.2 sticks. Each
-      drive needs the matching connector on the board. Floppy and tape too.
-    - **Cooling** from bare heatsinks to fans, tower coolers, homemade water
-      kits and ready-made liquid coolers. It sets the overclock cap.
-    - **Power supply and overclocking:** every part has a real-style power
-      draw and the Power Supply slot sets the wattage and plugs (two 6-pin
-      board plugs in the early PC and AT years, 20-pin with ATX in 1995, an
-      extra 4-pin processor plug in 2000, 24-pin from 2003-04, then graphics
-      card plugs), so a supply only fits boards of its time; a part that would
-      overload the supply won't install, and the game says why ("needs 550 W,
-      your supply gives 300 W"). Overclock levels (Stock, Mild, Strong,
-      Extreme) add a small bonus (about 5-15% at most); the top level allowed
-      is the lower of spare wattage and cooling tier. Fixed outcomes shown up
-      front, no random crashes.
-    - **Bench Score** for the whole build (generic name; the well-known
-      benchmark names are trademarks). Performance parts raise it; the
-      weakest part and power or cooling limits hold it back. The income bonus
-      comes from score bands, so it stays small and predictable.
-    - **Parts bin:** every part collected stays available to swap back in;
-      parts that don't fit the current board are greyed out with the reason.
-    [Design](ideas.md#parts-catalog).
-
-7. **Monitors.** From green and amber text screens (late 1970s-80s) to
-    color CRTs (640x480 in 1987), bigger CRTs, flat LCDs (mid-2000s),
-    high-refresh screens (2010s) and OLED, with real resolution steps capping
-    what a strong graphics card adds. First after the core build because the
-    screen is the oldest part of the picture. VR/AR headsets are a branch of
-    this display slot, in year order with those screens: a developer kit in
-    the style of the Oculus DK1 (2012; first units shipped in 2013), then
-    consumer headsets from 2016, before OLED. Parody maker names, with the
-    real model numbers and specs. A headset installs in the display slot once
-    its year is reached, the same way a monitor does.
-    [Design](ideas.md#monitors-and-cooling).
-
-8. **Parts catalog, step 2: expansion slots** (the PC's add-in slots date
-    from 1981). In the order they appeared: modem cards (1980s to the
-    dial-up years of the 1990s), network cards (1980s offices, then the
-    LAN-party years), add-in sound cards (essential from the
-    late 1980s, optional once sound moved onto boards around 2000), then a
-    second graphics card (it only pays off with late-1990s to 2010s parts,
-    when running two cards was a real thing, then fades as it did; linked
-    the way it really was: a ribbon inside the case in 1998, a bridge on top
-    from 2004, the red maker's external cable in 2005, then ribbon bridges,
-    then through the board itself from 2013, under generic names). Number of
-    slots comes from the motherboard. [Design](ideas.md#expansion-slots).
-
-9. **Jumper puzzle** (small, with item 8): from the first PCs (1981) until
-    plug-and-play (about 1995), set jumpers and DIP switches and sort out
-    two cards wanting the same setting. Fixed answers; goes away once plug-and-play arrives.
-    [Design](ideas.md#jumper-puzzle).
-
-10. **Optical drives.** CD-ROM drives reached home PCs in the late 1980s
-    and early 1990s, then the 1x-to-52x speed race, burners (late 1990s),
-    DVD, Blu-ray (late 2000s), then fading out in the 2010s. They share IDE
-    cables with hard drives, jumpered as master or slave, so they follow the
-    jumper puzzle. [Design](ideas.md#optical-drives).
-
-11. **Boot screens and hardware sound.** A short start-up screen per era
-    (memory count-up, beep, parody OS logo) when the Workbench PC powers on.
-    The installed sound card now picks the music style, and parts make
-    their sounds: floppy grind on save, drive seek clicks, modem handshake,
-    CRT thunk and whine, fan hum that rises with overclock, era keyboard
-    clacks. After sound cards and optical drives, since the music styles
-    need them (CD audio needs a CD drive). [Design](ideas.md#boot-screens).
-
-12. **Parts catalog, step 3: colors and collecting.** Period color schemes
-    as cosmetic variants (green boards in the '90s, red or blue gaming
-    boards in the 2000s, black in the 2010s, colored memory heat spreaders,
-    RGB). They add to the Bench Score's collection points and the Museum,
-    not to earnings. Made by recoloring sprites, so little extra art. Case
-    lighting follows the real order: window panels, cold cathode tubes in
-    the early-mid 2000s (one color per tube), single-color LED fans, then
-    RGB and finally per-LED RGB. [Design](ideas.md#colors-and-collecting).
-
-13. **Period build challenges**: "Build a 1996 gaming PC" with only parts
-    from that year, for a badge and a Museum card, plus a weekly one that is
-    the same for everyone (full reward even when late). Last in this phase
-    because it needs the whole catalog. [Design](ideas.md#period-build-challenges).
-
-## Later: phase 4, long term
-
-In this order. [Design](ideas.md#long-term).
-
-14. **Garage-to-campus HQ**: a picture of the company that grows with
-    lifetime earnings: garage, office park, campus, space-age HQ. **In
-    progress:** Cursor's HQ rooms (#119) are the start.
-
-15. **Parody rival companies** racing through history at a fixed, visible
-    pace; beating one to an era pays a bonus and a Museum card.
-
-16. **History anniversaries** on the real calendar: a short event with a
-    fixed cosmetic or Museum card on the day. **Started:** Today in History
-    in the Museum (0.0.28) and anniversary weeks (0.0.30).
-
-17. **Museum completion**: a timeline wall; finishing an era's set pays.
-    Vintage parts (retired parts become "vintage" after a fixed number of
-    game years) go on its shelves. [Design](ideas.md#vintage-parts).
-
-18. **Desk scene**: keyboards (clicky, then rubber-dome, then the mechanical
-    comeback), mice (ball, then optical around 1999), modems (300 baud to
-    56k in 1998, then broadband) and speakers around the PC.
-    [Design](ideas.md#desk-scene).
-
-19. **More research uses for data**: era research (a small permanent
-    per-era upgrade ladder that keeps soaking up data), archive research
-    (reveal one "???" Museum card or generation early, name and year only)
-    and forecasting (see the next event or dilemma a few minutes ahead).
-    Fixed prices, no chance. [Design](ideas.md#tab-layout).
-
-20. **Third prestige layer** ("Legacy" or similar) kept through everything:
-    starting eras, Workbench slots, challenge modes.
-
-21. **Parts as materials**: later eras use up chips, memory and drives made
-    by earlier rows, so the supply chain matters again. Biggest balance
-    change of the hardware ideas; needs full pacing tests.
-    [Design](ideas.md#parts-as-materials).
-
-22. **Software track**: rows for programming languages, operating systems
-    and game eras alongside the hardware, each boosting the other.
-
-23. **Space Age world**, using the draft in `src/lib/worldSpace.js`.
-
-24. **Free-build mode** after the last era, with everything collected.
-
-Also, whenever the text settles: translations.
-
-Also, whenever the text settles: translations.

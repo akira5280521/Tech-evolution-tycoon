@@ -42,6 +42,34 @@ test shipped in 0.0.13 (see Done).
 - **Play Games achievements** (PR #67): on hold until the achievement ids
   are set up in Play Console.
 
+## Parked: Play Games Services (after the hardware art bundle)
+
+Two Play Console Inbox items for Tech Evolution Tycoon (owner, Dec 9, 2026).
+Parked until the hardware item art bundle is finalized; docs only for now.
+
+1. **Play Games Services v1 shutdown (May 31, 2027).** Move anything still
+   on the PGS v1 APIs to PGS v2 before the deadline. State of main
+   (Dec 9): the Android wrapper already uses the v2 SDK
+   (`play-services-games-v2` 22.1.0 in `android/variables.gradle`,
+   `PlayGamesSdk.initialize` in `TycoonApp.java`, `GamesSignInClient`
+   `isAuthenticated()` / `signIn()` in `PlayGamesPlugin.java`, the
+   `games.APP_ID` meta-data in the manifest), and no v1 sign-in classes
+   (`GoogleSignIn`, `Games.getXClient(account)`) were found. To do: confirm
+   in Play Console which call or setting the Inbox item points at (the
+   cloud-save calls in `PlayGamesPlugin.java` included), and fix whatever
+   it names.
+2. **Finish Play Games Services setup for 0-click sign-in.** In Play
+   Console: the PGS project linked to the app, the Android credential for
+   the Play-signed app, the achievements (see `docs/play-games.md` and
+   `docs/play-games-achievements.md`), testers, then publish the PGS
+   configuration. In the wrapper: v2 signs players in automatically at
+   launch once that is live; check that the game reads `status()` on start
+   (`src/lib/cloudSave.js`) and only shows the SIGN IN button when that
+   fails. Branch `cursor/play-games-checking-171a` did not start this:
+   it fixed the account panel stuck on "Checking" (the Capacitor plugin
+   proxy returned through a promise), and that fix is already on main
+   through `claude/play-games-checking`. That branch can be deleted.
+
 ## Merged for 0.0.30
 
 - **Ahead of History** (#120): every run has a calendar that moves through

@@ -226,7 +226,7 @@ export const BENCH_BOARDS = [
   // gap, the LGA1200 socket, and three 68k workstations for the bench.
   board("b-815e", "Chipwright 815E board", 2000, "s370", ["p3"], "sdram", 3, 133, [], "agp-1.5", 0, "2000: Socket 370 for one P-III chip, PC133 memory and 4x AGP.", { chipset: "815E", tier: "mainstream" }),
   board("b-pro133a", "Viable Chips Pro133A board", 2000, "s370", ["p2", "p3"], "sdram", 3, 133, ["oc"], "agp-1.5", 0, "2000: a single Socket 370 with PC133 and 4x AGP, for the 300A and the P-III.", { chipset: "Apollo Pro133A", tier: "mainstream" }),
-  board("b-nf3gb", "Raster nFuse3 250Gb board", 2004, "s754", ["k8"], "ddr", 3, 400, ["oc"], "agp-1.5", 0, "2004: Socket 754 with gigabit networking on the chipset and AGP 8x.", { chipset: "nFuse3 250Gb", tier: "mainstream" }),
+  board("b-nf3gb", "Raster nFuse3 250Gb board", 2004, "s754", ["k8"], "ddr", 3, 400, ["oc"], "agp-1.5", 0, "2004: Socket 754 with gigabit networking on the chipset and AGP 8x.", { chipset: "nForce3 250Gb", tier: "mainstream" }),
   board("b-p45", "Chipwright P45 board", 2008, "lga775", ["c2", "c2-45"], "ddr2", 4, 1066, ["oc"], "pcie", 2, "2008: DDR2 and PCI Express 2.0 graphics for the 45 nm chips, at a mainstream price.", { chipset: "P45", tier: "mainstream" }),
   board("b-790fx-am3", "Alder 790FX AM3 board", 2009, "am3", ["ph2-am3"], "ddr3", 4, 1600, ["oc"], "pcie", 2, "2009: the 790FX chipset on the new AM3 socket, with DDR3 for the AM3 chips.", { chipset: "790FX", tier: "enthusiast" }),
   board("b-h55", "Chipwright H55 board", 2010, "lga1156", ["lynnfield"], "ddr3", 4, 1333, ["lock"], "pcie", 2, "2010: LGA1156 with no overclocking and memory at rated speed.", { chipset: "H55", tier: "entry" }),
@@ -241,7 +241,26 @@ export const BENCH_BOARDS = [
 ];
 
 // The real chipset of the boards whose name doesn't say it (catalog only).
-const CHIPSET = { "b-be6": "440BX", "b-bp6": "440BX", "b-kt7": "KT133", "b-915btx": "915G", "b-x58c": "X58", "b-zenith": "X399" };
+// Chipset backfill (Dec 8 job, done Dec 10, 2026): the real chipset code of
+// every standalone motherboard (D-12: real codes, see docs/hardware/chipset-backfill-2026-12-08.md).
+// Standalone boards with no verifiable chipset code are listed in NO_NAMED_CHIPSET and left blank.
+const CHIPSET = {
+  "b-be6": "440BX", "b-bp6": "440BX", "b-kt7": "KT133", "b-915btx": "915G", "b-x58c": "X58", "b-zenith": "X399",
+  "b-neat": "CS8221 NEAT", "b-420tx": "420TX", "b-430lx": "430LX", "b-nxvl": "NxVL", "b-430nx": "430NX",
+  "b-430fx": "430FX", "b-440fx": "440FX", "b-430tx": "430TX", "b-440lx": "440LX", "b-mvp3": "Apollo MVP3",
+  "b-440bx": "440BX", "b-amd750": "AMD-750", "b-820": "820", "b-845": "845", "b-850": "850",
+  "b-kt266a": "Apollo KT266A", "b-8rda": "nForce2", "b-875p": "875P", "b-ic7": "875P", "b-k8t800": "K8T800",
+  "b-nf3": "nForce3 Ultra", "b-nf4": "nForce4", "b-lanparty": "nForce4 SLI", "b-945p": "945P", "b-p965": "P965",
+  "b-p35": "P35", "b-790fx": "790FX", "b-x48": "X48", "b-x58": "X58", "b-p55": "P55", "b-890fx": "890FX",
+  "b-p67": "P67", "b-h67": "H67", "b-z68": "Z68", "b-990fx": "990FX", "b-z77": "Z77", "b-z87": "Z87",
+  "b-h87": "H87", "b-z97": "Z97", "b-z170": "Z170", "b-z170i": "Z170", "b-b150": "B150", "b-z270": "Z270",
+  "b-a320": "A320", "b-b350": "B350", "b-x370": "X370", "b-x399": "X399", "b-z370": "Z370", "b-b360": "B360",
+  "b-z390": "Z390", "b-b450": "B450", "b-x470": "X470", "b-x570": "X570", "b-b550": "B550", "b-b550i": "B550",
+  "b-z690": "Z690", "b-z690d4": "Z690", "b-b660": "B660", "b-h610": "H610", "b-z790": "Z790", "b-z790i": "Z790",
+  "b-x670e": "X670E", "b-b650": "B650", "b-a620": "A620", "b-z890": "Z890",
+};
+// Standalone boards whose real chipset could not be pinned to one code (flagged, no guess).
+export const NO_NAMED_CHIPSET = ["b-5160", "b-at", "b-deskpro", "b-deskpro386s", "b-deskpro486", "b-vlb", "b-4dx2"];
 for (const b of BENCH_BOARDS) if (CHIPSET[b.id]) b.chipset = CHIPSET[b.id];
 
 // Drive connections, for the drive stage: fastest IDE mode (MB/s, 0 for none;

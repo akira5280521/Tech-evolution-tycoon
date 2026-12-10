@@ -58,7 +58,9 @@ test("part names and machine spec lines name no real company", async () => {
 });
 
 test("none of the old near-copy maker names is left", async () => {
-  const bad = (await strings()).filter((s) => OLD.test(s.text));
+  // D-12 (Andrew, Dec 10, 2026): the board `chipset` field holds the REAL chipset code,
+  // so it may say nForce / SLI; display names and spec text keep the parody.
+  const bad = (await strings()).filter((s) => OLD.test(s.text) && s.key !== "chipset");
   assert.deepEqual(bad.map((s) => `${s.path}: ${s.text}`), []);
 });
 
@@ -66,4 +68,15 @@ test("the RAM and chipset pass names no real product line", async () => {
   const LINES = words(REAL_LINES);
   const bad = (await strings()).filter((s) => LINES.test(s.text));
   assert.deepEqual(bad.map((s) => `${s.path}: ${s.text}`), []);
+});
+
+test("D-12: the chipset field uses real codes; display names keep the parody", async () => {
+  const { BENCH_BOARDS } = await import("../../src/lib/benchParts.js");
+  const by = Object.fromEntries(BENCH_BOARDS.map((b) => [b.id, b]));
+  assert.equal(by["b-nf3gb"].chipset, "nForce3 250Gb");
+  assert.equal(by["b-nf3gb"].name, "Raster nFuse3 250Gb board");
+  assert.equal(by["b-nf3"].chipset, "nForce3 Ultra");
+  assert.equal(by["b-nf3"].name, "Raster nFuse3 Ultra board");
+  const names = (await strings()).filter((s) => s.key === "name" && /nForce/.test(s.text));
+  assert.deepEqual(names, []);
 });

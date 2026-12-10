@@ -239,12 +239,12 @@ export const ROOMS = WINGS.flatMap((w) => w.rooms.map((r) => ({ ...r, wing: w.id
 
 // Today in history: real launch days of pieces in the museum.
 export const LAUNCH_DAYS = [
+  { id: "ms-wooden", date: "1968-12-09", text: "the wooden mouse was shown to the public for the first time" },
   { id: "ms-alto", date: "1973-03-01", text: "the first Copyrox Alto worked, with its three-button mouse" },
   { id: "b-orchard2", date: "1977-06-10", text: "the Orchard II began shipping" },
   { id: "b-5150", date: "1981-08-12", text: "the Inland PC was announced" },
   { id: "kb-modelf", date: "1981-08-12", text: "the Model F keyboard arrived with the Inland PC" },
   { id: "ms-lisa", date: "1983-01-19", text: "the Orchard Lisa and its mouse were announced" },
-  { id: "ms-wooden", date: "1968-12-09", text: "the wooden mouse was shown to the public for the first time" },
   { id: "c-586", date: "1993-03-22", text: "the Chipwright 586 launched" },
   { id: "v-gf256", date: "1999-10-11", text: "the Raster 256 went on sale" },
   { id: "c-a64", date: "2003-09-23", text: "the Alder 64 brought 64-bit to home PCs" },

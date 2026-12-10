@@ -2194,6 +2194,24 @@ export const HEADLINES = [
   { era: "vr", text: "VISOR Q2 SHIPS WITHOUT A CABLE" },
   { era: "chatbots", text: "PARLANCE HITS A MILLION SIGN-UPS IN FIVE DAYS" },
   { era: "supercluster", text: "SUPERCLUSTER BOOKS THE WHOLE POWER STATION" },
+  // Dec 9, 2026: era-tagged lines with the approved parody makers only
+  // (Abacus, Artix, Alder, Raster, Blare, Rayon, Lazer, Logiclick, WiseMouse,
+  // Zaffre, Vendetta, Chipwright, Coresail, Seabird, Sequel); real dates.
+  { era: "cpu", text: "CHIPWRIGHT 4004 SHIPS IN A SIXTEEN-PIN PACKAGE" },
+  { era: "homepc", text: "SEABIRD PUTS FIVE MEGABYTES IN A FLOPPY-SIZED BAY" },
+  { era: "workstations", text: "SEQUEL CUBE ARRIVES IN A ONE-FOOT MAGNESIUM BOX" },
+  { era: "multimedia", text: "BLARE 16 BRINGS CD-QUALITY SOUND TO THE DESK" },
+  { era: "accel3d", text: "WISEMOUSE ADDS A WHEEL BETWEEN THE BUTTONS" },
+  { era: "gpu", text: "RASTER CALLS ITS NEW CHIP A GRAPHICS PROCESSING UNIT" },
+  { era: "gpu", text: "ALDER CROSSES ONE GIGAHERTZ FIRST" },
+  { era: "gpu", text: "ARTIX RAYON ARRIVES WITH 32 MB OF DDR" },
+  { era: "gpu", text: "LAZER MOUSE BUILT FOR THE LAN PARTY CROWD" },
+  { era: "rgb", text: "CORESAIL KEYBOARD LIGHTS EVERY KEY" },
+  { era: "rgb", text: "VENDETTA KITS GO LOW-PROFILE FOR BIG COOLERS" },
+  { era: "rgb", text: "ZAFFRE CARD SHIPS WITH THREE FANS AND A BACKPLATE" },
+  { era: "ai", text: "RASTER CARDS SOLD TO THE TRAINING LABS BY THE RACK" },
+  { era: "vr", text: "LOGICLICK MOUSE SLIMS DOWN TO SIXTY-THREE GRAMS" },
+  { era: "vr", text: "ABACUS BOARD WALKS OUT WITH A CHIPSET FAN" },
   { era: "prestige", text: "INVESTORS ASK IF THE TIMELINE CAN BE FORKED" },
 ];
 

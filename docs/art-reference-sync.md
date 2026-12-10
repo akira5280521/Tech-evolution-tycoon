@@ -281,3 +281,29 @@ The 22 name-and-spec mappings were approved by the owner on Dec 9, 2026. Mapping
 | earthsim | NEC Earth Simulator Supercomputer (NEC SX-6 Vector) | earthsim | earthsim | icon path |
 | bluegene | Inland Blue Gene/L Supercomputer (IBM Blue Gene/L) | bluegene | bgl | name and spec |
 | frontier | HPE Cray Frontier Supercomputer (OLCF Frontier ExaFLOPS) | frontier | frontier (facility, not a bench part) | name and spec |
+
+## 5. Batch D (in review: PR #229, not on main yet)
+
+The 51 batch D icons (5-category batch D: 9 CPUs, the last 6 graphics cards,
+9 storage, 9 memory, 9 sound, 9 boards of 2018-2021) are drawn on the
+`claude/icon-batch-d` branch and wait for the owner's art review. Until that
+PR merges, the game shows these parts' current icons. Owner decisions logged
+there (Dec 9): c-2990wx keeps the orange TR4 carrier frame, b-x570 keeps its
+chipset fan, the bronze b-x470, white b-b550, black-bezel r-cd52 and blue
+s-vortex colours stay, m-ddr400 is a green DDR1 stick and m-ddr2-667 a black
+DDR2 one. Every icon follows the factory-integral rule in `docs/game-rules.md`
+(a graphics card's own fans and shroud are part of it).
+
+How the sheet's rows line up with batch D:
+
+| Match | Parts |
+| --- | --- |
+| Row under the part id | c-8700k, c-2700x, c-2990wx, c-9900k, c-3950x, c-5950x, c-12900k, c-7950x, c-13900k, d-16gp, d-fireball, d-75gxp, s-sc55, s-sb16, s-gus, s-tropez, b-b360, b-z390, b-b450, b-x470, b-x570, b-b550, b-b550i, b-z690, b-z690d4 |
+| Row under a scrambled id (section 4) | m-edo (wsjezean), m-pc66 (xyngwhez), m-pc100 (fjkwgspx), m-rimm800 (lhmehune), m-ddr266 (jhsyyilp) |
+| Row found by its icon path only | v-3080, v-6800xt, v-a770, v-4090, v-7900xtx, v-b580, r-ls120, r-dvd, r-cdrw, r-usbkey |
+| No row in the sheet (11) | d-mpg, r-cd52, m-a1200-fast8, m-pc133, m-ddr400, m-ddr2-667, s-awe32, s-soundscape, s-awe64, s-vortex, s-audiopci |
+| Stale [DUPLICATE ART] flag (10) | d-16gp, d-fireball, d-75gxp, b-b360, b-z390, b-b450, b-x470, b-x570, b-b550, b-z690d4: each has its own icon in batch D |
+| Sheet says front elevation (4) | r-ls120, r-dvd, r-cdrw, s-sc55: drawn top-down per the rulebook (section 1) |
+
+The real hardware behind the 26 catalog items the Dec 8 audit listed as
+"unknown" is in `docs/hardware/real-counterparts-2026-12-09.md`.

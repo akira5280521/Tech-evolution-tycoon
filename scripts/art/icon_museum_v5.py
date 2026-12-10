@@ -84,7 +84,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         none recorded
   drawn as:            front elevation of the whole terminal (owner, Dec 10, D2)
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/kb-modelf   (public/icons/museum/kb-modelf.png)
   display name / year: Inland Model F / 1981
@@ -95,7 +95,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         Photo is the German ISO-layout XT variant (US ANSI 83-key layout has the same left F-key block; the Enter shape differs).
   drawn as:            US 83-key layout (the photo is the German XT variant); badge plate blank
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/kb-modelm   (public/icons/museum/kb-modelm.png)
   display name / year: Inland Model M / 1985
@@ -106,7 +106,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         none recorded
   drawn as:            badge plate left blank (no logo); three lights over the pad
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/kb-extended   (public/icons/museum/kb-extended.png)
   display name / year: Orchard Extended Keyboard / 1987
@@ -117,7 +117,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         none recorded
   drawn as:            logo spot at the lower left left blank
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/kb-natural   (public/icons/museum/kb-natural.png)
   display name / year: Microsquish Natural Keyboard / 1994
@@ -128,7 +128,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         Photo not checked key by key for the absence of Windows keys (the 1994 original has none).
   drawn as:            split halves shown by staggered rows and the widening raised arch; no side faces
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/kb-g15   (public/icons/museum/kb-g15.png)
   display name / year: Logiclick G15 / 2005
@@ -139,7 +139,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         Photos may be the 2005 v1 or the later refresh; not confirmed which. Key counts for the G-key block not confirmed from a source.
   drawn as:            keys at a 3 px pitch so the 18 G-keys (3 x 6), the LCD pod, the arrows and the pad fit 18-110; LCD shows a lit blank screen
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/kb-blackwidow   (public/icons/museum/kb-blackwidow.png)
   display name / year: Lazer Redback / 2010
@@ -150,7 +150,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         No photo of the 2010 original found; the photo is a later model. Original's exact logo spot and side-key layout are unconfirmed.
   drawn as:            no backlight (2010 original); the five macro keys of the original are not drawn (side-key layout unconfirmed, and they do not fit the 18-110 box at this key pitch); logo spot left blank
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/kb-k70   (public/icons/museum/kb-k70.png)
   display name / year: Coresail K70 / 2013
@@ -161,7 +161,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         The PC Gamer image is a product shot (review of the K70).
   drawn as:            wrist rest kept as the bottom band; red textured WASD and 1-6 keys
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/kb-magic   (public/icons/museum/kb-magic.png)
   display name / year: Orchard Wonder Keyboard / 2015
@@ -172,7 +172,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         The Commons photo shows two generations side by side; which one is the 2015 Magic Keyboard is not labelled. Model number not verified this pass.
   drawn as:            drawn as the 2015 Magic Keyboard: compact, NO number pad, half-height arrows (the lock's landmark 4 'number pad' belongs to the 2017 keyboard; flagged)
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/kb-60he   (public/icons/museum/kb-60he.png)
   display name / year: Hooting 60HE / 2022
@@ -183,7 +183,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         Announce date not re-verified this pass.
   drawn as:            yellow strap loop, USB-C port on the back edge, RGB strip along the front edge
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/ms-wooden   (public/icons/museum/ms-wooden.png)
   display name / year: Stanbridge wooden mouse / 1964
@@ -194,7 +194,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         The photo is a CHM replica (its placard says so); the original SRI photo is not freely linked. Wheel layout not seen in the photo.
   drawn as:            L5 'metal wheel edge' is not visible from above: replaced by darker rounded corner chamfers; cable drawn as a two-tone braid
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/ms-alto   (public/icons/museum/ms-alto.png)
   display name / year: Copyrox Alto mouse / 1973
@@ -205,7 +205,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         none recorded
   drawn as:            L3 'wire leaving the back' drawn out of the top edge (R3 cable rule); L5 'flat top' replaced by the grey D-sub connector at the cable end (L4)
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/ms-lisa   (public/icons/museum/ms-lisa.png)
   display name / year: Orchard Lisa mouse / 1983
@@ -216,7 +216,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         none recorded
   drawn as:            L4 'cable leaving the bottom edge' drawn out of the top edge (R3 cable rule)
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/ms-green   (public/icons/museum/ms-green.png)
   display name / year: Microsquish Mouse / 1983
@@ -227,7 +227,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         none recorded
   drawn as:            as the landmarks
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/ms-mouseman   (public/icons/museum/ms-mouseman.png)
   display name / year: Logiclick MouseMarshal / 1990
@@ -238,7 +238,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         Neither Commons photo is confirmed as the 1990 original (the M-S38 is a black OEM unit). The UPI 1991 article fetch got a 403.
   drawn as:            as the landmarks
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/ms-intellimouse   (public/icons/museum/ms-intellimouse.png)
   display name / year: Microsquish WiseMouse / 1996
@@ -249,7 +249,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         No photo of the 1996 original verified (the linked one is the later Explorer); shell colour of the 1996 unit unconfirmed.
   drawn as:            shell drawn off-white; the 1996 colour is unconfirmed (photo is the 1999 Explorer)
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/ms-optical   (public/icons/museum/ms-optical.png)
   display name / year: Microsquish WiseMouse Optical / 2000
@@ -260,7 +260,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         The Commons photo is the IntelliEye model (1999), not clearly the 2000 Optical; the 2000 date comes from a secondary summary (the Wikipedia IntelliMouse page).
   drawn as:            red sensor light drawn as a faint 1 px edge at the rear only
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/ms-mx518   (public/icons/museum/ms-mx518.png)
   display name / year: Logiclick MX518 / 2005
@@ -271,7 +271,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         none recorded
   drawn as:            L4 thumb buttons shown as two small dark tabs at the left edge
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/ms-deathadder   (public/icons/museum/ms-deathadder.png)
   display name / year: Lazer DoomAdder / 2006
@@ -282,7 +282,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         The photo is the 2013 Edition (green); the original 2006 look is only known from the text (blue).
   drawn as:            blue wheel and a plain blue rear glow (2006 original), not the green of the 2013 photo
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 
   id:                  museum/ms-superlight   (public/icons/museum/ms-superlight.png)
   display name / year: Logiclick G Pro X Featherweight / 2020
@@ -293,7 +293,7 @@ Per-icon log (claude-spec.txt section 3; data from reference-lock.md, Dec 10):
   NOT DRAWN badge:     any maker badge, logo or legend (blank plate or omitted)
   unconfirmed:         The black-version photo I used for colour has no recorded source link; the linked photo is the white one. The Commons Superlight photo is the 2023 Superlight 2 (pink), not this model.
   drawn as:            drawn in the black launch colour (photo is white); no cable (wireless)
-  status line:         TEMPORARY PLACEHOLDER until Andrew approves
+  status line:         APPROVED by Andrew (proof sheet, Dec 10, 2026)
 """
 import os
 import sys

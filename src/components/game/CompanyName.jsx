@@ -27,7 +27,7 @@ function NameField({ value, onChange, onEnter }) {
         data-company-dice
         aria-label="Make up a name"
         onClick={() => onChange(randomCompanyName())}
-        className={`${button} border-[var(--game-accent)] text-2xl leading-none text-[var(--game-accent)]`}
+        className={`${button} min-w-12 border-[var(--game-accent)] text-2xl leading-none text-[var(--game-accent)]`}
       >
         🎲
       </button>

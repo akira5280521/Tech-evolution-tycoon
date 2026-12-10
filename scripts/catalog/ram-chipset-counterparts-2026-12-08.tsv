@@ -1,0 +1,24 @@
+# Real-world counterparts for the 20 RAM and chipset-batch parts, read by scripts/catalog/gen.js.
+# From Grok's "RAM & Chipset Final Approved List (main 7f544a2)" on Drive (Dec 8, 2026), copied as written.
+# Real names live only in docs and scripts; the game keeps parody names. Columns: id<TAB>counterpart
+id	counterpart
+b-a2000	Commodore Amiga 2000
+b-a4000	Commodore Amiga 4000/040
+b-b460	Intel B460
+b-b560	Intel B560
+b-nextcube	NeXTcube (N1000A, 25 MHz 68040)
+b-z490	Intel Z490
+b-z590	Intel Z590
+c-10900k	Intel Core i9-10900K (Comet Lake-S)
+c-11900k	Intel Core i9-11900K (Rocket Lake-S)
+m-ddr2-533	PC2-4200 DIMM (DDR2 introduced Q2 2003 at 400 and 533; Wikipedia DDR2)
+m-ddr3-1066	PC3-8500 DIMM (DDR3 released 2007; Wikipedia DDR3)
+m-ddr3-1866	PC3-14900 DIMM (JEDEC DDR3-1866)
+m-ddr3-2400	DDR3-2400 XMP kit module. Real DDR3-2400 kits were announced earlier: G.Skill Trident X DDR3-2400, Apr 2012 (G.Skill announcement 2012-04-23)
+m-ddr333	PC2700 DIMM (DDR SDRAM spec Release 2, May 2002; Wikipedia DDR)
+m-ddr4-2400	PC4-19200 DIMM (JEDEC DDR4-2400)
+m-ddr4-3000	DDR4-3000 XMP kit module (typical Z170/Z270 kit)
+m-ddr5-5200	PC5-41600 DIMM (JEDEC DDR5-5200, Wikipedia DDR5 standards list)
+m-ddr5-5600	PC5-44800 DIMM (JEDEC DDR5-5600)
+m-ddr5-6400	PC5-51200 kit module (JEDEC DDR5-6400)
+m-simm72-4	Generic 4 MB 72-pin fast-page-mode SIMM (Wikipedia SIMM: 72-pin standard sizes include 4 MB)

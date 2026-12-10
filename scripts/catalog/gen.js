@@ -57,7 +57,14 @@ for (const line of fs.readFileSync(path.join(R, "docs/hardware/real-counterparts
   const c = line.split("|").map((x) => x.trim());
   if (c.length >= 6 && /^[a-z0-9][\w.+-]*$/.test(c[1]) && /^\d{4}$/.test(c[3])) finalReal[c[1]] = c[4];
 }
-const counterpart = (id) => (finalReal[id] || real[id] || extraReal[id] || "unknown").replace(/\|/g, "/");
+// The 20 RAM and chipset-batch parts (Grok's final approved list, Dec 8, 2026).
+const batchReal = {};
+for (const line of fs.readFileSync(path.join(HERE, "ram-chipset-counterparts-2026-12-08.tsv"), "utf8").split("\n")) {
+  if (!line || line.startsWith("#") || line.startsWith("id\t")) continue;
+  const [id, text] = line.split("\t");
+  if (id && text) batchReal[id] = text;
+}
+const counterpart = (id) => (finalReal[id] || real[id] || batchReal[id] || extraReal[id] || "unknown").replace(/\|/g, "/");
 
 const UNITS = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"];
 function money(n) { // same as gameConfig money()/fmt short

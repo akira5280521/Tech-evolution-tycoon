@@ -56,7 +56,8 @@ test("sticks fill the board and CPU ratings that had none", () => {
   }
   // Each memory type's sticks climb in speed or size over the years.
   for (const mem of Object.keys(STICK_BASE)) {
-    const list = BENCH_STICKS.filter((s) => s.mem === mem && !s.only).sort((a, b) => when(a) - when(b));
+    // Sticks out in the same month (DDR3-1066 and DDR3-1333, June 2007) go slowest first.
+    const list = BENCH_STICKS.filter((s) => s.mem === mem && !s.only).sort((a, b) => when(a) - when(b) || a.speed - b.speed || a.mb - b.mb);
     for (let i = 1; i < list.length; i++) {
       const [a, b] = [list[i - 1], list[i]];
       assert.ok(b.speed >= a.speed || b.mb >= a.mb, `${b.id} is no faster and no bigger than ${a.id}`);

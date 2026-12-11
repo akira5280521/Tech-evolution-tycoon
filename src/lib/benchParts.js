@@ -399,7 +399,7 @@ export const BENCH_STICKS = [
   stick("m-ddr2-667", "512 MB DDR2-667", 2005, "mem-ddr2-667", "ddr2", 512, 667, "2005: PC2-5300."),
   stick("m-ddr2", "1 GB DDR2-800", 2006, "mem-ddr2-800", "ddr2", 1024, 800, "2006: PC2-6400."),
   stick("m-ddr2-1066", "2 GB DDR2-1066", 2007, "mem-ddr2-1066", "ddr2", 2048, 1066, "2007: PC2-8500."),
-  stick("m-ddr3a", "2 GB DDR3-1333", 2008, "mem-ddr3-1333", "ddr3", 2048, 1333, "2008: PC3-10600."),
+  stick("m-ddr3a", "2 GB DDR3-1333", 2007, "mem-ddr3-1333", "ddr3", 2048, 1333, "2007: PC3-10600."),
   stick("m-ddr3b", "8 GB DDR3-1600", 2012, "mem-ddr3-1600", "ddr3", 8192, 1600, "2012: PC3-12800."),
   stick("m-ddr3c", "8 GB DDR3-2133", 2013, "mem-ddr3-2133", "ddr3", 8192, 2133, "2013: a fast kit for overclocking boards."),
   stick("m-ddr4a", "8 GB DDR4-2133", 2014, "mem-ddr4", "ddr4", 8192, 2133, "2014: PC4-17000, the first DDR4 speed."),

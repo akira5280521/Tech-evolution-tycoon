@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Warning: v5 museum icons (Dec 10, 2026) are drawn by scripts/art/icon_museum_v5.py; running this overwrites them.
 """32-bit FF/SotN-style museum/bench part icons.
 
 Draw at 128x128 (chunky pixels, dark outline, flat straight-on) on the game's

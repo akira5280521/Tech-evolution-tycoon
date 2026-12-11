@@ -62,7 +62,7 @@ import {
 } from "./empire.js";
 import { GENERATIONS, GENERATION_BONUS, generationAt, generationIndex, generationPayMult } from "./generations.js";
 import { RESEARCH, RESEARCH_TABS, awayBankCap, awayBankHours, playerYear, researchCost, researchItem, researchLock, researchPrereqs, researchSpeed, researchUnlocks, serverOutput } from "./research.js";
-import { FACILITIES, MEM_NAMES, PARTS, SHARE_CAP, SOCKET_NAMES, diskSize, facilityReport, facilityUnlocked, isRoomSupply, partPlantOpen, FORM_NAMES, memSize, partCost, partLock, partMax, partMaxed, PORT_NAMES } from "./facilities.js";
+import { FACILITIES, MEM_NAMES, PARTS, SHARE_CAP, SOCKET_NAMES, diskSize, facilityReport, facilityUnlocked, isRoomSupply, partPlantOpen, FORM_NAMES, memSize, partCost, partLock, partMax, partMaxed, PORT_NAMES, withArticle } from "./facilities.js";
 import { stickPriceMult } from "./benchParts.js";
 import { HUB_LABEL } from "./hub.js";
 
@@ -460,7 +460,7 @@ function partInfo(state, facilityId, partId) {
   const room = part.group === "room";
   let effect;
   if (part.kind === "board") effect = `${part.chipset ? `${part.chipset} chipset, ` : ""}${SOCKET_NAMES[part.socket]} socket, ${part.slots} ${MEM_NAMES[part.mem]} ${part.slots === 1 ? "slot" : "slots"}${part.memMax ? ` up to ${part.memMax} MT/s` : ""}${part.oc ? ", overclocking" : part.memLock ? ", memory held to the CPU's rating" : ""}; a new board sells back what doesn't fit at half price.`;
-  else if (part.kind === "cpu") effect = `It needs a ${SOCKET_NAMES[part.socket]} board whose chipset supports it, and ${memSize(part.ramMb)} of memory to run at full speed${part.unlocked ? "; unlocked, so an overclocking board adds 10%" : ""}.`;
+  else if (part.kind === "cpu") effect = `It needs ${withArticle(SOCKET_NAMES[part.socket])} board whose chipset supports it, and ${memSize(part.ramMb)} of memory to run at full speed${part.unlocked ? "; unlocked, so an overclocking board adds 10%" : ""}.`;
   else if (part.kind === "video") effect = `A ${part.bus === "agp" ? `${part.agpKey === "universal" ? "universal" : `${part.agpKey} V`} AGP` : part.bus === "pcie" ? `PCI Express ${part.pcie}.0` : part.bus.toUpperCase()} card, ${part.length} mm, ${part.watts} W${part.plug !== "none" ? ", with its own power plug" : ""}; the PC goes no faster than its CPU can feed it${part.multi ? `; two of them pair up on a board with ${MULTI_NAME[part.multi]}` : ""}.`;
   else if (part.kind === "cache") effect = `It fits a board with a COAST slot and adds ${Math.round(part.bonus * 100)}% to the PC.`;
   else if (part.kind === "addin") effect = `A ${part.bus === "pcie" ? "PCI Express" : part.bus.toUpperCase()} card${part.job === "raid" ? " that needs a disk" : ""}; it adds ${Math.round(part.bonus * 1000) / 10}% to the PC, and two fit in the spare slots.`;

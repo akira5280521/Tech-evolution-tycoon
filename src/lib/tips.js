@@ -146,8 +146,8 @@ export const TIPS = [
     id: "servers",
     page: "game",
     title: "RESEARCH SERVERS",
-    text: `Tap ${HUB_LABEL} (beside BUY AMOUNT), then RESEARCH SERVERS, for the punch-card machine and later research servers. Buy a machine, then give it power and cooling.`,
-    target: '[data-open-facilities]',
+    text: `Tap ${HUB_LABEL} in the bar below, then RESEARCH SERVERS, for the punch-card machine and later research servers. Buy a machine, then give it power and cooling.`,
+    target: '[data-tab="hq"]',
     when: (s) => facilityUnlocked(s, "servers"),
   },
   {
@@ -155,7 +155,7 @@ export const TIPS = [
     page: "game",
     title: "BITBARK MINE",
     text: `The Bitbark mine opened under ${HUB_LABEL}. Milk crates came with it. Buy an Artix 5870 mining card, then enough power and cooling. It adds a little extra income, and runs slower if power or cooling can't keep up.`,
-    target: '[data-open-facilities]',
+    target: '[data-tab="hq"]',
     when: (s) => facilityUnlocked(s, "mine"),
   },
   {
@@ -163,7 +163,7 @@ export const TIPS = [
     page: "game",
     title: "TRAINING CLUSTER",
     text: `The training cluster opened under ${HUB_LABEL}. Buy graphics cards, memory, power and cooling. A bigger model needs more memory, and it runs slower if power or cooling can't keep up.`,
-    target: '[data-open-facilities]',
+    target: '[data-tab="hq"]',
     when: (s) => facilityUnlocked(s, "cluster"),
   },
   {
@@ -227,7 +227,7 @@ export const TIPS = [
     id: "page-hq",
     page: "rigs",
     title: "HQ",
-    text: "Your company, floor by floor. The lobby changes with your era; tap it, or a floor, and it grows. Each card is a department with Archives in the basement (B1); tap a room to go there. A red dot means something is ready; a padlock says what opens a room. The HQ link at the top brings you back.",
+    text: "Your company, floor by floor. The lobby changes with your era; tap it, or a floor, and it grows. Each card is a department with Archives in the basement (B1); tap a room to go there. A red dot means something is ready; a padlock says what opens a room. The HQ button in the bottom bar brings you back.",
   },
   {
     id: "page-prestige",

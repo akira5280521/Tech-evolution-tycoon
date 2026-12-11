@@ -5,11 +5,22 @@ import assert from "node:assert/strict";
 import { floorForPath, floorLinks } from "../../src/lib/hqNav.js";
 import { HQ_DIRECTORY } from "../../src/lib/hqFloors.js";
 
-test("the bar reads HQ, then 5F down to B2, without the lobby picture", () => {
-  assert.deepEqual(floorLinks().map((f) => f.label), ["HQ", "5F", "4F", "3F", "2F", "1F", "B1", "B2"]);
+test("the bar reads 5F down to B2, without HQ (the bottom tab) or the lobby picture", () => {
+  assert.deepEqual(floorLinks().map((f) => f.label), ["5F", "4F", "3F", "2F", "1F", "B1", "B2"]);
+  assert.ok(!floorLinks().some((f) => f.id === "hq" || f.to === "/rigs"), "HQ has one trigger: the bottom tab");
   for (const f of floorLinks()) assert.ok(f.to.startsWith("/"), f.id);
   const labels = new Set(HQ_DIRECTORY.map((f) => f.floor));
-  for (const f of floorLinks().slice(1)) assert.ok(labels.has(f.label), f.label);
+  for (const f of floorLinks()) assert.ok(labels.has(f.label), f.label);
+});
+
+test("tutorial and tips point at the HQ bottom tab, not a removed button", async () => {
+  const { TUTORIAL_STEPS } = await import("../../src/lib/tutorial.js").catch(() => ({}));
+  const src = (await import("node:fs")).readFileSync(new URL("../../src/lib/tips.js", import.meta.url), "utf8")
+    + (await import("node:fs")).readFileSync(new URL("../../src/lib/tutorial.js", import.meta.url), "utf8");
+  assert.doesNotMatch(src, /data-open-facilities/);
+  assert.doesNotMatch(src, /beside BUY AMOUNT/);
+  assert.equal((src.match(/\[data-tab="hq"\]/g) || []).length, 4);
+  void TUTORIAL_STEPS;
 });
 
 test("each department screen lights its own floor", () => {

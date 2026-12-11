@@ -164,10 +164,11 @@ export function Embedded({ children }) {
 }
 
 // Where you are, from HQ (T3 item 32; floor bar Dec 9, 2026): one tap to any
-// HQ floor, HQ first and then 5F down to B2, with this screen's floor lit and
+// HQ floor, 5F down to B2, with this screen's floor lit and
 // a floor that isn't built yet (3F before Home Computers) dimmed. Every
 // button is at least 48 x 48; on a narrow phone or with large text the row
-// wraps onto a second line, so no floor is ever off screen.
+// wraps onto a second line, so no floor is ever off screen. HQ itself is
+// reached by the HQ bottom tab only (Dec 10, 2026: one trigger per place).
 function Breadcrumb({ title }) {
   const { state } = useGameState();
   const location = useLocation();
@@ -189,18 +190,15 @@ function Breadcrumb({ title }) {
         }
         const look = current
           ? "border-[var(--game-accent)] bg-[var(--game-accent)] text-black"
-          : f.id === "hq"
-            ? "border-[var(--game-border-strong)] bg-[var(--game-panel)] text-[var(--game-accent)] underline decoration-dotted"
-            : "border-[var(--game-border-strong)] bg-[var(--game-panel)] text-[var(--game-fg)]";
+          : "border-[var(--game-border-strong)] bg-[var(--game-panel)] text-[var(--game-fg)]";
         return (
           <Link
             key={f.id}
             to={f.to}
             data-floor-link={f.id}
-            data-back-hq={f.id === "hq" ? "" : undefined}
             data-floor-current={current ? "" : undefined}
             aria-current={current ? "page" : undefined}
-            aria-label={f.title ? `${f.label} ${f.title}` : f.label}
+            aria-label={`${f.label} ${f.title}`}
             className={`${base} ${look}`}
           >
             {f.label}

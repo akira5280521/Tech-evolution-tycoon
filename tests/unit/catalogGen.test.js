@@ -19,16 +19,17 @@ test("catalog: the 26 locked counterparts, no duplicate names, Alder Epic intact
     assert.ok(row, c[1]);
     assert.equal(row.split(" | ")[2], c[4].replace(/\|/g, "/"), c[1]);
   }
-  const batch = readFileSync("scripts/catalog/ram-chipset-counterparts-2026-12-08.tsv", "utf8").split("\n")
+  const rows = (file) => readFileSync(`scripts/catalog/${file}`, "utf8").split("\n")
     .filter((l) => l && !l.startsWith("#") && !l.startsWith("id\t")).map((l) => l.split("\t"));
-  assert.equal(batch.length, 20);
+  const batch = [...rows("ram-chipset-counterparts-2026-12-08.tsv"), ...rows("chipset-counterparts-2026-12-08.tsv")];
+  assert.equal(batch.length, 28);
   for (const [id, text] of batch) {
     const row = md.split("\n").find((l) => l.startsWith(`| ${id} |`));
     assert.ok(row, id);
     assert.equal(row.split(" | ")[2], text.replace(/\|/g, "/"), id);
   }
-  const unknown = md.match(/Real-world counterpart "unknown" \((\d+)\)/);
-  assert.ok(!unknown || Number(unknown[1]) <= 8, `unknown counterparts: ${unknown?.[1]}`);
+  assert.match(md, /Real-world counterpart "unknown" \(0\)/, "every item has a counterpart");
+  assert.doesNotMatch(md, /^\| [^|]+ \| [^|]+ \| unknown \|/m);
   assert.match(md, /Duplicate display names \(0\)/);
   assert.match(md, /\| sc-epic7601 \| Alder Epic 7601 \|/);
   assert.match(md, /\| sc-epyc7742 \| Alder Epic 7742 \|/);

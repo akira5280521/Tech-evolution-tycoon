@@ -1,0 +1,12 @@
+# Real-world counterparts for the 8 chipset-batch parts not in Grok's RAM & Chipset list, read by scripts/catalog/gen.js.
+# From docs/hardware/ram-chipset-2026-12-08.md on main (board table rows and the c-ph2-955 note, Dec 8, 2026);
+# b-nf3gb uses the chipset code from the chipset backfill (PR #236, D-12). Columns: id<TAB>counterpart
+id	counterpart
+b-790fx-am3	AMD 790FX chipset board, Socket AM3 (first AM3 boards, April 2009)
+b-815e	Intel 815E chipset board, Socket 370 (June 2000; PC133, AGP 4x)
+b-h55	Intel H55 chipset board, LGA1156 (January 2010; the locked partner of P55)
+b-nf3gb	NVIDIA nForce3 250Gb chipset board, Socket 754 (2004)
+b-p45	Intel P45 chipset board, LGA775 (June 2008; DDR2, PCI Express 2.0)
+b-pro133a	VIA Apollo Pro133A chipset board, single Socket 370 (ASUS CUV4X class)
+b-x870e	AMD X870E chipset board, Socket AM5 (September 2024; USB4, DDR5)
+c-ph2-955	AMD Phenom II X4 955 Black Edition (launched April 23, 2009)

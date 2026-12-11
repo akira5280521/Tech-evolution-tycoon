@@ -162,6 +162,8 @@ export function handleBackButton(App, canGoBack, root = typeof document !== "und
 // The HQ floor bar (Dec 9, 2026): one tap to any floor from any department
 // screen. Floors come from HQ_DIRECTORY (top floor first, the lobby left
 // out: it is a picture, not a screen); `to` is the floor's main screen.
+// HQ itself is not in the bar (Dec 10, 2026): the HQ bottom tab is the one
+// way to HQ, so each screen has a single trigger per destination.
 const FLOOR_ROUTES = {
   boost: "/boost",
   plants: "/facilities/servers",
@@ -173,10 +175,7 @@ const FLOOR_ROUTES = {
 };
 
 export function floorLinks() {
-  return [
-    { id: "hq", label: "HQ", to: HUB_ROUTE },
-    ...HQ_DIRECTORY.filter((f) => FLOOR_ROUTES[f.id]).map((f) => ({ id: f.id, label: f.floor, title: f.title, to: FLOOR_ROUTES[f.id] })),
-  ];
+  return HQ_DIRECTORY.filter((f) => FLOOR_ROUTES[f.id]).map((f) => ({ id: f.id, label: f.floor, title: f.title, to: FLOOR_ROUTES[f.id] }));
 }
 
 // The HQ floor a screen belongs to ("hq" for the hub, null for screens that

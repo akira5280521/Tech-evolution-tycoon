@@ -57,7 +57,7 @@ test("a new player walks all 13 steps and the starter goals take over", async ({
   await page.click("[data-supply]");
   if (await page.locator("[data-help-close]").count()) await page.click("[data-help-close]");
   await expect.poll(() => coachStep(page)).toBe("hq");
-  await page.locator("[data-open-facilities]").click();
+  await page.locator("nav[aria-label='Main navigation'] [data-tab='hq']").click();
   await expect.poll(() => coachStep(page), { timeout: 8000 }).toBe("hq-go");
   await expect(page.locator("[data-coach]")).toContainText("8/13");
   await page.locator("[data-action='go-servers']").click();

@@ -40,12 +40,12 @@ test("best next part is shown, highlighted, and pays", async ({ page }) => {
   expectClean(seen);
 });
 
-// The top button beside TECH opens a hub; RESEARCH SERVERS opens the plants.
-test("top HQ button opens the hub, and RESEARCH SERVERS opens the plants", async ({ page }) => {
+// The HQ bottom tab opens the hub; RESEARCH SERVERS opens the plants.
+test("the HQ tab opens the hub, and RESEARCH SERVERS opens the plants", async ({ page }) => {
   const seen = await open(page, "/", "late");
   await tipsOff(page);
-  const top = page.locator("[data-open-facilities]");
-  await expect(top).toHaveText("HQ");
+  const top = page.locator("nav[aria-label='Main navigation'] [data-tab='hq']");
+  await expect(top).toContainText("HQ");
   await top.click();
   await expect(page).toHaveURL(/\/rigs$/);
   const items = page.locator("[data-hub-item]");
@@ -82,8 +82,8 @@ function earlySave({ throughId, cash = 50, wood = 20 } = {}) {
 async function buyStarterFromGame(page, save) {
   const seen = await open(page, "/", save);
   await tipsOff(page);
-  const top = page.locator("[data-open-facilities]");
-  await expect(top).toHaveText("HQ");
+  const top = page.locator("nav[aria-label='Main navigation'] [data-tab='hq']");
+  await expect(top).toContainText("HQ");
   await expect(top).not.toHaveAttribute("data-locked", "");
   await top.click();
   await expect(page).toHaveURL(/\/rigs$/);
@@ -146,7 +146,7 @@ const hqSave = (owned, extra = {}) => ({
 
 test("after a prestige HQ still opens and RIGS says what each plant needs", async ({ page }) => {
   const seen = await open(page, "/", hqSave(1));
-  await expect(page.locator("[data-open-facilities]")).toHaveText("HQ");
+  await expect(page.locator("nav[aria-label='Main navigation'] [data-tab='hq']")).toContainText("HQ");
   await page.goto("/boost#prestige");
   await page.click('[data-prestige="recruit"]');
   await page.click("[data-prestige-go]");
@@ -154,8 +154,8 @@ test("after a prestige HQ still opens and RIGS says what each plant needs", asyn
   if (await report.count()) await report.click();
   await page.goto("/");
   await page.locator("nav[aria-label='Main navigation']").waitFor();
-  const top = page.locator("[data-open-facilities]");
-  await expect(top).toHaveText("HQ");
+  const top = page.locator("nav[aria-label='Main navigation'] [data-tab='hq']");
+  await expect(top).toContainText("HQ");
   await expect(top).not.toHaveAttribute("data-locked", "");
   await top.click();
   await expect(page).toHaveURL(/\/rigs$/);
@@ -177,7 +177,7 @@ test("after a prestige HQ still opens and RIGS says what each plant needs", asyn
 test("an old save that once reached Mainframes gets HQ back", async ({ page }) => {
   const seen = await open(page, "/", hqSave(0, { bestEra: MAINFRAMES, prestiged: true }));
   await tipsOff(page);
-  await expect(page.locator("[data-open-facilities]")).toHaveText("HQ");
+  await expect(page.locator("nav[aria-label='Main navigation'] [data-tab='hq']")).toContainText("HQ");
   expectClean(seen);
 });
 

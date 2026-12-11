@@ -67,7 +67,7 @@ test("tapping a floor grows the lobby, lights the floor, then opens it", async (
   await tipsOff(page);
   await page.locator("[data-hub-room='rd-tech']").click();
   await expect(page).toHaveURL(/\/research#tech/);
-  await page.locator("[data-back-hq]").click();
+  await page.locator("nav[aria-label='Main navigation'] [data-tab='hq']").click();
   await expect(page).toHaveURL(/\/rigs$/);
   // back on HQ the lobby is at rest again
   await expect(page.locator("[data-hq-lobby]")).not.toHaveAttribute("data-lobby-open", "");

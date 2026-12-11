@@ -27,7 +27,7 @@ async function currentTab(page) {
 async function goHqFromGame(page) {
   const defer = page.locator("[data-dilemma='defer']");
   if (await defer.count()) await defer.click();
-  await page.locator("[data-open-facilities]").click();
+  await page.locator("nav[aria-label='Main navigation'] [data-tab='hq']").click();
   await expect(page).toHaveURL(/\/rigs$/);
   await expect(page.locator("[data-hq-floors]")).toBeVisible();
 }
@@ -151,7 +151,7 @@ test("How to Play describes BACK from an HQ floor", async ({ page }) => {
   const seen = await open(page, "/more#howto", quietLate());
   await tipsOff(page);
   const nav = page.locator("[data-howto='howto-nav']");
-  await expect(nav).toContainText("BACK, or the HQ link at the top of a menu, returns you to HQ");
+  await expect(nav).toContainText("BACK, or the HQ button in the bottom bar, returns you to HQ");
   await expect(nav).toContainText("BACK on HQ returns to the screen you opened it from");
   expectClean(seen);
 });

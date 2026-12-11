@@ -76,7 +76,7 @@ test("a player partway through the old 6-step tutorial plays on through the new 
       await page.click("[data-supply]");
       if (await page.locator("[data-help-close]").count()) await page.click("[data-help-close]");
     } else if (step === "hq") {
-      await page.locator("[data-open-facilities]").click();
+      await page.locator("nav[aria-label='Main navigation'] [data-tab='hq']").click();
     } else if (step === "hq-go") {
       await page.locator("[data-action='go-servers']").click();
     } else if (step === "servers") {

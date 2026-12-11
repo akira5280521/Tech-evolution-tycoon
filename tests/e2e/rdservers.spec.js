@@ -18,7 +18,7 @@ test("a fresh game buys the starter machine in HQ > RESEARCH SERVERS and R&D poi
   const seen = await open(page, "/", fresh());
   await tipsOff(page);
   // HQ shows once the starter is affordable.
-  await page.locator("a[href='/rigs']").first().click();
+  await page.locator("nav[aria-label='Main navigation'] [data-tab='hq']").click();
   await page.locator("[data-hub-item='servers']").click();
   const room = page.locator("[data-facility='servers']");
   await expect(room.locator("[data-tabulating-room]")).toBeVisible();

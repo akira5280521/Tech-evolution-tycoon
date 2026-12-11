@@ -87,11 +87,11 @@ test("HQ is a building of department cards with room tiles, and every menu has a
   await page.locator("[data-hub-room='rd-tech']").click();
   await expect(page).toHaveURL(/\/research#tech/);
   await expect(page.locator("[data-floor-bar] [data-floor-current]")).toHaveAttribute("data-floor-link", "rd");
-  await page.locator("[data-back-hq]").click();
+  await page.locator("nav[aria-label='Main navigation'] [data-tab='hq']").click();
   await expect(page).toHaveURL(/\/rigs$/);
   await page.locator("[data-hub-item='servers']").click();
   await expect(page.locator("[data-floor-bar] [data-floor-current]")).toHaveAttribute("data-floor-link", "plants");
-  await page.locator("[data-back-hq]").click();
+  await page.locator("nav[aria-label='Main navigation'] [data-tab='hq']").click();
   await page.locator("[data-hub-room='progress-museum']").click();
   await expect(page).toHaveURL(/\/progress#museum/);
   expectClean(seen);

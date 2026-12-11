@@ -26,7 +26,9 @@ const rdSave = (year, extra = {}, version = 17) => ({
 test("TECH lives in R&D: no TECH button on GAME or sub-menus, /tech lands on the TECH tab, HQ has an R&D card", async ({ page }) => {
   const seen = await open(page, "/", rdSave(1977));
   await expect(page.locator("[data-open-research]")).toHaveCount(0);
-  await expect(page.locator("[data-open-facilities]")).toHaveCount(1);
+  // HQ has one trigger, the bottom tab (Dec 10, 2026): no HQ button beside BUY AMOUNT.
+  await expect(page.locator("[data-open-facilities]")).toHaveCount(0);
+  await expect(page.locator("nav[aria-label='Main navigation'] [data-tab='hq']")).toHaveCount(1);
   await page.goto("/boost");
   await page.locator("nav[aria-label='Main navigation']").waitFor();
   await expect(page.locator("[data-open-research], [data-open-facilities]")).toHaveCount(0);

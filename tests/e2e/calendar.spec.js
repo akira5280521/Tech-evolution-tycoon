@@ -27,8 +27,11 @@ function save() {
 
 test("reaching an era early is ahead of history, and the Runs page keeps the best", async ({ page }) => {
   const seen = await open(page, "/", save());
-  await tipsOff(page);
+  // Check the toast before turning tips off: with the one-row bottom bar
+  // (Dec 11, 2026) the tip card sits lower and the toast can cover its
+  // TIPS OFF button until it fades.
   await expect(page.getByText(/Microprocessors: \d+ years ahead of history/)).toBeVisible();
+  await tipsOff(page);
   await expect.poll(async () => (await saved(page)).historyBest?.cpu ?? null).toBeGreaterThan(0);
   const s = await saved(page);
   expect(s.calendar.cpu).toBe(s.historyBest.cpu);

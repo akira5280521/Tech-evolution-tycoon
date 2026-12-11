@@ -152,7 +152,7 @@ export const TUTORIAL_STEPS = [
   {
     id: "later",
     title: "WHAT'S AHEAD",
-    text: `Other plants open later: the PC Build Bench, then the Bitbark Mine, then the training cluster. A short guide walks you through each one when it unlocks. They are on HQ's HARDWARE floor. BOOST holds upgrades and prestige, PROGRESS your runs, badges and the museum, and MORE > HOW TO PLAY explains every word.`,
+    text: `Other plants open later: the PC Build Bench, then the Bitbark Mine, then the training cluster. A short guide walks you through each one when it unlocks. They are on HQ's HARDWARE floor. BOOST holds upgrades and prestige, MORE > PROGRESS your runs, badges and the museum, and MORE > HOW TO PLAY explains every word.`,
     target: '[data-tab="research"]',
     manual: true,
     button: "DONE",

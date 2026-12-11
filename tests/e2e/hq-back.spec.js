@@ -125,9 +125,11 @@ test("a department opened from its own tab still sends BACK to HQ, and keeps its
   await page.locator("[data-back]").click();
   await expect(page).toHaveURL(/\/rigs$/);
 
-  await tab(page, "progress").click();
+  // PROGRESS is in MORE since the bar went to five buttons (Dec 11, 2026).
+  await tab(page, "more").click();
+  await page.locator("[data-more-tabs] [data-sub-tab='progress']").click();
   await expect(page).toHaveURL(/\/progress/);
-  await expect.poll(() => currentTab(page)).toBe("progress");
+  await expect.poll(() => currentTab(page)).toBe("more");
   await page.locator("[data-back]").click();
   await expect(page).toHaveURL(/\/rigs$/);
   expectClean(seen);

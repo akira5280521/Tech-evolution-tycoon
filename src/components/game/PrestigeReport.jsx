@@ -48,7 +48,7 @@ export default function PrestigeReport({ report, onDismiss }) {
           </p>
         )}
         <p className="mt-2 font-term text-base leading-5 text-[var(--game-muted)]">
-          Challenges are open now in PROGRESS &gt; RUNS. Prestige again when the button glows: that's when it would at least double your investors.
+          Challenges are open now in MORE &gt; PROGRESS &gt; RUNS. Prestige again when the button glows: that's when it would at least double your investors.
         </p>
         </div>
         <div className="hint-sheet-actions mt-4">

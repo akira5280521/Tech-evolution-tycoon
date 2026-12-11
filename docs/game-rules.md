@@ -168,7 +168,8 @@ use after their era ends.
 
 ## Interface
 
-- The bottom bar stays at 6 buttons. No new top-bar buttons.
+- The bottom bar stays at 5 buttons in one row: GAME, HQ, R&D, BOOST, MORE
+  (PROGRESS is in MORE since Dec 11, 2026). No new top-bar buttons.
 - Anything unfinished is greyed out and labelled "Coming soon".
 - Taps stay smooth: animate with `el.animate`, not a state change per tap.
 - Nothing jumps while the game runs: lines that come and go keep their room,

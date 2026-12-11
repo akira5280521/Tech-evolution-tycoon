@@ -170,15 +170,15 @@ export const TIPS = [
     id: "challenges",
     page: "game",
     title: "CHALLENGES",
-    text: "Tap PROGRESS, then RUNS, for an optional challenge, one run with special rules. Win it for +10% income forever.",
-    target: '[data-tab="progress"]',
+    text: "Tap MORE, then PROGRESS > RUNS, for an optional challenge, one run with special rules. Win it for +10% income forever.",
+    target: '[data-tab="more"]',
     when: (s) => !!s.prestiged,
   },
   {
     id: "more-tab",
     page: "game",
     title: "A BADGE",
-    text: "You earned a badge. Tap MORE, then Badges, to see it.",
+    text: "You earned a badge. Tap MORE, then PROGRESS > BADGES, to see it.",
     target: '[data-tab="more"]',
     when: (s) => (s.badgesEarned || []).length > 0,
   },
@@ -257,7 +257,7 @@ export const TIPS = [
     id: "page-more",
     page: "more#settings",
     title: "MORE",
-    text: "Change sound and text size here. How to Play explains any word. Stats, badges and the Hardware Museum are in PROGRESS.",
+    text: "Change sound and text size here. How to Play explains any word. Stats, badges and the Hardware Museum are in PROGRESS, beside HOW TO PLAY.",
   },
 ];
 

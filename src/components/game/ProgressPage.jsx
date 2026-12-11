@@ -6,10 +6,11 @@ import ScreenShell, { Embedded, SubTabs } from "./chrome";
 import RunsPage from "./RunsPage";
 import BadgesPage from "./BadgesPage";
 import MuseumPage from "./MuseumPage";
-import { Stats } from "./MorePage";
+import { MoreLinks, Stats } from "./MorePage";
 
-// PROGRESS (T3 item 26): runs, badges, the Hardware Museum and stats, one tap
-// from the bottom bar. MORE keeps settings and help.
+// PROGRESS (T3 item 26): runs, badges, the Hardware Museum and stats. Since
+// Dec 11, 2026 it sits in MORE (the bottom bar has five buttons), beside
+// SETTINGS and HOW TO PLAY.
 export const PROGRESS_TABS = [
   { id: "runs", label: "RUNS" },
   { id: "badges", label: "BADGES" },
@@ -26,6 +27,7 @@ export default function ProgressPage() {
   const pick = (id) => navigate({ to: "/progress", hash: id, replace: true });
   return (
     <ScreenShell title="PROGRESS" subtitle="" floor="progress">
+      <MoreLinks active="progress" />
       <SubTabs tabs={PROGRESS_TABS} active={tab} onPick={pick} name="progress" />
       <Embedded>
         {tab === "runs" && <RunsPage />}

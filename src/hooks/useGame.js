@@ -545,7 +545,7 @@ function announce(notes) {
     if (note.type === "upgrade") toast("Upgrade installed", { description: "The line is back up." });
     if (note.type === "projectstart") toast("Project started", { description: "Crews are on site. Give them a moment." });
     if (note.type === "project") toast("Project finished", { description: "The bonus is permanent." });
-    if (note.type === "ladder") toast(`Milestone: ${note.title}`, { description: `+${note.tokens} era tokens. Next rung in PROGRESS > RUNS.` });
+    if (note.type === "ladder") toast(`Milestone: ${note.title}`, { description: `+${note.tokens} era tokens. Next rung in MORE > PROGRESS > RUNS.` });
     if (note.type === "stage") {
       const name = note.partId ? PARTS.find((p) => p.id === note.partId)?.name : null;
       const room = FACILITIES.find((f) => f.id === note.facilityId)?.name || "The room";
@@ -555,8 +555,8 @@ function announce(notes) {
     }
     if (note.type === "refined") toast("Refinery batch done", { description: `${note.amount} ${REFINED[note.id]?.name || note.id} added.` });
     if (note.type === "history") {
-      if (note.cards.length === 1) toast(`History card: ${note.cards[0].title}`, { description: "Added to PROGRESS > MUSEUM." });
-      else toast(`${note.cards.length} history cards found`, { description: "Read them in PROGRESS > MUSEUM." });
+      if (note.cards.length === 1) toast(`History card: ${note.cards[0].title}`, { description: "Added to MORE > PROGRESS > MUSEUM." });
+      else toast(`${note.cards.length} history cards found`, { description: "Read them in MORE > PROGRESS > MUSEUM." });
     }
     if (note.type === "compute") {
       toast(`Compute record: ${note.record.name}`, {

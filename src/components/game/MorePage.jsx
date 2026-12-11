@@ -25,12 +25,14 @@ import { HUB_LABEL } from "@/lib/hub";
 import { HOWTO_GUIDES, guideLocked } from "@/lib/howto";
 import { labSummary, specialtySummary } from "@/lib/rdSummary";
 
-// MORE is settings and help (T3 item 16). Stats, badges, runs and the
-// museum are in PROGRESS.
+// MORE is settings and help (T3 item 16), plus PROGRESS (runs, badges, the
+// museum and stats), which left the bottom bar on Dec 11, 2026. PROGRESS
+// keeps its own page at /progress; this row links to it.
 const TABS = [
   { id: "settings", label: "SETTINGS", title: "SETTINGS" },
   { id: "howto", label: "HOW TO PLAY", short: "HOW TO", title: "HOW TO PLAY" },
 ];
+const LINKS = [...TABS, { id: "progress", label: "PROGRESS" }];
 
 const tabBtn = (active, id) =>
   `min-h-12 border-2 px-2 py-2 text-center font-pixel text-[0.5rem] leading-4 shadow-[3px_3px_0_0_#000] ${
@@ -41,10 +43,10 @@ const tabBtn = (active, id) =>
 
 export function MoreLinks({ active }) {
   const navigate = useNavigate();
-  const go = (id) => navigate({ to: "/more", hash: id });
+  const go = (id) => (id === "progress" ? navigate({ to: "/progress" }) : navigate({ to: "/more", hash: id }));
   return (
     <div data-more-tabs>
-      <SubTabs tabs={TABS.map((t) => ({ id: t.id, label: t.label, short: t.short }))} active={active} onPick={go} name="more" />
+      <SubTabs tabs={LINKS.map((t) => ({ id: t.id, label: t.label, short: t.short }))} active={active} onPick={go} name="more" />
     </div>
   );
 }

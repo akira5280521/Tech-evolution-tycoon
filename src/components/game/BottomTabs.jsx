@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "@tanstack/react-router";
-import { Building2, FlaskConical, Gamepad2, Settings, Trophy, Zap } from "lucide-react";
+import { Building2, FlaskConical, Gamepad2, Settings, Zap } from "lucide-react";
 import { HUB_LABEL, HUB_ROUTE, hubOpen } from "@/lib/hub";
 import { isHqHub, isViaHq, noteHqOpenFrom, setViaHq, subscribeHqNav, tabIsActive } from "@/lib/hqNav";
 import { useGameState } from "./GameState";
@@ -10,21 +10,21 @@ import { researchSpeed } from "@/lib/research";
 import { readyDots, tabHasDot } from "@/lib/ready";
 import { ReadyDot } from "./ReadyDot";
 
-// At most 6 buttons (T3 item 32): GAME, HQ, R&D, BOOST, PROGRESS, MORE.
+// Five buttons in one row (Dec 11, 2026): GAME, HQ, R&D, BOOST, MORE.
+// PROGRESS (runs, badges, museum, stats) lives in MORE; /progress still works
+// and lights the MORE button.
 const TABS = [
   { id: "game", label: "GAME", to: "/", icon: Gamepad2, isActive: (p) => p === "/" },
   { id: "hq", label: HUB_LABEL, to: HUB_ROUTE, icon: Building2, open: hubOpen, isActive: (p) => p.startsWith(HUB_ROUTE) || p.startsWith("/facilities") || p.startsWith("/garage") },
   { id: "research", label: "R&D", to: "/research", icon: FlaskConical, isActive: (p) => p.startsWith("/research") || p.startsWith("/tech") },
   { id: "boost", label: "BOOST", to: "/boost", icon: Zap, isActive: (p) => p.startsWith("/boost") || p.startsWith("/board") },
-  { id: "progress", label: "PROGRESS", to: "/progress", icon: Trophy, isActive: (p) => p.startsWith("/progress") || p.startsWith("/runs") || p.startsWith("/badges") || p.startsWith("/museum") },
-  { id: "more", label: "MORE", to: "/more", icon: Settings, isActive: (p) => p.startsWith("/more") || p.startsWith("/settings") },
+  { id: "more", label: "MORE", to: "/more", icon: Settings, isActive: (p) => p.startsWith("/more") || p.startsWith("/settings") || p.startsWith("/progress") || p.startsWith("/runs") || p.startsWith("/badges") || p.startsWith("/museum") },
 ];
 
 const tabScroll = Object.fromEntries(TABS.map((tab) => [tab.id, 0]));
 const tabStacks = Object.fromEntries(TABS.map((tab) => [tab.id, []]));
 
-// Tell the page how tall the tab bar really is (two rows on narrow phones,
-// taller with big system text or a 3-button navigation bar), so the end of
+// Tell the page how tall the tab bar really is (taller with big system text or a 3-button navigation bar), so the end of
 // every page can scroll clear of it. In landscape the bar sits on the left
 // and takes no bottom space.
 function useTabBarHeight(ref) {

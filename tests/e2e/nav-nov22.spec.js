@@ -123,19 +123,23 @@ test("R&D sub-tabs: QUEUE first, and SPECIALTY and LAB PROJECTS each show their 
   expectClean(seen);
 });
 
-test("More is trimmed to settings and help; Progress holds runs, badges, museum and stats", async ({ page }) => {
+test("More holds settings, help and PROGRESS; Progress holds runs, badges, museum and stats", async ({ page }) => {
   const { save, opts } = midSave();
   const seen = await open(page, "/more", save, opts);
   await tipsOff(page);
   const tabs = page.locator("[data-more-tabs] [data-sub-tab]");
-  await expect(tabs).toHaveCount(2);
+  await expect(tabs).toHaveCount(3);
   await expect(page.locator("[data-more-tabs]")).toContainText("SETTINGS");
   await expect(page.locator("[data-more-tabs]")).toContainText("HOW TO PLAY");
+  await expect(page.locator("[data-more-tabs]")).toContainText("PROGRESS");
   await expect(page.locator("[data-more-tabs]")).not.toContainText("STATS");
   await page.locator("[data-more-tabs] [data-sub-tab='howto']").click();
   await expect(page.locator("[data-howto=navigation]")).toBeVisible();
-  await page.locator("nav[aria-label='Main navigation'] [data-tab='progress']").click();
+  await page.locator("[data-more-tabs] [data-sub-tab='progress']").click();
   await expect(page).toHaveURL(/\/progress/);
+  // MORE stays lit on PROGRESS, and its own row shows PROGRESS picked.
+  await expect(page.locator("nav[aria-label='Main navigation'] [data-tab='more']")).toHaveAttribute("aria-current", "page");
+  await expect(page.locator("[data-more-tabs] [data-sub-tab='progress']")).toHaveAttribute("aria-selected", "true");
   for (const id of ["runs", "badges", "museum", "stats"]) {
     await expect(page.locator(`[data-sub-tabs='progress'] [data-sub-tab='${id}']`)).toBeVisible();
   }
@@ -146,18 +150,19 @@ test("More is trimmed to settings and help; Progress holds runs, badges, museum 
   expectClean(seen);
 });
 
-test("bottom bar: GAME, HQ, R&D, BOOST, PROGRESS, MORE (at most 6)", async ({ page }) => {
+test("bottom bar: GAME, HQ, R&D, BOOST, MORE (5 buttons)", async ({ page }) => {
   const { save, opts } = midSave();
   const seen = await open(page, "/", save, opts);
   await tipsOff(page);
   const nav = page.locator("nav[aria-label='Main navigation'] [data-tab]");
-  await expect(nav).toHaveCount(6);
+  await expect(nav).toHaveCount(5);
   const ids = await nav.evaluateAll((els) => els.map((el) => el.getAttribute("data-tab")));
-  expect(ids).toEqual(["game", "hq", "research", "boost", "progress", "more"]);
+  expect(ids).toEqual(["game", "hq", "research", "boost", "more"]);
   await page.goto("/board");
   await expect(page).toHaveURL(/\/boost#bonuses/);
   await page.goto("/runs");
   await expect(page).toHaveURL(/\/progress#runs/);
+  await expect(page.locator("nav[aria-label='Main navigation'] [data-tab='more']")).toHaveAttribute("aria-current", "page");
   await page.goto("/garage");
   await expect(page).toHaveURL(/\/facilities\/bench#saved/);
   expectClean(seen);

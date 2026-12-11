@@ -462,13 +462,6 @@ img[src*="/icons/"] {
   .buy-mode-sub { display: none; }
 }
 
-@media (orientation: portrait) and (max-width: 480px) {
-  .safe-nav .tab-bar {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 @media (orientation: landscape) {
   .safe-nav {
     top: 0;

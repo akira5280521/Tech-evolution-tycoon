@@ -5,6 +5,9 @@ import { expectClean, open, saved, tipsOff } from "./helpers.js";
 
 test("the museum shows rooms of hardware, filters them, and opens an exhibit", async ({ page }) => {
   const seen = await open(page, "/more#museum", "late");
+  // The museum page tip sits over the exhibit sheet's CLOSE on a one-row
+  // bottom bar (Dec 11, 2026); this test is about the museum, not tips.
+  await tipsOff(page);
   await expect(page.locator("[data-hw-museum]")).toBeVisible();
   await expect.poll(async () => !!(await saved(page))?.facilities?.bench).toBe(true);
   const before = JSON.stringify((await saved(page)).facilities);

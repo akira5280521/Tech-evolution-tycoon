@@ -57,10 +57,11 @@ for (const line of fs.readFileSync(path.join(R, "docs/hardware/real-counterparts
   const c = line.split("|").map((x) => x.trim());
   if (c.length >= 6 && /^[a-z0-9][\w.+-]*$/.test(c[1]) && /^\d{4}$/.test(c[3])) finalReal[c[1]] = c[4];
 }
-// The RAM and chipset-batch parts: 20 from Grok's final approved list and 8
-// from docs/hardware/ram-chipset-2026-12-08.md (both Dec 8, 2026).
+// Later parts: the RAM and chipset batch (20 from Grok's final approved list,
+// 8 from docs/hardware/ram-chipset-2026-12-08.md, Dec 8, 2026) and the two
+// Zaffre cards (docs/hardware/zaffre-gpus-2026-12-10.md, Dec 10, 2026).
 const batchReal = {};
-for (const file of ["ram-chipset-counterparts-2026-12-08.tsv", "chipset-counterparts-2026-12-08.tsv"]) {
+for (const file of ["ram-chipset-counterparts-2026-12-08.tsv", "chipset-counterparts-2026-12-08.tsv", "zaffre-counterparts-2026-12-10.tsv"]) {
   for (const line of fs.readFileSync(path.join(HERE, file), "utf8").split("\n")) {
     if (!line || line.startsWith("#") || line.startsWith("id\t")) continue;
     const [id, text] = line.split("\t");

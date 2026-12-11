@@ -1,0 +1,5 @@
+# Real-world counterparts for the two Zaffre (Sapphire) bench cards, read by scripts/catalog/gen.js.
+# From docs/hardware/zaffre-gpus-2026-12-10.md (PR #238, Dec 10, 2026). Columns: id<TAB>counterpart
+id	counterpart
+v-zaffre280x	Sapphire Radeon R9 280X Toxic (October 2013)
+v-zaffre6900xt	Sapphire TOXIC Radeon RX 6900 XT Limited Edition (February 2021)

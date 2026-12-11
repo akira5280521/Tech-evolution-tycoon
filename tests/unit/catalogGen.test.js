@@ -21,8 +21,8 @@ test("catalog: the 26 locked counterparts, no duplicate names, Alder Epic intact
   }
   const rows = (file) => readFileSync(`scripts/catalog/${file}`, "utf8").split("\n")
     .filter((l) => l && !l.startsWith("#") && !l.startsWith("id\t")).map((l) => l.split("\t"));
-  const batch = [...rows("ram-chipset-counterparts-2026-12-08.tsv"), ...rows("chipset-counterparts-2026-12-08.tsv")];
-  assert.equal(batch.length, 28);
+  const batch = [...rows("ram-chipset-counterparts-2026-12-08.tsv"), ...rows("chipset-counterparts-2026-12-08.tsv"), ...rows("zaffre-counterparts-2026-12-10.tsv")];
+  assert.equal(batch.length, 30);
   for (const [id, text] of batch) {
     const row = md.split("\n").find((l) => l.startsWith(`| ${id} |`));
     assert.ok(row, id);

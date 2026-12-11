@@ -397,13 +397,15 @@ Standard"). It replaces the earlier Final Fantasy and SotN mix.
     - Memory: the Vengeance kit, as "Vendetta" (owner, Dec 8, web-checked),
       on `m-ddr4c`, the top DDR4 kit. Photo reference: the Vengeance LPX
       16 GB (2 x 8 GB) DDR4-3600 C18 kit, black anodised aluminium.
-    - Graphics: the 4090 (`v-4090`), the Zaffre 280X Toxin ("Toxic"
-      parodied; "Venom" dropped Dec 8 after the web check found Patriot's
-      Viper Venom memory) and the Zaffre 6900 XT Noxic (already a parody).
+    - Graphics: the 4090 (`v-4090`), the Zaffre 280X Noxic ("Toxic"
+      parodied; Andrew picked Noxic on Dec 10 over "Toxin"; "Venom" dropped
+      Dec 8 after the web check found Patriot's Viper Venom memory) and the
+      Zaffre 6900 XT Noxic (already a parody).
       The two Zaffre cards are new parts: Grok adds their ids, specs and
       slots first; their icons are drawn once the ids are in main.
     - Web check done Dec 8: Bullseye VIII Shadow Hero, Vendetta, Toxin
-      clear (web check only, not a trademark search). References on Drive: "Grok - x570dh_museum_noROG_v1"
+      clear (web check only, not a trademark search; Toxin was replaced by
+      Noxic on Dec 10). References on Drive: "Grok - x570dh_museum_noROG_v1"
       (104x128) and "Grok - x570dh_icon32_noROG_v1" (32x32).
   - Batch 3c, Dec 8 (after #219): the second product-line pass in the
     display names, ids kept: Lazer Redback, Lazer DoomAdder, Orchard Wonder

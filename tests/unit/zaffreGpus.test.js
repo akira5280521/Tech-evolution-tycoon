@@ -1,5 +1,5 @@
 // Zaffre GPUs (Dec 10, 2026): Zaffre 280X Noxic (Oct 2013) and Zaffre
-// 6900 XT Noxic (Feb 2021), two bench graphics cards with ICON SOON art.
+// 6900 XT Noxic (Feb 2021), two bench graphics cards (Graphics v5 SotN art since Dec 11, 2026).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
@@ -59,12 +59,13 @@ test("each Zaffre card has its own TECH row; the 6900 XT follows the 280X", () =
   assert.equal(rd("vid-zaffre6900xt").prereq, "vid-zaffre280x");
 });
 
-test("Zaffre icons keep their hook and show ICON SOON until the art lane draws them", () => {
-  for (const id of ZAFFRE_ICON_QUEUE) {
+test("Zaffre cards show their drawn Graphics v5 icons, not ICON SOON (art landed Dec 11, 2026)", () => {
+  assert.equal(ZAFFRE_ICON_QUEUE.size, 0);
+  for (const id of ["v-zaffre280x", "v-zaffre6900xt"]) {
     const c = card(id);
     assert.equal(c.icon, `/icons/bench/${id}.png`);
-    assert.ok(c.iconSoon, `${id} shows ICON SOON`);
-    assert.ok(!existsSync(new URL(`../../public${c.icon}`, import.meta.url)), `${id}: art landed, take it out of ZAFFRE_ICON_QUEUE`);
+    assert.ok(!c.iconSoon, `${id} no longer shows ICON SOON`);
+    assert.ok(existsSync(new URL(`../../public${c.icon}`, import.meta.url)), `${id}: icon file present`);
   }
 });
 

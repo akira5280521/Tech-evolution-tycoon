@@ -21,7 +21,7 @@ import java.util.concurrent.Executors;
  * Save Backup panel makes, so the game checks it exactly like a pasted code.
  *
  * Every method answers { configured: false } when this build has no Play
- * Games project id (see docs/play-games.md), so sideload and test builds
+ * Games project id (see docs/play-games.md), so web and test builds
  * without it keep working.
  */
 @CapacitorPlugin(name = "PlayGames")

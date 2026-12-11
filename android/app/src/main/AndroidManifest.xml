@@ -43,7 +43,7 @@
         </provider>
     </application>
 
-    <!-- Anonymous GitHub release check, then the APK download the user asked for. -->
+    <!-- The optional Play Games sign-in and cloud save. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Asked only after the player turns on the away-time reminder (Android 13+). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -56,7 +56,4 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" tools:node="remove" />
     <uses-permission android:name="android.permission.WAKE_LOCK" tools:node="remove" />
-    <!-- Sideload updates only. The play build removes this permission
-         (src/play/AndroidManifest.xml). -->
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 </manifest>

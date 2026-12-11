@@ -4,8 +4,8 @@ Two new PC Build Bench graphics cards. Docs only; the part data is in
 `src/lib/benchParts.js` (`BENCH_CARDS`). Zaffre = Sapphire and Noxic =
 Sapphire's Toxic edition (Andrew, Nov 30, 2026). Andrew picked
 "Zaffre 280X Noxic" over "Zaffre 280X Venom" and the older "Toxic" mockup
-name on Dec 10, 2026 (docs/game-rules.md still says "Toxin" for this card;
-that doc is Claude's lane and was not edited here).
+name on Dec 10, 2026; docs/game-rules.md now says "Zaffre 280X Noxic" too
+(updated in #239, Dec 10, 2026).
 
 ## Zaffre 280X Noxic (`v-zaffre280x`)
 

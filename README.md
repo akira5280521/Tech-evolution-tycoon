@@ -51,7 +51,7 @@ export ANDROID_SDK_ROOT="$ANDROID_HOME"
 npm run android:release
 ```
 
-Upload `android/app/build/outputs/bundle/playRelease/app-play-release.aab` to Play Console. The **play** build leaves out the install-packages permission and the self-updater, because Google Play doesn't allow apps to update themselves. The build script still makes a sideload APK until the old updater code is removed; don't publish it.
+Upload `android/app/build/outputs/bundle/playRelease/app-play-release.aab` to Play Console. `npm run android:release` builds only this bundle (`bundlePlayRelease`). The app has no self-updater and no install-packages permission, because Google Play delivers every update.
 
 The release signing key is **not** in the repo. Keep it somewhere private and give it to the build in `android/keystore.properties` (git-ignored) or as `TET_*` environment variables. A release build stops with a message if neither is set. Setup, key rotation and history cleanup are in [`docs/signing.md`](docs/signing.md).
 

@@ -36,19 +36,13 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // Two builds of the same app:
-    //  - play:     the Google Play bundle. No install-packages permission and
-    //              no self-update; Play delivers updates (Play policy).
-    //  - sideload: the APK on GitHub releases, with the in-app updater.
+    // One build: the Google Play bundle (bundlePlayRelease). Play delivers
+    // every update, so the app has no self-updater and no install-packages
+    // permission. The sideload APK flavor was retired in 0.0.36 (Dec 8, 2026).
     flavorDimensions = ["store"]
     productFlavors {
         play {
             dimension "store"
-            buildConfigField "boolean", "SIDELOAD_UPDATER", "false"
-        }
-        sideload {
-            dimension "store"
-            buildConfigField "boolean", "SIDELOAD_UPDATER", "true"
         }
     }
     buildFeatures {
@@ -96,5 +90,5 @@ dependencies {
 apply from: 'capacitor.build.gradle'
 
 // A configured keystore still signs the release the same way. With no keystore
-// and no TET_* variables, assembleRelease writes an unsigned APK instead.
+// and no TET_* variables, the release build is left unsigned.
 

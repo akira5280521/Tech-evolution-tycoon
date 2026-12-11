@@ -10,7 +10,7 @@
     "lint:fix": "eslint . --fix",
     "preview": "vite preview",
     "android:bundle": "vite build --config vite.android.config.js",
-    "android:release": "npm run android:bundle && cap sync android && cd android && ./gradlew assembleSideloadRelease bundlePlayRelease",
+    "android:release": "npm run android:bundle && cap sync android && cd android && ./gradlew bundlePlayRelease",
     "test": "node --test \"tests/unit/*.test.js\"",
     "test:e2e": "playwright test",
     "sim:pace": "node scripts/sim/pace.js"

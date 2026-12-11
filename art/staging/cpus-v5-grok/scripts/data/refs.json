@@ -1,0 +1,919 @@
+[
+ {
+  "key": "c-8080",
+  "ids": [
+   "c-8080"
+  ],
+  "name": "Chipwright 8080",
+  "real": "Intel 8080",
+  "photo": "/workspace/rp/0/c-8080__Intel_8080.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "c-6800",
+  "ids": [
+   "c-6800"
+  ],
+  "name": "Rotorola 6800",
+  "real": "Motorola MC6800 CPU chip",
+  "photo": "/workspace/rp/0/c-6800__Motorola_MC6800_CPU_chip.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "c-6502",
+  "ids": [
+   "c-6502"
+  ],
+  "name": "Moth Tech 6502",
+  "real": "MOS Technology 6502",
+  "photo": "/workspace/rp/0/c-6502__MOS_Technology_6502.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-tms9900",
+  "ids": [
+   "c-tms9900"
+  ],
+  "name": "Taxes Instruments TMS9900",
+  "real": "Texas Instruments TMS9900",
+  "photo": "/workspace/rp/0/c-tms9900__Texas_Instruments_TMS9900.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "c-z80",
+  "ids": [
+   "c-z80"
+  ],
+  "name": "Zylar Z80",
+  "real": "Zilog Z80",
+  "photo": "/workspace/rp/0/c-z80__Zilog_Z80.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-8086",
+  "ids": [
+   "c-8086"
+  ],
+  "name": "Chipwright 8086",
+  "real": "Intel 8086",
+  "photo": "/workspace/rp/0/c-8086__Intel_8086.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-6809",
+  "ids": [
+   "c-6809"
+  ],
+  "name": "Rotorola 6809",
+  "real": "Motorola 6809",
+  "photo": "/workspace/rp/0/c-6809__Motorola_6809.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-8088",
+  "ids": [
+   "c-8088"
+  ],
+  "name": "Chipwright 8088",
+  "real": "Intel 8088",
+  "photo": "/workspace/rp/0/c-8088__Intel_8088.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-68000",
+  "ids": [
+   "c-68000"
+  ],
+  "name": "Rotorola 68000",
+  "real": "Motorola 68000",
+  "photo": "/workspace/rp/0/c-68000__Motorola_68000.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "f-8087",
+  "ids": [
+   "f-8087"
+  ],
+  "name": "Chipwright 8087",
+  "real": "Intel 8087",
+  "photo": "/workspace/rp/0/f-8087__Intel_8087.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-286",
+  "ids": [
+   "c-286"
+  ],
+  "name": "Chipwright 286",
+  "real": "Intel 80286",
+  "photo": "/workspace/rp/0/c-286__Intel_80286.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "f-287",
+  "ids": [
+   "f-287"
+  ],
+  "name": "Chipwright 287",
+  "real": "Intel 80287",
+  "photo": "/workspace/rp/0/f-287__Intel_80287.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "c-6510",
+  "ids": [
+   "c-6510"
+  ],
+  "name": "Moth Tech 6510",
+  "real": "MOS Technology 6510",
+  "photo": "/workspace/rp/0/c-6510__MOS_Technology_6510.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-v20",
+  "ids": [
+   "c-v20"
+  ],
+  "name": "Nexec V20",
+  "real": "NEC V20",
+  "photo": "/workspace/rp/0/c-v20__NEC_V20.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-65c816",
+  "ids": [
+   "c-65c816"
+  ],
+  "name": "Mesa Design 65C816",
+  "real": "WDC 65C816",
+  "photo": "/workspace/rp/0/c-65c816__WDC_65C816.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "c-68020",
+  "ids": [
+   "c-68020"
+  ],
+  "name": "Rotorola 68020",
+  "real": "Motorola 68020",
+  "photo": "/workspace/rp/0/c-68020__Motorola_68020.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-386",
+  "ids": [
+   "c-386"
+  ],
+  "name": "Chipwright 386",
+  "real": "Intel 80386DX",
+  "photo": "/workspace/rp/0/c-386__Intel_80386DX.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "c-8502",
+  "ids": [
+   "c-8502"
+  ],
+  "name": "Moth Tech 8502",
+  "real": "MOS Technology 8502",
+  "photo": "/workspace/rp/0/c-8502__MOS_Technology_8502.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-arm2",
+  "ids": [
+   "c-arm2"
+  ],
+  "name": "Oaken ARM2",
+  "real": "Acorn ARM2",
+  "photo": "/workspace/rp/0/c-arm2__Acorn_ARM2.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "f-387",
+  "ids": [
+   "f-387"
+  ],
+  "name": "Chipwright 387",
+  "real": "Intel 80387",
+  "photo": "/workspace/rp/0/f-387__Intel_80387.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-68030",
+  "ids": [
+   "c-68030"
+  ],
+  "name": "Rotorola 68030",
+  "real": "Motorola 68030",
+  "photo": "/workspace/rp/0/c-68030__Motorola_68030.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-386sx",
+  "ids": [
+   "c-386sx"
+  ],
+  "name": "Chipwright 386SX",
+  "real": "Intel 80386SX",
+  "photo": "/workspace/rp/0/c-386sx__Intel_80386SX.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "c-486",
+  "ids": [
+   "c-486"
+  ],
+  "name": "Chipwright 486",
+  "real": "Intel 80486DX",
+  "photo": "/workspace/rp/0/c-486__Intel_80486DX.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "f-fasmath",
+  "ids": [
+   "f-fasmath"
+  ],
+  "name": "Cyclix FasMath 83D87",
+  "real": "Cyrix FasMath 83D87",
+  "photo": "/workspace/rp/0/f-fasmath__Cyrix_FasMath_83D87.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-68040",
+  "ids": [
+   "c-68040"
+  ],
+  "name": "Rotorola 68040",
+  "real": "Motorola 68040",
+  "photo": "/workspace/rp/0/c-68040__Motorola_68040.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-am386",
+  "ids": [
+   "c-am386"
+  ],
+  "name": "Alder 386DX-40",
+  "real": "AMD Am386DX-40",
+  "photo": "/workspace/rp/0/c-am386__AMD_Am386DX-40.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-486sx",
+  "ids": [
+   "c-486sx"
+  ],
+  "name": "Chipwright 486SX",
+  "real": "Intel 80486SX",
+  "photo": "/workspace/rp/0/c-486sx__Intel_80486SX.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-486dx2",
+  "ids": [
+   "c-486dx2"
+  ],
+  "name": "Chipwright 486DX2-66",
+  "real": "Intel 80486DX2-66",
+  "photo": "/workspace/rp/0/c-486dx2__Intel_80486DX2-66.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-cx486dlc",
+  "ids": [
+   "c-cx486dlc"
+  ],
+  "name": "Cyclix 486DLC",
+  "real": "Cyrix 486DLC",
+  "photo": "/workspace/rp/0/c-cx486dlc__Cyrix_486DLC.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "c-am486",
+  "ids": [
+   "c-am486"
+  ],
+  "name": "Alder 486DX2-66",
+  "real": "AMD Am486DX2-66",
+  "photo": "/workspace/rp/0/c-am486__AMD_Am486DX2-66.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "c-586",
+  "ids": [
+   "c-586"
+  ],
+  "name": "Chipwright 586",
+  "real": "Intel Pentium 60 P5",
+  "photo": "/workspace/rp/0/c-586__Intel_Pentium_60_P5.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-ppc601",
+  "ids": [
+   "c-ppc601"
+  ],
+  "name": "Rotorola PowerPC 601",
+  "real": "Motorola PowerPC 601",
+  "photo": "/workspace/rp/0/c-ppc601__Motorola_PowerPC_601.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-p54c",
+  "ids": [
+   "c-p54c"
+  ],
+  "name": "Chipwright 586 100",
+  "real": "Intel Pentium 100 P54C",
+  "photo": "/workspace/rp/0/c-p54c__Intel_Pentium_100_P54C.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-nx586",
+  "ids": [
+   "c-nx586"
+  ],
+  "name": "NexGenesis Nx586",
+  "real": "NexGen Nx586",
+  "photo": "/workspace/rp/0/c-nx586__NexGen_Nx586.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-am5x86",
+  "ids": [
+   "c-am5x86"
+  ],
+  "name": "Alder 5x86-133",
+  "real": "AMD Am5x86-133",
+  "photo": "/workspace/rp/0/c-am5x86__AMD_Am5x86-133.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-586pro",
+  "ids": [
+   "c-586pro"
+  ],
+  "name": "Chipwright 586 Pro",
+  "real": "Intel Pentium Pro",
+  "photo": "/workspace/rp/0/c-586pro__Intel_Pentium_Pro.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-cx5x86",
+  "ids": [
+   "c-cx5x86"
+  ],
+  "name": "Cyclix 5x86-100",
+  "real": "Cyrix 5x86-100",
+  "photo": "/workspace/rp/0/c-cx5x86__Cyrix_5x86-100.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-k5",
+  "ids": [
+   "c-k5"
+  ],
+  "name": "Alder K5 PR100",
+  "real": "AMD K5 PR100",
+  "photo": "/workspace/rp/0/c-k5__AMD_K5_PR100.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-6x86",
+  "ids": [
+   "c-6x86"
+  ],
+  "name": "Cyclix 6x86 PR166+",
+  "real": "Cyrix 6x86 PR166+",
+  "photo": "/workspace/rp/0/c-6x86__Cyrix_6x86_PR166+.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-k6",
+  "ids": [
+   "c-k6"
+  ],
+  "name": "Alder K6-200",
+  "real": "AMD K6-200",
+  "photo": "/workspace/rp/0/c-k6__AMD_K6-200.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-586mmx",
+  "ids": [
+   "c-586mmx"
+  ],
+  "name": "Chipwright 586 MMX",
+  "real": "Intel Pentium MMX",
+  "photo": "/workspace/rp/0/c-586mmx__Intel_Pentium_MMX.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-p2",
+  "ids": [
+   "c-p2"
+  ],
+  "name": "Chipwright P-II 300",
+  "real": "Intel Pentium II 300 Slot 1",
+  "photo": "/workspace/rp/0/c-p2__Intel_Pentium_II_300_Slot_1.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-6x86mx",
+  "ids": [
+   "c-6x86mx"
+  ],
+  "name": "Cyclix 6x86MX PR233",
+  "real": "Cyrix 6x86MX PR233",
+  "photo": "/workspace/rp/0/c-6x86mx__Cyrix_6x86MX_PR233.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-c6",
+  "ids": [
+   "c-c6"
+  ],
+  "name": "Minotaur C6-200",
+  "real": "IDT WinChip C6-200",
+  "photo": "/workspace/rp/0/c-c6__IDT_WinChip_C6-200.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-ppc750",
+  "ids": [
+   "c-ppc750"
+  ],
+  "name": "Rotorola PowerPC 750",
+  "real": "Motorola PowerPC 750 G3",
+  "photo": "/workspace/rp/0/c-ppc750__Motorola_PowerPC_750_G3.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-k62",
+  "ids": [
+   "c-k62"
+  ],
+  "name": "Alder K6-2 300",
+  "real": "AMD K6-2 300",
+  "photo": "/workspace/rp/0/c-k62__AMD_K6-2_300.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-300a",
+  "ids": [
+   "c-300a"
+  ],
+  "name": "Chipwright 300A",
+  "real": "Intel Celeron 300A",
+  "photo": "/workspace/rp/0/c-300a__Intel_Celeron_300A.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-mii",
+  "ids": [
+   "c-mii"
+  ],
+  "name": "Cyclix MII-300",
+  "real": "Cyrix MII-300",
+  "photo": "/workspace/rp/0/c-mii__Cyrix_MII-300.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "c-mp6",
+  "ids": [
+   "c-mp6"
+  ],
+  "name": "Riser mP6 266",
+  "real": "Rise mP6 266",
+  "photo": "/workspace/rp/0/c-mp6__Rise_mP6_266.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-k7",
+  "ids": [
+   "c-k7"
+  ],
+  "name": "Alder K7 600",
+  "real": "AMD Athlon 600 Slot A",
+  "photo": "/workspace/rp/0/c-k7__AMD_Athlon_600_Slot_A.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-p3",
+  "ids": [
+   "c-p3"
+  ],
+  "name": "Chipwright P-III 500",
+  "real": "Intel Pentium III 500",
+  "photo": "/workspace/rp/0/c-p3__Intel_Pentium_III_500.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-tbird",
+  "ids": [
+   "c-tbird"
+  ],
+  "name": "Alder T-1000",
+  "real": "AMD Athlon Thunderbird 1000",
+  "photo": "/workspace/rp/0/c-tbird__AMD_Athlon_Thunderbird_1000.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-p3-1000",
+  "ids": [
+   "c-p3-1000"
+  ],
+  "name": "Chipwright P-III 1000",
+  "real": "Intel Pentium III 1000",
+  "photo": "/workspace/rp/0/c-p3-1000__Intel_Pentium_III_1000.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "c-xp",
+  "ids": [
+   "c-xp"
+  ],
+  "name": "Alder 1800+",
+  "real": "AMD Athlon XP 1800+",
+  "photo": "/workspace/rp/0/c-xp__AMD_Athlon_XP_1800+.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-p4a",
+  "ids": [
+   "c-p4a"
+  ],
+  "name": "Chipwright P4 2.0",
+  "real": "Intel Pentium 4 2.0 Willamette Socket 478",
+  "photo": "/workspace/rp/0/c-p4a__Intel_Pentium_4_2.0_Willamette_Socket_478.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "c-a64",
+  "ids": [
+   "c-a64"
+  ],
+  "name": "Alder 64",
+  "real": "AMD Athlon 64 (Socket 939)",
+  "photo": "/workspace/rp/0/c-a64__AMD_Athlon_64_Socket_939.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-p4",
+  "ids": [
+   "c-p4"
+  ],
+  "name": "Chipwright P4 3.0C",
+  "real": "Intel Pentium 4 3.0C",
+  "photo": "/workspace/rp/0/c-p4__Intel_Pentium_4_3.0C.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "c-p4560",
+  "ids": [
+   "c-p4560"
+  ],
+  "name": "Chipwright P4 560",
+  "real": "Intel Pentium 4 560",
+  "photo": "/workspace/rp/0/c-p4560__Intel_Pentium_4_560.webp",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "c-x2",
+  "ids": [
+   "c-x2"
+  ],
+  "name": "Alder X2 4800+",
+  "real": "AMD Athlon 64 X2 4800+",
+  "photo": "/workspace/rp/0/c-x2__AMD_Athlon_64_X2_4800+.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "c-dual",
+  "ids": [
+   "c-dual"
+  ],
+  "name": "Chipwright Dual",
+  "real": "Intel Pentium D 820",
+  "photo": "/workspace/rp/0/c-dual__Intel_Pentium_D_820.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "lga775-core2",
+  "ids": [
+   "c-e6600",
+   "c-q6600",
+   "c-q9650"
+  ],
+  "name": "Chipwright E6600",
+  "real": "Intel Core 2 Duo E6600",
+  "photo": "/workspace/rp/0/lga775-core2__Intel_Core_2_LGA775_E6600_Q6600_Q9650.png",
+  "status": "shared (family lga775-core2)",
+  "family": "lga775-core2",
+  "notes": "photo shared with: c-e6600 c-q6600 c-q9650"
+ },
+ {
+  "key": "c-phenom",
+  "ids": [
+   "c-phenom"
+  ],
+  "name": "Alder X4 9600",
+  "real": "AMD Phenom X4 9600",
+  "photo": "/workspace/rp/0/c-phenom__AMD_Phenom_X4_9600.png",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "c-i7920",
+  "ids": [
+   "c-i7920"
+  ],
+  "name": "Chipwright i7-920",
+  "real": "Intel Core i7-920",
+  "photo": "/workspace/rp/0/c-i7920__Intel_Core_i7-920.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": "reused photo from box"
+ },
+ {
+  "key": "am3-phenom2",
+  "ids": [
+   "c-ph2",
+   "c-ph2-955",
+   "c-1100t"
+  ],
+  "name": "Alder X4 940",
+  "real": "AMD Phenom II X4 940",
+  "photo": "/workspace/rp/0/am3-phenom2__AMD_Phenom_II_AM3_X4_940_955_X6_1100T.jpg",
+  "status": "shared (family am3-phenom2)",
+  "family": "am3-phenom2",
+  "notes": "photo shared with: c-ph2 c-ph2-955 c-1100t"
+ },
+ {
+  "key": "c-i7860",
+  "ids": [
+   "c-i7860"
+  ],
+  "name": "Chipwright i7-860",
+  "real": "Intel Core i7-860",
+  "photo": "/workspace/rp/0/c-i7860__Intel_Core_i7-860.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "c-fx8150",
+  "ids": [
+   "c-fx8150"
+  ],
+  "name": "Alder FX-8150",
+  "real": "AMD FX-8150",
+  "photo": "/workspace/rp/0/c-fx8150__AMD_FX-8150.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ },
+ {
+  "key": "lga1155-core-i7",
+  "ids": [
+   "c-2600k",
+   "c-3770k"
+  ],
+  "name": "Chipwright i7-2600K",
+  "real": "Intel Core i7-2600K",
+  "photo": "/workspace/rp/0/lga1155-core-i7__Intel_Core_i7_LGA1155_2600K_3770K.jpg",
+  "status": "shared (family lga1155-core-i7)",
+  "family": "lga1155-core-i7",
+  "notes": "reused photo from box; photo shared with: c-2600k c-3770k"
+ },
+ {
+  "key": "lga1150-core-i7",
+  "ids": [
+   "c-4770k",
+   "c-4790k"
+  ],
+  "name": "Chipwright i7-4770K",
+  "real": "Intel Core i7-4770K",
+  "photo": "/workspace/rp/0/lga1150-core-i7__Intel_Core_i7_LGA1150_4770K_4790K.jpg",
+  "status": "shared (family lga1150-core-i7)",
+  "family": "lga1150-core-i7",
+  "notes": "photo shared with: c-4770k c-4790k"
+ },
+ {
+  "key": "lga1151-core",
+  "ids": [
+   "c-6700k",
+   "c-7700k",
+   "c-8700k",
+   "c-9900k"
+  ],
+  "name": "Chipwright i7-6700K",
+  "real": "Intel Core i7-6700K",
+  "photo": "/workspace/rp/0/lga1151-core__Intel_Core_LGA1151_6700K_7700K_8700K_9900K.jpg",
+  "status": "shared (family lga1151-core)",
+  "family": "lga1151-core",
+  "notes": "reused photo from box; photo shared with: c-6700k c-7700k c-8700k c-9900k"
+ },
+ {
+  "key": "am4-ryzen",
+  "ids": [
+   "c-1800x",
+   "c-2700x",
+   "c-3950x",
+   "c-5950x"
+  ],
+  "name": "Alder 1800X",
+  "real": "AMD Ryzen 7 1800X",
+  "photo": "/workspace/rp/0/am4-ryzen__AMD_Ryzen_AM4_1800X_2700X_3950X_5950X.jpg",
+  "status": "shared (family am4-ryzen)",
+  "family": "am4-ryzen",
+  "notes": "reused photo from box; photo shared with: c-1800x c-2700x c-3950x c-5950x"
+ },
+ {
+  "key": "tr4-threadripper",
+  "ids": [
+   "c-1950x",
+   "c-2990wx"
+  ],
+  "name": "Alder 1950X",
+  "real": "AMD Ryzen Threadripper 1950X",
+  "photo": "/workspace/rp/0/tr4-threadripper__AMD_Ryzen_Threadripper_TR4_1950X_2990WX.jpg",
+  "status": "shared (family tr4-threadripper)",
+  "family": "tr4-threadripper",
+  "notes": "reused photo from box; photo shared with: c-1950x c-2990wx"
+ },
+ {
+  "key": "lga1200-core-i9",
+  "ids": [
+   "c-10900k",
+   "c-11900k"
+  ],
+  "name": "Chipwright i9-10900K",
+  "real": "Intel Core i9-10900K",
+  "photo": "/workspace/rp/0/lga1200-core-i9__Intel_Core_i9_LGA1200_10900K_11900K.jpg",
+  "status": "shared (family lga1200-core-i9)",
+  "family": "lga1200-core-i9",
+  "notes": "photo shared with: c-10900k c-11900k"
+ },
+ {
+  "key": "lga1700-core-i9",
+  "ids": [
+   "c-12900k",
+   "c-13900k",
+   "c-14900k"
+  ],
+  "name": "Chipwright i9-12900K",
+  "real": "Intel Core i9-12900K",
+  "photo": "/workspace/rp/0/lga1700-core-i9__Intel_Core_i9_LGA1700_12900K_13900K_14900K.jpg",
+  "status": "shared (family lga1700-core-i9)",
+  "family": "lga1700-core-i9",
+  "notes": "photo shared with: c-12900k c-13900k c-14900k"
+ },
+ {
+  "key": "am5-ryzen",
+  "ids": [
+   "c-7950x",
+   "c-9950x"
+  ],
+  "name": "Alder 7950X",
+  "real": "AMD Ryzen 9 7950X",
+  "photo": "/workspace/rp/0/am5-ryzen__AMD_Ryzen_9_AM5_7950X_9950X.jpg",
+  "status": "shared (family am5-ryzen)",
+  "family": "am5-ryzen",
+  "notes": "photo shared with: c-7950x c-9950x"
+ },
+ {
+  "key": "c-285k",
+  "ids": [
+   "c-285k"
+  ],
+  "name": "Chipwright Ultra 9 285K",
+  "real": "Intel Core Ultra 9 285K",
+  "photo": "/workspace/rp/0/c-285k__Intel_Core_Ultra_9_285K.jpg",
+  "status": "exact",
+  "family": "",
+  "notes": ""
+ }
+]

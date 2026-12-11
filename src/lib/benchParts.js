@@ -701,6 +701,14 @@ export const BENCH_CARDS = [
   card("v-colorplus", "Planetronics ColorPlus", 1982, "vid-colorplus", "isa8", null, 0, 0.68, 6, "none", 330, "1982: a CGA card that also does sixteen colors at 320 by 200."),
   card("v-millennium", "Matrocks Millennium", 1995, "vid-millennium", "pci", null, 0, 3.1, 8, "none", 200, "1995: 2 to 8 MB of fast WRAM and the best 2D picture of its day."),
   card("v-ti4600", "Raster 4 Ti 4600", 2002, "vid-ti4600", "agp", "1.5", 0, 8.4, 35, "none", 215, "2002: DirectX 8.1, 128 MB, the fastest card of early 2002."),
+  // Zaffre GPUs (Dec 10, 2026): Zaffre = Sapphire, Noxic = Sapphire's Toxic
+  // edition (Andrew approved both, Nov 30, 2026; Andrew picked "Zaffre 280X
+  // Noxic" over "Zaffre 280X Venom" and the older "Toxic"
+  // mockup name on Dec 10, 2026). Real specs in
+  // docs/hardware/zaffre-gpus-2026-12-10.md. Their art is queued for Claude's
+  // art lane: iconSoon below shows the ICON SOON placeholder.
+  card("v-zaffre280x", "Zaffre 280X Noxic", 2013, "vid-zaffre280x", "pcie", null, 3, 22, 250, "8pin", 308, "2013: a factory-overclocked Tahiti card with 3 GB of GDDR5 on a 384-bit bus, a triple-fan cooler and two 8-pin plugs."),
+  card("v-zaffre6900xt", "Zaffre 6900 XT Noxic", 2021, "vid-zaffre6900xt", "pcie", null, 4, 34, 360, "8pin", 270, "2021: a factory-overclocked Navi 21 card with 16 GB of GDDR6 and a 360 mm all-in-one liquid cooler."),
   card("v-4870", "Artix HD 4870", 2008, "vid-4870", "pcie", null, 2, 17.5, 160, "6pin", 245, "2008: the first card with GDDR5, 800 shaders, two 6-pin plugs."),
 ];
 
@@ -1079,7 +1087,7 @@ BENCH_ADDINS.find((x) => x.id === "x-physx").retiredBy = "vid-gtx280";
 // gain shrank as games and drivers stopped caring; the 2020 cards dropped it.
 const MULTI = {
   "v-6800": "sli", "v-8800": "sli", "v-gtx280": "sli", "v-gtx480": "sli", "v-gtx680": "sli", "v-gtx980": "sli", "v-1080": "sli", "v-2080": "nvlink",
-  "v-x1800": "cf", "v-4870": "cf", "v-5870": "cf", "v-7970": "cf", "v-290x": "xdma", "v-vega64": "xdma",
+  "v-x1800": "cf", "v-4870": "cf", "v-5870": "cf", "v-7970": "cf", "v-zaffre280x": "cf", "v-290x": "xdma", "v-vega64": "xdma",
 };
 for (const card of BENCH_CARDS) card.multi = MULTI[card.id] || null;
 const BOTH = ["b-x58", "b-x58c", "b-p55", "b-p67", "b-z68", "b-z77", "b-z87", "b-z97", "b-z170", "b-z270", "b-z370", "b-z390", "b-990fx",
@@ -1178,6 +1186,11 @@ export const ICON_QUEUE = new Set([
   "b-b460", "b-z490", "b-b560", "b-z590", "b-x870e", "c-10900k", "c-11900k", "m-ddr333", "m-ddr2-533", "m-ddr3-1066", "m-ddr3-1866", "m-ddr3-2400", "m-ddr4-2400", "m-ddr4-3000", "m-ddr5-5200", "m-ddr5-5600", "m-ddr5-6400",
 ]);
 for (const part of BENCH_PARTS) if (ICON_QUEUE.has(part.id)) part.iconSoon = true;
+
+// Zaffre GPUs (Dec 10, 2026): same placeholder hook as ICON_QUEUE, kept in
+// its own list so the RAM and chipset pass's ICON_QUEUE check stays exact.
+export const ZAFFRE_ICON_QUEUE = new Set(["v-zaffre280x", "v-zaffre6900xt"]);
+for (const part of BENCH_PARTS) if (ZAFFRE_ICON_QUEUE.has(part.id)) part.iconSoon = true;
 
 // R&D a second for each point of CPU perf at full memory. Tuned in the
 // simulation so the bench adds about a tenth of what the research servers make.

@@ -90,3 +90,14 @@ Home Computer generations, later phone generations, and the mainframe
 generations after Irwell Mark 1 are phase 1, after launch. The first of
 those mainframe generations is Ledger Rand's Ledger I (UNIVAC I). This file
 does not schedule them into the current build.
+
+## Graphics card maker parodies (Zaffre GPUs, Dec 10, 2026)
+
+| Parody | Maps to | Used on |
+| --- | --- | --- |
+| Zaffre | Sapphire (the board maker; approved by Andrew Nov 30, 2026) | Zaffre 280X Noxic (`v-zaffre280x`), Zaffre 6900 XT Noxic (`v-zaffre6900xt`) |
+| Noxic | Sapphire's Toxic edition (approved by Andrew Nov 30, 2026) | Same two cards. Andrew picked "Zaffre 280X Noxic" over "Zaffre 280X Venom" and the older "Toxic" mockup name on Dec 10, 2026 |
+
+Model numbers stay real (280X, 6900 XT). The real maker and edition names
+(Sapphire, Toxic) and the real chip brands (Radeon, ATI) never appear in
+player-facing text; `tests/unit/parodyNames.test.js` guards this.

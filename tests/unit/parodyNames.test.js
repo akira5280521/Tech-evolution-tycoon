@@ -16,11 +16,16 @@ const REAL_COMPANIES = [
   // Dec 8, 2026 (RAM and chipset pass): the Sequel Cube's real maker, and the
   // real company once named Sequel.
   "NeXT", "Sequent",
+  // Dec 10, 2026 (Zaffre GPUs): the real maker and real chip brands behind
+  // the Zaffre 280X Noxic and the Zaffre 6900 XT Noxic.
+  "Sapphire", "ATI", "Radeon",
 ];
 // Real product lines behind parts of the RAM and chipset pass: none may
 // show anywhere players read (the kit is "Vendetta"; the Cube's screen is a
 // plain grayscale display).
-const REAL_LINES = ["Vengeance", "NeXTcube", "NeXTstation", "NeXTbus", "MegaPixel"];
+const REAL_LINES = ["Vengeance", "NeXTcube", "NeXTstation", "NeXTbus", "MegaPixel",
+  // Dec 10, 2026: Sapphire's Toxic edition is "Noxic" in the game.
+  "Toxic"];
 // Earlier parody spellings, too close to the real names (renamed Nov 2026).
 const OLD_NEAR_COPIES = ["Creatix", "Corsar", "Motorala", "Samsong", "NEZ", "Mitts", "Cyrus", "Atarri", "Macrohard", "Lyan Lee", "Hays", "Fujitsa", "Fractel", "Western Data", "Tsang", "Rowland", "Noctuo", "NZXZ", "Logitek", "Arem", "Akorn", "Abyte", "TriCom", "Texan Instruments", "Sinclare", "Moss", "Melanox", "Happaug", "Diamant", "Ensonix", "Amstrid", "VideoLogique", "Viatek", "Thermaltech", "Sonee", "Razor", "Quantim", "Purely", "NextGen", "Matrix", "Ioma", "Ess Three", "Elgatto", "EMZ", "Backblayz", "Arktik", "Antek", "Adapto", "Zalmon", "Xerux", "Wootin", "Votrix", "Vidix", "Teletipe", "SynOptix", "SyQuist", "Sugart", "Stanfield", "Silverstoner", "Scythie", "Rodima", "Promys", "Plantronix", "Osbourne", "Orchis", "OXZ", "Novel", "Novacion", "M&Arr", "Maxtel", "Linksis", "Leer Siegel", "Imsy", "Imagin", "Hite", "Herakles", "Gravitas", "Gatewey", "EVGO", "DFX", "Cromecco", "Covax", "Connor", "Centaurus", "Bigfeet", "Auzentek", "Asetech", "Aquanta", "Alienwhere", "Agea", "AdLab", "ASD", "Calxedon", "Amperion", "Sysco", "Kalpanna", "Cerebrus", "Tandum", "Fusionio", "NetApt", "ClearSpead", "RLZ", "APZ", "StorageTec", "Caterpiller", "Open Compute", "US Robots", "Chips & Technix", "Rendix", "Processor Techne", "Media Visia", "Danger Din", "Alpha Novatek",
   // Swapped after a name check found real companies with these names.

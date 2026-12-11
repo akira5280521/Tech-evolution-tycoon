@@ -705,8 +705,8 @@ export const BENCH_CARDS = [
   // edition (Andrew approved both, Nov 30, 2026; Andrew picked "Zaffre 280X
   // Noxic" over "Zaffre 280X Venom" and the older "Toxic"
   // mockup name on Dec 10, 2026). Real specs in
-  // docs/hardware/zaffre-gpus-2026-12-10.md. Their art is queued for Claude's
-  // art lane: iconSoon below shows the ICON SOON placeholder.
+  // docs/hardware/zaffre-gpus-2026-12-10.md. Their art is the Graphics v5
+  // SotN pair (Dec 11, 2026), no longer ICON SOON.
   card("v-zaffre280x", "Zaffre 280X Noxic", 2013, "vid-zaffre280x", "pcie", null, 3, 22, 250, "8pin", 308, "2013: a factory-overclocked Tahiti card with 3 GB of GDDR5 on a 384-bit bus, a triple-fan cooler and two 8-pin plugs."),
   card("v-zaffre6900xt", "Zaffre 6900 XT Noxic", 2021, "vid-zaffre6900xt", "pcie", null, 4, 34, 360, "8pin", 270, "2021: a factory-overclocked Navi 21 card with 16 GB of GDDR6 and a 360 mm all-in-one liquid cooler."),
   card("v-4870", "Artix HD 4870", 2008, "vid-4870", "pcie", null, 2, 17.5, 160, "6pin", 245, "2008: the first card with GDDR5, 800 shaders, two 6-pin plugs."),
@@ -1189,7 +1189,8 @@ for (const part of BENCH_PARTS) if (ICON_QUEUE.has(part.id)) part.iconSoon = tru
 
 // Zaffre GPUs (Dec 10, 2026): same placeholder hook as ICON_QUEUE, kept in
 // its own list so the RAM and chipset pass's ICON_QUEUE check stays exact.
-export const ZAFFRE_ICON_QUEUE = new Set(["v-zaffre280x", "v-zaffre6900xt"]);
+// Empty since Dec 11, 2026: both cards got their Graphics v5 SotN art.
+export const ZAFFRE_ICON_QUEUE = new Set();
 for (const part of BENCH_PARTS) if (ZAFFRE_ICON_QUEUE.has(part.id)) part.iconSoon = true;
 
 // R&D a second for each point of CPU perf at full memory. Tuned in the

@@ -1,0 +1,422 @@
+[
+ {
+  "id": "v-vdm1",
+  "name": "Processed Technology VDM-1",
+  "real": "Processor Technology VDM-1",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "v-dazzler",
+  "name": "Chromeco Dazzler",
+  "real": "Cromemco Dazzler",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-videoterm",
+  "name": "Vidiot Videoterm",
+  "real": "Videx Videoterm",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-cga",
+  "name": "Inland CGA card",
+  "real": "IBM Color Graphics Adapter ISA card",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-mda",
+  "name": "Inland Monochrome Display Adapter",
+  "real": "IBM Monochrome Display Adapter",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-herc",
+  "name": "Herculean Graphics Card",
+  "real": "Hercules Graphics Card",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-colorplus",
+  "name": "Planetronics ColorPlus",
+  "real": "Plantronics ColorPlus",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-ega",
+  "name": "Inland EGA card",
+  "real": "IBM EGA card",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-vga",
+  "name": "Inland VGA card",
+  "real": "IBM PS/2 Display Adapter VGA card",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-et4000",
+  "name": "Zeng Labs ET4000",
+  "real": "Tseng Labs ET4000",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-r4000",
+  "name": "Zeng Labs ET4000AX",
+  "real": "Tseng Labs ET4000AX graphics card",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "v-928",
+  "name": "S-Squared 928",
+  "real": "S3 86C928 graphics card",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-millennium",
+  "name": "Matrocks Millennium",
+  "real": "Matrox Millennium",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-virge",
+  "name": "S-Squared ViRGE",
+  "real": "S3 ViRGE",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "a-righteous",
+  "name": "Orchestra Righteous 3D",
+  "real": "Orchid Righteous 3D",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "v-verite",
+  "name": "Rendezvous V1000",
+  "real": "Rendition V1000",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "a-monster",
+  "name": "Rhinestone Monster 3D",
+  "real": "Diamond Multimedia Monster 3D",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "a-apoc3d",
+  "name": "VideoMagic Apocalypse 3D",
+  "real": "VideoLogic Apocalypse 3D",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "v-ragepro",
+  "name": "Artix Rage Pro",
+  "real": "ATI Rage Pro",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "a-m3d",
+  "name": "Matrocks m3D",
+  "real": "Matrox m3D",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "v-riva128",
+  "name": "Raster 128",
+  "real": "NVIDIA RIVA 128",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "a-apocalypse",
+  "name": "VideoMagic Apocalypse 3Dx",
+  "real": "VideoLogic Apocalypse 3Dx",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "a-blaster2",
+  "name": "Creativox 3D Blare V2",
+  "real": "Creative 3D Blaster Voodoo2",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-tnt",
+  "name": "Raster TNT",
+  "real": "NVIDIA RIVA TNT",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "a-voodoo2",
+  "name": "Rhinestone Monster 3D II",
+  "real": "Diamond Monster 3D II Voodoo2",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "a-obsidian",
+  "name": "Spectral 3D Obsidian2 X-24",
+  "real": "Quantum3D Obsidian2 X-24",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "v-gf256",
+  "name": "Raster 256",
+  "real": "NVIDIA GeForce 256",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-voodoo3",
+  "name": "Threefold 3000",
+  "real": "3dfx Voodoo3 3000",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-radeon",
+  "name": "Artix Rayon DDR",
+  "real": "ATI Radeon DDR",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-voodoo5",
+  "name": "Threefold 5500",
+  "real": "3dfx Voodoo5 5500",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "v-gf3",
+  "name": "Raster 3",
+  "real": "NVIDIA GeForce3",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-9700",
+  "name": "Artix 9700 Pro",
+  "real": "ATI Radeon 9700 Pro",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "v-ti4600",
+  "name": "Raster 4 Ti 4600",
+  "real": "NVIDIA GeForce4 Ti 4600",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-6800",
+  "name": "Raster 6800 Ultra",
+  "real": "NVIDIA GeForce 6800 Ultra",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "br-sli",
+  "name": "Raster Duet bridge",
+  "real": "NVIDIA SLI bridge",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-x1800",
+  "name": "Artix X1800 XT",
+  "real": "ATI Radeon X1800 XT",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "br-cf",
+  "name": "Artix CrossFlame bridge",
+  "real": "ATI CrossFire bridge",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "v-8800",
+  "name": "Raster 8800",
+  "real": "NVIDIA GeForce 8800 GTX",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-4870",
+  "name": "Artix HD 4870",
+  "real": "ATI Radeon HD 4870",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-gtx280",
+  "name": "Raster GTX 280",
+  "real": "NVIDIA GeForce GTX 280",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "v-5870",
+  "name": "Artix 5870",
+  "real": "ATI Radeon HD 5870",
+  "status": "shared (family hd5870)",
+  "notes": "photo shared with: v-5870 artix5870"
+ },
+ {
+  "id": "v-gtx480",
+  "name": "Raster GTX 480",
+  "real": "NVIDIA GeForce GTX 480",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-7970",
+  "name": "Alder 7970",
+  "real": "AMD Radeon HD 7970",
+  "status": "shared (family hd7970)",
+  "notes": "reused photo from box; photo shared with: v-7970 alder7970"
+ },
+ {
+  "id": "v-gtx680",
+  "name": "Raster GTX 680",
+  "real": "NVIDIA GeForce GTX 680",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-290x",
+  "name": "Alder 290X",
+  "real": "AMD Radeon R9 290X",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "v-zaffre280x",
+  "name": "Zaffre 280X Noxic",
+  "real": "Sapphire R9 280X Toxic",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-gtx980",
+  "name": "Raster GTX 980",
+  "real": "NVIDIA GeForce GTX 980",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-1080",
+  "name": "Raster 1080",
+  "real": "NVIDIA GeForce GTX 1080 Founders Edition",
+  "status": "shared (family gtx1080-fe)",
+  "notes": "photo shared with: v-1080 raster1080"
+ },
+ {
+  "id": "br-hbsli",
+  "name": "Raster Duet HB bridge",
+  "real": "NVIDIA SLI HB bridge",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-vega64",
+  "name": "Alder Vega 64",
+  "real": "AMD Radeon RX Vega 64",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-2080",
+  "name": "Raster 2080",
+  "real": "NVIDIA GeForce RTX 2080 Founders Edition",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "br-nvlink",
+  "name": "Raster Link bridge",
+  "real": "NVIDIA NVLink bridge",
+  "status": "shared (family nvlink-bridge)",
+  "notes": "photo shared with: br-nvlink l-nvlink"
+ },
+ {
+  "id": "v-5700xt",
+  "name": "Alder 5700 XT",
+  "real": "AMD Radeon RX 5700 XT reference (Gigabyte)",
+  "status": "exact",
+  "notes": "retail box also in frame"
+ },
+ {
+  "id": "v-6800xt",
+  "name": "Alder 6800 XT",
+  "real": "AMD Radeon RX 6800 XT",
+  "status": "exact",
+  "notes": "reused photo from box"
+ },
+ {
+  "id": "v-3080",
+  "name": "Raster 3080",
+  "real": "NVIDIA GeForce RTX 3080 Founders Edition",
+  "status": "shared (family rtx3080-3090-fe)",
+  "notes": "photo shared with: v-3080 raster3090"
+ },
+ {
+  "id": "v-zaffre6900xt",
+  "name": "Zaffre 6900 XT Noxic",
+  "real": "Sapphire Toxic RX 6900 XT Limited Edition",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-7900xtx",
+  "name": "Alder 7900 XTX",
+  "real": "AMD Radeon RX 7900 XTX (partner card)",
+  "status": "substitute",
+  "notes": "SUBSTITUTE: partner (Sapphire) card, not the AMD reference shroud"
+ },
+ {
+  "id": "v-a770",
+  "name": "Chipwright A770",
+  "real": "Intel Arc A770",
+  "status": "exact",
+  "notes": ""
+ },
+ {
+  "id": "v-4090",
+  "name": "Raster 4090",
+  "real": "NVIDIA GeForce RTX 4090 Founders Edition",
+  "status": "shared (family rtx4090-fe)",
+  "notes": "photo shared with: v-4090 raster4090"
+ },
+ {
+  "id": "v-b580",
+  "name": "Chipwright B580",
+  "real": "Intel Arc B580",
+  "status": "exact",
+  "notes": ""
+ }
+]

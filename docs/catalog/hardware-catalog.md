@@ -1,6 +1,6 @@
 # Current In-Game Hardware & Parts Catalog
 
-Source: e9ffb5e, generated Dec 10, 2026 by `node scripts/catalog/gen.js`
+Source: 8a73448, generated Dec 11, 2026 by `node scripts/catalog/gen.js`
 
 Read-only inventory. Nothing in the game, repo or any branch was changed to make this file.
 
@@ -398,7 +398,7 @@ Column notes: Era = the earliest ladder era at which the company's year reaches 
 | v-7970 | Alder 7970 | AMD 7970 | RGB Battlestations / Jan 2012 | Fits: PC BUILD BENCH; Bus: PCI Express (PCIe 3.0); Power plug: 8pin; Multi-card: cf; Price: $36.00B cash; Spec: 2012: the first PCI Express 3.0 card. | public/icons/bench/v-7970.png |
 | v-gtx680 | Raster GTX 680 | NVIDIA GTX 680 | RGB Battlestations / Mar 2012 | Fits: PC BUILD BENCH; Bus: PCI Express (PCIe 3.0); Power plug: 6pin; Multi-card: sli; Price: $36.00B cash; Spec: 2012: two 6-pin plugs, PCI Express 3.0. | public/icons/bench/v-gtx680.png |
 | v-290x | Alder 290X | AMD 290X | RGB Battlestations / Oct 2013 | Fits: PC BUILD BENCH; Bus: PCI Express (PCIe 3.0); Power plug: 8pin; Multi-card: xdma; Price: $33.00B cash; Spec: 2013: 4 GB and a fan you could hear. | public/icons/bench/v-290x.png |
-| v-zaffre280x | Zaffre 280X Noxic | Sapphire Radeon R9 280X Toxic (October 2013) | RGB Battlestations / Oct 2013 | Fits: PC BUILD BENCH; Bus: PCI Express (PCIe 3.0); Power plug: 8pin; Multi-card: cf; Price: $33.00B cash; Spec: 2013: a factory-overclocked Tahiti card with 3 GB of GDDR5 on a 384-bit bus, a triple-fan cooler and two 8-pin plugs. | MISSING |
+| v-zaffre280x | Zaffre 280X Noxic | Sapphire Radeon R9 280X Toxic (October 2013) | RGB Battlestations / Oct 2013 | Fits: PC BUILD BENCH; Bus: PCI Express (PCIe 3.0); Power plug: 8pin; Multi-card: cf; Price: $33.00B cash; Spec: 2013: a factory-overclocked Tahiti card with 3 GB of GDDR5 on a 384-bit bus, a triple-fan cooler and two 8-pin plugs. | public/icons/bench/v-zaffre280x.png |
 | v-gtx980 | Raster GTX 980 | NVIDIA GTX 980 | RGB Battlestations / Sep 2014 | Fits: PC BUILD BENCH; Bus: PCI Express (PCIe 3.0); Power plug: 6pin; Multi-card: sli; Price: $30.00B cash; Spec: 2014: far more done per watt. | public/icons/bench/v-gtx980.png |
 | v-1080 | Raster 1080 | NVIDIA 1080 | AI Accelerators / May 2016 | Fits: PC BUILD BENCH; Bus: PCI Express (PCIe 3.0); Power plug: 8pin; Multi-card: sli; Price: $460.00B cash; Spec: 2016: 8 GB GDDR5X, one 8-pin plug. | public/icons/bench/v-1080.png |
 | br-hbsli | Raster Duet HB bridge | NVIDIA SLI HB bridge | AI Accelerators / May 2016 | Fits: PC BUILD BENCH; Links: sli; Price: $13.00B cash; Spec: 2016: a stiffer, faster Duet bridge for the 1080; the old one held it back at high resolutions. | public/icons/bench/br-hbsli.png |
@@ -408,7 +408,7 @@ Column notes: Era = the earliest ladder era at which the company's year reaches 
 | v-5700xt | Alder 5700 XT | AMD 5700 XT | Quantum Servers / Jul 2019 | Fits: PC BUILD BENCH; Bus: PCI Express (PCIe 4.0); Power plug: 8pin; Price: $6.30T cash; Spec: 2019: the first PCI Express 4.0 card. | public/icons/bench/v-5700xt.png |
 | v-6800xt | Alder 6800 XT | AMD 6800 XT | VR Headsets / Nov 2020 | Fits: PC BUILD BENCH; Bus: PCI Express (PCIe 4.0); Power plug: 8pin; Price: $250.00T cash; Spec: 2020: 16 GB and a big on-chip cache. | public/icons/bench/v-6800xt.png |
 | v-3080 | Raster 3080 | NVIDIA 3080 | VR Headsets / Sep 2020 | Fits: PC BUILD BENCH; Bus: PCI Express (PCIe 4.0); Power plug: 8pin; Price: $250.00T cash; Spec: 2020: 10 GB GDDR6X, 320 W. | public/icons/bench/v-3080.png |
-| v-zaffre6900xt | Zaffre 6900 XT Noxic | Sapphire TOXIC Radeon RX 6900 XT Limited Edition (February 2021) | Chatbots / Feb 2021 | Fits: PC BUILD BENCH; Bus: PCI Express (PCIe 4.0); Power plug: 8pin; Price: $1.50Qa cash; Spec: 2021: a factory-overclocked Navi 21 card with 16 GB of GDDR6 and a 360 mm all-in-one liquid cooler. | MISSING |
+| v-zaffre6900xt | Zaffre 6900 XT Noxic | Sapphire TOXIC Radeon RX 6900 XT Limited Edition (February 2021) | Chatbots / Feb 2021 | Fits: PC BUILD BENCH; Bus: PCI Express (PCIe 4.0); Power plug: 8pin; Price: $1.50Qa cash; Spec: 2021: a factory-overclocked Navi 21 card with 16 GB of GDDR6 and a 360 mm all-in-one liquid cooler. | public/icons/bench/v-zaffre6900xt.png |
 | v-7900xtx | Alder 7900 XTX | AMD 7900 XTX | Chatbots / Dec 2022 | Fits: PC BUILD BENCH; Bus: PCI Express (PCIe 4.0); Power plug: 8pin; Price: $9.80Qa cash; Spec: 2022: a chiplet graphics card. | public/icons/bench/v-7900xtx.png |
 | v-a770 | Chipwright A770 | Intel A770 | Chatbots / Oct 2022 | Fits: PC BUILD BENCH; Bus: PCI Express (PCIe 4.0); Power plug: 8pin; Price: $9.80Qa cash; Spec: 2022: Chipwright's first desktop card in 24 years. | public/icons/bench/v-a770.png |
 | v-4090 | Raster 4090 | NVIDIA 4090 | Chatbots / Oct 2022 | Fits: PC BUILD BENCH; Bus: PCI Express (PCIe 4.0); Power plug: 12vhpwr; Price: $9.80Qa cash; Spec: 2022: 450 W through the new 16-pin plug, 304 mm long. | public/icons/bench/v-4090.png |
@@ -914,10 +914,10 @@ Decade chips: 1930s, 1940s, 1950s, 1960s, 1970s, 1980s, 1990s, 2000s, 2010s, 202
 
 ## Data notes
 
-- Missing icon files: b-b460, b-z490, b-b560, b-z590, b-x870e, c-10900k, c-11900k, m-ddr333, m-ddr2-533, m-ddr3-1066, m-ddr3-1866, m-ddr3-2400, m-ddr4-2400, m-ddr4-3000, m-ddr5-5200, m-ddr5-5600, m-ddr5-6400, v-zaffre280x, v-zaffre6900xt.
+- Missing icon files: b-b460, b-z490, b-b560, b-z590, b-x870e, c-10900k, c-11900k, m-ddr333, m-ddr2-533, m-ddr3-1066, m-ddr3-1866, m-ddr3-2400, m-ddr4-2400, m-ddr4-3000, m-ddr5-5200, m-ddr5-5600, m-ddr5-6400.
 - Parts sharing one icon file: ddr3_2 + m-ddr3a -> bench/m-ddr3a.png; ddr4_16 + ddr4_32 -> parts/ddr4_32.png; mgset + ups -> parts/mgset.png; roomac + crac -> parts/roomac.png.
 - Different icon files with identical art (18 groups): bench/b-h67.png = bench/b-b150.png; bench/b-b360.png = bench/b-z390.png = bench/b-z690d4.png; bench/b-b450.png = bench/b-x470.png = bench/b-x570.png = bench/b-b550.png; bench/b-z690.png = bench/b-b660.png = bench/b-z790.png = bench/b-z890.png; bench/b-x670e.png = bench/b-b650.png; bench/m-ddr3b.png = bench/m-ddr3c.png; bench/m-ddr4a.png = bench/m-ddr4-2666.png; bench/m-ddr4b.png = bench/m-ddr4c.png; bench/m-ddr5b.png = bench/m-ddr5c.png; bench/x-hd60.png = bench/x-4k60.png; bench/p-1000.png = bench/p-atx3.png; bench/d-16gp.png = bench/d-fireball.png = bench/d-75gxp.png = bench/d-mpg.png = bench/d-dm9.png; bench/d-raptor.png = bench/d-7k1000.png; bench/d-3tb.png = bench/d-10tb.png = bench/d-18tb.png = bench/d-24tb.png; bench/d-x25m.png = bench/d-vertex.png = bench/d-840pro.png; bench/d-850evo.png = bench/d-mx500.png; bench/d-970evo.png = bench/d-980pro.png = bench/d-990pro.png; bench/a-h150.png = bench/a-lf3.png.
-- Parts flagged iconSoon: b-b460, b-z490, b-b560, b-z590, b-x870e, c-10900k, c-11900k, m-ddr333, m-ddr2-533, m-ddr3-1066, m-ddr3-1866, m-ddr3-2400, m-ddr4-2400, m-ddr4-3000, m-ddr5-5200, m-ddr5-5600, m-ddr5-6400, v-zaffre280x, v-zaffre6900xt.
+- Parts flagged iconSoon: b-b460, b-z490, b-b560, b-z590, b-x870e, c-10900k, c-11900k, m-ddr333, m-ddr2-533, m-ddr3-1066, m-ddr3-1866, m-ddr3-2400, m-ddr4-2400, m-ddr4-3000, m-ddr5-5200, m-ddr5-5600, m-ddr5-6400.
 - Duplicate display names (0): .
 - Items with no year: none.
 - Real-world counterpart "unknown" (0): none.

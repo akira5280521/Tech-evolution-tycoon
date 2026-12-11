@@ -1,0 +1,483 @@
+{
+ "m-2102": {
+  "photo": "/workspace/ref-photos/final/Memory/m-2102__Intel_2102_SRAM_chip.png",
+  "source_url": "https://i.ebayimg.com/images/g/ZrIAAeSwzxVpJQQC/s-l500.png",
+  "status": "exact",
+  "note": "",
+  "round2": "R2: pins 6 px long, half-pitch width on odd columns (survive 64 px NEAREST), brighter gold ramp"
+ },
+ "m-2107": {
+  "photo": "/workspace/ref-photos/final/Memory/m-2107__Intel_2107_DRAM_chip.jpg",
+  "source_url": "https://vintagecpus.com/cdn/shop/files/C2017A_Pins.jpg?v=1743483478&width=1445",
+  "status": "exact",
+  "note": "",
+  "round2": "R2: same pin boost as 2102; body widened 1 px each side for 22 pins"
+ },
+ "m-4096": {
+  "photo": "/workspace/ref-photos/final/Memory/dram-16pin-dip__16-pin_DRAM_DIP_chips_4096_4027_4116_4164_41256.jpg",
+  "source_url": "https://shop.tvsat.com.pl/environment/cache/images/0_0_productGfx_66642/UPD4164C-3_U-D4164_1.jpg",
+  "status": "shared (family dram-16pin-dip)",
+  "note": "shared 16-pin DRAM DIP photo (4096/4027/4116/4164/41256); chip count/layout per item is a visual bank choice (1/2/4/4-tall/8 chips)",
+  "round2": "R2: 2 px top-left bevel rim on the IC body; pins 5 px"
+ },
+ "m-tms4030": {
+  "photo": "/workspace/ref-photos/final/Memory/m-tms4030__Texas_Instruments_TMS4030_DRAM_chip.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/V80AAeSwM-RqTCI6/s-l1600.jpg",
+  "status": "exact",
+  "note": ""
+ },
+ "m-4mcd": {
+  "photo": "/workspace/ref-photos/final/Memory/mits-memboard__MITS_88-series_memory_board.jpg",
+  "source_url": "https://vintagecomputer.ca/wp-content/uploads/2018/03/Altair-8800bt-16k-statsic-RAM-88-16MCS-front-2.jpg",
+  "status": "shared (family mits-memboard)",
+  "note": "shared MITS 88-series memory board photo (88-4MCD vs 88-16MCS layouts inferred, not measured from exact board)"
+ },
+ "m-4027": {
+  "photo": "/workspace/ref-photos/final/Memory/dram-16pin-dip__16-pin_DRAM_DIP_chips_4096_4027_4116_4164_41256.jpg",
+  "source_url": "https://shop.tvsat.com.pl/environment/cache/images/0_0_productGfx_66642/UPD4164C-3_U-D4164_1.jpg",
+  "status": "shared (family dram-16pin-dip)",
+  "note": "shared 16-pin DRAM DIP photo; drawn as 2 dark-ceramic gold-pin DIPs (unconfirmed package colour)",
+  "round2": "R2: top-left IC bevel on both chips; pins 5 px"
+ },
+ "m-16mcs": {
+  "photo": "/workspace/ref-photos/final/Memory/mits-memboard__MITS_88-series_memory_board.jpg",
+  "source_url": "https://vintagecomputer.ca/wp-content/uploads/2018/03/Altair-8800bt-16k-statsic-RAM-88-16MCS-front-2.jpg",
+  "status": "shared (family mits-memboard)",
+  "note": "shared MITS 88-series memory board photo; dense static rows + twin regulators inferred"
+ },
+ "m-4116": {
+  "photo": "/workspace/ref-photos/final/Memory/dram-16pin-dip__16-pin_DRAM_DIP_chips_4096_4027_4116_4164_41256.jpg",
+  "source_url": "https://shop.tvsat.com.pl/environment/cache/images/0_0_productGfx_66642/UPD4164C-3_U-D4164_1.jpg",
+  "status": "shared (family dram-16pin-dip)",
+  "note": "shared 16-pin DRAM DIP photo; drawn as 2x2 bank",
+  "round2": "R2: top-left IC bevel on all 4 chips"
+ },
+ "m-4164": {
+  "photo": "/workspace/ref-photos/final/Memory/dram-16pin-dip__16-pin_DRAM_DIP_chips_4096_4027_4116_4164_41256.jpg",
+  "source_url": "https://shop.tvsat.com.pl/environment/cache/images/0_0_productGfx_66642/UPD4164C-3_U-D4164_1.jpg",
+  "status": "shared (family dram-16pin-dip)",
+  "note": "shared 16-pin DRAM DIP photo; drawn as 4 DIPs turned vertical"
+ },
+ "q-ext80": {
+  "photo": "/workspace/ref-photos/final/Memory/q-ext80__Apple_IIe_Extended_80-Column_Card.jpg",
+  "source_url": "https://cdn11.bigcommerce.com/s-a1x7hg2jgk/images/stencil/608x608/products/13090/297242/Apple-Vintage-IIe-Extended-80-Column-TextAppleColor-RGB-Card-w-Box-699-0221_74408__66948.1707610420.jpg?c=2",
+  "status": "exact",
+  "note": "BOX/manual photo (card shown inside packaging); card layout inferred"
+ },
+ "m-41256": {
+  "photo": "/workspace/ref-photos/final/Memory/dram-16pin-dip__16-pin_DRAM_DIP_chips_4096_4027_4116_4164_41256.jpg",
+  "source_url": "https://shop.tvsat.com.pl/environment/cache/images/0_0_productGfx_66642/UPD4164C-3_U-D4164_1.jpg",
+  "status": "shared (family dram-16pin-dip)",
+  "note": "shared 16-pin DRAM DIP photo; drawn as 2x4 bank (8-chip bank)",
+  "round2": "R2: redrawn as a 3x3 nine-chip parity bank of horizontal DIPs (was 2x4 upright, too close to m-4164); 9-chip layout is a visual choice (shared photo)"
+ },
+ "m-simm256": {
+  "photo": "/workspace/ref-photos/final/Memory/simm-30pin__30-pin_SIMM.jpg",
+  "source_url": "box:/workspace/mockups/next-candidates14/ref/simm1.jpg",
+  "status": "shared (family simm-30pin)",
+  "note": "shared 30-pin SIMM photo (3 items); 9-chip variant drawn"
+ },
+ "m-cpq1": {
+  "photo": "/workspace/ref-photos/final/Memory/cpq-mem32__Compaq_Deskpro_386_32-bit_memory_board.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/oRMAAOSw9X5kRCSz/s-l1600.jpg",
+  "status": "shared (family cpq-mem32)",
+  "note": "shared Compaq 32-bit memory board photo with m-cpq2; chip rows reduced for 1 MB; replaces the approved Dec 4 icon (Andrew OK'd once Round 2 passes; R2 passed)",
+  "round2": "R2: short single-height brown card, 5-chip row, darker steel bracket, in-family PCB/finger ramps, TL bevel"
+ },
+ "m-cpq2": {
+  "photo": "/workspace/ref-photos/final/Memory/cpq-mem32__Compaq_Deskpro_386_32-bit_memory_board.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/oRMAAOSw9X5kRCSz/s-l1600.jpg",
+  "status": "shared (family cpq-mem32)",
+  "note": "shared Compaq 32-bit board photo; replaces the approved Dec 4 icon (Andrew OK'd once Round 2 passes; R2 passed)",
+  "round2": "R2: stacked green daughterboard rising above the main card (stepped silhouette), 8+3+6 chips; daughterboard look inferred (shared photo with cpq1)"
+ },
+ "m-cpq4": {
+  "photo": "/workspace/ref-photos/final/Memory/cpq-piggyback__Compaq_Deskpro_386_piggyback_memory_board.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/~m4AAOSw24JoB7jl/s-l1600.jpg",
+  "status": "shared (family cpq-piggyback)",
+  "note": "shared Compaq piggyback board photo with m-cpq8; replaces the approved Dec 4 icon (Andrew OK'd once Round 2 passes; R2 passed)"
+ },
+ "m-cpq8": {
+  "photo": "/workspace/ref-photos/final/Memory/cpq-piggyback__Compaq_Deskpro_386_piggyback_memory_board.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/~m4AAOSw24JoB7jl/s-l1600.jpg",
+  "status": "shared (family cpq-piggyback)",
+  "note": "shared Compaq piggyback board photo; replaces the approved Dec 4 icon (Andrew OK'd once Round 2 passes; R2 passed)"
+ },
+ "m-a310-1": {
+  "photo": "/workspace/ref-photos/final/Memory/m-a310-1__Acorn_Archimedes_A310_motherboard.jpg",
+  "source_url": "https://chrisacorns.computinghistory.org.uk/Pics/A3103E.JPG",
+  "status": "exact",
+  "note": "photo is the whole A310 motherboard; icon shows the on-board DRAM field top-down; replaces the approved Dec 4 icon (Andrew OK'd once Round 2 passes; R2 passed)"
+ },
+ "m-simm1": {
+  "photo": "/workspace/ref-photos/final/Memory/simm-30pin__30-pin_SIMM.jpg",
+  "source_url": "box:/workspace/mockups/next-candidates14/ref/simm1.jpg",
+  "status": "shared (family simm-30pin)",
+  "note": "shared 30-pin SIMM photo; 3-chip variant drawn"
+ },
+ "m-a310-4": {
+  "photo": "/workspace/ref-photos/final/Memory/m-a310-4__Acorn_Archimedes_A310_4MB_RAM_upgrade.jpg",
+  "source_url": "https://www.retro-kit.co.uk/user/custom/Acorn/32bit/A310/repairs/20101/A310-IFEL-4MB-ALS138-piggy-sml.jpg",
+  "status": "exact",
+  "note": "replaces the approved Dec 4 icon (Andrew OK'd once Round 2 passes; R2 passed); PCB colour blue as photographed"
+ },
+ "m-simm4": {
+  "photo": "/workspace/ref-photos/final/Memory/simm-30pin__30-pin_SIMM.jpg",
+  "source_url": "box:/workspace/mockups/next-candidates14/ref/simm1.jpg",
+  "status": "shared (family simm-30pin)",
+  "note": "shared 30-pin SIMM photo; 8-chip blue-PCB variant drawn (PCB hue chosen for neighbour separation)",
+  "round2": "R2: 2 px top-left PCB edge bevel"
+ },
+ "m-simm72-4": {
+  "photo": "/workspace/ref-photos/final/Memory/simm-72pin__72-pin_SIMM.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/73QAAOSwhnBoPv-M/s-l1600.jpg",
+  "status": "shared (family simm-72pin)",
+  "note": "shared 72-pin SIMM photo (photo is angled); tin fingers drawn",
+  "round2": "R2: green PCB, duller tin fingers (one family), 4+4 chip groups around the center notch, TL bevel"
+ },
+ "m-a1200-chip": {
+  "photo": "/workspace/ref-photos/final/Memory/m-a1200-chip__Amiga_1200_motherboard_chip_RAM.jpg",
+  "source_url": "https://amiga.erkan.se/wp-content/uploads/2024/08/IMG_8066-2048x1536.jpg",
+  "status": "exact",
+  "note": "photo is the whole A1200 motherboard; icon shows chip-RAM area top-down; replaces the approved Dec 4 icon (Andrew OK'd once Round 2 passes; R2 passed)",
+  "round2": "R2: 2 px top-left PCB edge bevel"
+ },
+ "m-a1200-fast4": {
+  "photo": "/workspace/ref-photos/final/Memory/a1200-trapdoor__Amiga_1200_trapdoor_Fast_RAM_card.jpg",
+  "source_url": "https://cdn-d.amibay.com/data/attachments/64/64721-974973a997a008d8af0fdeb88c3d3a89.jpg?hash=l0lzqZegCN",
+  "status": "shared (family a1200-trapdoor)",
+  "note": "shared trapdoor card photo with fast8; chip count/clock battery choice inferred; replaces the approved Dec 4 icon (Andrew OK'd once Round 2 passes; R2 passed)"
+ },
+ "m-simm72": {
+  "photo": "/workspace/ref-photos/final/Memory/simm-72pin__72-pin_SIMM.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/73QAAOSwhnBoPv-M/s-l1600.jpg",
+  "status": "shared (family simm-72pin)",
+  "note": "shared 72-pin SIMM photo (angled); yellow label + blue PCB for separation"
+ },
+ "m-a1200-fast8": {
+  "photo": "/workspace/ref-photos/final/Memory/a1200-trapdoor__Amiga_1200_trapdoor_Fast_RAM_card.jpg",
+  "source_url": "https://cdn-d.amibay.com/data/attachments/64/64721-974973a997a008d8af0fdeb88c3d3a89.jpg?hash=l0lzqZegCN",
+  "status": "shared (family a1200-trapdoor)",
+  "note": "shared trapdoor card photo; coin battery drawn on 8 MB variant (common on real cards, unconfirmed for this exact card); replaces the approved Dec 4 icon (Andrew OK'd once Round 2 passes; R2 passed)"
+ },
+ "m-edo": {
+  "photo": "/workspace/ref-photos/final/Memory/m-edo__16MB_EDO_SIMM_72-pin.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/e80AAOSw6GFixzs8/s-l1600.jpg",
+  "status": "exact",
+  "note": ""
+ },
+ "q-coast256": {
+  "photo": "/workspace/ref-photos/final/Memory/coast__COAST_cache_module.jpg",
+  "source_url": "box:/workspace/mockups/next-candidates35/ref/coast256.jpg",
+  "status": "shared (family coast)",
+  "note": "shared COAST photo with q-coast512"
+ },
+ "q-coast512": {
+  "photo": "/workspace/ref-photos/final/Memory/coast__COAST_cache_module.jpg",
+  "source_url": "box:/workspace/mockups/next-candidates35/ref/coast256.jpg",
+  "status": "shared (family coast)",
+  "note": "shared COAST photo; brown PCB + 4 SRAMs for separation (PCB hue unconfirmed)"
+ },
+ "m-pc66": {
+  "photo": "/workspace/ref-photos/final/Memory/sdram-dimm__SDRAM_168-pin_DIMM_PC66_PC100_PC133.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/p5YAAOSwqw5ls7oa/s-l1600.jpg",
+  "status": "shared (family sdram-dimm)",
+  "note": "shared SDRAM DIMM photo (3 items); olive PCB + tall 1.5in board + cream label",
+  "round2": "R2: olive PCB, cream label plate upper-left, 6 tall chips, softened right-side fingers"
+ },
+ "m-pc100": {
+  "photo": "/workspace/ref-photos/final/Memory/sdram-dimm__SDRAM_168-pin_DIMM_PC66_PC100_PC133.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/p5YAAOSwqw5ls7oa/s-l1600.jpg",
+  "status": "shared (family sdram-dimm)",
+  "note": "shared SDRAM DIMM photo; blue PCB, 4 large chips + yellow label",
+  "round2": "R2: blue PCB, yellow label plate upper-left, 4 large chips, softened right-side fingers"
+ },
+ "m-pc133": {
+  "photo": "/workspace/ref-photos/final/Memory/sdram-dimm__SDRAM_168-pin_DIMM_PC66_PC100_PC133.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/p5YAAOSwqw5ls7oa/s-l1600.jpg",
+  "status": "shared (family sdram-dimm)",
+  "note": "shared SDRAM DIMM photo; registered-style row (unconfirmed for generic 128 MB stick)"
+ },
+ "m-rimm800": {
+  "photo": "/workspace/ref-photos/final/Memory/m-rimm800__RDRAM_PC800_RIMM.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/qvsAAOSweIFmo678/s-l1600.jpg",
+  "status": "exact",
+  "note": "exact generic photo; heatspreader ridges simplified"
+ },
+ "m-ddr266": {
+  "photo": "/workspace/ref-photos/final/Memory/ddr-dimm__DDR_184-pin_desktop_DIMM.jpg",
+  "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/KVR400X64C3AK2_-_2G.jpg/1920px-KVR400X64C3AK2_-_2G.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "status": "shared (family ddr-dimm)",
+  "note": "shared DDR 184-pin photo (KVR400, a DDR-400 stick) with m-ddr333",
+  "round2": "R2: bright kelly-green PCB, single DDR notch, cream label upper-left + 4 wide-short TSOPs (vs pc133 emerald, 2 notches, 9 tall chips + register row); label is a visual choice"
+ },
+ "m-ddr333": {
+  "photo": "/workspace/ref-photos/final/Memory/ddr-dimm__DDR_184-pin_desktop_DIMM.jpg",
+  "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/KVR400X64C3AK2_-_2G.jpg/1920px-KVR400X64C3AK2_-_2G.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "status": "shared (family ddr-dimm)",
+  "note": "shared DDR 184-pin photo; black heatspreader with red plate is a stylised separation choice, not from photo",
+  "round2": "R2: TL PCB bevel + bright top/left edge on the black heatspreader"
+ },
+ "m-ddr400": {
+  "photo": "ddr-dimm__DDR_184-pin_desktop_DIMM.jpg",
+  "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/KVR400X64C3AK2_-_2G.jpg/1920px-KVR400X64C3AK2_-_2G.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "status": "shared (family ddr-dimm)",
+  "family": "ddr-dimm",
+  "note": "DDR family photo is Kingston KVR400 (exact gen); copper spreader + dark plate stylised; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr2-533": {
+  "photo": "ddr2-dimm__DDR2_desktop_DIMM.jpg",
+  "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/OCZ2V8001G.jpg/1920px-OCZ2V8001G.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "status": "shared (family ddr2-dimm)",
+  "family": "ddr2-dimm",
+  "note": "shared ddr2-dimm family photo; bare green PCB with FBGA chips, label block blank; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr2-667": {
+  "photo": "ddr2-dimm__DDR2_desktop_DIMM.jpg",
+  "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/OCZ2V8001G.jpg/1920px-OCZ2V8001G.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "status": "shared (family ddr2-dimm)",
+  "family": "ddr2-dimm",
+  "note": "shared ddr2-dimm family photo; alu spreader + blue accent stylised; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr2": {
+  "photo": "ddr2-dimm__DDR2_desktop_DIMM.jpg",
+  "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/OCZ2V8001G.jpg/1920px-OCZ2V8001G.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "status": "shared (family ddr2-dimm)",
+  "family": "ddr2-dimm",
+  "note": "shared ddr2-dimm family photo; black fin spreader stylised (enthusiast DDR2-800); heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr3-1066": {
+  "photo": "ddr3-dimm__DDR3_desktop_DIMM.jpg",
+  "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/MT36JSF1G72PZ-1G9K1HE.jpg/1920px-MT36JSF1G72PZ-1G9K1HE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "status": "shared (family ddr3-dimm)",
+  "family": "ddr3-dimm",
+  "note": "shared ddr3-dimm photo is actually a REGISTERED ECC DIMM (Micron MT36JSF...), used as substitute for desktop DDR3 layout; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr2-1066": {
+  "photo": "ddr2-dimm__DDR2_desktop_DIMM.jpg",
+  "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/OCZ2V8001G.jpg/1920px-OCZ2V8001G.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "status": "shared (family ddr2-dimm)",
+  "family": "ddr2-dimm",
+  "note": "shared ddr2-dimm family photo; gold body + tall alu fin block stylised (Dominator-like, no brand); heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr3a": {
+  "photo": "ddr3-dimm__DDR3_desktop_DIMM.jpg",
+  "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/MT36JSF1G72PZ-1G9K1HE.jpg/1920px-MT36JSF1G72PZ-1G9K1HE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "status": "shared (family ddr3-dimm)",
+  "family": "ddr3-dimm",
+  "note": "DDR3 substitute photo (registered ECC); blue saw spreader stylised; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "ddr3_2": {
+  "photo": "ddr3-dimm__DDR3_desktop_DIMM.jpg",
+  "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/MT36JSF1G72PZ-1G9K1HE.jpg/1920px-MT36JSF1G72PZ-1G9K1HE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "status": "shared (family ddr3-dimm)",
+  "family": "ddr3-dimm",
+  "note": "DDR3 substitute photo (registered ECC); blue PCB chosen to separate from DDR2-533; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr3-1866": {
+  "photo": "ddr3-dimm__DDR3_desktop_DIMM.jpg",
+  "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/MT36JSF1G72PZ-1G9K1HE.jpg/1920px-MT36JSF1G72PZ-1G9K1HE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "status": "shared (family ddr3-dimm)",
+  "family": "ddr3-dimm",
+  "note": "DDR3 substitute photo; red tooth spreader stylised; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr3b": {
+  "photo": "ddr3-dimm__DDR3_desktop_DIMM.jpg",
+  "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/MT36JSF1G72PZ-1G9K1HE.jpg/1920px-MT36JSF1G72PZ-1G9K1HE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "status": "shared (family ddr3-dimm)",
+  "family": "ddr3-dimm",
+  "note": "DDR3 substitute photo; black flat spreader stylised; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr3c": {
+  "photo": "ddr3-dimm__DDR3_desktop_DIMM.jpg",
+  "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/MT36JSF1G72PZ-1G9K1HE.jpg/1920px-MT36JSF1G72PZ-1G9K1HE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "status": "shared (family ddr3-dimm)",
+  "family": "ddr3-dimm",
+  "note": "DDR3 substitute photo; white fin spreader stylised; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr3-2400": {
+  "photo": "ddr3-dimm__DDR3_desktop_DIMM.jpg",
+  "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/MT36JSF1G72PZ-1G9K1HE.jpg/1920px-MT36JSF1G72PZ-1G9K1HE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "status": "shared (family ddr3-dimm)",
+  "family": "ddr3-dimm",
+  "note": "DDR3 substitute photo; black saw spreader + red accent stylised; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "ddr4_16": {
+  "photo": "ddr4-dimm__DDR4_desktop_DIMM.jpg",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Two_8_GB_DDR4-2133_ECC_1.2_V_RDIMMs.jpg/960px-Two_8_GB_DDR4-2133_ECC_1.2_V_RDIMMs.jpg",
+  "status": "shared (family ddr4-dimm)",
+  "family": "ddr4-dimm",
+  "note": "shared ddr4-dimm photo (angled ECC sticks in tray); black PCB bare stick; curved edge; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "ddr4_32": {
+  "photo": "ddr4-dimm__DDR4_desktop_DIMM.jpg",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Two_8_GB_DDR4-2133_ECC_1.2_V_RDIMMs.jpg/960px-Two_8_GB_DDR4-2133_ECC_1.2_V_RDIMMs.jpg",
+  "status": "shared (family ddr4-dimm)",
+  "family": "ddr4-dimm",
+  "note": "server RDIMM ref refs/ddr4_rdimm.jpg (Samsung M393A1G40EB1, Wikimedia Commons); 2 chip rows + RCD; emerald PCB",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr4a": {
+  "photo": "ddr4-dimm__DDR4_desktop_DIMM.jpg",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Two_8_GB_DDR4-2133_ECC_1.2_V_RDIMMs.jpg/960px-Two_8_GB_DDR4-2133_ECC_1.2_V_RDIMMs.jpg",
+  "status": "shared (family ddr4-dimm)",
+  "family": "ddr4-dimm",
+  "note": "shared ddr4-dimm photo (angled); bare green stick, curved edge; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr4-2400": {
+  "photo": "ddr4-dimm__DDR4_desktop_DIMM.jpg",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Two_8_GB_DDR4-2133_ECC_1.2_V_RDIMMs.jpg/960px-Two_8_GB_DDR4-2133_ECC_1.2_V_RDIMMs.jpg",
+  "status": "shared (family ddr4-dimm)",
+  "family": "ddr4-dimm",
+  "note": "shared ddr4-dimm photo; gunmetal step spreader stylised; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr4-2666": {
+  "photo": "ddr4-dimm__DDR4_desktop_DIMM.jpg",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Two_8_GB_DDR4-2133_ECC_1.2_V_RDIMMs.jpg/960px-Two_8_GB_DDR4-2133_ECC_1.2_V_RDIMMs.jpg",
+  "status": "shared (family ddr4-dimm)",
+  "family": "ddr4-dimm",
+  "note": "shared ddr4-dimm photo; white chamfer spreader stylised; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr4-3000": {
+  "photo": "ddr4-dimm__DDR4_desktop_DIMM.jpg",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Two_8_GB_DDR4-2133_ECC_1.2_V_RDIMMs.jpg/960px-Two_8_GB_DDR4-2133_ECC_1.2_V_RDIMMs.jpg",
+  "status": "shared (family ddr4-dimm)",
+  "family": "ddr4-dimm",
+  "note": "shared ddr4-dimm photo; red low-profile spreader stylised; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr4b": {
+  "photo": "ddr4-dimm__DDR4_desktop_DIMM.jpg",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Two_8_GB_DDR4-2133_ECC_1.2_V_RDIMMs.jpg/960px-Two_8_GB_DDR4-2133_ECC_1.2_V_RDIMMs.jpg",
+  "status": "shared (family ddr4-dimm)",
+  "family": "ddr4-dimm",
+  "note": "shared ddr4-dimm photo; black spreader + RGB diffuser stylised; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr4c": {
+  "photo": "m-ddr4c__Corsair_Vengeance_LPX_16GB_DDR4-3600.jpg",
+  "source_url": "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6412/6412826_sd.jpg",
+  "status": "exact",
+  "family": "",
+  "note": "exact Corsair Vengeance LPX shape; wordmark not drawn. CHECK: may relate to Nov 30 approved Vengeance art in public/ - needs Andrew's OK to replace",
+  "batch": "2B",
+  "notch": "approximate position per generation",
+  "approval": "APPROVED by Andrew Dec 11, 2026 (4:47 PM CT): use v5 SotN m-ddr4c, replacing the Nov 30 Vengeance art, when wired later into public/."
+ },
+ "m-ddr5a": {
+  "photo": "ddr5-dimm__DDR5_desktop_DIMM.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/XhkAAOSwyppnit1-/s-l1600.jpg",
+  "status": "shared (family ddr5-dimm)",
+  "family": "ddr5-dimm",
+  "note": "manifest ddr5-dimm photo is a SODIMM (wrong form factor) -> replaced by refs/ddr5_dimm.jpg (Commons UDIMM, angled); PMIC on-module drawn; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr5-5200": {
+  "photo": "ddr5-dimm__DDR5_desktop_DIMM.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/XhkAAOSwyppnit1-/s-l1600.jpg",
+  "status": "shared (family ddr5-dimm)",
+  "family": "ddr5-dimm",
+  "note": "refs/ddr5_dimm.jpg; gunmetal chamfer spreader stylised; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr5-5600": {
+  "photo": "ddr5-dimm__DDR5_desktop_DIMM.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/XhkAAOSwyppnit1-/s-l1600.jpg",
+  "status": "shared (family ddr5-dimm)",
+  "family": "ddr5-dimm",
+  "note": "refs/ddr5_dimm.jpg; blue wing spreader stylised (separates from 5200); heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr5b": {
+  "photo": "ddr5-dimm__DDR5_desktop_DIMM.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/XhkAAOSwyppnit1-/s-l1600.jpg",
+  "status": "shared (family ddr5-dimm)",
+  "family": "ddr5-dimm",
+  "note": "refs/ddr5_dimm.jpg; white spreader + RGB stylised. public/ m-ddr5b and m-ddr5c currently share art; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation",
+  "approval": "APPROVED by Andrew Dec 11, 2026 (4:47 PM CT): keep the distinct m-ddr5b (white RGB) vs m-ddr5c (gunmetal LPX 5-band RGB) split when wired later into public/."
+ },
+ "m-ddr5-6400": {
+  "photo": "ddr5-dimm__DDR5_desktop_DIMM.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/XhkAAOSwyppnit1-/s-l1600.jpg",
+  "status": "shared (family ddr5-dimm)",
+  "family": "ddr5-dimm",
+  "note": "refs/ddr5_dimm.jpg; black step spreader + gold accent stylised; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "ddr5_64": {
+  "photo": "ddr5-dimm__DDR5_desktop_DIMM.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/XhkAAOSwyppnit1-/s-l1600.jpg",
+  "status": "shared (family ddr5-dimm)",
+  "family": "ddr5-dimm",
+  "note": "server RDIMM ref refs/ddr5_rdimm.jpg (Micron MTC40F204681RC48BA1R, Commons); RCD + PMIC, emerald PCB",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "m-ddr5c": {
+  "photo": "ddr5-dimm__DDR5_desktop_DIMM.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/XhkAAOSwyppnit1-/s-l1600.jpg",
+  "status": "shared (family ddr5-dimm)",
+  "family": "ddr5-dimm",
+  "note": "refs/ddr5_dimm.jpg; gunmetal LPX + 5-band RGB stylised. shares art with m-ddr5b in public/; heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation",
+  "approval": "APPROVED by Andrew Dec 11, 2026 (4:47 PM CT): keep the distinct m-ddr5b (white RGB) vs m-ddr5c (gunmetal LPX 5-band RGB) split when wired later into public/."
+ },
+ "ddr5_128": {
+  "photo": "ddr5-dimm__DDR5_desktop_DIMM.jpg",
+  "source_url": "https://i.ebayimg.com/images/g/XhkAAOSwyppnit1-/s-l1600.jpg",
+  "status": "shared (family ddr5-dimm)",
+  "family": "ddr5-dimm",
+  "note": "server RDIMM ref refs/ddr5_rdimm.jpg; full-length alu thermal spreader stylised (unconfirmed for this exact 128 GB part); heatspreader colour/profile is a stylised generation-differentiation choice (not from a product photo); no wordmark drawn",
+  "batch": "2B",
+  "notch": "approximate position per generation"
+ },
+ "_approvals": {
+  "date": "2026-12-11 4:47 PM CT",
+  "by": "Andrew",
+  "batch_2a": "LOCKED (34 PASS/0/0), approved replacing 9 Dec 4 memory icons",
+  "batch_2b": "APPROVED: 28 icons, and the combined 62-icon Memory/RAM & Cache v5 SotN set (62 PASS / 0 WARN / 0 FAIL)",
+  "later_wiring": "m-ddr4c v5 replaces Nov 30 Vengeance art; keep m-ddr5b / m-ddr5c split. Staging only - public/ not changed."
+ }
+}

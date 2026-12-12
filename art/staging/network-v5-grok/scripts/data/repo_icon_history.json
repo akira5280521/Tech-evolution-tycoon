@@ -1,0 +1,597 @@
+{
+ "l-3705": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   13
+  ]
+ },
+ "n-80103a": {
+  "log": [
+   "1c3ad9e 2026-12-09 Sleek expansion-card proportions (about 2:1) for every card, plus LocalTalk, RO352 and i7-920 scale fixes",
+   "9088e01 2026-12-09 Mixed batch 1 v1 (storage, memory, networking, sound; oldest first) and Millennium blue-teal",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "o-cat": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   21
+  ]
+ },
+ "n-micromodem": {
+  "log": [
+   "cdfdaca 2026-12-09 Art v3: standalone pieces only (no coolers, sockets, cables, packaging), distinct families, stronger 64 px contrast",
+   "1c3ad9e 2026-12-09 Sleek expansion-card proportions (about 2:1) for every card, plus LocalTalk, RO352 and i7-920 scale fixes",
+   "9088e01 2026-12-09 Mixed batch 1 v1 (storage, memory, networking, sound; oldest first) and Millennium blue-teal",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "l-thicknet": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   13
+  ]
+ },
+ "o-300": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   13
+  ]
+ },
+ "o-vicmodem": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   12
+  ]
+ },
+ "o-1200": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "9b62e30 2026-11-21 Bench stage 3: more drives, removable media, network cards, modem; losing formats phase out"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   13
+  ]
+ },
+ "n-3c501": {
+  "log": [
+   "cdfdaca 2026-12-09 Art v3: standalone pieces only (no coolers, sockets, cables, packaging), distinct families, stronger 64 px contrast",
+   "5209404 2026-12-09 Edge-connector and pin-placement rule: each bracket card's fingers drawn to its bus; aux power on the top edge; pin 1 top left on batch B CPUs; both rules logged",
+   "1c3ad9e 2026-12-09 Sleek expansion-card proportions (about 2:1) for every card, plus LocalTalk, RO352 and i7-920 scale fixes",
+   "c83a497 2026-12-09 5-category batch B v1: nine CPUs, cards, storage, memory and networking, plus the three 2009 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "o-2400": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   13
+  ]
+ },
+ "n-tokenring": {
+  "log": [
+   "cdfdaca 2026-12-09 Art v3: standalone pieces only (no coolers, sockets, cables, packaging), distinct families, stronger 64 px contrast",
+   "5209404 2026-12-09 Edge-connector and pin-placement rule: each bracket card's fingers drawn to its bus; aux power on the top edge; pin 1 top left on batch B CPUs; both rules logged",
+   "1c3ad9e 2026-12-09 Sleek expansion-card proportions (about 2:1) for every card, plus LocalTalk, RO352 and i7-920 scale fixes",
+   "c83a497 2026-12-09 5-category batch B v1: nine CPUs, cards, storage, memory and networking, plus the three 2009 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "9b62e30 2026-11-21 Bench stage 3: more drives, removable media, network cards, modem; losing formats phase out"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "l-tokenring": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   13
+  ]
+ },
+ "n-localtalk": {
+  "log": [
+   "dc4db06 2026-12-09 n-localtalk drawn to fill the safe zone; micro-ATX and mini-ITX boards sized to real proportion; sync doc decisions",
+   "cdfdaca 2026-12-09 Art v3: standalone pieces only (no coolers, sockets, cables, packaging), distinct families, stronger 64 px contrast",
+   "1c3ad9e 2026-12-09 Sleek expansion-card proportions (about 2:1) for every card, plus LocalTalk, RO352 and i7-920 scale fixes",
+   "c83a497 2026-12-09 5-category batch B v1: nine CPUs, cards, storage, memory and networking, plus the three 2009 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "l-ags": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   13
+  ]
+ },
+ "o-hst": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   13
+  ]
+ },
+ "n-ne2000": {
+  "log": [
+   "cdfdaca 2026-12-09 Art v3: standalone pieces only (no coolers, sockets, cables, packaging), distinct families, stronger 64 px contrast",
+   "5209404 2026-12-09 Edge-connector and pin-placement rule: each bracket card's fingers drawn to its bus; aux power on the top edge; pin 1 top left on batch B CPUs; both rules logged",
+   "1c3ad9e 2026-12-09 Sleek expansion-card proportions (about 2:1) for every card, plus LocalTalk, RO352 and i7-920 scale fixes",
+   "c83a497 2026-12-09 5-category batch B v1: nine CPUs, cards, storage, memory and networking, plus the three 2009 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "l-etherswitch": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   12
+  ]
+ },
+ "l-synoptix": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+   "0084a67 2026-11-21 RIGS networks for racks and the cluster, two Tech slots with a four-core bench CPU, glossary and help, research year fixes"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   17
+  ]
+ },
+ "o-14k": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   13
+  ]
+ },
+ "n-3c509": {
+  "log": [
+   "5209404 2026-12-09 Edge-connector and pin-placement rule: each bracket card's fingers drawn to its bus; aux power on the top edge; pin 1 top left on batch B CPUs; both rules logged",
+   "1c3ad9e 2026-12-09 Sleek expansion-card proportions (about 2:1) for every card, plus LocalTalk, RO352 and i7-920 scale fixes",
+   "c83a497 2026-12-09 5-category batch B v1: nine CPUs, cards, storage, memory and networking, plus the three 2009 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "o-28k": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   13
+  ]
+ },
+ "l-cat5000": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+   "0084a67 2026-11-21 RIGS networks for racks and the cluster, two Tech slots with a four-core bench CPU, glossary and help, research year fixes"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   23
+  ]
+ },
+ "n-3c595": {
+  "log": [
+   "5209404 2026-12-09 Edge-connector and pin-placement rule: each bracket card's fingers drawn to its bus; aux power on the top edge; pin 1 top left on batch B CPUs; both rules logged",
+   "1c3ad9e 2026-12-09 Sleek expansion-card proportions (about 2:1) for every card, plus LocalTalk, RO352 and i7-920 scale fixes",
+   "c83a497 2026-12-09 5-category batch B v1: nine CPUs, cards, storage, memory and networking, plus the three 2009 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "n-pro1000": {
+  "log": [
+   "5209404 2026-12-09 Edge-connector and pin-placement rule: each bracket card's fingers drawn to its bus; aux power on the top edge; pin 1 top left on batch B CPUs; both rules logged",
+   "1c3ad9e 2026-12-09 Sleek expansion-card proportions (about 2:1) for every card, plus LocalTalk, RO352 and i7-920 scale fixes",
+   "c83a497 2026-12-09 5-category batch B v1: nine CPUs, cards, storage, memory and networking, plus the three 2009 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "9b62e30 2026-11-21 Bench stage 3: more drives, removable media, network cards, modem; losing formats phase out"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "o-56k": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   13
+  ]
+ },
+ "l-cat6500": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+   "0084a67 2026-11-21 RIGS networks for racks and the cluster, two Tech slots with a four-core bench CPU, glossary and help, research year fixes"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   18
+  ]
+ },
+ "n-orinoco": {
+  "log": [
+   "6d04bfd 2026-12-09 c-ph2-955 Phenom II AM3 pin side, n-orinoco as its catalog PCI card, and the reference sheet sync (errata) doc",
+   "cdfdaca 2026-12-09 Art v3: standalone pieces only (no coolers, sockets, cables, packaging), distinct families, stronger 64 px contrast",
+   "5209404 2026-12-09 Edge-connector and pin-placement rule: each bracket card's fingers drawn to its bus; aux power on the top edge; pin 1 top left on batch B CPUs; both rules logged",
+   "1c3ad9e 2026-12-09 Sleek expansion-card proportions (about 2:1) for every card, plus LocalTalk, RO352 and i7-920 scale fixes",
+   "c83a497 2026-12-09 5-category batch B v1: nine CPUs, cards, storage, memory and networking, plus the three 2009 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "9b62e30 2026-11-21 Bench stage 3: more drives, removable media, network cards, modem; losing formats phase out"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "n-wmp54g": {
+  "log": [
+   "cdfdaca 2026-12-09 Art v3: standalone pieces only (no coolers, sockets, cables, packaging), distinct families, stronger 64 px contrast",
+   "5209404 2026-12-09 Edge-connector and pin-placement rule: each bracket card's fingers drawn to its bus; aux power on the top edge; pin 1 top left on batch B CPUs; both rules logged",
+   "1c3ad9e 2026-12-09 Sleek expansion-card proportions (about 2:1) for every card, plus LocalTalk, RO352 and i7-920 scale fixes",
+   "c83a497 2026-12-09 5-category batch B v1: nine CPUs, cards, storage, memory and networking, plus the three 2009 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "9b62e30 2026-11-21 Bench stage 3: more drives, removable media, network cards, modem; losing formats phase out"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   63
+  ]
+ },
+ "n-killer": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   20
+  ]
+ },
+ "l-nexus5000": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+   "0084a67 2026-11-21 RIGS networks for racks and the cluster, two Tech slots with a four-core bench CPU, glossary and help, research year fixes"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   15
+  ]
+ },
+ "l-is4": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+   "0084a67 2026-11-21 RIGS networks for racks and the cluster, two Tech slots with a four-core bench CPU, glossary and help, research year fixes"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   14
+  ]
+ },
+ "n-7260": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   15
+  ]
+ },
+ "l-edr": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+   "0084a67 2026-11-21 RIGS networks for racks and the cluster, two Tech slots with a four-core bench CPU, glossary and help, research year fixes"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   14
+  ]
+ },
+ "l-nvlink": {
+  "log": [
+   "80dc845 2026-12-08 Batch 3a: photo colour check on the six reworked icons; log the owner's Nov 30 parody names and part mapping",
+   "cb4ed65 2026-12-08 Batch 3a rework: distinct sound-card silhouettes, beige ball mouse vs ruby-tailed optical mouse, Raster Link bridge as the hero",
+   "254d00c 2026-12-08 Icon batch 3a: parody product lines in names; their nine icons redrawn",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "0084a67 2026-11-21 RIGS networks for racks and the cluster, two Tech slots with a four-core bench CPU, glossary and help, research year fixes"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "n-aqc107": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   20
+  ]
+ },
+ "l-quantum": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+   "0084a67 2026-11-21 RIGS networks for racks and the cluster, two Tech slots with a four-core bench CPU, glossary and help, research year fixes"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   14
+  ]
+ },
+ "l-nvswitch": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "0084a67 2026-11-21 RIGS networks for racks and the cluster, two Tech slots with a four-core bench CPU, glossary and help, research year fixes"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   13
+  ]
+ },
+ "n-ax200": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   15
+  ]
+ },
+ "n-be200": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   15
+  ]
+ }
+}

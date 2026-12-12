@@ -1,0 +1,5 @@
+Reference photos: /workspace/ref-photos/manifest_final.csv (category Drives) and box photos under /workspace/mockups/
+(rooms/server-storage/ref/, next-candidates12/ref/, next-five-3/ref/). Reference only; icons are procedural hand-placed pixels (Pillow).
+Batch 3B added references for the 2007-2023 drives (SSDs, NVMe M.2, PCIe SSDs, high-capacity HDDs, enclosures).
+Per-icon photo path, source URL, status, substitutes and flags: flags.json; manifests: scripts/data/manifest_3a.json, scripts/data/manifest_3b.json.
+Catalog: docs/catalog/hardware-catalog.md, Drives section (56 items); r-* removable drives belong to "Other".

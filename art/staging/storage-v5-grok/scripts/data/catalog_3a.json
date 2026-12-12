@@ -1,0 +1,212 @@
+{
+ "tape": {
+  "name": "Tape drive",
+  "real": "Tape drive (standard or generic part)",
+  "year": "Mar 1951",
+  "view": "front elevation",
+  "repo_icon": "public/icons/parts/tape.png"
+ },
+ "ramac": {
+  "name": "Inland 350 disk",
+  "real": "IBM 350 disk",
+  "year": "Sep 1956",
+  "view": "front elevation",
+  "repo_icon": "public/icons/parts/ramac.png"
+ },
+ "pack2311": {
+  "name": "Inland 2311 pack",
+  "real": "IBM 2311 pack",
+  "year": "Oct 1964",
+  "view": "front elevation",
+  "repo_icon": "public/icons/parts/pack2311.png"
+ },
+ "pack3330": {
+  "name": "Inland 3330 pack",
+  "real": "IBM 3330 pack",
+  "year": "Jun 1970",
+  "view": "front elevation",
+  "repo_icon": "public/icons/parts/pack3330.png"
+ },
+ "disk3380": {
+  "name": "Inland 3380 disk",
+  "real": "IBM 3380 disk",
+  "year": "Jun 1980",
+  "view": "front elevation",
+  "repo_icon": "public/icons/parts/disk3380.png"
+ },
+ "d-st506": {
+  "name": "Seabird ST-506",
+  "real": "Seagate ST-506",
+  "year": "Jun 1980",
+  "view": "top-down landscape HDD",
+  "repo_icon": "public/icons/bench/d-st506.png"
+ },
+ "d-st412": {
+  "name": "Seabird ST-412",
+  "real": "Seagate ST-412",
+  "year": "Jun 1981",
+  "view": "top-down landscape HDD",
+  "repo_icon": "public/icons/bench/d-st412.png"
+ },
+ "d-ro352": {
+  "name": "Rodeo Drives RO352",
+  "real": "Rodime RO352",
+  "year": "Jun 1983",
+  "view": "top-down landscape HDD",
+  "repo_icon": "public/icons/bench/d-ro352.png"
+ },
+ "tape3480": {
+  "name": "Inland 3480 cartridge",
+  "real": "IBM 3480 cartridge",
+  "year": "Mar 1984",
+  "view": "top-down cartridge",
+  "repo_icon": "public/icons/parts/tape3480.png"
+ },
+ "d-st225": {
+  "name": "Seabird ST-225",
+  "real": "Seagate ST-225",
+  "year": "Jun 1984",
+  "view": "top-down landscape HDD",
+  "repo_icon": "public/icons/bench/d-st225.png"
+ },
+ "d-hardcard": {
+  "name": "Plus Developmint Hardcard",
+  "real": "Plus Development Hardcard",
+  "year": "Jun 1985",
+  "view": "component side, bracket R",
+  "repo_icon": "public/icons/bench/d-hardcard.png"
+ },
+ "nearline": {
+  "name": "StorageTrek Nearline silo",
+  "real": "StorageTek Nearline silo",
+  "year": "Jun 1987",
+  "view": "front elevation",
+  "repo_icon": "public/icons/parts/nearline.png"
+ },
+ "d-cp3044": {
+  "name": "Corner CP-3044",
+  "real": "Conner CP-3044",
+  "year": "Jun 1989",
+  "view": "top-down landscape HDD",
+  "repo_icon": "public/icons/bench/d-cp3044.png"
+ },
+ "disk3390": {
+  "name": "Inland 3390 disk",
+  "real": "IBM 3390 disk",
+  "year": "Nov 1989",
+  "view": "front elevation",
+  "repo_icon": "public/icons/parts/disk3390.png"
+ },
+ "symm": {
+  "name": "Emcee Storage Symmetrix 4200",
+  "real": "EMC Storage Symmetrix 4200",
+  "year": "Jun 1990",
+  "view": "front elevation",
+  "repo_icon": "public/icons/parts/symm.png"
+ },
+ "barracuda2": {
+  "name": "Seabird Barracuda ST12550N",
+  "real": "Seagate Barracuda ST12550N",
+  "year": "Jun 1992",
+  "view": "top-down landscape HDD",
+  "repo_icon": "public/icons/parts/barracuda2.png"
+ },
+ "faserver": {
+  "name": "NetNap FAServer",
+  "real": "NetApp FAServer",
+  "year": "Jun 1993",
+  "view": "front elevation",
+  "repo_icon": "public/icons/parts/faserver.png"
+ },
+ "d-lps540": {
+  "name": "Quantumble ProDrive LPS 540",
+  "real": "Quantum ProDrive LPS 540",
+  "year": "Jun 1994",
+  "view": "top-down landscape HDD",
+  "repo_icon": "public/icons/bench/d-lps540.png"
+ },
+ "disk10k": {
+  "name": "9 GB SCSI disk",
+  "real": "9 GB SCSI disk (standard or generic part)",
+  "year": "Jun 1996",
+  "view": "top-down landscape HDD",
+  "repo_icon": "public/icons/parts/disk10k.png"
+ },
+ "d-caviar": {
+  "name": "Wayward Digital Caviar 21600",
+  "real": "Western Digital Caviar 21600",
+  "year": "Jun 1996",
+  "view": "top-down landscape HDD",
+  "repo_icon": "public/icons/bench/d-caviar.png"
+ },
+ "d-16gp": {
+  "name": "Inland Deskstar 16GP",
+  "real": "IBM Deskstar 16GP",
+  "year": "Jun 1997",
+  "view": "top-down landscape HDD",
+  "repo_icon": "public/icons/bench/d-16gp.png (same art as bench/d-fireball.png, bench/d-75gxp.png, bench/d-mpg.png, bench/d-dm9.png)"
+ },
+ "d-fireball": {
+  "name": "Quantumble Fireball Plus KA",
+  "real": "Quantum Fireball Plus KA",
+  "year": "Jun 1999",
+  "view": "top-down landscape HDD",
+  "repo_icon": "public/icons/bench/d-fireball.png (same art as bench/d-16gp.png, bench/d-75gxp.png, bench/d-mpg.png, bench/d-dm9.png)"
+ },
+ "cheetah15": {
+  "name": "Seabird Cheetah X15",
+  "real": "Seagate Cheetah X15",
+  "year": "Feb 2000",
+  "view": "top-down landscape HDD",
+  "repo_icon": "public/icons/parts/cheetah15.png"
+ },
+ "d-mpg": {
+  "name": "Fujisan MPG3409AT",
+  "real": "Fujitsu MPG3409AT",
+  "year": "Jun 2000",
+  "view": "top-down landscape HDD",
+  "repo_icon": "public/icons/bench/d-mpg.png (same art as bench/d-16gp.png, bench/d-fireball.png, bench/d-75gxp.png, bench/d-dm9.png)"
+ },
+ "d-75gxp": {
+  "name": "Inland Deskstar 75GXP",
+  "real": "IBM Deskstar 75GXP",
+  "year": "Jun 2000",
+  "view": "top-down landscape HDD",
+  "repo_icon": "public/icons/bench/d-75gxp.png (same art as bench/d-16gp.png, bench/d-fireball.png, bench/d-mpg.png, bench/d-dm9.png)"
+ },
+ "lto1": {
+  "name": "Ultria LTO-1",
+  "real": "LTO Consortium LTO-1",
+  "year": "Sep 2000",
+  "view": "top-down cartridge",
+  "repo_icon": "public/icons/parts/lto1.png"
+ },
+ "d-dm9": {
+  "name": "Maxtorque DiamondMax Plus 9",
+  "real": "Maxtor DiamondMax Plus 9",
+  "year": "Oct 2002",
+  "view": "top-down landscape HDD",
+  "repo_icon": "public/icons/bench/d-dm9.png (same art as bench/d-16gp.png, bench/d-fireball.png, bench/d-75gxp.png, bench/d-mpg.png)"
+ },
+ "d-raptor": {
+  "name": "Wayward Digital Raptor",
+  "real": "Western Digital Raptor",
+  "year": "Jun 2003",
+  "view": "top-down landscape HDD",
+  "repo_icon": "public/icons/bench/d-raptor.png (same art as bench/d-7k1000.png)"
+ },
+ "d-7200-10": {
+  "name": "Seabird Barracuda 7200.10",
+  "real": "Seagate Barracuda 7200.10",
+  "year": "Jun 2006",
+  "view": "top-down landscape HDD",
+  "repo_icon": "public/icons/bench/d-7200-10.png"
+ },
+ "thumper": {
+  "name": "Sunrise Fire X4500",
+  "real": "Sun Fire X4500",
+  "year": "Jul 2006",
+  "view": "front elevation",
+  "repo_icon": "public/icons/parts/thumper.png"
+ }
+}

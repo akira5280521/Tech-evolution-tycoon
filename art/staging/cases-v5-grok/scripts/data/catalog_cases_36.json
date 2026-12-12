@@ -1,0 +1,290 @@
+[
+ {
+  "id": "k-xt",
+  "name": "Inland XT case",
+  "real": "IBM XT case",
+  "era": "Workstations / Mar 1983",
+  "spec": "Fits: PC BUILD BENCH; Form: XT; Boards: XT; Price: $44.00M cash; Spec: 1983: the PC's steel box with eight slots and a bay for a hard disk.",
+  "icon": "public/icons/bench/k-xt.png"
+ },
+ {
+  "id": "k-atdesk",
+  "name": "AT desktop case",
+  "real": "AT desktop case (standard or generic part)",
+  "era": "Workstations / Aug 1984",
+  "spec": "Fits: PC BUILD BENCH; Form: AT; Boards: AT, XT; Price: $47.00M cash; Spec: 1984: a flat steel box the monitor sat on.",
+  "icon": "public/icons/bench/k-atdesk.png"
+ },
+ {
+  "id": "k-attower",
+  "name": "AT tower case",
+  "real": "AT tower case (standard or generic part)",
+  "era": "Laptops / Jun 1988",
+  "spec": "Fits: PC BUILD BENCH; Form: AT; Boards: AT, XT; Price: $64.00M cash; Spec: 1988: stood on the floor, with room for more drives.",
+  "icon": "public/icons/bench/k-attower.png"
+ },
+ {
+  "id": "k-babyat",
+  "name": "Baby AT mini-tower",
+  "real": "Baby AT mini-tower (standard or generic part)",
+  "era": "Multimedia PCs / Jun 1993",
+  "spec": "Fits: PC BUILD BENCH; Form: AT; Boards: AT; Price: $110.00M cash; Spec: 1993: a small beige tower for the smaller Baby AT boards.",
+  "icon": "public/icons/bench/k-babyat.png"
+ },
+ {
+  "id": "k-atxmid",
+  "name": "ATX mid-tower",
+  "real": "ATX mid-tower (standard or generic part)",
+  "era": "3D Accelerators / Jun 1996",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX; Price: $160.00M cash; Spec: 1996: ports on the board's back panel; drive cages limit card length.",
+  "icon": "public/icons/bench/k-atxmid.png"
+ },
+ {
+  "id": "k-matx",
+  "name": "Micro-ATX case",
+  "real": "Micro-ATX case (standard or generic part)",
+  "era": "Graphics Cards / Dec 1997",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: micro-ATX, mini-ITX; Price: $160.00M cash; Spec: 1997: a small case for small boards.",
+  "icon": "public/icons/bench/k-matx.png"
+ },
+ {
+  "id": "k-pc60",
+  "name": "Lion Li PC-60",
+  "real": "Lian Li PC-60",
+  "era": "Cloud Datacenters / Jun 2000",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX; Price: $210.00M cash; Spec: 2000: brushed aluminium, light enough to carry to a LAN party.",
+  "icon": "public/icons/bench/k-pc60.png"
+ },
+ {
+  "id": "k-xaser",
+  "name": "Thermalbake Xaser III",
+  "real": "Thermaltake Xaser III",
+  "era": "Cloud Datacenters / Jun 2002",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX; Price: $370.00M cash; Spec: 2002: a side window, blue lights and a fan controller on the front.",
+  "icon": "public/icons/bench/k-xaser.png"
+ },
+ {
+  "id": "k-atxfull",
+  "name": "ATX full tower",
+  "real": "ATX full tower (standard or generic part)",
+  "era": "Cloud Datacenters / Jun 2003",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, E-ATX; Price: $480.00M cash; Spec: 2003: tall, with a 120 mm fan mount at the back.",
+  "icon": "public/icons/bench/k-atxfull.png"
+ },
+ {
+  "id": "k-sonata",
+  "name": "Anteater Sonata",
+  "real": "Antec Sonata",
+  "era": "Cloud Datacenters / Jun 2004",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX; Price: $640.00M cash; Spec: 2004: a quiet glossy-black mid-tower.",
+  "icon": "public/icons/bench/k-sonata.png"
+ },
+ {
+  "id": "k-btx",
+  "name": "Chipwright BTX tower",
+  "real": "Intel BTX tower",
+  "era": "Cloud Datacenters / Jun 2004",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: BTX; Price: $640.00M cash; Spec: 2004: the layout meant to replace ATX, airflow straight through; almost no one used it.",
+  "icon": "public/icons/bench/k-btx.png"
+ },
+ {
+  "id": "k-stacker",
+  "name": "Cooler Mister Stacker",
+  "real": "Cooler Master Stacker",
+  "era": "Cloud Datacenters / Jun 2004",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, E-ATX; Price: $640.00M cash; Spec: 2004: a full front of 5.25-inch bays to fill with drives and fans.",
+  "icon": "public/icons/bench/k-stacker.png"
+ },
+ {
+  "id": "k-p180",
+  "name": "Anteater P180",
+  "real": "Antec P180",
+  "era": "Cloud Datacenters / Jun 2005",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX; Price: $840.00M cash; Spec: 2005: the supply in its own cooled chamber at the bottom.",
+  "icon": "public/icons/bench/k-p180.png"
+ },
+ {
+  "id": "k-cosmos",
+  "name": "Cooler Mister Cosmos 1000",
+  "real": "Cooler Master Cosmos 1000",
+  "era": "Smartphones / Jun 2007",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, E-ATX; Price: $4.80B cash; Spec: 2007: aluminium rails like handles along the top.",
+  "icon": "public/icons/bench/k-cosmos.png"
+ },
+ {
+  "id": "k-haf932",
+  "name": "Cooler Mister HAF 932",
+  "real": "Cooler Master HAF 932",
+  "era": "Tablets / Jun 2008",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, E-ATX; Price: $5.20B cash; Spec: 2008: huge 230 mm fans moving air at low speed.",
+  "icon": "public/icons/bench/k-haf932.png"
+ },
+ {
+  "id": "k-800d",
+  "name": "Coresail Obsidian 800D",
+  "real": "Corsair Obsidian 800D",
+  "era": "Tablets / Jun 2009",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, E-ATX; Price: $5.70B cash; Spec: 2009: a black brushed tower with hot-swap drive bays.",
+  "icon": "public/icons/bench/k-800d.png"
+ },
+ {
+  "id": "k-torture",
+  "name": "Danger Lair Torture Rack",
+  "real": "Danger Den Torture Rack",
+  "era": "Tablets / Jun 2010",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, E-ATX, mini-ITX; Price: $6.20B cash; Spec: 2010: an open test bench, no case at all, from a maker gone by 2012.",
+  "icon": "public/icons/bench/k-torture.png"
+ },
+ {
+  "id": "k-phantom",
+  "name": "Nexzy Phantom",
+  "real": "NZXT Phantom",
+  "era": "Tablets / Jun 2010",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, E-ATX; Price: $6.20B cash; Spec: 2010: a curvy full tower with a fan controller.",
+  "icon": "public/icons/bench/k-phantom.png"
+ },
+ {
+  "id": "k-airflow",
+  "name": "Airflow mid-tower",
+  "real": "Airflow mid-tower (standard or generic part)",
+  "era": "RGB Battlestations / Jun 2012",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, mini-ITX; Price: $5.20B cash; Spec: 2012: a mesh front and mounts for 360 mm radiators.",
+  "icon": "public/icons/bench/k-airflow.png"
+ },
+ {
+  "id": "k-r4",
+  "name": "Fracture Design Define R4",
+  "real": "Fractal Design Define R4",
+  "era": "RGB Battlestations / Jun 2012",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, mini-ITX; Price: $5.20B cash; Spec: 2012: sound-damped panels for a quiet room.",
+  "icon": "public/icons/bench/k-r4.png"
+ },
+ {
+  "id": "k-900d",
+  "name": "Coresail 900D",
+  "real": "Corsair 900D",
+  "era": "RGB Battlestations / Jun 2013",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, E-ATX; Price: $4.70B cash; Spec: 2013: a super tower with room for several radiators.",
+  "icon": "public/icons/bench/k-900d.png"
+ },
+ {
+  "id": "k-itx",
+  "name": "Mini-ITX case",
+  "real": "Mini-ITX case (standard or generic part)",
+  "era": "RGB Battlestations / Jun 2014",
+  "spec": "Fits: PC BUILD BENCH; Form: sfx; Boards: mini-ITX; Price: $4.30B cash; Spec: 2014: a shoebox that still takes a full-length card.",
+  "icon": "public/icons/bench/k-itx.png"
+ },
+ {
+  "id": "k-h440",
+  "name": "Nexzy H440",
+  "real": "NZXT H440",
+  "era": "RGB Battlestations / Jun 2014",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, mini-ITX; Price: $4.30B cash; Spec: 2014: no drive bays at all, and a cover over the cables.",
+  "icon": "public/icons/bench/k-h440.png"
+ },
+ {
+  "id": "k-m1",
+  "name": "NKase M1",
+  "real": "NCASE M1",
+  "era": "RGB Battlestations / Jun 2014",
+  "spec": "Fits: PC BUILD BENCH; Form: sfx; Boards: mini-ITX; Price: $4.30B cash; Spec: 2014: a 12.6-litre box made by a few enthusiasts with crowd funding.",
+  "icon": "public/icons/bench/k-m1.png"
+ },
+ {
+  "id": "k-defines",
+  "name": "Fracture Design Define S",
+  "real": "Fractal Design Define S",
+  "era": "RGB Battlestations / Jun 2015",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, mini-ITX; Price: $3.90B cash; Spec: 2015: no drive cages, built around a water loop.",
+  "icon": "public/icons/bench/k-defines.png"
+ },
+ {
+  "id": "k-570x",
+  "name": "Coresail Crystal 570X",
+  "real": "Corsair Crystal 570X",
+  "era": "AI Accelerators / Jun 2016",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, mini-ITX; Price: $65.00B cash; Spec: 2016: tempered glass on all four sides.",
+  "icon": "public/icons/bench/k-570x.png"
+ },
+ {
+  "id": "k-meshifyc",
+  "name": "Fracture Design Meshify C",
+  "real": "Fractal Design Meshify C",
+  "era": "Quantum Servers / Jun 2017",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, mini-ITX; Price: $160.00B cash; Spec: 2017: a faceted mesh front for airflow.",
+  "icon": "public/icons/bench/k-meshifyc.png"
+ },
+ {
+  "id": "k-o11",
+  "name": "Lion Li O11 Dynamic",
+  "real": "Lian Li O11 Dynamic",
+  "era": "Quantum Servers / Jun 2018",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, E-ATX, mini-ITX; Price: $370.00B cash; Spec: 2018: two glass sides and the supply hidden in a second chamber.",
+  "icon": "public/icons/bench/k-o11.png"
+ },
+ {
+  "id": "k-mesh",
+  "name": "Mesh full tower",
+  "real": "Mesh full tower (standard or generic part)",
+  "era": "Quantum Servers / Jun 2018",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, E-ATX, mini-ITX; Price: $370.00B cash; Spec: 2018: room for 420 mm radiators and the longest cards.",
+  "icon": "public/icons/bench/k-mesh.png"
+ },
+ {
+  "id": "k-o11xl",
+  "name": "Lion Li O11 Dynamic XL",
+  "real": "Lian Li O11 Dynamic XL",
+  "era": "Quantum Servers / Jun 2019",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, E-ATX, mini-ITX; Price: $900.00B cash; Spec: 2019: the same idea, bigger, for E-ATX boards.",
+  "icon": "public/icons/bench/k-o11xl.png"
+ },
+ {
+  "id": "k-nr200",
+  "name": "Cooler Mister NR200",
+  "real": "Cooler Master NR200",
+  "era": "VR Headsets / Jun 2020",
+  "spec": "Fits: PC BUILD BENCH; Form: sfx; Boards: mini-ITX; Price: $35.00T cash; Spec: 2020: a cheap small case that still fits big coolers.",
+  "icon": "public/icons/bench/k-nr200.png"
+ },
+ {
+  "id": "k-lancool",
+  "name": "Lion Li Lancool II Mesh",
+  "real": "Lian Li Lancool II Mesh",
+  "era": "VR Headsets / Jun 2020",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, E-ATX, mini-ITX; Price: $35.00T cash; Spec: 2020: a mesh front and fans included.",
+  "icon": "public/icons/bench/k-lancool.png"
+ },
+ {
+  "id": "k-north",
+  "name": "Fracture Design North",
+  "real": "Fractal Design North",
+  "era": "Chatbots / Jun 2022",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, mini-ITX; Price: $1.40Qa cash; Spec: 2022: a wooden front panel, like furniture.",
+  "icon": "public/icons/bench/k-north.png"
+ },
+ {
+  "id": "k-y60",
+  "name": "Hype Y60",
+  "real": "HYTE Y60",
+  "era": "Chatbots / Jun 2022",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, mini-ITX; Price: $1.40Qa cash; Spec: 2022: a glass corner showing the card standing upright.",
+  "icon": "public/icons/bench/k-y60.png"
+ },
+ {
+  "id": "k-o11v",
+  "name": "Lion Li O11 Vision",
+  "real": "Lian Li O11 Vision",
+  "era": "AI Superclusters / Jun 2023",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, mini-ITX; Price: $9.20Qa cash; Spec: 2023: glass on three sides with no corner posts.",
+  "icon": "public/icons/bench/k-o11v.png"
+ },
+ {
+  "id": "k-northxl",
+  "name": "Fracture Design North XL",
+  "real": "Fractal Design North XL",
+  "era": "AI Superclusters / Jun 2024",
+  "spec": "Fits: PC BUILD BENCH; Form: ATX; Boards: ATX, micro-ATX, E-ATX, mini-ITX; Price: $60.00Qa cash; Spec: 2024: the wooden-front case, bigger.",
+  "icon": "public/icons/bench/k-northxl.png"
+ }
+]

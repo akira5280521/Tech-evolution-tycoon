@@ -1,0 +1,4 @@
+Reference photos: /workspace/ref-photos/final/Cases/ and "/workspace/ref-photos/Grok - Reference photos manifest_v2.csv" (category Cases).
+Reference only; icons are procedural hand-placed pixels (Pillow). Reference photos and ref sheets are not staged.
+Per-icon photo file, source URL, manifest status, mismatches (wrong era/product/revision), inferred details and decisions: flags.json.
+Catalog: docs/catalog/hardware-catalog.md, "## Cases (36)" on origin/main e3d699c; copy in scripts/data/catalog_cases_36.json.

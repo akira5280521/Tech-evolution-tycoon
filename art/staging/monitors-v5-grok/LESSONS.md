@@ -1,0 +1,10 @@
+# Lessons - Monitors batch 8 v5 (Dec 12, 2026; approved by Andrew Dec 12, 2026 with decisions 1-7)
+- monkit.py (on casekit/powerkit/coolkit/storagekit/cpukit) adds recess() (sloped CRT bezel: shadowed top/left, lit bottom/right lip), scr(), sheen() (curved arc band + glint), glare() (2 diagonal window-reflection stripes), scan() (scanlines on bare glass only), lines() (abstract text bars, crc32 word lengths), knob(), poly(), neckfoot(), shade_side() (deep shadow side: BR of a body steps into a darker ramp with Bayer falloff), tiny() (lit-top push button).
+- CRTs fail the top-left key check: the dark glass sits top-left and the bright case/control column bottom-right. Fix = shade_side() into a darker ramp of the same material on the BR + glare stripes + screen content weighted to the top-left of the glass. Ramp gain alone does nothing (4-step ramps are too narrow).
+- 1 px text bars at pitch 2 turn into a solid noisy block at 64 px (nearest picks odd rows); pitch 3 keeps them reading as lines.
+- Small buttons drawn with body() get an L-shaped bevel that reads as a glyph at 8x; use a lit-top/dark-bottom 3-row button instead. 2 px-radius discs on dark strips read as stars.
+- Thin diagonal stand legs break into dots at 64 px; keep legs low and 3+ px thick, no hub disc.
+- Dark modern panels separate by stand (round red-ring disc, silver V-foot, angular neck + red ring, silver neck + rect foot, tripod, white neck + V legs, gunmetal column) and by one bold abstract screen motif each (swoosh, slate, red diagonals, sunset bridge, HDR blade, neon blocks, OLED wave).
+- Curved ultrawide in straight front elevation: ends 1-2 px taller top and bottom + 2 vertical sheen bands.
+- Manifest "exact" was wrong for 3 monitors (8513 rear, pg32 rear, multisync = 3V); always inspect the refsheet.
+- Approved Dec 12, 2026 as drawn with decisions 1-7 (inferred fronts for y-8513/y-pg32, y-supermod component-face exception, y-multisync 3V/1985 proportions, y-adm3a whole-terminal elevation, y-5151 green text, replacement of all 22 existing icons when wiring public/).

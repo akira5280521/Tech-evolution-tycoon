@@ -1,0 +1,5 @@
+Reference photos: /workspace/ref-photos/final/Monitors/ and "/workspace/ref-photos/Grok - Reference photos manifest_v2.csv" (category Monitors).
+Reference only; icons are procedural hand-placed pixels (Pillow). Reference photos and ref sheets are not staged.
+Per-icon photo file, source URL, manifest status, mismatches (rear-only, revision, partial photo), inferred details and decisions: flags.json.
+Catalog: docs/catalog/hardware-catalog.md, "## Monitors (22)" on origin/main e3d699c; copy in scripts/data/catalog_monitors_22.json.
+Existing repo icons checked via git history of public/icons/bench/y-*.png (34ce477 Nov 23 labelled approved, 3809c1f / 6fd29c4 Nov 29 drafts); public/ not edited.

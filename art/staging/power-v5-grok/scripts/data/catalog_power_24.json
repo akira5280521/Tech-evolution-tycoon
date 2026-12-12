@@ -1,0 +1,194 @@
+[
+ {
+  "id": "mgset",
+  "name": "Motor-generator set",
+  "real": "Motor-generator set (standard or generic part)",
+  "era": "Mainframes / Feb 1951",
+  "spec": "Fits: RESEARCH SERVERS; 1 W; Price: $10.00K cash (x1.35 per extra copy); Spec: 1951: a motor turning a generator: steady power for one machine-room computer.",
+  "icon": "public/icons/parts/mgset.png (shared file with ups)"
+ },
+ {
+  "id": "ups",
+  "name": "Battery UPS",
+  "real": "Battery UPS (standard or generic part)",
+  "era": "Microprocessors / Jun 1967",
+  "spec": "Fits: RESEARCH SERVERS; 3 W; Price: $2.00M cash (x1.35 per extra copy); Spec: 1967: batteries and an inverter. Clean power for three machine-room computers, even through a power cut.",
+  "icon": "public/icons/parts/mgset.png (shared file with mgset)"
+ },
+ {
+  "id": "p-xt130",
+  "name": "130 W XT supply",
+  "real": "130 W XT supply (standard or generic part)",
+  "era": "Workstations / Mar 1983",
+  "spec": "Fits: PC BUILD BENCH; 130 W; Form: XT; Price: $87.00M cash; Spec: 1983: twice the Inland PC's 63.5 W, enough for a hard disk.",
+  "icon": "public/icons/bench/p-xt130.png"
+ },
+ {
+  "id": "psuAT",
+  "name": "192 W AT plant supply",
+  "real": "192 W AT supply (standard or generic part)",
+  "era": "Workstations / Aug 1984",
+  "spec": "Fits: RESEARCH SERVERS; 192 W; Price: $400.00M cash (x2 per extra copy); Spec: 1984: the PC/AT's 192 W supply with a big mains switch.",
+  "icon": "public/icons/parts/psuAT.png"
+ },
+ {
+  "id": "p-at150",
+  "name": "192 W AT supply",
+  "real": "192 W AT supply (standard or generic part)",
+  "era": "Workstations / Aug 1984",
+  "spec": "Fits: PC BUILD BENCH; 192 W; Form: AT; Price: $94.00M cash; Spec: 1984: the PC/AT's own 192 W supply, two 6-pin plugs to the board and a big mains switch.",
+  "icon": "public/icons/bench/p-at150.png"
+ },
+ {
+  "id": "generator",
+  "name": "Caterwaul standby generator",
+  "real": "Caterpillar standby generator",
+  "era": "Workstations / Jun 1985",
+  "spec": "Fits: RESEARCH SERVERS; 6 W; Price: $300.00M cash (x1.35 per extra copy); Spec: 1985: a 2 MW diesel that starts when the mains fail.",
+  "icon": "public/icons/parts/generator.png"
+ },
+ {
+  "id": "p-at230",
+  "name": "230 W AT supply",
+  "real": "230 W AT supply (standard or generic part)",
+  "era": "Dial-up Web / Jun 1990",
+  "spec": "Fits: PC BUILD BENCH; 230 W; Form: AT; Price: $120.00M cash; Spec: 1990: enough for a 486 with a few drives.",
+  "icon": "public/icons/bench/p-at230.png"
+ },
+ {
+  "id": "smartups",
+  "name": "Upsy Daisy Smart-UPS 1400",
+  "real": "APC Smart-UPS 1400",
+  "era": "Dial-up Web / Jun 1990",
+  "spec": "Fits: RESEARCH SERVERS; 950 W; Price: $6.00B cash (x2 per extra copy); Spec: 1990: 1,400 VA (950 W) of battery backup in a rack shelf.",
+  "icon": "public/icons/parts/smartups.png"
+ },
+ {
+  "id": "p-atx250",
+  "name": "250 W ATX supply",
+  "real": "250 W ATX supply (standard or generic part)",
+  "era": "3D Accelerators / Jul 1995",
+  "spec": "Fits: PC BUILD BENCH; 250 W; Form: ATX; Price: $290.00M cash; Spec: 1995: one 20-pin plug, and the PC can switch itself off.",
+  "icon": "public/icons/bench/p-atx250.png"
+ },
+ {
+  "id": "psu400",
+  "name": "400 W supply",
+  "real": "400 W supply (standard or generic part)",
+  "era": "3D Accelerators / Jul 1995",
+  "spec": "Fits: RESEARCH SERVERS; 400 W; Price: $2.00B cash (x2 per extra copy); Spec: 1995: 400 W ATX supply for a single rack.",
+  "icon": "public/icons/parts/psu400.png"
+ },
+ {
+  "id": "p-atx12v",
+  "name": "300 W ATX12V supply",
+  "real": "300 W ATX12V supply (standard or generic part)",
+  "era": "Cloud Datacenters / Feb 2000",
+  "spec": "Fits: PC BUILD BENCH; 300 W; Form: ATX; Price: $420.00M cash; Spec: 2000: the ATX12V standard adds a 4-pin 12 V plug, first needed by Pentium 4 boards.",
+  "icon": "public/icons/bench/p-atx12v.png"
+ },
+ {
+  "id": "p-atx400",
+  "name": "400 W ATX supply",
+  "real": "400 W ATX supply (standard or generic part)",
+  "era": "Cloud Datacenters / Jun 2002",
+  "spec": "Fits: PC BUILD BENCH; 400 W; Form: ATX; Price: $730.00M cash; Spec: 2002: adds the 4-pin 12 V plug Pentium 4-era boards need.",
+  "icon": "public/icons/bench/p-atx400.png"
+ },
+ {
+  "id": "p-500",
+  "name": "500 W 80 Plus supply",
+  "real": "500 W 80 Plus supply (standard or generic part)",
+  "era": "Cloud Datacenters / Feb 2004",
+  "spec": "Fits: PC BUILD BENCH; 500 W; Form: ATX; Price: $1.30B cash; Spec: 2004: 80% efficient, with a 6-pin plug for PCI Express cards.",
+  "icon": "public/icons/bench/p-500.png"
+ },
+ {
+  "id": "p-750",
+  "name": "750 W 80 Plus Gold",
+  "real": "750 W 80 Plus Gold (standard or generic part)",
+  "era": "Tablets / Jun 2008",
+  "spec": "Fits: PC BUILD BENCH; 750 W; Form: ATX; Price: $10.00B cash; Spec: 2008: 87-90% efficient, a 24-pin and an 8-pin CPU plug, 6- and 8-pin card plugs.",
+  "icon": "public/icons/bench/p-750.png"
+ },
+ {
+  "id": "psu750",
+  "name": "750 W supply",
+  "real": "750 W supply (standard or generic part)",
+  "era": "Tablets / Jun 2008",
+  "spec": "Fits: BITBARK MINE, TRAINING CLUSTER, RESEARCH SERVERS; 750 W; Price: $800.00M cash (x1.35 per extra copy); Spec: 2008: 750 W ATX supply, 80 Plus Gold.",
+  "icon": "public/icons/parts/psu750.png"
+ },
+ {
+  "id": "p-1000",
+  "name": "1000 W 80 Plus Platinum",
+  "real": "1000 W 80 Plus Platinum (standard or generic part)",
+  "era": "Tablets / Jun 2009",
+  "spec": "Fits: PC BUILD BENCH; 1000 W; Form: ATX; Price: $11.00B cash; Spec: 2009: 90-94% efficient.",
+  "icon": "public/icons/bench/p-1000.png (same art as bench/p-atx3.png)"
+ },
+ {
+  "id": "psu1200",
+  "name": "1200 W supply",
+  "real": "1200 W supply (standard or generic part)",
+  "era": "Tablets / Jun 2009",
+  "spec": "Fits: BITBARK MINE, TRAINING CLUSTER, RESEARCH SERVERS; 1200 W; Price: $3.50B cash (x1.35 per extra copy); Spec: 2009: 1,200 W ATX supply, 80 Plus Platinum.",
+  "icon": "public/icons/parts/psu1200.png"
+ },
+ {
+  "id": "p-sfx450",
+  "name": "SilverRock 450 W SFX supply",
+  "real": "SilverStone 450 W SFX supply",
+  "era": "RGB Battlestations / Jun 2013",
+  "spec": "Fits: PC BUILD BENCH; 450 W; Form: sfx; Price: $9.40B cash; Spec: 2013: a supply a third smaller than ATX, for mini-ITX cases.",
+  "icon": "public/icons/bench/p-sfx450.png"
+ },
+ {
+  "id": "p-1200",
+  "name": "1200 W 80 Plus Titanium",
+  "real": "1200 W 80 Plus Titanium (standard or generic part)",
+  "era": "RGB Battlestations / Jun 2015",
+  "spec": "Fits: PC BUILD BENCH; 1200 W; Form: ATX; Price: $7.70B cash; Spec: 2015: up to 96% efficient.",
+  "icon": "public/icons/bench/p-1200.png"
+ },
+ {
+  "id": "psu1600",
+  "name": "1600 W supply",
+  "real": "1600 W supply (standard or generic part)",
+  "era": "RGB Battlestations / Jun 2015",
+  "spec": "Fits: BITBARK MINE, TRAINING CLUSTER, RESEARCH SERVERS; 1600 W; Price: $12.00B cash (x1.35 per extra copy); Spec: 2015: 1,600 W, 80 Plus Titanium, for a rack of data-center cards.",
+  "icon": "public/icons/parts/psu1600.png"
+ },
+ {
+  "id": "p-sf750",
+  "name": "Coresail SF750",
+  "real": "Corsair SF750",
+  "era": "Quantum Servers / Jun 2019",
+  "spec": "Fits: PC BUILD BENCH; 750 W; Form: sfx; Price: $1.80T cash; Spec: 2019: 750 W in the small SFX size, 80 Plus Platinum.",
+  "icon": "public/icons/bench/p-sf750.png"
+ },
+ {
+  "id": "p-atx3",
+  "name": "1000 W ATX 3.0 supply",
+  "real": "1000 W ATX 3.0 supply (standard or generic part)",
+  "era": "Chatbots / Jun 2022",
+  "spec": "Fits: PC BUILD BENCH; 1000 W; Form: ATX; Price: $2.80Qa cash; Spec: 2022: the 16-pin plug for 450 W cards, built for their power spikes.",
+  "icon": "public/icons/bench/p-atx3.png (same art as bench/p-1000.png)"
+ },
+ {
+  "id": "p-sf1000",
+  "name": "Coresail SF1000",
+  "real": "Corsair SF1000",
+  "era": "AI Superclusters / Jun 2023",
+  "spec": "Fits: PC BUILD BENCH; 1000 W; Form: sfx; Price: $18.00Qa cash; Spec: 2023: 1000 W SFX with the 16-pin card plug.",
+  "icon": "public/icons/bench/p-sf1000.png"
+ },
+ {
+  "id": "p-1600",
+  "name": "1600 W ATX 3.1 supply",
+  "real": "1600 W ATX 3.1 supply (standard or generic part)",
+  "era": "AI Superclusters / Jun 2024",
+  "spec": "Fits: PC BUILD BENCH; 1600 W; Form: ATX; Price: $120.00Qa cash; Spec: 2024: the revised 16-pin plug.",
+  "icon": "public/icons/bench/p-1600.png"
+ }
+]

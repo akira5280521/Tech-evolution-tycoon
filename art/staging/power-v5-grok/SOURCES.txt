@@ -1,0 +1,4 @@
+Reference photos: /workspace/ref-photos/final/Power/ and "/workspace/ref-photos/Grok - Reference photos manifest_v2.csv" (category Power).
+Reference only; icons are procedural hand-placed pixels (Pillow). Reference photos and ref sheets are not staged.
+Per-icon photo file, source URL, manifest status, shared photos, substitutes, inferred details and flags: flags.json.
+Catalog: docs/catalog/hardware-catalog.md, "## Power (24)" on origin/main e3d699c; copy in scripts/data/catalog_power_24.json.

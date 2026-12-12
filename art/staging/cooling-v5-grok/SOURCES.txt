@@ -1,0 +1,4 @@
+Reference photos: /workspace/ref-photos/final/cooling/ and "/workspace/ref-photos/Grok - Reference photos manifest_v2.csv" (category Cooling).
+Reference only; icons are procedural hand-placed pixels (Pillow). Reference photos and ref sheets are not staged.
+Per-icon photo file, source URL, manifest status, substitutes, inferred details and flags: flags.json.
+Catalog: docs/catalog/hardware-catalog.md, "## Cooling (39)" on origin/main e3d699c; copy in scripts/data/catalog_cooling_39.json.

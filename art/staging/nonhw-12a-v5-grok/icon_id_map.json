@@ -1,0 +1,295 @@
+{
+ "loom": {
+  "group": "materials",
+  "file": "icons_v5/loom_v5sotn.png",
+  "target": "public/icons/loom.png",
+  "current_file": "public/icons/loom.png",
+  "size": 128
+ },
+ "punchcards": {
+  "group": "materials",
+  "file": "icons_v5/punchcards_v5sotn.png",
+  "target": "public/icons/punchcards.png",
+  "current_file": "public/icons/punchcards.png",
+  "size": 128
+ },
+ "sand": {
+  "group": "materials",
+  "file": "icons_v5/sand_v5sotn.png",
+  "target": "public/icons/sand.png",
+  "current_file": "public/icons/sand.png",
+  "size": 128
+ },
+ "copper": {
+  "group": "materials",
+  "file": "icons_v5/copper_v5sotn.png",
+  "target": "public/icons/copper.png",
+  "current_file": "public/icons/copper.png",
+  "size": 128
+ },
+ "glass": {
+  "group": "materials",
+  "file": "icons_v5/glass_v5sotn.png",
+  "target": "public/icons/glass.png",
+  "current_file": "public/icons/glass.png",
+  "size": 128
+ },
+ "germanium": {
+  "group": "materials",
+  "file": "icons_v5/germanium_v5sotn.png",
+  "target": "public/icons/germanium.png",
+  "current_file": "public/icons/germanium.png",
+  "size": 128
+ },
+ "transistors": {
+  "group": "materials",
+  "file": "icons_v5/transistors_v5sotn.png",
+  "target": "public/icons/transistors.png",
+  "current_file": "public/icons/transistors.png",
+  "size": 128
+ },
+ "silicon": {
+  "group": "materials",
+  "file": "icons_v5/silicon_v5sotn.png",
+  "target": "public/icons/silicon.png",
+  "current_file": "public/icons/silicon.png",
+  "size": 128
+ },
+ "wafers": {
+  "group": "materials",
+  "file": "icons_v5/wafers_v5sotn.png",
+  "target": "public/icons/wafers.png",
+  "current_file": "public/icons/wafers.png",
+  "size": 128
+ },
+ "ics": {
+  "group": "materials",
+  "file": "icons_v5/ics_v5sotn.png",
+  "target": "public/icons/ics.png",
+  "current_file": "public/icons/ics.png",
+  "size": 128
+ },
+ "homepc": {
+  "group": "materials",
+  "file": "icons_v5/homepc_v5sotn.png",
+  "target": "public/icons/homepc.png",
+  "current_file": "public/icons/homepc.png",
+  "size": 128
+ },
+ "gpu": {
+  "group": "materials",
+  "file": "icons_v5/gpu_v5sotn.png",
+  "target": "public/icons/gpu.png",
+  "current_file": "public/icons/gpu.png",
+  "size": 128
+ },
+ "rgb": {
+  "group": "materials",
+  "file": "icons_v5/rgb_v5sotn.png",
+  "target": "public/icons/rgb.png",
+  "current_file": "public/icons/rgb.png",
+  "size": 128
+ },
+ "quantum": {
+  "group": "materials",
+  "file": "icons_v5/quantum_v5sotn.png",
+  "target": "public/icons/quantum.png",
+  "current_file": "public/icons/quantum.png",
+  "size": 128
+ },
+ "placeholder-era": {
+  "group": "materials",
+  "file": "icons_v5/placeholder-era_v5sotn.png",
+  "target": "public/icons/placeholder-era.png (NEW; PENDING WIRING: replaces public/icons/placeholder-era.svg in src/lib/iconFallback.js:5, src/components/ui/image.jsx:12, tests/e2e/museum.spec.js:142, tests/unit/content.test.js:70) - approved by Andrew Dec 13, wire later",
+  "current_file": "public/icons/placeholder-era.svg",
+  "size": 128
+ },
+ "servers": {
+  "group": "facilities",
+  "file": "icons_v5/servers_v5sotn.png",
+  "target": "public/icons/facilities/servers.png",
+  "current_file": "public/icons/facilities/servers.png",
+  "size": 128
+ },
+ "bench": {
+  "group": "facilities",
+  "file": "icons_v5/bench_v5sotn.png",
+  "target": "public/icons/facilities/bench.png",
+  "current_file": "public/icons/facilities/bench.png",
+  "size": 128
+ },
+ "mine": {
+  "group": "facilities",
+  "file": "icons_v5/mine_v5sotn.png",
+  "target": "public/icons/facilities/mine.png",
+  "current_file": "public/icons/facilities/mine.png",
+  "size": 128
+ },
+ "cluster": {
+  "group": "facilities",
+  "file": "icons_v5/cluster_v5sotn.png",
+  "target": "public/icons/facilities/cluster.png",
+  "current_file": "public/icons/facilities/cluster.png",
+  "size": 128
+ },
+ "rigs": {
+  "group": "facilities",
+  "file": "icons_v5/rigs_v5sotn.png",
+  "target": "public/icons/facilities/rigs.png",
+  "current_file": "public/icons/facilities/rigs.png",
+  "size": 128
+ },
+ "museum-32": {
+  "group": "facilities",
+  "file": "icons_v5/museum-32_v5sotn.png",
+  "target": "public/icons/facilities/museum-32.png (native 32x32 badge, kept per Andrew Dec 13)",
+  "current_file": "public/icons/facilities/museum-32.png",
+  "size": 32
+ },
+ "radios": {
+  "group": "eras",
+  "file": "icons_v5/radios_v5sotn.png",
+  "target": "public/icons/eras/radios.png",
+  "current_file": "public/icons/eras/radios.png",
+  "size": 128
+ },
+ "relay": {
+  "group": "eras",
+  "file": "icons_v5/relay_v5sotn.png",
+  "target": "public/icons/eras/relay.png",
+  "current_file": "public/icons/eras/relay.png",
+  "size": 128
+ },
+ "mainframes": {
+  "group": "eras",
+  "file": "icons_v5/mainframes_v5sotn.png",
+  "target": "public/icons/eras/mainframes.png",
+  "current_file": "public/icons/eras/mainframes.png",
+  "size": 128
+ },
+ "minis": {
+  "group": "eras",
+  "file": "icons_v5/minis_v5sotn.png",
+  "target": "public/icons/eras/minis.png",
+  "current_file": "public/icons/eras/minis.png",
+  "size": 128
+ },
+ "consoles": {
+  "group": "eras",
+  "file": "icons_v5/consoles_v5sotn.png",
+  "target": "public/icons/eras/consoles.png",
+  "current_file": "public/icons/eras/consoles.png",
+  "size": 128
+ },
+ "supercomputers": {
+  "group": "eras",
+  "file": "icons_v5/supercomputers_v5sotn.png",
+  "target": "public/icons/eras/supercomputers.png",
+  "current_file": "public/icons/eras/supercomputers.png",
+  "size": 128
+ },
+ "workstations": {
+  "group": "eras",
+  "file": "icons_v5/workstations_v5sotn.png",
+  "target": "public/icons/eras/workstations.png",
+  "current_file": "public/icons/eras/workstations.png",
+  "size": 128
+ },
+ "laptops": {
+  "group": "eras",
+  "file": "icons_v5/laptops_v5sotn.png",
+  "target": "public/icons/eras/laptops.png",
+  "current_file": "public/icons/eras/laptops.png",
+  "size": 128
+ },
+ "dialup": {
+  "group": "eras",
+  "file": "icons_v5/dialup_v5sotn.png",
+  "target": "public/icons/eras/dialup.png",
+  "current_file": "public/icons/eras/dialup.png",
+  "size": 128
+ },
+ "multimedia": {
+  "group": "eras",
+  "file": "icons_v5/multimedia_v5sotn.png",
+  "target": "public/icons/eras/multimedia.png",
+  "current_file": "public/icons/eras/multimedia.png",
+  "size": 128
+ },
+ "accel3d": {
+  "group": "eras",
+  "file": "icons_v5/accel3d_v5sotn.png",
+  "target": "public/icons/eras/accel3d.png",
+  "current_file": "public/icons/eras/accel3d.png",
+  "size": 128
+ },
+ "cloud": {
+  "group": "eras",
+  "file": "icons_v5/cloud_v5sotn.png",
+  "target": "public/icons/eras/cloud.png",
+  "current_file": "public/icons/eras/cloud.png",
+  "size": 128
+ },
+ "phones": {
+  "group": "eras",
+  "file": "icons_v5/phones_v5sotn.png",
+  "target": "public/icons/eras/phones.png",
+  "current_file": "public/icons/eras/phones.png",
+  "size": 128
+ },
+ "tablets": {
+  "group": "eras",
+  "file": "icons_v5/tablets_v5sotn.png",
+  "target": "public/icons/eras/tablets.png",
+  "current_file": "public/icons/eras/tablets.png",
+  "size": 128
+ },
+ "ai": {
+  "group": "eras",
+  "file": "icons_v5/ai_v5sotn.png",
+  "target": "public/icons/eras/ai.png",
+  "current_file": "public/icons/eras/ai.png",
+  "size": 128
+ },
+ "vr": {
+  "group": "eras",
+  "file": "icons_v5/vr_v5sotn.png",
+  "target": "public/icons/eras/vr.png",
+  "current_file": "public/icons/eras/vr.png",
+  "size": 128
+ },
+ "chatbots": {
+  "group": "eras",
+  "file": "icons_v5/chatbots_v5sotn.png",
+  "target": "public/icons/eras/chatbots.png",
+  "current_file": "public/icons/eras/chatbots.png",
+  "size": 128
+ },
+ "supercluster": {
+  "group": "eras",
+  "file": "icons_v5/supercluster_v5sotn.png",
+  "target": "public/icons/eras/supercluster.png",
+  "current_file": "public/icons/eras/supercluster.png",
+  "size": 128
+ },
+ "_originals_kept": {
+  "note": "original kept by Andrew, Dec 13 - NOT staged, existing public/icons files stay",
+  "ids": [
+   "timber",
+   "paper",
+   "filament",
+   "tubes",
+   "cpu"
+  ]
+ },
+ "_pending_wiring": [
+  {
+   "id": "museum",
+   "action": "DELETE public/icons/facilities/museum.png (16x16, unused in src) and its 2 test lines (tests/unit/content.test.js, tests/unit/shrinkIcons.test.js) when public/ is wired LATER. No 128 replacement staged."
+  },
+  {
+   "id": "placeholder-era",
+   "action": "Wire icons_v5/placeholder-era_v5sotn.png as public/icons/placeholder-era.png in place of placeholder-era.svg: src/lib/iconFallback.js:5, src/components/ui/image.jsx:12, tests/e2e/museum.spec.js:142, tests/unit/content.test.js:70."
+  }
+ ]
+}

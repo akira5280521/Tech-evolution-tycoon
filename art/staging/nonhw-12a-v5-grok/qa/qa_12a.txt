@@ -1,0 +1,39 @@
+WARN loom size=(128, 128) col=48 max_sum=691 ground=True white=False black=False macro64=7 stray=0 aa=0 text_rows=0 bbox=(21, 19, 108, 108) | top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)
+PASS punchcards size=(128, 128) col=48 max_sum=691 ground=True white=False black=False macro64=4 stray=0 aa=0 text_rows=0 bbox=(21, 29, 110, 97) | 
+PASS sand size=(128, 128) col=48 max_sum=645 ground=True white=False black=False macro64=3 stray=0 aa=0 text_rows=0 bbox=(21, 21, 109, 105) | 
+PASS copper size=(128, 128) col=48 max_sum=622 ground=True white=False black=False macro64=3 stray=0 aa=0 text_rows=0 bbox=(21, 31, 110, 104) | 
+WARN glass size=(128, 128) col=48 max_sum=619 ground=True white=False black=False macro64=5 stray=0 aa=0 text_rows=0 bbox=(19, 24, 110, 108) | top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)
+PASS germanium size=(128, 128) col=48 max_sum=619 ground=True white=False black=False macro64=8 stray=0 aa=0 text_rows=0 bbox=(19, 43, 110, 104) | 
+PASS transistors size=(128, 128) col=48 max_sum=690 ground=True white=False black=False macro64=3 stray=0 aa=0 text_rows=0 bbox=(25, 21, 106, 110) | 
+PASS silicon size=(128, 128) col=48 max_sum=607 ground=True white=False black=False macro64=4 stray=0 aa=0 text_rows=0 bbox=(19, 34, 108, 98) | 
+PASS wafers size=(128, 128) col=48 max_sum=543 ground=True white=False black=False macro64=6 stray=0 aa=0 text_rows=0 bbox=(20, 20, 110, 106) | 
+PASS ics size=(128, 128) col=48 max_sum=680 ground=True white=False black=False macro64=8 stray=0 aa=0 text_rows=0 bbox=(19, 25, 110, 106) | 
+WARN homepc size=(128, 128) col=48 max_sum=686 ground=True white=False black=False macro64=8 stray=0 aa=0 text_rows=0 bbox=(21, 21, 110, 108) | top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)
+PASS gpu size=(128, 128) col=48 max_sum=622 ground=True white=False black=False macro64=4 stray=0 aa=0 text_rows=0 bbox=(19, 31, 110, 100) | 
+PASS rgb size=(128, 128) col=48 max_sum=649 ground=True white=False black=False macro64=4 stray=0 aa=0 text_rows=0 bbox=(37, 19, 94, 110) | 
+PASS quantum size=(128, 128) col=48 max_sum=678 ground=True white=False black=False macro64=8 stray=0 aa=0 text_rows=0 bbox=(23, 18, 108, 108) | 
+PASS placeholder-era size=(128, 128) col=48 max_sum=651 ground=True white=False black=False macro64=6 stray=0 aa=0 text_rows=0 bbox=(31, 21, 100, 110) | 
+PASS servers size=(128, 128) col=48 max_sum=678 ground=True white=False black=False macro64=8 stray=0 aa=0 text_rows=0 bbox=(21, 19, 110, 108) | 
+PASS bench size=(128, 128) col=50 max_sum=674 ground=True white=False black=False macro64=6 stray=0 aa=0 text_rows=0 bbox=(19, 29, 110, 110) | 
+PASS mine size=(128, 128) col=48 max_sum=670 ground=True white=False black=False macro64=12 stray=0 aa=0 text_rows=0 bbox=(19, 21, 110, 110) | 
+PASS cluster size=(128, 128) col=48 max_sum=520 ground=True white=False black=False macro64=7 stray=0 aa=0 text_rows=0 bbox=(21, 19, 110, 108) | 
+PASS rigs size=(128, 128) col=48 max_sum=674 ground=True white=False black=False macro64=8 stray=0 aa=0 text_rows=0 bbox=(19, 21, 110, 108) | 
+PASS radios size=(128, 128) col=48 max_sum=664 ground=True white=False black=False macro64=3 stray=0 aa=0 text_rows=0 bbox=(21, 18, 110, 104) | 
+PASS relay size=(128, 128) col=48 max_sum=572 ground=True white=False black=False macro64=8 stray=0 aa=0 text_rows=0 bbox=(23, 19, 108, 108) | 
+PASS mainframes size=(128, 128) col=48 max_sum=664 ground=True white=False black=False macro64=6 stray=0 aa=0 text_rows=0 bbox=(21, 25, 110, 106) | 
+WARN minis size=(128, 128) col=48 max_sum=678 ground=True white=False black=False macro64=9 stray=0 aa=0 text_rows=0 bbox=(21, 25, 110, 106) | top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)
+PASS consoles size=(128, 128) col=50 max_sum=678 ground=True white=False black=False macro64=5 stray=0 aa=0 text_rows=0 bbox=(19, 18, 110, 108) | 
+PASS supercomputers size=(128, 128) col=48 max_sum=684 ground=True white=False black=False macro64=14 stray=0 aa=0 text_rows=0 bbox=(19, 23, 110, 108) | 
+PASS workstations size=(128, 128) col=48 max_sum=723 ground=True white=False black=False macro64=9 stray=0 aa=0 text_rows=0 bbox=(21, 21, 110, 108) | 
+PASS laptops size=(128, 128) col=48 max_sum=674 ground=True white=False black=False macro64=7 stray=0 aa=0 text_rows=0 bbox=(19, 25, 110, 104) | 
+PASS dialup size=(128, 128) col=48 max_sum=676 ground=True white=False black=False macro64=3 stray=0 aa=0 text_rows=0 bbox=(21, 45, 110, 100) | 
+PASS multimedia size=(128, 128) col=48 max_sum=674 ground=True white=False black=False macro64=12 stray=0 aa=0 text_rows=0 bbox=(19, 27, 110, 104) | 
+PASS accel3d size=(128, 128) col=48 max_sum=622 ground=True white=False black=False macro64=5 stray=0 aa=0 text_rows=0 bbox=(19, 31, 110, 100) | 
+PASS cloud size=(128, 128) col=48 max_sum=721 ground=True white=False black=False macro64=8 stray=0 aa=0 text_rows=0 bbox=(29, 18, 102, 110) | 
+PASS phones size=(128, 128) col=48 max_sum=678 ground=True white=False black=False macro64=5 stray=0 aa=0 text_rows=0 bbox=(39, 18, 92, 110) | 
+PASS tablets size=(128, 128) col=48 max_sum=678 ground=True white=False black=False macro64=7 stray=0 aa=0 text_rows=0 bbox=(18, 31, 110, 100) | 
+PASS ai size=(128, 128) col=48 max_sum=690 ground=True white=False black=False macro64=10 stray=0 aa=0 text_rows=0 bbox=(21, 21, 110, 110) | 
+PASS vr size=(128, 128) col=48 max_sum=716 ground=True white=False black=False macro64=5 stray=0 aa=0 text_rows=0 bbox=(19, 21, 110, 110) | 
+PASS chatbots size=(128, 128) col=48 max_sum=642 ground=True white=False black=False macro64=9 stray=0 aa=0 text_rows=0 bbox=(19, 19, 110, 105) | 
+PASS supercluster size=(128, 128) col=48 max_sum=551 ground=True white=False black=False macro64=7 stray=0 aa=0 text_rows=0 bbox=(18, 21, 110, 110) | 
+WARN museum-32 size=(32, 32) col=11 max_sum=620 ground=True white=False black=False macro64=None stray=None aa=None text_rows=None bbox=None | native 32x32 UI badge by design (title icon, test-locked 32); 128 rules for macro/64px n/a

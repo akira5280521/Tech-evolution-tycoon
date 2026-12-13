@@ -89,4 +89,9 @@ def main():
 
 
 if __name__ == "__main__":
+    # The bench room sprites are cut from the part icons. Since the v5 hardware wiring (PR #244, Dec 13, 2026) the
+    # icons are v5 SotN art, so a re-run would rewrite every sprite in public/rooms/bench/sprites/cases/.
+    # Room art changes need Andrew's OK first: set ALLOW_ROOM_REGEN=1 to run on purpose.
+    if os.environ.get("ALLOW_ROOM_REGEN") != "1":
+        raise SystemExit("bench_case_fronts.py: refusing to rewrite the bench room sprites; set ALLOW_ROOM_REGEN=1 to run on purpose.")
     main()

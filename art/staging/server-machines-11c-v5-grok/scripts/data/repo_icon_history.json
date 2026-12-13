@@ -1,0 +1,212 @@
+{
+ "sa-c870": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order",
+  "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+ ],
+ "xt5": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+  "90a74b4 2026-11-21 Chippewa supercomputers, defunct makers' servers, boards and CPUs"
+ ],
+ "roadrunner": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+ ],
+ "sc-x5570": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+ ],
+ "r710": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+ ],
+ "artix5870": [
+  "2d35a16 2026-12-04 Build the Bitbark mine rig room: frames, 2009-2012 cards, rack sheet, 2010 unlock"
+ ],
+ "artix5970": [
+  "2d35a16 2026-12-04 Build the Bitbark mine rig room: frames, 2009-2012 cards, rack sheet, 2010 unlock"
+ ],
+ "sa-m2050": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order",
+  "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+ ],
+ "sm-ddr3r": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+ ],
+ "alder6990": [
+  "2d35a16 2026-12-04 Build the Bitbark mine rig room: frames, 2009-2012 cards, rack sheet, 2010 unlock"
+ ],
+ "ocp1": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+ ],
+ "kcomputer": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+ ],
+ "alder7970": [
+  "2d35a16 2026-12-04 Build the Bitbark mine rig room: frames, 2009-2012 cards, rack sheet, 2010 unlock"
+ ],
+ "sc-e52670": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+ ],
+ "rack1": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+  "f4a9ca4 2026-11-20 Icons pass 1: app icon, materials, eras, facilities and parts; version 0.0.25 (versionCode 25)"
+ ],
+ "rack4": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+  "f4a9ca4 2026-11-20 Icons pass 1: app icon, materials, eras, facilities and parts; version 0.0.25 (versionCode 25)"
+ ],
+ "calx": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+  "1ae902d 2026-11-21 Stage 5: the ARM line on the CPU tab (ARM1 to Neoverse N1), low-power ARM rack servers, and storage arrays from Symmetrix to all-flash"
+ ],
+ "xk7": [
+  "254d00c 2026-12-08 Icon batch 3a: parody product lines in names; their nine icons redrawn",
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+ ],
+ "xc30": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+  "90a74b4 2026-11-21 Chippewa supercomputers, defunct makers' servers, boards and CPUs"
+ ],
+ "sa-k20x": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order",
+  "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+ ],
+ "rack-4u8": [
+  "2d35a16 2026-12-04 Build the Bitbark mine rig room: frames, 2009-2012 cards, rack sheet, 2010 unlock"
+ ],
+ "rack-t6": [
+  "2d35a16 2026-12-04 Build the Bitbark mine rig room: frames, 2009-2012 cards, rack sheet, 2010 unlock"
+ ],
+ "raster1080": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "abebb3a 2026-11-21 Hardware by year and research; servers from 1951; eras to 2024"
+ ],
+ "tensorP100": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "abebb3a 2026-11-21 Hardware by year and research; servers from 1951; eras to 2024"
+ ],
+ "sc-epic7601": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+ ],
+ "tensorV100": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "abebb3a 2026-11-21 Hardware by year and research; servers from 1951; eras to 2024"
+ ],
+ "rack-t12": [
+  "2d35a16 2026-12-04 Build the Bitbark mine rig room: frames, 2009-2012 cards, rack sheet, 2010 unlock"
+ ],
+ "rack-t8": [
+  "2d35a16 2026-12-04 Build the Bitbark mine rig room: frames, 2009-2012 cards, rack sheet, 2010 unlock"
+ ],
+ "sc-epyc7742": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+ ],
+ "sa-cs1": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+ ],
+ "altra": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+  "1ae902d 2026-11-21 Stage 5: the ARM line on the CPU tab (ARM1 to Neoverse N1), low-power ARM rack servers, and storage arrays from Symmetrix to all-flash"
+ ],
+ "fugaku": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+ ],
+ "raster3090": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "f4a9ca4 2026-11-20 Icons pass 1: app icon, materials, eras, facilities and parts; version 0.0.25 (versionCode 25)"
+ ],
+ "tensorA100": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "f4a9ca4 2026-11-20 Icons pass 1: app icon, materials, eras, facilities and parts; version 0.0.25 (versionCode 25)"
+ ],
+ "raster3060": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "f4a9ca4 2026-11-20 Icons pass 1: app icon, materials, eras, facilities and parts; version 0.0.25 (versionCode 25)"
+ ],
+ "crayex": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+  "90a74b4 2026-11-21 Chippewa supercomputers, defunct makers' servers, boards and CPUs"
+ ],
+ "sa-mi250x": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+ ],
+ "z16": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+ ],
+ "tensorH100": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "f4a9ca4 2026-11-20 Icons pass 1: app icon, materials, eras, facilities and parts; version 0.0.25 (versionCode 25)"
+ ],
+ "raster4090": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "f4a9ca4 2026-11-20 Icons pass 1: app icon, materials, eras, facilities and parts; version 0.0.25 (versionCode 25)"
+ ],
+ "sa-mi300x": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+ ],
+ "tensorB200": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "f4a9ca4 2026-11-20 Icons pass 1: app icon, materials, eras, facilities and parts; version 0.0.25 (versionCode 25)"
+ ],
+ "sa-gb200": [
+  "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+  "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+  "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+ ]
+}

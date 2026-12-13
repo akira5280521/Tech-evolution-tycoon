@@ -19,6 +19,7 @@ SYS-4027GR-TR product image and a 2011 milk-crate rig. Geometry here must match 
 import math
 from pathlib import Path
 from PIL import Image, ImageDraw
+from v5_lock import guarded_save  # the 8 part icons are locked v5 icons
 
 ROOT = Path(__file__).resolve().parents[2]
 ROOM = ROOT / "public/rooms/mine"
@@ -575,9 +576,9 @@ def main():
         for f in (0, 1):
             face_tile(cid, f).save(ROOM / f"face-{cid}-f{f}.png")
     for cid in ICON_LEN:
-        card_icon(cid).save(ICONS / f"{cid}.png")
+        guarded_save(card_icon(cid), ICONS / f"{cid}.png")
     for fid in ("rack-t6", "rack-t8", "rack-t12", "rack-4u8"):
-        frame_icon(fid).save(ICONS / f"{fid}.png")
+        guarded_save(frame_icon(fid), ICONS / f"{fid}.png")
     print("mine rig art written")
 
 

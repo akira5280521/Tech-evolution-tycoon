@@ -1,0 +1,486 @@
+{
+ "order": [
+  "tape",
+  "ramac",
+  "pack2311",
+  "pack3330",
+  "disk3380",
+  "d-st506",
+  "d-st412",
+  "d-ro352",
+  "tape3480",
+  "d-st225",
+  "d-hardcard",
+  "nearline",
+  "d-cp3044",
+  "disk3390",
+  "symm",
+  "barracuda2",
+  "faserver",
+  "d-lps540",
+  "disk10k",
+  "d-caviar",
+  "d-16gp",
+  "d-fireball",
+  "cheetah15",
+  "d-mpg",
+  "d-75gxp",
+  "lto1",
+  "d-dm9",
+  "d-raptor",
+  "d-7200-10",
+  "thumper"
+ ],
+ "items": {
+  "tape": {
+   "real": "IBM 726 magnetic tape drive",
+   "photo": "tape__IBM_726_magnetic_tape_drive.jpg",
+   "src": "box:/workspace/mockups/rooms/server-storage/ref/tape_2.jpg",
+   "status": "exact",
+   "notes": "reused photo from box; generic part: representative photo",
+   "size": [
+    960,
+    1441
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "ramac": {
+   "real": "IBM 350 disk",
+   "photo": "ramac__IBM_350_disk.jpg",
+   "src": "box:/workspace/mockups/rooms/server-storage/ref/ramac_2.jpg",
+   "status": "exact",
+   "notes": "reused photo from box",
+   "size": [
+    647,
+    439
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "pack2311": {
+   "real": "IBM 2311 pack",
+   "photo": "pack2311__IBM_2311_pack.jpg",
+   "src": "box:/workspace/mockups/rooms/server-storage/ref/pack2311_2.jpg",
+   "status": "exact",
+   "notes": "reused photo from box",
+   "size": [
+    960,
+    838
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "pack3330": {
+   "real": "IBM 3330 pack",
+   "photo": "pack3330__IBM_3330_pack.jpg",
+   "src": "box:/workspace/mockups/rooms/server-storage/ref/pack3330_2.jpg",
+   "status": "exact",
+   "notes": "reused photo from box",
+   "size": [
+    960,
+    720
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "disk3380": {
+   "real": "IBM 3380 disk",
+   "photo": "disk3380__IBM_3380_disk.jpg",
+   "src": "box:/workspace/mockups/rooms/server-storage/ref/disk3380_2.jpg",
+   "status": "exact",
+   "notes": "reused photo from box",
+   "size": [
+    960,
+    720
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "d-st506": {
+   "real": "Seagate ST-506",
+   "photo": "d-st506__Seagate_ST-506.png",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Seagate_Technology_ST-506.png/1920px-Seagate_Technology_ST-506.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": "exact",
+   "notes": "",
+   "size": [
+    1920,
+    1226
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "d-st412": {
+   "real": "Seagate ST-412",
+   "photo": "d-st412__Seagate_ST-412.jpg",
+   "src": "box:/workspace/mockups/next-five-3/ref/st506/st412_2.jpg",
+   "status": "exact",
+   "notes": "reused photo from box",
+   "size": [
+    480,
+    617
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "d-ro352": {
+   "real": "Rodime RO352",
+   "photo": "d-ro352__Rodime_RO352.jpg",
+   "src": "https://www.ccapitalia.net/galeria/main.php?g2_view=core.DownloadItem&g2_itemId=11682&g2_serialNumber=3",
+   "status": "exact",
+   "notes": "",
+   "size": [
+    1024,
+    683
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "tape3480": {
+   "real": "IBM 3480 cartridge",
+   "photo": "tape3480__IBM_3480_cartridge.jpg",
+   "src": "box:/workspace/mockups/rooms/server-storage/ref/tape3480_2.jpg",
+   "status": "exact",
+   "notes": "reused photo from box",
+   "size": [
+    960,
+    1440
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "d-st225": {
+   "real": "Seagate ST-225",
+   "photo": "d-st225__Seagate_ST-225.jpg",
+   "src": "https://i.ebayimg.com/images/g/TcAAAOSwGcRnnujk/s-l400.jpg",
+   "status": "exact",
+   "notes": "",
+   "size": [
+    400,
+    400
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "d-hardcard": {
+   "real": "Plus Development Hardcard 20MB",
+   "photo": "d-hardcard__Plus_Development_Hardcard_20MB.png",
+   "src": "https://i.ebayimg.com/images/g/NsUAAeSwSL5rBgtc/s-l1600.png",
+   "status": "exact",
+   "notes": "",
+   "size": [
+    1600,
+    1600
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "nearline": {
+   "real": "StorageTek 4400 Nearline tape silo",
+   "photo": "nearline__StorageTek_4400_Nearline_tape_silo.jpg",
+   "src": "box:/workspace/mockups/rooms/server-storage/ref/nearline_2.jpg",
+   "status": "exact",
+   "notes": "reused photo from box",
+   "size": [
+    960,
+    1445
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "d-cp3044": {
+   "real": "Conner CP-3044",
+   "photo": "d-cp3044__Conner_CP-3044.jpg",
+   "src": "https://i.ebayimg.com/images/g/ek0AAOSw1iVgDCpy/s-l1600.jpg",
+   "status": "exact",
+   "notes": "",
+   "size": [
+    800,
+    600
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "disk3390": {
+   "real": "IBM 3390 disk",
+   "photo": "disk3390__IBM_3390_disk.jpg",
+   "src": "https://i.ebayimg.com/images/g/3r8AAeSw9hhp6S62/s-l1600.jpg",
+   "status": "exact",
+   "notes": "",
+   "size": [
+    1290,
+    771
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "symm": {
+   "real": "EMC Storage Symmetrix 4200",
+   "photo": "symm__EMC_Storage_Symmetrix_4200.jpg",
+   "src": "box:/workspace/mockups/rooms/server-storage/ref/symm_2.jpg",
+   "status": "exact",
+   "notes": "reused photo from box",
+   "size": [
+    889,
+    1536
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "barracuda2": {
+   "real": "Seagate Barracuda ST12550N",
+   "photo": "barracuda2__Seagate_Barracuda_ST12550N.jpg",
+   "src": "box:/workspace/mockups/rooms/server-storage/ref/barracuda2_2.jpg",
+   "status": "exact",
+   "notes": "reused photo from box",
+   "size": [
+    960,
+    720
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "faserver": {
+   "real": "NetApp FAServer 400",
+   "photo": "faserver__NetApp_FAServer_400.jpg",
+   "src": "https://cdn.shopify.com/s/files/1/0065/1906/2613/products/aff_a400ethernet_front_800x.jpg?v=1661807223",
+   "status": "exact",
+   "notes": "",
+   "size": [
+    800,
+    800
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "d-lps540": {
+   "real": "Quantum ProDrive LPS 540",
+   "photo": "d-lps540__Quantum_ProDrive_LPS_540.jpg",
+   "src": "https://i.ebayimg.com/images/g/2VsAAOSwdSNmAqp1/s-l960.jpg",
+   "status": "exact",
+   "notes": "",
+   "size": [
+    960,
+    960
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "disk10k": {
+   "real": "Seagate Cheetah 9GB 10000 rpm SCSI",
+   "photo": "disk10k__Seagate_Cheetah_9GB_10000_rpm_SCSI.jpg",
+   "src": "box:/workspace/mockups/rooms/server-storage/ref/disk10k_2.jpg",
+   "status": "exact",
+   "notes": "reused photo from box; generic part: representative photo",
+   "size": [
+    960,
+    720
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "d-caviar": {
+   "real": "Western Digital Caviar 21600",
+   "photo": "d-caviar__Western_Digital_Caviar_21600.jpg",
+   "src": "box:/workspace/mockups/next-candidates12/ref/caviar.jpg",
+   "status": "exact",
+   "notes": "reused photo from box",
+   "size": [
+    1920,
+    2125
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "d-16gp": {
+   "real": "IBM Deskstar 16GP",
+   "photo": "d-16gp__IBM_Deskstar_16GP.jpg",
+   "src": "https://i.ebayimg.com/images/g/EtMAAOSw5u1hMgSq/s-l640.jpg",
+   "status": "exact",
+   "notes": "",
+   "size": [
+    640,
+    505
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "d-fireball": {
+   "real": "Quantum Fireball Plus KA",
+   "photo": "d-fireball__Quantum_Fireball_Plus_KA.jpg",
+   "src": "https://i.ebayimg.com/images/g/G4wAAOSw5dNWrLou/s-l1600.jpg",
+   "status": "exact",
+   "notes": "",
+   "size": [
+    1280,
+    1024
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "cheetah15": {
+   "real": "Seagate Cheetah X15",
+   "photo": "cheetah15__Seagate_Cheetah_X15.jpg",
+   "src": "box:/workspace/mockups/rooms/server-storage/ref/cheetah15_2.jpg",
+   "status": "exact",
+   "notes": "reused photo from box",
+   "size": [
+    960,
+    1130
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "d-mpg": {
+   "real": "Fujitsu MPG3409AT",
+   "photo": "d-mpg__Fujitsu_MPG3409AT.webp",
+   "src": "https://alpha-project-new.s3.us-east-2.amazonaws.com/production/uploads/288825/FUJITSU-3.5-DESKTOP-HARD-DRIVE-GEN.webp",
+   "status": "exact",
+   "notes": "",
+   "size": [
+    500,
+    500
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "d-75gxp": {
+   "real": "IBM Deskstar 75GXP",
+   "photo": "d-75gxp__IBM_Deskstar_75GXP.jpg",
+   "src": "https://i.ebayimg.com/images/g/~84AAOSwKptgJSNQ/s-l1600.jpg",
+   "status": "exact",
+   "notes": "",
+   "size": [
+    1282,
+    1200
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "lto1": {
+   "real": "LTO-1 Ultrium tape cartridge",
+   "photo": "lto1__LTO-1_Ultrium_tape_cartridge.jpg",
+   "src": "box:/workspace/mockups/rooms/server-storage/ref/lto1_2.jpg",
+   "status": "exact",
+   "notes": "reused photo from box",
+   "size": [
+    960,
+    828
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "d-dm9": {
+   "real": "Maxtor DiamondMax Plus 9",
+   "photo": "d-dm9__Maxtor_DiamondMax_Plus_9.jpg",
+   "src": "box:/workspace/mockups/next-candidates12/ref/dm9.jpg",
+   "status": "exact",
+   "notes": "reused photo from box",
+   "size": [
+    1920,
+    2560
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "d-raptor": {
+   "real": "Western Digital Raptor",
+   "photo": "d-raptor__Western_Digital_Raptor.jpg",
+   "src": "https://c1.neweggimages.com/ProductImage/22-236-366-S04.jpg",
+   "status": "exact",
+   "notes": "",
+   "size": [
+    640,
+    480
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "d-7200-10": {
+   "real": "Seagate Barracuda 7200.10",
+   "photo": "d-7200-10__Seagate_Barracuda_7200.10.jpg",
+   "src": "https://i.ebayimg.com/images/g/enoAAOSw-gdkEHOO/s-l1600.jpg",
+   "status": "exact",
+   "notes": "",
+   "size": [
+    1200,
+    1200
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  },
+  "thumper": {
+   "real": "Sun Fire X4500",
+   "photo": "thumper__Sun_Fire_X4500.jpg",
+   "src": "https://i.ebayimg.com/images/g/~lYAAOSw2QZdT-LL/s-l1600.jpg",
+   "status": "exact",
+   "notes": "",
+   "size": [
+    1280,
+    732
+   ],
+   "repo_icon": [
+    128,
+    128
+   ]
+  }
+ }
+}

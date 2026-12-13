@@ -11,6 +11,7 @@ sprite on the icon ground at its drawn size; the game draws icons pixelated).
 Run: python3 scripts/art/tab601.py
 """
 from PIL import Image, ImageDraw
+from v5_lock import guarded_save  # the part icon is a locked v5 icon
 
 W, H = 68, 63
 OUT = (13, 12, 18, 255)
@@ -195,7 +196,7 @@ def main():
     strip.save("public/rooms/servers/sprites/tab601-strip.png")
     icon = Image.new("RGBA", (86, 86), (18, 17, 24, 255))
     icon.alpha_composite(base, ((86 - W) // 2, (86 - H) // 2 + 2))
-    icon.save("public/icons/parts/tab601.png")
+    guarded_save(icon, "public/icons/parts/tab601.png")
 
 
 if __name__ == "__main__":

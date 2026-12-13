@@ -1,0 +1,1 @@
+Reference photos per key: refs/refs.json (manifest_v2 CPUs rows, /workspace/rp/0). Photos are reference only; icons are procedural hand-placed pixels (Pillow).

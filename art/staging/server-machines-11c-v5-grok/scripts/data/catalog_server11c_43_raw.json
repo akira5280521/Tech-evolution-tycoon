@@ -1,0 +1,346 @@
+[
+ {
+  "id": "sa-c870",
+  "name": "Raster C870",
+  "real": "NVIDIA C870",
+  "era": "Smartphones / Jun 2007",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (saccel), rack; +18%; Price: $900.00B cash; Spec: 2007: the first Raster card for computing: 128 cores, 1.5 GB, 518 GFLOPS, 170 W.",
+  "icon": "public/icons/parts/sa-c870.png"
+ },
+ {
+  "id": "xt5",
+  "name": "Chippewa XT5",
+  "real": "Cray XT5",
+  "era": "Tablets / Jun 2008",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 4; Coolant: water; Disk: 1 TB; Price: $60.00T cash (x5 per extra copy); Spec: 2008: the line behind the first petaflop systems.",
+  "icon": "public/icons/parts/xt5.png"
+ },
+ {
+  "id": "roadrunner",
+  "name": "Inland Roadrunner",
+  "real": "IBM Roadrunner",
+  "era": "Tablets / Jun 2008",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 4; Disk: 1 TB; Price: $70.00T cash (x5 per extra copy); Spec: 2008: Alder 64 and Cell chips side by side, the first computer to hold a petaflop.",
+  "icon": "public/icons/parts/roadrunner.png"
+ },
+ {
+  "id": "sc-x5570",
+  "name": "Chipwright Zeon X5570",
+  "real": "Intel Zeon X5570",
+  "era": "Tablets / Mar 2009",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (scpu), rack; +20%; Price: $1.50T cash; Spec: 2009: four cores, memory on the chip and QuickPath links between sockets.",
+  "icon": "public/icons/parts/sc-x5570.png"
+ },
+ {
+  "id": "r710",
+  "name": "Dellwood PowerEdge R710",
+  "real": "Dell PowerEdge R710",
+  "era": "Tablets / Mar 2009",
+  "spec": "Fits: RESEARCH SERVERS; Rack server; 300 W; Disk: 1 TB; Price: $500.00B cash (x5 per extra copy); Spec: 2009: two Zeon 5500 chips and 18 DIMM slots in 2U.",
+  "icon": "public/icons/parts/r710.png"
+ },
+ {
+  "id": "artix5870",
+  "name": "Artix 5870 mining card",
+  "real": "ATI Radeon HD 5870 (Cypress XT), 1 GB GDDR5, 188 W",
+  "era": "Tablets / Sep 2009",
+  "spec": "Fits: BITBARK MINE; 1 GB VRAM; 188 W; Price: $600.00M cash (x1.55 per extra copy); Spec: 1 GB GDDR5, 188 W, 2.72 TFLOPS FP32. A 5870-class card.",
+  "icon": "public/icons/parts/artix5870.png"
+ },
+ {
+  "id": "artix5970",
+  "name": "Artix 5970",
+  "real": "ATI Radeon HD 5970 (Hemlock: two Cypress chips), 2 GB GDDR5, 294 W",
+  "era": "Tablets / Nov 2009",
+  "spec": "Fits: BITBARK MINE; 2 GB VRAM; 294 W; Price: $800.00M cash (x1.55 per extra copy); Spec: 2 GB GDDR5 (two Cypress chips), 294 W, 4.64 TFLOPS FP32. A 5970-class card.",
+  "icon": "public/icons/parts/artix5970.png"
+ },
+ {
+  "id": "sa-m2050",
+  "name": "Raster M2050",
+  "real": "NVIDIA M2050",
+  "era": "Tablets / May 2010",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (saccel), rack; +24%; Price: $4.00T cash; Spec: 2010: a data-center card with error-corrected 3 GB memory.",
+  "icon": "public/icons/parts/sa-m2050.png"
+ },
+ {
+  "id": "sm-ddr3r",
+  "name": "16 GB DDR3 RDIMM",
+  "real": "16 GB DDR3 RDIMM (standard or generic part)",
+  "era": "Tablets / Jun 2010",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (smem), rack; +20%; Price: $1.50T cash; Spec: 2010: registered DDR3-1333 (PC3-10600R), 16 GB a stick.",
+  "icon": "public/icons/parts/sm-ddr3r.png"
+ },
+ {
+  "id": "alder6990",
+  "name": "Alder 6990",
+  "real": "AMD Radeon HD 6990 (Antilles: two Cayman chips), 4 GB GDDR5, 375 W",
+  "era": "RGB Battlestations / Mar 2011",
+  "spec": "Fits: BITBARK MINE; 4 GB VRAM; 375 W; Price: $800.00M cash (x1.55 per extra copy); Spec: 4 GB GDDR5 (two Cayman chips), 375 W, 5.10 TFLOPS FP32. A 6990-class card.",
+  "icon": "public/icons/parts/alder6990.png"
+ },
+ {
+  "id": "ocp1",
+  "name": "Open Hardware Commons 1.0 server",
+  "real": "Open Compute Project 1.0 server",
+  "era": "RGB Battlestations / Apr 2011",
+  "spec": "Fits: RESEARCH SERVERS; Rack server; 300 W; Disk: 1 TB; Price: $700.00B cash (x5 per extra copy); Spec: 2011: a bare, open server design given away free: no paint, no extras, 300 W.",
+  "icon": "public/icons/parts/ocp1.png"
+ },
+ {
+  "id": "kcomputer",
+  "name": "Fujisan K",
+  "real": "Fujitsu K",
+  "era": "RGB Battlestations / Jun 2011",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 5; Disk: 1 TB; Price: $180.00T cash (x5 per extra copy); Spec: 2011: 88,000 SPARC64 VIIIfx chips and 10.5 PFLOPS.",
+  "icon": "public/icons/parts/kcomputer.png"
+ },
+ {
+  "id": "alder7970",
+  "name": "Alder 7970 mining card",
+  "real": "AMD Radeon HD 7970 (Tahiti XT), 3 GB GDDR5, 250 W",
+  "era": "RGB Battlestations / Jan 2012",
+  "spec": "Fits: BITBARK MINE; 3 GB VRAM; 250 W; Price: $700.00M cash (x1.55 per extra copy); Spec: 3 GB GDDR5, 250 W, 3.79 TFLOPS FP32. A 7970-class card.",
+  "icon": "public/icons/parts/alder7970.png"
+ },
+ {
+  "id": "sc-e52670",
+  "name": "Chipwright Zeon E5-2670",
+  "real": "Intel Zeon E5-2670",
+  "era": "RGB Battlestations / Mar 2012",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (scpu), rack; +22%; Price: $4.00T cash; Spec: 2012: eight cores, PCI Express 3.0 and AVX.",
+  "icon": "public/icons/parts/sc-e52670.png"
+ },
+ {
+  "id": "rack1",
+  "name": "Rackhaus Rack R1",
+  "real": "(generic) Rack R1",
+  "era": "RGB Battlestations / Mar 2012",
+  "spec": "Fits: RESEARCH SERVERS; Rack server; 350 W; Disk: 1 TB; Price: $1.00T cash (x5 per extra copy); Spec: 2012: 1U, two 8-core chips, 350 W.",
+  "icon": "public/icons/parts/rack1.png"
+ },
+ {
+  "id": "rack4",
+  "name": "Rackhaus Rack R4",
+  "real": "(generic) Rack R4",
+  "era": "RGB Battlestations / Mar 2012",
+  "spec": "Fits: RESEARCH SERVERS; Rack server; 1000 W; Disk: 1 TB; Price: $5.00T cash (x5 per extra copy); Spec: 2012: 4U, four 8-core chips, 1,000 W.",
+  "icon": "public/icons/parts/rack4.png"
+ },
+ {
+  "id": "calx",
+  "name": "Calcedonia EnergyCore box",
+  "real": "Calxeda EnergyCore box",
+  "era": "RGB Battlestations / Jun 2012",
+  "spec": "Fits: RESEARCH SERVERS; Rack server; 100 W; Disk: 1 TB; Price: $2.00T cash (x5 per extra copy); Spec: 2012: dozens of tiny ARM servers sharing one box, 100 W; the maker shut down in 2013.",
+  "icon": "public/icons/parts/calx.png"
+ },
+ {
+  "id": "xk7",
+  "name": "Chippewa XK7",
+  "real": "Cray XK7",
+  "era": "RGB Battlestations / Oct 2012",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 5; Coolant: water; Disk: 1 TB; Price: $220.00T cash (x5 per extra copy); Spec: 2012: an Alder 64 chip and a Raster K20X on every node; Titan, 17.6 PFLOPS.",
+  "icon": "public/icons/parts/xk7.png"
+ },
+ {
+  "id": "xc30",
+  "name": "Chippewa XC30",
+  "real": "Cray XC30",
+  "era": "RGB Battlestations / Nov 2012",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 4; Coolant: water; Disk: 1 TB; Price: $200.00T cash (x5 per extra copy); Spec: 2012: water-cooled cabinets on a new network.",
+  "icon": "public/icons/parts/xc30.png"
+ },
+ {
+  "id": "sa-k20x",
+  "name": "Raster K20X",
+  "real": "NVIDIA K20X",
+  "era": "RGB Battlestations / Nov 2012",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (saccel), rack; +30%; Price: $12.00T cash; Spec: 2012: the card in the Titan supercomputer, 1.3 TFLOPS double precision.",
+  "icon": "public/icons/parts/sa-k20x.png"
+ },
+ {
+  "id": "rack-4u8",
+  "name": "Gridbay SYS-4027GR-TR",
+  "real": "Super Micro SYS-4027GR-TR 4U 8-GPU server (mine rig room plan, Dec 3, 2026)",
+  "era": "RGB Battlestations / Nov 2013",
+  "spec": "Fits: BITBARK MINE; 8 card slots; Price: $1.20B cash (x1.35 per extra copy); Spec: A 4U server for eight double-width cards, up to four 1,600 W supplies. Built for GPU computing, and it holds a mine's cards as well.",
+  "icon": "public/icons/parts/rack-4u8.png"
+ },
+ {
+  "id": "rack-t6",
+  "name": "6-card T-slot frame",
+  "real": "No single product: the home-built open mining frame of aluminium T-slot extrusion (2020-series profile) with six cards on PCI Express x1-to-x16 risers. Closest dated product: the Spotswood Open-frame Mining Tray (six GPUs, two PSUs), Jan 2014",
+  "era": "RGB Battlestations / Jun 2014",
+  "spec": "Fits: BITBARK MINE; 6 card slots; Price: $400.00M cash (x1.35 per extra copy); Spec: An open frame of aluminium extrusion for six cards on risers. Miners bolted these together themselves; ready-made T-slot trays for six cards were advertised from January 2014.",
+  "icon": "public/icons/parts/rack-t6.png"
+ },
+ {
+  "id": "raster1080",
+  "name": "Raster 1080 compute card",
+  "real": "NVIDIA 1080",
+  "era": "AI Accelerators / May 2016",
+  "spec": "Fits: BITBARK MINE, TRAINING CLUSTER; 8 GB VRAM; 180 W; Price: $2.00B cash (x1.55 per extra copy); Spec: 8 GB GDDR5X, 180 W, 8.9 TFLOPS FP32. A 1080-class card.",
+  "icon": "public/icons/parts/raster1080.png"
+ },
+ {
+  "id": "tensorP100",
+  "name": "Raster P100",
+  "real": "NVIDIA P100",
+  "era": "AI Accelerators / Jun 2016",
+  "spec": "Fits: TRAINING CLUSTER; 16 GB VRAM; 300 W; Price: $12.00B cash (x1.55 per extra copy); Spec: 16 GB HBM2, 300 W, 21 TFLOPS FP16. A P100 SXM2.",
+  "icon": "public/icons/parts/tensorP100.png"
+ },
+ {
+  "id": "sc-epic7601",
+  "name": "Alder Epic 7601",
+  "real": "AMD EPYC 7601",
+  "era": "Quantum Servers / Jun 2017",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (scpu), rack; +25%; Price: $200.00T cash; Spec: 2017: 32 cores and eight memory channels in one socket.",
+  "icon": "public/icons/parts/sc-epic7601.png"
+ },
+ {
+  "id": "tensorV100",
+  "name": "Raster V100",
+  "real": "NVIDIA V100",
+  "era": "Quantum Servers / Jun 2017",
+  "spec": "Fits: TRAINING CLUSTER; 16 GB VRAM; 300 W; Price: $80.00B cash (x1.55 per extra copy); Spec: 16 GB HBM2, 300 W, 125 TFLOPS on its tensor cores. A V100 SXM2.",
+  "icon": "public/icons/parts/tensorV100.png"
+ },
+ {
+  "id": "rack-t12",
+  "name": "Alphawarm Mining Rig 12",
+  "real": "Alphacool Mining Rig 12 (mine rig room plan, Dec 3, 2026)",
+  "era": "Quantum Servers / May 2018",
+  "spec": "Fits: BITBARK MINE; 12 card slots; Price: $1.50B cash (x1.35 per extra copy); Spec: An open steel frame for twelve cards on two trays, two boards and four supplies. It takes 360 mm radiators too.",
+  "icon": "public/icons/parts/rack-t12.png"
+ },
+ {
+  "id": "rack-t8",
+  "name": "Rosewon't R2030002-0118",
+  "real": "Rosewill R2030002-0118 8-GPU open-air frame (mine rig room plan, Dec 3, 2026)",
+  "era": "Quantum Servers / May 2018",
+  "spec": "Fits: BITBARK MINE; 8 card slots; Price: $800.00M cash (x1.35 per extra copy); Spec: An open-air steel frame for eight cards, two ATX supplies and five 120 mm fans. It stacks.",
+  "icon": "public/icons/parts/rack-t8.png"
+ },
+ {
+  "id": "sc-epyc7742",
+  "name": "Alder Epic 7742",
+  "real": "AMD EPYC 7742",
+  "era": "Quantum Servers / Aug 2019",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (scpu), rack; +28%; Price: $600.00T cash; Spec: 2019: 64 cores from small chiplets, PCI Express 4.0.",
+  "icon": "public/icons/parts/sc-epyc7742.png"
+ },
+ {
+  "id": "sa-cs1",
+  "name": "Cerebral CS-1",
+  "real": "Cerebras CS-1",
+  "era": "Quantum Servers / Nov 2019",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (saccel), rack; +34%; Price: $800.00T cash; Spec: 2019: one chip the size of a whole wafer, 400,000 cores and 1.2 trillion transistors.",
+  "icon": "public/icons/parts/sa-cs1.png"
+ },
+ {
+  "id": "altra",
+  "name": "Ohmpere Altra 1U",
+  "real": "Ampere Altra 1U",
+  "era": "VR Headsets / Mar 2020",
+  "spec": "Fits: RESEARCH SERVERS; Rack server; 250 W; Disk: 2 TB; Price: $1.40Qa cash (x5 per extra copy); Spec: 2020: 80 ARM cores in one socket, 250 W.",
+  "icon": "public/icons/parts/altra.png"
+ },
+ {
+  "id": "fugaku",
+  "name": "Fujisan Fugaku",
+  "real": "Fujitsu Fugaku",
+  "era": "VR Headsets / Jun 2020",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 5; Disk: 2 TB; Price: $6.00Qa cash (x5 per extra copy); Spec: 2020: 158,976 A64FX ARM chips and 442 PFLOPS, the fastest computer for two years.",
+  "icon": "public/icons/parts/fugaku.png"
+ },
+ {
+  "id": "raster3090",
+  "name": "Raster 3090",
+  "real": "NVIDIA 3090",
+  "era": "VR Headsets / Sep 2020",
+  "spec": "Fits: BITBARK MINE, TRAINING CLUSTER; 24 GB VRAM; 350 W; Price: $28.00B cash (x1.55 per extra copy); Spec: 24 GB GDDR6X, 350 W, 35.6 TFLOPS FP32. A 3090-class card.",
+  "icon": "public/icons/parts/raster3090.png"
+ },
+ {
+  "id": "tensorA100",
+  "name": "Raster A100",
+  "real": "NVIDIA A100",
+  "era": "VR Headsets / Nov 2020",
+  "spec": "Fits: TRAINING CLUSTER; 80 GB VRAM; 400 W; Price: $220.00B cash (x1.55 per extra copy); Spec: 80 GB HBM2e, 400 W, 19.5 TFLOPS FP32 and 156 TFLOPS TF32. An A100 80 GB.",
+  "icon": "public/icons/parts/tensorA100.png"
+ },
+ {
+  "id": "raster3060",
+  "name": "Raster 3060",
+  "real": "NVIDIA 3060",
+  "era": "Chatbots / Feb 2021",
+  "spec": "Fits: BITBARK MINE, TRAINING CLUSTER; 12 GB VRAM; 170 W; Price: $3.20B cash (x1.55 per extra copy); Spec: 12 GB GDDR6, 170 W, 12.7 TFLOPS FP32. A 3060-class card.",
+  "icon": "public/icons/parts/raster3060.png"
+ },
+ {
+  "id": "crayex",
+  "name": "Chippewa EX",
+  "real": "Cray EX",
+  "era": "Chatbots / Jun 2021",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 5; Coolant: water; Disk: 2 TB; Price: $10.00Qa cash (x5 per extra copy); Spec: 2021: the line that ran the first exascale machine.",
+  "icon": "public/icons/parts/crayex.png"
+ },
+ {
+  "id": "sa-mi250x",
+  "name": "Alder Instinct MI250X",
+  "real": "AMD Instinct MI250X",
+  "era": "Chatbots / Nov 2021",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (saccel), rack; +38%; Price: $2.50Qa cash; Spec: 2021: two dies and 128 GB of HBM2e; the card in the first exascale computer.",
+  "icon": "public/icons/parts/sa-mi250x.png"
+ },
+ {
+  "id": "z16",
+  "name": "Inland z16",
+  "real": "IBM z16",
+  "era": "Chatbots / Apr 2022",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 2; Disk: 2 TB; Price: $6.00Qa cash (x5 per extra copy); Spec: 2022: a mainframe whose Telum chips each carry an AI accelerator.",
+  "icon": "public/icons/parts/z16.png"
+ },
+ {
+  "id": "tensorH100",
+  "name": "Raster H100",
+  "real": "NVIDIA H100",
+  "era": "Chatbots / Sep 2022",
+  "spec": "Fits: TRAINING CLUSTER; 80 GB VRAM; 700 W; Price: $700.00B cash (x1.55 per extra copy); Spec: 80 GB HBM3, 700 W, 67 TFLOPS FP32 and about 990 TFLOPS TF32. An H100 SXM.",
+  "icon": "public/icons/parts/tensorH100.png"
+ },
+ {
+  "id": "raster4090",
+  "name": "Raster 4090 compute card",
+  "real": "NVIDIA 4090",
+  "era": "Chatbots / Oct 2022",
+  "spec": "Fits: BITBARK MINE, TRAINING CLUSTER; 24 GB VRAM; 450 W; Price: $90.00B cash (x1.55 per extra copy); Spec: 24 GB GDDR6X, 450 W, 82.6 TFLOPS FP32. A 4090-class card.",
+  "icon": "public/icons/parts/raster4090.png"
+ },
+ {
+  "id": "sa-mi300x",
+  "name": "Alder Instinct MI300X",
+  "real": "AMD Instinct MI300X",
+  "era": "AI Superclusters / Dec 2023",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (saccel), rack; +42%; Price: $8.00Qa cash; Spec: 2023: 192 GB of HBM3 on one card.",
+  "icon": "public/icons/parts/sa-mi300x.png"
+ },
+ {
+  "id": "tensorB200",
+  "name": "Raster B200",
+  "real": "NVIDIA B200",
+  "era": "AI Superclusters / Mar 2024",
+  "spec": "Fits: TRAINING CLUSTER; 192 GB VRAM; 1000 W; Price: $2.20T cash (x1.55 per extra copy); Spec: 192 GB HBM3e, about 1,000 W, two dies on one package. A B200-class board.",
+  "icon": "public/icons/parts/tensorB200.png"
+ },
+ {
+  "id": "sa-gb200",
+  "name": "Raster GB200 NVL72 rack",
+  "real": "NVIDIA GB200 NVL72 rack",
+  "era": "AI Superclusters / Mar 2024",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (saccel), rack; +50%; Price: $20.00Qa cash; Spec: 2024: 72 Blackwell chips and 36 Grace CPUs in one liquid-cooled rack, about 120 kW.",
+  "icon": "public/icons/parts/sa-gb200.png"
+ }
+]

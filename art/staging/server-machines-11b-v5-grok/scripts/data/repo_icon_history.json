@@ -1,0 +1,388 @@
+{
+ "alpha8400": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+   "90a74b4 2026-11-21 Chippewa supercomputers, defunct makers' servers, boards and CPUs"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   17
+  ]
+ },
+ "t90": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+   "90a74b4 2026-11-21 Chippewa supercomputers, defunct makers' servers, boards and CPUs"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   19
+  ]
+ },
+ "sc-ppro": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   13
+  ]
+ },
+ "t3e": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+   "90a74b4 2026-11-21 Chippewa supercomputers, defunct makers' servers, boards and CPUs"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   16
+  ]
+ },
+ "origin2000": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+   "90a74b4 2026-11-21 Chippewa supercomputers, defunct makers' servers, boards and CPUs"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   20
+  ]
+ },
+ "asciRed": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   14
+  ]
+ },
+ "e10k": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+   "90a74b4 2026-11-21 Chippewa supercomputers, defunct makers' servers, boards and CPUs"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   18
+  ]
+ },
+ "deepblue": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   12
+  ]
+ },
+ "sm-rdimm": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   17
+  ]
+ },
+ "sc-zeon400": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   17
+  ]
+ },
+ "rack2u": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+   "abebb3a 2026-11-21 Hardware by year and research; servers from 1951; eras to 2024"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   17
+  ]
+ },
+ "corkboard": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   18
+  ]
+ },
+ "dl380": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   15
+  ]
+ },
+ "z900": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   10
+  ]
+ },
+ "rlx": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   15
+  ]
+ },
+ "sc-power4": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   12
+  ]
+ },
+ "earthsim": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   14
+  ]
+ },
+ "bladecenter": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   13
+  ]
+ },
+ "sc-optimon": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   14
+  ]
+ },
+ "xt3": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+   "90a74b4 2026-11-21 Chippewa supercomputers, defunct makers' servers, boards and CPUs"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   18
+  ]
+ },
+ "bgl": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   7
+  ]
+ },
+ "sa-csx600": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   21
+  ]
+ },
+ "t2000": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   15
+  ]
+ },
+ "sm-fbdimm": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   18
+  ]
+ },
+ "sc-5160": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   12
+  ]
+ },
+ "pe2950": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   15
+  ]
+ },
+ "bladeB2": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "cf0630f 2026-11-23 Add the Research Servers room and the approved real-model server icons.",
+   "abebb3a 2026-11-21 Hardware by year and research; servers from 1951; eras to 2024"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   19
+  ]
+ }
+}

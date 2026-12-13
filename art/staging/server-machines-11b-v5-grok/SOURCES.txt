@@ -1,0 +1,29 @@
+Batch 11B reference photos (from /workspace/ref-photos manifest_v2; refsheets refs/refsheet_server11b_1..5.png)
+#37 alpha8400: alpha8400__DEC_AlphaServer_8400.jpg [exact] https://i.ebayimg.com/images/g/600AAOSwti9ke0wE/s-l1600.jpg
+#38 t90: t90__Cray_T90.jpg [exact] https://cray-history.net/wp-content/uploads/2021/08/T90_site.jpg
+#39 sc-ppro: sc-ppro__Intel_Pentium_Pro_200.jpg [exact] https://i.ebayimg.com/images/g/V4kAAOSwY0BgT4m-/s-l1600.jpg
+#40 t3e: t3e__Cray_T3E.jpg [exact] https://cray-history.net/wp-content/uploads/2021/08/CrayT3E_005-site.jpeg
+#41 origin2000: origin2000__SGI_Origin_2000.jpg [exact] https://www.cisl.ucar.edu/sites/default/files/styles/extra_large/public/2021-10/ute.jpeg?itok=46356Q56
+#42 asciRed: asciRed__ASCI_Red.jpg [exact] https://www.top500.org/media/featured/asci_red4_800x600.jpg
+#43 e10k: e10k__Sun_Enterprise_10000_Starfire.jpg [exact] https://www.vintagecomputer.net/pictures/2017/LSSM/Sun_Enterprise-10000.jpg
+#44 deepblue: deepblue__IBM_Deep_Blue.jpg [exact] https://www.thevintagenews.com/wp-content/uploads/sites/65/2017/01/BLmA8shv.jpg
+#45 sm-rdimm: sm-rdimm__128MB_PC100_registered_ECC_DIMM.jpg [exact] https://i.ebayimg.com/images/g/Cn4AAOSwA3dYP9Pb/s-l1600.jpg
+#46 sc-zeon400: sc-zeon400__Intel_Pentium_II_Xeon_400.png [exact] https://i.ebayimg.com/images/g/9fsAAeSwL95pe30e/s-l1600.png
+#47 rack2u: rack2u__Compaq_ProLiant_2U_rack_server_1999.jpg [exact] https://i.ebayimg.com/images/g/fV0AAOSwq7JUHEDV/s-l1600.jpg
+#48 corkboard: corkboard__Google_corkboard_server_trays.jpg [exact] https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/CHM_Artifacts_Google_production_server%2C_a.k.a._corkboard_server_%282635794390%29.jpg/1920px-CHM_Artifacts_Google_production_server%2C_a.k.a._corkboard_server_%282635794390%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+#49 dl380: dl380__Compaq_ProLiant_DL380.jpg [exact] https://cloudninjas.com/cdn/shop/files/HPEProLiantDL380Gen10-Front_16NVMe_ad05079f-eed4-41b6-885f-ee9e1097ef1e.jpg?v=1689603668
+#50 z900: z900__IBM_zSeries_mainframe.jpg [substitute] https://www.club386.com/wp-content/uploads/2021/12/IBM-z9-system.jpg
+#51 rlx: rlx__RLX_Technologies_ServerBlade_324.jpg [exact] https://www.computinghistory.org.uk/userdata/images/large/69/22/product-106922.jpg
+#52 sc-power4: sc-power4__IBM_POWER4_MCM_module.jpg [exact] https://i.ebayimg.com/images/g/QAAAAeSwQjhqP~u8/s-l1600.jpg
+#53 earthsim: earthsim__NEC_Earth_Simulator.jpg [exact] https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Earth_simulator_ES2.jpg/1280px-Earth_simulator_ES2.jpg
+#54 bladecenter: bladecenter__IBM_BladeCenter.jpg [exact] https://www.bsi.uk.com/media/catalog/product/cache/1/thumbnail/1280x960/040ec09b1e35df139433887a97daa66f/h/6/h62_1.jpg
+#55 sc-optimon: sc-optimon__AMD_Opteron_244.jpg [exact] https://tpucdn.com/cpu-specs/images/chips/204-front.small.jpg
+#56 xt3: xt3__Cray_XT3.jpg [exact] https://alchetron.com/cdn/cray-xt3-363106a2-dfa5-448a-b89e-492e4c9e58b-resize-750.jpg
+#57 bgl: bgl__IBM_Blue_Gene_L.jpg [exact] https://assets.ibm.com/is/image/ibm/6319_BlueGeneL?ts=1711716332851&dpr=off
+#58 sa-csx600: sa-csx600__ClearSpeed_Advance_X620_accelerator_board.jpg [exact] https://i.ebayimg.com/images/g/FmQAAOSw3Y9gvSxQ/s-l1600.jpg
+#59 t2000: t2000__Sun_Fire_T2000.jpg [exact] https://dogemicrosystems.ca/pub/Sun/System_Handbook/Sun_syshbk_V3.4/Systems/SunFireT2000_shared/images/SunFireT2000_front_zoom.jpg
+#60 sm-fbdimm: sm-fbdimm__1GB_DDR2_FB-DIMM.jpg [exact] https://i.ebayimg.com/images/g/0n8AAOSw7XZXguVB/s-l1600.jpg
+#61 sc-5160: sc-5160__Intel_Xeon_5160.jpg [exact] https://i.ebayimg.com/images/g/be0AAOSwUCpmfGKw/s-l400.jpg
+#62 pe2950: pe2950__Dell_PowerEdge_2950.jpg [exact] https://i.ebayimg.com/images/g/v-MAAOSwCA5nq-bZ/s-l1600.jpg
+#63 bladeB2: bladeB2__blade_server_2006.jpg [exact] https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/IBM_HS20_blade_server.jpg/500px-IBM_HS20_blade_server.jpg
+Also consulted: repo room sprite public/rooms/servers/sprites/alpha8400.png (origin/main e3d699c) for the inferred alpha8400 cabinet; refs/existing_icons_and_room_sprites.png.

@@ -1,0 +1,290 @@
+[
+ {
+  "id": "tab601",
+  "name": "Inland 601 Multiplying Punch",
+  "real": "IBM 601 Multiplying Punch",
+  "era": "Relay Computers / 1931",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Price: $5 cash (x2.5 per extra copy); Spec: 1931: reads two 8-digit numbers from a punched card, multiplies them with relays and punches the product onto the same card. Plugs into the wall: no generator or air conditioner.",
+  "icon": "public/icons/parts/tab601.png"
+ },
+ {
+  "id": "mark1",
+  "name": "Irwell Mark 1",
+  "real": "Ferranti Mark 1",
+  "era": "Mainframes / Feb 1951",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 1; Disk: 1 MB; Price: $10.00K cash (x5 per extra copy); Spec: 1951: about 4,000 valves, the first commercial computer to be installed.",
+  "icon": "public/icons/parts/mark1.png"
+ },
+ {
+  "id": "ibm701",
+  "name": "Inland 701",
+  "real": "IBM 701",
+  "era": "Transistors / Apr 1952",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 1; Disk: 1 MB; Price: $25.00K cash (x5 per extra copy); Spec: 1952: Inland's first scientific computer, with Williams-tube memory; 19 were built.",
+  "icon": "public/icons/parts/ibm701.png"
+ },
+ {
+  "id": "sm-core",
+  "name": "Core memory plane",
+  "real": "Core memory plane (standard or generic part)",
+  "era": "Transistors / Aug 1953",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (smem), machine room; +5%; Price: $30.00K cash; Spec: 1953: ferrite rings strung on wires; faster and surer than tubes and drums.",
+  "icon": "public/icons/parts/sm-core.png"
+ },
+ {
+  "id": "ibm704",
+  "name": "Inland 704",
+  "real": "IBM 704",
+  "era": "Transistors / May 1954",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 1; Disk: 1 MB; Price: $60.00K cash (x5 per extra copy); Spec: 1954: core memory and floating point in the hardware; FORTRAN was written for it.",
+  "icon": "public/icons/parts/ibm704.png"
+ },
+ {
+  "id": "ibm650",
+  "name": "Inland 650",
+  "real": "IBM 650",
+  "era": "Transistors / Dec 1954",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 1; Disk: 1 MB; Price: $18.00K cash (x5 per extra copy); Spec: 1954: a magnetic drum computer, the first one made by the thousand (about 2,000).",
+  "icon": "public/icons/parts/ibm650.png"
+ },
+ {
+  "id": "ibm1401",
+  "name": "Inland 1401",
+  "real": "IBM 1401",
+  "era": "Silicon Still / Oct 1959",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 1; Disk: 5 MB; Price: $150.00K cash (x5 per extra copy); Spec: 1959: a transistor business computer; more than 12,000 were built.",
+  "icon": "public/icons/parts/ibm1401.png"
+ },
+ {
+  "id": "ibm7090",
+  "name": "Inland 7090",
+  "real": "IBM 7090",
+  "era": "Silicon Still / Nov 1959",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 1; Disk: 5 MB; Price: $300.00K cash (x5 per extra copy); Spec: 1959: more than 50,000 transistors, about six times the valve machine it replaced.",
+  "icon": "public/icons/parts/ibm7090.png"
+ },
+ {
+  "id": "pdp1",
+  "name": "Maynard PDP-1",
+  "real": "DEC PDP-1",
+  "era": "Silicon Still / Dec 1959",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 1; Disk: 1 MB; Price: $120.00K cash (x5 per extra copy); Spec: 1959: 18-bit, first shown in December; Spacewar! was written on one.",
+  "icon": "public/icons/parts/pdp1.png"
+ },
+ {
+  "id": "cdc6600",
+  "name": "Command Data 6600",
+  "real": "Control Data 6600",
+  "era": "Integrated Circuits / Sep 1964",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 2; Disk: 7 MB; Price: $6.00M cash (x5 per extra copy); Spec: 1964: the first successful supercomputer, about 3 MFLOPS, designed by Seymour Cray.",
+  "icon": "public/icons/parts/cdc6600.png"
+ },
+ {
+  "id": "pdp8",
+  "name": "Maynard PDP-8",
+  "real": "DEC PDP-8",
+  "era": "Integrated Circuits / Mar 1965",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 1; Disk: 7 MB; Price: $1.20M cash (x5 per extra copy); Spec: 1965: a 12-bit minicomputer for $18,500, the first under $20,000.",
+  "icon": "public/icons/parts/pdp8.png"
+ },
+ {
+  "id": "sm-2361",
+  "name": "Inland 2361 core storage",
+  "real": "IBM 2361 core storage",
+  "era": "Integrated Circuits / Apr 1965",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (smem), machine room; +8%; Price: $6.00M cash; Spec: 1965: a cabinet of 1 or 2 MB of core for the bigger 360s.",
+  "icon": "public/icons/parts/sm-2361.png"
+ },
+ {
+  "id": "s360",
+  "name": "Inland 360/50",
+  "real": "IBM 360/50",
+  "era": "Integrated Circuits / Apr 1965",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 1; Disk: 7 MB; Price: $3.00M cash (x5 per extra copy); Spec: 1965: one of a family of machines that all ran the same programs.",
+  "icon": "public/icons/parts/s360.png"
+ },
+ {
+  "id": "pdp10",
+  "name": "Maynard PDP-10",
+  "real": "DEC PDP-10",
+  "era": "Microprocessors / Jun 1967",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 1; Disk: 7 MB; Price: $3.00M cash (x5 per extra copy); Spec: 1967: a 36-bit timesharing machine, the computer on many early ARPANET sites.",
+  "icon": "public/icons/parts/pdp10.png"
+ },
+ {
+  "id": "cdc7600",
+  "name": "Command Data 7600",
+  "real": "Control Data 7600",
+  "era": "Microprocessors / Jun 1969",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 2; Disk: 100 MB; Price: $12.00M cash (x5 per extra copy); Spec: 1969: 36.4 MHz and pipelined, the fastest machine until the Chippewa 1.",
+  "icon": "public/icons/parts/cdc7600.png"
+ },
+ {
+  "id": "pdp1120",
+  "name": "Maynard 11/20",
+  "real": "DEC 11/20",
+  "era": "Microprocessors / Jun 1970",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 1; Disk: 100 MB; Price: $10.00M cash (x5 per extra copy); Spec: 1970: a 16-bit minicomputer in one cabinet.",
+  "icon": "public/icons/parts/pdp1120.png"
+ },
+ {
+  "id": "sm-mos145",
+  "name": "Inland 370/145 MOS memory",
+  "real": "IBM 370/145 MOS memory",
+  "era": "Microprocessors / Oct 1970",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (smem), machine room; +10%; Price: $25.00M cash; Spec: 1970: Inland's first main memory on chips instead of cores, for the 370/145.",
+  "icon": "public/icons/parts/sm-mos145.png"
+ },
+ {
+  "id": "cray1",
+  "name": "Chippewa 1",
+  "real": "Cray 1",
+  "era": "Home Computers / Mar 1976",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 2; Coolant: freon; Disk: 100 MB; Price: $1.00B cash (x5 per extra copy); Spec: 1976: 80 MHz, 160 MFLOPS, Freon-cooled, about 115 kW; the benches round it hide the power supplies.",
+  "icon": "public/icons/parts/cray1.png"
+ },
+ {
+  "id": "sa-ap120b",
+  "name": "Driftpoint AP-120B",
+  "real": "Floating Point Systems AP-120B",
+  "era": "Home Computers / Jun 1976",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (saccel), machine room; +6%; Price: $2.00B cash; Spec: 1976: an array processor beside a host computer, 12 MFLOPS for the price of a mini.",
+  "icon": "public/icons/parts/sa-ap120b.png"
+ },
+ {
+  "id": "tandem",
+  "name": "Tandemonium NonStop",
+  "real": "Tandem NonStop",
+  "era": "Home Computers / Jun 1976",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 1; Disk: 100 MB; Price: $600.00M cash (x5 per extra copy); Spec: 1976: paired processors that keep running when one fails; banks ran their ATMs on it.",
+  "icon": "public/icons/parts/tandem.png"
+ },
+ {
+  "id": "vax780",
+  "name": "Maynard 11/780",
+  "real": "DEC 11/780",
+  "era": "Home Computers / Oct 1977",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 1; Disk: 100 MB; Price: $400.00M cash (x5 per extra copy); Spec: 1977: 32-bit; its speed became the yardstick called 1 MIPS.",
+  "icon": "public/icons/parts/vax780.png"
+ },
+ {
+  "id": "ibm3081",
+  "name": "Inland 3081",
+  "real": "IBM 3081",
+  "era": "Supercomputers / Nov 1980",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 2; Disk: 2.52 GB; Price: $1.50B cash (x5 per extra copy); Spec: 1980: chips packed in water-cooled Thermal Conduction Modules.",
+  "icon": "public/icons/parts/ibm3081.png"
+ },
+ {
+  "id": "sa-fps164",
+  "name": "Driftpoint FPS-164",
+  "real": "Floating Point Systems FPS-164",
+  "era": "Supercomputers / Jun 1981",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (saccel), machine room; +10%; Price: $8.00B cash; Spec: 1981: 64-bit attached processor, a small supercomputer for the machine room.",
+  "icon": "public/icons/parts/sa-fps164.png"
+ },
+ {
+  "id": "xmp",
+  "name": "Chippewa X-MP/48",
+  "real": "Cray X-MP/48",
+  "era": "Workstations / Jun 1984",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 3; Coolant: freon; Disk: 1 GB; Price: $5.00B cash (x5 per extra copy); Spec: 1984: up to four processors at 105 MHz, 200 MFLOPS each; about $15 million.",
+  "icon": "public/icons/parts/xmp.png"
+ },
+ {
+  "id": "ibm3090",
+  "name": "Inland 3090",
+  "real": "IBM 3090",
+  "era": "Workstations / Feb 1985",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 2; Disk: 2.52 GB; Price: $12.00B cash (x5 per extra copy); Spec: 1985: the high-end mainframe after the 3081, with optional vector units.",
+  "icon": "public/icons/parts/ibm3090.png"
+ },
+ {
+  "id": "microvax",
+  "name": "Maynard MicroVAX II",
+  "real": "DEC MicroVAX II",
+  "era": "Workstations / May 1985",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 1; Disk: 1 GB; Price: $2.00B cash (x5 per extra copy); Spec: 1985: the VAX on one chip, in a cabinet that fits under a desk.",
+  "icon": "public/icons/parts/microvax.png"
+ },
+ {
+  "id": "cray2",
+  "name": "Chippewa 2",
+  "real": "Cray 2",
+  "era": "Workstations / Jun 1985",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 2; Coolant: fluorinert; Disk: 1 GB; Price: $20.00B cash (x5 per extra copy); Spec: 1985: four processors, 1.9 GFLOPS, its boards bathed in Fluorinert.",
+  "icon": "public/icons/parts/cray2.png"
+ },
+ {
+  "id": "cm2",
+  "name": "Thinking Engines CM-2",
+  "real": "Thinking Machines CM-2",
+  "era": "Laptops / Apr 1987",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 2; Disk: 2.52 GB; Price: $30.00B cash (x5 per extra copy); Spec: 1987: 65,536 one-bit processors in a black cube of blinking red lights.",
+  "icon": "public/icons/parts/cm2.png"
+ },
+ {
+  "id": "ymp",
+  "name": "Chippewa Y-MP",
+  "real": "Cray Y-MP",
+  "era": "Laptops / Jun 1988",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 2; Coolant: water; Disk: 2.52 GB; Price: $60.00B cash (x5 per extra copy); Spec: 1988: eight processors, 333 MFLOPS each, liquid-cooled.",
+  "icon": "public/icons/parts/ymp.png"
+ },
+ {
+  "id": "as400",
+  "name": "Inland AS/400",
+  "real": "IBM AS/400",
+  "era": "Laptops / Jun 1988",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 1; Disk: 2.52 GB; Price: $40.00B cash (x5 per extra copy); Spec: 1988: a midrange business computer with its database built in.",
+  "icon": "public/icons/parts/as400.png"
+ },
+ {
+  "id": "towerT4",
+  "name": "Rackhaus Tower T4",
+  "real": "(generic) Tower T4",
+  "era": "Dial-up Web / Jun 1989",
+  "spec": "Fits: RESEARCH SERVERS; Rack server; 300 W; Disk: 2.52 GB; Price: $4.00B cash (x5 per extra copy); Spec: 1989: a tower server with a 486 chip, 300 W.",
+  "icon": "public/icons/parts/towerT4.png"
+ },
+ {
+  "id": "systempro",
+  "name": "Compass SystemPro",
+  "real": "Compaq SystemPro",
+  "era": "Dial-up Web / Nov 1989",
+  "spec": "Fits: RESEARCH SERVERS; Rack server; 350 W; Disk: 2.52 GB; Price: $5.00B cash (x5 per extra copy); Spec: 1989: the first true PC server: two 486 chips and a disk array.",
+  "icon": "public/icons/parts/systempro.png"
+ },
+ {
+  "id": "c90",
+  "name": "Chippewa C90",
+  "real": "Cray C90",
+  "era": "Dial-up Web / Jun 1991",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 3; Coolant: water; Disk: 2.52 GB; Price: $200.00B cash (x5 per extra copy); Spec: 1991: sixteen processors, 16 GFLOPS at peak.",
+  "icon": "public/icons/parts/c90.png"
+ },
+ {
+  "id": "cm5",
+  "name": "Thinking Engines CM-5",
+  "real": "Thinking Machines CM-5",
+  "era": "Dial-up Web / Oct 1991",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 2; Disk: 2.52 GB; Price: $150.00B cash (x5 per extra copy); Spec: 1991: black cabinets with walls of red lights, up to 1,024 processors.",
+  "icon": "public/icons/parts/cm5.png"
+ },
+ {
+  "id": "t3d",
+  "name": "Chippewa T3D",
+  "real": "Cray T3D",
+  "era": "Multimedia PCs / Sep 1993",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 3; Coolant: water; Disk: 2.52 GB; Price: $500.00B cash (x5 per extra copy); Spec: 1993: up to 2,048 small processors working together.",
+  "icon": "public/icons/parts/t3d.png"
+ },
+ {
+  "id": "beowulf",
+  "name": "Beowulf cluster",
+  "real": "Beowulf cluster (standard or generic part)",
+  "era": "3D Accelerators / Jun 1994",
+  "spec": "Fits: RESEARCH SERVERS; Rack server; 1600 W; Disk: 2.52 GB; Price: $15.00B cash (x5 per extra copy); Spec: 1994: sixteen ordinary 486 PCs on 10 Mbit Ethernet working as one machine.",
+  "icon": "public/icons/parts/beowulf.png"
+ }
+]

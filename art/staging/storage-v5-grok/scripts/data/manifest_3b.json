@@ -1,0 +1,240 @@
+{
+ "order": [
+  "iodrive",
+  "hdd1t",
+  "d-7k1000",
+  "d-spinpoint",
+  "d-vraptor",
+  "d-x25m",
+  "pod",
+  "d-vertex",
+  "d-3tb",
+  "d-840pro",
+  "he6",
+  "d-850evo",
+  "flasharray",
+  "ssd2t",
+  "d-950pro",
+  "d-10tb",
+  "d-900p",
+  "d-mx500",
+  "d-mp600",
+  "d-970evo",
+  "d-18tb",
+  "d-980pro",
+  "d-sn850",
+  "d-990pro",
+  "d-t700",
+  "d-24tb"
+ ],
+ "items": {
+  "iodrive": {
+   "real": "Fusion-io ioDrive",
+   "photo": "iodrive__Fusion-io_ioDrive.jpg",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/SanDisk_Fusion_ioMemory_PX600-5200_PCI-E_SSD.jpg/1920px-SanDisk_Fusion_ioMemory_PX600-5200_PCI-E_SSD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  },
+  "hdd1t": {
+   "real": "Hitachi Deskstar 7K1000 1TB",
+   "photo": "hitachi-7k1000__Hitachi_Deskstar_7K1000.webp",
+   "src": "https://c1.neweggimages.com/productimage/nb640/22-145-532-03.jpg",
+   "status": "shared (family hitachi-7k1000)",
+   "family": "hitachi-7k1000",
+   "notes": "reused photo from box; generic part: representative photo; photo shared with: d-7k1000 hdd1t"
+  },
+  "d-7k1000": {
+   "real": "Hitachi Deskstar 7K1000",
+   "photo": "hitachi-7k1000__Hitachi_Deskstar_7K1000.webp",
+   "src": "https://c1.neweggimages.com/productimage/nb640/22-145-532-03.jpg",
+   "status": "shared (family hitachi-7k1000)",
+   "family": "hitachi-7k1000",
+   "notes": "photo shared with: d-7k1000 hdd1t"
+  },
+  "d-spinpoint": {
+   "real": "Samsung SpinPoint F1",
+   "photo": "d-spinpoint__Samsung_SpinPoint_F1.jpg",
+   "src": "https://cdn.mos.cms.futurecdn.net/YpfGDEBdXhiaX7zCYTNowE-1200-80.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  },
+  "d-vraptor": {
+   "real": "Western Digital VelociRaptor",
+   "photo": "d-vraptor__Western_Digital_VelociRaptor.jpg",
+   "src": "https://static.tweaktown.com/news/2/3/23587_47_western_digital_releases_new_velociraptor_hard_drive_a_1tb_10_000rpm_monster.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  },
+  "d-x25m": {
+   "real": "Intel X25-M",
+   "photo": "d-x25m__Intel_X25-M.jpg",
+   "src": "https://static.tweaktown.com/content/3/6/3682_03_full.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  },
+  "pod": {
+   "real": "Backblaze Storage Pod",
+   "photo": "pod__Backblaze_Storage_Pod.jpg",
+   "src": "box:/workspace/mockups/rooms/server-storage/ref/pod_2.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": "reused photo from box"
+  },
+  "d-vertex": {
+   "real": "OCZ Vertex",
+   "photo": "d-vertex__OCZ_Vertex.jpg",
+   "src": "https://www.techspot.com/articles-info/543/images/Image_05.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  },
+  "d-3tb": {
+   "real": "Seagate Barracuda XT 3TB",
+   "photo": "d-3tb__Seagate_Barracuda_XT_3TB.jpg",
+   "src": "https://i.ebayimg.com/images/g/l~EAAOSw6rZf1mG4/s-l1600.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  },
+  "d-840pro": {
+   "real": "Samsung 840 Pro",
+   "photo": "d-840pro__Samsung_840_Pro.jpg",
+   "src": "https://www.techspot.com/articles-info/578/images/Image_03.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  },
+  "he6": {
+   "real": "Hitachi Ultrastar He6",
+   "photo": "he6__Hitachi_Ultrastar_He6.jpg",
+   "src": "https://i.ebayimg.com/images/g/lRoAAOSwt0djdMC9/s-l640.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  },
+  "d-850evo": {
+   "real": "Samsung 850 Evo",
+   "photo": "d-850evo__Samsung_850_Evo.jpg",
+   "src": "https://www.techspot.com/images/products/2014/storage/ssd/org/2015-11-27-product.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  },
+  "flasharray": {
+   "real": "Pure Storage FlashArray//m",
+   "photo": "flasharray__Pure_Storage_FlashArray_m.jpg",
+   "src": "https://healthtechmagazine.net/sites/healthtechmagazine.net/files/styles/content_body/public/2019-08/HT_Q219_PR-Breeden-PureStorageFlashArray_m50-product.jpg?itok=asnVFYvo",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  },
+  "ssd2t": {
+   "real": "Samsung 850 Pro",
+   "photo": "ssd2t__Samsung_850_Pro.jpg",
+   "src": "https://sammyhub.com/wp-content/uploads/2015/07/850-pro-2tb.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": "retail box shot"
+  },
+  "d-950pro": {
+   "real": "Samsung 950 Pro",
+   "photo": "d-950pro__Samsung_950_Pro.jpg",
+   "src": "https://www.techspot.com/articles-info/1101/images/Image_02S.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  },
+  "d-10tb": {
+   "real": "Seagate IronWolf 10TB",
+   "photo": "d-10tb__Seagate_IronWolf_10TB.jpg",
+   "src": "https://static.tweaktown.com/content/7/8/7884_999_seagate-ironwolf-10tb-nas-hdd-review_full.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  },
+  "d-900p": {
+   "real": "Intel Optane SSD 900P PCIe card",
+   "photo": "d-900p__Intel_Optane_SSD_900P_PCIe_card.jpg",
+   "src": "https://i.ebayimg.com/images/g/0wUAAOSwUJxnBsAC/s-l1600.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  },
+  "d-mx500": {
+   "real": "Crucial MX500",
+   "photo": "d-mx500__Crucial_MX500.jpg",
+   "src": "https://tpucdn.com/ssd-specs/images/d/76-package.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  },
+  "d-mp600": {
+   "real": "Corsair MP600 NVMe SSD",
+   "photo": "d-mp600__Corsair_MP600_NVMe_SSD.jpg",
+   "src": "https://images.kabum.com.br/produtos/fotos/sync_mirakl/1078174/xlarge/SSD-Corsair-Mp600-Gs-Nvme-PCie-4-0-1TB-Cssd-f1000gbmp600gs-M-2-2280-Leitura-4800mb-s-Interno-Gamer-Ps5-PC_1790797728.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  },
+  "d-970evo": {
+   "real": "Samsung 970 Evo Plus",
+   "photo": "d-970evo__Samsung_970_Evo_Plus.jpg",
+   "src": "box:/workspace/mockups/next-candidates12/ref/970evo.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": "reused photo from box"
+  },
+  "d-18tb": {
+   "real": "Seagate Exos 18TB",
+   "photo": "d-18tb__Seagate_Exos_18TB.jpg",
+   "src": "https://i.ebayimg.com/images/g/TJMAAeSwI8Nq-LS7/s-l500.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  },
+  "d-980pro": {
+   "real": "Samsung 980 Pro",
+   "photo": "d-980pro__Samsung_980_Pro.jpg",
+   "src": "box:/workspace/mockups/next-candidates12/ref/980pro.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": "reused photo from box"
+  },
+  "d-sn850": {
+   "real": "Western Digital Black SN850",
+   "photo": "d-sn850__Western_Digital_Black_SN850.jpg",
+   "src": "https://i.ebayimg.com/images/g/~qsAAOSwtz5lJqX4/s-l1600.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  },
+  "d-990pro": {
+   "real": "Samsung 990 Pro",
+   "photo": "d-990pro__Samsung_990_Pro.jpg",
+   "src": "box:/workspace/mockups/next-candidates12/ref/990pro.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": "reused photo from box"
+  },
+  "d-t700": {
+   "real": "Crucial T700",
+   "photo": "d-t700__Crucial_T700.jpg",
+   "src": "https://m.media-amazon.com/images/I/51lrltzVKDL.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  },
+  "d-24tb": {
+   "real": "Seagate IronWolf Pro 24TB",
+   "photo": "d-24tb__Seagate_IronWolf_Pro_24TB.jpg",
+   "src": "https://cdn.mos.cms.futurecdn.net/neMAqNhvDwiZWMEbrXHu8V.jpg",
+   "status": "exact",
+   "family": "",
+   "notes": ""
+  }
+ }
+}

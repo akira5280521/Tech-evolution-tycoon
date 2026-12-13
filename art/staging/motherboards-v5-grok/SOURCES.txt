@@ -1,0 +1,1 @@
+Reference photos: manifest_final.csv category 'Motherboards and systems', /workspace/rp/8. Reference only; icons are procedural hand-placed pixels (Pillow).

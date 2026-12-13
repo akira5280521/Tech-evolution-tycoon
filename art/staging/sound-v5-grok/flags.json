@@ -1,0 +1,649 @@
+{
+ "s-typetalk": {
+  "name": "Vocalbox Type 'N Talk",
+  "real": "Votrax Type 'N Talk",
+  "year": "Jun 1981",
+  "view": "external box, straight front elevation",
+  "photo": "s-typetalk__Votrax_Type_N_Talk.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "Photo is a 3/4 shot of the connector panel (ON/OFF, POWER DIN, DB25 serial, BAUD SELECT, SPEAKER); that panel drawn as the straight front elevation; panel text not drawn.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-typetalk.png",
+  "repo_history": [
+   "9088e01|2026-12-09|Mixed batch 1 v1 (storage, memory, networking, sound; oldest first) and",
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f|2026-11-29|Wire the 105 first-draft icons for the audit parts"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-echo2": {
+  "name": "Avenue Electronics Echo II",
+  "real": "Street Electronics Echo II",
+  "year": "Feb 1982",
+  "view": "Apple II card, component side flat, 50-pin tab bottom right (no bracket, as on the real card)",
+  "photo": "s-echo2__Street_Electronics_Echo_II.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "Photo is a B/W print ad showing the external ECHO GP box, not the Echo II card. Card drawn as an INFERRED generic Apple II speech card (TMS5200-size chip, DIP row, header, 50-pin tab).",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-echo2.png",
+  "repo_history": [
+   "cdfdaca|2026-12-09|Art v3: standalone pieces only (no coolers, sockets, cables, packaging)",
+   "1c3ad9e|2026-12-09|Sleek expansion-card proportions (about 2:1) for every card, plus Local",
+   "26635f7|2026-12-09|5-category batch A v1 (CPUs, cards, storage, memory, sound; oldest firs",
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f|2026-11-29|Wire the 105 first-draft icons for the audit parts"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)",
+  "decision": "Andrew, Dec 12, 2026: s-echo2: Keep as drawn (inferred Apple II speech card; ad-photo note in flags.json). Andrew, Dec 12, 2026: Apple II cards (s-echo2, s-mockingboard): Approved as drawn (no bracket, 50-pin tab bottom-right)."
+ },
+ "s-mockingboard": {
+  "name": "Sugar Micro Mockingboard",
+  "real": "Sweet Micro Systems Mockingboard",
+  "year": "Jun 1983",
+  "view": "Apple II card, component side flat, 50-pin tab bottom right (no bracket, as on the real card)",
+  "photo": "s-mockingboard__Sweet_Micro_Systems_Mockingboard.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "Card photographed rotated beside its manual; layout from photo (2 big AY-3-8910-size chips, orange caps). Apple II card has no bracket.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-mockingboard.png",
+  "repo_history": [
+   "cdfdaca|2026-12-09|Art v3: standalone pieces only (no coolers, sockets, cables, packaging)",
+   "1c3ad9e|2026-12-09|Sleek expansion-card proportions (about 2:1) for every card, plus Local",
+   "26635f7|2026-12-09|5-category batch A v1 (CPUs, cards, storage, memory, sound; oldest firs",
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f|2026-11-29|Wire the 105 first-draft icons for the audit parts"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)",
+  "decision": "Andrew, Dec 12, 2026: Apple II cards (s-echo2, s-mockingboard): Approved as drawn (no bracket, 50-pin tab bottom-right)."
+ },
+ "s-covox": {
+  "name": "Covoice Speech Thing",
+  "real": "Covox Speech Thing",
+  "year": "Jun 1987",
+  "view": "printer-port dongle, straight top-down",
+  "photo": "s-covox__Covox_Speech_Thing.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "Photo is a modern DIY reproduction (resistor-ladder board + red DIP switch + jack) not the 1987 original moulded plug; drawn per photo top-down; colours from photo.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-covox.png",
+  "repo_history": [
+   "cdfdaca|2026-12-09|Art v3: standalone pieces only (no coolers, sockets, cables, packaging)",
+   "5b3a9c8|2026-12-09|5-category batch C v1: nine CPUs, cards, storage, memory and sound, plu",
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2|2026-11-21|Bench stage 3: drives by interface generation, removable drives, networ"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)",
+  "decision": "Andrew, Dec 12, 2026: s-covox: Keep as drawn per photo (modern replica note in flags.json)."
+ },
+ "s-mt32": {
+  "name": "Rolando MT-32",
+  "real": "Roland MT-32",
+  "year": "Jun 1987",
+  "view": "external box, straight front elevation",
+  "photo": "s-mt32__Roland_MT-32.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "reused photo from box",
+  "flag": "Manifest: photo reused from box listing. 3/4 photo; front panel drawn flat (green LCD, 2x3 + 2 buttons, master volume knob); Roland/MT-32 text not drawn.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-mt32.png",
+  "repo_history": [
+   "5b3a9c8|2026-12-09|5-category batch C v1: nine CPUs, cards, storage, memory and sound, plu",
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f|2026-11-29|Wire the 105 first-draft icons for the audit parts"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-adlib": {
+  "name": "Ad Libitum Music Card",
+  "real": "AdLib Music Card",
+  "year": "Aug 1987",
+  "view": "component side flat, fingers down, ISA bracket RIGHT",
+  "photo": "s-adlib__AdLib_Music_Card.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "Layout from photo; AdLib note logo -> plain white block (no mark).",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-adlib.png",
+  "repo_history": [
+   "5b3a9c8|2026-12-09|5-category batch C v1: nine CPUs, cards, storage, memory and sound, plu",
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "2b9d5a6|2026-11-21|Bench stage 2: graphics, sound, power supplies, cases, coprocessors, bo"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved); NOTE a pre-v5 mockup of this card was approved Dec 2-3 (next-five-3/4/6/7) but never wired into public/"
+ },
+ "s-cms": {
+  "name": "Creativox Music System",
+  "real": "Creative Music System",
+  "year": "Aug 1987",
+  "view": "component side flat, fingers down, ISA bracket RIGHT",
+  "photo": "s-cms__Creative_Music_System_Game_Blaster.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "Photo is a Game Blaster (CMS retail name); 2 SAA1099-size chips, buzzer, 6 DIP sockets per photo.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-cms.png",
+  "repo_history": [
+   "5b3a9c8|2026-12-09|5-category batch C v1: nine CPUs, cards, storage, memory and sound, plu",
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f|2026-11-29|Wire the 105 first-draft icons for the audit parts"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-lapc": {
+  "name": "Rolando LAPC-I",
+  "real": "Roland LAPC-I",
+  "year": "Jun 1989",
+  "view": "component side flat, fingers down, ISA bracket RIGHT",
+  "photo": "s-lapc__Roland_LAPC-I.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "reused photo from box",
+  "flag": "Manifest: photo reused from box listing. Long ISA per photo; MIDI port drawn as DB15-style connector (flag: exact bracket connector unverified).",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-lapc.png",
+  "repo_history": [
+   "cdfdaca|2026-12-09|Art v3: standalone pieces only (no coolers, sockets, cables, packaging)",
+   "5b3a9c8|2026-12-09|5-category batch C v1: nine CPUs, cards, storage, memory and sound, plu",
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2|2026-11-21|Bench stage 3: drives by interface generation, removable drives, networ"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-sb": {
+  "name": "Creativox Blare 1.0",
+  "real": "Creative Blaster 1.0",
+  "year": "Nov 1989",
+  "view": "component side flat, fingers down, ISA bracket RIGHT",
+  "photo": "s-sb__Sound_Blaster_1.0_CT1310_ISA_card.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "WRONG PHOTO in manifest (shows an S3 VGA card). Substituted the CT1320B Sound Blaster 1.0 photo used for the Dec 2 approved mockup (refs/alt/s-sb_alt__Soundblaster-1.0-ct1320.jpg).",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-sb.png",
+  "repo_history": [
+   "5b3a9c8|2026-12-09|5-category batch C v1: nine CPUs, cards, storage, memory and sound, plu",
+   "80dc845|2026-12-08|Batch 3a: photo colour check on the six reworked icons; log the owner's",
+   "cb4ed65|2026-12-08|Batch 3a rework: distinct sound-card silhouettes, beige ball mouse vs r",
+   "254d00c|2026-12-08|Icon batch 3a: parody product lines in names; their nine icons redrawn",
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "2b9d5a6|2026-11-21|Bench stage 2: graphics, sound, power supplies, cases, coprocessors, bo"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved); NOTE a pre-v5 mockup of this card was approved Dec 2-3 (next-five-3/4/6/7) but never wired into public/",
+  "decision": "Andrew, Dec 12, 2026: s-sb: Keep as drawn from the CT1320B photo (manifest S3 mismatch noted in flags.json)."
+ },
+ "s-dss": {
+  "name": "Castle Sound Source",
+  "real": "Disney Sound Source",
+  "year": "Jun 1990",
+  "view": "external box, straight front elevation",
+  "photo": "s-dss__Disney_Sound_Source.png",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "Photo is a modern replica board (DB25 + DIP switches + USB), not the 1990 original. Drawn as the original ivory speaker box + DB25 dongle from the catalog description (INFERRED shape).",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-dss.png",
+  "repo_history": [
+   "cdfdaca|2026-12-09|Art v3: standalone pieces only (no coolers, sockets, cables, packaging)",
+   "5b3a9c8|2026-12-09|5-category batch C v1: nine CPUs, cards, storage, memory and sound, plu",
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2|2026-11-21|Bench stage 3: drives by interface generation, removable drives, networ"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)",
+  "decision": "Andrew, Dec 12, 2026: s-dss: Keep as drawn (ivory speaker + DB25 dongle per catalog; replica/inferred note in flags.json)."
+ },
+ "s-sbpro": {
+  "name": "Creativox Blare Pro",
+  "real": "Creative Blaster Pro",
+  "year": "Jun 1991",
+  "view": "component side flat, fingers down, ISA bracket RIGHT",
+  "photo": "s-sbpro__Sound_Blaster_Pro_CT1330_ISA_card.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "CT1330 per photo; 8-bit tongue + IRQ-10 stub drawn as photographed; parody text not drawn.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-sbpro.png",
+  "repo_history": [
+   "5b3a9c8|2026-12-09|5-category batch C v1: nine CPUs, cards, storage, memory and sound, plu",
+   "80dc845|2026-12-08|Batch 3a: photo colour check on the six reworked icons; log the owner's",
+   "cb4ed65|2026-12-08|Batch 3a rework: distinct sound-card silhouettes, beige ball mouse vs r",
+   "254d00c|2026-12-08|Icon batch 3a: parody product lines in names; their nine icons redrawn",
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2|2026-11-21|Bench stage 3: drives by interface generation, removable drives, networ"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved); NOTE a pre-v5 mockup of this card was approved Dec 2-3 (next-five-3/4/6/7) but never wired into public/"
+ },
+ "s-pas": {
+  "name": "Media Mirage Pro Audio Spectrum",
+  "real": "Media Vision Pro Audio Spectrum",
+  "year": "Jun 1991",
+  "view": "component side flat, fingers down, ISA bracket RIGHT",
+  "photo": "s-pas__Media_Vision_Pro_Audio_Spectrum.webp",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "Webp photo, cropped; IDC header left edge, 2 big chips, 4 jacks + DB15 per photo; PCB drawn blue-green for separation.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-pas.png",
+  "repo_history": [
+   "5b3a9c8|2026-12-09|5-category batch C v1: nine CPUs, cards, storage, memory and sound, plu",
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2|2026-11-21|Bench stage 3: drives by interface generation, removable drives, networ"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-sc55": {
+  "name": "Rolando SC-55",
+  "real": "Roland SC-55",
+  "year": "Jun 1991",
+  "view": "external box, straight front elevation",
+  "photo": "s-sc55__Roland_SC-55.png",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "Photo is the SC-55mkII (revision mismatch vs SC-55). 3/4 top view; front panel drawn flat (LCD, 8 buttons, MIDI/phones/volume); orange band = abstract model strip, no text.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-sc55.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4|2026-11-29|Bench and servers: P1 audit parts, a supply for every PC, memory gaps, "
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)",
+  "decision": "Andrew, Dec 12, 2026: s-sc55: Keep as drawn (SC-55mkII revision note in flags.json)."
+ },
+ "s-sb16": {
+  "name": "Creativox Blare 16",
+  "real": "Creative Blaster 16",
+  "year": "Jun 1992",
+  "view": "component side flat, fingers down, ISA bracket RIGHT",
+  "photo": "s-sb16__Creative_Sound_Blaster_16.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "Layout from photo; SB logo plate -> plain white block; cyan/red/cyan jacks from photo.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-sb16.png",
+  "repo_history": [
+   "80dc845|2026-12-08|Batch 3a: photo colour check on the six reworked icons; log the owner's",
+   "cb4ed65|2026-12-08|Batch 3a rework: distinct sound-card silhouettes, beige ball mouse vs r",
+   "254d00c|2026-12-08|Icon batch 3a: parody product lines in names; their nine icons redrawn",
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "2b9d5a6|2026-11-21|Bench stage 2: graphics, sound, power supplies, cases, coprocessors, bo"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved); NOTE a pre-v5 mockup of this card was approved Dec 2-3 (next-five-3/4/6/7) but never wired into public/"
+ },
+ "s-gus": {
+  "name": "Gravy UltraSound",
+  "real": "Gravis UltraSound",
+  "year": "Oct 1992",
+  "view": "component side flat, fingers down, ISA bracket RIGHT",
+  "photo": "s-gus__Gravis_UltraSound.png",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "Angled photo on anti-static foil (rectified by eye); red PCB, 8 RAM chips left, GF1-size chip, white label block.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-gus.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "2b9d5a6|2026-11-21|Bench stage 2: graphics, sound, power supplies, cases, coprocessors, bo"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved); NOTE a pre-v5 mockup of this card was approved Dec 2-3 (next-five-3/4/6/7) but never wired into public/"
+ },
+ "s-awe32": {
+  "name": "Creativox AWE32",
+  "real": "Creative AWE32",
+  "year": "Jun 1994",
+  "view": "component side flat, fingers down, ISA bracket RIGHT",
+  "photo": "s-awe32__Creative_Sound_Blaster_AWE32.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "RETAIL BOX photo only. Card layout INFERRED from the CT3900 (2 SIMM sockets, EMU8000 + CT chips, IDE/CD headers, 3 jacks + DB15).",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-awe32.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "2b9d5a6|2026-11-21|Bench stage 2: graphics, sound, power supplies, cases, coprocessors, bo"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)",
+  "decision": "Andrew, Dec 12, 2026: s-awe32: Keep as drawn (inferred CT3900 layout from box photo noted in flags.json)."
+ },
+ "s-soundscape": {
+  "name": "Unsoniq Soundscape",
+  "real": "Ensoniq Soundscape",
+  "year": "Jun 1994",
+  "view": "component side flat, fingers down, ISA bracket RIGHT",
+  "photo": "s-soundscape__Ensoniq_Soundscape.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "revision not verified",
+  "flag": "Manifest: revision not verified. Long teal-green PCB per photo.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-soundscape.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2|2026-11-21|Bench stage 3: drives by interface generation, removable drives, networ"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-tropez": {
+  "name": "Tortoise Beach Tropez",
+  "real": "Turtle Beach Tropez",
+  "year": "Jun 1995",
+  "view": "component side flat, fingers down, ISA bracket RIGHT",
+  "photo": "s-tropez__Turtle_Beach_Tropez.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "Two SIMM modules at the left end per photo (sample RAM).",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-tropez.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2|2026-11-21|Bench stage 3: drives by interface generation, removable drives, networ"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-awe64": {
+  "name": "Creativox AWE64",
+  "real": "Creative AWE64",
+  "year": "Nov 1996",
+  "view": "component side flat, fingers down, ISA bracket RIGHT",
+  "photo": "s-awe64__Creative_Sound_Blaster_AWE64.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "reused photo from box",
+  "flag": "Manifest: photo reused from box listing. Short Value-style board per photo.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-awe64.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2|2026-11-21|Bench stage 3: drives by interface generation, removable drives, networ"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-vortex": {
+  "name": "Aurora Vortex",
+  "real": "Aureal Vortex",
+  "year": "Jun 1997",
+  "view": "component side flat, fingers down, PCI bracket LEFT",
+  "photo": "s-vortex__Aureal_Vortex_AU8820_sound_card.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "Diamond-branded AU8820 board per photo; angled top-right corner, blue/red/teal jacks, teal header.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-vortex.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2|2026-11-21|Bench stage 3: drives by interface generation, removable drives, networ"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-audiopci": {
+  "name": "Unsoniq AudioPCI",
+  "real": "Ensoniq AudioPCI",
+  "year": "Jun 1997",
+  "view": "component side flat, fingers down, PCI bracket LEFT",
+  "photo": "s-audiopci__Ensoniq_AudioPCI.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "reused photo from box",
+  "flag": "Manifest: photo reused from box listing. Short light-green board, 3 CD headers per photo.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-audiopci.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "2b9d5a6|2026-11-21|Bench stage 2: graphics, sound, power supplies, cases, coprocessors, bo"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-vortex2": {
+  "name": "Aurora Vortex2",
+  "real": "Aureal Vortex2",
+  "year": "Jun 1998",
+  "view": "component side flat, fingers down, PCI bracket LEFT",
+  "photo": "s-vortex2__Aureal_Vortex2_AU8830_sound_card.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "reused photo from box",
+  "flag": "Manifest: photo reused from box listing. Angled corner, colour jacks + red DB15 per photo.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-vortex2.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "2b9d5a6|2026-11-21|Bench stage 2: graphics, sound, power supplies, cases, coprocessors, bo"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-mx300": {
+  "name": "Rhinestone Monster Sound MX300",
+  "real": "Diamond Multimedia Monster Sound MX300",
+  "year": "Jun 1998",
+  "view": "component side flat, fingers down, PCI bracket LEFT",
+  "photo": "s-mx300__Diamond_Multimedia_Monster_Sound_MX300.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "reused photo from box",
+  "flag": "Manifest: photo reused from box listing. Header on the right end per photo.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-mx300.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2|2026-11-21|Bench stage 3: drives by interface generation, removable drives, networ"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-live": {
+  "name": "Creativox Live",
+  "real": "Creative Live",
+  "year": "Aug 1998",
+  "view": "component side flat, fingers down, PCI bracket LEFT",
+  "photo": "s-live__Creative_Sound_Blaster_Live.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "reused photo from box",
+  "flag": "Manifest: photo reused from box listing. Olive/brown PCB, colour jacks, yellow logo plate (no text).",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-live.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "2b9d5a6|2026-11-21|Bench stage 2: graphics, sound, power supplies, cases, coprocessors, bo"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-audigy": {
+  "name": "Creativox Audigy",
+  "real": "Creative Audigy",
+  "year": "Aug 2001",
+  "view": "component side flat, fingers down, PCI bracket LEFT",
+  "photo": "s-audigy__Creative_Sound_Blaster_Audigy.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "reused photo from box",
+  "flag": "Manifest: photo reused from box listing. Black PCB, gold jacks, FireWire port on bracket.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-audigy.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "2b9d5a6|2026-11-21|Bench stage 2: graphics, sound, power supplies, cases, coprocessors, bo"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-audigy2": {
+  "name": "Creativox Audigy 2",
+  "real": "Creative Audigy 2",
+  "year": "Sep 2002",
+  "view": "component side flat, fingers down, PCI bracket LEFT",
+  "photo": "s-audigy2__Sound_Blaster_Audigy_2_PCI_card.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "Black PCB, gold logo plate (no text), colour jacks per photo.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-audigy2.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2|2026-11-21|Bench stage 3: drives by interface generation, removable drives, networ"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-xfi": {
+  "name": "Creativox X-Fi",
+  "real": "Creative X-Fi",
+  "year": "Aug 2005",
+  "view": "component side flat, fingers down, PCI bracket LEFT",
+  "photo": "s-xfi__Creative_Sound_Blaster_X-Fi.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "reused photo from box",
+  "flag": "Manifest: photo reused from box listing. Black PCB, gold jacks + gold DB15, silver heatsink grid per photo.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-xfi.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "2b9d5a6|2026-11-21|Bench stage 2: graphics, sound, power supplies, cases, coprocessors, bo"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-xmeridian": {
+  "name": "Aussietech X-Meridian",
+  "real": "Auzentech X-Meridian",
+  "year": "Jun 2007",
+  "view": "component side flat, fingers down, PCI bracket LEFT",
+  "photo": "s-xmeridian__Auzentech_X-Meridian.png",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "Photo shows the BACK (solder) side with a \"lovely2023\" watermark; component side INFERRED (op-amp sockets, relay, gold jacks).",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-xmeridian.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2|2026-11-21|Bench stage 3: drives by interface generation, removable drives, networ"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)",
+  "decision": "Andrew, Dec 12, 2026: s-xmeridian: Keep as drawn (component side inferred from back-side photo noted in flags.json)."
+ },
+ "s-stx": {
+  "name": "Abacus Xonar Essence STX",
+  "real": "ASUS Xonar Essence STX",
+  "year": "Jun 2008",
+  "view": "component side flat, fingers down, PCIe x1 bracket LEFT",
+  "photo": "s-stx__ASUS_Xonar_Essence_STX.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "Black EMI shield with gold leopard art drawn as an abstract gold spotted oval (no ASUS mark); PCIe x1.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-stx.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2|2026-11-21|Bench stage 3: drives by interface generation, removable drives, networ"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-z": {
+  "name": "Creativox Z",
+  "real": "Creative Z",
+  "year": "Jun 2012",
+  "view": "component side flat, fingers down, PCIe x1 bracket LEFT",
+  "photo": "s-z__Creative_Sound_Blaster_Z.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "Black PCB, red chip shroud square, gold jacks per photo; Sound Blaster plate not drawn.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-z.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "2b9d5a6|2026-11-21|Bench stage 2: graphics, sound, power supplies, cases, coprocessors, bo"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-zxr": {
+  "name": "Creativox ZxR",
+  "real": "Creative ZxR",
+  "year": "Jun 2013",
+  "view": "component side flat, fingers down, PCIe x1 bracket LEFT",
+  "photo": "s-zxr__Creative_Sound_Blaster_ZxR.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "Photo is a promo render of card + daughterboard + control pod; only the main card drawn (red arc + hexagons + red shroud). Daughterboard/pod omitted.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-zxr.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2|2026-11-21|Bench stage 3: drives by interface generation, removable drives, networ"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)",
+  "decision": "Andrew, Dec 12, 2026: s-zxr & s-ae7: Approved card-only as drawn (outboard pod/daughterboard/control box omitted)."
+ },
+ "s-ae5": {
+  "name": "Creativox AE-5",
+  "real": "Creative AE-5",
+  "year": "Jun 2018",
+  "view": "component side flat, fingers down, PCIe x1 bracket LEFT",
+  "photo": "s-ae5__Creative_Sound_BlasterX_AE-5.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "3/4 promo render; RGB light bar on the top edge; red X logo -> abstract red block with a diagonal cut (no letter).",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-ae5.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "a7394f2|2026-11-21|Bench stage 3: drives by interface generation, removable drives, networ"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)"
+ },
+ "s-ae7": {
+  "name": "Creativox AE-7",
+  "real": "Creative AE-7",
+  "year": "Jun 2019",
+  "view": "component side flat, fingers down, PCIe x1 bracket LEFT",
+  "photo": "s-ae7__Creative_Sound_Blaster_AE-7.jpg",
+  "manifest_status": "exact",
+  "manifest_notes": "",
+  "flag": "3/4 promo render; gunmetal shroud with crease, optical jack; outboard control box from the catalog omitted.",
+  "needs_call": false,
+  "repo_icon_now": "public/icons/bench/s-ae7.png",
+  "repo_history": [
+   "28165dc|2026-12-01|Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b|2026-11-29|Icons: save them at the size they were drawn, not 1024x1024",
+   "2b9d5a6|2026-11-21|Bench stage 2: graphics, sound, power supplies, cases, coprocessors, bo"
+  ],
+  "prior_icon": "unapproved: pre-v5 first-draft / Dec 8-9 batch draft (no commit labelled approved)",
+  "decision": "Andrew, Dec 12, 2026: s-zxr & s-ae7: Approved card-only as drawn (outboard pod/daughterboard/control box omitted)."
+ },
+ "_approvals": {
+  "date": "Dec 12, 2026",
+  "batch": "Batch 6 Sound Cards (33 icons, Jun 1981 - Jun 2019) APPROVED by Andrew (33 PASS / 0 WARN / 0 FAIL, 33/33 SHA-256 deterministic)",
+  "decisions": {
+   "1": "s-sb: Keep as drawn from the CT1320B photo (manifest S3 mismatch noted in flags.json).",
+   "2": "s-dss: Keep as drawn (ivory speaker + DB25 dongle per catalog; replica/inferred note in flags.json).",
+   "3": "s-echo2: Keep as drawn (inferred Apple II speech card; ad-photo note in flags.json).",
+   "4": "s-awe32: Keep as drawn (inferred CT3900 layout from box photo noted in flags.json).",
+   "5": "s-xmeridian: Keep as drawn (component side inferred from back-side photo noted in flags.json).",
+   "6": "s-covox: Keep as drawn per photo (modern replica note in flags.json).",
+   "7": "s-sc55: Keep as drawn (SC-55mkII revision note in flags.json).",
+   "8": "s-zxr & s-ae7: Approved card-only as drawn (outboard pod/daughterboard/control box omitted).",
+   "9": "Apple II cards (s-echo2, s-mockingboard): Approved as drawn (no bracket, 50-pin tab bottom-right)."
+  }
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "r-8inch": [
+  "r-8inch"
+ ],
+ "x-88sio": [
+  "x-88sio"
+ ],
+ "r-sa400": [
+  "r-sa400"
+ ],
+ "r-ctr41": [
+  "r-ctr41"
+ ],
+ "r-datasette": [
+  "r-datasette"
+ ],
+ "x-trsei": [
+  "x-trsei"
+ ],
+ "r-disk2": [
+  "r-disk2"
+ ],
+ "r-810": [
+  "r-810"
+ ],
+ "x-langcard": [
+  "x-langcard"
+ ],
+ "r-atari410": [
+  "r-atari410"
+ ],
+ "x-softcard": [
+  "x-softcard"
+ ],
+ "r-360k": [
+  "r-360k"
+ ],
+ "r-1541": [
+  "r-1541"
+ ],
+ "x-sixpak": [
+  "x-sixpak"
+ ],
+ "x-mpu401": [
+  "x-mpu401"
+ ],
+ "r-12mb": [
+  "r-12mb"
+ ],
+ "x-aboveboard": [
+  "x-aboveboard"
+ ],
+ "r-144": [
+  "r-144"
+ ],
+ "x-aha1540": [
+  "x-aha1540"
+ ],
+ "r-cd2x": [
+  "r-cd2x"
+ ],
+ "x-wintv": [
+  "x-wintv"
+ ],
+ "r-zip": [
+  "r-zip"
+ ],
+ "r-ez135": [
+  "r-ez135"
+ ],
+ "r-jaz": [
+  "r-jaz"
+ ],
+ "r-dvd": [
+  "r-dvd"
+ ],
+ "x-wintvpci": [
+  "x-wintvpci"
+ ],
+ "r-ls120": [
+  "r-ls120"
+ ],
+ "r-cdrw": [
+  "r-cdrw"
+ ],
+ "x-fasttrak": [
+  "x-fasttrak"
+ ],
+ "r-cd52": [
+  "r-cd52"
+ ],
+ "r-usbkey": [
+  "r-usbkey"
+ ],
+ "r-dvdrw": [
+  "r-dvdrw"
+ ],
+ "x-physx": [
+  "x-physx"
+ ],
+ "r-bd": [
+  "r-bd"
+ ],
+ "r-hddvd": [
+  "r-hddvd"
+ ],
+ "x-raid5805": [
+  "x-raid5805"
+ ],
+ "x-wintvhd": [
+  "x-wintvhd"
+ ],
+ "x-hd60": [
+  "x-hd60"
+ ],
+ "x-4k60": [
+  "x-4k60"
+ ]
+}

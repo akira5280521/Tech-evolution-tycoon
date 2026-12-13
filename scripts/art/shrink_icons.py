@@ -108,6 +108,10 @@ def save_small(im, path, **kw):
     """
     small = native_size(im)
     out = small.convert(im.mode) if small is not None else im
+    from v5_lock import is_locked  # v5 SotN icons are locked (scripts/art/v5_locked_icons.txt)
+    if is_locked(path):
+        print("SKIP (v5 locked): %s" % path)
+        return out
     out.save(path, "PNG", **kw)
     return out
 
@@ -136,6 +140,10 @@ def main():
                     continue
                 if mode in ("RGB", "P", "L"):
                     small = small.convert(mode if mode != "P" else "RGBA")
+                from v5_lock import is_locked  # v5 SotN icons are locked (scripts/art/v5_locked_icons.txt)
+                if is_locked(path):
+                    print("SKIP (v5 locked): %s" % path)
+                    continue
                 small.save(path, optimize=True)
     print(f"{'would shrink' if args.check else 'shrank'} {changed}, left {kept} as they were", file=sys.stderr)
 

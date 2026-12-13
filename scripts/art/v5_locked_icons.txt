@@ -1,5 +1,5 @@
 # v5 SotN icons (687 hardware wired in the v5 hardware wiring (PR #244, Dec 13, 2026), 60 Graphics from PR #241, 20 Museum from D-10,
-# 95 non-hardware from Batches 12A/12B/12C wired Dec 13, 2026).
+# 95 non-hardware from Batches 12A/12B/12C wired Dec 13, 2026), plus the 5 originals Andrew kept: timber, paper, filament, tubes, cpu.
 # Art scripts must not overwrite these: shrink_icons.save_small and v5_lock.guarded_save skip them.
 # Set ALLOW_V5_OVERWRITE=1 to regenerate on purpose. One repo-relative path per line.
 public/icons/bench/a-apoc3d.png
@@ -580,6 +580,7 @@ public/icons/bench/y-supermod.png
 public/icons/bench/y-trsvd.png
 public/icons/bench/y-vg236h.png
 public/icons/copper.png
+public/icons/cpu.png
 public/icons/eras/accel3d.png
 public/icons/eras/ai.png
 public/icons/eras/chatbots.png
@@ -604,6 +605,7 @@ public/icons/facilities/mine.png
 public/icons/facilities/museum-32.png
 public/icons/facilities/rigs.png
 public/icons/facilities/servers.png
+public/icons/filament.png
 public/icons/germanium.png
 public/icons/glass.png
 public/icons/gpu.png
@@ -630,6 +632,7 @@ public/icons/museum/ms-mx518.png
 public/icons/museum/ms-optical.png
 public/icons/museum/ms-superlight.png
 public/icons/museum/ms-wooden.png
+public/icons/paper.png
 public/icons/parts/alder6990.png
 public/icons/parts/alder7970.png
 public/icons/parts/alpha8400.png
@@ -862,5 +865,7 @@ public/icons/tech/27-rgb-leds.png
 public/icons/tech/28-shors-algorithm.png
 public/icons/tech/29-superconducting-qubit.png
 public/icons/tech/30-quantum-advantage.png
+public/icons/timber.png
 public/icons/transistors.png
+public/icons/tubes.png
 public/icons/wafers.png

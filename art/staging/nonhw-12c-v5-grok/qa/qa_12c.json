@@ -1,0 +1,890 @@
+[
+ {
+  "id": "cpu-4bit",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 706,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   27,
+   110,
+   103
+  ],
+  "macro64": 5,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.926,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   169.4,
+   144.4
+  ],
+  "center": [
+   65.5,
+   65.0
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "arm-arm1",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 696,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   21,
+   109,
+   109
+  ],
+  "macro64": 7,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.958,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   130.4,
+   93.8
+  ],
+  "center": [
+   65.0,
+   65.0
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "arm-7tdmi",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 688,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   25,
+   110,
+   106
+  ],
+  "macro64": 7,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.957,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   98.8,
+   78.4
+  ],
+  "center": [
+   64.5,
+   65.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "arm-a9",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   19,
+   110,
+   110
+  ],
+  "macro64": 14,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.959,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   122.1,
+   79.1
+  ],
+  "center": [
+   64.5,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "arm-a15",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 712,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   19,
+   110,
+   110
+  ],
+  "macro64": 18,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.959,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   142.1,
+   85.7
+  ],
+  "center": [
+   64.5,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "arm-n1",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 712,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   21,
+   110,
+   110
+  ],
+  "macro64": 8,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.958,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   133.8,
+   82.7
+  ],
+  "center": [
+   65.5,
+   65.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "mine-opencl",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 709,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   19,
+   110,
+   104
+  ],
+  "macro64": 9,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.937,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   150.4,
+   73.9
+  ],
+  "center": [
+   64.5,
+   61.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "gpu-100",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 709,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   18,
+   33,
+   110,
+   98
+  ],
+  "macro64": 8,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.96,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   158.0,
+   94.5
+  ],
+  "center": [
+   64.0,
+   65.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "mem-sdram",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 688,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   31,
+   110,
+   102
+  ],
+  "macro64": 10,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.953,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   100.8,
+   88.1
+  ],
+  "center": [
+   64.5,
+   66.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "mem-ddr2",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 654,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   31,
+   110,
+   102
+  ],
+  "macro64": 8,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.953,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   87.4,
+   72.5
+  ],
+  "center": [
+   64.5,
+   66.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "mem-ddr3",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 589,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   31,
+   110,
+   102
+  ],
+  "macro64": 8,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.953,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   70.6,
+   69.5
+  ],
+  "center": [
+   64.5,
+   66.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "mem-ddr6",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   29,
+   110,
+   102
+  ],
+  "macro64": 5,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.955,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   77.1,
+   69.4
+  ],
+  "center": [
+   64.5,
+   65.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "tab-hollerith",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 691,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   19,
+   110,
+   106
+  ],
+  "macro64": 10,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.95,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   106.9,
+   75.8
+  ],
+  "center": [
+   65.5,
+   62.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "store-scsi",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 698,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   26,
+   109,
+   103
+  ],
+  "macro64": 5,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.976,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   185.1,
+   132.8
+  ],
+  "center": [
+   65.0,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "store-sata",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   31,
+   21,
+   100,
+   110
+  ],
+  "macro64": 5,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.937,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   83.8,
+   66.3
+  ],
+  "center": [
+   65.5,
+   65.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "store-ssd",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 709,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   23,
+   110,
+   106
+  ],
+  "macro64": 19,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.957,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   107.5,
+   73.4
+  ],
+  "center": [
+   64.5,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "store-nvme",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   29,
+   110,
+   102
+  ],
+  "macro64": 12,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.954,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   83.0,
+   44.4
+  ],
+  "center": [
+   64.5,
+   65.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "pwr-altair",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 709,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   29,
+   110,
+   106
+  ],
+  "macro64": 15,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.95,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   79.0,
+   77.6
+  ],
+  "center": [
+   64.5,
+   67.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "pwr-holt",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 709,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   23,
+   110,
+   108
+  ],
+  "macro64": 12,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.957,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   145.8,
+   82.4
+  ],
+  "center": [
+   64.5,
+   65.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "pwr-trs80",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   27,
+   25,
+   104,
+   110
+  ],
+  "macro64": 3,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.936,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   107.4,
+   84.7
+  ],
+  "center": [
+   65.5,
+   67.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "pwr-switch",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 639,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   29,
+   110,
+   104
+  ],
+  "macro64": 8,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.954,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   123.6,
+   95.8
+  ],
+  "center": [
+   64.5,
+   66.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "net-imp",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 698,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   19,
+   110,
+   110
+  ],
+  "macro64": 8,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.958,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   136.9,
+   133.5
+  ],
+  "center": [
+   64.5,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "net-wifi",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 686,
+  "fails": [],
+  "warns": [
+   "top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)"
+  ],
+  "bbox": [
+   23,
+   21,
+   108,
+   102
+  ],
+  "macro64": 3,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.935,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   67.8,
+   154.5
+  ],
+  "center": [
+   65.5,
+   61.5
+  ],
+  "status": "WARN"
+ },
+ {
+  "id": "net-n",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 690,
+  "fails": [],
+  "warns": [
+   "top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)"
+  ],
+  "bbox": [
+   20,
+   25,
+   109,
+   102
+  ],
+  "macro64": 8,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.95,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   72.8,
+   77.2
+  ],
+  "center": [
+   64.5,
+   63.5
+  ],
+  "status": "WARN"
+ },
+ {
+  "id": "case-s100",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 50,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 650,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   21,
+   110,
+   110
+  ],
+  "macro64": 11,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.958,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   82.4,
+   49.6
+  ],
+  "center": [
+   64.5,
+   65.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "case-plastic",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 674,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   27,
+   110,
+   104
+  ],
+  "macro64": 10,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.957,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   171.4,
+   124.8
+  ],
+  "center": [
+   65.5,
+   65.5
+  ],
+  "status": "PASS"
+ }
+]

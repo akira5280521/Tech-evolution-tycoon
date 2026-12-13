@@ -1,0 +1,84 @@
+Batch 12C photo check (Wikimedia Commons API search, Dec 13 2026). Reference only: no photo pixels copied.
+proofs/refphotos_12c_thumbs.png shows the first image hit per row (blank = fetch failed or no hit).
+
+cpu-4bit  [PHOTO-CHECKED]  query: "Intel C4004"
+   https://commons.wikimedia.org/wiki/File:Intel_C4004_1a.jpg
+   https://commons.wikimedia.org/wiki/File:3D-Modell_Intel_C4004_20240623.stl
+   https://commons.wikimedia.org/wiki/File:Intel_C4004_mounted.jpg
+arm-arm1  [INFERRED]  query: "ARM1 processor"
+   https://commons.wikimedia.org/wiki/File:OLCF_Welcomes_HPE-built_Wombat_Test_System.png
+   https://commons.wikimedia.org/wiki/File:Simtec_Hydra_backplane_(top).jpg
+   https://commons.wikimedia.org/wiki/File:Simtec_Hydra_backplane_(bottom).jpg
+arm-7tdmi  [PHOTO-CHECKED]  query: "Game Boy Advance CPU AGB"
+   https://commons.wikimedia.org/wiki/File:Game_Boy_Advance_motherboard_front.jpg
+   https://commons.wikimedia.org/wiki/File:Game_Boy_Advance_motherboard_back_01.jpg
+   https://commons.wikimedia.org/wiki/File:Game_Boy_Advance_CPU.jpg
+arm-a9  [PHOTO-CHECKED]  query: "Tegra 2"
+   https://commons.wikimedia.org/wiki/File:Motorola_Xoom_-_nvidia_Tegra_2_T20-H-A2_on_main_board-0121.jpg
+   https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_NVIDIA_SoC_GMLX30-A1.jpg
+   https://commons.wikimedia.org/wiki/File:Th%C3%A9gra_OSM_01.png
+arm-a15  [PHOTO-CHECKED]  query: "Exynos 5250"
+   https://commons.wikimedia.org/wiki/File:Samsung-Exynos-5250-AEON.webp
+   https://commons.wikimedia.org/wiki/File:Samsung-Exynos-4412-Quad_SoC_used_in_I9300.jpg
+   https://commons.wikimedia.org/wiki/File:Samsung_Exynos_Logo_26021.jpg
+arm-n1  [INFERRED]  query: "AWS Graviton"
+   https://commons.wikimedia.org/wiki/File:AWS_Graviton_logo.jpg
+mine-opencl  [SYMBOLIC]  query: "GPU mining rig"
+   https://commons.wikimedia.org/wiki/File:Mining-Rig.jpg
+gpu-100  [INFERRED]  query: "Nvidia Tesla V100"
+   https://commons.wikimedia.org/wiki/File:Nvidia_Tesla_V100.png
+mem-sdram  [PHOTO-CHECKED]  query: "SDRAM DIMM"
+   https://commons.wikimedia.org/wiki/File:Four_SDRAM_DIMM_slots_on_a_computer_motherboard.jpg
+   https://commons.wikimedia.org/wiki/File:SDRAM_128MB_133MHz.jpg
+   https://commons.wikimedia.org/wiki/File:Crucial_1gb_SDRAM_PC133_DIMM_Memory_Module.jpg
+mem-ddr2  [PHOTO-CHECKED]  query: "DDR2 SDRAM module"
+   https://commons.wikimedia.org/wiki/File:Nanya_NT1GT64UH8D0FN-AD_1GB_DDR2_SDRAM_Module.jpg
+   https://commons.wikimedia.org/wiki/File:OCZ2V8001G.jpg
+   https://commons.wikimedia.org/wiki/File:M2Y1G64TU8HB0B-3C.jpg
+mem-ddr3  [PHOTO-CHECKED]  query: "DDR3 SDRAM module"
+   https://commons.wikimedia.org/wiki/File:Assorted_DDR3_desktop_memory_modules_(Crucial_Ballistix,_Crucial,_Lenovo_and_Ramaxel).jpg
+   https://commons.wikimedia.org/wiki/File:MT36JSF1G72PZ-1G9K1HE.jpg
+   https://commons.wikimedia.org/wiki/File:Memory_modules.jpg
+mem-ddr6  [SYMBOLIC]  query: "CAMM2 memory module"
+   https://commons.wikimedia.org/wiki/File:Teamgroup_CAMM2_memory_modules_and_SSD_Computex_2025.jpg
+   https://commons.wikimedia.org/wiki/File:Amphenol_CAMM2_RAM_display.jpg
+   https://commons.wikimedia.org/wiki/File:Amphenol_DDR5,_PCIe,_and_CAMM_connectors_at_Computex_2025.jpg
+tab-hollerith  [INFERRED]  query: "Hollerith tabulator press"
+   (no Commons hit)
+store-scsi  [PHOTO-CHECKED]  query: "SCSI Centronics 50 connector"
+   https://commons.wikimedia.org/wiki/File:Centronics_50_SCSI_connector.JPG
+   https://commons.wikimedia.org/wiki/File:Centronics_50_sockets.JPG
+   https://commons.wikimedia.org/wiki/File:SCSI_25-50.jpg
+store-sata  [PHOTO-CHECKED]  query: "SATA cable connector"
+   https://commons.wikimedia.org/wiki/File:SATA_Data_Cable.jpg
+   https://commons.wikimedia.org/wiki/File:Dell_Inspiron_3880_SATA_hard_drive_cable.jpg
+   https://commons.wikimedia.org/wiki/File:Power_cable_adapter_sata_R7309243_wp.jpg
+store-ssd  [INFERRED]  query: "Intel SSD X25-M"
+   https://commons.wikimedia.org/wiki/File:Intel_X25-M_Solid-State_Drive.jpg
+store-nvme  [INFERRED]  query: "M.2 NVMe SSD slot motherboard"
+   https://commons.wikimedia.org/wiki/File:ExpressCard_to_M.2_NVMe_SSD_adapter_installed_in_Lenovo_ThinkPad_X220_ExpressCard_slot_bay.jpg
+pwr-altair  [PHOTO-CHECKED]  query: "Altair 8800 inside"
+   https://commons.wikimedia.org/wiki/File:Altair_8800_chasis.jpg
+   https://commons.wikimedia.org/wiki/File:Altairinside.JPG
+pwr-holt  [INFERRED]  query: "Apple II power supply"
+   https://commons.wikimedia.org/wiki/File:Interface_Cards_Motherboard_and_Power_Supply_Apple2.jpg
+pwr-trs80  [INFERRED]  query: "TRS-80 Model I power supply"
+   (no Commons hit)
+pwr-switch  [INFERRED]  query: "switched-mode power supply open frame"
+   https://commons.wikimedia.org/wiki/File:Switch_Mode_Power_Supply_.jpg
+   https://commons.wikimedia.org/wiki/File:Switch_Mode_Power_Supply_DC.jpg
+   https://commons.wikimedia.org/wiki/File:Switch_Mode_Power_Supply.jpg
+net-imp  [INFERRED]  query: "Interface Message Processor"
+   https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_(%22IMP%22)_(2586235502).jpg
+   https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_Front_Panel.jpg
+   https://commons.wikimedia.org/wiki/File:BBN_Interface_Message_Processor_CHM.agr.jpg
+net-wifi  [INFERRED]  query: "WaveLAN access point"
+   (no Commons hit)
+net-n  [INFERRED]  query: "802.11n wireless router three antennas"
+   (no Commons hit)
+case-s100  [INFERRED]  query: "S-100 bus card cage"
+   (no Commons hit)
+case-plastic  [PHOTO-CHECKED]  query: "Apple II computer"
+   https://commons.wikimedia.org/wiki/File:Apple_II_at_Mus%C3%A9e_Bolo.jpg
+   https://commons.wikimedia.org/wiki/File:Apple_II_IMG_4218-black.jpg
+   https://commons.wikimedia.org/wiki/File:Apple_II_IMG_4213.jpg

@@ -1,0 +1,1032 @@
+[
+ {
+  "id": "01-groundwood-pulping",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 701,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   23,
+   110,
+   108
+  ],
+  "macro64": 7,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.949,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   128.5,
+   92.8
+  ],
+  "center": [
+   65.5,
+   65.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "02-paper-machine",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 707,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   31,
+   110,
+   98
+  ],
+  "macro64": 11,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.897,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   124.3,
+   100.8
+  ],
+  "center": [
+   64.5,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "03-difference-engine",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 690,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   21,
+   110,
+   108
+  ],
+  "macro64": 4,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.941,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   105.8,
+   87.7
+  ],
+  "center": [
+   65.5,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "04-analytical-engine",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 691,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   18,
+   21,
+   110,
+   110
+  ],
+  "macro64": 4,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.979,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   125.3,
+   83.6
+  ],
+  "center": [
+   64.0,
+   65.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "05-boolean-algebra",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 705,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   31,
+   19,
+   100,
+   110
+  ],
+  "macro64": 6,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.941,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   112.4,
+   95.9
+  ],
+  "center": [
+   65.5,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "06-electric-tabulator",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 698,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   21,
+   110,
+   108
+  ],
+  "macro64": 6,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.957,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   140.2,
+   100.3
+  ],
+  "center": [
+   64.5,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "07-telegraph-line",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 599,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   18,
+   19,
+   110,
+   108
+  ],
+  "macro64": 5,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.922,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   82.2,
+   77.3
+  ],
+  "center": [
+   64.0,
+   63.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "08-glass-blowing-machine",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [
+   "top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)"
+  ],
+  "bbox": [
+   19,
+   19,
+   110,
+   108
+  ],
+  "macro64": 10,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.958,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   76.5,
+   89.1
+  ],
+  "center": [
+   64.5,
+   63.5
+  ],
+  "status": "WARN"
+ },
+ {
+  "id": "09-incandescent-lamp",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 705,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   33,
+   18,
+   98,
+   110
+  ],
+  "macro64": 3,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.962,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   133.2,
+   121.9
+  ],
+  "center": [
+   65.5,
+   64.0
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "10-thermionic-emission",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 698,
+  "fails": [],
+  "warns": [
+   "top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)"
+  ],
+  "bbox": [
+   22,
+   26,
+   107,
+   101
+  ],
+  "macro64": 6,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.976,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   72.5,
+   116.5
+  ],
+  "center": [
+   64.5,
+   63.5
+  ],
+  "status": "WARN"
+ },
+ {
+  "id": "11-diode-valve",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   31,
+   19,
+   100,
+   110
+  ],
+  "macro64": 3,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.96,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   90.9,
+   60.1
+  ],
+  "center": [
+   65.5,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "12-triode",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 690,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   43,
+   18,
+   88,
+   108
+  ],
+  "macro64": 3,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.947,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   117.5,
+   86.5
+  ],
+  "center": [
+   65.5,
+   63.0
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "13-computable-numbers",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 691,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   18,
+   27,
+   110,
+   106
+  ],
+  "macro64": 6,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.947,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   136.2,
+   116.8
+  ],
+  "center": [
+   64.0,
+   66.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "14-electronic-computer",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [
+   "top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)"
+  ],
+  "bbox": [
+   19,
+   19,
+   110,
+   110
+  ],
+  "macro64": 11,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.958,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   62.3,
+   67.4
+  ],
+  "center": [
+   64.5,
+   64.5
+  ],
+  "status": "WARN"
+ },
+ {
+  "id": "15-point-contact-transistor",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 690,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   23,
+   19,
+   108,
+   110
+  ],
+  "macro64": 8,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.948,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   118.2,
+   102.4
+  ],
+  "center": [
+   65.5,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "16-zone-refining",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 639,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   18,
+   39,
+   110,
+   90
+  ],
+  "macro64": 9,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.95,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   114.5,
+   67.9
+  ],
+  "center": [
+   64.0,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "17-silicon-transistor",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [
+   "top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)"
+  ],
+  "bbox": [
+   31,
+   21,
+   100,
+   110
+  ],
+  "macro64": 3,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.956,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   81.1,
+   99.3
+  ],
+  "center": [
+   65.5,
+   65.5
+  ],
+  "status": "WARN"
+ },
+ {
+  "id": "18-planar-process",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   22,
+   23,
+   108,
+   108
+  ],
+  "macro64": 7,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.957,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   123.7,
+   92.6
+  ],
+  "center": [
+   65.0,
+   65.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "19-integrated-circuit",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 682,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   23,
+   110,
+   106
+  ],
+  "macro64": 6,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.957,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   157.5,
+   136.9
+  ],
+  "center": [
+   64.5,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "20-moores-law",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 701,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   21,
+   110,
+   110
+  ],
+  "macro64": 7,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.958,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   190.7,
+   165.8
+  ],
+  "center": [
+   65.5,
+   65.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "21-packet-network",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   24,
+   18,
+   107,
+   108
+  ],
+  "macro64": 5,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.973,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   106.4,
+   86.3
+  ],
+  "center": [
+   65.5,
+   63.0
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "22-microprocessor",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 696,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   18,
+   110,
+   110
+  ],
+  "macro64": 10,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.965,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   168.7,
+   148.4
+  ],
+  "center": [
+   65.5,
+   64.0
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "23-gui",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 698,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   23,
+   19,
+   108,
+   110
+  ],
+  "macro64": 10,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.944,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   173.6,
+   117.7
+  ],
+  "center": [
+   65.5,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "24-home-computer-kit",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 594,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   34,
+   110,
+   95
+  ],
+  "macro64": 4,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.976,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   92.9,
+   65.9
+  ],
+  "center": [
+   64.5,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "25-3d-accelerator",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   29,
+   110,
+   100
+  ],
+  "macro64": 8,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.951,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   97.5,
+   77.3
+  ],
+  "center": [
+   64.5,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "26-programmable-shaders",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 667,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   23,
+   19,
+   108,
+   110
+  ],
+  "macro64": 4,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.958,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   123.2,
+   58.3
+  ],
+  "center": [
+   65.5,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "27-rgb-leds",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 50,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 728,
+  "fails": [],
+  "warns": [
+   "top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)"
+  ],
+  "bbox": [
+   18,
+   39,
+   110,
+   96
+  ],
+  "macro64": 3,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.944,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   64.9,
+   105.4
+  ],
+  "center": [
+   64.0,
+   67.5
+  ],
+  "status": "WARN"
+ },
+ {
+  "id": "28-shors-algorithm",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 50,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 698,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   19,
+   110,
+   110
+  ],
+  "macro64": 9,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.925,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   175.4,
+   100.4
+  ],
+  "center": [
+   65.5,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "29-superconducting-qubit",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   18,
+   29,
+   110,
+   102
+  ],
+  "macro64": 4,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.955,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   159.7,
+   133.7
+  ],
+  "center": [
+   64.0,
+   65.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "30-quantum-advantage",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 690,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   21,
+   110,
+   110
+  ],
+  "macro64": 9,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.958,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   130.1,
+   111.7
+  ],
+  "center": [
+   65.5,
+   65.5
+  ],
+  "status": "PASS"
+ }
+]

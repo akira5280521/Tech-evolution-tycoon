@@ -1,0 +1,26 @@
+PASS cpu-4bit size=(128, 128) col=48 max_sum=706 ground=True white=False black=False macro64=5 stray=0 aa=0 text_rows=0 bbox=(21, 27, 110, 103) | 
+PASS arm-arm1 size=(128, 128) col=48 max_sum=696 ground=True white=False black=False macro64=7 stray=0 aa=0 text_rows=0 bbox=(21, 21, 109, 109) | 
+PASS arm-7tdmi size=(128, 128) col=48 max_sum=688 ground=True white=False black=False macro64=7 stray=0 aa=0 text_rows=0 bbox=(19, 25, 110, 106) | 
+PASS arm-a9 size=(128, 128) col=48 max_sum=678 ground=True white=False black=False macro64=14 stray=0 aa=0 text_rows=0 bbox=(19, 19, 110, 110) | 
+PASS arm-a15 size=(128, 128) col=48 max_sum=712 ground=True white=False black=False macro64=18 stray=0 aa=0 text_rows=0 bbox=(19, 19, 110, 110) | 
+PASS arm-n1 size=(128, 128) col=48 max_sum=712 ground=True white=False black=False macro64=8 stray=0 aa=0 text_rows=0 bbox=(21, 21, 110, 110) | 
+PASS mine-opencl size=(128, 128) col=48 max_sum=709 ground=True white=False black=False macro64=9 stray=0 aa=0 text_rows=0 bbox=(19, 19, 110, 104) | 
+PASS gpu-100 size=(128, 128) col=48 max_sum=709 ground=True white=False black=False macro64=8 stray=0 aa=0 text_rows=0 bbox=(18, 33, 110, 98) | 
+PASS mem-sdram size=(128, 128) col=48 max_sum=688 ground=True white=False black=False macro64=10 stray=0 aa=0 text_rows=0 bbox=(19, 31, 110, 102) | 
+PASS mem-ddr2 size=(128, 128) col=48 max_sum=654 ground=True white=False black=False macro64=8 stray=0 aa=0 text_rows=0 bbox=(19, 31, 110, 102) | 
+PASS mem-ddr3 size=(128, 128) col=48 max_sum=589 ground=True white=False black=False macro64=8 stray=0 aa=0 text_rows=0 bbox=(19, 31, 110, 102) | 
+PASS mem-ddr6 size=(128, 128) col=48 max_sum=678 ground=True white=False black=False macro64=5 stray=0 aa=0 text_rows=0 bbox=(19, 29, 110, 102) | 
+PASS tab-hollerith size=(128, 128) col=48 max_sum=691 ground=True white=False black=False macro64=10 stray=0 aa=0 text_rows=0 bbox=(21, 19, 110, 106) | 
+PASS store-scsi size=(128, 128) col=48 max_sum=698 ground=True white=False black=False macro64=5 stray=0 aa=0 text_rows=0 bbox=(21, 26, 109, 103) | 
+PASS store-sata size=(128, 128) col=48 max_sum=678 ground=True white=False black=False macro64=5 stray=0 aa=0 text_rows=0 bbox=(31, 21, 100, 110) | 
+PASS store-ssd size=(128, 128) col=48 max_sum=709 ground=True white=False black=False macro64=19 stray=0 aa=0 text_rows=0 bbox=(19, 23, 110, 106) | 
+PASS store-nvme size=(128, 128) col=48 max_sum=678 ground=True white=False black=False macro64=12 stray=0 aa=0 text_rows=0 bbox=(19, 29, 110, 102) | 
+PASS pwr-altair size=(128, 128) col=48 max_sum=709 ground=True white=False black=False macro64=15 stray=0 aa=0 text_rows=0 bbox=(19, 29, 110, 106) | 
+PASS pwr-holt size=(128, 128) col=48 max_sum=709 ground=True white=False black=False macro64=12 stray=0 aa=0 text_rows=0 bbox=(19, 23, 110, 108) | 
+PASS pwr-trs80 size=(128, 128) col=48 max_sum=678 ground=True white=False black=False macro64=3 stray=0 aa=0 text_rows=0 bbox=(27, 25, 104, 110) | 
+PASS pwr-switch size=(128, 128) col=48 max_sum=639 ground=True white=False black=False macro64=8 stray=0 aa=0 text_rows=0 bbox=(19, 29, 110, 104) | 
+PASS net-imp size=(128, 128) col=48 max_sum=698 ground=True white=False black=False macro64=8 stray=0 aa=0 text_rows=0 bbox=(19, 19, 110, 110) | 
+WARN net-wifi size=(128, 128) col=48 max_sum=686 ground=True white=False black=False macro64=3 stray=0 aa=0 text_rows=0 bbox=(23, 21, 108, 102) | top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)
+WARN net-n size=(128, 128) col=48 max_sum=690 ground=True white=False black=False macro64=8 stray=0 aa=0 text_rows=0 bbox=(20, 25, 109, 102) | top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)
+PASS case-s100 size=(128, 128) col=50 max_sum=650 ground=True white=False black=False macro64=11 stray=0 aa=0 text_rows=0 bbox=(19, 21, 110, 110) | 
+PASS case-plastic size=(128, 128) col=48 max_sum=674 ground=True white=False black=False macro64=10 stray=0 aa=0 text_rows=0 bbox=(21, 27, 110, 104) | 

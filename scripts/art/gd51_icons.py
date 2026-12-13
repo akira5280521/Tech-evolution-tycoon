@@ -19,6 +19,7 @@ import os
 import random
 import sys
 from PIL import Image
+from v5_lock import guarded_save  # these icons are locked v5 icons
 
 BENCH_BG = (13, 14, 32)
 PART_BG = (18, 16, 20)
@@ -169,7 +170,7 @@ def draw_cdu(out):
     for x0 in (2, 18):
         cv.rect(x0, 81, 4, 3, (128, 130, 138)); cv.rect(x0 + 1, 82, 2, 1, (30, 30, 36)); cv.hline(x0, 81, 4, (176, 178, 186))
     cv.rect(10, 81, 4, 2, (36, 36, 42))                          # levelling foot
-    cv.im.save(os.path.join(out, "parts", "cdu.png"), optimize=True)
+    guarded_save(cv.im, os.path.join(out, "parts", "cdu.png"), optimize=True)
 
 
 # ===========================================================================
@@ -232,7 +233,7 @@ def draw_compaq(out, ident, mb, big):
     for x in range(8, 25, 3):
         cv.dot(x, 34, PCB_D)
     cv.label("%d MB" % mb)
-    cv.im.save(os.path.join(out, "bench", ident + ".png"), optimize=True)
+    guarded_save(cv.im, os.path.join(out, "bench", ident + ".png"), optimize=True)
 
 
 # ===========================================================================
@@ -268,7 +269,7 @@ def draw_a310_1(out):
         cv.rect(x, 25, 2, 1, (214, 200, 160)); cv.dot(x, 26, PCB_D)
     cv.hline(3, 27, 30, (230, 234, 226)); cv.hline(52, 27, 28, (230, 234, 226))   # silk
     cv.label("1 MB")
-    cv.im.save(os.path.join(out, "bench", "m-a310-1.png"), optimize=True)
+    guarded_save(cv.im, os.path.join(out, "bench", "m-a310-1.png"), optimize=True)
 
 
 def draw_a310_4(out):
@@ -313,7 +314,7 @@ def draw_a310_4(out):
     for y in range(3, H - 2, 2):                                               # via columns along both short ends
         cv.dot(2, y, (214, 184, 92)); cv.dot(W - 3, y, (214, 184, 92))
     cv.label("4 MB")
-    cv.im.save(os.path.join(out, "bench", "m-a310-4.png"), optimize=True)
+    guarded_save(cv.im, os.path.join(out, "bench", "m-a310-4.png"), optimize=True)
 
 
 # ===========================================================================
@@ -347,7 +348,7 @@ def draw_a1200_chip(out):
         cv.vline(x + 9, 9, 10, (118, 114, 108))
         cv.dot(x + 2, 7, (150, 146, 140))                     # pin 1 dot
     cv.label("2 MB")
-    cv.im.save(os.path.join(out, "bench", "m-a1200-chip.png"), optimize=True)
+    guarded_save(cv.im, os.path.join(out, "bench", "m-a1200-chip.png"), optimize=True)
 
 
 def draw_dkb(out, ident, mb):
@@ -430,7 +431,7 @@ def draw_dkb(out, ident, mb):
     for y, w in ((36, 26), (38, 20), (40, 12)):
         cv.hline(22, y, w, (118, 122, 116))
     cv.label("%d MB" % mb)
-    cv.im.save(os.path.join(out, "bench", ident + ".png"), optimize=True)
+    guarded_save(cv.im, os.path.join(out, "bench", ident + ".png"), optimize=True)
 
 
 def main():

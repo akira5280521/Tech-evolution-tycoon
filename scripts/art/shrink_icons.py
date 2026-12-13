@@ -108,6 +108,10 @@ def save_small(im, path, **kw):
     """
     small = native_size(im)
     out = small.convert(im.mode) if small is not None else im
+    from v5_lock import is_locked  # v5 SotN icons are locked (scripts/art/v5_locked_icons.txt)
+    if is_locked(path):
+        print("SKIP (v5 locked): %s" % path)
+        return out
     out.save(path, "PNG", **kw)
     return out
 

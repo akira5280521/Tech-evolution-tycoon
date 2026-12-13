@@ -32,3 +32,5 @@ Rebuild + verify, from scripts/:
   python3 build.py var/rebuild          # then compare with ../icons_v5
   bash qa/run.sh                        # icon_qa 36 PASS/0 WARN/0 FAIL, rulebook, AA probe, stray, 3x determinism
 Sheets (from scripts/): python3 sheets.py
+
+Status: APPROVED by Andrew, Dec 12, 2026. 0 open calls.

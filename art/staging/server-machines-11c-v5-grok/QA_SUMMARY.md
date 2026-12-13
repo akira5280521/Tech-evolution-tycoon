@@ -1,0 +1,11 @@
+# Batch 11C Server/Research Machines part 3 v5 SotN - QA summary (Dec 13, 2026, CT; scratch only)
+- icon_qa: 43 PASS / 0 WARN / 0 FAIL (qa/icon_qa.txt, qa/icon_qa.json)
+- rulebook (scratch, repo thresholds + 18-110 box + no #000000): 0 failing (qa/rulebook.txt)
+- aa_probe: 0 icons with hits; 0 AA edge pixels; 0 stray pixels
+- Palette: 49-50 colours per icon; zero #FFFFFF / #000000; brightest RGB sum max 750 (< 751)
+- 64 px: >=3 macro regions on all 43; silhouette IoU min 0.929; top-left key passes all 43
+- Safe box: union bbox x18-110 / y19-110
+- Determinism: dbl.sh -> 3 clean builds, 43/43 SHA-256 identical (qa/sha256_out.txt, qa/sha256_b1..b3.txt)
+- artix5870 / alder7970 / raster1080 / raster4090 are byte-identical to main public/icons/bench/v-5870/v-7970/v-1080/v-4090.png (approved Graphics v5, PR #241).
+- 8x: all 43 inspected on sheets/check8x_server11c_01..15.png, overview + proofs 01-05. Fixes: 5 key-light WARNs (xk7, rack-4u8, rack-t12, fugaku) and artix5970 2-region WARN; sa-m2050 heatpipe smear removed; open mining frames given a dark back panel so bounce-rim pixels no longer float in the openings; raster3090 fins changed from greenish to gunmetal; crayex emblem shrunk; gpukit _8x side files kept out of icons_v5.
+- Rebuild: python3 build.py icons_v5; bash qa/run.sh; bash dbl.sh; python3 sheets.py

@@ -152,8 +152,9 @@ Andrew's OK.
 ### Open pull requests
 
 - **#229** Icon batch D (Claude): 51 top-down icons, parked in review
-  until the Dark Hero / Noxie recipe pass; the 17 ICON_QUEUE parts follow
-  in the next art batch.
+  until the Dark Hero / Noxie recipe pass. The 17 ICON_QUEUE parts got
+  their v5 SotN art in the v0.0.40 hardware wiring (Dec 13, 2026), which
+  also replaced the bench icons #229 touches.
 - **#67** was closed Dec 9: main already has the 11 live Play Games
   achievement ids; any new achievements are built fresh on main in the
   Play Games Services pass below.

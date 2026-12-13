@@ -1,0 +1,39 @@
+Batch 11A reference photos (from /workspace/ref-photos manifest_v2; refsheets refs/refsheet_server11a_1..8.png)
+#1 tab601: tab601__IBM_601_Multiplying_Punch.jpg [exact] box:/workspace/mockups/t3/ref/ibm601-mfk-bern.jpg
+#2 mark1: mark1__Ferranti_Mark_1.jpg [exact] https://images.computerhistory.org/chess/ferranti.mark-i.1953.102645389.jpg?w=600
+#3 ibm701: ibm701__IBM_701.jpg [exact] https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/IBM_701_frame.jpg/500px-IBM_701_frame.jpg
+#4 sm-core: sm-core__magnetic_core_memory_plane.jpg [exact] box:/workspace/mockups/next-candidates40/ref/core.jpg
+#5 ibm704: ibm704__IBM_704.jpg [exact] https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/IBM_Electronic_Data_Processing_Machine_-_GPN-2000-001881.jpg/1280px-IBM_Electronic_Data_Processing_Machine_-_GPN-2000-001881.jpg
+#6 ibm650: ibm650__IBM_650.jpg [exact] https://images.computerhistory.org/timeline/timeline_computers_1954.ibm650.jpg
+#7 ibm1401: ibm1401__IBM_1401.jpg [exact] https://ibm1401.computerhistory.org/28-.jpg
+#8 ibm7090: ibm7090__IBM_7090.jpg [exact] https://cdn.mos.cms.futurecdn.net/GQ2UYT7Ljnq6cpmmMeWii7-1200-80.jpg
+#9 pdp1: pdp1__DEC_PDP-1.jpg [exact] https://images.computerhistory.org/pdp-1/dec.pdp-1.pdp-1_console.102618920.lg.jpg
+#10 cdc6600: cdc6600__Control_Data_6600.jpg [exact] https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Control_Data_6600_mainframe.jpg/500px-Control_Data_6600_mainframe.jpg
+#11 pdp8: pdp8__DEC_PDP-8.jpg [exact] box:/workspace/mockups/next-candidates41/ref/pdp8.jpg
+#12 sm-2361: sm-2361__IBM_2361_core_storage.jpg [exact] https://cdn11.bigcommerce.com/s-b18w/images/stencil/1280x1280/products/44347/112633/33P2361__00748.1769689053.jpg?c=2
+#13 s360: s360__IBM_360_50.jpg [exact] https://static.righto.com/images/ibm-360-50/model-50-ibm.jpg
+#14 pdp10: pdp10__DEC_PDP-10.jpg [exact] https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/DEC_PDP-10_(from_ca._1970_named_decsystem-10)_mainframe_computer_system,_1970s_(edited,_white_background).jpg/500px-DEC_PDP-10_(from_ca._1970_named_decsystem-10)_mainframe_computer_system,_1970s_(edited,_white_background).jpg
+#15 cdc7600: cdc7600__CDC_7600_supercomputer.jpg [exact] https://www.historybit.it/wp-content/uploads/2020/04/CDC-7600.jpg
+#16 pdp1120: pdp1120__DEC_PDP-11_20.jpg [exact] https://anders.fupp.net/pubpics/2008/08-usa-route66-june-july08/11-California-ComputerHistoryMuseum/tn/IMG_0643.med.JPG
+#17 sm-mos145: sm-mos145__IBM_370_145_MOS_memory.png [exact] https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/IBM_370-145_2.png/960px-IBM_370-145_2.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail
+#18 cray1: cray1__Cray-1.jpg [shared (family cray1)] https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Cray-1-p1010221.jpg/960px-Cray-1-p1010221.jpg
+#19 sa-ap120b: sa-ap120b__Floating_Point_Systems_AP-120B.jpg [exact] https://i.ebayimg.com/images/g/Ri0AAOSwVIpnd3rN/s-l1600.jpg
+#20 tandem: tandem__Tandem_NonStop_computer.jpg [exact] https://i.ebayimg.com/images/g/kvcAAOSwInBiSxLR/s-l500.jpg
+#21 vax780: vax780__DEC_VAX-11_780.jpg [exact] https://cdn11.bigcommerce.com/s-a1x7hg2jgk/products/21728/images/346770/Digital-11780-DEC-VAX-11780-Computer-Vintage-1977-Mainframe_123212__86549.1707994390.500.750.jpg?c=2
+#22 ibm3081: ibm3081__IBM_3081.jpg [exact] https://i.ebayimg.com/images/g/0UkAAOSwRqdldicI/s-l1600.jpg
+#23 sa-fps164: MISSING [missing] 
+#24 xmp: xmp__Cray_X-MP_48.jpg [exact] https://images.fineartamerica.com/images-medium-large-5/cray-x-mp48-supercomputer-jerry-masonscience-photo-library.jpg
+#25 ibm3090: ibm3090__IBM_3090.jpg [exact] https://static.righto.com/images/ibm-box/ibm-3090-room.jpg
+#26 microvax: microvax__DEC_MicroVAX_II.jpg [exact] https://nostalgiacomputing.com/microvax2.jpg
+#27 cray2: cray2__Cray-2.jpg [exact] https://cray-history.net/wp-content/uploads/2021/08/1280px-Cray2-1.jpg
+#28 cm2: cm2__Thinking_Machines_CM-2.jpg [exact] https://www.moma.org/media/W1siZiIsIjQyMjYzNSJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MTQ0MFx1MDAzZSJdXQ.jpg?sha=151649c707f77c07
+#29 ymp: ymp__Cray_Y-MP.jpg [exact] https://i1.wp.com/ayearinthecountry.co.uk/wp-content/uploads/2019/06/Cray-X-MP-supercomputer-vintage-photograph.jpg?ssl=1
+#30 as400: as400__IBM_AS_400.jpg [exact] https://www.ibm.com/content/dam/connectedassets-adobe-cms/worldwide-content/arc/cf/ul/g/13/fe/1988_as400_model-b60.jpg/_jcr_content/renditions/cq5dam.medium.1584.1584.jpeg
+#31 towerT4: towerT4__Compaq_SystemPro_tower_server_486.jpg [exact] https://i.etsystatic.com/16950272/r/il/62960b/5705691447/il_1080xN.5705691447_88yg.jpg
+#32 systempro: systempro__Compaq_SystemPro.jpg [exact] https://sm.pcmag.com/t/pcmag_uk/photo/c/compaq-sys/compaq-systempro-1989_54zq.1024.jpg
+#33 c90: c90__Cray_C90.jpg [exact] https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Computer_Museum_of_America_%2827%29.jpg/1920px-Computer_Museum_of_America_%2827%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+#34 cm5: cm5__Thinking_Machines_CM-5.jpg [exact] https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Thinking_Machines_Connection_Machine_CM-5_Frostburg_2.jpg/960px-Thinking_Machines_Connection_Machine_CM-5_Frostburg_2.jpg?_=20100902193643
+#35 t3d: t3d__Cray_T3D.jpg [exact] https://cdn.mos.cms.futurecdn.net/e2RJSrdhLUswgaUFvteqJB.jpg
+#36 beowulf: beowulf__Beowulf_cluster_of_PCs.jpg [exact] https://upload.wikimedia.org/wikipedia/commons/8/8c/Beowulf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled
+sa-fps164: no manifest photo; unverified candidate /workspace/ref-photos/cands/sa-fps164__c0.jpg (https://scorpion-engineering.co.uk/computing_history/fps164.jpg) used only as a loose silhouette hint.
+cray1 photo: /workspace/ref-photos/final/Cooling/cray1__Cray-1.jpg

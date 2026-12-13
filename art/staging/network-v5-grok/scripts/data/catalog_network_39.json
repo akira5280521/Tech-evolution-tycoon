@@ -1,0 +1,314 @@
+[
+ {
+  "id": "l-3705",
+  "name": "Inland 3705",
+  "real": "IBM 3705",
+  "era": "Home Computers / Mar 1972",
+  "spec": "Fits: RESEARCH SERVERS; 0.056 Mbit/s; Price: $40.00M cash; Spec: 1972: a front-end that links terminals and phone lines to the machine room; a little more done.",
+  "icon": "public/icons/parts/l-3705.png"
+ },
+ {
+  "id": "n-80103a",
+  "name": "Hayseed 80-103A",
+  "real": "Hayes 80-103A",
+  "era": "Home Computers / Jun 1977",
+  "spec": "Fits: PC BUILD BENCH; Bus: S-100; Price: $8.10M cash; Spec: 1977: a 300 bit/s modem on an S-100 card, from a maker gone by 1999.",
+  "icon": "public/icons/bench/n-80103a.png"
+ },
+ {
+  "id": "o-cat",
+  "name": "Novacat CAT",
+  "real": "Novation CAT",
+  "era": "Home Computers / Jun 1977",
+  "spec": "Fits: PC BUILD BENCH; Price: $5.40M cash; Spec: 1977: a 300 baud acoustic coupler: the phone handset sat in two rubber cups.",
+  "icon": "public/icons/bench/o-cat.png"
+ },
+ {
+  "id": "n-micromodem",
+  "name": "Hayseed Micromodem II",
+  "real": "Hayes Micromodem II",
+  "era": "Supercomputers / Feb 1979",
+  "spec": "Fits: PC BUILD BENCH; Bus: Apple II slot; Price: $32.00M cash; Spec: 1979: a 300 bit/s modem card for the Orchard II that plugged straight into the phone line.",
+  "icon": "public/icons/bench/n-micromodem.png"
+ },
+ {
+  "id": "l-thicknet",
+  "name": "Thicknet transceiver",
+  "real": "Thicknet transceiver (standard or generic part)",
+  "era": "Supercomputers / Sep 1980",
+  "spec": "Fits: RESEARCH SERVERS; 10 Mbit/s; Price: $61.00M cash; Spec: 1980: 10 Mbit/s Ethernet over thick yellow coax, up to 500 m.",
+  "icon": "public/icons/parts/l-thicknet.png"
+ },
+ {
+  "id": "o-300",
+  "name": "Hayseed Smartmodem 300",
+  "real": "Hayes Smartmodem 300",
+  "era": "Supercomputers / Jul 1981",
+  "spec": "Fits: PC BUILD BENCH; Price: $28.00M cash; Spec: 1981: 300 bit/s; programs could dial it, from a maker gone by 1999.",
+  "icon": "public/icons/bench/o-300.png"
+ },
+ {
+  "id": "o-vicmodem",
+  "name": "Commodious VICModem",
+  "real": "Commodore VICModem",
+  "era": "Supercomputers / Jun 1982",
+  "spec": "Fits: PC BUILD BENCH; Port: cbm; Price: $32.00M cash; Spec: 1982: a 300 bit/s modem on the user port, under $100; it needs a Commodious.",
+  "icon": "public/icons/bench/o-vicmodem.png"
+ },
+ {
+  "id": "o-1200",
+  "name": "Hayseed Smartmodem 1200",
+  "real": "Hayes Smartmodem 1200",
+  "era": "Supercomputers / Jun 1982",
+  "spec": "Fits: PC BUILD BENCH; Price: $32.00M cash; Spec: 1982: 1,200 bit/s.",
+  "icon": "public/icons/bench/o-1200.png"
+ },
+ {
+  "id": "n-3c501",
+  "name": "Tricycle Networks EtherLink",
+  "real": "3Com EtherLink",
+  "era": "Supercomputers / Sep 1982",
+  "spec": "Fits: PC BUILD BENCH; Bus: 8-bit ISA; Price: $49.00M cash; Spec: 1982: Ethernet on an 8-bit card, from a maker gone since 2010.",
+  "icon": "public/icons/bench/n-3c501.png"
+ },
+ {
+  "id": "n-localtalk",
+  "name": "Orchard LocalTalk",
+  "real": "Apple LocalTalk",
+  "era": "Workstations / Jan 1985",
+  "spec": "Fits: PC BUILD BENCH; Bus: Macintosh serial port; Price: $61.00M cash; Spec: 1985: a 230 kbit/s network for Macintoshes and printers, on the serial port.",
+  "icon": "public/icons/bench/n-localtalk.png"
+ },
+ {
+  "id": "o-2400",
+  "name": "Hayseed Smartmodem 2400",
+  "real": "Hayes Smartmodem 2400",
+  "era": "Workstations / Jun 1985",
+  "spec": "Fits: PC BUILD BENCH; Price: $41.00M cash; Spec: 1985: 2,400 bit/s.",
+  "icon": "public/icons/bench/o-2400.png"
+ },
+ {
+  "id": "n-tokenring",
+  "name": "Inland Token Ring card",
+  "real": "IBM Token Ring card",
+  "era": "Workstations / Oct 1985",
+  "spec": "Fits: PC BUILD BENCH; Bus: 8-bit ISA; Price: $61.00M cash; Spec: 1985: a network that passed a token from machine to machine; Ethernet won.",
+  "icon": "public/icons/bench/n-tokenring.png"
+ },
+ {
+  "id": "l-tokenring",
+  "name": "Inland Token Ring MAU",
+  "real": "IBM Token Ring MAU",
+  "era": "Workstations / Oct 1985",
+  "spec": "Fits: RESEARCH SERVERS; 4 Mbit/s; Price: $100.00M cash; Spec: 1985: 4 Mbit/s, a token passed from machine to machine.",
+  "icon": "public/icons/parts/l-tokenring.png"
+ },
+ {
+  "id": "l-ags",
+  "name": "Frisco Systems AGS router",
+  "real": "Cisco AGS router",
+  "era": "Laptops / Jun 1986",
+  "spec": "Fits: RESEARCH SERVERS; 10 Mbit/s; Price: $110.00M cash; Spec: 1986: Frisco Systems's first router, joining networks of many kinds.",
+  "icon": "public/icons/parts/l-ags.png"
+ },
+ {
+  "id": "o-hst",
+  "name": "Uncle Sam Robotics Courier HST",
+  "real": "U.S. Robotics Courier HST",
+  "era": "Laptops / Jun 1986",
+  "spec": "Fits: PC BUILD BENCH; Price: $44.00M cash; Spec: 1986: 9,600 bit/s in one direction on its own HST scheme; the bulletin-board favorite.",
+  "icon": "public/icons/bench/o-hst.png"
+ },
+ {
+  "id": "n-ne2000",
+  "name": "Novella NE2000",
+  "real": "Novell NE2000",
+  "era": "Laptops / Feb 1987",
+  "spec": "Fits: PC BUILD BENCH; Bus: 16-bit ISA; Price: $71.00M cash; Spec: 1987: a cheap 16-bit Ethernet card that nearly every clone copied.",
+  "icon": "public/icons/bench/n-ne2000.png"
+ },
+ {
+  "id": "l-synoptix",
+  "name": "Myoptics 10BASE-T hub",
+  "real": "SynOptics 10BASE-T hub",
+  "era": "Dial-up Web / Sep 1990",
+  "spec": "Fits: RESEARCH SERVERS; 10 Mbit/s; Price: $120.00M cash; Spec: 1990: 10 Mbit/s Ethernet over phone-style cable, from a maker that merged away in 1994.",
+  "icon": "public/icons/parts/l-synoptix.png"
+ },
+ {
+  "id": "l-etherswitch",
+  "name": "Karmana EtherSwitch",
+  "real": "Kalpana EtherSwitch",
+  "era": "Dial-up Web / Oct 1990",
+  "spec": "Fits: RESEARCH SERVERS; 10 Mbit/s; Price: $140.00M cash; Spec: 1990: the first Ethernet switch: every port gets the whole 10 Mbit/s.",
+  "icon": "public/icons/parts/l-etherswitch.png"
+ },
+ {
+  "id": "o-14k",
+  "name": "Uncle Sam Robotics Sportster 14,400",
+  "real": "U.S. Robotics Sportster 14,400",
+  "era": "Dial-up Web / Jun 1991",
+  "spec": "Fits: PC BUILD BENCH; Price: $44.00M cash; Spec: 1991: V.32bis, 14,400 bit/s.",
+  "icon": "public/icons/bench/o-14k.png"
+ },
+ {
+  "id": "n-3c509",
+  "name": "Tricycle Networks EtherLink III",
+  "real": "3Com EtherLink III",
+  "era": "3D Accelerators / Jun 1994",
+  "spec": "Fits: PC BUILD BENCH; Bus: 16-bit ISA; Price: $150.00M cash; Spec: 1994: the ISA network card nearly every office had.",
+  "icon": "public/icons/bench/n-3c509.png"
+ },
+ {
+  "id": "o-28k",
+  "name": "Uncle Sam Robotics Sportster 28,800",
+  "real": "U.S. Robotics Sportster 28,800",
+  "era": "3D Accelerators / Sep 1994",
+  "spec": "Fits: PC BUILD BENCH; Price: $100.00M cash; Spec: 1994: V.34, 28,800 bit/s.",
+  "icon": "public/icons/bench/o-28k.png"
+ },
+ {
+  "id": "l-cat5000",
+  "name": "Frisco Systems Catalyst 5000",
+  "real": "Cisco Catalyst 5000",
+  "era": "3D Accelerators / Jun 1995",
+  "spec": "Fits: RESEARCH SERVERS; 100 Mbit/s; Price: $290.00M cash; Spec: 1995: a switch for 100 Mbit/s Ethernet.",
+  "icon": "public/icons/parts/l-cat5000.png"
+ },
+ {
+  "id": "n-3c595",
+  "name": "Tricycle Networks Fast EtherLink",
+  "real": "3Com Fast EtherLink",
+  "era": "3D Accelerators / Jun 1995",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI; Price: $170.00M cash; Spec: 1995: 100 Mbit/s on PCI.",
+  "icon": "public/icons/bench/n-3c595.png"
+ },
+ {
+  "id": "n-pro1000",
+  "name": "Chipwright PRO/1000",
+  "real": "Intel PRO/1000",
+  "era": "Graphics Cards / Jun 1998",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI; Price: $190.00M cash; Spec: 1998: gigabit Ethernet on PCI, over fiber; copper PRO/1000 cards came in 2000.",
+  "icon": "public/icons/bench/n-pro1000.png"
+ },
+ {
+  "id": "o-56k",
+  "name": "Uncle Sam Robotics 56K",
+  "real": "U.S. Robotics 56K",
+  "era": "Graphics Cards / Jun 1998",
+  "spec": "Fits: PC BUILD BENCH; Price: $130.00M cash; Spec: 1998: V.90, the fastest a phone line carries.",
+  "icon": "public/icons/bench/o-56k.png"
+ },
+ {
+  "id": "l-cat6500",
+  "name": "Frisco Systems Catalyst 6500",
+  "real": "Cisco Catalyst 6500",
+  "era": "Graphics Cards / Jun 1999",
+  "spec": "Fits: RESEARCH SERVERS; 1 Gbit/s; Price: $320.00M cash; Spec: 1999: a gigabit chassis switch that ran for twenty years.",
+  "icon": "public/icons/parts/l-cat6500.png"
+ },
+ {
+  "id": "n-orinoco",
+  "name": "Lucid Orinoco",
+  "real": "Lucent Orinoco",
+  "era": "Graphics Cards / Jul 1999",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI; Price: $190.00M cash; Spec: 1999: 11 Mbit/s Wi-Fi, from a maker gone by 2006.",
+  "icon": "public/icons/bench/n-orinoco.png"
+ },
+ {
+  "id": "n-wmp54g",
+  "name": "Blinksys WMP54G",
+  "real": "Linksys WMP54G",
+  "era": "Cloud Datacenters / Jun 2003",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI; Price: $580.00M cash; Spec: 2003: 54 Mbit/s Wi-Fi in a PCI slot.",
+  "icon": "public/icons/bench/n-wmp54g.png"
+ },
+ {
+  "id": "n-killer",
+  "name": "Sasquatch Networks Killer NIC",
+  "real": "Bigfoot Networks Killer NIC",
+  "era": "Cloud Datacenters / Oct 2006",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI; Price: $1.30B cash; Spec: 2006: a network card with its own processor, for gamers.",
+  "icon": "public/icons/bench/n-killer.png"
+ },
+ {
+  "id": "l-nexus5000",
+  "name": "Frisco Systems Nexus 5000",
+  "real": "Cisco Nexus 5000",
+  "era": "Tablets / Jun 2008",
+  "spec": "Fits: RESEARCH SERVERS; 10 Gbit/s; Price: $10.00B cash; Spec: 2008: 10 Gbit/s Ethernet at every port.",
+  "icon": "public/icons/parts/l-nexus5000.png"
+ },
+ {
+  "id": "l-is4",
+  "name": "Melonox InfiniScale IV",
+  "real": "Mellanox InfiniScale IV",
+  "era": "Tablets / Jun 2008",
+  "spec": "Fits: RESEARCH SERVERS; 40 Gbit/s; Price: $15.00B cash; Spec: 2008: 40 Gbit/s InfiniBand with very low delay, from a maker bought in 2020.",
+  "icon": "public/icons/parts/l-is4.png"
+ },
+ {
+  "id": "n-7260",
+  "name": "Chipwright 7260 Wi-Fi",
+  "real": "Intel 7260 Wi-Fi",
+  "era": "RGB Battlestations / Dec 2013",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI Express; Price: $5.60B cash; Spec: 2013: Wi-Fi 5, 867 Mbit/s.",
+  "icon": "public/icons/bench/n-7260.png"
+ },
+ {
+  "id": "l-edr",
+  "name": "Melonox Switch-IB",
+  "real": "Mellanox Switch-IB",
+  "era": "RGB Battlestations / Jun 2014",
+  "spec": "Fits: RESEARCH SERVERS, TRAINING CLUSTER; 100 Gbit/s; Price: $8.50B cash; Spec: 2014: 100 Gbit/s InfiniBand.",
+  "icon": "public/icons/parts/l-edr.png"
+ },
+ {
+  "id": "l-nvlink",
+  "name": "Raster Link cluster bridge",
+  "real": "NVIDIA NVLink bridge",
+  "era": "AI Accelerators / Jun 2016",
+  "spec": "Fits: TRAINING CLUSTER; 160 Gbit/s; Price: $65.00B cash; Spec: 2016: cards talk to each other directly at 160 GB/s.",
+  "icon": "public/icons/parts/l-nvlink.png"
+ },
+ {
+  "id": "n-aqc107",
+  "name": "Aquarium AQC107",
+  "real": "Aquantia AQC107",
+  "era": "Quantum Servers / Jun 2017",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI Express; Price: $190.00B cash; Spec: 2017: 10 Gbit/s Ethernet, from a chip maker bought in 2019.",
+  "icon": "public/icons/bench/n-aqc107.png"
+ },
+ {
+  "id": "l-nvswitch",
+  "name": "Raster NVSwitch",
+  "real": "NVIDIA NVSwitch",
+  "era": "Quantum Servers / Jun 2018",
+  "spec": "Fits: TRAINING CLUSTER; 2400 Gbit/s; Price: $1.10T cash; Spec: 2018: every card in the box linked to every other.",
+  "icon": "public/icons/parts/l-nvswitch.png"
+ },
+ {
+  "id": "l-quantum",
+  "name": "Melonox Quantum",
+  "real": "Mellanox Quantum",
+  "era": "Quantum Servers / Nov 2018",
+  "spec": "Fits: RESEARCH SERVERS, TRAINING CLUSTER; 200 Gbit/s; Price: $750.00B cash; Spec: 2018: 200 Gbit/s InfiniBand.",
+  "icon": "public/icons/parts/l-quantum.png"
+ },
+ {
+  "id": "n-ax200",
+  "name": "Chipwright AX200",
+  "real": "Intel AX200",
+  "era": "Quantum Servers / Sep 2019",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI Express; Price: $1.10T cash; Spec: 2019: Wi-Fi 6.",
+  "icon": "public/icons/bench/n-ax200.png"
+ },
+ {
+  "id": "n-be200",
+  "name": "Chipwright BE200",
+  "real": "Intel BE200",
+  "era": "AI Superclusters / Jan 2024",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI Express; Price: $72.00Qa cash; Spec: 2024: Wi-Fi 7.",
+  "icon": "public/icons/bench/n-be200.png"
+ }
+]

@@ -1,0 +1,266 @@
+[
+ {
+  "id": "s-typetalk",
+  "name": "Vocalbox Type 'N Talk",
+  "real": "Votrax Type 'N Talk",
+  "era": "Supercomputers / Jun 1981",
+  "spec": "Fits: PC BUILD BENCH; Bus: serial port; Price: $56.00M cash; Spec: 1981: a speech box on the serial port that read typed text aloud, $375.",
+  "icon": "public/icons/bench/s-typetalk.png"
+ },
+ {
+  "id": "s-echo2",
+  "name": "Avenue Electronics Echo II",
+  "real": "Street Electronics Echo II",
+  "era": "Supercomputers / Feb 1982",
+  "spec": "Fits: PC BUILD BENCH; Bus: Apple II slot; Price: $65.00M cash; Spec: 1982: a speech card for the Orchard II on a TMS5200 chip.",
+  "icon": "public/icons/bench/s-echo2.png"
+ },
+ {
+  "id": "s-mockingboard",
+  "name": "Sugar Micro Mockingboard",
+  "real": "Sweet Micro Systems Mockingboard",
+  "era": "Workstations / Jun 1983",
+  "spec": "Fits: PC BUILD BENCH; Bus: Apple II slot; Price: $70.00M cash; Spec: 1983: two AY-3-8910 chips, six voices of music for Orchard II games.",
+  "icon": "public/icons/bench/s-mockingboard.png"
+ },
+ {
+  "id": "s-adlib",
+  "name": "Ad Libitum Music Card",
+  "real": "AdLib Music Card",
+  "era": "Laptops / Aug 1987",
+  "spec": "Fits: PC BUILD BENCH; Bus: 8-bit ISA; Price: $95.00M cash; Spec: 1987: FM music on an 8-bit card, from a maker gone by 1992.",
+  "icon": "public/icons/bench/s-adlib.png"
+ },
+ {
+  "id": "s-covox",
+  "name": "Covoice Speech Thing",
+  "real": "Covox Speech Thing",
+  "era": "Laptops / Jun 1987",
+  "spec": "Fits: PC BUILD BENCH; Bus: printer port; Price: $95.00M cash; Spec: 1987: a resistor ladder on the printer port that played digital sound.",
+  "icon": "public/icons/bench/s-covox.png"
+ },
+ {
+  "id": "s-cms",
+  "name": "Creativox Music System",
+  "real": "Creative Music System",
+  "era": "Laptops / Aug 1987",
+  "spec": "Fits: PC BUILD BENCH; Bus: 8-bit ISA; Price: $95.00M cash; Spec: 1987: two Phillips SAA1099 chips, twelve square-wave voices.",
+  "icon": "public/icons/bench/s-cms.png"
+ },
+ {
+  "id": "s-mt32",
+  "name": "Rolando MT-32",
+  "real": "Roland MT-32",
+  "era": "Laptops / Jun 1987",
+  "spec": "Fits: PC BUILD BENCH; Bus: MIDI; Price: $95.00M cash; Spec: 1987: a MIDI synthesizer box that games wrote music for; it needs a MIDI card.",
+  "icon": "public/icons/bench/s-mt32.png"
+ },
+ {
+  "id": "s-sb",
+  "name": "Creativox Blare 1.0",
+  "real": "Creative Blaster 1.0",
+  "era": "Dial-up Web / Nov 1989",
+  "spec": "Fits: PC BUILD BENCH; Bus: 8-bit ISA; Price: $97.00M cash; Spec: 1989: FM music plus digital sound effects.",
+  "icon": "public/icons/bench/s-sb.png"
+ },
+ {
+  "id": "s-lapc",
+  "name": "Rolando LAPC-I",
+  "real": "Roland LAPC-I",
+  "era": "Dial-up Web / Jun 1989",
+  "spec": "Fits: PC BUILD BENCH; Bus: 8-bit ISA; Price: $97.00M cash; Spec: 1989: a studio synthesizer's sound on a card, for games that supported it.",
+  "icon": "public/icons/bench/s-lapc.png"
+ },
+ {
+  "id": "s-dss",
+  "name": "Castle Sound Source",
+  "real": "Disney Sound Source",
+  "era": "Dial-up Web / Jun 1990",
+  "spec": "Fits: PC BUILD BENCH; Bus: printer port; Price: $92.00M cash; Spec: 1990: a little speaker box on the printer port.",
+  "icon": "public/icons/bench/s-dss.png"
+ },
+ {
+  "id": "s-sbpro",
+  "name": "Creativox Blare Pro",
+  "real": "Creative Blaster Pro",
+  "era": "Dial-up Web / Jun 1991",
+  "spec": "Fits: PC BUILD BENCH; Bus: 8-bit ISA; Price: $88.00M cash; Spec: 1991: stereo, two FM chips; an 8-bit card whose longer edge only adds IRQ 10, so it fits an XT slot too.",
+  "icon": "public/icons/bench/s-sbpro.png"
+ },
+ {
+  "id": "s-pas",
+  "name": "Media Mirage Pro Audio Spectrum",
+  "real": "Media Vision Pro Audio Spectrum",
+  "era": "Dial-up Web / Jun 1991",
+  "spec": "Fits: PC BUILD BENCH; Bus: 16-bit ISA; Price: $88.00M cash; Spec: 1991: from a maker that collapsed in 1994.",
+  "icon": "public/icons/bench/s-pas.png"
+ },
+ {
+  "id": "s-sc55",
+  "name": "Rolando SC-55",
+  "real": "Roland SC-55",
+  "era": "Dial-up Web / Jun 1991",
+  "spec": "Fits: PC BUILD BENCH; Bus: MIDI; Price: $88.00M cash; Spec: 1991: the first General MIDI module, 24 voices, behind much 1990s game music; it needs a MIDI card.",
+  "icon": "public/icons/bench/s-sc55.png"
+ },
+ {
+  "id": "s-sb16",
+  "name": "Creativox Blare 16",
+  "real": "Creative Blaster 16",
+  "era": "Multimedia PCs / Jun 1992",
+  "spec": "Fits: PC BUILD BENCH; Bus: 16-bit ISA; Price: $130.00M cash; Spec: 1992: 16-bit CD-quality sound.",
+  "icon": "public/icons/bench/s-sb16.png"
+ },
+ {
+  "id": "s-gus",
+  "name": "Gravy UltraSound",
+  "real": "Gravis UltraSound",
+  "era": "Multimedia PCs / Oct 1992",
+  "spec": "Fits: PC BUILD BENCH; Bus: 16-bit ISA; Price: $130.00M cash; Spec: 1992: real instrument samples on the card; the company is long gone.",
+  "icon": "public/icons/bench/s-gus.png"
+ },
+ {
+  "id": "s-awe32",
+  "name": "Creativox AWE32",
+  "real": "Creative AWE32",
+  "era": "3D Accelerators / Jun 1994",
+  "spec": "Fits: PC BUILD BENCH; Bus: 16-bit ISA; Price: $210.00M cash; Spec: 1994: 32 voices of sampled instruments.",
+  "icon": "public/icons/bench/s-awe32.png"
+ },
+ {
+  "id": "s-soundscape",
+  "name": "Unsoniq Soundscape",
+  "real": "Ensoniq Soundscape",
+  "era": "3D Accelerators / Jun 1994",
+  "spec": "Fits: PC BUILD BENCH; Bus: 16-bit ISA; Price: $210.00M cash; Spec: 1994: sampled instruments from a synthesizer maker.",
+  "icon": "public/icons/bench/s-soundscape.png"
+ },
+ {
+  "id": "s-tropez",
+  "name": "Tortoise Beach Tropez",
+  "real": "Turtle Beach Tropez",
+  "era": "3D Accelerators / Jun 1995",
+  "spec": "Fits: PC BUILD BENCH; Bus: 16-bit ISA; Price: $230.00M cash; Spec: 1995: wavetable sound with room for more samples.",
+  "icon": "public/icons/bench/s-tropez.png"
+ },
+ {
+  "id": "s-awe64",
+  "name": "Creativox AWE64",
+  "real": "Creative AWE64",
+  "era": "3D Accelerators / Nov 1996",
+  "spec": "Fits: PC BUILD BENCH; Bus: 16-bit ISA; Price: $260.00M cash; Spec: 1996: 64 voices, one of the last ISA sound cards.",
+  "icon": "public/icons/bench/s-awe64.png"
+ },
+ {
+  "id": "s-vortex",
+  "name": "Aurora Vortex",
+  "real": "Aureal Vortex",
+  "era": "Graphics Cards / Jun 1997",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI; Price: $260.00M cash; Spec: 1997: 3D sound on PCI.",
+  "icon": "public/icons/bench/s-vortex.png"
+ },
+ {
+  "id": "s-audiopci",
+  "name": "Unsoniq AudioPCI",
+  "real": "Ensoniq AudioPCI",
+  "era": "Graphics Cards / Jun 1997",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI; Price: $260.00M cash; Spec: 1997: a cheap PCI card that sold in huge numbers.",
+  "icon": "public/icons/bench/s-audiopci.png"
+ },
+ {
+  "id": "s-vortex2",
+  "name": "Aurora Vortex2",
+  "real": "Aureal Vortex2",
+  "era": "Graphics Cards / Jun 1998",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI; Price: $260.00M cash; Spec: 1998: 3D sound from two speakers; the maker went bankrupt in 2000.",
+  "icon": "public/icons/bench/s-vortex2.png"
+ },
+ {
+  "id": "s-live",
+  "name": "Creativox Live",
+  "real": "Creative Live",
+  "era": "Graphics Cards / Aug 1998",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI; Price: $260.00M cash; Spec: 1998: effects worked out on the card's own chip.",
+  "icon": "public/icons/bench/s-live.png"
+ },
+ {
+  "id": "s-mx300",
+  "name": "Rhinestone Monster Sound MX300",
+  "real": "Diamond Multimedia Monster Sound MX300",
+  "era": "Graphics Cards / Jun 1998",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI; Price: $260.00M cash; Spec: 1998: Aurora's second chip on a popular board.",
+  "icon": "public/icons/bench/s-mx300.png"
+ },
+ {
+  "id": "s-audigy",
+  "name": "Creativox Audigy",
+  "real": "Creative Audigy",
+  "era": "Cloud Datacenters / Aug 2001",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI; Price: $450.00M cash; Spec: 2001: 24-bit sound and a FireWire port.",
+  "icon": "public/icons/bench/s-audigy.png"
+ },
+ {
+  "id": "s-audigy2",
+  "name": "Creativox Audigy 2",
+  "real": "Creative Audigy 2",
+  "era": "Cloud Datacenters / Sep 2002",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI; Price: $590.00M cash; Spec: 2002: 24-bit, 96 kHz, 6.1 surround.",
+  "icon": "public/icons/bench/s-audigy2.png"
+ },
+ {
+  "id": "s-xfi",
+  "name": "Creativox X-Fi",
+  "real": "Creative X-Fi",
+  "era": "Cloud Datacenters / Aug 2005",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI; Price: $1.30B cash; Spec: 2005: a sound chip with more transistors than a 586.",
+  "icon": "public/icons/bench/s-xfi.png"
+ },
+ {
+  "id": "s-xmeridian",
+  "name": "Aussietech X-Meridian",
+  "real": "Auzentech X-Meridian",
+  "era": "Smartphones / Jun 2007",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI; Price: $7.70B cash; Spec: 2007: a card for listeners, from a maker gone by 2011.",
+  "icon": "public/icons/bench/s-xmeridian.png"
+ },
+ {
+  "id": "s-stx",
+  "name": "Abacus Xonar Essence STX",
+  "real": "ASUS Xonar Essence STX",
+  "era": "Tablets / Jun 2008",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI Express; Price: $8.40B cash; Spec: 2008: a shielded card with a headphone amplifier.",
+  "icon": "public/icons/bench/s-stx.png"
+ },
+ {
+  "id": "s-z",
+  "name": "Creativox Z",
+  "real": "Creative Z",
+  "era": "RGB Battlestations / Jun 2012",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI Express; Price: $8.20B cash; Spec: 2012: PCI Express, with a red glow.",
+  "icon": "public/icons/bench/s-z.png"
+ },
+ {
+  "id": "s-zxr",
+  "name": "Creativox ZxR",
+  "real": "Creative ZxR",
+  "era": "RGB Battlestations / Jun 2013",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI Express; Price: $7.50B cash; Spec: 2013: two cards in one, with a daughterboard.",
+  "icon": "public/icons/bench/s-zxr.png"
+ },
+ {
+  "id": "s-ae5",
+  "name": "Creativox AE-5",
+  "real": "Creative AE-5",
+  "era": "Quantum Servers / Jun 2018",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI Express; Price: $600.00B cash; Spec: 2018: a headphone amplifier and lights on the card.",
+  "icon": "public/icons/bench/s-ae5.png"
+ },
+ {
+  "id": "s-ae7",
+  "name": "Creativox AE-7",
+  "real": "Creative AE-7",
+  "era": "Quantum Servers / Jun 2019",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI Express; Price: $1.40T cash; Spec: 2019: a high-end card with an outboard control box.",
+  "icon": "public/icons/bench/s-ae7.png"
+ }
+]

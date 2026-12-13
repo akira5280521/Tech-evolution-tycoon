@@ -1,0 +1,1046 @@
+[
+ {
+  "file": "../icons_v5/k-xt_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    19,
+    48,
+    109,
+    80
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.958,
+   "macro_regions_64px": 5,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    185.4,
+    82.3
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-atdesk_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    19,
+    47,
+    109,
+    81
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.959,
+   "macro_regions_64px": 5,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    192.7,
+    131.2
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-attower_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    44,
+    18,
+    84,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.967,
+   "macro_regions_64px": 6,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    172.0,
+    144.3
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-babyat_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    41,
+    20,
+    87,
+    108
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.968,
+   "macro_regions_64px": 6,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    183.1,
+    141.9
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-atxmid_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    42,
+    18,
+    86,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.969,
+   "macro_regions_64px": 6,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    203.4,
+    163.1
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-matx_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    19,
+    46,
+    109,
+    82
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.96,
+   "macro_regions_64px": 3,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    154.4,
+    122.2
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-pc60_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    43,
+    18,
+    85,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.967,
+   "macro_regions_64px": 5,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    169.1,
+    115.7
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-xaser_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    42,
+    18,
+    86,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.969,
+   "macro_regions_64px": 6,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    132.4,
+    109.7
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-atxfull_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    45,
+    18,
+    83,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.965,
+   "macro_regions_64px": 6,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    106.9,
+    77.0
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-sonata_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    42,
+    18,
+    86,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.969,
+   "macro_regions_64px": 4,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    87.9,
+    78.8
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-btx_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    42,
+    18,
+    86,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.969,
+   "macro_regions_64px": 4,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    132.1,
+    100.9
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-stacker_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    44,
+    18,
+    84,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.967,
+   "macro_regions_64px": 4,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    108.9,
+    84.5
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-p180_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    45,
+    18,
+    83,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.964,
+   "macro_regions_64px": 4,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    145.8,
+    112.2
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-cosmos_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    42,
+    18,
+    86,
+    108
+   ],
+   "bbox_centre": [
+    64.0,
+    63.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.967,
+   "macro_regions_64px": 4,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    107.4,
+    82.0
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-haf932_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    43,
+    18,
+    85,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.967,
+   "macro_regions_64px": 4,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    81.4,
+    55.8
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-800d_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    45,
+    18,
+    83,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.965,
+   "macro_regions_64px": 5,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    80.0,
+    60.2
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-torture_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    24,
+    31,
+    104,
+    97
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.956,
+   "macro_regions_64px": 4,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    117.3,
+    97.4
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-phantom_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    42,
+    18,
+    86,
+    108
+   ],
+   "bbox_centre": [
+    64.0,
+    63.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.965,
+   "macro_regions_64px": 5,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    186.3,
+    135.3
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-airflow_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    42,
+    18,
+    86,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.969,
+   "macro_regions_64px": 4,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    78.7,
+    49.5
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-r4_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    43,
+    18,
+    85,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.967,
+   "macro_regions_64px": 8,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    112.2,
+    76.2
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-900d_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    46,
+    18,
+    82,
+    108
+   ],
+   "bbox_centre": [
+    64.0,
+    63.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.963,
+   "macro_regions_64px": 3,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    84.3,
+    52.8
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-itx_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    22,
+    19,
+    106,
+    109
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.976,
+   "macro_regions_64px": 6,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    66.5,
+    54.2
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-h440_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    44,
+    18,
+    84,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.967,
+   "macro_regions_64px": 4,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    184.3,
+    127.5
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-m1_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    34,
+    19,
+    94,
+    109
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.972,
+   "macro_regions_64px": 4,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    89.7,
+    66.6
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-defines_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    41,
+    19,
+    87,
+    109
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.967,
+   "macro_regions_64px": 7,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    76.8,
+    56.9
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-570x_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    41,
+    18,
+    87,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.969,
+   "macro_regions_64px": 9,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    87.0,
+    61.8
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-meshifyc_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    41,
+    19,
+    87,
+    109
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.967,
+   "macro_regions_64px": 5,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    54.8,
+    41.3
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-o11_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    36,
+    19,
+    92,
+    109
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.971,
+   "macro_regions_64px": 8,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    80.8,
+    70.0
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-mesh_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    42,
+    18,
+    86,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.969,
+   "macro_regions_64px": 4,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    68.9,
+    44.0
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-o11xl_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    38,
+    18,
+    90,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.972,
+   "macro_regions_64px": 7,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    86.1,
+    68.9
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-nr200_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    35,
+    19,
+    93,
+    109
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.97,
+   "macro_regions_64px": 3,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    190.1,
+    165.3
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-lancool_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    42,
+    18,
+    86,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.969,
+   "macro_regions_64px": 4,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    68.6,
+    48.7
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-north_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    41,
+    18,
+    87,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.97,
+   "macro_regions_64px": 4,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    172.8,
+    144.4
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-y60_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    36,
+    19,
+    92,
+    109
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.971,
+   "macro_regions_64px": 7,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    101.4,
+    51.7
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-o11v_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    34,
+    19,
+    94,
+    109
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.971,
+   "macro_regions_64px": 7,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    195.3,
+    170.3
+   ]
+  }
+ },
+ {
+  "file": "../icons_v5/k-northxl_v5sotn.png",
+  "fails": [],
+  "warns": [],
+  "info": {
+   "mode": "RGB",
+   "colours_all": 50,
+   "colours_excl_ground": 49,
+   "bbox": [
+    41,
+    18,
+    87,
+    110
+   ],
+   "bbox_centre": [
+    64.0,
+    64.0
+   ],
+   "caption_rows": [],
+   "iou_64": 0.97,
+   "macro_regions_64px": 5,
+   "stray_pixels": 0,
+   "aa_edge_pixels": 0,
+   "lum_topleft_vs_bottomright": [
+    73.9,
+    57.4
+   ]
+  }
+ }
+]

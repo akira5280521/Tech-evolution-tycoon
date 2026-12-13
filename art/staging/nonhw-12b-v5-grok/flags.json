@@ -1,0 +1,122 @@
+{
+ "01-groundwood-pulping": {
+  "status": "INFERRED",
+  "note": "Keller/Voelter grinder drawn from period engravings description; no clean flat photo found (Commons hits were scanned books)"
+ },
+ "02-paper-machine": {
+  "status": "INFERRED",
+  "note": "Fourdrinier drawn as a side elevation of the parts chain (headbox, wire, press rolls, dryers, reel); photo is a later mill machine"
+ },
+ "03-difference-engine": {
+  "status": "PHOTO-CHECKED",
+  "note": "Difference Engine No. 2 (Science Museum build) wheel columns; simplified to 3 columns x 7 wheels; no digits on wheels"
+ },
+ "04-analytical-engine": {
+  "status": "INFERRED",
+  "note": "Plan view of the mill (ring of wheel columns round the centre gear) plus an operation-card chain; Babbage trial piece photo is 3/4, layout simplified"
+ },
+ "05-boolean-algebra": {
+  "status": "PHOTO-CHECKED",
+  "note": "Jevons logic piano (1866-69), front elevation: tall mahogany cabinet, figured upper panel, knob rail, four rows of ivory letter tiles (drawn blank, no letters), sliding board and ivory keyboard shelf. Checked against Commons File:William Stanley Jevons Logic Piano.jpg and ...Piano keys.jpg (Dec 13). Andrew call Dec 13: Jevons piano replaces the AND-switch circuit; SYMBOLIC flag removed. Keys exaggerated to fit; key count not exact"
+ },
+ "06-electric-tabulator": {
+  "status": "PHOTO-CHECKED",
+  "note": "Hollerith 1890 tabulator (CHM): dial counter panel, card press, sorting box; dial faces have hands only, no numerals"
+ },
+ "07-telegraph-line": {
+  "status": "INFERRED",
+  "note": "Pole + crossarm + glass insulators + Morse key and sounder; 1844 Washington-Baltimore line used poles but insulators are later-style glass"
+ },
+ "08-glass-blowing-machine": {
+  "status": "INFERRED",
+  "note": "Owens machine is a large rotary; icon shows one press-and-blow head with split mould and glowing bottle. Key-light WARN (emissive bottle)"
+ },
+ "09-incandescent-lamp": {
+  "status": "INFERRED",
+  "note": "Edison 1879 carbon-loop lamp, exhaust tip, screw base; drawn lit (warm glass). Photo search returned no hit; based on known Edison lamp form. Scaled up Dec 13 (bulb 60 px wide) to match the old PNG weight"
+ },
+ "10-thermionic-emission": {
+  "status": "PHOTO-CHECKED",
+  "note": "Edison effect bulb (filament + plate) with a galvanometer beside it; galvanometer is generic"
+ },
+ "11-diode-valve": {
+  "status": "PHOTO-CHECKED",
+  "note": "Fleming valve 1904 (top hit was a Marconi valve receiver box, second hit a group of Fleming valves): round bulb, cylindrical anode, filament; base simplified to two pins"
+ },
+ "12-triode": {
+  "status": "PHOTO-CHECKED",
+  "note": "De Forest Audion (RJ5 detector): tubular bulb, plate, zigzag grid, filament, top lead"
+ },
+ "13-computable-numbers": {
+  "status": "SYMBOLIC",
+  "note": "No physical machine in 1936; drawn as a Turing-machine tape (marked/blank cells, no digits) under a read/write head with spools"
+ },
+ "14-electronic-computer": {
+  "status": "PHOTO-CHECKED",
+  "note": "ENIAC panels: black units with neon lamp grids, plug sockets, cables and a function-table knob row"
+ },
+ "15-point-contact-transistor": {
+  "status": "PHOTO-CHECKED",
+  "note": "1947 Bell Labs replica: germanium slab, plastic wedge with gold foil tip, spring; posts simplified. Scaled up Dec 13 (wedge, slab, 3 px spring) to match the old PNG weight"
+ },
+ "16-zone-refining": {
+  "status": "PHOTO-CHECKED",
+  "note": "Pfann multi-pass horizontal apparatus (the 1961 Commons photo is a vertical rig; Bell Labs 1954 hit not viewed): tube, boat, 3 heater rings, 3 molten zones. Possible look-alike with 12A germanium (single zone) - Andrew call LOOK-ALIKE KEPT AS DRAWN (Andrew call Dec 13): reads close to 12A germanium (zone-refining tube); this one has three heater rings + molten zones and a carriage, germanium has a single RF coil"
+ },
+ "17-silicon-transistor": {
+  "status": "INFERRED",
+  "note": "TI 1954 grown-junction silicon: n-p-n bar on three posts under a glass cap; Commons search found no photo of the device (PDF hits only)"
+ },
+ "18-planar-process": {
+  "status": "INFERRED",
+  "note": "Hoerni planar transistor die top view (concentric base/emitter diffusions, aluminium pads, bond wires) from the well-known Fairchild 2N1613 die photo; Commons search returned no matching photo"
+ },
+ "19-integrated-circuit": {
+  "status": "INFERRED",
+  "note": "Kilby 1958 first IC (Commons hit was a text diagram, no photo viewed): germanium bar on a glass slide, black wax, gold flying wires (no \"IC\" text, unlike the current PNG). Scaled up Dec 13 (slide 88 px, bar 64 px, 2 px wires, 9 px pads)"
+ },
+ "20-moores-law": {
+  "status": "SYMBOLIC",
+  "note": "Observation, not a device: log-grid graph paper with a rising line whose data points are ever-larger chip squares; no axis numbers"
+ },
+ "21-packet-network": {
+  "status": "PHOTO-CHECKED",
+  "note": "ARPANET IMP (Honeywell DDP-516, \"first router\" photo shows a lighter cream-grey cabinet than drawn): grey ruggedized cabinet, lifting eyes, lamp/toggle panel, cable to a second node"
+ },
+ "22-microprocessor": {
+  "status": "PHOTO-CHECKED",
+  "note": "4004-style die in its ceramic cavity with abstract function blocks and bond pads; no die markings LOOK-ALIKE KEPT AS DRAWN (Andrew call Dec 13): reads close to the cpu icon (die in a package); this one is the 4004-style bare die in a ceramic cavity with bond wires"
+ },
+ "23-gui": {
+  "status": "PHOTO-CHECKED",
+  "note": "Xerox Alto: portrait display with overlapping windows and an arrow pointer, keyboard strip, mouse"
+ },
+ "24-home-computer-kit": {
+  "status": "PHOTO-CHECKED",
+  "note": "Altair 8800 front panel (photo: dark panel in a blue frame): blue frame, dark panel, red LED rows, toggle rows; no panel lettering"
+ },
+ "25-3d-accelerator": {
+  "status": "PHOTO-CHECKED",
+  "note": "3dfx Voodoo Graphics (PCI, no fan, two chips, memory, VGA ports, bracket LEFT). Similar to the v-voodoo Graphics icon by subject LOOK-ALIKE KEPT AS DRAWN (Andrew call Dec 13): reads close to the v-voodoo Graphics icon; this one is the 1996 PCI Voodoo Graphics with two big chips and no fan"
+ },
+ "26-programmable-shaders": {
+  "status": "SYMBOLIC",
+  "note": "Shaders are software, so this stays a symbol: the standard shader test object, one big per-pixel-lit sphere (5-step Bayer ramp, specular nub, cool bounce rim) on a checker floor with a contact shadow. Andrew call Dec 13: bigger shaded sphere for 64 px impact; the 2001 CRT is removed (sphere 74 px wide)"
+ },
+ "27-rgb-leds": {
+  "status": "PHOTO-CHECKED",
+  "note": "WS2812B strip: reel plus strip with 5050 packages lit red/amber/green/cyan/blue and copper cut pads. Key-light WARN (dark reel left)"
+ },
+ "28-shors-algorithm": {
+  "status": "INFERRED",
+  "note": "2001 IBM Almaden 7-spin NMR quantum computer that factored 15 (Vandersypen et al.): NMR sample tube with green cap, ivory spinner turbine, amber liquid holding seven spin atoms (5 cyan = fluorine, 2 gold = carbon) with bonds, rising from the magnet dewar. Photo check: no Commons photo of the IBM setup exists (the Vandersypen query returned only a PDF), so the tube form follows Commons File:NMR sample.JPG (generic NMR tube, cap, thin glass) and the lab-dewar layout is INFERRED; tube width exaggerated (real 5 mm x 178 mm). Andrew call Dec 13: tube replaces the quantum-circuit slate; SYMBOLIC flag removed. No letters or digits"
+ },
+ "29-superconducting-qubit": {
+  "status": "INFERRED",
+  "note": "Cooper-pair-box era chip in a gold-plated sample box with 2 SMA ports (top-down); NEC 1999 chip layout simplified"
+ },
+ "30-quantum-advantage": {
+  "status": "PHOTO-CHECKED",
+  "note": "Google Sycamore chip render: lattice of cross-shaped qubits on a chip; the gold frame and coax-port ring are INFERRED (render shows the bare chip); lattice simplified to 4x4 big crosses with couplers (was 6 rows). Scaled up Dec 13 to match the old PNG weight"
+ }
+}

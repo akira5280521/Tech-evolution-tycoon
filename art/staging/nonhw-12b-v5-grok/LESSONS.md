@@ -1,0 +1,11 @@
+Batch 12B lessons (Dec 13 2026)
+- public/icons/tech is 30 ids x 2 formats (PNG + SVG draft), not 60 ids; and no src/ code uses it. Check before splitting batches.
+- The current tech PNGs bake text/digits (05 "1", 13 "10110", 19 "IC", 28 "15 3 5"): v5 replaces them with shapes.
+- Open frames and side-by-side objects let the cool bounce rim float inside gaps: a back(ic,...) dark pdk panel fixes it.
+- A dark glass bulb is one region at 64 px: light the glass (warm fill) and give the base a solid block plus a distinct insulator.
+- run12b.py checks icons_v5 against fresh builds but does not rebuild icons_v5: run build.py first or QA reads stale art.
+- Commons API rate-limits fast parallel calls from the sandbox; a sequential box script with 3 s sleeps works.
+- Don't write Python with \n inside a JS template heredoc; use writeFile + String.raw.
+- Andrew's Dec 13 calls: scale small objects up to the old PNG weight (fill x18-110 / y18-110 where the subject allows), prefer a real object (Jevons piano, NMR tube) over a symbol, and keep look-alikes but note them in flags.json.
+- An NMR tube is 5 mm wide: exaggerate to ~28 px and add a wide turbine + dewar block or it fails the 64 px macro-region check.
+- A one-ramp sphere is one macro region: split the shading across two families (navy shadow + purple light) and add a floor slab.

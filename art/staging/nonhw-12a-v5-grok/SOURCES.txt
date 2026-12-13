@@ -1,0 +1,24 @@
+Batch 12A sources (updated Dec 13 2026 CT)
+- Subjects: game data at main e3d699c (src/lib/gameConfig.js names/taglines, src/lib/eraYear.js years, facilities.js blurbs) and the current repo icons.
+- Pipeline: scripts copied from origin/grok/server-machines-11c-icons-v5 @ a240498893b1.
+- Quick reference-photo check, Dec 13 2026 (Wikimedia Commons, downloaded to scratch only, not staged):
+  radios    https://commons.wikimedia.org/wiki/File:Vintage_RCA_Radiola_III_Radio,_Battery-Powered_Regenerative_Type_Receiver,_Circa_1924_(19867577949).jpg  -> 2 valves, dark wood (fixed)
+  relay     https://commons.wikimedia.org/wiki/File:Programmgesteuerte_Rechenanlage_Zuse_Z4_-_02.jpg  -> generic rack kept (INFERRED)
+  mainframes https://en.wikipedia.org/wiki/File:Ferranti_Mark_1.jpg  (image fetch failed; INFERRED)
+  minis     https://commons.wikimedia.org/wiki/File:DEC_PDP-8,_Stuttgart,_cropped.jpg  -> OK
+  consoles  https://commons.wikimedia.org/wiki/File:Atari_2600_with_controller.jpg ; https://commons.wikimedia.org/wiki/File:Atari-2600-Woody-BL.jpg  -> OK
+  supercomputers https://commons.wikimedia.org/wiki/File:Cray_XM-P.jpg  -> blue/silver panels (fixed from red)
+  workstations https://commons.wikimedia.org/wiki/File:Sun_3-80.jpg  -> desktop+CRT; tower stylised (INFERRED)
+  laptops   https://commons.wikimedia.org/wiki/File:Compaq_SLT-286.jpg  -> beige body (fixed)
+  dialup    https://commons.wikimedia.org/wiki/File:Hayes_Smartmodem_1982_(6).jpg  (board photo only; INFERRED)
+  multimedia https://archive.org/details/creative1_201910  (listing only; INFERRED)
+  accel3d   https://commons.wikimedia.org/wiki/File:3dfxvoodoo1diamond.jpg  -> OK
+  phones    https://commons.wikimedia.org/wiki/File:IPhone_2g.jpg  -> OK
+  tablets   https://commons.wikimedia.org/wiki/File:IPad_First_Gen.jpg  -> OK
+  vr        https://commons.wikimedia.org/wiki/File:Meta_quest_2_44.jpg  (boxed unit only; INFERRED)
+  supercluster https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-h100/latest/dgx-superpod-architecture.html  (INFERRED)
+  mine      https://commons.wikimedia.org/wiki/Category:Cryptocurrency_mining_hardware  (INFERRED open-frame GPU rig)
+  silicon   https://commons.wikimedia.org/wiki/File:Silicon_grown_by_Czochralski_process_1956.jpg  (boule form; INFERRED)
+  germanium zone-refining literature search only (INFERRED)
+- SYMBOLIC / INFERRED, no real object: ai, cloud, chatbots, quantum, placeholder-era.
+- No real logos, wordmarks or text drawn.

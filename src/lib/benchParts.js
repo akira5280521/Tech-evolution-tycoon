@@ -1182,7 +1182,7 @@ export const AUDIT_PARTS = new Set([
 // yet: each keeps its own icon hook (/icons/bench/<id>.png) for the art
 // lane, and shows the greyed ICON SOON tile (the placeholder picture) until
 // that file exists. The Museum-only workstations are in museum.js.
-// Empty since the v0.0.40 hardware wiring (Dec 13, 2026): all 17 got their
+// Empty since the v5 hardware wiring (PR #244, Dec 13, 2026): all 17 got their
 // v5 SotN art (art/staging/{cpus,motherboards,ram}-v5-grok).
 export const ICON_QUEUE = new Set();
 for (const part of BENCH_PARTS) if (ICON_QUEUE.has(part.id)) part.iconSoon = true;

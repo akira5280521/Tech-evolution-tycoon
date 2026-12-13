@@ -1,4 +1,4 @@
-# v5 SotN icons (687 hardware wired in v0.0.40, 60 Graphics from PR #241, 20 Museum from D-10).
+# v5 SotN icons (687 hardware wired in the v5 hardware wiring (PR #244, Dec 13, 2026), 60 Graphics from PR #241, 20 Museum from D-10).
 # Art scripts must not overwrite these: shrink_icons.save_small and v5_lock.guarded_save skip them.
 # Set ALLOW_V5_OVERWRITE=1 to regenerate on purpose. One repo-relative path per line.
 public/icons/bench/a-apoc3d.png

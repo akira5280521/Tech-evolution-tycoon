@@ -16,8 +16,7 @@ test("every part and peripheral is in exactly one room, with a picture", () => {
   for (const p of [...PARTS.filter((x) => !x.soon), ...PERIPHERALS, ...MUSEUM_BOARDS]) {
     const homes = rooms.filter((r) => r.match(p));
     assert.equal(homes.length, 1, `${p.id} is in ${homes.map((r) => r.id).join(", ") || "no room"}`);
-    // Every exhibit has its real picture; none shows the ICON SOON placeholder (Dec 13, 2026).
-    assert.ok(!p.iconSoon, `${p.id} is not ICON SOON`);
+    // Every exhibit has its real picture file.
     assert.ok(existsSync(new URL(`../../public${p.icon}`, import.meta.url)), `${p.id} picture`);
   }
 });

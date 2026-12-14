@@ -1,12 +1,12 @@
 // Museum completion (Dec 13, 2026): the last 3 Museum boards get their v5 SotN art, kb-magic and
-// kb-modelm are polished, and nothing in the game shows ICON SOON for a hardware exhibit any more.
+// kb-modelm are polished, and the old ICON SOON tile scaffolding is gone from src.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { PARTS } from "../../src/lib/facilities.js";
 import { MUSEUM_BOARDS, PERIPHERALS, allExhibits } from "../../src/lib/museum.js";
-import { ICON_QUEUE, ZAFFRE_ICON_QUEUE } from "../../src/lib/benchParts.js";
+import * as benchParts from "../../src/lib/benchParts.js";
 
 const ROOT = new URL("../../", import.meta.url);
 const sha = (p) => createHash("sha256").update(readFileSync(new URL(p, ROOT))).digest("hex");
@@ -23,7 +23,7 @@ test("the 5 Museum PNGs are the approved bytes (SHA-256)", () => {
   for (const [p, want] of Object.entries(FIVE)) assert.equal(sha(p), want, p);
 });
 
-test("the 3 Museum boards point at their v5 files and no exhibit is ICON SOON", () => {
+test("the 3 Museum boards point at their v5 files and every exhibit has its picture", () => {
   assert.deepEqual(MUSEUM_BOARDS.map((p) => p.id), ["b-ss1", "b-indigo2", "b-indy"]);
   for (const p of MUSEUM_BOARDS) {
     assert.equal(p.icon, `/icons/bench/${p.id}.png`);
@@ -36,22 +36,23 @@ test("the 3 Museum boards point at their v5 files and no exhibit is ICON SOON", 
     assert.ok(!p.iconSoon, `${p.id} is ICON SOON`);
     if (!p.soon) assert.ok(existsSync(new URL(`public${p.icon}`, ROOT)), `${p.id}: ${p.icon}`);
   }
-  assert.equal(ICON_QUEUE.size, 0);
-  assert.equal(ZAFFRE_ICON_QUEUE.size, 0);
+  assert.equal(benchParts.ICON_QUEUE, undefined);
+  assert.equal(benchParts.ZAFFRE_ICON_QUEUE, undefined);
 });
 
-test("no source file marks an exhibit or part iconSoon (apart from the empty bench queues)", () => {
+test("the ICON SOON scaffolding is gone from src, and the orphan tile file with it", () => {
+  assert.ok(!existsSync(new URL("public/icons/bench/icon-soon.png", ROOT)));
   const hits = [];
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).forEach((e) => {
     const u = new URL(e.name + (e.isDirectory() ? "/" : ""), dir);
     if (e.isDirectory()) return walk(u);
     if (!/\.jsx?$/.test(e.name)) return;
     readFileSync(u, "utf8").split("\n").forEach((line, i) => {
-      if (/iconSoon\s*[:=]\s*true|\.iconSoon = true/.test(line)) hits.push(`${u.pathname.split("/src/")[1]}:${i + 1}`);
+      if (/iconSoon|icon-soon|ICON SOON|ICON_QUEUE|data-icon-soon/.test(line)) hits.push(`${u.pathname.split("/src/")[1]}:${i + 1}`);
     });
   });
   walk(new URL("src/", ROOT));
-  assert.deepEqual(hits.filter((h) => !h.startsWith("lib/benchParts.js")), []);
+  assert.deepEqual(hits, []);
 });
 
 test("the v5 lock list: 870 paths, all on disk, the 5 Museum PNGs included", () => {

@@ -404,12 +404,12 @@ export function researchOpenYear(entry) {
 
 // The picture a research row shows: the part it opens, else its own v5
 // research icon (Batch 12C, Dec 13, 2026), else null (the row draws its
-// seeded PixelMark). { src, soon } so the opened part's ICON SOON still shows.
+// seeded PixelMark). Returns { src } or null.
 export function researchIcon(entry) {
   if (!entry) return null;
   const part = researchUnlocks(entry.id)[0];
-  if (part?.icon) return { src: part.icon, soon: !!part.iconSoon };
-  if (entry.icon) return { src: entry.icon, soon: false };
+  if (part?.icon) return { src: part.icon };
+  if (entry.icon) return { src: entry.icon };
   return null;
 }
 

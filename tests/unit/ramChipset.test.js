@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { BENCH_BOARDS, BENCH_COOLERS, BENCH_CPUS, BENCH_STICKS, ICON_QUEUE, STICK_BASE, STICK_MULT, price, stickPriceMult } from "../../src/lib/benchParts.js";
+import { BENCH_BOARDS, BENCH_COOLERS, BENCH_CPUS, BENCH_STICKS, STICK_BASE, STICK_MULT, price, stickPriceMult } from "../../src/lib/benchParts.js";
 import { PARTS, SOCKET_NAMES, cpuFitsBoard } from "../../src/lib/facilities.js";
 import { researchItem } from "../../src/lib/research.js";
 import { RELEASE_MONTH } from "../../src/lib/releaseMonths.js";
@@ -17,7 +17,7 @@ const cpusFor = (b) => BENCH_CPUS.filter((c) => cpuFitsBoard(c, b) === null);
 
 const NEW_BOARDS = ["b-815e", "b-pro133a", "b-nf3gb", "b-p45", "b-790fx-am3", "b-h55", "b-b460", "b-z490", "b-b560", "b-z590", "b-x870e", "b-a2000", "b-a4000", "b-nextcube"];
 // New boards whose art has landed (Part B mini-batch 1, Dec 8; mini-batches
-// 3 to 5, Dec 9): out of ICON_QUEUE.
+// 3 to 5, Dec 9).
 const DRAWN = new Set(["b-a2000", "b-a4000", "b-nextcube", "b-815e", "b-pro133a", "b-nf3gb", "b-p45", "b-790fx-am3", "c-ph2-955", "m-simm72-4", "b-h55"]);
 const NEW_CPUS = ["c-10900k", "c-11900k", "c-ph2-955"];
 const NEW_STICKS = ["m-simm72-4", "m-ddr333", "m-ddr2-533", "m-ddr3-1066", "m-ddr3-1866", "m-ddr3-2400", "m-ddr4-2400", "m-ddr4-3000", "m-ddr5-5200", "m-ddr5-5600", "m-ddr5-6400"];
@@ -175,12 +175,10 @@ test("boards carry a chipset code and an optional tier; Vendetta is the DDR4-360
   assert.equal(part("m-ddr4c").mb, 16384);
 });
 
-test("every new part keeps its icon hook and has its v5 art (ICON_QUEUE is empty since the v0.0.40 wiring)", () => {
-  assert.equal(ICON_QUEUE.size, 0);
+test("every new part keeps its icon hook and has its v5 art", () => {
   for (const id of [...NEW_BOARDS, ...NEW_CPUS, ...NEW_STICKS]) {
     const p = part(id);
     assert.equal(p.icon, `/icons/bench/${id}.png`, id);
-    assert.ok(!p.iconSoon, `${id} no ICON SOON`);
     assert.ok(existsSync(new URL(`../../public${p.icon}`, import.meta.url)), `${id}: art file`);
   }
 });

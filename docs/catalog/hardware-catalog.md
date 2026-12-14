@@ -1,6 +1,6 @@
 # Current In-Game Hardware & Parts Catalog
 
-Source: 4f4add9, generated Dec 13, 2026 by `node scripts/catalog/gen.js`
+Source: 84f2e60, generated Dec 14, 2026 by `node scripts/catalog/gen.js`
 
 Read-only inventory. Nothing in the game, repo or any branch was changed to make this file.
 
@@ -917,7 +917,6 @@ Decade chips: 1930s, 1940s, 1950s, 1960s, 1970s, 1980s, 1990s, 2000s, 2010s, 202
 - Missing icon files: none (every item's icon file exists on disk).
 - Parts sharing one icon file: none.
 - Different icon files with identical art (14 groups): parts/artix5870.png = bench/v-5870.png; parts/alder7970.png = bench/v-7970.png; parts/raster1080.png = bench/v-1080.png; parts/raster4090.png = bench/v-4090.png; bench/c-e6600.png = bench/c-q6600.png = bench/c-q9650.png; bench/c-ph2.png = bench/c-ph2-955.png = bench/c-1100t.png; bench/c-2600k.png = bench/c-3770k.png; bench/c-4770k.png = bench/c-4790k.png; bench/c-6700k.png = bench/c-7700k.png = bench/c-8700k.png = bench/c-9900k.png; bench/c-1800x.png = bench/c-2700x.png = bench/c-3950x.png = bench/c-5950x.png; bench/c-1950x.png = bench/c-2990wx.png; bench/c-12900k.png = bench/c-13900k.png = bench/c-14900k.png; bench/c-7950x.png = bench/c-9950x.png; bench/c-10900k.png = bench/c-11900k.png.
-- Parts flagged iconSoon: none.
 - Duplicate display names (0): .
 - Items with no year: none.
 - Real-world counterpart "unknown" (0): none.

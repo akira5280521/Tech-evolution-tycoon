@@ -706,7 +706,7 @@ export const BENCH_CARDS = [
   // Noxic" over "Zaffre 280X Venom" and the older "Toxic"
   // mockup name on Dec 10, 2026). Real specs in
   // docs/hardware/zaffre-gpus-2026-12-10.md. Their art is the Graphics v5
-  // SotN pair (Dec 11, 2026), no longer ICON SOON.
+  // SotN pair (Dec 11, 2026).
   card("v-zaffre280x", "Zaffre 280X Noxic", 2013, "vid-zaffre280x", "pcie", null, 3, 22, 250, "8pin", 308, "2013: a factory-overclocked Tahiti card with 3 GB of GDDR5 on a 384-bit bus, a triple-fan cooler and two 8-pin plugs."),
   card("v-zaffre6900xt", "Zaffre 6900 XT Noxic", 2021, "vid-zaffre6900xt", "pcie", null, 4, 34, 360, "8pin", 270, "2021: a factory-overclocked Navi 21 card with 16 GB of GDDR6 and a 360 mm all-in-one liquid cooler."),
   card("v-4870", "Artix HD 4870", 2008, "vid-4870", "pcie", null, 2, 17.5, 160, "6pin", 245, "2008: the first card with GDDR5, 800 shaders, two 6-pin plugs."),
@@ -1170,28 +1170,12 @@ const MEM_CAP = { "b-deskpro": 10, "b-a310": 4, "b-a1200": 10, "b-a2000": 9, "b-
 for (const b of BENCH_BOARDS) if (MEM_CAP[b.id]) b.memCap = MEM_CAP[b.id];
 for (const part of BENCH_PARTS) if (LOST_TO[part.id]) part.retiredBy = LOST_TO[part.id];
 // Parts added from the 2026 hardware audit. Their icons are first drafts
-// (placeholders until a reference-photo detail pass); any part still without
-// art can set iconSoon for the greyed "ICON SOON" tile instead.
+// (placeholders until a reference-photo detail pass).
 export const AUDIT_PARTS = new Set([
   "v-mda", "b-altair680", "b-orchard1", "b-pet", "b-ti994", "b-atari800", "b-trs80m3", "b-vic20", "b-c64", "b-orchard2e", "b-5160", "b-deskpro86", "b-mac128", "b-amiga1000", "b-520st", "b-ps2m30", "b-deskpro386s", "b-deskpro486", "b-430nx", "b-820", "c-6800", "c-tms9900", "c-8086", "c-68000", "c-6510", "c-v20", "c-386sx", "c-486sx", "c-p54c", "m-2102", "m-4096", "m-simm256", "m-rimm800", "p-xt130", "k-xt", "v-vdm1", "v-dazzler", "v-videoterm", "v-colorplus", "y-adm3a", "y-trsvd", "y-supermod", "y-mon3", "y-1701", "y-multisync", "s-typetalk", "s-echo2", "s-mockingboard", "s-cms", "s-mt32", "x-88sio", "x-trsei", "x-langcard", "x-softcard", "x-sixpak", "x-mpu401", "x-aboveboard", "x-aha1540", "r-datasette", "r-ctr41", "r-atari410", "n-80103a", "n-micromodem", "n-localtalk", "n-ne2000", "o-cat", "q-ext80", "h-systemsaver",
   // Second audit, P1.
   "p-atx12v", "m-2107", "m-tms4030", "m-4027", "m-4mcd", "m-16mcs", "b-1040st", "b-420tx", "b-4dx2", "b-800xl", "b-850", "b-a1200", "b-a310", "b-a500", "b-bbcb", "b-bp6", "b-c128", "b-coco", "b-cpc464", "b-iigs", "b-imac", "b-imsai", "b-lisa", "b-mac2", "b-macplus", "b-neat", "b-orchard2p", "b-osborne", "b-pc1512", "b-pc9801", "b-pcjr", "b-pm6100", "b-portable", "b-ps2m50", "b-tandy1000", "b-ti994a", "b-turbopc", "b-zx80", "b-zx81", "b-zxspectrum", "c-486dx2", "c-65c816", "c-68020", "c-68030", "c-68040", "c-6809", "c-8502", "c-am5x86", "c-arm2", "c-p3-1000", "c-ppc601", "c-ppc750", "d-7200-10", "d-hardcard", "d-st412", "h-vapochill", "o-hst", "o-vicmodem", "r-12mb", "r-1541", "r-810", "r-usbkey", "s-sc55", "v-4870", "v-millennium", "v-ti4600", "y-1084s",
 ]);
-
-// Parts from the RAM and chipset pass (Dec 8, 2026) whose art isn't drawn
-// yet: each keeps its own icon hook (/icons/bench/<id>.png) for the art
-// lane, and shows the greyed ICON SOON tile (the placeholder picture) until
-// that file exists. The Museum-only workstations are in museum.js.
-// Empty since the v5 hardware wiring (PR #244, Dec 13, 2026): all 17 got their
-// v5 SotN art (art/staging/{cpus,motherboards,ram}-v5-grok).
-export const ICON_QUEUE = new Set();
-for (const part of BENCH_PARTS) if (ICON_QUEUE.has(part.id)) part.iconSoon = true;
-
-// Zaffre GPUs (Dec 10, 2026): same placeholder hook as ICON_QUEUE, kept in
-// its own list so the RAM and chipset pass's ICON_QUEUE check stays exact.
-// Empty since Dec 11, 2026: both cards got their Graphics v5 SotN art.
-export const ZAFFRE_ICON_QUEUE = new Set();
-for (const part of BENCH_PARTS) if (ZAFFRE_ICON_QUEUE.has(part.id)) part.iconSoon = true;
 
 // R&D a second for each point of CPU perf at full memory. Tuned in the
 // simulation so the bench adds about a tenth of what the research servers make.

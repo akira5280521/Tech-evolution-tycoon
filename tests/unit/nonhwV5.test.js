@@ -80,7 +80,7 @@ test("research icons: the 26 rows with no part picture show their v5 icon", () =
     assert.ok(entry, id);
     assert.equal(researchUnlocks(id).filter((p) => p.icon).length, 0, `${id} opens no pictured part`);
     assert.equal(entry.icon, `/icons/research/${id}.png`);
-    assert.deepEqual(researchIcon(entry), { src: entry.icon, soon: false });
+    assert.deepEqual(researchIcon(entry), { src: entry.icon });
     assert.deepEqual(pngSize(pub(entry.icon)), { w: 128, h: 128 }, id);
   }
   // Every row now has a picture, and a row that opens a part still shows the part first.

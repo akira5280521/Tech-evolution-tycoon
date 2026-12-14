@@ -1,5 +1,6 @@
 # v5 SotN icons (687 hardware wired in the v5 hardware wiring (PR #244, Dec 13, 2026), 60 Graphics from PR #241, 20 Museum from D-10,
 # 95 non-hardware from Batches 12A/12B/12C wired Dec 13, 2026), plus the 5 originals Andrew kept: timber, paper, filament, tubes, cpu.
+# Museum completion (Dec 13, 2026): the last 3 Museum boards (b-ss1, b-indigo2, b-indy); kb-magic and kb-modelm were polished in place.
 # Art scripts must not overwrite these: shrink_icons.save_small and v5_lock.guarded_save skip them.
 # Set ALLOW_V5_OVERWRITE=1 to regenerate on purpose. One repo-relative path per line.
 public/icons/bench/a-apoc3d.png
@@ -85,6 +86,8 @@ public/icons/bench/b-ic7.png
 public/icons/bench/b-iigs.png
 public/icons/bench/b-imac.png
 public/icons/bench/b-imsai.png
+public/icons/bench/b-indigo2.png
+public/icons/bench/b-indy.png
 public/icons/bench/b-k8t800.png
 public/icons/bench/b-kt266a.png
 public/icons/bench/b-kt7.png
@@ -119,6 +122,7 @@ public/icons/bench/b-portable.png
 public/icons/bench/b-pro133a.png
 public/icons/bench/b-ps2m30.png
 public/icons/bench/b-ps2m50.png
+public/icons/bench/b-ss1.png
 public/icons/bench/b-tandy1000.png
 public/icons/bench/b-ti994.png
 public/icons/bench/b-ti994a.png

@@ -134,10 +134,15 @@ test("pieces you don't own are dark silhouettes; owned ones are in full color", 
   expect(clear).toBe(0);
 });
 
-test("Museum-only workstations hang in MOTHERBOARDS with the ICON SOON placeholder", async ({ page }) => {
+test("Museum-only workstations hang in MOTHERBOARDS with their v5 pictures, no ICON SOON", async ({ page }) => {
   await open(page, "/more#museum", "late");
   await page.click("[data-room='boards']");
   const tile = page.locator("[data-exhibit='b-indy']");
   await expect(tile).toHaveAttribute("data-status", "seen");
-  await expect(tile.locator("img[data-icon-soon]")).toHaveAttribute("src", "/icons/placeholder-era.png");
+  await expect(tile.locator("img[data-icon-soon]")).toHaveCount(0);
+  await expect(tile.locator("img")).toHaveAttribute("src", "/icons/bench/b-indy.png");
+  await expect(page.locator("[data-hw-museum] img[data-icon-soon]")).toHaveCount(0);
+  for (const id of ["b-ss1", "b-indigo2"]) {
+    await expect(page.locator(`[data-exhibit='${id}'] img`)).toHaveAttribute("src", `/icons/bench/${id}.png`);
+  }
 });

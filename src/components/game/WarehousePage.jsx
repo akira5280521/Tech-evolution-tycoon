@@ -2,10 +2,11 @@ import { useEffect } from "react";
 import { useLocation } from "@tanstack/react-router";
 import { useGameState } from "./GameState";
 import ScreenShell, { Panel } from "./chrome";
-import { BUSINESSES, REFINED, REFINE_MS, REFINE_RATIO, fmt, money } from "@/lib/gameConfig";
+import { REFINED, REFINE_MS, REFINE_RATIO, fmt, money } from "@/lib/gameConfig";
 import { STORAGE_STEP, refineAmount, refineBlock, refiningOpen } from "@/lib/empire";
 import { commas } from "@/lib/fullNumber";
-import { SHELF_ART, SHELF_FRAME, warehouseShelves } from "@/lib/warehouse";
+import { SHELF_ART, SHELF_FRAME, materialIcon, warehouseShelves } from "@/lib/warehouse";
+import { onIconError } from "@/lib/iconFallback";
 
 // B2 WAREHOUSE & SUPPLY VAULT (HQ slice 2, Dec 7, 2026): every material on a
 // shelf of pallet rack that fills as its bins fill, with BIGGER BINS on each,
@@ -17,11 +18,6 @@ const amount = (n) => {
   const v = Math.floor(n || 0);
   return v < 1e6 ? commas(v) : fmt(v);
 };
-
-function iconOf(key) {
-  const raw = REFINED[key]?.from || key;
-  return BUSINESSES.find((cfg) => cfg.makes?.[raw])?.icon || null;
-}
 
 export default function WarehousePage() {
   const { state, upgradeStorage, refine, markReadyView } = useGameState();
@@ -47,7 +43,7 @@ export default function WarehousePage() {
 }
 
 function Shelf({ s, onUpgrade }) {
-  const icon = iconOf(s.key);
+  const icon = materialIcon(s.key);
   const pct = Math.min(100, s.cap > 0 ? (s.have / s.cap) * 100 : 0);
   return (
     <Panel>
@@ -74,7 +70,7 @@ function Shelf({ s, onUpgrade }) {
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            {icon ? <img src={icon} alt="" width={24} height={24} className="pixel-art shrink-0 bg-[#0D0E20]" draggable={false} /> : null}
+            {icon ? <img src={icon} alt="" data-material-icon={s.key} width={24} height={24} className="pixel-art shrink-0 bg-[#0D0E20]" draggable={false} onError={onIconError} /> : null}
             <h2 className="font-pixel text-[0.55rem] uppercase leading-5 text-[var(--game-accent)]">{s.name}</h2>
             {/* Always laid out, hidden when not FULL, so the row keeps its height. */}
             <span aria-hidden={!s.full} className={`border-2 border-[var(--game-danger)] px-1 font-pixel text-[0.45rem] text-[var(--game-danger)] ${s.full ? "" : "invisible"}`}>FULL</span>

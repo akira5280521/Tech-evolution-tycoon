@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { ICON_FALLBACK, onIconError } from "@/lib/iconFallback";
+import { onIconError } from "@/lib/iconFallback";
 import {
   RESEARCH_TABS,
   canStartResearch,
@@ -228,7 +228,7 @@ export default function TechList({ focusId = "" }) {
               <Panel key={entry.id}>
                 <div data-research-hidden aria-label={`Unknown project from ${entry.year}`} className="flex items-start gap-2">
                   <div className="relative h-8 w-8 shrink-0 overflow-hidden border-2 border-[var(--game-border-strong)] bg-[var(--game-card)]" aria-hidden="true">
-                    {researchIcon(entry) && <MuseumIcon src={researchIcon(entry).src} soon={researchIcon(entry).soon} shade="museum-sil" className="pixel-art h-full w-full scale-[1.4] object-contain" />}
+                    {researchIcon(entry) && <MuseumIcon src={researchIcon(entry).src} shade="museum-sil" className="pixel-art h-full w-full scale-[1.4] object-contain" />}
                     <span className="absolute inset-0 flex items-center justify-center font-pixel text-[0.55rem] text-[var(--game-muted)]">?</span>
                   </div>
                   <div className="min-w-0 flex-1">
@@ -252,7 +252,7 @@ export default function TechList({ focusId = "" }) {
                 <div className={lock ? "opacity-60" : ""}>
                   {pic ? (
                     <div className="h-8 w-8 shrink-0 overflow-hidden border-2 border-[var(--game-border-strong)] bg-[var(--game-bg)]">
-                      <img src={pic.soon ? ICON_FALLBACK : pic.src} alt="" onError={onIconError} className="pixel-art h-full w-full scale-[1.4] object-contain" />
+                      <img src={pic.src} alt="" onError={onIconError} className="pixel-art h-full w-full scale-[1.4] object-contain" />
                     </div>
                   ) : (
                     <PixelMark id={entry.id} />

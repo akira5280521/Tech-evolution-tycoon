@@ -2,12 +2,12 @@
 
 Andrew's decisions of Dec 8, 2026. Company names are parody; model numbers,
 dates and specs are the real ones. Every new part keeps its icon hook
-(`public/icons/bench/<id>.png`) and showed the ICON SOON placeholder until the
-art lane drew it (`ICON_QUEUE` in `src/lib/benchParts.js`, `MUSEUM_BOARDS`
-in `src/lib/museum.js`). Since the v5 hardware wiring (PR #244, Dec 13, 2026)
-every bench part here has its v5 SotN art and `ICON_QUEUE` is empty; the
-three `MUSEUM_BOARDS` workstations got their art in the Museum completion
-(Dec 13, 2026), so nothing shows ICON SOON.
+(`public/icons/bench/<id>.png`) and showed an ICON SOON placeholder until the
+art lane drew it. Since the v5 hardware wiring (PR #244, Dec 13, 2026) every
+bench part here has its v5 SotN art, and the three `MUSEUM_BOARDS`
+workstations got theirs in the Museum completion (Dec 13, 2026). The ICON SOON
+tile and its queues (`ICON_QUEUE`) were then removed; a missing picture still
+falls back to `/icons/placeholder-era.png`.
 
 ## Memory
 | Id | Name | Month | Why |

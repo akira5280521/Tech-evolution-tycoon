@@ -99,11 +99,10 @@ test("new parts cost what their neighbors of the same year cost", () => {
   }
 });
 
-test("new parts have their own drawn icon, not the ICON SOON tile", () => {
-  for (const p of PARTS.filter((x) => AUDIT_PARTS.has(x.id) || x.icon?.includes("icon-soon"))) {
+test("new parts have their own drawn icon", () => {
+  for (const p of PARTS.filter((x) => AUDIT_PARTS.has(x.id))) {
     const dir = p.fits.includes("bench") ? "bench" : "parts";
     assert.equal(p.icon, `/icons/${dir}/${p.id}.png`, p.id);
-    assert.ok(!p.iconSoon, p.id);
     assert.ok(existsSync(new URL(`../../public${p.icon}`, import.meta.url)), `${p.id} icon file`);
   }
 });

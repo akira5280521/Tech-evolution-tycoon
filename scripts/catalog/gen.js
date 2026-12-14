@@ -190,7 +190,6 @@ for (const ic of used.keys()) {
   if (!byHash.has(h)) byHash.set(h, []);
   byHash.get(h).push(ic);
 }
-const soonHash = fs.existsSync(`${R}/public/icons/bench/icon-soon.png`) ? crypto.createHash("md5").update(fs.readFileSync(`${R}/public/icons/bench/icon-soon.png`)).digest("hex") : null;
 function iconCell(p) {
   const f = `${R}/public${p.icon}`;
   if (!p.icon || !fs.existsSync(f)) return "MISSING";
@@ -200,8 +199,6 @@ function iconCell(p) {
   if (sameFile.length) notes.push(`shared file with ${sameFile.join(", ")}`);
   const sameArt = (byHash.get(h) || []).filter((x) => x !== p.icon);
   if (sameArt.length) notes.push(`same art as ${sameArt.map((x) => x.replace("/icons/", "")).join(", ")}`);
-  if (soonHash && h === soonHash) notes.push("ICON SOON placeholder art");
-  if (p.iconSoon) notes.push("iconSoon tile");
   return `public${p.icon}` + (notes.length ? ` (${notes.join("; ")})` : "");
 }
 
@@ -270,8 +267,6 @@ const sharedFile = [...used.entries()].filter(([, v]) => v.length > 1);
 notes.push(`Parts sharing one icon file: ${sharedFile.map(([k, v]) => `${v.join(" + ")} -> ${k.replace("/icons/", "")}`).join("; ") || "none"}.`);
 const dupArt = [...byHash.values()].filter((v) => v.length > 1);
 notes.push(`Different icon files with identical art (${dupArt.length} groups): ${dupArt.map((v) => v.map((x) => x.replace("/icons/", "")).join(" = ")).join("; ")}.`);
-const soon = allItems.filter((p) => p.iconSoon);
-notes.push(`Parts flagged iconSoon: ${soon.length ? soon.map((p) => p.id).join(", ") : "none"}.`);
 const names = {};
 for (const p of allItems) (names[p.name.toLowerCase()] ||= []).push(p);
 const dups = Object.values(names).filter((v) => v.length > 1);

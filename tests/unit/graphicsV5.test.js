@@ -19,7 +19,6 @@ test("each staged icon is the part's game icon, byte for byte", () => {
     const part = PARTS.find((p) => p.id === id);
     assert.ok(part, `${id} is a part`);
     assert.equal(part.icon, `/icons/bench/${id}.png`, id);
-    assert.ok(!part.iconSoon, `${id} shows its art, not ICON SOON`);
     const game = readFileSync(new URL(`../../public${part.icon}`, import.meta.url));
     assert.ok(game.equals(readFileSync(new URL(f, STAGE))), `${id}: public icon differs from the approved staged file`);
   }

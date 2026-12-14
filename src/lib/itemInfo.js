@@ -233,7 +233,6 @@ function eraInfo(state, id) {
   const chip = nextChip(cfg, state, owned);
   if (chip) rows.push(chip);
   if (index + 1 < BUSINESSES.length && owned < ERA_GATE) rows.push({ label: "NEXT ERA", text: `Opens at ${ERA_GATE} owned. You have ${count(owned)}.` });
-  if (cfg.placeholder) rows.push({ label: "ICON", text: "Its picture is a stand-in; the real art is coming soon." });
   return { title: (generationAt(cfg.id, Math.max(1, owned), state?.techDone)?.name || cfg.name).toUpperCase(), text: `${what} ${does}`, rows };
 }
 

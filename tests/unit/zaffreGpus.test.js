@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { BENCH_CARDS, ZAFFRE_ICON_QUEUE, price } from "../../src/lib/benchParts.js";
+import { BENCH_CARDS, price } from "../../src/lib/benchParts.js";
 import { PARTS } from "../../src/lib/facilities.js";
 import { RESEARCH } from "../../src/lib/research.js";
 import { RELEASE_MONTH } from "../../src/lib/releaseMonths.js";
@@ -59,12 +59,10 @@ test("each Zaffre card has its own TECH row; the 6900 XT follows the 280X", () =
   assert.equal(rd("vid-zaffre6900xt").prereq, "vid-zaffre280x");
 });
 
-test("Zaffre cards show their drawn Graphics v5 icons, not ICON SOON (art landed Dec 11, 2026)", () => {
-  assert.equal(ZAFFRE_ICON_QUEUE.size, 0);
+test("Zaffre cards show their drawn Graphics v5 icons (art landed Dec 11, 2026)", () => {
   for (const id of ["v-zaffre280x", "v-zaffre6900xt"]) {
     const c = card(id);
     assert.equal(c.icon, `/icons/bench/${id}.png`);
-    assert.ok(!c.iconSoon, `${id} no longer shows ICON SOON`);
     assert.ok(existsSync(new URL(`../../public${c.icon}`, import.meta.url)), `${id}: icon file present`);
   }
 });

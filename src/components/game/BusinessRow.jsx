@@ -199,9 +199,6 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
           <span className="border border-[var(--game-border-strong)] px-1 font-term text-sm leading-5 text-[var(--game-muted)]">
             {shownEra}
           </span>
-          {cfg.placeholder && (
-            <span className="border border-[var(--game-muted)] px-1 font-pixel text-[0.45rem] leading-4 text-[var(--game-muted)]">ICON SOON</span>
-          )}
           {mult > 1 && (
             <span className="border border-[var(--game-accent)] px-1 font-term text-sm leading-5 text-[var(--game-accent)]">
               ×{mult}

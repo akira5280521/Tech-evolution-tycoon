@@ -33,7 +33,6 @@ test("each staged icon is the part's game icon, byte for byte, with its own file
   for (const d of DIRS) for (const { id, file } of load(d)) {
     const part = PARTS.find((p) => p.id === id);
     assert.ok(part, `${d}: ${id} is a part`);
-    assert.ok(!part.iconSoon, `${id} shows its art, not ICON SOON`);
     assert.ok(!seenPaths.has(part.icon), `${id} shares ${part.icon} with ${seenPaths.get(part.icon)}`);
     seenPaths.set(part.icon, id);
     assert.ok(existsSync(file), `${id}: staged file`);

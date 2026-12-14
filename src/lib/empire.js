@@ -10,6 +10,7 @@ import { generationPayMult } from "./generations.js";
 import { anniversaryMult } from "./anniversaries.js";
 import { blankTutorial } from "./tutorial.js";
 import { ROOMS, exhibitStatus, roomComplete } from "./museum.js";
+import { badgeIcon } from "./badgeIcons.js";
 import { readRigs } from "./rigs.js";
 import { settleLadder } from "./ladder.js";
 import { noteContractProgress } from "./contracts.js";
@@ -1857,7 +1858,7 @@ export function badgeList(state) {
       group: badge.group,
       name: badge.name,
       desc: badge.desc,
-      icon: badge.icon || "",
+      icon: badgeIcon(badge.id, badge.icon),
       earned,
       // Badges for eras the player hasn't discovered yet don't give them away.
       hidden: !earned && badge.era !== undefined && badge.era > furthest,

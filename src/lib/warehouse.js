@@ -10,6 +10,14 @@ import { STORAGE_MAX, refiningOpen, storageCost, storageLevel, supplyCap, supply
 export const SHELF_ART = "/rooms/hq/warehouse-shelf.png";
 export const SHELF_FRAME = { width: 64, height: 40, count: 4 };
 
+// The picture beside a shelf: a refined grade shows its own icon (P2 batch,
+// Dec 14, 2026); a raw material shows the icon of the row that makes it.
+export function materialIcon(key) {
+  if (REFINED[key]?.icon) return REFINED[key].icon;
+  const raw = REFINED[key]?.from || key;
+  return BUSINESSES.find((cfg) => cfg.makes?.[raw])?.icon || null;
+}
+
 // Which frame a shelf shows: empty only when there is nothing, full from the
 // same 99% FULL hold the bins use, and a few cartons / half in between.
 export function shelfFrame(have, cap, full = false) {

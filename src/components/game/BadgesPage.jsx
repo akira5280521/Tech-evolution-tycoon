@@ -1,4 +1,5 @@
 import { badgeList } from "@/lib/empire";
+import { onIconError } from "@/lib/iconFallback";
 import EmptyHint from "./EmptyHint";
 import { useGameState } from "./GameState";
 import ScreenShell from "./chrome";
@@ -38,7 +39,10 @@ export default function BadgesPage({ top = null }) {
                     <img
                       src={badge.icon}
                       alt=""
-                      className={`absolute inset-0 h-full w-full object-contain p-1 ${badge.earned ? "" : "opacity-60 grayscale"}`}
+                      data-badge-icon={badge.id}
+                      onError={onIconError}
+                      draggable={false}
+                      className={`absolute inset-0 h-full w-full pixel-art object-contain p-1 ${badge.earned ? "" : "opacity-60 grayscale"}`}
                     />
                   ) : (
                     <span className="font-pixel text-[0.55rem] text-[var(--game-accent)]">{badge.name.slice(0, 3)}</span>

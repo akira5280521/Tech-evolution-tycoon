@@ -764,9 +764,9 @@ export const SUPPLY_KEYS = ["wood", "paper", "sand", "copper", "glass", "filamen
 // Refined grades: no row makes them. The refinery turns ten of the raw
 // material into one, a batch at a time on a timer. Late research needs them.
 export const REFINED = {
-  polysilicon: { from: "silicon", name: "electronic-grade polysilicon", short: "polysilicon" },
-  ofcopper: { from: "copper", name: "oxygen-free copper", short: "OF copper" },
-  hpge: { from: "germanium", name: "high-purity germanium", short: "HP germanium" },
+  polysilicon: { from: "silicon", name: "electronic-grade polysilicon", short: "polysilicon", icon: "/icons/polysilicon.png" },
+  ofcopper: { from: "copper", name: "oxygen-free copper", short: "OF copper", icon: "/icons/ofcopper.png" },
+  hpge: { from: "germanium", name: "high-purity germanium", short: "HP germanium", icon: "/icons/hpge.png" },
 };
 export const REFINE_RATIO = 10;
 export const REFINE_BATCH = 100;

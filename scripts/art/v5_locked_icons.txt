@@ -1,7 +1,40 @@
 # v5 SotN icons (687 hardware wired in the v5 hardware wiring (PR #244, Dec 13, 2026), 60 Graphics from PR #241, 20 Museum from D-10,
 # 95 non-hardware from Batches 12A/12B/12C wired Dec 13, 2026), plus the 5 originals Andrew kept: timber, paper, filament, tubes, cpu.
+# Museum completion (Dec 13, 2026): the last 3 Museum boards (b-ss1, b-indigo2, b-indy); kb-magic and kb-modelm were polished in place.
+# P2 refined materials + badges (Dec 14, 2026): 3 refined material icons (polysilicon, ofcopper, hpge) and 31 badge emblems in public/icons/badges/.
 # Art scripts must not overwrite these: shrink_icons.save_small and v5_lock.guarded_save skip them.
 # Set ALLOW_V5_OVERWRITE=1 to regenerate on purpose. One repo-relative path per line.
+public/icons/badges/ch-glass.png
+public/icons/badges/ch-noboss.png
+public/icons/badges/ch-speed.png
+public/icons/badges/compute-asci-red.png
+public/icons/badges/compute-chippewa1.png
+public/icons/badges/compute-earth-sim.png
+public/icons/badges/compute-frontier.png
+public/icons/badges/compute-gigaflop.png
+public/icons/badges/compute-roadrunner.png
+public/icons/badges/compute-summit.png
+public/icons/badges/life-1.png
+public/icons/badges/life-2.png
+public/icons/badges/life-3.png
+public/icons/badges/life-4.png
+public/icons/badges/life-5.png
+public/icons/badges/made-hpge.png
+public/icons/badges/made-ofcopper.png
+public/icons/badges/made-polysilicon.png
+public/icons/badges/materials-sold.png
+public/icons/badges/pr-cable.png
+public/icons/badges/pr-mainframe.png
+public/icons/badges/pr-orbital.png
+public/icons/badges/recalls-all.png
+public/icons/badges/room-plant.png
+public/icons/badges/room-upgrades.png
+public/icons/badges/shortages-all.png
+public/icons/badges/time-board.png
+public/icons/badges/time-fork.png
+public/icons/badges/time-lab.png
+public/icons/badges/time-prestige.png
+public/icons/badges/time-streak.png
 public/icons/bench/a-apoc3d.png
 public/icons/bench/a-apocalypse.png
 public/icons/bench/a-blaster2.png
@@ -85,6 +118,8 @@ public/icons/bench/b-ic7.png
 public/icons/bench/b-iigs.png
 public/icons/bench/b-imac.png
 public/icons/bench/b-imsai.png
+public/icons/bench/b-indigo2.png
+public/icons/bench/b-indy.png
 public/icons/bench/b-k8t800.png
 public/icons/bench/b-kt266a.png
 public/icons/bench/b-kt7.png
@@ -119,6 +154,7 @@ public/icons/bench/b-portable.png
 public/icons/bench/b-pro133a.png
 public/icons/bench/b-ps2m30.png
 public/icons/bench/b-ps2m50.png
+public/icons/bench/b-ss1.png
 public/icons/bench/b-tandy1000.png
 public/icons/bench/b-ti994.png
 public/icons/bench/b-ti994a.png
@@ -610,6 +646,7 @@ public/icons/germanium.png
 public/icons/glass.png
 public/icons/gpu.png
 public/icons/homepc.png
+public/icons/hpge.png
 public/icons/ics.png
 public/icons/loom.png
 public/icons/museum/kb-60he.png
@@ -632,6 +669,7 @@ public/icons/museum/ms-mx518.png
 public/icons/museum/ms-optical.png
 public/icons/museum/ms-superlight.png
 public/icons/museum/ms-wooden.png
+public/icons/ofcopper.png
 public/icons/paper.png
 public/icons/parts/alder6990.png
 public/icons/parts/alder7970.png
@@ -804,6 +842,7 @@ public/icons/parts/ymp.png
 public/icons/parts/z16.png
 public/icons/parts/z900.png
 public/icons/placeholder-era.png
+public/icons/polysilicon.png
 public/icons/punchcards.png
 public/icons/quantum.png
 public/icons/research/arm-7tdmi.png

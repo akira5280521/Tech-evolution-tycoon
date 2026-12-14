@@ -1,0 +1,56 @@
+{
+  "scope": "scratch only: /workspace/scratch/museum-polish-v5 (nothing pushed, no branch, no PR; repo, main, PR #243, PR #245 untouched)",
+  "generator": "src/scripts/art/icon_museum_v5.py (copy of Claude's D-10 script as on grok/wire-v5-nonhw-icons @ 6816a24), edited copy; original kept at work/icon_museum_v5.orig.py; diff at work/icon_museum_v5.diff",
+  "checker": "src/icon_qa.py (Grok's pre-flight QA from /workspace/audits/v5-sotn-pipeline-spec/scripts/icon_qa.py): macro region = //48 colour-family region >= 40 px at 64 px; warn below 3",
+  "change": "Added merge_families(): a pixel of the named material within 16 levels (up or down) of a target colour family is moved into it by one constant added to R, G and B (hue kept, never above #FDFBF7). The material's top step (the 1 px specular rim) and, on kb-modelm, the 4 rear-band rows are left as drawn. No shape, key, layout, light or framing change.",
+  "icons": {
+    "kb-magic": {
+      "photo": "commons File:Apple_Keyboards_2nd_3rd_Gen_right.png (lower keyboard = 2015 Magic Keyboard; upper = older Wireless Keyboard)",
+      "before": {
+        "macro_regions_64px": 0,
+        "colours": 50,
+        "verdict": "WARN"
+      },
+      "after": {
+        "macro_regions_64px": 4,
+        "colours": 49,
+        "verdict": "PASS",
+        "sha256": "09f1647d51fdbba77dc57eea774aedf2de4dfd71d62b163a5f7f516b03e70030"
+      },
+      "changed_pixels": 886,
+      "max_channel_delta": 16,
+      "flags": [
+        "INFERRED: the photo is a close crop of the right-hand corner only. The left half, the top row and the rear edge are not visible; the layout (compact, 13-key rows, half-height arrows, no number pad) is the original D-10 drawing.",
+        "OPEN: reference-lock.md lists landmark 4 as 'Full-size layout with a number pad', but the icon (and the photographed 2015 Magic Keyboard) is the compact board. Apple also sold a Magic Keyboard with Numeric Keypad. Left as drawn; Andrew to say if he wants the keypad version.",
+        "OPEN: model number of the photographed unit is not labelled on the Commons page (carried over from reference-lock.md).",
+        "SYMBOLIC: the small dark plate at the back-left (charging port) and the green pixel at the back-right (power switch on) are not visible in the photo. They are the original drawing's stand-ins, kept.",
+        "NOT DRAWN: key legends, Apple logo (none is printed on the face anyway)."
+      ]
+    },
+    "kb-modelm": {
+      "photo": "commons File:Model_M_1391401_keyboard.jpg (IBM Model M 1391401, top-down)",
+      "before": {
+        "macro_regions_64px": 1,
+        "colours": 57,
+        "verdict": "WARN"
+      },
+      "after": {
+        "macro_regions_64px": 4,
+        "colours": 61,
+        "verdict": "PASS",
+        "sha256": "7b2100a146ad0eb7046c17cba8692ff5fec2020c977addae507ac2b1c1aa5319"
+      },
+      "changed_pixels": 791,
+      "max_channel_delta": 16,
+      "flags": [
+        "Matches the photo: cream-grey case, light letter keys with dark-grey modifiers, number pad right, inverted-T arrows, round badge top-left, three indicator windows top-right.",
+        "SYMBOLIC: the badge is drawn as a blank plate (the real one carries the IBM logo, not drawn); the three indicator windows are drawn as lit green pixels (in the photo they are unlit grey).",
+        "INFERRED: the rear band depth and bevel are the original drawing's, not measured from this photo."
+      ]
+    }
+  },
+  "other_18_icons": "regenerated from the same script and pixel-identical to the files on grok/wire-v5-nonhw-icons (6816a24); not touched",
+  "determinism": "3 builds, all 20 icons byte-identical build to build (work/sha256_after.txt)",
+  "png_bytes_note": "On this box the regenerated PNG files are pixel-identical to the repo's but differ in file bytes (PNG encoder/zlib build), including the 18 untouched icons; SHA-256 values above are for files written by this box. Wiring should copy the scratch PNGs, not regenerate.",
+  "not_run_here": "icon_text_check.py needs tesseract (not installed); rulebook_check.py does not cover museum icons and needs the repo's docs/ and public/ tree. Hard rules were checked directly instead (see README)."
+}

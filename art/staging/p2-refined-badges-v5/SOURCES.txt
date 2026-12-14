@@ -1,0 +1,64 @@
+SOURCES - p2-refined-badges-v5 (SCRATCH, NOT PUSHED) - Grok Game Dev, Dec 14 2026
+
+polysilicon   File:Polycrystalline silicon rod.jpg
+              https://commons.wikimedia.org/wiki/File%3APolycrystalline_silicon_rod.jpg [CC BY-SA 3.0] ref/polysilicon_0.jpg  use: polysilicon: rough dark Siemens-process rod + shiny chunks
+polysilicon   File:Polysilicon compilation.jpg
+              https://commons.wikimedia.org/wiki/File%3APolysilicon_compilation.jpg [CC BY-SA 3.0] ref/polysilicon_1.jpg  use: polysilicon: rough dark Siemens-process rod + shiny chunks
+polysilicon2  File:Polysilicon compilation.jpg
+              https://commons.wikimedia.org/wiki/File%3APolysilicon_compilation.jpg [CC BY-SA 3.0] ref/polysilicon2_0.jpg  use: polysilicon chunks
+ofcopper      File:Copper Oxygen Adduct.jpg
+              https://commons.wikimedia.org/wiki/File%3ACopper_Oxygen_Adduct.jpg [CC BY-SA 4.0] ref/ofcopper_0.jpg  use: (search returned chemistry diagrams; NOT used)
+ofcopper      File:The molecular structure of Copper peroxide.png
+              https://commons.wikimedia.org/wiki/File%3AThe_molecular_structure_of_Copper_peroxide.png [CC BY-SA 4.0] ref/ofcopper_1.jpg  use: (search returned chemistry diagrams; NOT used)
+hpge          File:Frosted cryostat of a High-Purity Germanium (HPGe) detector.jpg
+              https://commons.wikimedia.org/wiki/File%3AFrosted_cryostat_of_a_High-Purity_Germanium_%28HPGe%29_detector.jpg [CC0] ref/hpge_0.jpg  use: HPGe: frosted detector end-cap on an LN2 dewar
+hpge2         File:Д2Б Germanium Point Contact Detector Diode details.jpg
+              https://commons.wikimedia.org/wiki/File%3A%D0%942%D0%91_Germanium_Point_Contact_Detector_Diode_details.jpg [CC BY-SA 4.0] ref/hpge2_0.jpg  use: germanium detector (context only)
+hpge2         File:Д2Б Germanium Point Contact Detector Diode.jpg
+              https://commons.wikimedia.org/wiki/File%3A%D0%942%D0%91_Germanium_Point_Contact_Detector_Diode.jpg [CC BY-SA 4.0] ref/hpge2_1.jpg  use: germanium detector (context only)
+
+Text: https://en.wikipedia.org/wiki/Polycrystalline_silicon (Siemens rods, electronic grade) ; https://en.wikipedia.org/wiki/Oxygen-free_copper (OFC sold as bar, rod and wire) ; https://en.wikipedia.org/wiki/High-purity_germanium_detector (crystal cooled by liquid nitrogen in a cryostat/dewar)
+Raw comparison icons: repo main 84f2e60 public/icons/silicon.png, copper.png, germanium.png (read-only).
+Badges: SYMBOLIC designs, no photo subject. Badge meaning from src/lib/empire.js BADGE_DEFS (main 84f2e60).
+
+PASS 2 (Dec 14, 7:35 AM CT) - supercomputer references (Wikimedia Commons):
+cray1       File:Cray 1 IMG 9126.jpg
+            https://commons.wikimedia.org/wiki/File%3ACray_1_IMG_9126.jpg [CC BY-SA 2.0 fr] ref/sc_cray1_0.jpg
+cray1       File:Cray-1-deutsches-museum.jpg
+            https://commons.wikimedia.org/wiki/File%3ACray-1-deutsches-museum.jpg [CC BY 2.5] ref/sc_cray1_1.jpg
+cray2       File:Museum für Verkehr- und Technik Cray-2 01.jpg
+            https://commons.wikimedia.org/wiki/File%3AMuseum_f%C3%BCr_Verkehr-_und_Technik_Cray-2_01.jpg [CC BY-SA 4.0] ref/sc_cray2_0.jpg
+cray2       File:Museum für Verkehr- und Technik Cray-2.jpg
+            https://commons.wikimedia.org/wiki/File%3AMuseum_f%C3%BCr_Verkehr-_und_Technik_Cray-2.jpg [CC BY-SA 4.0] ref/sc_cray2_1.jpg
+ascired     File:Asci red - tflop4m.jpeg
+            https://commons.wikimedia.org/wiki/File%3AAsci_red_-_tflop4m.jpeg [Public domain] ref/sc_ascired_0.jpg
+summit      File:Summit (supercomputer).jpg
+            https://commons.wikimedia.org/wiki/File%3ASummit_%28supercomputer%29.jpg [CC BY 2.0] ref/sc_summit_0.jpg
+summit      File:Summit Supercomputer 2018.jpg
+            https://commons.wikimedia.org/wiki/File%3ASummit_Supercomputer_2018.jpg [CC BY 2.0] ref/sc_summit_1.jpg
+frontier    File:Frontier Supercomputer (2).jpg
+            https://commons.wikimedia.org/wiki/File%3AFrontier_Supercomputer_%282%29.jpg [CC BY 2.0] ref/sc_frontier_0.jpg
+frontier    File:Frontier supercomputer (15).jpg
+            https://commons.wikimedia.org/wiki/File%3AFrontier_supercomputer_%2815%29.jpg [CC BY 2.0] ref/sc_frontier_1.jpg
+  earthsim / roadrunner: Commons search returned "too busy" errors; designs from https://en.wikipedia.org/wiki/Earth_Simulator and https://en.wikipedia.org/wiki/Roadrunner_(supercomputer) (flagged INFERRED)
+  record facts: src/lib/compute.js COMPUTE_RECORDS (main 84f2e60); Cray-1/Cray-2 context https://en.wikipedia.org/wiki/Cray-1 , https://en.wikipedia.org/wiki/Cray-2
+  pr-cable layers: https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable
+  all other pass-2 badges are SYMBOLIC pictograms with no photo subject.
+
+PASS 3 (Dec 14, ~10:00 AM CT) - photo retry, Wikimedia Commons (API search with backoff):
+earthsim    File:Earth simulator ES2.jpg
+            https://commons.wikimedia.org/wiki/File%3AEarth_simulator_ES2.jpg [CC BY 2.1 jp] ref/p3_earthsim_0.jpg  use: ES2 (2009), NOT used
+earthsim    File:EarthSimulator.jpg
+            https://commons.wikimedia.org/wiki/File%3AEarthSimulator.jpg [CC BY-SA 4.0] ref/p3_earthsim_1.jpg  use: hall rows of the 2002 machine
+earthsim    File:Earth Simulator PB111941.jpg
+            https://commons.wikimedia.org/wiki/File%3AEarth_Simulator_PB111941.jpg [CC BY-SA 4.0] ref/p3_earthsim_2.jpg  use: 2002 cabinet, teal variant
+earthsim    File:Earth Simulator PB111943.jpg
+            https://commons.wikimedia.org/wiki/File%3AEarth_Simulator_PB111943.jpg [CC BY-SA 4.0] ref/p3_earthsim_3.jpg  use: 2002 cabinet, periwinkle variant (primary)
+roadrunner  File:Roadrunner supercomputer HiRes.jpg
+            https://commons.wikimedia.org/wiki/File%3ARoadrunner_supercomputer_HiRes.jpg [Attribution] ref/p3_roadrunner_0.jpg  use: Roadrunner racks
+roadrunner  File:U.S. Department of Energy - Science - 393 005 005 (9631392404).jpg
+            https://commons.wikimedia.org/wiki/File%3AU.S._Department_of_Energy_-_Science_-_393_005_005_%289631392404%29.jpg [Public domain] ref/p3_roadrunner_1.jpg  use: Roadrunner racks
+roadrunner  File:U.S. Department of Energy - Science - 393 009 005 (9561587807).jpg
+            https://commons.wikimedia.org/wiki/File%3AU.S._Department_of_Energy_-_Science_-_393_009_005_%289561587807%29.jpg [Public domain] ref/p3_roadrunner_2.jpg  use: Roadrunner racks
+roadrunner  File:U.S. Department of Energy - Science - 393 006 005 (9631392606).jpg
+            https://commons.wikimedia.org/wiki/File%3AU.S._Department_of_Energy_-_Science_-_393_006_005_%289631392606%29.jpg [Public domain] ref/p3_roadrunner_3.jpg  use: Roadrunner racks

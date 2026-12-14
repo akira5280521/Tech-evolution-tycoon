@@ -288,7 +288,6 @@ function BizUpgrades({ state, cfg, index, onBuy }) {
   const mastered = isMastered(state, index);
   const face = generationAt(cfg.id, owned, state?.techDone);
   const title = face?.name || cfg.name;
-  const soon = cfg.placeholder ? <span className="mt-1 inline-block border border-[var(--game-muted)] px-1 font-pixel text-[0.45rem] leading-4 text-[var(--game-muted)]">ICON SOON</span> : null;
   if (owned <= 0) {
     // The next era: show that it exists, keep its upgrades a surprise.
     return (
@@ -297,7 +296,6 @@ function BizUpgrades({ state, cfg, index, onBuy }) {
           <img src={cfg.icon} alt="" className="pixel-art h-[64px] w-[64px] shrink-0 border-2 border-[var(--game-border-strong)] object-contain opacity-60 grayscale" />
           <div className="min-w-0 flex-1 opacity-60">
             <h2 className="break-words font-term text-2xl leading-6">{title}</h2>
-            {soon}
             <p className="font-term text-base leading-5 text-[var(--game-muted)]">Buy your first {cfg.name} to see its upgrades.</p>
           </div>
           <ItemHelp kind="era" id={cfg.id} state={state} name={title} className="my-0 self-start" />
@@ -311,7 +309,6 @@ function BizUpgrades({ state, cfg, index, onBuy }) {
         <img src={cfg.icon} alt="" className="pixel-art h-[64px] w-[64px] shrink-0 border-2 border-[var(--game-border-strong)] object-contain" />
         <div className="min-w-0 flex-1">
           <h2 className="break-words font-term text-2xl leading-6">{title}</h2>
-          {soon}
           <p className="break-words font-term text-base leading-5 text-[var(--game-muted)]">{owned} owned</p>
         </div>
         <ItemHelp kind="era" id={cfg.id} state={state} name={title} className="my-0 self-start" />

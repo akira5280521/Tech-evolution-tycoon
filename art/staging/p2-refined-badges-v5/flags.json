@@ -1,0 +1,774 @@
+{
+ "_meta": {
+  "status": "SCRATCH, NOT PUSHED",
+  "repo": "main 84f2e60 (read-only /workspace/scratch/icon-gap-scan)",
+  "generator": "src/build.py + src/cpukit.py",
+  "filenames": "Refined icons are named by the game keys in gameConfig.js REFINED: polysilicon, ofcopper, hpge (the brief said of-copper / hp-germanium). Badge files are badge-<badge id>.png; nothing in code points at them yet (badges with no icon fall back to the first 3 letters of the name in BadgesPage.jsx).",
+  "pass2": "Dec 14 2026 7:35 AM CT: remaining 23 badges drawn (21 non-museum + room-upgrades, room-plant). SCRATCH, NOT PUSHED, no git."
+ },
+ "polysilicon": {
+  "depicts": "two upright Siemens-process polysilicon rods (dark, rough \"popcorn\" surface) on a graphite chuck, with bright faceted chunks in front",
+  "INFERRED": [
+   "rod texture as seeded grain; rods shortened to fit",
+   "chunk facets simplified to 3 shards"
+  ],
+  "distinct_from_raw": "raw silicon.png is a smooth light-grey ingot on a stand"
+ },
+ "ofcopper": {
+  "depicts": "stack of three bright oxygen-free copper bars with a spool of OFC wire on top",
+  "INFERRED": [
+   "no usable Commons photo found this pass (search hit chemistry diagrams); form from the Wikipedia OFC article (bar/rod/wire products)",
+   "brighter, pinker copper ramp than the raw ore to read as refined"
+  ],
+  "distinct_from_raw": "raw copper.png is an ore rock with copper veins"
+ },
+ "hpge": {
+  "depicts": "HPGe detector: frosted end-cap on a liquid-nitrogen dewar, flange and neck",
+  "SYMBOLIC": [
+   "cutaway window in the end-cap shows the grey germanium crystal with its core bore (real end-caps are closed)"
+  ],
+  "INFERRED": [
+   "dewar proportions shortened"
+  ],
+  "distinct_from_raw": "raw germanium.png is a zone-refining bar in a tube furnace with an RF coil"
+ },
+ "badge-family": {
+  "SYMBOLIC": [
+   "Octagonal plaque with a metal rim and a navy field; the rim metal sets the tier (bronze/silver/gold/platinum)"
+  ],
+  "note": "Badge family style is my proposal; Andrew should OK it before more badges are drawn on it."
+ },
+ "badge-life-1..5": {
+  "depicts": "big gold coin with an embossed abstract chip (no $ sign, no text) + coin stacks; tier = number of stacks (1-5) and rim metal (bronze, silver, gold, gold, platinum)",
+  "SYMBOLIC": [
+   "whole design"
+  ],
+  "flag": "tiers 3 and 4 share a gold rim; only the stack count differs"
+ },
+ "badge-made-*": {
+  "depicts": "silver plaque with a 0.72x miniature of the refined icon",
+  "SYMBOLIC": [
+   "plaque"
+  ],
+  "note": "redrawn at miniature scale by the same code (not a downscale)"
+ },
+ "qa": {
+  "badge-ch-glass": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 691,
+   "regions": 5,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "4f2e40c0f88dff239e2481baeb1348aebdb1e989bb231269a15980e4e0707709",
+   "sha_pass": true
+  },
+  "badge-ch-noboss": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 652,
+   "regions": 6,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "f6bfe75600c0e55cb38a32e58408bb25c771e89e546d0a967d2cc2cce4628fb9",
+   "sha_pass": true
+  },
+  "badge-ch-speed": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 698,
+   "regions": 4,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "3bfbec67652723bc8b1c27064c0d42eeb027507f87bc80f39089f370bac6154f",
+   "sha_pass": true
+  },
+  "badge-compute-asci-red": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 652,
+   "regions": 7,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "26021a563cbae0024fdf301ea8effc710d4b4a18d6f7e2e3594dfb8b95cc74f0",
+   "sha_pass": true
+  },
+  "badge-compute-chippewa1": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 652,
+   "regions": 7,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "7a19d63074d9732596e3391a3e5e93a6db25388d8e9e79d22b03a8ea2a562c8d",
+   "sha_pass": true
+  },
+  "badge-compute-earth-sim": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 668,
+   "regions": 8,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "f502c7076ec96f27487fb6df108e1abf1639f3c8bfced2e0dc999a0ecd590334",
+   "sha_pass": true
+  },
+  "badge-compute-frontier": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 716,
+   "regions": 4,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "6c4b0f243be2bc353a929a3e094a3f5c5bbe09d47819ad6bfef66927518559e8",
+   "sha_pass": true
+  },
+  "badge-compute-gigaflop": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 682,
+   "regions": 11,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "f4972e4ccda31a8c64fcccf3e2b041baf6b970a41e85ea8af03dc4a6e2af6e5b",
+   "sha_pass": true
+  },
+  "badge-compute-roadrunner": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 602,
+   "regions": 7,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "482eecbe8a2aa2a4699807656fbe28568457045cf53c817db0b5777b5febff16",
+   "sha_pass": true
+  },
+  "badge-compute-summit": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 652,
+   "regions": 8,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "e3be8ca72e96806e270247715098486af7cb75f047a3e4960e808eaae7b2154a",
+   "sha_pass": true
+  },
+  "badge-life-1": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 602,
+   "regions": 4,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "cdd751a42aac05a17fde53db840733e0da9cfbbd90cb111db1b764f6f210cb6d",
+   "sha_pass": true
+  },
+  "badge-life-2": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 652,
+   "regions": 3,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "3c559121f7ec524f3b80e3d0a98795ad6dbd63594a82fdaaf1e25c4b4e24d318",
+   "sha_pass": true
+  },
+  "badge-life-3": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 602,
+   "regions": 4,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "f95e4b4437b7f5ca7d24d8c60bc3b2f04269611f50a0e54672cb0f897831b0c9",
+   "sha_pass": true
+  },
+  "badge-life-4": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 664,
+   "regions": 3,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "bf889cc24fc912aab98a4dad067e607855f902da2d67162a7b0e2963db3c34fc",
+   "sha_pass": true
+  },
+  "badge-life-5": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 716,
+   "regions": 3,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "4e14fb980fb910eb5bef639db71b7502ea25527d5910c06a4b8e8efbf7eb18cb",
+   "sha_pass": true
+  },
+  "badge-made-hpge": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 708,
+   "regions": 3,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "7ba3d4140260c7db0e2a4e5b01c3a131142e0aa35ab0e05bf11743c00ef21cba",
+   "sha_pass": true
+  },
+  "badge-made-ofcopper": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 664,
+   "regions": 6,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "05a373cb12e28731985f571cc951f19c14644106b56fe66fc64c2134c2974339",
+   "sha_pass": true
+  },
+  "badge-made-polysilicon": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 706,
+   "regions": 5,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "c1f0e4233d6e3811621d83a1502054c12bdf1f8e50680b1c10af427bbdb7b011",
+   "sha_pass": true
+  },
+  "badge-materials-sold": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 652,
+   "regions": 5,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "33fe81aa3a18c81502fa0eff1da7f552d73fa22a73acbb8bd7140ae24f61a6f2",
+   "sha_pass": true
+  },
+  "badge-pr-cable": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 652,
+   "regions": 6,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "37f7a6f71278800d894abd1930493146d1d4aab87b0f34f4aaccb346907da9f9",
+   "sha_pass": true
+  },
+  "badge-pr-mainframe": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 652,
+   "regions": 12,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "3470a38e91d671af691158f5a58f4a27a64ebebc65532e5b1a4ea9a835877659",
+   "sha_pass": true
+  },
+  "badge-pr-orbital": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 686,
+   "regions": 5,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "6101d77761aef31682b85088fb458755e39eeae3e0c02dc1505a9f83637ba075",
+   "sha_pass": true
+  },
+  "badge-recalls-all": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 664,
+   "regions": 5,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "3c46d9f4906c0f51c690ee643be60171f61cfb7bc36afd914f0b37ef9a09cd9a",
+   "sha_pass": true
+  },
+  "badge-room-plant": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 664,
+   "regions": 5,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "83d10304b54b5a5c716b276db6a0415e9f8bb703f75872176d941198906ddf22",
+   "sha_pass": true
+  },
+  "badge-room-upgrades": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 658,
+   "regions": 6,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "18a550d91dccadceb0828862fe8b093a9519f426dba9853e0c981f6b61ddaa8e",
+   "sha_pass": true
+  },
+  "badge-shortages-all": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 652,
+   "regions": 7,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "9768112c3161ae918ace108b6ae6c76affb21a8703e7653adcded8592057a175",
+   "sha_pass": true
+  },
+  "badge-time-board": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 652,
+   "regions": 9,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "ded73072b47dd04e2755eb83ca2e039f0bdaf9edba50808ed092a121031e23be",
+   "sha_pass": true
+  },
+  "badge-time-fork": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 664,
+   "regions": 3,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "3ac760637539d93e215d93dc6af12d7ae8b8fb26ea8e40d08f2d3005726e51ad",
+   "sha_pass": true
+  },
+  "badge-time-lab": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 682,
+   "regions": 5,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "885db056b1944fb0cc54ed9ef28fe1ab74d111b0951cb74195f4808014fd1466",
+   "sha_pass": true
+  },
+  "badge-time-prestige": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 664,
+   "regions": 5,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "89f81aea9df700d116fb62e38cced35daa04324b24fec86ebf909ff39ca79e0e",
+   "sha_pass": true
+  },
+  "badge-time-streak": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 686,
+   "regions": 7,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    21,
+    109,
+    109
+   ],
+   "sha": "1d4015040459ff82b2053b6c73d37ba14ad38585843167186ccc48877dc1afc9",
+   "sha_pass": true
+  },
+  "hpge": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 708,
+   "regions": 5,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    31,
+    19,
+    100,
+    106
+   ],
+   "sha": "37d17c289569ac6b74739cab9737e7eef6f3e721dae13556f6ddcc132998c645",
+   "sha_pass": true
+  },
+  "ofcopper": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 632,
+   "regions": 5,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    21,
+    25,
+    108,
+    100
+   ],
+   "sha": "0922db842f3e2210e1e2442aca2c9a68ddeab315ffc7ebf78557fd559de60c94",
+   "sha_pass": true
+  },
+  "polysilicon": {
+   "status": "PASS",
+   "colours": 50,
+   "maxsum": 658,
+   "regions": 6,
+   "aa": 0,
+   "stray": 0,
+   "bbox": [
+    25,
+    21,
+    108,
+    102
+   ],
+   "sha": "30e715579a3693ee883e78540882f4eb7a9171a986cc61fa8a4041b4799698b2",
+   "sha_pass": true
+  }
+ },
+ "DEFAULTS_PENDING_ANDREW": {
+  "plaque_family": "RESOLVED Dec 14 9:56 AM CT - see ANDREW_DECISIONS_DEC14_0956",
+  "rim_metals": "RESOLVED Dec 14 9:56 AM CT - see ANDREW_DECISIONS_DEC14_0956",
+  "mega_project_mismatch": "RESOLVED Dec 14 9:56 AM CT - see ANDREW_DECISIONS_DEC14_0956",
+  "museum_reuse": "RESOLVED Dec 14 9:56 AM CT - see ANDREW_DECISIONS_DEC14_0956"
+ },
+ "badge-compute-chippewa1": {
+  "depicts": "Cray-1-style column of vertical panels on an upholstered bench ring (parody name Chippewa 1)",
+  "provenance": "Commons Cray 1 IMG 9126.jpg (CC BY-SA 2.0 fr), Cray-1-deutsches-museum.jpg (CC BY 2.5)",
+  "INFERRED": [
+   "front elevation flattens the C-shaped column; panel colour silver (museum units vary: silver, orange)"
+  ],
+  "NOT VISIBLE": [
+   "C-shape opening (behind)"
+  ],
+  "note": "Brief mentioned CDC 6600 plus-shaped cabinets, but the game record chippewa1 is the 1976 160 MFLOPS machine with a C-shaped frame and bench (Cray-1), so I drew the Cray-1 silhouette. Andrew to confirm."
+ },
+ "badge-compute-gigaflop": {
+  "depicts": "Cray-2-style red C-bank with an open core holding a bubbling coolant column, green plinth (parody Chippewa 2)",
+  "provenance": "Commons Museum fuer Verkehr- und Technik Cray-2 (CC BY-SA 4.0) red panels + green base",
+  "SYMBOLIC": [
+   "glass coolant column with bubbles stands for the Fluorinert immersion bath (game text)"
+  ]
+ },
+ "badge-compute-asci-red": {
+  "depicts": "rows of low grey cabinets (back row darker), vents, tiny red status lamps",
+  "provenance": "Commons Asci red - tflop4m.jpeg (public domain) - pale cabinets in a hall",
+  "INFERRED": [
+   "two rows shown stacked to imply depth in a straight elevation",
+   "red lamps are a nod to the name, not seen in the photo"
+  ]
+ },
+ "badge-compute-earth-sim": {
+  "depicts": "2002 Earth Simulator: back row of periwinkle cabinets with small red dots; front row of end faces, each periwinkle with a pale striped band and a big red disc in a pale ring; dark plinth",
+  "provenance": "Commons Earth Simulator PB111941.jpg and PB111943.jpg (CC BY-SA 4.0) single cabinets; EarthSimulator.jpg (CC BY-SA 4.0) hall of periwinkle rows",
+  "CONFIRMED_BY_PHOTO": "periwinkle cabinet colour, red disc with pale ring on the end face, pale striped band, dark plinth, rows in a hall",
+  "NOT VISIBLE / OMITTED": "vertical maker text and the small red dot text strip on the cabinet edge (no text rule)",
+  "note": "Earth simulator ES2.jpg shows the 2009 ES2 (navy/grey with red side curves), not the 2002 machine, so it was not used"
+ },
+ "badge-compute-roadrunner": {
+  "depicts": "Roadrunner: four black racks; open bays show stacked units each with two round fan grilles and blue LEDs",
+  "provenance": "Commons Roadrunner supercomputer HiRes.jpg (Attribution); U.S. Department of Energy - Science 393 005/006/009 (public domain)",
+  "CONFIRMED_BY_PHOTO": "black racks, stacked units with a pair of round fans per unit, blue status LEDs",
+  "NOT VISIBLE / OMITTED": "IBM wordmarks on the rack doors",
+  "note": "previous draft showed dense blade lines with green/blue LEDs; replaced"
+ },
+ "badge-compute-summit": {
+  "depicts": "black racks under a yellow overhead cable tray; end panel with an abstract blue/white peak graphic",
+  "provenance": "Commons Summit (supercomputer).jpg, Summit Supercomputer 2018.jpg (CC BY 2.0)",
+  "SYMBOLIC": [
+   "peak graphic abstracted from the end-panel art; no wordmark, no IBM logo"
+  ]
+ },
+ "badge-compute-frontier": {
+  "depicts": "four wide dark cabinets with vertical blue light strips and a red diagonal accent panel",
+  "provenance": "Commons Frontier Supercomputer (2).jpg, Frontier supercomputer (15).jpg (CC BY 2.0)",
+  "SYMBOLIC": [
+   "red diagonal stands in for the program emblem (real emblem and wordmark left out)"
+  ]
+ },
+ "badge-time-prestige": {
+  "depicts": "First Investor: leather briefcase with gold clasps",
+  "SYMBOLIC": [
+   "whole design"
+  ]
+ },
+ "badge-time-board": {
+  "depicts": "Full Board: five chair backs behind a boardroom table",
+  "SYMBOLIC": [
+   "whole design"
+  ]
+ },
+ "badge-time-fork": {
+  "depicts": "Collapse: gold circuit-trace timeline splitting at a node into two branches with cyan and amber end pads",
+  "SYMBOLIC": [
+   "whole design"
+  ]
+ },
+ "badge-time-lab": {
+  "depicts": "Specialty: flask (green) and test tube (purple), two different research bonuses",
+  "SYMBOLIC": [
+   "whole design"
+  ]
+ },
+ "badge-time-streak": {
+  "depicts": "Fortnight on the Floor: calendar page, red binding, 2 x 7 ticked day boxes (no numerals)",
+  "SYMBOLIC": [
+   "whole design"
+  ]
+ },
+ "badge-ch-glass": {
+  "depicts": "Glass Ceiling: glowing vacuum tube cracking a glass pane above it",
+  "SYMBOLIC": [
+   "whole design"
+  ]
+ },
+ "badge-ch-noboss": {
+  "depicts": "No Bosses: empty executive chair inside a red prohibition ring",
+  "SYMBOLIC": [
+   "ring-and-slash is a pictogram, not text"
+  ]
+ },
+ "badge-ch-speed": {
+  "depicts": "Speedrun: stopwatch with crown, tick marks, two hands and motion lines",
+  "SYMBOLIC": [
+   "whole design; tick marks are dots, no numerals"
+  ]
+ },
+ "badge-pr-cable": {
+  "depicts": "Transcontinental cable cross-section: 16 armour strands, jute, gutta-percha insulation, copper core",
+  "INFERRED": [
+   "layer order from the 1866 transatlantic cable construction (Wikipedia)"
+  ],
+  "SYMBOLIC": [
+   "strand count simplified"
+  ]
+ },
+ "badge-pr-mainframe": {
+  "depicts": "National Mainframe: grey cabinet with twin tape reels, coloured lamp panel, lower doors",
+  "SYMBOLIC": [
+   "generic 1960s mainframe, no maker marks"
+  ]
+ },
+ "badge-pr-orbital": {
+  "depicts": "Orbital Array: gold-foil bus with a quantum-chip core (cyan qubits), two blue solar wings, dish",
+  "SYMBOLIC": [
+   "design invention, shares the space-icons family look"
+  ]
+ },
+ "badge-materials-sold": {
+  "depicts": "Commodities desk: trading screen with rising red/green candlesticks on a stand",
+  "SYMBOLIC": [
+   "whole design, no numbers"
+  ]
+ },
+ "badge-recalls-all": {
+  "depicts": "Quality control: chip with a green tick under a magnifying glass",
+  "SYMBOLIC": [
+   "whole design"
+  ]
+ },
+ "badge-shortages-all": {
+  "depicts": "Supply chain veteran: corrugated shipping container with a chip emblem on its side, on a pallet",
+  "SYMBOLIC": [
+   "whole design; container colour is generic rust"
+  ]
+ },
+ "badge-room-upgrades": {
+  "depicts": "Server Upgrades room emblem: core-memory plane (wires + ferrite cores) and a server CPU with heat-spreader",
+  "SYMBOLIC": [
+   "combines the room mix (memory + CPU/accelerator)"
+  ]
+ },
+ "badge-room-plant": {
+  "depicts": "Power & Cooling room emblem: big fan grille + UPS battery block with green charge bars",
+  "SYMBOLIC": [
+   "combines power and cooling"
+  ]
+ },
+ "ANDREW_DECISIONS_DEC14_0956": {
+  "1_plaque": "APPROVED: octagon plaque family kept.",
+  "2_life4_rim": "APPROVED rose gold for lifetime tier 4: rim progression bronze / silver / gold / rose gold / platinum. New R[rosegold] ramp; only badge-life-4 changed.",
+  "3_count": "CONFIRMED 29 non-museum badges.",
+  "4_megaproject_mismatch": "Andrew: log to Needs Fixing (list only, no code change).",
+  "5_museum_reuse": "APPROVED: 22 museum REUSE badges keep exhibit icons as is.",
+  "6_chippewa1": "APPROVED: keep the Cray-1 silhouette for chippewa1.",
+  "7_photo_retry": "DONE: Commons photos found for Earth Simulator (2002) and Roadrunner; both badges redrawn to match.",
+  "8_compute_rims": "APPROVED: compute rims bronze to platinum by era."
+ },
+ "badge-life-4": {
+  "change": "rim metal gold -> rose gold (tier 4, $1.00Qa); coin, chip and stacks unchanged",
+  "note": "rose gold reads pink-copper, clearly apart from tier 3 gold and tier 5 platinum at 64 px"
+ }
+}

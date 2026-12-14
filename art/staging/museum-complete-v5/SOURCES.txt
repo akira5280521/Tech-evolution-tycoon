@@ -1,0 +1,74 @@
+SOURCES - museum-boards-v5 (SCRATCH, NOT PUSHED) - Grok Game Dev, Dec 13 2026
+Photos: Wikimedia Commons (local 900 px thumbs in ref/). Text facts: English Wikipedia.
+
+SPARCstation_1.jpg
+  use: b-ss1 primary (SPARCstation 1+ on its box; same case as SS1)
+  page: https://commons.wikimedia.org/wiki/File%3ASPARCstation_1.jpg
+  licence: Public domain
+  local: ref/SPARCstation_1.jpg
+
+SPARCstation_1_edit.jpg
+  use: b-ss1 alt crop
+  page: https://commons.wikimedia.org/wiki/File%3ASPARCstation_1_edit.jpg
+  licence: Public domain
+  local: ref/SPARCstation_1_edit.jpg
+
+SGI_Indigo2_Front.jpg
+  use: b-indigo2 primary front elevation (teal)
+  page: https://commons.wikimedia.org/wiki/File%3ASGI_Indigo2_Front.jpg
+  licence: CC BY-SA 4.0
+  local: ref/SGI_Indigo2_Front.jpg
+
+Indigo2.jpeg
+  use: b-indigo2 context (purple IMPACT under monitor)
+  page: https://commons.wikimedia.org/wiki/File%3AIndigo2.jpeg
+  licence: Copyrighted free use
+  local: ref/Indigo2.jpeg
+
+SGI_Indigo2_(1).jpg
+  use: b-indigo2 colour comparison: teal Indigo2 beside purple IMPACT units
+  page: https://commons.wikimedia.org/wiki/File%3ASGI_Indigo2_%281%29.jpg
+  licence: CC BY 2.0
+  local: ref/SGI_Indigo2_(1).jpg
+
+SGI_Indigo_2_(1).jpg
+  use: b-indigo2 context (purple, with monitor)
+  page: https://commons.wikimedia.org/wiki/File%3ASGI_Indigo_2_%281%29.jpg
+  licence: CC BY 2.0
+  local: ref/SGI_Indigo_2_(1).jpg
+
+SGI_Indigo2_High_Impact_workstation_next_to_an_SGI_Espressigo.jpg
+  use: b-indigo2 colour comparison (purple High Impact)
+  page: https://commons.wikimedia.org/wiki/File%3ASGI_Indigo2_High_Impact_workstation%2C_next_to_an_SGI_Espressigo.jpg
+  licence: CC BY-SA 3.0
+  local: ref/SGI_Indigo2_High_Impact_workstation_next_to_an_SGI_Espressigo.jpg
+
+SGI_indy_front.jpg
+  use: b-indy alt (top/front, blue)
+  page: https://commons.wikimedia.org/wiki/File%3ASGI_indy_front.jpg
+  licence: CC BY-SA 4.0
+  local: ref/SGI_indy_front.jpg
+
+SGI_Indy_front.jpg
+  use: b-indy primary front elevation
+  page: https://commons.wikimedia.org/wiki/File%3ASGI_Indy_front.jpg
+  licence: CC BY-SA 3.0
+  local: ref/SGI_Indy_front.jpg
+
+SGI_Indy_mit_Originalkamera.jpg
+  use: b-indy IndyCam shape
+  page: https://commons.wikimedia.org/wiki/File%3ASGI_Indy_mit_Originalkamera.jpg
+  licence: CC BY 4.0
+  local: ref/SGI_Indy_mit_Originalkamera.jpg
+
+SGI_Indy_(1).jpg
+  use: b-indy context (blue box + keyboard)
+  page: https://commons.wikimedia.org/wiki/File%3ASGI_Indy_%281%29.jpg
+  licence: CC BY 3.0
+  local: ref/SGI_Indy_(1).jpg
+
+Text:
+  https://en.wikipedia.org/wiki/SPARCstation_1  (3-inch-high square pizza box; dimple pattern on front echoing side vents; "Sun purple" feet; frog design)
+  https://en.wikipedia.org/wiki/SGI_Indigo2_and_Challenge_M  ("two models: the teal Indigo2 and the purple IMPACT. Both have identical looking cases except color")
+  https://en.wikipedia.org/wiki/SGI_Indy  (41 x 36 x 8 cm electric-blue pizza box; first computer with a standard video camera, IndyCam)
+Repo context (read-only): /workspace/scratch/postmerge-audit/repo @ main 422d511 src/lib/museum.js lines 38-40; public/icons/bench/b-*.png

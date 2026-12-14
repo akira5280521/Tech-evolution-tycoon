@@ -1,0 +1,1167 @@
+[
+ {
+  "id": "loom",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 691,
+  "fails": [],
+  "warns": [
+   "top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)"
+  ],
+  "bbox": [
+   21,
+   19,
+   108,
+   108
+  ],
+  "macro64": 7,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.948,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   57.9,
+   99.4
+  ],
+  "status": "WARN"
+ },
+ {
+  "id": "punchcards",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 691,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   29,
+   110,
+   97
+  ],
+  "macro64": 4,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.967,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   191.8,
+   151.7
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "sand",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 645,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   21,
+   109,
+   105
+  ],
+  "macro64": 3,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.962,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   153.0,
+   124.9
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "copper",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 622,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   31,
+   110,
+   104
+  ],
+  "macro64": 3,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.959,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   116.9,
+   90.0
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "glass",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 619,
+  "fails": [],
+  "warns": [
+   "top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)"
+  ],
+  "bbox": [
+   19,
+   24,
+   110,
+   108
+  ],
+  "macro64": 5,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.963,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   91.8,
+   92.0
+  ],
+  "status": "WARN"
+ },
+ {
+  "id": "germanium",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 619,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   43,
+   110,
+   104
+  ],
+  "macro64": 8,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.914,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   132.1,
+   84.7
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "transistors",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 690,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   25,
+   21,
+   106,
+   110
+  ],
+  "macro64": 3,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.923,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   171.6,
+   104.2
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "silicon",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 607,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   34,
+   108,
+   98
+  ],
+  "macro64": 4,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.943,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   114.3,
+   82.9
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "wafers",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 543,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   20,
+   20,
+   110,
+   106
+  ],
+  "macro64": 6,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.97,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   112.3,
+   108.1
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "ics",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 680,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   25,
+   110,
+   106
+  ],
+  "macro64": 8,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.956,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   88.3,
+   69.3
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "homepc",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 686,
+  "fails": [],
+  "warns": [
+   "top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)"
+  ],
+  "bbox": [
+   21,
+   21,
+   110,
+   108
+  ],
+  "macro64": 8,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.955,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   108.9,
+   135.1
+  ],
+  "status": "WARN"
+ },
+ {
+  "id": "gpu",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 622,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   31,
+   110,
+   100
+  ],
+  "macro64": 4,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.945,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   88.1,
+   64.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "rgb",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 649,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   37,
+   19,
+   94,
+   110
+  ],
+  "macro64": 4,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.947,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   76.2,
+   40.6
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "quantum",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   23,
+   18,
+   108,
+   108
+  ],
+  "macro64": 8,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.876,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   110.0,
+   99.1
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "placeholder-era",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 651,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   31,
+   21,
+   100,
+   110
+  ],
+  "macro64": 6,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.952,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   149.2,
+   125.4
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "servers",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   19,
+   110,
+   108
+  ],
+  "macro64": 8,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.953,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   122.1,
+   106.3
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "bench",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 50,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 674,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   29,
+   110,
+   110
+  ],
+  "macro64": 6,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.92,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   160.8,
+   83.4
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "mine",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 670,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   21,
+   110,
+   110
+  ],
+  "macro64": 12,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.958,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   91.5,
+   83.2
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "cluster",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 520,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   19,
+   110,
+   108
+  ],
+  "macro64": 7,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.957,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   67.3,
+   55.4
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "rigs",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 674,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   21,
+   110,
+   108
+  ],
+  "macro64": 8,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.936,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   157.9,
+   58.1
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "radios",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 664,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   18,
+   110,
+   104
+  ],
+  "macro64": 3,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.933,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   130.0,
+   59.4
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "relay",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 572,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   23,
+   19,
+   108,
+   108
+  ],
+  "macro64": 8,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.957,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   99.0,
+   77.6
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "mainframes",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 664,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   25,
+   110,
+   106
+  ],
+  "macro64": 6,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.957,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   140.5,
+   134.7
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "minis",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [
+   "top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)"
+  ],
+  "bbox": [
+   21,
+   25,
+   110,
+   106
+  ],
+  "macro64": 9,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.956,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   86.7,
+   113.9
+  ],
+  "status": "WARN"
+ },
+ {
+  "id": "consoles",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 50,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   18,
+   110,
+   108
+  ],
+  "macro64": 5,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.953,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   82.1,
+   59.1
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "supercomputers",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 684,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   23,
+   110,
+   108
+  ],
+  "macro64": 14,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.957,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   134.2,
+   106.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "workstations",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 723,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   21,
+   110,
+   108
+  ],
+  "macro64": 9,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.942,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   153.1,
+   66.6
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "laptops",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 674,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   25,
+   110,
+   104
+  ],
+  "macro64": 7,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.953,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   140.4,
+   136.1
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "dialup",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 676,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   45,
+   110,
+   100
+  ],
+  "macro64": 3,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.933,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   151.8,
+   129.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "multimedia",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 674,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   27,
+   110,
+   104
+  ],
+  "macro64": 12,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.938,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   145.7,
+   118.7
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "accel3d",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 622,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   31,
+   110,
+   100
+  ],
+  "macro64": 5,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.948,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   89.8,
+   73.6
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "cloud",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 721,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   29,
+   18,
+   102,
+   110
+  ],
+  "macro64": 8,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.933,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   193.7,
+   65.7
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "phones",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   39,
+   18,
+   92,
+   110
+  ],
+  "macro64": 5,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.957,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   104.6,
+   72.2
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "tablets",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 678,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   18,
+   31,
+   110,
+   100
+  ],
+  "macro64": 7,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.963,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   103.7,
+   63.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "ai",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 690,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   21,
+   21,
+   110,
+   110
+  ],
+  "macro64": 10,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.958,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   140.6,
+   106.9
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "vr",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 716,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   21,
+   110,
+   110
+  ],
+  "macro64": 5,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.954,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   191.8,
+   103.5
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "chatbots",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 642,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   19,
+   19,
+   110,
+   105
+  ],
+  "macro64": 9,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.954,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   88.6,
+   66.2
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "supercluster",
+  "size": [
+   128,
+   128
+  ],
+  "colours": 48,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 551,
+  "fails": [],
+  "warns": [],
+  "bbox": [
+   18,
+   21,
+   110,
+   110
+  ],
+  "macro64": 7,
+  "stray": 0,
+  "aa": 0,
+  "iou64": 0.968,
+  "text_rows": 0,
+  "keyTLvsBR": [
+   77.3,
+   67.3
+  ],
+  "status": "PASS"
+ },
+ {
+  "id": "museum-32",
+  "size": [
+   32,
+   32
+  ],
+  "colours": 11,
+  "ground": true,
+  "white": false,
+  "black": false,
+  "brightest_sum": 620,
+  "fails": [],
+  "warns": [
+   "native 32x32 UI badge by design (title icon, test-locked 32); 128 rules for macro/64px n/a"
+  ],
+  "status": "WARN"
+ }
+]

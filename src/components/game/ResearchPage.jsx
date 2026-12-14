@@ -6,6 +6,7 @@ import {
   canStartResearch,
   playerYear,
   researchItem,
+  researchIcon,
   researchCost,
   researchLock,
   researchPrereqs,
@@ -37,20 +38,12 @@ import { SearchBox } from "./SearchBox";
 import { matchesSearch, revealedHaystack } from "@/lib/searchText";
 import { techRevealed } from "@/lib/techFog";
 import MuseumIcon from "./MuseumIcon";
+import { pixelMarkCells } from "@/lib/pixelMark";
 
+// Seeded speckle for a research row with no picture; the cells come from
+// src/lib/pixelMark.js (deterministic per id, no stripes since Dec 13, 2026).
 function PixelMark({ id }) {
-  const cells = [];
-  let n = 0;
-  for (let i = 0; i < id.length; i++) n = (n * 33 + id.charCodeAt(i)) >>> 0;
-  for (let y = 0; y < 16; y++) {
-    for (let x = 0; x < 16; x++) {
-      n = (n * 1664525 + 1013904223) >>> 0;
-      if (x === 0 || y === 0 || x === 15 || y === 15) continue;
-      if ((n & 7) !== 0) continue;
-      const hue = 30 + (id.charCodeAt(0) % 50);
-      cells.push(<rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={`hsl(${hue} 70% ${40 + (n % 30)}%)`} />);
-    }
-  }
+  const cells = pixelMarkCells(id).map((c) => <rect key={`${c.x}-${c.y}`} x={c.x} y={c.y} width="1" height="1" fill={`hsl(${c.hue} 70% ${c.light}%)`} />);
   return (
     <svg viewBox="0 0 16 16" width="32" height="32" className="pixel-art h-8 w-8 shrink-0 border-2 border-[var(--game-border-strong)] bg-[var(--game-bg)]" aria-hidden="true" shapeRendering="crispEdges">
       <rect width="16" height="16" fill="#14122a" />
@@ -235,7 +228,7 @@ export default function TechList({ focusId = "" }) {
               <Panel key={entry.id}>
                 <div data-research-hidden aria-label={`Unknown project from ${entry.year}`} className="flex items-start gap-2">
                   <div className="relative h-8 w-8 shrink-0 overflow-hidden border-2 border-[var(--game-border-strong)] bg-[var(--game-card)]" aria-hidden="true">
-                    {researchUnlocks(entry.id)[0]?.icon && <MuseumIcon src={researchUnlocks(entry.id)[0].icon} soon={!!researchUnlocks(entry.id)[0].iconSoon} shade="museum-sil" className="pixel-art h-full w-full scale-[1.4] object-contain" />}
+                    {researchIcon(entry) && <MuseumIcon src={researchIcon(entry).src} soon={researchIcon(entry).soon} shade="museum-sil" className="pixel-art h-full w-full scale-[1.4] object-contain" />}
                     <span className="absolute inset-0 flex items-center justify-center font-pixel text-[0.55rem] text-[var(--game-muted)]">?</span>
                   </div>
                   <div className="min-w-0 flex-1">
@@ -250,15 +243,16 @@ export default function TechList({ focusId = "" }) {
           const done = (state.techDone || []).includes(entry.id);
           const running = jobs.some((j) => j.id === entry.id);
           const opens = researchUnlocks(entry.id);
+          const pic = researchIcon(entry);
           const qBlock = !done && !running && state.techJob ? queueBlock(state, entry.id) : "x";
           const queued = (state.techQueue || []).includes(entry.id);
           return (
             <Panel key={entry.id}>
               <div data-research-item={entry.id} data-focus={focus === entry.id ? "1" : undefined} data-help-scope className={`flex items-start gap-2 ${focus === entry.id ? "outline outline-2 outline-offset-4 outline-[var(--game-accent)]" : ""}`}>
                 <div className={lock ? "opacity-60" : ""}>
-                  {opens[0]?.icon ? (
+                  {pic ? (
                     <div className="h-8 w-8 shrink-0 overflow-hidden border-2 border-[var(--game-border-strong)] bg-[var(--game-bg)]">
-                      <img src={opens[0].iconSoon ? ICON_FALLBACK : opens[0].icon} alt="" onError={onIconError} className="pixel-art h-full w-full scale-[1.4] object-contain" />
+                      <img src={pic.soon ? ICON_FALLBACK : pic.src} alt="" onError={onIconError} className="pixel-art h-full w-full scale-[1.4] object-contain" />
                     </div>
                   ) : (
                     <PixelMark id={entry.id} />

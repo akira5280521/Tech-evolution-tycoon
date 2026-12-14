@@ -61,7 +61,7 @@ import {
   upgradesOf,
 } from "./empire.js";
 import { GENERATIONS, GENERATION_BONUS, generationAt, generationIndex, generationPayMult } from "./generations.js";
-import { RESEARCH, RESEARCH_TABS, awayBankCap, awayBankHours, playerYear, researchCost, researchItem, researchLock, researchPrereqs, researchSpeed, researchUnlocks, serverOutput } from "./research.js";
+import { RESEARCH, RESEARCH_TABS, awayBankCap, awayBankHours, playerYear, researchCost, researchItem, researchLock, researchOpenYear, researchPrereqs, researchSpeed, researchUnlocks, serverOutput } from "./research.js";
 import { FACILITIES, MEM_NAMES, PARTS, SHARE_CAP, SOCKET_NAMES, diskSize, facilityReport, facilityUnlocked, isRoomSupply, partPlantOpen, FORM_NAMES, memSize, partCost, partLock, partMax, partMaxed, PORT_NAMES, withArticle } from "./facilities.js";
 import { stickPriceMult } from "./benchParts.js";
 import { HUB_LABEL } from "./hub.js";
@@ -405,7 +405,7 @@ function researchInfo(state, id) {
   let status;
   if (done) status = "Done.";
   else if (state?.techJob?.id === id || state?.techJob2?.id === id) status = "In progress; it keeps going while the app is closed.";
-  else if (lock) status = playerYear(state) < entry.year ? `Opens when your newest era reaches ${entry.year}.` : `${lock}.`;
+  else if (lock) status = playerYear(state) < researchOpenYear(entry) ? `Opens when your newest era reaches ${researchOpenYear(entry)}.` : `${lock}.`;
   else status = `Costs ${rd(researchCost(entry))} R&D points and takes ${duration(entry.durationMs / researchSpeed(state))}.`;
   const rows = [{ label: "NOW", text: status }];
   if (opensText && gen && gen.index > 0) rows.push({ label: "RIGS", text: opensText });

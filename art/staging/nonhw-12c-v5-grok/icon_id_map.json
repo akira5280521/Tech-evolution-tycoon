@@ -1,0 +1,262 @@
+{
+ "cpu-4bit": {
+  "research_id": "cpu-4bit",
+  "name": "Chipwright 4004",
+  "year": 1971,
+  "month": 11,
+  "tab": "cpu",
+  "file": "icons_v5/cpu-4bit_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/cpu-4bit.png (new folder; needs a wiring change, see README)"
+ },
+ "arm-arm1": {
+  "research_id": "arm-arm1",
+  "name": "Oaken ARM1",
+  "year": 1985,
+  "month": 4,
+  "tab": "cpu",
+  "file": "icons_v5/arm-arm1_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/arm-arm1.png (new folder; needs a wiring change, see README)"
+ },
+ "arm-7tdmi": {
+  "research_id": "arm-7tdmi",
+  "name": "Limb ARM7TDMI",
+  "year": 1994,
+  "month": 6,
+  "tab": "cpu",
+  "file": "icons_v5/arm-7tdmi_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/arm-7tdmi.png (new folder; needs a wiring change, see README)"
+ },
+ "arm-a9": {
+  "research_id": "arm-a9",
+  "name": "Limb Cortex-A9",
+  "year": 2010,
+  "month": 7,
+  "tab": "cpu",
+  "file": "icons_v5/arm-a9_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/arm-a9.png (new folder; needs a wiring change, see README)"
+ },
+ "arm-a15": {
+  "research_id": "arm-a15",
+  "name": "Limb Cortex-A15",
+  "year": 2012,
+  "month": 11,
+  "tab": "cpu",
+  "file": "icons_v5/arm-a15_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/arm-a15.png (new folder; needs a wiring change, see README)"
+ },
+ "arm-n1": {
+  "research_id": "arm-n1",
+  "name": "Limb Neoverse N1",
+  "year": 2019,
+  "month": 2,
+  "tab": "cpu",
+  "file": "icons_v5/arm-n1_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/arm-n1.png (new folder; needs a wiring change, see README)"
+ },
+ "mine-opencl": {
+  "research_id": "mine-opencl",
+  "name": "GPU miner",
+  "year": 2010,
+  "month": 10,
+  "tab": "gpu",
+  "file": "icons_v5/mine-opencl_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/mine-opencl.png (new folder; needs a wiring change, see README)"
+ },
+ "gpu-100": {
+  "research_id": "gpu-100",
+  "name": "Raster 100",
+  "year": 2017,
+  "month": 6,
+  "tab": "gpu",
+  "file": "icons_v5/gpu-100_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/gpu-100.png (new folder; needs a wiring change, see README)"
+ },
+ "mem-sdram": {
+  "research_id": "mem-sdram",
+  "name": "SDRAM",
+  "year": 1993,
+  "month": 6,
+  "tab": "memory",
+  "file": "icons_v5/mem-sdram_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/mem-sdram.png (new folder; needs a wiring change, see README)"
+ },
+ "mem-ddr2": {
+  "research_id": "mem-ddr2",
+  "name": "DDR2-533",
+  "year": 2003,
+  "month": 6,
+  "tab": "memory",
+  "file": "icons_v5/mem-ddr2_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/mem-ddr2.png (new folder; needs a wiring change, see README)"
+ },
+ "mem-ddr3": {
+  "research_id": "mem-ddr3",
+  "name": "DDR3-1066",
+  "year": 2007,
+  "month": 6,
+  "tab": "memory",
+  "file": "icons_v5/mem-ddr3_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/mem-ddr3.png (new folder; needs a wiring change, see README)"
+ },
+ "mem-ddr6": {
+  "research_id": "mem-ddr6",
+  "name": "DDR6",
+  "year": 2024,
+  "month": 12,
+  "tab": "memory",
+  "file": "icons_v5/mem-ddr6_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/mem-ddr6.png (new folder; needs a wiring change, see README)"
+ },
+ "tab-hollerith": {
+  "research_id": "tab-hollerith",
+  "name": "Hollerith tabulator",
+  "year": 1,
+  "month": 1,
+  "tab": "storage",
+  "file": "icons_v5/tab-hollerith_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/tab-hollerith.png (new folder; needs a wiring change, see README)"
+ },
+ "store-scsi": {
+  "research_id": "store-scsi",
+  "name": "SCSI",
+  "year": 1986,
+  "month": 6,
+  "tab": "storage",
+  "file": "icons_v5/store-scsi_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/store-scsi.png (new folder; needs a wiring change, see README)"
+ },
+ "store-sata": {
+  "research_id": "store-sata",
+  "name": "SATA",
+  "year": 2003,
+  "month": 6,
+  "tab": "storage",
+  "file": "icons_v5/store-sata_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/store-sata.png (new folder; needs a wiring change, see README)"
+ },
+ "store-ssd": {
+  "research_id": "store-ssd",
+  "name": "SSD",
+  "year": 2008,
+  "month": 6,
+  "tab": "storage",
+  "file": "icons_v5/store-ssd_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/store-ssd.png (new folder; needs a wiring change, see README)"
+ },
+ "store-nvme": {
+  "research_id": "store-nvme",
+  "name": "NVMe",
+  "year": 2013,
+  "month": 7,
+  "tab": "storage",
+  "file": "icons_v5/store-nvme_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/store-nvme.png (new folder; needs a wiring change, see README)"
+ },
+ "pwr-altair": {
+  "research_id": "pwr-altair",
+  "name": "Mighty Systems Altair 8800 linear supply",
+  "year": 1975,
+  "month": 1,
+  "tab": "power",
+  "file": "icons_v5/pwr-altair_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/pwr-altair.png (new folder; needs a wiring change, see README)"
+ },
+ "pwr-holt": {
+  "research_id": "pwr-holt",
+  "name": "Orchard II switching supply",
+  "year": 1977,
+  "month": 6,
+  "tab": "power",
+  "file": "icons_v5/pwr-holt_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/pwr-holt.png (new folder; needs a wiring change, see README)"
+ },
+ "pwr-trs80": {
+  "research_id": "pwr-trs80",
+  "name": "Radio Shed Model I supply",
+  "year": 1977,
+  "month": 8,
+  "tab": "power",
+  "file": "icons_v5/pwr-trs80_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/pwr-trs80.png (new folder; needs a wiring change, see README)"
+ },
+ "pwr-switch": {
+  "research_id": "pwr-switch",
+  "name": "Switch-mode supply",
+  "year": 1977,
+  "month": 6,
+  "tab": "power",
+  "file": "icons_v5/pwr-switch_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/pwr-switch.png (new folder; needs a wiring change, see README)"
+ },
+ "net-imp": {
+  "research_id": "net-imp",
+  "name": "ARPANET IMP",
+  "year": 1969,
+  "month": 10,
+  "tab": "network",
+  "file": "icons_v5/net-imp_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/net-imp.png (new folder; needs a wiring change, see README)"
+ },
+ "net-wifi": {
+  "research_id": "net-wifi",
+  "name": "802.11",
+  "year": 1997,
+  "month": 6,
+  "tab": "network",
+  "file": "icons_v5/net-wifi_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/net-wifi.png (new folder; needs a wiring change, see README)"
+ },
+ "net-n": {
+  "research_id": "net-n",
+  "name": "Wi-Fi 4",
+  "year": 2009,
+  "month": 9,
+  "tab": "network",
+  "file": "icons_v5/net-n_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/net-n.png (new folder; needs a wiring change, see README)"
+ },
+ "case-s100": {
+  "research_id": "case-s100",
+  "name": "S-100 cabinet",
+  "year": 1975,
+  "month": 1,
+  "tab": "cases",
+  "file": "icons_v5/case-s100_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/case-s100.png (new folder; needs a wiring change, see README)"
+ },
+ "case-plastic": {
+  "research_id": "case-plastic",
+  "name": "Moulded plastic case",
+  "year": 1977,
+  "month": 6,
+  "tab": "cases",
+  "file": "icons_v5/case-plastic_v5sotn.png",
+  "today": "PixelMark (ResearchPage.jsx:41), because researchUnlocks(id)[0].icon is empty",
+  "proposed_target": "public/icons/research/case-plastic.png (new folder; needs a wiring change, see README)"
+ }
+}

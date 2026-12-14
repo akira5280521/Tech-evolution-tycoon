@@ -1,0 +1,170 @@
+{
+ "museum-32": {
+  "call": "SIZE (Andrew Dec 13: keep)",
+  "note": "Native 32x32 badge, 11 colours. Title badge (hub.js:17, h-8 = 32 css); tests assert 32x32. No change."
+ },
+ "museum": {
+  "call": "NOT STAGED - PENDING WIRING DELETE (Andrew Dec 13)",
+  "note": "public/icons/facilities/museum.png (16x16, no src reference) is deleted LATER with its 2 test lines (tests/unit/content.test.js, tests/unit/shrinkIcons.test.js) when public/ is wired. No 128 replacement staged; the 128 v5 master was dropped from the staged set."
+ },
+ "placeholder-era": {
+  "call": "SYMBOLIC / INFERRED; STAGED (Andrew Dec 13)",
+  "note": "Sealed anti-static shielding bag, no glyph, generic UI fallback so no real object. PENDING WIRING (later): use as public/icons/placeholder-era.png in place of placeholder-era.svg at src/lib/iconFallback.js:5, src/components/ui/image.jsx:12, tests/e2e/museum.spec.js:142, tests/unit/content.test.js:70."
+ },
+ "ai": {
+  "call": "SYMBOLIC / INFERRED",
+  "note": "Abstract accelerator die with a lit MAC grid (TPU-style); no single real product to photo-check."
+ },
+ "cloud": {
+  "call": "SYMBOLIC / INFERRED",
+  "note": "Cloud over a rack stack; a metaphor, not a photographed object."
+ },
+ "chatbots": {
+  "call": "SYMBOLIC / INFERRED",
+  "note": "Monitor with abstract chat bars, no readable text; a UI metaphor."
+ },
+ "quantum": {
+  "call": "SYMBOLIC / INFERRED",
+  "note": "Dilution-fridge chandelier (gold stages) with a glowing coupler; stylised, not a specific machine photo."
+ },
+ "minis": {
+  "call": "KEPT v5 (Andrew Dec 13); PHOTO-CHECKED",
+  "note": "PDP-8 front panel (lamp rows, toggle groups), checked against the PDP-8 Stuttgart photo. Subject change from the old CRT terminal approved.",
+  "sources": [
+   "File:DEC_PDP-8,_Stuttgart,_cropped.jpg"
+  ]
+ },
+ "workstations": {
+  "call": "KEPT v5 (Andrew Dec 13); PARTLY PHOTO-CHECKED",
+  "note": "Deskside tower dominant with a smaller monitor (Dec 11 CRT rule). Sun 3/80 photo is a desktop box under a CRT with a keyboard; the tower is a stylisation, so INFERRED for the tower shape.",
+  "sources": [
+   "File:Sun_3-80.jpg"
+  ]
+ },
+ "laptops": {
+  "call": "KEPT v5 (Andrew Dec 13); PHOTO-CHECKED + FIXED",
+  "note": "Open Compaq SLT/286-type laptop, straight front elevation. Photo shows a beige/cream case, so body recoloured from grey to beige.",
+  "sources": [
+   "File:Compaq_SLT-286.jpg"
+  ]
+ },
+ "consoles": {
+  "call": "REDONE (Andrew Dec 13); PHOTO-CHECKED",
+  "note": "Console + TV silhouette, straight-on front elevation: wood-cabinet CRT with rabbit ears and a game on screen (two paddles, ball), woodgrain 2600 with slats, 4 switches and cartridge slot in front, joystick at right. Reads as a console, not homepc. Atari 2600 photos checked (woodgrain/black ribbed top, switches, joystick).",
+  "sources": [
+   "File:Atari_2600_with_controller.jpg",
+   "File:Atari-2600-Woody-BL.jpg"
+  ]
+ },
+ "mine": {
+  "call": "REDONE (Andrew Dec 13); INFERRED",
+  "note": "Open aluminium rig frame, two tiers of face-out graphics cards, each with two visible axial fans and a red or cyan accent. No edge-on bars, no gold block. No exact photo for the parody rig; open-frame GPU miners are a common form (Commons mining-hardware category checked).",
+  "sources": [
+   "Category:Cryptocurrency_mining_hardware"
+  ]
+ },
+ "silicon": {
+  "call": "POLISHED (Andrew Dec 13)",
+  "note": "Boule re-centred (bbox centre inside 64,64 +-4), cool bounce rim removed in the leg gaps, copper heater base added so 3 macro regions hold at 64 px. Czochralski boule shape with seed and tail cones is INFERRED from the Commons boule photo page.",
+  "sources": [
+   "File:Silicon_grown_by_Czochralski_process_1956.jpg"
+  ]
+ },
+ "germanium": {
+  "call": "POLISHED (Andrew Dec 13); INFERRED",
+  "note": "Cool bounce rim removed inside the leg gaps. Zone-refining quartz tube, ingot boat and RF coil molten zone; shape from zone-refining descriptions (no photo viewed)."
+ },
+ "radios": {
+  "call": "POLISHED (Andrew Dec 13); PHOTO-CHECKED + FIXED",
+  "note": "Horn is now a round flared bell (brass rim, flare band, dark throat) on a gooseneck, so it reads as depth. Radiola III photo shows a dark wooden box with two valves on top, so valves reduced 3->2 and the box darkened.",
+  "sources": [
+   "File:Vintage_RCA_Radiola_III_Radio,_Battery-Powered_Regenerative_Type_Receiver,_Circa_1924_(19867577949).jpg"
+  ]
+ },
+ "relay": {
+  "call": "INFERRED",
+  "note": "Generic relay-computer rack grid. Zuse Z4 photo is a wood-cabinet console with relay panels; the icon keeps a generic relay-rack silhouette.",
+  "sources": [
+   "File:Programmgesteuerte_Rechenanlage_Zuse_Z4_-_02.jpg"
+  ]
+ },
+ "mainframes": {
+  "call": "INFERRED",
+  "note": "Tube-era cabinet bank. Ferranti Mark 1 photo fetch failed (Wikipedia returned HTML); only search hits seen, so not photo-verified.",
+  "sources": [
+   "File:Ferranti_Mark_1.jpg (not viewed)"
+  ]
+ },
+ "supercomputers": {
+  "call": "PHOTO-CHECKED + FIXED",
+  "note": "Cray X-MP photo shows blue and silver panels with a padded bench, not red; red panels replaced by silver (red/blue key-light WARN also cleared).",
+  "sources": [
+   "File:Cray_XM-P.jpg"
+  ]
+ },
+ "dialup": {
+  "call": "INFERRED",
+  "note": "Phone + external modem; Hayes Smartmodem search returned a board photo only.",
+  "sources": [
+   "File:Hayes_Smartmodem_1982_(6).jpg"
+  ]
+ },
+ "multimedia": {
+  "call": "INFERRED",
+  "note": "CD-ROM drive with speakers and sound card; Creative multimedia kit only found as a video and archive listing.",
+  "sources": [
+   "https://archive.org/details/creative1_201910"
+  ]
+ },
+ "accel3d": {
+  "call": "PHOTO-CHECKED",
+  "note": "Green PCI card with large 3D chips, memory chips and gold fingers, consistent with the 3dfx Voodoo1 photo.",
+  "sources": [
+   "File:3dfxvoodoo1diamond.jpg"
+  ]
+ },
+ "phones": {
+  "call": "PHOTO-CHECKED",
+  "note": "Slab phone with glass front and app grid and a home button, consistent with the iPhone 2G photo.",
+  "sources": [
+   "File:IPhone_2g.jpg"
+  ]
+ },
+ "tablets": {
+  "call": "PHOTO-CHECKED",
+  "note": "Landscape slab with wide bezel and home button, consistent with the first iPad photo.",
+  "sources": [
+   "File:IPad_First_Gen.jpg"
+  ]
+ },
+ "vr": {
+  "call": "INFERRED",
+  "note": "Visor headset with strap; Quest 2 search returned only a boxed unit, so form is from general knowledge.",
+  "sources": [
+   "File:Meta_quest_2_44.jpg"
+  ]
+ },
+ "supercluster": {
+  "call": "INFERRED",
+  "note": "Rows of GPU racks as an abstract grid; NVIDIA DGX SuperPOD docs referenced only.",
+  "sources": [
+   "https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-h100/latest/dgx-superpod-architecture.html"
+  ]
+ },
+ "loom": {
+  "call": "PRIOR APPROVAL (kept v5, Andrew Dec 13)",
+  "note": "Tier 1 loom v5 kept. Key-light WARN (red cloth lower centre), rec-level only."
+ },
+ "glass,homepc,minis": {
+  "call": "KEY LIGHT WARN",
+  "note": "Emissive glow (glory hole) and dark screen/console glass top-left make TL<=BR luminance; rec-level warn only."
+ },
+ "timber,paper,filament,tubes,cpu": {
+  "call": "ORIGINAL KEPT BY ANDREW (Dec 13)",
+  "note": "original kept by Andrew, Dec 13. Not staged; existing public/icons files stay as-is. The v5 redraws were removed from the staged set and from scripts."
+ },
+ "all": {
+  "call": "PHOTO CHECK DONE (quick)",
+  "note": "Dec 13 quick reference check via Wikimedia Commons; per-icon status above. Abstract/UI icons are SYMBOLIC; others without a real photo are INFERRED with a reason."
+ }
+}

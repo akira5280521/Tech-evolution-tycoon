@@ -175,18 +175,13 @@ test("boards carry a chipset code and an optional tier; Vendetta is the DDR4-360
   assert.equal(part("m-ddr4c").mb, 16384);
 });
 
-test("every new part keeps its icon hook and shows ICON SOON until it is drawn", () => {
-  assert.deepEqual([...ICON_QUEUE].sort(), [...NEW_BOARDS, ...NEW_CPUS, ...NEW_STICKS].filter((id) => !DRAWN.has(id)).sort());
-  for (const id of DRAWN) {
-    const p = part(id);
-    assert.ok(!p.iconSoon, `${id} drawn, no ICON SOON`);
-    assert.ok(existsSync(new URL(`../../public${p.icon}`, import.meta.url)), `${id}: art file`);
-  }
-  for (const id of ICON_QUEUE) {
+test("every new part keeps its icon hook and has its v5 art (ICON_QUEUE is empty since the v0.0.40 wiring)", () => {
+  assert.equal(ICON_QUEUE.size, 0);
+  for (const id of [...NEW_BOARDS, ...NEW_CPUS, ...NEW_STICKS]) {
     const p = part(id);
     assert.equal(p.icon, `/icons/bench/${id}.png`, id);
-    assert.ok(p.iconSoon, `${id} shows ICON SOON`);
-    assert.ok(!existsSync(new URL(`../../public${p.icon}`, import.meta.url)), `${id}: art landed, take it out of ICON_QUEUE`);
+    assert.ok(!p.iconSoon, `${id} no ICON SOON`);
+    assert.ok(existsSync(new URL(`../../public${p.icon}`, import.meta.url)), `${id}: art file`);
   }
 });
 

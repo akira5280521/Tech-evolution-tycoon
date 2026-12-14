@@ -1,0 +1,338 @@
+[
+ {
+  "id": "tape",
+  "name": "Tape drive",
+  "real": "Tape drive (standard or generic part)",
+  "era": "Mainframes / Mar 1951"
+ },
+ {
+  "id": "ramac",
+  "name": "Inland 350 disk",
+  "real": "IBM 350 disk",
+  "era": "Silicon Still / Sep 1956"
+ },
+ {
+  "id": "pack2311",
+  "name": "Inland 2311 pack",
+  "real": "IBM 2311 pack",
+  "era": "Integrated Circuits / Oct 1964"
+ },
+ {
+  "id": "pack3330",
+  "name": "Inland 3330 pack",
+  "real": "IBM 3330 pack",
+  "era": "Microprocessors / Jun 1970"
+ },
+ {
+  "id": "disk3380",
+  "name": "Inland 3380 disk",
+  "real": "IBM 3380 disk",
+  "era": "Supercomputers / Jun 1980"
+ },
+ {
+  "id": "d-st506",
+  "name": "Seabird ST-506",
+  "real": "Seagate ST-506",
+  "era": "Supercomputers / Jun 1980"
+ },
+ {
+  "id": "d-st412",
+  "name": "Seabird ST-412",
+  "real": "Seagate ST-412",
+  "era": "Supercomputers / Jun 1981"
+ },
+ {
+  "id": "d-ro352",
+  "name": "Rodeo Drives RO352",
+  "real": "Rodime RO352",
+  "era": "Workstations / Jun 1983"
+ },
+ {
+  "id": "tape3480",
+  "name": "Inland 3480 cartridge",
+  "real": "IBM 3480 cartridge",
+  "era": "Workstations / Mar 1984"
+ },
+ {
+  "id": "d-st225",
+  "name": "Seabird ST-225",
+  "real": "Seagate ST-225",
+  "era": "Workstations / Jun 1984"
+ },
+ {
+  "id": "d-hardcard",
+  "name": "Plus Developmint Hardcard",
+  "real": "Plus Development Hardcard",
+  "era": "Workstations / Jun 1985"
+ },
+ {
+  "id": "nearline",
+  "name": "StorageTrek Nearline silo",
+  "real": "StorageTek Nearline silo",
+  "era": "Laptops / Jun 1987"
+ },
+ {
+  "id": "d-cp3044",
+  "name": "Corner CP-3044",
+  "real": "Conner CP-3044",
+  "era": "Dial-up Web / Jun 1989"
+ },
+ {
+  "id": "disk3390",
+  "name": "Inland 3390 disk",
+  "real": "IBM 3390 disk",
+  "era": "Dial-up Web / Nov 1989"
+ },
+ {
+  "id": "symm",
+  "name": "Emcee Storage Symmetrix 4200",
+  "real": "EMC Storage Symmetrix 4200",
+  "era": "Dial-up Web / Jun 1990"
+ },
+ {
+  "id": "barracuda2",
+  "name": "Seabird Barracuda ST12550N",
+  "real": "Seagate Barracuda ST12550N",
+  "era": "Multimedia PCs / Jun 1992"
+ },
+ {
+  "id": "faserver",
+  "name": "NetNap FAServer",
+  "real": "NetApp FAServer",
+  "era": "Multimedia PCs / Jun 1993"
+ },
+ {
+  "id": "d-lps540",
+  "name": "Quantumble ProDrive LPS 540",
+  "real": "Quantum ProDrive LPS 540",
+  "era": "3D Accelerators / Jun 1994"
+ },
+ {
+  "id": "disk10k",
+  "name": "9 GB SCSI disk",
+  "real": "9 GB SCSI disk (standard or generic part)",
+  "era": "3D Accelerators / Jun 1996"
+ },
+ {
+  "id": "d-caviar",
+  "name": "Wayward Digital Caviar 21600",
+  "real": "Western Digital Caviar 21600",
+  "era": "3D Accelerators / Jun 1996"
+ },
+ {
+  "id": "d-16gp",
+  "name": "Inland Deskstar 16GP",
+  "real": "IBM Deskstar 16GP",
+  "era": "Graphics Cards / Jun 1997"
+ },
+ {
+  "id": "d-fireball",
+  "name": "Quantumble Fireball Plus KA",
+  "real": "Quantum Fireball Plus KA",
+  "era": "Graphics Cards / Jun 1999"
+ },
+ {
+  "id": "d-mpg",
+  "name": "Fujisan MPG3409AT",
+  "real": "Fujitsu MPG3409AT",
+  "era": "Cloud Datacenters / Jun 2000"
+ },
+ {
+  "id": "d-75gxp",
+  "name": "Inland Deskstar 75GXP",
+  "real": "IBM Deskstar 75GXP",
+  "era": "Cloud Datacenters / Jun 2000"
+ },
+ {
+  "id": "cheetah15",
+  "name": "Seabird Cheetah X15",
+  "real": "Seagate Cheetah X15",
+  "era": "Cloud Datacenters / Feb 2000"
+ },
+ {
+  "id": "lto1",
+  "name": "Ultria LTO-1",
+  "real": "LTO Consortium LTO-1",
+  "era": "Cloud Datacenters / Sep 2000"
+ },
+ {
+  "id": "d-dm9",
+  "name": "Maxtorque DiamondMax Plus 9",
+  "real": "Maxtor DiamondMax Plus 9",
+  "era": "Cloud Datacenters / Oct 2002"
+ },
+ {
+  "id": "d-raptor",
+  "name": "Wayward Digital Raptor",
+  "real": "Western Digital Raptor",
+  "era": "Cloud Datacenters / Jun 2003"
+ },
+ {
+  "id": "d-7200-10",
+  "name": "Seabird Barracuda 7200.10",
+  "real": "Seagate Barracuda 7200.10",
+  "era": "Cloud Datacenters / Jun 2006"
+ },
+ {
+  "id": "thumper",
+  "name": "Sunrise Fire X4500",
+  "real": "Sun Fire X4500",
+  "era": "Cloud Datacenters / Jul 2006"
+ },
+ {
+  "id": "hdd1t",
+  "name": "1 TB disk",
+  "real": "1 TB disk (standard or generic part)",
+  "era": "Smartphones / Jun 2007"
+ },
+ {
+  "id": "iodrive",
+  "name": "Confusion-io ioDrive",
+  "real": "Fusion-io ioDrive",
+  "era": "Smartphones / Mar 2007"
+ },
+ {
+  "id": "d-7k1000",
+  "name": "Hikari Deskstar 7K1000",
+  "real": "Hitachi Deskstar 7K1000",
+  "era": "Smartphones / Jun 2007"
+ },
+ {
+  "id": "d-x25m",
+  "name": "Chipwright X25-M",
+  "real": "Intel X25-M",
+  "era": "Tablets / Sep 2008"
+ },
+ {
+  "id": "d-spinpoint",
+  "name": "Samsprung SpinPoint F1",
+  "real": "Samsung SpinPoint F1",
+  "era": "Tablets / Jun 2008"
+ },
+ {
+  "id": "d-vraptor",
+  "name": "Wayward Digital VelociRaptor",
+  "real": "Western Digital VelociRaptor",
+  "era": "Tablets / Jun 2008"
+ },
+ {
+  "id": "pod",
+  "name": "Backfire Storage Pod",
+  "real": "Backblaze Storage Pod",
+  "era": "Tablets / Sep 2009"
+ },
+ {
+  "id": "d-vertex",
+  "name": "OCD Storage Vertex",
+  "real": "OCZ Vertex",
+  "era": "Tablets / Sep 2009"
+ },
+ {
+  "id": "d-3tb",
+  "name": "Seabird Barracuda XT 3TB",
+  "real": "Seagate Barracuda XT 3TB",
+  "era": "Tablets / Oct 2010"
+ },
+ {
+  "id": "d-840pro",
+  "name": "Samsprung 840 Pro",
+  "real": "Samsung 840 Pro",
+  "era": "RGB Battlestations / Sep 2012"
+ },
+ {
+  "id": "he6",
+  "name": "Hikari Ultrastar He6",
+  "real": "Hitachi Ultrastar He6",
+  "era": "RGB Battlestations / Nov 2013"
+ },
+ {
+  "id": "d-850evo",
+  "name": "Samsprung 850 Evo",
+  "real": "Samsung 850 Evo",
+  "era": "RGB Battlestations / Dec 2014"
+ },
+ {
+  "id": "ssd2t",
+  "name": "2 TB SSD",
+  "real": "2 TB SSD (standard or generic part)",
+  "era": "RGB Battlestations / Jul 2015"
+ },
+ {
+  "id": "flasharray",
+  "name": "Pristine Storage FlashArray//m",
+  "real": "Pure Storage FlashArray//m",
+  "era": "RGB Battlestations / Jun 2015"
+ },
+ {
+  "id": "d-950pro",
+  "name": "Samsprung 950 Pro",
+  "real": "Samsung 950 Pro",
+  "era": "RGB Battlestations / Oct 2015"
+ },
+ {
+  "id": "d-10tb",
+  "name": "Seabird 10TB",
+  "real": "Seagate 10TB",
+  "era": "AI Accelerators / Jun 2016"
+ },
+ {
+  "id": "d-900p",
+  "name": "Chipwright Optane 900P",
+  "real": "Intel Optane 900P",
+  "era": "Quantum Servers / Oct 2017"
+ },
+ {
+  "id": "d-mx500",
+  "name": "Critical MX500",
+  "real": "Crucial MX500",
+  "era": "Quantum Servers / Jun 2018"
+ },
+ {
+  "id": "d-mp600",
+  "name": "Coresail MP600",
+  "real": "Corsair MP600",
+  "era": "Quantum Servers / Jul 2019"
+ },
+ {
+  "id": "d-970evo",
+  "name": "Samsprung 970 Evo Plus",
+  "real": "Samsung 970 Evo Plus",
+  "era": "Quantum Servers / Jul 2019"
+ },
+ {
+  "id": "d-980pro",
+  "name": "Samsprung 980 Pro",
+  "real": "Samsung 980 Pro",
+  "era": "VR Headsets / Sep 2020"
+ },
+ {
+  "id": "d-18tb",
+  "name": "Seabird Exos 18TB",
+  "real": "Seagate Exos 18TB",
+  "era": "VR Headsets / Jun 2020"
+ },
+ {
+  "id": "d-sn850",
+  "name": "Wayward Digital Black SN850",
+  "real": "Western Digital Black SN850",
+  "era": "VR Headsets / Oct 2020"
+ },
+ {
+  "id": "d-990pro",
+  "name": "Samsprung 990 Pro",
+  "real": "Samsung 990 Pro",
+  "era": "Chatbots / Oct 2022"
+ },
+ {
+  "id": "d-t700",
+  "name": "Critical T700",
+  "real": "Crucial T700",
+  "era": "AI Superclusters / Jun 2023"
+ },
+ {
+  "id": "d-24tb",
+  "name": "Seabird 24TB",
+  "real": "Seagate 24TB",
+  "era": "AI Superclusters / Jun 2023"
+ }
+]

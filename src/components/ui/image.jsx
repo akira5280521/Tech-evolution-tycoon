@@ -9,7 +9,7 @@ import {
 
 // Shipped with the app, so a broken picture never makes a request to an
 // outside site.
-const FALLBACK_IMAGE_URL = "/icons/placeholder-era.svg"
+const FALLBACK_IMAGE_URL = "/icons/placeholder-era.png"
 
 /**
  * Image with built-in Wix Media Platform support: canonical public images on

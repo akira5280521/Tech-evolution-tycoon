@@ -1,0 +1,116 @@
+Batch 12B photo check (Wikimedia Commons API search, Dec 13 2026). Reference only: no photo pixels copied.
+Status per icon is in flags.json (PHOTO-CHECKED = first hit viewed on a thumbnail sheet after drawing and the subject matches, INFERRED = no usable flat photo, SYMBOLIC = abstract idea).
+
+01-groundwood-pulping  [INFERRED]  query: "Keller wood grinder pulp"
+   https://commons.wikimedia.org/wiki/File:The_use_of_wood_pulp_for_paper-making_.._(IA_useofwoodpulpfor00philrich).pdf
+   https://commons.wikimedia.org/wiki/File:Weird_Tales_Volume_11_Number_1_(1928-01).djvu
+   https://commons.wikimedia.org/wiki/File:Paper_Trade_Journal_1920-12-23-_Vol_71_Iss_26_(IA_sim_paper-trade-journal_1920-12-23_71_26).pdf
+02-paper-machine  [INFERRED]  query: "Fourdrinier paper machine"
+   https://commons.wikimedia.org/wiki/File:Fourdrinier_paper_machine,_Frogmore_Mills_-_geograph.org.uk_-_1544694.jpg
+   https://commons.wikimedia.org/wiki/File:Frogmore_Mills_-_Fourdrinier_paper_machine_-_geograph.org.uk_-_3768238.jpg
+   https://commons.wikimedia.org/wiki/File:UPM_Kymi_Kymintehdas_PK3_(Paper_machine_3).jpg
+03-difference-engine  [PHOTO-CHECKED]  query: "Difference Engine No. 2 Science Museum"
+   https://commons.wikimedia.org/wiki/File:The_No.2_Difference_Engine_-_geograph.org.uk_-_561461.jpg
+   https://commons.wikimedia.org/wiki/File:London_Science_Museum_by_Marcin_Wichary_-_Difference_Engine_No._2,_pt._1_(2290036668).jpg
+   https://commons.wikimedia.org/wiki/File:Difference_Engine_No._2.jpg
+04-analytical-engine  [INFERRED]  query: "Babbage Analytical Engine mill"
+   https://commons.wikimedia.org/wiki/File:Analytical_Engine_(2290032530).jpg
+   https://commons.wikimedia.org/wiki/File:Babbages_Analytical_Engine,_1834-1871._(9660574685).jpg
+   https://commons.wikimedia.org/wiki/File:A_short_story_of_Charles_Babbage.djvu
+05-boolean-algebra  [PHOTO-CHECKED]  query: "Jevons logic piano"
+   https://commons.wikimedia.org/wiki/File:William_Stanley_Jevons_Logic_Piano.jpg
+   https://commons.wikimedia.org/wiki/File:William_Stanley_Jevons_Logic_Piano_keys.jpg
+06-electric-tabulator  [PHOTO-CHECKED]  query: "Hollerith tabulator 1890"
+   https://commons.wikimedia.org/wiki/File:HollerithMachine.CHM.jpg
+   https://commons.wikimedia.org/wiki/File:Census_man_using_pantograph_punch_c._1908.jpg
+   https://commons.wikimedia.org/wiki/File:Census_pantograph_punch.jpg
+07-telegraph-line  [INFERRED]  query: "telegraph pole insulators"
+   https://commons.wikimedia.org/wiki/File:Telegraph_pole_1904.png
+   https://commons.wikimedia.org/wiki/File:EB1911_Telegraph_-_Terminal_Insulator.jpg
+   https://commons.wikimedia.org/wiki/File:Old_telegraph_pole,_Lisburn_-_geograph.org.uk_-_1401765.jpg
+08-glass-blowing-machine  [INFERRED]  query: "Owens bottle machine"
+   https://commons.wikimedia.org/wiki/File:Owens_bottle_machine_-_DPLA_-_7fa1b257e5fbdac06fdc542fbc728448.jpg
+   https://commons.wikimedia.org/wiki/File:Owens_Bottle_Machine_Company_(approximately_1912)_-_DPLA_-_63dc9d4db560f20de21d7cd91dfde93f.jpg
+   https://commons.wikimedia.org/wiki/File:Owens_Bottle_Machine_Company_(approximately_1910)_-_DPLA_-_d4d5df4abba9a283418b4103cdefab53.jpg
+09-incandescent-lamp  [INFERRED]  query: "Edison carbon filament lamp 1879"
+   (no Commons hit)
+10-thermionic-emission  [PHOTO-CHECKED]  query: "Edison effect lamp"
+   https://commons.wikimedia.org/wiki/File:Edison_effect_bulbs.jpg
+   https://commons.wikimedia.org/wiki/File:Edison_effect_bulb_1.jpg
+   https://commons.wikimedia.org/wiki/File:Edison_incandescent_lamps._(IA_edisonincandesce00gene_0).pdf
+11-diode-valve  [PHOTO-CHECKED]  query: "Fleming valve"
+   https://commons.wikimedia.org/wiki/File:Marconi_Valve_Tuner.jpg
+   https://commons.wikimedia.org/wiki/File:Group_of_Fleming_valves_1904.jpg
+   https://commons.wikimedia.org/wiki/File:Fleming_valves.jpg
+12-triode  [PHOTO-CHECKED]  query: "De Forest Audion tube"
+   https://commons.wikimedia.org/wiki/File:De_Forest_RJ5_Audion_detector.jpg
+   https://commons.wikimedia.org/wiki/File:Lee_De_Forest_with_Audion_tubes.jpg
+   https://commons.wikimedia.org/wiki/File:De_Forest_RJ6_Audion_radio_receiver.jpg
+13-computable-numbers  [SYMBOLIC]  query: "Turing machine model tape"
+   https://commons.wikimedia.org/wiki/File:Turing_Machine.png
+   https://commons.wikimedia.org/wiki/File:Example_of_a_Turing_machine.svg
+   https://commons.wikimedia.org/wiki/File:Universal_Turing_machine.svg
+14-electronic-computer  [PHOTO-CHECKED]  query: "ENIAC panels"
+   https://commons.wikimedia.org/wiki/File:ENIAC_Penn1.jpg
+   https://commons.wikimedia.org/wiki/File:Eniac-panel.jpg
+   https://commons.wikimedia.org/wiki/File:ARL_ENIAC_02.png
+15-point-contact-transistor  [PHOTO-CHECKED]  query: "point contact transistor replica"
+   https://commons.wikimedia.org/wiki/File:Point-contact_transistor_patent_US2524035.pdf
+   https://commons.wikimedia.org/wiki/File:A_replica_of_the_first_working_transistor_02.jpg
+   https://commons.wikimedia.org/wiki/File:A_replica_of_the_first_working_transistor.jpg
+16-zone-refining  [PHOTO-CHECKED]  query: "zone refining Pfann"
+   https://commons.wikimedia.org/wiki/File:Zone_refining_1961.jpg
+   https://commons.wikimedia.org/wiki/File:Zone_refining_Bell_Labs_1954.jpg
+   https://commons.wikimedia.org/wiki/File:San_Juan_Metro_Area,_Puerto_Rico-_Coastal_Storm_Risk_Management_Study_draft_integrated_feasibility_study_and_environmental_assessment-_Appendix_H-_Pertinent_correspondence_-_USACE-p16021coll7-14925.pdf
+17-silicon-transistor  [INFERRED]  query: "grown junction transistor Texas Instruments"
+   https://commons.wikimedia.org/wiki/File:Transistor_sinewave_oscillators._(IA_transistorsinewa00gree).pdf
+   https://commons.wikimedia.org/wiki/File:Low_distortion_transistor_power_amplifiers._(IA_lowdistortiontra00jame).pdf
+   https://commons.wikimedia.org/wiki/File:Electronics_and_Electrical_Engineering_Laboratory_technical_process_bulletin_covering_laboratory_programs,_April_to_June_1991,_with_1992_EEEL_events_calendar_(IA_electronicselect4670unse).pdf
+18-planar-process  [INFERRED]  query: "planar transistor Fairchild 2N1613"
+   https://commons.wikimedia.org/wiki/File:A_study_of_transient_radiation_effects_on_the_response_of_standard_and_radiation-hardened_integrated-circuit_operational_amplifiers_in_an_electron_beam._(IA_studyoftransient00enri).pdf
+19-integrated-circuit  [INFERRED]  query: "Kilby integrated circuit"
+   https://commons.wikimedia.org/wiki/File:Jack_Kilby_First_Integrated_Circuit_1958.jpg
+   https://commons.wikimedia.org/wiki/File:Replica_IC.png
+   https://commons.wikimedia.org/wiki/File:%D0%A1%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5_%D0%98%D0%A1_%D0%94%D0%B6%D0%BE%D0%BD%D1%81%D0%BE%D0%BD%D0%B0_1953_%D0%B8_%D0%9A%D0%B8%D0%BB%D0%B1%D0%B8_1958.png
+20-moores-law  [SYMBOLIC]  query: "Moore's law transistor count"
+   https://commons.wikimedia.org/wiki/File:Moore%27s_Law_%E2%80%93_chart_of_transistor_count_of_microchips.png
+   https://commons.wikimedia.org/wiki/File:Transistor_Count_and_Moore%27s_Law_-_2011_Estonian.png
+   https://commons.wikimedia.org/wiki/File:Moore%27s_Law_Transistor_Count_1971-2018.png
+21-packet-network  [PHOTO-CHECKED]  query: "ARPANET IMP Honeywell 516"
+   https://commons.wikimedia.org/wiki/File:ARPANET_first_router.jpg
+   https://commons.wikimedia.org/wiki/File:A_systems_analysis_of_the_Naval_Environmental_Data_Network_(NEDN)._(IA_systemsanalysiso00merr).pdf
+   https://commons.wikimedia.org/wiki/File:Network_management_survey_(IA_networkmanagemen805cott).pdf
+22-microprocessor  [PHOTO-CHECKED]  query: "Intel 4004 die"
+   https://commons.wikimedia.org/wiki/File:The_Intel_4004_CPU.png
+   https://commons.wikimedia.org/wiki/File:Chip_layout_from_the_development_phase_of_the_Intel_4004_from_1971,_the_first_microprocessor_of_the_world_(cropped_and_edited_image).jpg
+   https://commons.wikimedia.org/wiki/File:Entwicklung_der_Basistaktraten_von_Mikroprozessoren_%C3%BCber_die_Zeit_(DE).svg
+23-gui  [PHOTO-CHECKED]  query: "Xerox Alto"
+   https://commons.wikimedia.org/wiki/File:Xerox_Alto_mit_Rechner.JPG
+   https://commons.wikimedia.org/wiki/File:Xerox_Alto_I,_1973,_Computer_History_Museum.jpg
+   https://commons.wikimedia.org/wiki/File:Xerox_Alto.jpg
+24-home-computer-kit  [PHOTO-CHECKED]  query: "Altair 8800 front panel"
+   https://commons.wikimedia.org/wiki/File:MITS_Altair_8800_Front_Panel.jpg
+   https://commons.wikimedia.org/wiki/File:Altair_Computer_Front_Panel.jpg
+   https://commons.wikimedia.org/wiki/File:Altair_8800b_Computer_Front.jpg
+25-3d-accelerator  [PHOTO-CHECKED]  query: "3dfx Voodoo Graphics card"
+   https://commons.wikimedia.org/wiki/File:3dfx_Voodoo_Graphics_Card_(230080711).jpeg
+   https://commons.wikimedia.org/wiki/File:Voodoo_3dfx_-_architecture.png
+   https://commons.wikimedia.org/wiki/File:3dfx_500-0003-03_(Voodoo_Graphics_PixelFX).png
+26-programmable-shaders  [SYMBOLIC]  query: "GeForce 3"
+   https://commons.wikimedia.org/wiki/File:Palit_GeForce_RTX_5090_Gamerock_20250530_HOF4166_RAW-Export.png
+   https://commons.wikimedia.org/wiki/File:2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_(3).jpg
+   https://commons.wikimedia.org/wiki/File:2023_MSI_GeForce_RTX_2080_Gaming_X_Trio_(3).jpg
+27-rgb-leds  [PHOTO-CHECKED]  query: "WS2812 LED strip"
+   https://commons.wikimedia.org/wiki/File:16346-SMD_LED_-_RGB_WS2812B_Strip_of_50_-02.jpg
+   https://commons.wikimedia.org/wiki/File:Addressable-rgb-leds-neopixels.pdf
+28-shors-algorithm  [INFERRED]  query: "NMR sample tube (2001 IBM NMR quantum computer; no IBM photo on Commons)"
+   https://commons.wikimedia.org/wiki/File:NMR_sample.JPG
+   https://commons.wikimedia.org/wiki/File:Solutions_of_organic_substances_for_NMR_analysis.jpg
+29-superconducting-qubit  [INFERRED]  query: "superconducting qubit chip"
+   https://commons.wikimedia.org/wiki/File:Superconducting_Metamaterial_Chip_005.png
+   https://commons.wikimedia.org/wiki/File:Superconducting_Quantum_Chip_with_Dispersive_Background.png
+   https://commons.wikimedia.org/wiki/File:Wire_Bonded_Superconducting_Quantum_Chip_with_6_Transmons_003.png
+30-quantum-advantage  [PHOTO-CHECKED]  query: "Sycamore processor"
+   https://commons.wikimedia.org/wiki/File:Google_Sycamore_Chip_002.png
+   https://commons.wikimedia.org/wiki/File:Google_Sycamore_Chip_001.png
+   https://commons.wikimedia.org/wiki/File:Sycamore_Gap_and_Milecastle_39_aerial.jpg

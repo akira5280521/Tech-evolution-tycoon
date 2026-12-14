@@ -1,0 +1,8 @@
+Reference photos: /workspace/ref-photos/final/Expansion cards and media/ (39 files); v1 per-id folder
+"/workspace/ref-photos/upload/Grok - Reference photos_v1/Expansion cards and media/" checked (only r-cd52 and r-usbkey differ, both unrelated);
+r-sa400 drawn from the Commons SA 400 front photo used for the approved Dec 2 icon (/workspace/mockups/next-five-2/ref/sa400/).
+"/workspace/ref-photos/Grok - Reference photos manifest_v2.csv" (category "Expansion cards and media").
+Reference only; icons are procedural hand-placed pixels (Pillow). Reference photos and ref sheets are not staged.
+Per-icon photo file, source URL, manifest status, mismatches (substitute, wrong photo, box/media-only, revision, product mismatch), inferred details and decisions: flags.json.
+Catalog: docs/catalog/hardware-catalog.md, "## Other (39)" on origin/main e3d699c; copy in scripts/data/catalog_other_39_raw.json.
+Existing repo icons checked via git history of public/icons/bench/[rx]-*.png (4 Dec 9 signed-off, 11 Claude Dec 9 drafts, 24 Nov 21-29 placeholders); public/ not edited.

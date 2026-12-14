@@ -1,0 +1,178 @@
+[
+ {
+  "id": "y-adm3a",
+  "name": "Leer Seagull ADM-3A",
+  "real": "Lear Siegler ADM-3A",
+  "era": "Home Computers / Jun 1976",
+  "spec": "Fits: PC BUILD BENCH; Inputs: serial terminal; Price: $9.50M cash; Spec: 1976: a 12-inch video terminal, 80 by 24, $995 built; how an Altair got a screen.",
+  "icon": "public/icons/bench/y-adm3a.png"
+ },
+ {
+  "id": "y-trsvd",
+  "name": "Radio Shed Video Display",
+  "real": "Tandy/Radio Shack Video Display",
+  "era": "Home Computers / Aug 1977",
+  "spec": "Fits: PC BUILD BENCH; Inputs: composite video; Price: $16.00M cash; Spec: 1977: a monitor rebuilt from a 12-inch black-and-white CRT television.",
+  "icon": "public/icons/bench/y-trsvd.png"
+ },
+ {
+  "id": "y-supermod",
+  "name": "Mod Squad Sup'R'Mod II",
+  "real": "M&R Enterprises Sup'R'Mod II",
+  "era": "Supercomputers / Apr 1978",
+  "spec": "Fits: PC BUILD BENCH; Inputs: composite video; Price: $55.00M cash; Spec: 1978: turns composite video into TV channel 33, $29.95; most homes' first screen.",
+  "icon": "public/icons/bench/y-supermod.png"
+ },
+ {
+  "id": "y-mon3",
+  "name": "Orchard Monitor III",
+  "real": "Apple Monitor III",
+  "era": "Supercomputers / Nov 1980",
+  "spec": "Fits: PC BUILD BENCH; Inputs: composite video; Price: $73.00M cash; Spec: 1980: a 12-inch green-phosphor monitor for crisp text.",
+  "icon": "public/icons/bench/y-mon3.png"
+ },
+ {
+  "id": "y-5151",
+  "name": "Inland 5151 display",
+  "real": "IBM 5151 display",
+  "era": "Supercomputers / Aug 1981",
+  "spec": "Fits: PC BUILD BENCH; Inputs: TTL; Price: $85.00M cash; Spec: 1981: green text on black, 80 columns, for the Monochrome Display Adapter.",
+  "icon": "public/icons/bench/y-5151.png"
+ },
+ {
+  "id": "y-1701",
+  "name": "Commodious 1701",
+  "real": "Commodore 1701",
+  "era": "Workstations / Jan 1983",
+  "spec": "Fits: PC BUILD BENCH; Inputs: composite video; Price: $100.00M cash; Spec: 1983: a 13-inch color monitor with composite and luma/chroma inputs.",
+  "icon": "public/icons/bench/y-1701.png"
+ },
+ {
+  "id": "y-5153",
+  "name": "Inland 5153 color display",
+  "real": "IBM 5153 color display",
+  "era": "Workstations / Mar 1983",
+  "spec": "Fits: PC BUILD BENCH; Inputs: TTL; Price: $100.00M cash; Spec: 1983: sixteen colors for CGA.",
+  "icon": "public/icons/bench/y-5153.png"
+ },
+ {
+  "id": "y-5154",
+  "name": "Inland 5154 enhanced display",
+  "real": "IBM 5154 enhanced display",
+  "era": "Workstations / Oct 1984",
+  "spec": "Fits: PC BUILD BENCH; Inputs: TTL; Price: $110.00M cash; Spec: 1984: 640 by 350 for EGA.",
+  "icon": "public/icons/bench/y-5154.png"
+ },
+ {
+  "id": "y-multisync",
+  "name": "Nexec MultiSync",
+  "real": "NEC MultiSync",
+  "era": "Workstations / Jun 1985",
+  "spec": "Fits: PC BUILD BENCH; Inputs: TTL; Price: $120.00M cash; Spec: 1985: the first multiscan monitor: CGA, EGA and PGC on one screen.",
+  "icon": "public/icons/bench/y-multisync.png"
+ },
+ {
+  "id": "y-8513",
+  "name": "Inland 8513 color display",
+  "real": "IBM 8513 color display",
+  "era": "Laptops / Apr 1987",
+  "spec": "Fits: PC BUILD BENCH; Inputs: VGA; Price: $140.00M cash; Spec: 1987: the first VGA monitor, analog, 640 by 480.",
+  "icon": "public/icons/bench/y-8513.png"
+ },
+ {
+  "id": "y-1084s",
+  "name": "Commodious 1084S",
+  "real": "Commodore 1084S",
+  "era": "Laptops / Jun 1987",
+  "spec": "Fits: PC BUILD BENCH; Inputs: composite video, TTL; Price: $140.00M cash; Spec: 1987: a 14-inch stereo color monitor, the usual screen for an Amiga.",
+  "icon": "public/icons/bench/y-1084s.png"
+ },
+ {
+  "id": "y-ms3d",
+  "name": "Nexec MultiSync 3D",
+  "real": "NEC MultiSync 3D",
+  "era": "Dial-up Web / Jun 1989",
+  "spec": "Fits: PC BUILD BENCH; Inputs: VGA; Price: $150.00M cash; Spec: 1989: locks onto any refresh rate, up to 1024 by 768.",
+  "icon": "public/icons/bench/y-ms3d.png"
+ },
+ {
+  "id": "y-17sf",
+  "name": "Sonya Multiscan 17sf",
+  "real": "Sony Multiscan 17sf",
+  "era": "3D Accelerators / Jun 1995",
+  "spec": "Fits: PC BUILD BENCH; Inputs: VGA; Price: $350.00M cash; Spec: 1995: a 17-inch Trinitron tube, flat from top to bottom.",
+  "icon": "public/icons/bench/y-17sf.png"
+ },
+ {
+  "id": "y-fw900",
+  "name": "Sonya GDM-FW900",
+  "real": "Sony GDM-FW900",
+  "era": "Cloud Datacenters / Jun 2000",
+  "spec": "Fits: PC BUILD BENCH; Inputs: VGA; Price: $510.00M cash; Spec: 2000: a 24-inch widescreen tube weighing 42 kg, still sought after.",
+  "icon": "public/icons/bench/y-fw900.png"
+ },
+ {
+  "id": "y-2001fp",
+  "name": "Dellwood 2001FP",
+  "real": "Dell 2001FP",
+  "era": "Cloud Datacenters / Jun 2003",
+  "spec": "Fits: PC BUILD BENCH; Inputs: VGA, DVI; Price: $1.20B cash; Spec: 2003: a 20-inch flat panel at 1600 by 1200.",
+  "icon": "public/icons/bench/y-2001fp.png"
+ },
+ {
+  "id": "y-3007",
+  "name": "Dellwood 3007WFP",
+  "real": "Dell 3007WFP",
+  "era": "Cloud Datacenters / Jun 2006",
+  "spec": "Fits: PC BUILD BENCH; Inputs: DVI; Price: $2.60B cash; Spec: 2006: 30 inches at 2560 by 1600, over a dual-link DVI cable only.",
+  "icon": "public/icons/bench/y-3007.png"
+ },
+ {
+  "id": "y-vg236h",
+  "name": "Abacus VG236H",
+  "real": "ASUS VG236H",
+  "era": "Tablets / Jun 2010",
+  "spec": "Fits: PC BUILD BENCH; Inputs: DVI, HDMI; Price: $15.00B cash; Spec: 2010: 120 Hz, sold with 3D glasses.",
+  "icon": "public/icons/bench/y-vg236h.png"
+ },
+ {
+  "id": "y-pg278q",
+  "name": "Abacus ROC Swift PG278Q",
+  "real": "ASUS ROG Swift PG278Q",
+  "era": "RGB Battlestations / Aug 2014",
+  "spec": "Fits: PC BUILD BENCH; Inputs: DisplayPort; Price: $10.00B cash; Spec: 2014: 1440p at 144 Hz with G-Sync, DisplayPort only.",
+  "icon": "public/icons/bench/y-pg278q.png"
+ },
+ {
+  "id": "y-p2715q",
+  "name": "Dellwood P2715Q",
+  "real": "Dell P2715Q",
+  "era": "RGB Battlestations / Jun 2015",
+  "spec": "Fits: PC BUILD BENCH; Inputs: HDMI, DisplayPort; Price: $9.30B cash; Spec: 2015: a cheap 27-inch 4K screen at 60 Hz.",
+  "icon": "public/icons/bench/y-p2715q.png"
+ },
+ {
+  "id": "y-pg27uq",
+  "name": "Abacus ROC Swift PG27UQ",
+  "real": "ASUS ROG Swift PG27UQ",
+  "era": "Quantum Servers / Jun 2018",
+  "spec": "Fits: PC BUILD BENCH; Inputs: HDMI, DisplayPort; Price: $900.00B cash; Spec: 2018: 4K at 144 Hz with HDR, and a fan inside.",
+  "icon": "public/icons/bench/y-pg27uq.png"
+ },
+ {
+  "id": "y-aw3423",
+  "name": "Martianware AW3423DW",
+  "real": "Alienware AW3423DW",
+  "era": "Chatbots / Mar 2022",
+  "spec": "Fits: PC BUILD BENCH; Inputs: HDMI, DisplayPort; Price: $3.40Qa cash; Spec: 2022: a curved quantum-dot OLED at 175 Hz.",
+  "icon": "public/icons/bench/y-aw3423.png"
+ },
+ {
+  "id": "y-pg32",
+  "name": "Abacus ROC Swift PG32UCDM",
+  "real": "ASUS ROG Swift PG32UCDM",
+  "era": "AI Superclusters / Mar 2024",
+  "spec": "Fits: PC BUILD BENCH; Inputs: HDMI, DisplayPort; Price: $140.00Qa cash; Spec: 2024: 4K OLED at 240 Hz.",
+  "icon": "public/icons/bench/y-pg32.png"
+ }
+]

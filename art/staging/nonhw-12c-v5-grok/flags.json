@@ -1,0 +1,151 @@
+{
+ "_batch": {
+  "decision": "Andrew approved Batch 12C as drawn on Dec 13, 2026 (no art changes). Accepted: the 4 alternate views (tab-hollerith press, net-imp panel, case-s100 lid-off, cpu-4bit 16-pin package); the 2 advisory key-light WARNs (net-wifi, net-n); all 13 INFERRED icons; mem-ddr6 CAMM2 (SYMBOLIC); mine-opencl coin (SYMBOLIC); arm-a15 vs arm-n1 and the 3 memory close-ups as drawn. Approved wiring plan for a later non-hardware wiring PR: public/icons/research/<id>.png plus an icon field on the 26 research.js rows."
+ },
+ "cpu-4bit": {
+  "status": "PHOTO-CHECKED",
+  "note": "Intel C4004 photo: white ceramic, gold lid, grey traces, 16 pins. No markings drawn. Look-alike: c-8080 (also white/gold ceramic) - 16 vs 40 pins and bigger body separate them",
+  "look_alike": "12B 22-microprocessor (4004 die) and c-8080 (white/gold ceramic): package view, 16 vs 40 pins",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "arm-arm1": {
+  "status": "INFERRED",
+  "note": "Commons hit was an unrelated building photo. ARM1 (VLSI 1985) samples were 84-pin ceramic chip carriers; lid colour and lead style inferred. Look-alike: c-arm2 (PLCC) - gold lid is the separator",
+  "look_alike": "c-arm2 (PLCC): gold lid separates them",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "arm-7tdmi": {
+  "status": "PHOTO-CHECKED",
+  "note": "Game Boy Advance mainboard photo (ARM7TDMI inside the CPU AGB): QFP SoC, RAM chip, cartridge edge; board simplified, no markings",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "arm-a9": {
+  "status": "PHOTO-CHECKED",
+  "note": "Motorola Xoom board, NVIDIA Tegra 2 (dual Cortex-A9 1 GHz): green substrate, bare die, caps. Board colour changed to blue-teal for contrast",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "arm-a15": {
+  "status": "PHOTO-CHECKED",
+  "note": "Samsung Exynos 5250 (Nexus 10, dual A15) photo: silver top on substrate, blue board; markings omitted. Look-alike: arm-n1 (also silver lid square) - blue board vs green substrate",
+  "look_alike": "arm-n1 (both silver-lid squares): blue board vs green substrate; kept as drawn",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "arm-n1": {
+  "status": "INFERRED",
+  "note": "Commons hit was the Graviton logo. Drawn as a Graviton2/Altra-class LGA package with nickel lid and pad rows. Look-alike: arm-a15 and the Alder/LGA CPU icons",
+  "look_alike": "arm-a15 (both silver-lid squares) and the Alder/LGA CPU icons: green substrate; kept as drawn",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "mine-opencl": {
+  "status": "SYMBOLIC",
+  "note": "The row is software (OpenCL miner). Coin uses an abstract hex emblem, no currency logo; card edge is generic red/black (not a copy of v-5870). Mining-rig photo viewed for context",
+  "review": "Accepted by Andrew, Dec 13, 2026 SYMBOLIC coin/card kept as drawn"
+ },
+ "gpu-100": {
+  "status": "INFERRED",
+  "note": "Commons hit was a text logo. Tesla V100 PCIe: full-height passive card, silver shroud with gold band, fin window, bracket left (from known product shots). Look-alike: parts/tensorV100 shows the SXM2 module, not this card",
+  "look_alike": "parts/tensorV100 shows the SXM2 module, not the PCIe card",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "mem-sdram": {
+  "status": "PHOTO-CHECKED",
+  "note": "SDRAM DIMM slot photo: olive/green PC100-era sticks, TSOP-II chips, 168-pin edge with two key notches. Close-up framing to avoid duplicating m-pc66",
+  "look_alike": "m-pc66 and mem-ddr2/mem-ddr3: close-up framing, TSOP chips, 2 notches; kept as drawn",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "mem-ddr2": {
+  "status": "PHOTO-CHECKED",
+  "note": "Nanya DDR2 module photo: FBGA chips, single notch. Close-up framing; look-alike risk vs mem-sdram/mem-ddr3 handled by PCB hue, chip type and notch position",
+  "look_alike": "mem-sdram/mem-ddr3 and m-ddr2: FBGA chip, single notch; kept as drawn",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "mem-ddr3": {
+  "status": "PHOTO-CHECKED",
+  "note": "Assorted DDR3 desktop modules photo; blue-green PCB is a separation choice (many launch DDR3 sticks are green) - flag",
+  "look_alike": "mem-sdram/mem-ddr2 and m-ddr3a: two FBGA chips, blue-teal board, offset notch; kept as drawn",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "mem-ddr6": {
+  "status": "SYMBOLIC",
+  "note": "DDR6 does not exist yet (row is soon:true). Drawn as a CAMM2-style module (Teamgroup CAMM2 photo) because JEDEC is expected to use compression modules; flag as a guess",
+  "review": "Accepted by Andrew, Dec 13, 2026 SYMBOLIC CAMM2-style module kept as drawn"
+ },
+ "tab-hollerith": {
+  "status": "INFERRED",
+  "note": "No Commons hit for the press alone; uses the CHM Hollerith 1890 photo from 12B. Close-up of the card press so it does not duplicate 12B 06 (whole tabulator) or parts/tab601",
+  "look_alike": "12B 06-electric-tabulator and parts/tab601: card-press close-up instead of the whole machine",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "store-scsi": {
+  "status": "PHOTO-CHECKED",
+  "note": "Centronics 50 SCSI connector photo: metal D-shell, ivory insulator with two contact rows; grey ribbon added",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "store-sata": {
+  "status": "PHOTO-CHECKED",
+  "note": "SATA data cable photo: red flat cable, black L-keyed plug, metal latch; 7 contacts shown as 8 bars at icon scale",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "store-ssd": {
+  "status": "INFERRED",
+  "note": "Intel X25-M photo shows the closed case only; the opened PCB layout (10 NAND + controller) is inferred so it does not duplicate d-x25m",
+  "look_alike": "d-x25m: opened PCB vs closed case",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "store-nvme": {
+  "status": "INFERRED",
+  "note": "Commons hit was an ExpressCard-to-M.2 adapter (wrong subject). M.2 2280 in a board slot with standoff drawn from known layouts; look-alike vs d-970evo/d-990pro handled by the slot/board context",
+  "look_alike": "d-970evo/d-990pro: stick seated in a board M.2 slot",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "pwr-altair": {
+  "status": "PHOTO-CHECKED",
+  "note": "Altair 8800 chassis photo: big transformer and can capacitors on the base; three transformers simplified to one",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "pwr-holt": {
+  "status": "INFERRED",
+  "note": "Commons hit showed Apple II cards and motherboard, not the supply. Holt flyback layout (small ferrite transformer, no fan) inferred; steel case open",
+  "look_alike": "pwr-switch: opened case with ferrite transformer",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "pwr-trs80": {
+  "status": "INFERRED",
+  "note": "No usable Commons photo fetched. Grey external brick with DIN and AC leads from the row spec; body colour inferred",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "pwr-switch": {
+  "status": "INFERRED",
+  "note": "Generic row; photo was an open-frame SMPS. Drawn as an enclosed perforated module so it does not repeat pwr-holt",
+  "look_alike": "pwr-holt: enclosed perforated module",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "net-imp": {
+  "status": "INFERRED",
+  "note": "IMP museum photo too small for panel detail. Panel close-up chosen so it does not duplicate 12B 21 (whole IMP cabinet); lamp layout simplified",
+  "look_alike": "12B 21-packet-network (whole IMP cabinet): front-panel close-up",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "net-wifi": {
+  "status": "INFERRED",
+  "note": "No Commons hit. 1997-99 access points (WavePOINT-class) drawn as a beige box with two antennas; avoids the n-orinoco PC Card look",
+  "look_alike": "n-orinoco PC Card: beige AP with 2 antennas",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "net-n": {
+  "status": "INFERRED",
+  "note": "No Commons hit. Generic 2009 three-antenna 802.11n router; no brand shape",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "case-s100": {
+  "status": "INFERRED",
+  "note": "No Commons hit fetched. Lid-off top-down of an Altair/IMSAI-style cabinet so it does not duplicate 12B 24 (Altair front) or b-altair (board)",
+  "look_alike": "12B 24-home-computer-kit (Altair front) and b-altair (board): lid-off top view",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ },
+ "case-plastic": {
+  "status": "PHOTO-CHECKED",
+  "note": "Apple II photo: beige moulded case, lid vents, built-in keyboard with brown keys; drawn top face flat (keyboard-computer rule), no logo",
+  "review": "Accepted by Andrew, Dec 13, 2026"
+ }
+}

@@ -1,0 +1,592 @@
+{
+ "r-8inch": {
+  "log": [
+   "9088e01 2026-12-09 Mixed batch 1 v1 (storage, memory, networking, sound; oldest first) and Millennium blue-teal",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "9b62e30 2026-11-21 Bench stage 3: more drives, removable media, network cards, modem; losing formats phase out"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "x-88sio": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   31
+  ]
+ },
+ "r-sa400": {
+  "log": [
+   "9088e01 2026-12-09 Mixed batch 1 v1 (storage, memory, networking, sound; oldest first) and Millennium blue-teal",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "9b62e30 2026-11-21 Bench stage 3: more drives, removable media, network cards, modem; losing formats phase out"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "r-datasette": {
+  "log": [
+   "26635f7 2026-12-09 5-category batch A v1 (CPUs, cards, storage, memory, sound; oldest first) and sign-off notes",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "r-ctr41": {
+  "log": [
+   "26635f7 2026-12-09 5-category batch A v1 (CPUs, cards, storage, memory, sound; oldest first) and sign-off notes",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "r-disk2": {
+  "log": [
+   "c83a497 2026-12-09 5-category batch B v1: nine CPUs, cards, storage, memory and networking, plus the three 2009 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "x-trsei": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   18
+  ]
+ },
+ "r-atari410": {
+  "log": [
+   "c83a497 2026-12-09 5-category batch B v1: nine CPUs, cards, storage, memory and networking, plus the three 2009 Part C boards",
+   "bacdaf6 2026-12-08 Icon batch 0: no company names in bench icons; manual icon text check",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "r-810": {
+  "log": [
+   "c83a497 2026-12-09 5-category batch B v1: nine CPUs, cards, storage, memory and networking, plus the three 2009 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "x-langcard": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   23
+  ]
+ },
+ "x-softcard": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   24
+  ]
+ },
+ "r-360k": {
+  "log": [
+   "cdfdaca 2026-12-09 Art v3: standalone pieces only (no coolers, sockets, cables, packaging), distinct families, stronger 64 px contrast",
+   "c83a497 2026-12-09 5-category batch B v1: nine CPUs, cards, storage, memory and networking, plus the three 2009 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "34ce477 2026-11-23 Add the bench room, Monitor Display, approved part icons, and a fixed-height cash box.",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "r-1541": {
+  "log": [
+   "c83a497 2026-12-09 5-category batch B v1: nine CPUs, cards, storage, memory and networking, plus the three 2009 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   51
+  ]
+ },
+ "x-sixpak": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   37
+  ]
+ },
+ "r-12mb": {
+  "log": [
+   "cdfdaca 2026-12-09 Art v3: standalone pieces only (no coolers, sockets, cables, packaging), distinct families, stronger 64 px contrast",
+   "c83a497 2026-12-09 5-category batch B v1: nine CPUs, cards, storage, memory and networking, plus the three 2009 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "x-mpu401": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   28
+  ]
+ },
+ "x-aboveboard": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   28
+  ]
+ },
+ "r-144": {
+  "log": [
+   "5b3a9c8 2026-12-09 5-category batch C v1: nine CPUs, cards, storage, memory and sound, plus the twenty 2010-2017 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "34ce477 2026-11-23 Add the bench room, Monitor Display, approved part icons, and a fixed-height cash box.",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   48
+  ]
+ },
+ "x-aha1540": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "3809c1f 2026-11-29 Wire the 105 first-draft icons for the audit parts"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   45
+  ]
+ },
+ "r-cd2x": {
+  "log": [
+   "5b3a9c8 2026-12-09 5-category batch C v1: nine CPUs, cards, storage, memory and sound, plus the twenty 2010-2017 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   61
+  ]
+ },
+ "x-wintv": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "7f16bd8 2026-11-21 Stage 5: expansion cards (TV tuners, RAID controllers, the PhysX chip, capture cards); two fit, PhysX goes out of production in 2008"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   16
+  ]
+ },
+ "r-zip": {
+  "log": [
+   "5b3a9c8 2026-12-09 5-category batch C v1: nine CPUs, cards, storage, memory and sound, plus the twenty 2010-2017 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   55
+  ]
+ },
+ "r-ez135": {
+  "log": [
+   "5b3a9c8 2026-12-09 5-category batch C v1: nine CPUs, cards, storage, memory and sound, plus the twenty 2010-2017 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "9b62e30 2026-11-21 Bench stage 3: more drives, removable media, network cards, modem; losing formats phase out"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "r-jaz": {
+  "log": [
+   "5b3a9c8 2026-12-09 5-category batch C v1: nine CPUs, cards, storage, memory and sound, plus the twenty 2010-2017 Part C boards",
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   64
+  ]
+ },
+ "r-dvd": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   8
+  ]
+ },
+ "x-wintvpci": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "7f16bd8 2026-11-21 Stage 5: expansion cards (TV tuners, RAID controllers, the PhysX chip, capture cards); two fit, PhysX goes out of production in 2008"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   16
+  ]
+ },
+ "r-ls120": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "9b62e30 2026-11-21 Bench stage 3: more drives, removable media, network cards, modem; losing formats phase out"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   8
+  ]
+ },
+ "r-cdrw": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "9b62e30 2026-11-21 Bench stage 3: more drives, removable media, network cards, modem; losing formats phase out"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   8
+  ]
+ },
+ "x-fasttrak": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "7f16bd8 2026-11-21 Stage 5: expansion cards (TV tuners, RAID controllers, the PhysX chip, capture cards); two fit, PhysX goes out of production in 2008"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   16
+  ]
+ },
+ "r-cd52": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   8
+  ]
+ },
+ "r-usbkey": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "6fd29c4 2026-11-29 Bench and servers: P1 audit parts, a supply for every PC, memory gaps, parody names, bench order"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   16
+  ]
+ },
+ "r-dvdrw": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "9b62e30 2026-11-21 Bench stage 3: more drives, removable media, network cards, modem; losing formats phase out"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   8
+  ]
+ },
+ "x-physx": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "7f16bd8 2026-11-21 Stage 5: expansion cards (TV tuners, RAID controllers, the PhysX chip, capture cards); two fit, PhysX goes out of production in 2008"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   16
+  ]
+ },
+ "r-bd": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "a7394f2 2026-11-21 Bench stage 3: drives by interface generation, removable drives, network, modems; all 3D add-ins with phase-out; more sound cards and onboard sound"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   8
+  ]
+ },
+ "r-hddvd": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "9b62e30 2026-11-21 Bench stage 3: more drives, removable media, network cards, modem; losing formats phase out"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   8
+  ]
+ },
+ "x-raid5805": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "7f16bd8 2026-11-21 Stage 5: expansion cards (TV tuners, RAID controllers, the PhysX chip, capture cards); two fit, PhysX goes out of production in 2008"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   16
+  ]
+ },
+ "x-wintvhd": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "7f16bd8 2026-11-21 Stage 5: expansion cards (TV tuners, RAID controllers, the PhysX chip, capture cards); two fit, PhysX goes out of production in 2008"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   16
+  ]
+ },
+ "x-hd60": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "7f16bd8 2026-11-21 Stage 5: expansion cards (TV tuners, RAID controllers, the PhysX chip, capture cards); two fit, PhysX goes out of production in 2008"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   16
+  ]
+ },
+ "x-4k60": {
+  "log": [
+   "28165dc 2026-12-01 Fix shrink_icons so opaque 128-native icons stay 128",
+   "437e54b 2026-11-29 Icons: save them at the size they were drawn, not 1024x1024",
+   "c44cd6e 2026-11-22 Redesign the Hardware Museum around decades, and draw parts as they look.",
+   "7f16bd8 2026-11-21 Stage 5: expansion cards (TV tuners, RAID controllers, the PhysX chip, capture cards); two fit, PhysX goes out of production in 2008"
+  ],
+  "info": [
+   [
+    128,
+    128
+   ],
+   16
+  ]
+ }
+}

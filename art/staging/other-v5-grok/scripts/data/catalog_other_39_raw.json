@@ -1,0 +1,314 @@
+[
+ {
+  "id": "r-8inch",
+  "name": "Inland 8-inch floppy drive",
+  "real": "IBM 8-inch floppy drive",
+  "era": "Microprocessors / Jun 1971",
+  "spec": "Fits: PC BUILD BENCH; Interface: floppy; Price: $280.00K cash; Spec: 1971: about 80 KB on a floppy disk eight inches across.",
+  "icon": "public/icons/bench/r-8inch.png"
+ },
+ {
+  "id": "x-88sio",
+  "name": "Mighty Systems 88-SIO",
+  "real": "MITS 88-SIO",
+  "era": "Home Computers / Apr 1975",
+  "spec": "Fits: PC BUILD BENCH; Bus: S-100; Price: $2.80M cash; Spec: 1975: an S-100 serial port, so the Altair could talk to a terminal.",
+  "icon": "public/icons/bench/x-88sio.png"
+ },
+ {
+  "id": "r-sa400",
+  "name": "Shoegart SA-400",
+  "real": "Shugart SA-400",
+  "era": "Home Computers / Sep 1976",
+  "spec": "Fits: PC BUILD BENCH; Interface: floppy; Price: $4.00M cash; Spec: 1976: the first 5.25-inch floppy drive, from a maker long gone; the Model I ran it from its Expansion Interface.",
+  "icon": "public/icons/bench/r-sa400.png"
+ },
+ {
+  "id": "r-ctr41",
+  "name": "Radio Shed CTR-41",
+  "real": "Tandy/Radio Shack CTR-41",
+  "era": "Home Computers / Aug 1977",
+  "spec": "Fits: PC BUILD BENCH; Interface: tape; Price: $6.70M cash; Spec: 1977: the cassette recorder sold with the Model I; a plain recorder fits others too.",
+  "icon": "public/icons/bench/r-ctr41.png"
+ },
+ {
+  "id": "r-datasette",
+  "name": "Commodious Datasette",
+  "real": "Commodore Datasette",
+  "era": "Home Computers / Oct 1977",
+  "spec": "Fits: PC BUILD BENCH; Interface: tape-cbm; Price: $6.70M cash; Spec: 1977: programs on ordinary audio cassettes, for Commodious computers only.",
+  "icon": "public/icons/bench/r-datasette.png"
+ },
+ {
+  "id": "x-trsei",
+  "name": "Radio Shed Expansion Interface",
+  "real": "Tandy/Radio Shack Expansion Interface",
+  "era": "Supercomputers / Jun 1978",
+  "spec": "Fits: PC BUILD BENCH; Bus: Model I expansion; Price: $28.00M cash; Spec: 1978: up to 32 KB more, a floppy controller and a printer port for the Model I, which needs it before it takes a floppy drive.",
+  "icon": "public/icons/bench/x-trsei.png"
+ },
+ {
+  "id": "r-disk2",
+  "name": "Orchard Disk II",
+  "real": "Apple Disk II",
+  "era": "Supercomputers / Jul 1978",
+  "spec": "Fits: PC BUILD BENCH; Interface: floppy; Price: $23.00M cash; Spec: 1978: a 5.25-inch floppy drive, 140 KB a disk.",
+  "icon": "public/icons/bench/r-disk2.png"
+ },
+ {
+  "id": "r-810",
+  "name": "Atomari 810",
+  "real": "Atari 810",
+  "era": "Supercomputers / Jun 1979",
+  "spec": "Fits: PC BUILD BENCH; Interface: sio; Price: $27.00M cash; Spec: 1979: 88 KB on a 5.25-inch disk, chained on the Atomari's SIO port.",
+  "icon": "public/icons/bench/r-810.png"
+ },
+ {
+  "id": "x-langcard",
+  "name": "Orchard Language Card",
+  "real": "Apple Language Card",
+  "era": "Supercomputers / Aug 1979",
+  "spec": "Fits: PC BUILD BENCH; Bus: Apple II slot; Price: $32.00M cash; Spec: 1979: 16 KB in slot 0, taking the Orchard II to 64 KB, sold with Pascal.",
+  "icon": "public/icons/bench/x-langcard.png"
+ },
+ {
+  "id": "r-atari410",
+  "name": "Atomari 410 Program Recorder",
+  "real": "Atari 410 Program Recorder",
+  "era": "Supercomputers / Nov 1979",
+  "spec": "Fits: PC BUILD BENCH; Interface: tape-atari; Price: $27.00M cash; Spec: 1979: a cassette drive on the Atomari's SIO port.",
+  "icon": "public/icons/bench/r-atari410.png"
+ },
+ {
+  "id": "x-softcard",
+  "name": "Microsquish Z-80 SoftCard",
+  "real": "Microsoft Z-80 SoftCard",
+  "era": "Supercomputers / Apr 1980",
+  "spec": "Fits: PC BUILD BENCH; Bus: Apple II slot; Price: $37.00M cash; Spec: 1980: a Z80 on a card so the Orchard II ran CP/M; Microsquish's best seller that year.",
+  "icon": "public/icons/bench/x-softcard.png"
+ },
+ {
+  "id": "r-360k",
+  "name": "5.25-inch 360 KB drive",
+  "real": "5.25-inch 360 KB drive (standard or generic part)",
+  "era": "Supercomputers / Jun 1982",
+  "spec": "Fits: PC BUILD BENCH; Interface: floppy; Price: $41.00M cash; Spec: 1982: double-sided disks for the Inland PC.",
+  "icon": "public/icons/bench/r-360k.png"
+ },
+ {
+  "id": "r-1541",
+  "name": "Commodious 1541",
+  "real": "Commodore 1541",
+  "era": "Supercomputers / Jun 1982",
+  "spec": "Fits: PC BUILD BENCH; Interface: iec; Price: $41.00M cash; Spec: 1982: 170 KB a disk on the serial bus, with its own 6502 inside; slow, and everywhere.",
+  "icon": "public/icons/bench/r-1541.png"
+ },
+ {
+  "id": "x-sixpak",
+  "name": "Aster Research SixPakPlus",
+  "real": "AST Research SixPakPlus",
+  "era": "Workstations / Nov 1983",
+  "spec": "Fits: PC BUILD BENCH; Bus: 8-bit ISA; Price: $52.00M cash; Spec: 1983: memory to 384 KB, a clock, serial, printer and game ports on one card.",
+  "icon": "public/icons/bench/x-sixpak.png"
+ },
+ {
+  "id": "x-mpu401",
+  "name": "Rolando MPU-401",
+  "real": "Roland MPU-401",
+  "era": "Workstations / Jul 1984",
+  "spec": "Fits: PC BUILD BENCH; Bus: 8-bit ISA; Price: $57.00M cash; Spec: 1984: a MIDI interface: a box and an 8-bit card, the standard for years.",
+  "icon": "public/icons/bench/x-mpu401.png"
+ },
+ {
+  "id": "r-12mb",
+  "name": "Inland 1.2 MB drive",
+  "real": "IBM 1.2 MB drive",
+  "era": "Workstations / Aug 1984",
+  "spec": "Fits: PC BUILD BENCH; Interface: floppy; Price: $47.00M cash; Spec: 1984: high-density 5.25-inch disks for the PC/AT.",
+  "icon": "public/icons/bench/r-12mb.png"
+ },
+ {
+  "id": "x-aboveboard",
+  "name": "Chipwright Above Board",
+  "real": "Intel Above Board",
+  "era": "Workstations / Apr 1985",
+  "spec": "Fits: PC BUILD BENCH; Bus: 8-bit ISA; Price: $61.00M cash; Spec: 1985: expanded memory past 640 KB, paged in a window at a time.",
+  "icon": "public/icons/bench/x-aboveboard.png"
+ },
+ {
+  "id": "r-144",
+  "name": "3.5-inch 1.44 MB drive",
+  "real": "3.5-inch 1.44 MB drive (standard or generic part)",
+  "era": "Laptops / Jun 1987",
+  "spec": "Fits: PC BUILD BENCH; Interface: floppy; Price: $59.00M cash; Spec: 1987: a disk in a hard shell with a metal shutter.",
+  "icon": "public/icons/bench/r-144.png"
+ },
+ {
+  "id": "x-aha1540",
+  "name": "Adaptoid AHA-1540",
+  "real": "Adaptec AHA-1540",
+  "era": "Laptops / Jun 1987",
+  "spec": "Fits: PC BUILD BENCH; Bus: 16-bit ISA; Price: $71.00M cash; Spec: 1987: a 16-bit SCSI card that moved data without the CPU.",
+  "icon": "public/icons/bench/x-aha1540.png"
+ },
+ {
+  "id": "r-cd2x",
+  "name": "Creativox CD-ROM 2x",
+  "real": "Creative CD-ROM 2x",
+  "era": "Multimedia PCs / Jun 1993",
+  "spec": "Fits: PC BUILD BENCH; Interface: isa; Price: $110.00M cash; Spec: 1993: 650 MB discs, wired to a sound card.",
+  "icon": "public/icons/bench/r-cd2x.png"
+ },
+ {
+  "id": "x-wintv",
+  "name": "Hoppage WinTV",
+  "real": "Hauppauge WinTV",
+  "era": "Multimedia PCs / Jun 1993",
+  "spec": "Fits: PC BUILD BENCH; Bus: 16-bit ISA; Price: $140.00M cash; Spec: 1993: TV in a window on the desktop, from an analog tuner.",
+  "icon": "public/icons/bench/x-wintv.png"
+ },
+ {
+  "id": "r-zip",
+  "name": "Ioalpha Zip 100",
+  "real": "Iomega Zip 100",
+  "era": "3D Accelerators / Jun 1995",
+  "spec": "Fits: PC BUILD BENCH; Interface: ide; Price: $140.00M cash; Spec: 1995: 100 MB cartridges, from a maker long gone.",
+  "icon": "public/icons/bench/r-zip.png"
+ },
+ {
+  "id": "r-ez135",
+  "name": "SyQuery EZ135",
+  "real": "SyQuest EZ135",
+  "era": "3D Accelerators / Jun 1995",
+  "spec": "Fits: PC BUILD BENCH; Interface: lpt; Price: $140.00M cash; Spec: 1995: 135 MB cartridges on the printer port, from a maker bankrupt in 1998.",
+  "icon": "public/icons/bench/r-ez135.png"
+ },
+ {
+  "id": "r-jaz",
+  "name": "Ioalpha Jaz",
+  "real": "Iomega Jaz",
+  "era": "3D Accelerators / Jun 1996",
+  "spec": "Fits: PC BUILD BENCH; Interface: ide; Price: $160.00M cash; Spec: 1996: 1 GB removable hard-disk cartridges.",
+  "icon": "public/icons/bench/r-jaz.png"
+ },
+ {
+  "id": "r-dvd",
+  "name": "DVD-ROM drive",
+  "real": "DVD-ROM drive (standard or generic part)",
+  "era": "Graphics Cards / Jun 1997",
+  "spec": "Fits: PC BUILD BENCH; Interface: ide; Price: $160.00M cash; Spec: 1997: 4.7 GB discs.",
+  "icon": "public/icons/bench/r-dvd.png"
+ },
+ {
+  "id": "x-wintvpci",
+  "name": "Hoppage WinTV PCI",
+  "real": "Hauppauge WinTV PCI",
+  "era": "Graphics Cards / Jun 1997",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI; Price: $190.00M cash; Spec: 1997: the TV card moved to PCI and could record to disk.",
+  "icon": "public/icons/bench/x-wintvpci.png"
+ },
+ {
+  "id": "r-ls120",
+  "name": "Imitation LS-120",
+  "real": "Imation LS-120",
+  "era": "Graphics Cards / Jun 1997",
+  "spec": "Fits: PC BUILD BENCH; Interface: ide; Price: $160.00M cash; Spec: 1997: 120 MB disks that also read 1.44 MB floppies.",
+  "icon": "public/icons/bench/r-ls120.png"
+ },
+ {
+  "id": "r-cdrw",
+  "name": "CD-RW drive",
+  "real": "CD-RW drive (standard or generic part)",
+  "era": "Graphics Cards / Jun 1998",
+  "spec": "Fits: PC BUILD BENCH; Interface: ide; Price: $160.00M cash; Spec: 1998: discs you could write, wipe and write again.",
+  "icon": "public/icons/bench/r-cdrw.png"
+ },
+ {
+  "id": "x-fasttrak",
+  "name": "Pinky Promise FastTrak66",
+  "real": "Promise FastTrak66",
+  "era": "Graphics Cards / Jun 1999",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI; Price: $190.00M cash; Spec: 1999: two IDE disks as one, striped for speed or mirrored for safety.",
+  "icon": "public/icons/bench/x-fasttrak.png"
+ },
+ {
+  "id": "r-cd52",
+  "name": "52x CD-ROM drive",
+  "real": "52x CD-ROM drive (standard or generic part)",
+  "era": "Cloud Datacenters / Jun 2000",
+  "spec": "Fits: PC BUILD BENCH; Interface: ide; Price: $210.00M cash; Spec: 2000: about as fast as a spinning disc can go.",
+  "icon": "public/icons/bench/r-cd52.png"
+ },
+ {
+  "id": "r-usbkey",
+  "name": "Inland 8 MB USB key",
+  "real": "IBM 8 MB USB key",
+  "era": "Cloud Datacenters / Jun 2000",
+  "spec": "Fits: PC BUILD BENCH; Interface: usb; Price: $210.00M cash; Spec: 2000: 8 MB of flash on a USB plug, one of the first USB keys.",
+  "icon": "public/icons/bench/r-usbkey.png"
+ },
+ {
+  "id": "r-dvdrw",
+  "name": "DVD-RW drive",
+  "real": "DVD-RW drive (standard or generic part)",
+  "era": "Cloud Datacenters / Jun 2003",
+  "spec": "Fits: PC BUILD BENCH; Interface: ide; Price: $480.00M cash; Spec: 2003: writes 4.7 GB discs in both rival formats.",
+  "icon": "public/icons/bench/r-dvdrw.png"
+ },
+ {
+  "id": "x-physx",
+  "name": "Ageless PhysX P1",
+  "real": "Ageia PhysX P1",
+  "era": "Cloud Datacenters / May 2006",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI; Price: $1.30B cash; Spec: 2006: a chip just for game physics; Raster bought the maker in 2008 and moved it onto graphics cards.",
+  "icon": "public/icons/bench/x-physx.png"
+ },
+ {
+  "id": "r-bd",
+  "name": "Blu-ray drive",
+  "real": "Blu-ray drive (standard or generic part)",
+  "era": "Cloud Datacenters / Jun 2006",
+  "spec": "Fits: PC BUILD BENCH; Interface: sata; Price: $1.10B cash; Spec: 2006: 25 GB a layer, read by a blue-violet laser.",
+  "icon": "public/icons/bench/r-bd.png"
+ },
+ {
+  "id": "r-hddvd",
+  "name": "HD DVD drive",
+  "real": "HD DVD drive (standard or generic part)",
+  "era": "Cloud Datacenters / Jun 2006",
+  "spec": "Fits: PC BUILD BENCH; Interface: sata; Price: $1.10B cash; Spec: 2006: the high-definition disc that lost to Blu-ray in 2008.",
+  "icon": "public/icons/bench/r-hddvd.png"
+ },
+ {
+  "id": "x-raid5805",
+  "name": "Adaptoid RAID 5805",
+  "real": "Adaptec RAID 5805",
+  "era": "Tablets / Jun 2008",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI Express; Price: $6.30B cash; Spec: 2008: eight SATA disks on one card, with its own cache memory.",
+  "icon": "public/icons/bench/x-raid5805.png"
+ },
+ {
+  "id": "x-wintvhd",
+  "name": "Hoppage WinTV-HVR-2250",
+  "real": "Hauppauge WinTV-HVR-2250",
+  "era": "Tablets / Jun 2009",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI Express; Price: $6.90B cash; Spec: 2009: two digital TV tuners after the analog shutoff.",
+  "icon": "public/icons/bench/x-wintvhd.png"
+ },
+ {
+  "id": "x-hd60",
+  "name": "El Perro HD60 Pro",
+  "real": "Elgato HD60 Pro",
+  "era": "RGB Battlestations / Jun 2015",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI Express; Price: $4.60B cash; Spec: 2015: records and streams a console's 1080p picture.",
+  "icon": "public/icons/bench/x-hd60.png (same art as bench/x-4k60.png)"
+ },
+ {
+  "id": "x-4k60",
+  "name": "El Perro 4K60 Pro",
+  "real": "Elgato 4K60 Pro",
+  "era": "Quantum Servers / Jun 2018",
+  "spec": "Fits: PC BUILD BENCH; Bus: PCI Express; Price: $450.00B cash; Spec: 2018: captures 4K at 60 frames a second.",
+  "icon": "public/icons/bench/x-4k60.png (same art as bench/x-hd60.png)"
+ }
+]

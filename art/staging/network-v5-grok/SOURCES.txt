@@ -1,0 +1,6 @@
+Reference photos: /workspace/ref-photos/final/Network/ (l-nvlink shared with final/Graphics/) and "/workspace/ref-photos/Grok - Reference photos manifest_v2.csv" (category Network);
+the v1 per-id upload folder "/workspace/ref-photos/upload/Grok - Reference photos_v1/Network/" supplied the real Sportster 28800 front (o-28k).
+Reference only; icons are procedural hand-placed pixels (Pillow). Reference photos and ref sheets are not staged.
+Per-icon photo file, source URL, manifest status, mismatches (wrong object, box shot, rear-only, revision, product mismatch), inferred details and decisions: flags.json.
+Catalog: docs/catalog/hardware-catalog.md, "## Network (39)" on origin/main e3d699c; copy in scripts/data/catalog_network_39.json.
+Existing repo icons checked via git history of public/icons/bench/[no]-*.png and public/icons/parts/l-*.png (cf0630f Nov 23 labelled approved, Claude Dec 8-9 redraws, Nov 21/29 placeholders); public/ not edited.

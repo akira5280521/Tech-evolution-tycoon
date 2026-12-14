@@ -1,0 +1,46 @@
+Batch 11C reference photos (from /workspace/ref-photos manifest_v2; refsheets refs/refsheet_server11c_1..8.png)
+#64 sa-c870: sa-c870__NVIDIA_Tesla_C870.jpg [exact] https://i.ebayimg.com/images/g/dZsAAOSwlsteT-It/s-l600.jpg
+#65 xt5: xt5__Cray_XT5.jpg [exact] https://cdn.suwalls.com/wallpapers/computers/cray-xt5-10378-1920x1080.jpg
+#66 roadrunner: roadrunner__IBM_Roadrunner.jpg [exact] https://www.telespiegel.de/wp-content/uploads/2017/07/ibm-roadrunner-1.jpg
+#67 sc-x5570: sc-x5570__Intel_Xeon_X5570.jpg [exact] https://i.ebayimg.com/images/g/PbMAAOSw3tBlVY~~/s-l400.jpg
+#68 r710: r710__Dell_PowerEdge_R710.jpg [exact] https://i.ebayimg.com/images/g/zxMAAOSwuURjZDxL/s-l1600.jpg
+#69 artix5870: hd5870__ATI_Radeon_HD_5870.jpg [shared (family hd5870)] https://cdn.mos.cms.futurecdn.net/QzvyY75mMjqj2pFaKcbz5K.jpg
+#70 artix5970: artix5970__ATI_Radeon_HD_5970.jpg [exact] https://tpucdn.com/gpu-specs/images/c/254-front.jpg
+#71 sa-m2050: sa-m2050__NVIDIA_Tesla_M2050.jpg [exact] https://auctions.afimg.jp/q176684583/ya/image/q176684583.1.jpg
+#72 sm-ddr3r: sm-ddr3r__16GB_DDR3_registered_RDIMM_PC3-10600R.jpg [exact] https://i.ebayimg.com/images/g/vtUAAOSw725mlGUe/s-l1600.jpg
+#73 alder6990: alder6990__AMD_Radeon_HD_6990.jpg [exact] https://www.techspot.com/articles-info/373/images/Image_04.jpg
+#74 ocp1: ocp1__Open_Compute_Project_server_2011.jpg [exact] https://engineering.fb.com/wp-content/uploads/2011/04/851560_628597663830975_244589704_n.jpg
+#75 kcomputer: kcomputer__K_computer.jpg [exact] https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/K_computer_S0071267.JPG/1920px-K_computer_S0071267.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+#76 alder7970: hd7970__AMD_Radeon_HD_7970.jpg [shared (family hd7970)] box:/workspace/mockups/next-candidates16/ref/7970.jpg
+#77 sc-e52670: sc-e52670__Intel_Xeon_E5-2670.jpg [exact] https://down-id.img.susercontent.com/file/ddf1231db182e684af6389ce33d68f4d
+#78 rack1: rack1__1U_rack_server_2012.png [exact] https://www.asacomputers.com/skin/asa_custom_2012/images/product-images/rackmount-ac/ASA1102-X2-R-AC_Rear.png
+#79 rack4: rack4__4U_rack_server_2012.png [exact] https://www.asacomputers.com/skin/asa_custom_2012/images/product-images/rackmount-ac/ASA4102-X2-R-AC_Rear.png
+#80 calx: calx__Calxeda_EnergyCore_server.jpg [exact] https://heise.cloudimg.io/bound/1200x1200/q85.png-lossy-85.webp-lossy-85.foil1/_www-heise-de_/imgs/18/1/4/0/8/0/0/5/HP-Redstone-Moonshot-Calxeda-EnergyCore-b48bf2d2e68807ca.jpeg
+#81 xk7: xk7__Cray_XK7.jpg [exact] https://www.techpowerup.com/img/12-10-29/cray_xk7_01.jpg
+#82 xc30: xc30__Cray_XC30.jpg [exact] https://www.techpowerup.com/img/12-11-08/68a.jpg
+#83 sa-k20x: sa-k20x__NVIDIA_Tesla_K20X.jpg [exact] https://i.ebayimg.com/images/g/FTIAAOSwcUBYUYOR/s-l1600.jpg
+#84 rack-4u8: rack-4u8__Supermicro_SYS-4028GR-TR.jpg [substitute] https://maychunhanh.vn/upload/images/may-chu-supermicro-SuperServer-4028gr-tr.jpg
+#85 rack-t6: rack-t6__6_GPU_aluminium_open_air_mining_frame.png [exact] https://i.ebayimg.com/images/g/sRgAAOSwAe1g5rX~/s-l500.png
+#86 raster1080: gtx1080-fe__NVIDIA_GeForce_GTX_1080_Founders_Edition.jpg [shared (family gtx1080-fe)] https://www.legitreviews.com/wp-content/uploads/2016/05/GeForce_GTX_1080_Angle.jpg
+#87 tensorP100: tensorP100__NVIDIA_Tesla_P100_SXM2.jpg [exact] https://tpucdn.com/gpu-specs/images/g/792-gp100-890-a1.jpg
+#88 sc-epic7601: sp3-epyc__AMD_EPYC_SP3_7601_7742.jpg [shared (family sp3-epyc)] https://i.ebayimg.com/images/g/SU8AAeSwWvdp2WZp/s-l1600.jpg
+#89 tensorV100: tensorV100__NVIDIA_Tesla_V100_SXM2.png [exact] https://i.ebayimg.com/images/g/A8cAAeSw54lrE6-y/s-l1600.png
+#90 rack-t12: rack-t12__Alphacool_12_GPU_mining_rig.jpg [exact] https://static.tweaktown.com/news/6/1/61457_03_alphacool-releases-mining-rig-12-frame-supports-cards.jpg
+#91 rack-t8: rack-t8__Rosewill_R2030002-0118_8_GPU_mining_frame.webp [exact] https://c1.neweggimages.com/productimage/nb640/11-147-285-01.jpg
+#92 sc-epyc7742: sp3-epyc__AMD_EPYC_SP3_7601_7742.jpg [shared (family sp3-epyc)] https://i.ebayimg.com/images/g/SU8AAeSwWvdp2WZp/s-l1600.jpg
+#93 sa-cs1: sa-cs1__Cerebras_CS-1.jpg [exact] https://cdn.mos.cms.futurecdn.net/qVVzELp54QReJMGHqze8tJ.jpg
+#94 altra: altra__Ampere_Altra_1U_server.png [exact] https://www.asacomputers.com/images/P/ASA1901-ALTRA-R-01.png
+#95 fugaku: fugaku__Fujitsu_Fugaku.jpg [exact] https://www.techpowerup.com/img/15hZxu0WwK8TFFP4.jpg
+#96 raster3090: rtx3080-3090-fe__NVIDIA_GeForce_RTX_3080_3090_Founders_Edition_shroud.jpg [shared (family rtx3080-3090-fe)] https://www.techpowerup.com/review/nvidia-geforce-rtx-3080-founders-edition/images/title.jpg
+#97 tensorA100: tensorA100__NVIDIA_A100_80GB.jpg [exact] https://www.techpowerup.com/img/nWUfGrRBYcASuzC9.jpg
+#98 raster3060: raster3060__NVIDIA_GeForce_RTX_3060.jpg [exact] https://images.nvidia.com/aem-dam/Solutions/geforce/ampere/rtx-3060-ti/geforce-rtx-3060-ti-product-gallery-full-screen-3840-1-bl.jpg
+#99 crayex: crayex__HPE_Cray_EX_supercomputer.jpg [exact] https://www.techpowerup.com/img/3w9YquSg5WvgLdPR.jpg
+#100 sa-mi250x: sa-mi250x__AMD_Instinct_MI250X.jpg [exact] https://www.amd.com/content/dam/amd/en/images/products/data-centers/2325906-amd-instinct-mi250x.jpg
+#101 z16: z16__IBM_z16.jpg [exact] https://regmedia.co.uk/2022/04/04/ibmz16.jpg
+#102 tensorH100: tensorH100__NVIDIA_H100_SXM.jpg [exact] https://thinkcomputers.org/wp-content/uploads/2022/05/Patrick-with-the-NVIDIA-H100-at-NVIDIA-HQ-April-2022-Backside-1.jpg
+#103 raster4090: rtx4090-fe__NVIDIA_GeForce_RTX_4090_Founders_Edition.jpg [shared (family rtx4090-fe)] https://www.techpowerup.com/review/nvidia-geforce-rtx-4090-founders-edition/images/title.jpg
+#104 sa-mi300x: sa-mi300x__AMD_Instinct_MI300X.jpg [exact] https://www.amd.com/content/dam/amd/en/images/products/data-centers/2325906-instinct-accelerator-mi300x.jpg
+#105 tensorB200: tensorB200__NVIDIA_B200.jpg [exact] https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/dgx-b200/dgx-b200-og-1200x630.jpg
+#106 sa-gb200: sa-gb200__NVIDIA_GB200_NVL72_rack.png [exact] https://developer-blogs.nvidia.com/wp-content/uploads/2024/10/nvidia-gb200-nv72-rack-nvlink-switch-tray-1024x568.png
+Also checked v1 per-id photos: artix5870, alder7970, raster1080, raster3090, sc-epyc7742 (upload/Grok - Reference photos_v1/Servers and research machines/).
+Graphics v5 spec reused from /workspace/scratch/gpu-batch-v5/specs.py (gspecs.py copy).

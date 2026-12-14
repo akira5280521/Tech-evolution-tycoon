@@ -72,7 +72,7 @@ export function researchPrereqs(entry) {
 }
 
 export const RESEARCH = [
-  item({ id: "cpu-4bit", tab: "cpu", year: 1971, name: "Chipwright 4004", spec: "4-bit, 740 kHz, about 2,300 transistors", rd: 8, durationMs: 20_000, prereq: null }),
+  item({ id: "cpu-4bit", icon: "/icons/research/cpu-4bit.png", tab: "cpu", year: 1971, name: "Chipwright 4004", spec: "4-bit, 740 kHz, about 2,300 transistors", rd: 8, durationMs: 20_000, prereq: null }),
   item({ id: "cpu-8080", tab: "cpu", year: 1974, name: "Chipwright 8080", spec: "8-bit, 2 MHz, 40-pin package", rd: 12, durationMs: 30_000, prereq: "cpu-4bit" }),
   item({ id: "cpu-8086", tab: "cpu", year: 1978, name: "Chipwright 8086", spec: "16-bit, 5–10 MHz, about 29,000 transistors", rd: 16, durationMs: 40_000, prereq: "cpu-8080" }),
   item({ id: "cpu-286", tab: "cpu", year: 1982, name: "Chipwright 286", spec: "16-bit, 6–12 MHz, 24-bit addresses", rd: 20, durationMs: 50_000, prereq: "cpu-8086" }),
@@ -88,13 +88,13 @@ export const RESEARCH = [
   item({ id: "gpu-256", tab: "gpu", year: 1999, name: "Raster 256", spec: "Hardware transform and lighting", rd: 24, durationMs: 60_000, prereq: "gpu-3d" }),
   item({ id: "gpu-3", tab: "gpu", year: 2001, name: "Raster 3", spec: "Programmable vertex and pixel shaders", rd: 28, durationMs: 70_000, prereq: "gpu-256" }),
   item({ id: "gpu-8800", tab: "gpu", year: 2006, name: "Raster 8800", spec: "128 unified processors, 768 MB", rd: 36, durationMs: 80_000, prereq: "gpu-3" }),
-  item({ id: "gpu-100", tab: "gpu", year: 2017, name: "Raster 100", spec: "Tensor cores, 16 GB stacked memory", rd: 48, durationMs: 90_000, prereq: "gpu-8800" }),
+  item({ id: "gpu-100", icon: "/icons/research/gpu-100.png", tab: "gpu", year: 2017, name: "Raster 100", spec: "Tensor cores, 16 GB stacked memory", rd: 48, durationMs: 90_000, prereq: "gpu-8800" }),
   item({ id: "gpu-2080", tab: "gpu", year: 2018, name: "Raster 2080", spec: "First consumer card with ray-tracing cores", rd: 56, durationMs: 100_000, prereq: "gpu-100" }),
 
   // Cards for the mine and cluster. Each opens its part on the Facilities page.
   // The Artix 5870 (vid-5870) and Alder 7970 (vid-7970) are the bench cards'
   // rows; they open the mine's cards too.
-  item({ id: "mine-opencl", tab: "gpu", year: 2010, name: "GPU miner", spec: "An OpenCL program that mints coins on a graphics card and opens the Bitbark mine", rd: 12, durationMs: 50_000, prereq: "vid-5870" }),
+  item({ id: "mine-opencl", icon: "/icons/research/mine-opencl.png", tab: "gpu", year: 2010, name: "GPU miner", spec: "An OpenCL program that mints coins on a graphics card and opens the Bitbark mine", rd: 12, durationMs: 50_000, prereq: "vid-5870" }),
   item({ id: "vid-5970", tab: "gpu", year: 2009, name: "Artix 5970", spec: "Two Cypress chips on one card, 2 GB GDDR5, 294 W, 4.64 TFLOPS FP32", rd: 18, durationMs: 60_000, prereq: "vid-5870" }),
   item({ id: "vid-6990", tab: "gpu", year: 2011, name: "Alder 6990", spec: "Two Cayman chips on one card, 4 GB GDDR5, 375 W, 5.10 TFLOPS FP32", rd: 20, durationMs: 60_000, prereq: "vid-5970" }),
   item({ id: "card-1080", tab: "gpu", year: 2016, name: "Raster 1080", spec: "8 GB GDDR5X, 180 W, 8.9 TFLOPS FP32", rd: 16, durationMs: 60_000, prereq: null }),
@@ -116,30 +116,33 @@ export const RESEARCH = [
 
   item({ id: "mem-dram", tab: "memory", year: 1970, name: "1K DRAM", spec: "1 kilobit dynamic RAM, the chip that replaced cores", rd: 8, durationMs: 20_000, prereq: null }),
   item({ id: "mem-simm", tab: "memory", year: 1988, name: "30-pin SIMM", spec: "8-bit module, typically 1–4 MB", rd: 16, durationMs: 40_000, prereq: "mem-dram" }),
-  item({ id: "mem-sdram", tab: "memory", year: 1993, name: "SDRAM", spec: "Synchronous DRAM, 66–133 MHz", rd: 20, durationMs: 50_000, prereq: "mem-simm" }),
+  item({ id: "mem-sdram", icon: "/icons/research/mem-sdram.png", tab: "memory", year: 1993, name: "SDRAM", spec: "Synchronous DRAM, 66–133 MHz", rd: 20, durationMs: 50_000, prereq: "mem-simm" }),
   item({ id: "mem-ddr", tab: "memory", year: 2000, name: "DDR-266", spec: "DDR SDRAM, PC2100, 2.1 GB/s", rd: 24, durationMs: 55_000, prereq: "mem-sdram" }),
-  item({ id: "mem-ddr2", tab: "memory", year: 2003, name: "DDR2-533", spec: "DDR2, PC2-4200, the launch speed", rd: 28, durationMs: 60_000, prereq: "mem-ddr" }),
-  item({ id: "mem-ddr3", tab: "memory", year: 2007, name: "DDR3-1066", spec: "DDR3, PC3-8500, the launch speed", rd: 32, durationMs: 70_000, prereq: "mem-ddr2" }),
+  item({ id: "mem-ddr2", icon: "/icons/research/mem-ddr2.png", tab: "memory", year: 2003, name: "DDR2-533", spec: "DDR2, PC2-4200, the launch speed", rd: 28, durationMs: 60_000, prereq: "mem-ddr" }),
+  item({ id: "mem-ddr3", icon: "/icons/research/mem-ddr3.png", tab: "memory", year: 2007, name: "DDR3-1066", spec: "DDR3, PC3-8500, the launch speed", rd: 32, durationMs: 70_000, prereq: "mem-ddr2" }),
   item({ id: "mem-ddr4", tab: "memory", year: 2014, name: "DDR4-2133", spec: "DDR4, PC4-17000, 17 GB/s at launch", rd: 40, durationMs: 80_000, prereq: "mem-ddr3" }),
   item({ id: "mem-ddr5", tab: "memory", year: 2021, name: "DDR5-4800", spec: "DDR5, PC5-38400, 38.4 GB/s", rd: 64, durationMs: 120_000, prereq: "mem-ddr4" }),
   item({ id: "mem-ddr5-64", tab: "memory", year: 2022, name: "64 GB DDR5 RDIMM", spec: "Registered DDR5 for the first DDR5 servers", rd: 64, durationMs: 120_000, prereq: "mem-ddr5" }),
   item({ id: "mem-ddr5-128", tab: "memory", year: 2024, name: "128 GB DDR5-6400", spec: "Registered DDR5 at 6400 MT/s", rd: 72, durationMs: 130_000, prereq: "mem-ddr5-64" }),
-  item({ id: "mem-ddr6", tab: "memory", year: 2024, name: "DDR6", spec: "Next memory module", rd: 0, durationMs: 0, prereq: "mem-ddr5", soon: true }),
+  item({ id: "mem-ddr6", icon: "/icons/research/mem-ddr6.png", tab: "memory", year: 2024, name: "DDR6", spec: "Next memory module", rd: 0, durationMs: 0, prereq: "mem-ddr5", soon: true }),
 
-  item({ id: "tab-hollerith", tab: "storage", year: 1, name: "Hollerith tabulator", spec: "1890: punched cards count a census in months, not years.", rd: 1, fixedCost: 1, durationMs: 20_000, prereq: null }),
+  // Shown as 1890 (its real year), but open from the first era (openYear 1):
+  // it is the tutorial's first project, made with the starter punch-card
+  // machine long before 1890. Was year: 1 until Dec 13, 2026.
+  item({ id: "tab-hollerith", icon: "/icons/research/tab-hollerith.png", tab: "storage", year: 1890, openYear: 1, name: "Hollerith tabulator", spec: "Punched cards count a census in months, not years.", rd: 1, fixedCost: 1, durationMs: 20_000, prereq: null }),
   item({ id: "store-tape", tab: "storage", year: 1951, name: "Magnetic tape", spec: "Half-inch metal tape on a reel, about a megabyte a reel.", rd: 4, durationMs: 25_000, prereq: null }),
   item({ id: "store-hdd", tab: "storage", year: 1956, name: "5 MB disk", spec: "The first commercial disk drive: fifty platters, 5 million characters", rd: 8, durationMs: 25_000, prereq: "store-tape" }),
   item({ id: "store-pack", tab: "storage", year: 1964, name: "Disk pack", spec: "Inland 2311: a stack of six platters you lift out, 7.25 MB", rd: 5, durationMs: 25_000, prereq: "store-hdd" }),
   item({ id: "store-3330", tab: "storage", year: 1970, name: "100 MB disk pack", spec: "Inland 3330: eleven platters, 100 MB a pack", rd: 6, durationMs: 30_000, prereq: "store-pack" }),
   item({ id: "store-3380", tab: "storage", year: 1980, name: "2.5 GB disk", spec: "Inland 3380: the first disk to hold gigabytes, 2.52 GB a unit", rd: 14, durationMs: 35_000, prereq: "store-3330" }),
   item({ id: "store-floppy", tab: "storage", year: 1971, name: "8-inch floppy", spec: "About 80 KB on the first disks", rd: 12, durationMs: 30_000, prereq: "store-3330" }),
-  item({ id: "store-scsi", tab: "storage", year: 1986, name: "SCSI", spec: "Parallel bus for disks, later 5–10 MB/s", rd: 16, durationMs: 40_000, prereq: "store-floppy" }),
+  item({ id: "store-scsi", icon: "/icons/research/store-scsi.png", tab: "storage", year: 1986, name: "SCSI", spec: "Parallel bus for disks, later 5–10 MB/s", rd: 16, durationMs: 40_000, prereq: "store-floppy" }),
   item({ id: "store-10k", tab: "storage", year: 1996, name: "10,000 rpm disk", spec: "9 GB SCSI, the first 10,000 rpm drive", rd: 20, durationMs: 45_000, prereq: "store-scsi" }),
-  item({ id: "store-sata", tab: "storage", year: 2003, name: "SATA", spec: "Serial ATA, 1.5 Gbit/s at launch", rd: 24, durationMs: 50_000, prereq: "store-scsi" }),
-  item({ id: "store-ssd", tab: "storage", year: 2008, name: "SSD", spec: "NAND flash disk, no spinning platter", rd: 32, durationMs: 60_000, prereq: "store-sata" }),
+  item({ id: "store-sata", icon: "/icons/research/store-sata.png", tab: "storage", year: 2003, name: "SATA", spec: "Serial ATA, 1.5 Gbit/s at launch", rd: 24, durationMs: 50_000, prereq: "store-scsi" }),
+  item({ id: "store-ssd", icon: "/icons/research/store-ssd.png", tab: "storage", year: 2008, name: "SSD", spec: "NAND flash disk, no spinning platter", rd: 32, durationMs: 60_000, prereq: "store-sata" }),
   item({ id: "store-1tb", tab: "storage", year: 2007, name: "1 TB disk", spec: "The first terabyte drive: five platters, 7200 rpm", rd: 28, durationMs: 55_000, prereq: "store-sata" }),
   item({ id: "store-ssd2t", tab: "storage", year: 2015, name: "2 TB SSD", spec: "2 TB of NAND flash on SATA", rd: 36, durationMs: 65_000, prereq: "store-ssd" }),
-  item({ id: "store-nvme", tab: "storage", year: 2013, name: "NVMe", spec: "Flash on PCI Express, not a SATA bridge", rd: 40, durationMs: 70_000, prereq: "store-ssd" }),
+  item({ id: "store-nvme", icon: "/icons/research/store-nvme.png", tab: "storage", year: 2013, name: "NVMe", spec: "Flash on PCI Express, not a SATA bridge", rd: 40, durationMs: 70_000, prereq: "store-ssd" }),
 
   item({ id: "cool-roomac", tab: "cooling", year: 1951, name: "Room air conditioner", spec: "A recirculating air system with an external cooling unit, enough for one machine-room computer", rd: 3, fixedCost: 2, durationMs: 25_000, prereq: null }),
   item({ id: "cool-crac", tab: "cooling", year: 1970, name: "Computer-room air unit", spec: "A floor-standing air conditioner built for machine rooms, cooling several computers", rd: 5, durationMs: 25_000, prereq: "cool-roomac" }),
@@ -155,12 +158,12 @@ export const RESEARCH = [
 
   item({ id: "pwr-mgset", tab: "power", year: 1951, name: "Motor-generator set", spec: "A motor turning a generator: steady power for one machine-room computer", rd: 3, fixedCost: 2, durationMs: 25_000, prereq: null }),
   item({ id: "pwr-ups", tab: "power", year: 1967, name: "Battery UPS", spec: "Rectifier, batteries and inverter: the machine room rides through a power cut", rd: 4, durationMs: 25_000, prereq: "pwr-mgset" }),
-  item({ id: "pwr-switch", tab: "power", year: 1977, name: "Switch-mode supply", spec: "A small switching supply that runs cool, as in the first home computers", rd: 5, durationMs: 25_000, prereq: "pwr-ups" }),
+  item({ id: "pwr-switch", icon: "/icons/research/pwr-switch.png", tab: "power", year: 1977, name: "Switch-mode supply", spec: "A small switching supply that runs cool, as in the first home computers", rd: 5, durationMs: 25_000, prereq: "pwr-ups" }),
   // The supplies that came inside the first home computers: shown on the
   // bench as INCLUDED WITH THIS BOARD.
-  item({ id: "pwr-altair", tab: "power", year: 1975, name: "Mighty Systems Altair 8800 linear supply", spec: "Three transformers: +8 V at 8 A and ±16 V, unregulated, about 85 W; each card regulates its own", rd: 3, durationMs: 20_000, prereq: null }),
-  item({ id: "pwr-holt", tab: "power", year: 1977, name: "Orchard II switching supply", spec: "Rod Holt's fanless flyback design: +5 V at 2.5 A, +12 V at 1.5 A, -5 V and -12 V, 38 W in use", rd: 4, durationMs: 20_000, prereq: "pwr-altair" }),
-  item({ id: "pwr-trs80", tab: "power", year: 1977, name: "Radio Shed Model I supply", spec: "An external brick: 14 V AC at 1 A and 19.8 V DC at 350 mA; the keyboard unit makes +5, +12 and -5 V", rd: 4, durationMs: 20_000, prereq: "pwr-altair" }),
+  item({ id: "pwr-altair", icon: "/icons/research/pwr-altair.png", tab: "power", year: 1975, name: "Mighty Systems Altair 8800 linear supply", spec: "Three transformers: +8 V at 8 A and ±16 V, unregulated, about 85 W; each card regulates its own", rd: 3, durationMs: 20_000, prereq: null }),
+  item({ id: "pwr-holt", icon: "/icons/research/pwr-holt.png", tab: "power", year: 1977, name: "Orchard II switching supply", spec: "Rod Holt's fanless flyback design: +5 V at 2.5 A, +12 V at 1.5 A, -5 V and -12 V, 38 W in use", rd: 4, durationMs: 20_000, prereq: "pwr-altair" }),
+  item({ id: "pwr-trs80", icon: "/icons/research/pwr-trs80.png", tab: "power", year: 1977, name: "Radio Shed Model I supply", spec: "An external brick: 14 V AC at 1 A and 19.8 V DC at 350 mA; the keyboard unit makes +5, +12 and -5 V", rd: 4, durationMs: 20_000, prereq: "pwr-altair" }),
   item({ id: "pwr-at", tab: "power", year: 1984, name: "AT supply", spec: "Hard-switched AT box, typically under 200 W", rd: 8, durationMs: 20_000, prereq: "pwr-switch" }),
   item({ id: "pwr-atx", tab: "power", year: 1995, name: "ATX supply", spec: "Soft power, 20-pin then 24-pin", rd: 14, durationMs: 35_000, prereq: "pwr-at" }),
   item({ id: "pwr-80", tab: "power", year: 2004, name: "80 Plus", spec: "80% efficient at 20, 50 and 100% load", rd: 20, durationMs: 45_000, prereq: "pwr-atx" }),
@@ -168,15 +171,15 @@ export const RESEARCH = [
   item({ id: "pwr-plat", tab: "power", year: 2009, name: "80 Plus Platinum", spec: "90–94% efficient", rd: 36, durationMs: 65_000, prereq: "pwr-gold" }),
   item({ id: "pwr-titan", tab: "power", year: 2015, name: "80 Plus Titanium", spec: "Up to 96% efficient, a rating set in 2012", rd: 44, durationMs: 75_000, prereq: "pwr-plat" }),
 
-  item({ id: "net-imp", tab: "network", year: 1969, name: "ARPANET IMP", spec: "A packet switch the size of a refrigerator links the first computers on the network", rd: 4, durationMs: 25_000, prereq: null }),
+  item({ id: "net-imp", icon: "/icons/research/net-imp.png", tab: "network", year: 1969, name: "ARPANET IMP", spec: "A packet switch the size of a refrigerator links the first computers on the network", rd: 4, durationMs: 25_000, prereq: null }),
   item({ id: "net-eth", tab: "network", year: 1980, name: "10BASE5", spec: "10 Mbit/s over thick coaxial", rd: 8, durationMs: 25_000, prereq: "net-imp" }),
   item({ id: "net-10baset", tab: "network", year: 1990, name: "10BASE-T", spec: "10 Mbit/s Ethernet over twisted pair", rd: 10, durationMs: 30_000, prereq: "net-eth" }),
   item({ id: "net-100", tab: "network", year: 1995, name: "100BASE-TX", spec: "100 Mbit/s over twisted pair", rd: 14, durationMs: 35_000, prereq: "net-eth" }),
-  item({ id: "net-wifi", tab: "network", year: 1997, name: "802.11", spec: "First Wi-Fi, 1–2 Mbit/s", rd: 18, durationMs: 40_000, prereq: "net-100" }),
+  item({ id: "net-wifi", icon: "/icons/research/net-wifi.png", tab: "network", year: 1997, name: "802.11", spec: "First Wi-Fi, 1–2 Mbit/s", rd: 18, durationMs: 40_000, prereq: "net-100" }),
   item({ id: "net-gige", tab: "network", year: 1999, name: "1000BASE-T", spec: "Gigabit Ethernet over copper", rd: 22, durationMs: 50_000, prereq: "net-wifi" }),
   item({ id: "net-10g", tab: "network", year: 2008, name: "10 GbE switching", spec: "10 Gbit/s Ethernet at every port", rd: 28, durationMs: 60_000, prereq: "net-gige" }),
   item({ id: "net-ibqdr", tab: "network", year: 2008, name: "InfiniBand QDR", spec: "40 Gbit/s, microseconds of delay", rd: 30, durationMs: 60_000, prereq: "net-gige" }),
-  item({ id: "net-n", tab: "network", year: 2009, name: "Wi-Fi 4", spec: "802.11n, up to 600 Mbit/s", rd: 30, durationMs: 60_000, prereq: "net-gige" }),
+  item({ id: "net-n", icon: "/icons/research/net-n.png", tab: "network", year: 2009, name: "Wi-Fi 4", spec: "802.11n, up to 600 Mbit/s", rd: 30, durationMs: 60_000, prereq: "net-gige" }),
   item({ id: "net-ac", tab: "network", year: 2013, name: "Wi-Fi 5", spec: "802.11ac, gigabit wireless", rd: 36, durationMs: 70_000, prereq: "net-n" }),
   item({ id: "net-ibedr", tab: "network", year: 2014, name: "InfiniBand EDR", spec: "100 Gbit/s", rd: 38, durationMs: 75_000, prereq: "net-ibqdr" }),
   item({ id: "net-nvlink", tab: "network", year: 2016, name: "Raster Link", spec: "Cards linked directly, 160 GB/s", rd: 40, durationMs: 80_000, prereq: "net-ibedr" }),
@@ -213,11 +216,11 @@ export const RESEARCH = [
   item({ id: "srv-blade", tab: "servers", year: 2006, name: "Rackhaus Blade B2", spec: "Two dual-core chips on a blade", rd: 30, durationMs: 70_000, prereq: "srv-2u" }),
   item({ id: "srv-r1", tab: "servers", year: 2012, name: "Rackhaus Rack R1", spec: "1U, two 8-core chips", rd: 36, durationMs: 80_000, prereq: "srv-blade" }),
   item({ id: "srv-r4", tab: "servers", year: 2012, name: "Rackhaus Rack R4", spec: "4U, four 8-core chips", rd: 44, durationMs: 90_000, prereq: "srv-r1" }),
-  item({ id: "arm-arm1", tab: "cpu", year: 1985, name: "Oaken ARM1", spec: "A 32-bit RISC chip with 25,000 transistors, built for a home computer", rd: 22, durationMs: 50_000, prereq: "cpu-286" }),
-  item({ id: "arm-7tdmi", tab: "cpu", year: 1994, name: "Limb ARM7TDMI", spec: "The low-power core inside phones and music players for a decade", rd: 26, durationMs: 60_000, prereq: "arm-arm1" }),
-  item({ id: "arm-a9", tab: "cpu", year: 2010, name: "Limb Cortex-A9", spec: "Two cores at 1 GHz in the first big tablets", rd: 34, durationMs: 75_000, prereq: "arm-7tdmi" }),
-  item({ id: "arm-a15", tab: "cpu", year: 2012, name: "Limb Cortex-A15", spec: "Out-of-order cores fast enough to think about servers", rd: 38, durationMs: 80_000, prereq: "arm-a9" }),
-  item({ id: "arm-n1", tab: "cpu", year: 2019, name: "Limb Neoverse N1", spec: "An ARM core designed for data centres", rd: 46, durationMs: 95_000, prereq: "arm-a15" }),
+  item({ id: "arm-arm1", icon: "/icons/research/arm-arm1.png", tab: "cpu", year: 1985, name: "Oaken ARM1", spec: "A 32-bit RISC chip with 25,000 transistors, built for a home computer", rd: 22, durationMs: 50_000, prereq: "cpu-286" }),
+  item({ id: "arm-7tdmi", icon: "/icons/research/arm-7tdmi.png", tab: "cpu", year: 1994, name: "Limb ARM7TDMI", spec: "The low-power core inside phones and music players for a decade", rd: 26, durationMs: 60_000, prereq: "arm-arm1" }),
+  item({ id: "arm-a9", icon: "/icons/research/arm-a9.png", tab: "cpu", year: 2010, name: "Limb Cortex-A9", spec: "Two cores at 1 GHz in the first big tablets", rd: 34, durationMs: 75_000, prereq: "arm-7tdmi" }),
+  item({ id: "arm-a15", icon: "/icons/research/arm-a15.png", tab: "cpu", year: 2012, name: "Limb Cortex-A15", spec: "Out-of-order cores fast enough to think about servers", rd: 38, durationMs: 80_000, prereq: "arm-a9" }),
+  item({ id: "arm-n1", icon: "/icons/research/arm-n1.png", tab: "cpu", year: 2019, name: "Limb Neoverse N1", spec: "An ARM core designed for data centres", rd: 46, durationMs: 95_000, prereq: "arm-a15" }),
   // Added from the 2026 hardware audit: server machines, upgrades, storage and cooling.
   item({ id: "srv-701", tab: "servers", year: 1952, name: "Inland 701", spec: "Inland's first scientific computer, Williams-tube memory", rd: 3, durationMs: 25_000, prereq: "srv-mark1" }),
   item({ id: "srv-650", tab: "servers", year: 1954, name: "Inland 650", spec: "A drum computer built by the thousand", rd: 3, durationMs: 25_000, prereq: "srv-701" }),
@@ -252,8 +255,8 @@ export const RESEARCH = [
   item({ id: "cool-rdhx", tab: "cooling", year: 2005, name: "Rear Door Heat eXchanger", spec: "A chilled-water rack door, up to 55% of the rack's heat", rd: 26, durationMs: 55_000, prereq: "cool-pipe" }),
   item({ id: "srv-calx", tab: "servers", year: 2012, name: "Calcedonia EnergyCore box", spec: "Low-power ARM servers by the dozen in one box", rd: 38, durationMs: 80_000, prereq: "arm-a9" }),
   item({ id: "srv-altra", tab: "servers", year: 2020, name: "Ohmpere Altra 1U", spec: "80 ARM cores in one server socket", rd: 50, durationMs: 100_000, prereq: "arm-n1" }),
-  item({ id: "case-s100", tab: "cases", year: 1975, name: "S-100 cabinet", spec: "A blue steel box with a card cage and a front panel of switches", rd: 4, durationMs: 25_000, prereq: null }),
-  item({ id: "case-plastic", tab: "cases", year: 1977, name: "Moulded plastic case", spec: "A home computer in one light plastic shell, keyboard built in", rd: 5, durationMs: 25_000, prereq: "case-s100" }),
+  item({ id: "case-s100", icon: "/icons/research/case-s100.png", tab: "cases", year: 1975, name: "S-100 cabinet", spec: "A blue steel box with a card cage and a front panel of switches", rd: 4, durationMs: 25_000, prereq: null }),
+  item({ id: "case-plastic", icon: "/icons/research/case-plastic.png", tab: "cases", year: 1977, name: "Moulded plastic case", spec: "A home computer in one light plastic shell, keyboard built in", rd: 5, durationMs: 25_000, prereq: "case-s100" }),
   item({ id: "store-symm", tab: "storage", year: 1990, name: "Emcee Storage Symmetrix 4200", spec: "A cabinet of small disks working as one, with a big cache", rd: 18, durationMs: 45_000, prereq: "store-scsi" }),
   item({ id: "store-thumper", tab: "storage", year: 2006, name: "Sunrise Fire X4500", spec: "48 disks in one 4U server", rd: 28, durationMs: 55_000, prereq: "store-sata" }),
   item({ id: "store-pod", tab: "storage", year: 2009, name: "Backfire Storage Pod", spec: "45 cheap disks in a box anyone could build", rd: 30, durationMs: 60_000, prereq: "store-thumper" }),
@@ -392,7 +395,25 @@ export function researchItem(id) {
 // The tech timeline opens once the first project's year is reached.
 export const FIRST_RESEARCH_ID = "tab-hollerith";
 
-export const TECH_OPENS = Math.min(...RESEARCH.filter((entry) => !entry.soon).map((entry) => entry.year));
+// The year a project can start from: its real year, unless the row sets an
+// earlier openYear (the Hollerith tabulator, the first teaching project).
+export function researchOpenYear(entry) {
+  if (!entry) return 0;
+  return Number.isFinite(entry.openYear) ? entry.openYear : Number(entry.year) || 0;
+}
+
+// The picture a research row shows: the part it opens, else its own v5
+// research icon (Batch 12C, Dec 13, 2026), else null (the row draws its
+// seeded PixelMark). { src, soon } so the opened part's ICON SOON still shows.
+export function researchIcon(entry) {
+  if (!entry) return null;
+  const part = researchUnlocks(entry.id)[0];
+  if (part?.icon) return { src: part.icon, soon: !!part.iconSoon };
+  if (entry.icon) return { src: entry.icon, soon: false };
+  return null;
+}
+
+export const TECH_OPENS = Math.min(...RESEARCH.filter((entry) => !entry.soon).map(researchOpenYear));
 
 // The TECH page is reachable from the first era so the parts tree is
 // always browsable. Individual projects still lock with researchLock
@@ -522,8 +543,9 @@ export function inGameMonth(state, now = Date.now()) {
 export function researchLock(state, entry, now = Date.now()) {
   if (!entry || entry.soon) return entry?.soon ? "Coming soon" : "Locked";
   const year = playerYear(state);
-  if (year < entry.year) return `Requires ${entry.year}`;
-  if (year === entry.year && (entry.month || 1) > 1 && inGameMonth(state, now).month < entry.month) return `Opens in ${monthName(entry.month)} ${entry.year}`;
+  const opensAt = researchOpenYear(entry);
+  if (year < opensAt) return `Requires ${opensAt}`;
+  if (opensAt === entry.year && year === entry.year && (entry.month || 1) > 1 && inGameMonth(state, now).month < entry.month) return `Opens in ${monthName(entry.month)} ${entry.year}`;
   const missing = researchPrereqs(entry).find((id) => !(state?.techDone || []).includes(id));
   if (missing) {
     const prior = byId[missing];

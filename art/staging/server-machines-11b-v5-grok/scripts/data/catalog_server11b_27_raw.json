@@ -1,0 +1,218 @@
+[
+ {
+  "id": "alpha8400",
+  "name": "Maynard AlphaServer 8400",
+  "real": "DEC AlphaServer 8400",
+  "era": "3D Accelerators / Apr 1995",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 2; Disk: 2.52 GB; Price: $800.00B cash (x5 per extra copy); Spec: 1995: up to twelve 64-bit Alpha chips, the fastest chips of their day.",
+  "icon": "public/icons/parts/alpha8400.png"
+ },
+ {
+  "id": "t90",
+  "name": "Chippewa T90",
+  "real": "Cray T90",
+  "era": "3D Accelerators / Jun 1995",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 3; Coolant: water; Disk: 2.52 GB; Price: $1.20T cash (x5 per extra copy); Spec: 1995: 32 vector processors, 58 GFLOPS at peak.",
+  "icon": "public/icons/parts/t90.png"
+ },
+ {
+  "id": "sc-ppro",
+  "name": "Chipwright 586 Pro 200 (server)",
+  "real": "Intel 586 Pro 200 (server)",
+  "era": "3D Accelerators / Nov 1995",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (scpu), rack; +8%; Price: $12.00B cash; Spec: 1995: up to four in one server, cache in the same package.",
+  "icon": "public/icons/parts/sc-ppro.png"
+ },
+ {
+  "id": "t3e",
+  "name": "Chippewa T3E",
+  "real": "Cray T3E",
+  "era": "3D Accelerators / Jun 1996",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 3; Coolant: water; Disk: 9 GB; Price: $3.00T cash (x5 per extra copy); Spec: 1996: up to 2,048 processors and 1.2 TFLOPS at peak.",
+  "icon": "public/icons/parts/t3e.png"
+ },
+ {
+  "id": "origin2000",
+  "name": "Silicon Pictures Origin 2000",
+  "real": "SGI Origin 2000",
+  "era": "3D Accelerators / Oct 1996",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 2; Disk: 9 GB; Price: $2.00T cash (x5 per extra copy); Spec: 1996: modules joined into one big shared-memory machine.",
+  "icon": "public/icons/parts/origin2000.png"
+ },
+ {
+  "id": "asciRed",
+  "name": "Chipwright ASCI Red",
+  "real": "Intel ASCI Red",
+  "era": "3D Accelerators / Dec 1996",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 4; Disk: 9 GB; Price: $3.20T cash (x5 per extra copy); Spec: 1996: 9,152 586 Pro chips, the first computer past a teraflop.",
+  "icon": "public/icons/parts/asciRed.png"
+ },
+ {
+  "id": "e10k",
+  "name": "Sunrise Enterprise 10000",
+  "real": "Sun Enterprise 10000",
+  "era": "Graphics Cards / Jan 1997",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 2; Disk: 9 GB; Price: $4.00T cash (x5 per extra copy); Spec: 1997: up to 64 processors in one cabinet, the 'Starfire'.",
+  "icon": "public/icons/parts/e10k.png"
+ },
+ {
+  "id": "deepblue",
+  "name": "Inland Deep Blue",
+  "real": "IBM Deep Blue",
+  "era": "Graphics Cards / May 1997",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 2; Disk: 9 GB; Price: $3.50T cash (x5 per extra copy); Spec: 1997: a 30-node RS/6000 SP with 480 chess chips; it beat the world champion on 11 May 1997.",
+  "icon": "public/icons/parts/deepblue.png"
+ },
+ {
+  "id": "sm-rdimm",
+  "name": "128 MB PC100 RDIMM",
+  "real": "128 MB PC100 RDIMM (standard or generic part)",
+  "era": "Graphics Cards / Jun 1998",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (smem), rack; +10%; Price: $40.00B cash; Spec: 1998: registered SDRAM with error correction, so a server's memory can't silently go wrong.",
+  "icon": "public/icons/parts/sm-rdimm.png"
+ },
+ {
+  "id": "sc-zeon400",
+  "name": "Chipwright Zeon 400",
+  "real": "Intel Zeon 400",
+  "era": "Graphics Cards / Jun 1998",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (scpu), rack; +12%; Price: $50.00B cash; Spec: 1998: the first Zeon, in Slot 2, with full-speed cache.",
+  "icon": "public/icons/parts/sc-zeon400.png"
+ },
+ {
+  "id": "rack2u",
+  "name": "Rackhaus 2U",
+  "real": "(generic) 2U",
+  "era": "Graphics Cards / Jun 1999",
+  "spec": "Fits: RESEARCH SERVERS; Rack server; 300 W; Disk: 9 GB; Price: $30.00B cash (x5 per extra copy); Spec: 1999: two 500 MHz chips in a 2U box, 300 W.",
+  "icon": "public/icons/parts/rack2u.png"
+ },
+ {
+  "id": "corkboard",
+  "name": "Tensor Foundry corkboard tray",
+  "real": "Google corkboard tray",
+  "era": "Graphics Cards / Jun 1999",
+  "spec": "Fits: RESEARCH SERVERS; Rack server; 400 W; Disk: 9 GB; Price: $20.00B cash (x5 per extra copy); Spec: 1999: four bare P-II boards on one cork-lined tray, with no case at all; cheap, and racked by the dozen.",
+  "icon": "public/icons/parts/corkboard.png"
+ },
+ {
+  "id": "dl380",
+  "name": "Compass ProLiant DL380",
+  "real": "Compaq ProLiant DL380",
+  "era": "Cloud Datacenters / Jan 2000",
+  "spec": "Fits: RESEARCH SERVERS; Rack server; 300 W; Disk: 9 GB; Price: $25.00B cash (x5 per extra copy); Spec: 2000: two P-III chips in 2U; the best-selling server line there is.",
+  "icon": "public/icons/parts/dl380.png"
+ },
+ {
+  "id": "z900",
+  "name": "Inland z900",
+  "real": "IBM z900",
+  "era": "Cloud Datacenters / Oct 2000",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 2; Disk: 9 GB; Price: $8.00T cash (x5 per extra copy); Spec: 2000: the first 64-bit z/Architecture mainframe, up to 16 processors.",
+  "icon": "public/icons/parts/z900.png"
+ },
+ {
+  "id": "rlx",
+  "name": "Chillax Technologies ServerBlade 324",
+  "real": "RLX Technologies ServerBlade 324",
+  "era": "Cloud Datacenters / May 2001",
+  "spec": "Fits: RESEARCH SERVERS; Rack server; 200 W; Disk: 9 GB; Price: $60.00B cash (x5 per extra copy); Spec: 2001: 24 low-power blades in 3U, the first blade server.",
+  "icon": "public/icons/parts/rlx.png"
+ },
+ {
+  "id": "sc-power4",
+  "name": "Inland POWER4",
+  "real": "IBM POWER4",
+  "era": "Cloud Datacenters / Oct 2001",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (scpu), machine room; +12%; Price: $15.00T cash; Spec: 2001: the first chip with two cores, 1.3 GHz, for Inland's big machines.",
+  "icon": "public/icons/parts/sc-power4.png"
+ },
+ {
+  "id": "earthsim",
+  "name": "Nexec Earth Simulator",
+  "real": "NEC Earth Simulator",
+  "era": "Cloud Datacenters / Mar 2002",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 5; Disk: 1 TB; Price: $12.00T cash (x5 per extra copy); Spec: 2002: 5,120 vector processors and 35.9 TFLOPS, the fastest computer for two and a half years.",
+  "icon": "public/icons/parts/earthsim.png"
+ },
+ {
+  "id": "bladecenter",
+  "name": "Inland BladeCenter",
+  "real": "IBM BladeCenter",
+  "era": "Cloud Datacenters / Nov 2002",
+  "spec": "Fits: RESEARCH SERVERS; Rack server; 200 W; Disk: 9 GB; Price: $90.00B cash (x5 per extra copy); Spec: 2002: fourteen blades share one chassis' power and fans; one blade, 200 W.",
+  "icon": "public/icons/parts/bladecenter.png"
+ },
+ {
+  "id": "sc-optimon",
+  "name": "Alder Optimon 244",
+  "real": "AMD Optimon 244",
+  "era": "Cloud Datacenters / Sep 2003",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (scpu), rack; +16%; Price: $150.00B cash; Spec: 2003: the first 64-bit x86 chip, with its memory controller on the chip.",
+  "icon": "public/icons/parts/sc-optimon.png"
+ },
+ {
+  "id": "xt3",
+  "name": "Chippewa XT3",
+  "real": "Cray XT3",
+  "era": "Cloud Datacenters / Oct 2004",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 4; Coolant: water; Disk: 9 GB; Price: $15.00T cash (x5 per extra copy); Spec: 2004: cabinets of Alder 64 chips on a custom network.",
+  "icon": "public/icons/parts/xt3.png"
+ },
+ {
+  "id": "bgl",
+  "name": "Inland Blue Gene/L",
+  "real": "IBM Blue Gene/L",
+  "era": "Cloud Datacenters / Nov 2004",
+  "spec": "Fits: RESEARCH SERVERS; Machine-room computer; Generators needed: 3; Disk: 1 TB; Price: $18.00T cash (x5 per extra copy); Spec: 2004: 65,536 small, cool PowerPC nodes; the fastest computer from 2004 to 2008.",
+  "icon": "public/icons/parts/bgl.png"
+ },
+ {
+  "id": "sa-csx600",
+  "name": "SheerSpeed X620",
+  "real": "ClearSpeed X620",
+  "era": "Cloud Datacenters / Jun 2005",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (saccel), rack; +12%; Price: $300.00B cash; Spec: 2005: 96 small processors on a chip, 25 GFLOPS from about 10 W.",
+  "icon": "public/icons/parts/sa-csx600.png"
+ },
+ {
+  "id": "t2000",
+  "name": "Sunrise Fire T2000",
+  "real": "Sun Fire T2000",
+  "era": "Cloud Datacenters / Dec 2005",
+  "spec": "Fits: RESEARCH SERVERS; Rack server; 200 W; Disk: 9 GB; Price: $150.00B cash (x5 per extra copy); Spec: 2005: one UltraSPARC T1 running 32 threads at 72 W.",
+  "icon": "public/icons/parts/t2000.png"
+ },
+ {
+  "id": "sm-fbdimm",
+  "name": "1 GB DDR2 FB-DIMM",
+  "real": "1 GB DDR2 FB-DIMM (standard or generic part)",
+  "era": "Cloud Datacenters / Jun 2006",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (smem), rack; +15%; Price: $400.00B cash; Spec: 2006: fully buffered DIMMs, so a server could hold far more sticks.",
+  "icon": "public/icons/parts/sm-fbdimm.png"
+ },
+ {
+  "id": "sc-5160",
+  "name": "Chipwright Zeon 5160",
+  "real": "Intel Zeon 5160",
+  "era": "Cloud Datacenters / Jun 2006",
+  "spec": "Fits: RESEARCH SERVERS; Server upgrade (scpu), rack; +18%; Price: $600.00B cash; Spec: 2006: two cores at 3 GHz, far more done per clock than the NetBurst Zeons.",
+  "icon": "public/icons/parts/sc-5160.png"
+ },
+ {
+  "id": "pe2950",
+  "name": "Dellwood PowerEdge 2950",
+  "real": "Dell PowerEdge 2950",
+  "era": "Cloud Datacenters / Jun 2006",
+  "spec": "Fits: RESEARCH SERVERS; Rack server; 350 W; Disk: 9 GB; Price: $180.00B cash (x5 per extra copy); Spec: 2006: two Zeon 5100 chips and FB-DIMMs in 2U.",
+  "icon": "public/icons/parts/pe2950.png"
+ },
+ {
+  "id": "bladeB2",
+  "name": "Rackhaus Blade B2",
+  "real": "(generic) Blade B2",
+  "era": "Cloud Datacenters / Jun 2006",
+  "spec": "Fits: RESEARCH SERVERS; Rack server; 250 W; Disk: 9 GB; Price: $200.00B cash (x5 per extra copy); Spec: 2006: two dual-core chips on a blade, 250 W.",
+  "icon": "public/icons/parts/bladeB2.png"
+ }
+]

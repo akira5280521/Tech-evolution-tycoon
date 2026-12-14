@@ -1,0 +1,4 @@
+Reference photos: /workspace/ref-photos/manifest_final.csv (category Memory / RAM & Cache) and /workspace/rp/. Reference only; icons are procedural hand-placed pixels (Pillow).
+Batch 2B added references (Wikimedia Commons): refs/ddr5_dimm.jpg (desktop DDR5 UDIMM; the manifest ddr5-dimm photo is a SODIMM),
+refs/ddr4_rdimm.jpg (Samsung M393A1G40EB1 server RDIMM), refs/ddr5_rdimm.jpg (Micron MTC40F204681RC48BA1R server RDIMM).
+Per-icon photo path, source URL, status and substitutes: flags.json.

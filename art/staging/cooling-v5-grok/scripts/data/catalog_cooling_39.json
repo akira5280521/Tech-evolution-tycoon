@@ -1,0 +1,314 @@
+[
+ {
+  "id": "roomac",
+  "name": "Room air conditioner",
+  "real": "Room air conditioner (standard or generic part)",
+  "era": "Mainframes / Feb 1951",
+  "spec": "Fits: RESEARCH SERVERS; Cools 1 W; Price: $10.00K cash (x1.35 per extra copy); Spec: 1951: chilled air under the raised floor, enough for one machine-room computer.",
+  "icon": "public/icons/parts/roomac.png (shared file with crac)"
+ },
+ {
+  "id": "crac",
+  "name": "Computer-room air unit",
+  "real": "Computer-room air unit (standard or generic part)",
+  "era": "Microprocessors / Jun 1970",
+  "spec": "Fits: RESEARCH SERVERS; Cools 3 W; Price: $5.00M cash (x1.35 per extra copy); Spec: 1970: a floor-standing air unit made for machine rooms. Cools three machine-room computers.",
+  "icon": "public/icons/parts/roomac.png (shared file with roomac)"
+ },
+ {
+  "id": "freon",
+  "name": "Freon cooling unit",
+  "real": "Freon cooling unit (standard or generic part)",
+  "era": "Home Computers / Mar 1976",
+  "spec": "Fits: RESEARCH SERVERS; Cools 1 W; Coolant: freon; Price: $50.00M cash (x1.35 per extra copy); Spec: 1976: liquid Freon through steel pipes in the frame, chilled below the machine.",
+  "icon": "public/icons/parts/freon.png"
+ },
+ {
+  "id": "h-systemsaver",
+  "name": "Kenwick System Saver",
+  "real": "Kensington System Saver",
+  "era": "Supercomputers / Jun 1981",
+  "spec": "Fits: PC BUILD BENCH; Sockets: 6502; Price: $42.00M cash; Spec: 1981: a fan and surge protector that clipped to the side of an Orchard II.",
+  "icon": "public/icons/bench/h-systemsaver.png"
+ },
+ {
+  "id": "fluorinert",
+  "name": "Fluorinert exchanger",
+  "real": "Fluorinert exchanger (standard or generic part)",
+  "era": "Workstations / May 1985",
+  "spec": "Fits: RESEARCH SERVERS; Cools 1 W; Coolant: fluorinert; Price: $500.00M cash (x1.35 per extra copy); Spec: 1985: pumps the inert liquid through the boards and chills it outside the box.",
+  "icon": "public/icons/parts/fluorinert.png"
+ },
+ {
+  "id": "chiller",
+  "name": "Chilled-water loop",
+  "real": "Chilled-water loop (standard or generic part)",
+  "era": "Laptops / Feb 1988",
+  "spec": "Fits: RESEARCH SERVERS; Cools 1 W; Coolant: water; Price: $2.00B cash (x1.35 per extra copy); Spec: 1988: chilled water from the building plant, piped to the cabinets.",
+  "icon": "public/icons/parts/chiller.png"
+ },
+ {
+  "id": "h-clip",
+  "name": "Clip-on heatsink",
+  "real": "Clip-on heatsink (standard or generic part)",
+  "era": "Dial-up Web / Jun 1989",
+  "spec": "Fits: PC BUILD BENCH; Sockets: 386, 486, 386SX; Price: $73.00M cash; Spec: 1989: an aluminium block clipped to the chip, no fan.",
+  "icon": "public/icons/bench/h-clip.png"
+ },
+ {
+  "id": "labfan",
+  "name": "Rack fan",
+  "real": "Rack fan (standard or generic part)",
+  "era": "Dial-up Web / Jun 1989",
+  "spec": "Fits: RESEARCH SERVERS; Cools 300 W; Price: $300.00M cash (x2 per extra copy); Spec: 1989: a 120 mm fan. Moves about 300 W of heat out of a rack.",
+  "icon": "public/icons/parts/labfan.png"
+ },
+ {
+  "id": "h-586fan",
+  "name": "586 heatsink and fan",
+  "real": "586 heatsink and fan (standard or generic part)",
+  "era": "Multimedia PCs / Jun 1993",
+  "spec": "Fits: PC BUILD BENCH; Sockets: 486, Socket 4, Nx586, Socket 7, Socket 8, Socket 5; Price: $140.00M cash; Spec: 1993: a small fan on a heatsink, which the 586 needed.",
+  "icon": "public/icons/bench/h-586fan.png"
+ },
+ {
+  "id": "fans",
+  "name": "Case fans",
+  "real": "Case fans (standard or generic part)",
+  "era": "3D Accelerators / Jun 1994",
+  "spec": "Fits: BITBARK MINE, TRAINING CLUSTER, RESEARCH SERVERS; Cools 250 W; Price: $200.00M cash (x1.35 per extra copy); Spec: 1994: moves 250 W of heat.",
+  "icon": "public/icons/parts/fans.png"
+ },
+ {
+  "id": "h-slot",
+  "name": "Slot cartridge cooler",
+  "real": "Slot cartridge cooler (standard or generic part)",
+  "era": "Graphics Cards / Jun 1997",
+  "spec": "Fits: PC BUILD BENCH; Sockets: Slot 1, Slot A; Price: $190.00M cash; Spec: 1997: a heatsink and fans bolted to the CPU cartridge.",
+  "icon": "public/icons/bench/h-slot.png"
+ },
+ {
+  "id": "h-orb",
+  "name": "Thermalbake Golden Orb",
+  "real": "Thermaltake Golden Orb",
+  "era": "Graphics Cards / Jun 1999",
+  "spec": "Fits: PC BUILD BENCH; Sockets: Socket 7, Socket 370, Socket A, Socket 5; Price: $190.00M cash; Spec: 1999: a round gold heatsink with a fan sunk in the middle.",
+  "icon": "public/icons/bench/h-orb.png"
+ },
+ {
+  "id": "h-pal8045",
+  "name": "Beta Nova PAL8045",
+  "real": "Alpha Novatech PAL8045",
+  "era": "Cloud Datacenters / Jun 2000",
+  "spec": "Fits: PC BUILD BENCH; Sockets: Socket A, Socket 478; Price: $250.00M cash; Spec: 2000: a tall copper-based heatsink for Socket A, from a maker long gone.",
+  "icon": "public/icons/bench/h-pal8045.png"
+ },
+ {
+  "id": "h-vapochill",
+  "name": "Aseptic VapoChill",
+  "real": "Asetek VapoChill",
+  "era": "Cloud Datacenters / Jun 2001",
+  "spec": "Fits: PC BUILD BENCH; Sockets: Socket A, Socket 478, Slot 1; Price: $330.00M cash; Spec: 2001: a case with a compressor that chills the CPU below freezing, the first phase-change cooler sold for PCs.",
+  "icon": "public/icons/bench/h-vapochill.png"
+ },
+ {
+  "id": "tower",
+  "name": "Tower cooler",
+  "real": "Tower cooler (standard or generic part)",
+  "era": "Cloud Datacenters / Jun 2001",
+  "spec": "Fits: BITBARK MINE, TRAINING CLUSTER, RESEARCH SERVERS; Cools 350 W; Price: $1.50B cash (x1.35 per extra copy); Spec: 2001: a dual-tower air cooler, 350 W.",
+  "icon": "public/icons/parts/tower.png"
+ },
+ {
+  "id": "h-cnps7000",
+  "name": "Zillman CNPS7000",
+  "real": "Zalman CNPS7000",
+  "era": "Cloud Datacenters / Jun 2003",
+  "spec": "Fits: PC BUILD BENCH; Sockets: Socket A, Socket 478, Socket 754, Socket 939, LGA775; Price: $580.00M cash; Spec: 2003: a copper flower of fins, from a maker that went bankrupt in 2014.",
+  "icon": "public/icons/bench/h-cnps7000.png"
+ },
+ {
+  "id": "hotaisle",
+  "name": "Hot-aisle containment",
+  "real": "Hot-aisle containment (standard or generic part)",
+  "era": "Cloud Datacenters / Jun 2004",
+  "spec": "Fits: RESEARCH SERVERS; Cools 900 W; Price: $4.00B cash (x2 per extra copy); Spec: 2004: doors and a roof over the hot aisle, so hot and cold air never mix.",
+  "icon": "public/icons/parts/hotaisle.png"
+ },
+ {
+  "id": "rdhx",
+  "name": "Inland Rear Door Heat eXchanger",
+  "real": "IBM Rear Door Heat eXchanger",
+  "era": "Cloud Datacenters / Apr 2005",
+  "spec": "Fits: RESEARCH SERVERS; Cools 1200 W; Price: $8.00B cash (x1.35 per extra copy); Spec: 2005: a chilled-water rack door that takes away up to 55% of the rack's heat.",
+  "icon": "public/icons/parts/rdhx.png"
+ },
+ {
+  "id": "h-ninja",
+  "name": "Sickle Ninja",
+  "real": "Scythe Ninja",
+  "era": "Cloud Datacenters / Jun 2005",
+  "spec": "Fits: PC BUILD BENCH; Sockets: Socket 754, Socket 939, LGA775, AM2+; Price: $1.00B cash; Spec: 2005: a heatpipe tower quiet enough to run with no fan.",
+  "icon": "public/icons/bench/h-ninja.png"
+ },
+ {
+  "id": "liquid",
+  "name": "360 mm liquid",
+  "real": "360 mm liquid (standard or generic part)",
+  "era": "Tablets / Jun 2008",
+  "spec": "Fits: BITBARK MINE, TRAINING CLUSTER, RESEARCH SERVERS; Cools 700 W; Price: $6.00B cash (x1.35 per extra copy); Spec: 2008: a 360 mm liquid loop, 700 W.",
+  "icon": "public/icons/parts/liquid.png"
+ },
+ {
+  "id": "h-212",
+  "name": "Cooler Mister Hyper 212",
+  "real": "Cooler Master Hyper 212",
+  "era": "Tablets / Jun 2008",
+  "spec": "Fits: PC BUILD BENCH; Sockets: LGA775, LGA1366, LGA1156, AM2+, AM3+; Price: $6.30B cash; Spec: 2008: a cheap heatpipe tower that sold for over a decade.",
+  "icon": "public/icons/bench/h-212.png"
+ },
+ {
+  "id": "a-h50",
+  "name": "Coresail H50",
+  "real": "Corsair H50",
+  "era": "Tablets / Jun 2009",
+  "spec": "Fits: PC BUILD BENCH; Sockets: LGA775, LGA1366, LGA1156, LGA1155, AM2+, AM3+; AIO liquid; Price: $11.00B cash; Spec: 2009: a sealed water loop with a 120 mm radiator, nothing to fill.",
+  "icon": "public/icons/bench/a-h50.png"
+ },
+ {
+  "id": "h-d14",
+  "name": "Nocturne NH-D14",
+  "real": "Noctua NH-D14",
+  "era": "Tablets / Oct 2009",
+  "spec": "Fits: PC BUILD BENCH; Sockets: LGA775, LGA1366, LGA1156, LGA1155, LGA1150, AM2+, AM3+, LGA1151, LGA1151 (300-series), LGA1200, AM4; Price: $6.90B cash; Spec: 2009: two towers and two fans; new mounting kits kept it going.",
+  "icon": "public/icons/bench/h-d14.png"
+ },
+ {
+  "id": "freeair",
+  "name": "Free-air evaporative cooling",
+  "real": "Free-air evaporative cooling (standard or generic part)",
+  "era": "RGB Battlestations / Apr 2011",
+  "spec": "Fits: RESEARCH SERVERS; Cools 1500 W; Price: $15.00B cash (x2 per extra copy); Spec: 2011: outside air and a fine mist instead of chillers.",
+  "icon": "public/icons/parts/freeair.png"
+ },
+ {
+  "id": "a-h100",
+  "name": "Coresail H100",
+  "real": "Corsair H100",
+  "era": "RGB Battlestations / Jun 2011",
+  "spec": "Fits: PC BUILD BENCH; Sockets: LGA775, LGA1366, LGA1156, LGA1155, LGA1150, AM3+; AIO liquid; Price: $11.00B cash; Spec: 2011: a 240 mm radiator.",
+  "icon": "public/icons/bench/a-h100.png"
+ },
+ {
+  "id": "a-x61",
+  "name": "Nexzy Kraken X61",
+  "real": "NZXT Kraken X61",
+  "era": "RGB Battlestations / Jun 2014",
+  "spec": "Fits: PC BUILD BENCH; Sockets: LGA1150, LGA1155, LGA1151, LGA1366, AM3+; AIO liquid; Price: $8.50B cash; Spec: 2014: a 280 mm radiator.",
+  "icon": "public/icons/bench/a-x61.png"
+ },
+ {
+  "id": "h-d15",
+  "name": "Nocturne NH-D15",
+  "real": "Noctua NH-D15",
+  "era": "RGB Battlestations / Jun 2014",
+  "spec": "Fits: PC BUILD BENCH; Sockets: LGA1155, LGA1150, LGA1366, LGA1151, LGA1151 (300-series), LGA1700, LGA1851, AM3+, AM4, AM5; Price: $5.10B cash; Spec: 2014: the big twin tower many water coolers couldn't beat.",
+  "icon": "public/icons/bench/h-d15.png"
+ },
+ {
+  "id": "cdu",
+  "name": "Glacier Works CHx650 coolant unit",
+  "real": "CoolIT Rack DCLC CHx650 coolant unit (docs/hardware/icons-gd51-2026-12-04.md)",
+  "era": "RGB Battlestations / Nov 2015",
+  "spec": "Fits: RESEARCH SERVERS; Cools 5 W; Coolant: water; Price: $50.00B cash (x1.35 per extra copy); Spec: 2015: a liquid-to-liquid coolant distribution unit, rated for 650 kW of warm-water cooling. Worth five chilled-water loops.",
+  "icon": "public/icons/parts/cdu.png"
+ },
+ {
+  "id": "h-tr4",
+  "name": "Nocturne NH-U14S TR4-SP3",
+  "real": "Noctua NH-U14S TR4-SP3",
+  "era": "Quantum Servers / Aug 2017",
+  "spec": "Fits: PC BUILD BENCH; Sockets: TR4; Price: $190.00B cash; Spec: 2017: a cold plate as big as the Threadripper chip.",
+  "icon": "public/icons/bench/h-tr4.png"
+ },
+ {
+  "id": "h-wraith",
+  "name": "Alder Wraith Prism",
+  "real": "AMD Wraith Prism",
+  "era": "Quantum Servers / Jun 2018",
+  "spec": "Fits: PC BUILD BENCH; Sockets: AM4, AM5; Price: $450.00B cash; Spec: 2018: the boxed cooler that came with the 2700X, with a lit ring.",
+  "icon": "public/icons/bench/h-wraith.png"
+ },
+ {
+  "id": "h-drp4",
+  "name": "Be Calm Dark Rock Pro 4",
+  "real": "be quiet! Dark Rock Pro 4",
+  "era": "Quantum Servers / Jun 2018",
+  "spec": "Fits: PC BUILD BENCH; Sockets: LGA1150, LGA1151, LGA1151 (300-series), LGA1200, LGA1700, AM4, AM5; Price: $450.00B cash; Spec: 2018: a black twin tower built to be quiet.",
+  "icon": "public/icons/bench/h-drp4.png"
+ },
+ {
+  "id": "a-h150",
+  "name": "Coresail H150i Pro",
+  "real": "Corsair H150i Pro",
+  "era": "Quantum Servers / Jun 2018",
+  "spec": "Fits: PC BUILD BENCH; Sockets: LGA1150, LGA1151, LGA1151 (300-series), LGA1200, AM4, TR4; AIO liquid; Price: $750.00B cash; Spec: 2018: a 360 mm radiator.",
+  "icon": "public/icons/bench/a-h150.png (same art as bench/a-lf3.png)"
+ },
+ {
+  "id": "dlc",
+  "name": "Direct liquid cooling",
+  "real": "Direct liquid cooling (standard or generic part)",
+  "era": "Quantum Servers / Jun 2018",
+  "spec": "Fits: RESEARCH SERVERS; Cools 1800 W; Price: $30.00B cash (x2 per extra copy); Spec: 2018: cold plates on every chip, fed by a coolant unit at the end of the row.",
+  "icon": "public/icons/parts/dlc.png"
+ },
+ {
+  "id": "a-lf420",
+  "name": "Antarctic Liquid Freezer II 420",
+  "real": "Arctic Liquid Freezer II 420",
+  "era": "Quantum Servers / Jun 2019",
+  "spec": "Fits: PC BUILD BENCH; Sockets: LGA1151, LGA1151 (300-series), LGA1200, LGA1700, AM4, AM5, TR4; AIO liquid; Price: $1.80T cash; Spec: 2019: a 420 mm radiator with a fan on the pump for the board.",
+  "icon": "public/icons/bench/a-lf420.png"
+ },
+ {
+  "id": "a-x73",
+  "name": "Nexzy Kraken X73",
+  "real": "NZXT Kraken X73",
+  "era": "Quantum Servers / Jun 2019",
+  "spec": "Fits: PC BUILD BENCH; Sockets: LGA1151 (300-series), LGA1200, LGA1700, AM4, AM5, TR4; AIO liquid; Price: $1.80T cash; Spec: 2019: a 360 mm radiator.",
+  "icon": "public/icons/bench/a-x73.png"
+ },
+ {
+  "id": "h-pa120",
+  "name": "Thermalwrite Peerless Assassin 120",
+  "real": "Thermalright Peerless Assassin 120",
+  "era": "Chatbots / Jun 2021",
+  "spec": "Fits: PC BUILD BENCH; Sockets: LGA1151 (300-series), LGA1200, LGA1700, LGA1851, AM4, AM5; Price: $270.00T cash; Spec: 2021: a cheap twin tower that cooled like the dear ones.",
+  "icon": "public/icons/bench/h-pa120.png"
+ },
+ {
+  "id": "immersion",
+  "name": "Immersion tank",
+  "real": "Immersion tank (standard or generic part)",
+  "era": "Chatbots / Jun 2022",
+  "spec": "Fits: BITBARK MINE, TRAINING CLUSTER, RESEARCH SERVERS; Cools 2000 W; Price: $40.00B cash (x1.35 per extra copy); Spec: 2022: the whole rack sits in a dielectric bath. 2,000 W.",
+  "icon": "public/icons/parts/immersion.png"
+ },
+ {
+  "id": "a-lf3",
+  "name": "Antarctic Liquid Freezer III 360",
+  "real": "Arctic Liquid Freezer III 360",
+  "era": "AI Superclusters / Jun 2024",
+  "spec": "Fits: PC BUILD BENCH; Sockets: LGA1700, LGA1851, AM4, AM5; AIO liquid; Price: $120.00Qa cash; Spec: 2024: a 360 mm radiator with a contact frame for LGA1700.",
+  "icon": "public/icons/bench/a-lf3.png (same art as bench/a-h150.png)"
+ },
+ {
+  "id": "h-d15g2",
+  "name": "Nocturne NH-D15 G2",
+  "real": "Noctua NH-D15 G2",
+  "era": "AI Superclusters / Jun 2024",
+  "spec": "Fits: PC BUILD BENCH; Sockets: LGA1700, LGA1851, AM4, AM5; Price: $72.00Qa cash; Spec: 2024: the twin tower redone for hotter chips.",
+  "icon": "public/icons/bench/h-d15g2.png"
+ }
+]

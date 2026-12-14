@@ -1,0 +1,30 @@
+PASS 01-groundwood-pulping size=(128, 128) col=48 max_sum=701 ground=True white=False black=False macro64=7 stray=0 aa=0 text_rows=0 bbox=(21, 23, 110, 108) | 
+PASS 02-paper-machine size=(128, 128) col=48 max_sum=707 ground=True white=False black=False macro64=11 stray=0 aa=0 text_rows=0 bbox=(19, 31, 110, 98) | 
+PASS 03-difference-engine size=(128, 128) col=48 max_sum=690 ground=True white=False black=False macro64=4 stray=0 aa=0 text_rows=0 bbox=(21, 21, 110, 108) | 
+PASS 04-analytical-engine size=(128, 128) col=48 max_sum=691 ground=True white=False black=False macro64=4 stray=0 aa=0 text_rows=0 bbox=(18, 21, 110, 110) | 
+PASS 05-boolean-algebra size=(128, 128) col=48 max_sum=705 ground=True white=False black=False macro64=6 stray=0 aa=0 text_rows=0 bbox=(31, 19, 100, 110) | 
+PASS 06-electric-tabulator size=(128, 128) col=48 max_sum=698 ground=True white=False black=False macro64=6 stray=0 aa=0 text_rows=0 bbox=(19, 21, 110, 108) | 
+PASS 07-telegraph-line size=(128, 128) col=48 max_sum=599 ground=True white=False black=False macro64=5 stray=0 aa=0 text_rows=0 bbox=(18, 19, 110, 108) | 
+WARN 08-glass-blowing-machine size=(128, 128) col=48 max_sum=678 ground=True white=False black=False macro64=10 stray=0 aa=0 text_rows=0 bbox=(19, 19, 110, 108) | top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)
+PASS 09-incandescent-lamp size=(128, 128) col=48 max_sum=705 ground=True white=False black=False macro64=3 stray=0 aa=0 text_rows=0 bbox=(33, 18, 98, 110) | 
+WARN 10-thermionic-emission size=(128, 128) col=48 max_sum=698 ground=True white=False black=False macro64=6 stray=0 aa=0 text_rows=0 bbox=(22, 26, 107, 101) | top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)
+PASS 11-diode-valve size=(128, 128) col=48 max_sum=678 ground=True white=False black=False macro64=3 stray=0 aa=0 text_rows=0 bbox=(31, 19, 100, 110) | 
+PASS 12-triode size=(128, 128) col=48 max_sum=690 ground=True white=False black=False macro64=3 stray=0 aa=0 text_rows=0 bbox=(43, 18, 88, 108) | 
+PASS 13-computable-numbers size=(128, 128) col=48 max_sum=691 ground=True white=False black=False macro64=6 stray=0 aa=0 text_rows=0 bbox=(18, 27, 110, 106) | 
+WARN 14-electronic-computer size=(128, 128) col=48 max_sum=678 ground=True white=False black=False macro64=11 stray=0 aa=0 text_rows=0 bbox=(19, 19, 110, 110) | top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)
+PASS 15-point-contact-transistor size=(128, 128) col=48 max_sum=690 ground=True white=False black=False macro64=8 stray=0 aa=0 text_rows=0 bbox=(23, 19, 108, 110) | 
+PASS 16-zone-refining size=(128, 128) col=48 max_sum=639 ground=True white=False black=False macro64=9 stray=0 aa=0 text_rows=0 bbox=(18, 39, 110, 90) | 
+WARN 17-silicon-transistor size=(128, 128) col=48 max_sum=678 ground=True white=False black=False macro64=3 stray=0 aa=0 text_rows=0 bbox=(31, 21, 100, 110) | top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)
+PASS 18-planar-process size=(128, 128) col=48 max_sum=678 ground=True white=False black=False macro64=7 stray=0 aa=0 text_rows=0 bbox=(22, 23, 108, 108) | 
+PASS 19-integrated-circuit size=(128, 128) col=48 max_sum=682 ground=True white=False black=False macro64=6 stray=0 aa=0 text_rows=0 bbox=(19, 23, 110, 106) | 
+PASS 20-moores-law size=(128, 128) col=48 max_sum=701 ground=True white=False black=False macro64=7 stray=0 aa=0 text_rows=0 bbox=(21, 21, 110, 110) | 
+PASS 21-packet-network size=(128, 128) col=48 max_sum=678 ground=True white=False black=False macro64=5 stray=0 aa=0 text_rows=0 bbox=(24, 18, 107, 108) | 
+PASS 22-microprocessor size=(128, 128) col=48 max_sum=696 ground=True white=False black=False macro64=10 stray=0 aa=0 text_rows=0 bbox=(21, 18, 110, 110) | 
+PASS 23-gui size=(128, 128) col=48 max_sum=698 ground=True white=False black=False macro64=10 stray=0 aa=0 text_rows=0 bbox=(23, 19, 108, 110) | 
+PASS 24-home-computer-kit size=(128, 128) col=48 max_sum=594 ground=True white=False black=False macro64=4 stray=0 aa=0 text_rows=0 bbox=(19, 34, 110, 95) | 
+PASS 25-3d-accelerator size=(128, 128) col=48 max_sum=678 ground=True white=False black=False macro64=8 stray=0 aa=0 text_rows=0 bbox=(19, 29, 110, 100) | 
+PASS 26-programmable-shaders size=(128, 128) col=48 max_sum=667 ground=True white=False black=False macro64=4 stray=0 aa=0 text_rows=0 bbox=(23, 19, 108, 110) | 
+WARN 27-rgb-leds size=(128, 128) col=50 max_sum=728 ground=True white=False black=False macro64=3 stray=0 aa=0 text_rows=0 bbox=(18, 39, 110, 96) | top-left quadrant is not brighter than bottom-right: key light should be warm top-left (rec; not valid for emissive-heavy icons)
+PASS 28-shors-algorithm size=(128, 128) col=50 max_sum=698 ground=True white=False black=False macro64=9 stray=0 aa=0 text_rows=0 bbox=(21, 19, 110, 110) | 
+PASS 29-superconducting-qubit size=(128, 128) col=48 max_sum=678 ground=True white=False black=False macro64=4 stray=0 aa=0 text_rows=0 bbox=(18, 29, 110, 102) | 
+PASS 30-quantum-advantage size=(128, 128) col=48 max_sum=690 ground=True white=False black=False macro64=9 stray=0 aa=0 text_rows=0 bbox=(21, 21, 110, 110) | 

@@ -139,5 +139,5 @@ test("Museum-only workstations hang in MOTHERBOARDS with the ICON SOON placehold
   await page.click("[data-room='boards']");
   const tile = page.locator("[data-exhibit='b-indy']");
   await expect(tile).toHaveAttribute("data-status", "seen");
-  await expect(tile.locator("img[data-icon-soon]")).toHaveAttribute("src", "/icons/placeholder-era.svg");
+  await expect(tile.locator("img[data-icon-soon]")).toHaveAttribute("src", "/icons/placeholder-era.png");
 });

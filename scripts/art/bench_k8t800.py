@@ -15,6 +15,7 @@ No Retro Diffusion. Run from the repo root: python3 scripts/art/bench_k8t800.py
 """
 import random
 from PIL import Image
+from v5_lock import guarded_save  # b-k8t800 is a locked v5 icon
 
 BG = (13, 14, 32)
 OUT = "public/icons/bench/b-k8t800.png"
@@ -170,5 +171,5 @@ for ch in "K8T800":
 for hx, hy in ((3, 3), (82, 3), (3, 99), (82, 98), (56, 86)):
     rect(hx, hy, 3, 3, (206, 206, 200)); dot(hx + 1, hy + 1, (60, 42, 24))
 
-im.save(OUT, optimize=True)
+guarded_save(im, OUT, optimize=True)
 print("wrote", OUT, im.size)

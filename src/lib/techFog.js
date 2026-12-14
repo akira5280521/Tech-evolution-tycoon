@@ -32,5 +32,7 @@ export function eraIndexForYear(year) {
 
 export function techRevealed(state, entry) {
   if (!entry) return false;
-  return (entry.year || 0) <= playerYear(state);
+  // A row with an earlier openYear (the Hollerith tabulator) shows from then.
+  const opens = Number.isFinite(entry.openYear) ? entry.openYear : entry.year || 0;
+  return opens <= playerYear(state);
 }

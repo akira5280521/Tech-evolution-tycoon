@@ -19,6 +19,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "art"))
 from shrink_icons import save_small  # noqa: E402
+from v5_lock import guarded_save  # noqa: E402  (v5 icons are locked)
 
 ROOT = Path(__file__).resolve().parents[1]
 META = json.loads((Path(__file__).parent / "bench-meta.json").read_text())
@@ -446,7 +447,7 @@ def draw_board(board):
         chip(c, x + 8, y + 6, 16, 8, CHIP_K)
         chip(c, x + 30, y + 6, 12, 8, CHIP_K)
         cap(c, x + w - 12, y + 10, 2)
-        c.save(OUT / f"{board['id']}.png")
+        guarded_save(c, OUT / f"{board['id']}.png")
         return c.im
 
     if form == "8bit":
@@ -461,7 +462,7 @@ def draw_board(board):
         for i in range(n):
             slot(c, x + 10 + i * 11, y + 56, 36, "isa8", vertical=True)
         cap(c, x + w - 14, y + 16, 3, CAP_YL)
-        c.save(OUT / f"{board['id']}.png")
+        guarded_save(c, OUT / f"{board['id']}.png")
         return c.im
 
     if form == "at":
@@ -496,7 +497,7 @@ def draw_board(board):
         chip(c, x + 12, y + h - 16, 14, 8, CHIP_B)
         cap(c, x + 32, y + h - 12, 2, CAP_YL)
         cap(c, x + 38, y + h - 12, 2, CAP_BL)
-        c.save(OUT / f"{board['id']}.png")
+        guarded_save(c, OUT / f"{board['id']}.png")
         return c.im
 
     # ATX / ITX / BTX
@@ -571,7 +572,7 @@ def draw_board(board):
     # a few scattered caps / chips
     cap(c, x + 40, y + h - 30, 2, CAP_YL)
     chip(c, x + 48, y + 20, 8, 6, CHIP_K)
-    c.save(OUT / f"{board['id']}.png")
+    guarded_save(c, OUT / f"{board['id']}.png")
     return c.im
 
 
@@ -651,7 +652,7 @@ def draw_psu(psu):
         if year >= 2000:
             c.rect(x + 64, y + h - 1, 8, 5, OUTL, YEL)
             cable(c, x + 66, y + h + 4, (YEL, DK), 4, True)
-    c.save(OUT / f"{psu['id']}.png")
+    guarded_save(c, OUT / f"{psu['id']}.png")
     return c.im
 
 
@@ -695,7 +696,7 @@ def draw_drive(drv):
         c.rect(x + 8, y + 8, 70, 36, OUTL, STEEL)
         for i in range(0, 70, 3):
             c.vline(x + 8 + i, y + 9, 34, shade(STEEL, 20 if i % 6 == 0 else -10))
-        c.save(OUT / f"{bid}.png")
+        guarded_save(c, OUT / f"{bid}.png")
         return c.im
 
     if bid in m2_ids or iface == "nvme":
@@ -719,7 +720,7 @@ def draw_drive(drv):
             c.p(x + w - 1, y + 2 + (0 if i < 12 else 2) + (i if i < 12 else i - 12), GOLD)
             c.fill(x + w, y + 2, 4, 6, GOLD)
             c.fill(x + w, y + 12, 4, 6, GOLD)
-        c.save(OUT / f"{bid}.png")
+        guarded_save(c, OUT / f"{bid}.png")
         return c.im
 
     if bid in ssd25 or (iface == "sata" and gb and gb <= 1000 and year >= 2008 and bid.startswith("d-") and bid in ssd25 or bid in ssd25):
@@ -733,7 +734,7 @@ def draw_drive(drv):
         c.rect(x + w - 1, y + 24, 8, 10, OUTL, WHT)
         # thin profile line
         c.hline(x + 4, y + h - 8, w - 8, shade(body, 25))
-        c.save(OUT / f"{bid}.png")
+        guarded_save(c, OUT / f"{bid}.png")
         return c.im
 
     # Mechanical HDDs. 5.25" units are shown from the front (full-height vs
@@ -790,7 +791,7 @@ def draw_drive(drv):
         else:
             c.rect(x + w - 36, y + h - 8, 18, 6, OUTL, DK)  # IDE
             c.rect(x + w - 16, y + h - 8, 10, 6, OUTL, WHT)  # molex
-    c.save(OUT / f"{bid}.png")
+    guarded_save(c, OUT / f"{bid}.png")
     return c.im
 
 
@@ -819,7 +820,7 @@ def draw_media(med):
         c.rect(x + 36, y + 8, 24, 16, OUTL, BEIGE_DK)  # latch
         c.disc(x + w // 2, y + 64, 16, shade(BEIGE, -20))
         c.disc(x + w // 2, y + 64, 6, STEEL)
-        c.save(OUT / f"{bid}.png")
+        guarded_save(c, OUT / f"{bid}.png")
         return c.im
 
     if bid in ("r-sa400", "r-disk2", "r-360k") or "5.25" in name:
@@ -828,7 +829,7 @@ def draw_media(med):
         # latch lever
         c.rect(x + 12, y + 12, 16, 10, OUTL, BEIGE_DK)
         c.vline(x + 20, y + 8, 8, OUTL)
-        c.save(OUT / f"{bid}.png")
+        guarded_save(c, OUT / f"{bid}.png")
         return c.im
 
     if bid in ("r-144", "r-ls120") or "3.5-inch" in name or "3.5" in name:
@@ -837,7 +838,7 @@ def draw_media(med):
         bezel(x, y, w, h, color, 50, y + 24)
         # 3.5 eject button, narrower slot
         c.rect(x + w - 16, y + h // 2 - 6, 8, 12, OUTL, shade(color, 20))
-        c.save(OUT / f"{bid}.png")
+        guarded_save(c, OUT / f"{bid}.png")
         return c.im
 
     if bid in ("r-zip", "r-ez135", "r-jaz"):
@@ -846,7 +847,7 @@ def draw_media(med):
         bezel(x, y, w, h, color, 54, y + 28)
         # cartridge mouth a bit taller
         c.rect(x + 10, y + 24, 54, 12, OUTL, DK)
-        c.save(OUT / f"{bid}.png")
+        guarded_save(c, OUT / f"{bid}.png")
         return c.im
 
     # Optical: CD / DVD / HD DVD / Blu-ray
@@ -870,7 +871,7 @@ def draw_media(med):
     c.rect(x + w - 16, y + 22, 8, 10, OUTL, shade(color, -15))
     led = BLU if bid == "r-bd" else (ORG if "rw" in bid or "rw" in name else GRN)
     c.rect(x + w - 16, y + h - 14, 6, 4, OUTL, led)
-    c.save(OUT / f"{bid}.png")
+    guarded_save(c, OUT / f"{bid}.png")
     return c.im
 
 
@@ -920,7 +921,7 @@ def draw_addin(card):
     if year >= 2006:
         for i in range(2):
             chip(c, x + 72, y + 10 + i * 14, 16, 10, CHIP_K)
-    c.save(OUT / f"{bid}.png")
+    guarded_save(c, OUT / f"{bid}.png")
     return c.im
 
 

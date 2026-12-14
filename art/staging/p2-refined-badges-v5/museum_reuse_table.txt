@@ -1,0 +1,30 @@
+MUSEUM BADGE REUSE TABLE (24 = 23 room-* badges + moore-all). SCRATCH, read from main 84f2e60. All candidate assets exist in public/ and are v5-locked.
+
+badge id         room               verdict  asset / reason
+room-rooms       MACHINE ROOMS      REUSE    /icons/parts/ibm701.png  (Inland 701, 1952)
+room-racks       RACK SERVERS       REUSE    /icons/parts/rack2u.png  (Rackhaus 2U, 1999)
+room-compute     COMPUTE CARDS      REUSE    /icons/parts/artix5870.png  (Artix 5870 mining card, 2009)
+room-frames      MINING FRAMES      REUSE    /icons/parts/rack-t6.png  (6-card T-slot frame, 2014)
+room-upgrades    SERVER UPGRADES    EMBLEM   mixes core memory, server CPUs and accelerators (smem/scpu/saccel); no single exhibit stands for the room -> mini-emblem (e.g. a server board with a memory plane + chip)
+room-store       SERVER STORAGE     REUSE    /icons/parts/ramac.png  (Inland 350 disk, 1956)
+room-links       NETWORKS           REUSE    /icons/parts/l-tokenring.png  (Inland Token Ring MAU, 1985)
+room-plant       POWER & COOLING    EMBLEM   mixes power (motor-generator, UPS) and cooling (room AC, CRAC) -> mini-emblem (e.g. plant cabinet with a fan grille and a lightning-free power bar)
+room-boards      MOTHERBOARDS       REUSE    /icons/bench/b-altair.png  (Mighty Systems Altair 8800 board, 1975)
+room-cpus        CPUS               REUSE    /icons/bench/c-6502.png  (Moth Tech 6502, 1975)
+room-memory      MEMORY             REUSE    /icons/bench/m-2102.png  (1 KB of 2102 chips, 1972)
+room-graphics    GRAPHICS           REUSE    /icons/bench/v-mda.png  (Inland Monochrome Display Adapter, 1981)
+room-displays    DISPLAYS           REUSE    /icons/bench/y-adm3a.png  (Leer Seagull ADM-3A, 1976)
+room-sound       SOUND              REUSE    /icons/bench/s-mockingboard.png  (Sugar Micro Mockingboard, 1983)
+room-cards       EXPANSION CARDS    REUSE    /icons/bench/x-langcard.png  (Orchard Language Card, 1979)
+room-power       POWER SUPPLIES     REUSE    /icons/bench/p-atx250.png  (250 W ATX supply, 1995)
+room-cases       CASES              REUSE    /icons/bench/k-attower.png  (AT tower case, 1988)
+room-drives      DRIVES             REUSE    /icons/bench/d-st506.png  (Seabird ST-506, 1980)
+room-media       STORAGE MEDIA      REUSE    /icons/bench/r-8inch.png  (Inland 8-inch floppy drive, 1971)
+room-network     NETWORK            REUSE    /icons/bench/o-300.png  (Hayseed Smartmodem 300, 1981)
+room-cooling     COOLING            REUSE    /icons/bench/h-586fan.png  (586 heatsink and fan, 1993)
+room-keyboards   KEYBOARDS          REUSE    /icons/museum/kb-modelm.png  (Inland Model M, 1985)
+room-mice        MICE               REUSE    /icons/museum/ms-lisa.png  (Orchard Lisa mouse, 1983)
+moore-all        Moore's Law chart  REUSE    /icons/tech/20-moores-law.png (layer-2 tech icon, same subject)
+
+Summary: 22 REUSE, 2 need a dedicated mini-emblem (room-upgrades, room-plant).
+Caveat: reuse means the badge tile shows the same picture as one exhibit; if Andrew wants badges visually distinct, a shared plaque frame (as in the new badge family) could wrap the reused exhibit icon in code without new art.

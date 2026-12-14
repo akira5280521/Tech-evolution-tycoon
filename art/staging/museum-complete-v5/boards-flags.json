@@ -1,0 +1,167 @@
+{
+ "_meta": {
+  "status": "SCRATCH, NOT PUSHED",
+  "generator": "src/build.py + src/cpukit.py (copied from motherboard-batch-v5)",
+  "camera": "straight front elevation, no 3/4",
+  "date": "2026-12-13"
+ },
+ "b-ss1": {
+  "provenance": "SPARCstation_1.jpg (Commons, public domain; shows the 1+ in the identical case) + Wikipedia SPARCstation 1 text",
+  "drawn": [
+   "light warm-grey lid lip and front face",
+   "left floppy recess with slot and eject",
+   "dimple dot field on the front face (frog design pattern)",
+   "dark recessed base band",
+   "two Sun-purple feet"
+  ],
+  "INFERRED": [
+   "Height exaggerated for 64 px readability: true front ratio ~5.4:1 (16.3 in x 3 in), drawn 84 x 25 px (~3.4:1 incl. feet; body ~3.8:1)",
+   "Dimple pitch and extent (photo too small to count); floppy position taken from the photo (left of centre)",
+   "Dark base band is a readability band (shadowed recess above the feet), per beige-chassis lesson"
+  ],
+  "SYMBOLIC": [
+   "Dimples drawn as a regular 3 px dot grid"
+  ],
+  "NOT VISIBLE / OMITTED": [
+   "No monitor drawn: optional per brief; a to-scale CRT would dominate the slim box, so chassis-only",
+   "No Sun logo or badge sticker (rule: no logos/text)"
+  ],
+  "qa": {
+   "colours": 50,
+   "white": false,
+   "black": false,
+   "brightest": [
+    232,
+    226,
+    217
+   ],
+   "brightest_sum": 675,
+   "maxch": [
+    232,
+    226,
+    230
+   ],
+   "bbox": [
+    20,
+    50,
+    111,
+    82
+   ],
+   "ground": [
+    13,
+    14,
+    32
+   ],
+   "identical": true,
+   "sha": "29e0a7d0a1fa3c142dbaa98fd27bd0e4029509b9ec349d0e2aeac51728372530"
+  }
+ },
+ "b-indigo2": {
+  "provenance": "SGI_Indigo2_Front.jpg (Commons, CC BY-SA 4.0) front elevation; SGI_Indigo2_(1).jpg teal-vs-purple comparison; Wikipedia Indigo2 article",
+  "COLOUR_CHOICE": "TEAL. Entry is the 1992 Indigo2 (R4000) and museum.js spec says \"teal desktop case\". Wikipedia: two models, the teal Indigo2 and the purple IMPACT (IMPACT = 1995 and later), cases identical except colour. Purple would be anachronistic for this entry. Andrew to confirm.",
+  "drawn": [
+   "lid lip",
+   "left full-height horizontal rib block",
+   "vertical seam",
+   "right bezel with the diagonal wedge where ribs give way to the smooth upper panel",
+   "tiny abstract silver stud where the maker badge sits"
+  ],
+  "INFERRED": [
+   "Front ratio ~3.8:1 measured from the photo; drawn 86 x 25 px",
+   "Rib count reduced to a 3 px pitch for 64 px readability (real ribs are finer)",
+   "Wedge slope approximated"
+  ],
+  "SYMBOLIC": [
+   "Silver 2x2 stud stands in for the SGI cube badge (no logo)"
+  ],
+  "NOT VISIBLE / OMITTED": [
+   "\"INDIGO2\" wordmark and SiliconGraphics badge omitted (no text/logos)",
+   "Drive bays are behind the bezel and not shown (true to the closed case)"
+  ],
+  "qa": {
+   "colours": 50,
+   "white": false,
+   "black": false,
+   "brightest": [
+    190,
+    188,
+    190
+   ],
+   "brightest_sum": 568,
+   "maxch": [
+    190,
+    206,
+    230
+   ],
+   "bbox": [
+    19,
+    51,
+    111,
+    83
+   ],
+   "ground": [
+    13,
+    14,
+    32
+   ],
+   "identical": true,
+   "sha": "da065afe449acb2c584710e62b766133f1c54725c615abb85e7932dfdf998456"
+  }
+ },
+ "b-indy": {
+  "provenance": "SGI_Indy_front.jpg (Commons, CC BY-SA 3.0) front elevation; SGI_Indy_mit_Originalkamera.jpg (CC BY 4.0) for IndyCam; Wikipedia Indy article",
+  "drawn": [
+   "speckled electric-blue lid band",
+   "darker inset base band with split line",
+   "left horizontal grille across both bands",
+   "power button with lamp line",
+   "two dark triangles (down, up)",
+   "IndyCam on top as a small secondary element",
+   "tiny abstract silver stud"
+  ],
+  "INFERRED": [
+   "Height exaggerated for 64 px readability: true front ratio ~5.1:1 (41 x 8 cm), body drawn 84 x 23 px (~3.7:1)",
+   "IndyCam placement: in real use it usually clipped onto the monitor; placed on the box top here per the brief and the museum.js \"video camera on top\"",
+   "IndyCam scale approximate (~30 percent of box width)",
+   "Split line drawn level; on the real case the upper shell overlaps slightly and the line runs on a slight angle"
+  ],
+  "SYMBOLIC": [
+   "Speckle grain represents the granite-fleck paint",
+   "Silver 2x2 stud stands in for the SGI cube badge (no logo)",
+   "IndyCam lens shown as a dark round with one glint pixel"
+  ],
+  "NOT VISIBLE / OMITTED": [
+   "\"INDY\" and \"SiliconGraphics\" wordmarks omitted (no text/logos)",
+   "Camera cable omitted"
+  ],
+  "qa": {
+   "colours": 50,
+   "white": false,
+   "black": false,
+   "brightest": [
+    216,
+    212,
+    206
+   ],
+   "brightest_sum": 634,
+   "maxch": [
+    216,
+    212,
+    230
+   ],
+   "bbox": [
+    20,
+    43,
+    111,
+    85
+   ],
+   "ground": [
+    13,
+    14,
+    32
+   ],
+   "identical": true,
+   "sha": "3922b38ccdf6319e76e114551635afa54e3e9eadb2c4348487f00664fec8d404"
+  }
+ }
+}

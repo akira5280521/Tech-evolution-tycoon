@@ -6,7 +6,8 @@ dates and specs are the real ones. Every new part keeps its icon hook
 art lane drew it (`ICON_QUEUE` in `src/lib/benchParts.js`, `MUSEUM_BOARDS`
 in `src/lib/museum.js`). Since the v5 hardware wiring (PR #244, Dec 13, 2026)
 every bench part here has its v5 SotN art and `ICON_QUEUE` is empty; the
-three `MUSEUM_BOARDS` workstations still show ICON SOON.
+three `MUSEUM_BOARDS` workstations got their art in the Museum completion
+(Dec 13, 2026), so nothing shows ICON SOON.
 
 ## Memory
 | Id | Name | Month | Why |

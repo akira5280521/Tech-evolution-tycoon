@@ -16,9 +16,9 @@ test("every part and peripheral is in exactly one room, with a picture", () => {
   for (const p of [...PARTS.filter((x) => !x.soon), ...PERIPHERALS, ...MUSEUM_BOARDS]) {
     const homes = rooms.filter((r) => r.match(p));
     assert.equal(homes.length, 1, `${p.id} is in ${homes.map((r) => r.id).join(", ") || "no room"}`);
-    // Art still queued for the art lane shows the ICON SOON placeholder.
-    if (p.iconSoon) assert.equal(p.icon, `/icons/bench/${p.id}.png`, `${p.id} keeps its icon hook`);
-    else assert.ok(existsSync(new URL(`../../public${p.icon}`, import.meta.url)), `${p.id} picture`);
+    // Every exhibit has its real picture; none shows the ICON SOON placeholder (Dec 13, 2026).
+    assert.ok(!p.iconSoon, `${p.id} is not ICON SOON`);
+    assert.ok(existsSync(new URL(`../../public${p.icon}`, import.meta.url)), `${p.id} picture`);
   }
 });
 

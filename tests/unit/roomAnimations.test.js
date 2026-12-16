@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { inflateSync } from "node:zlib";
+import { MOTH_AREA, MOTH_H, MOTH_LOOP, MOTH_W, mothPixels, mothsAt, paintMoths } from "../../src/lib/rooms/moths.js";
 import {
   ROOM_FRAMES,
   ROOM_FRAME_MS,
@@ -1027,48 +1028,76 @@ test("the storage room loop is a whole number of every strip and of the lamp loo
   assert.equal(storageLoopFrames({ items: [{ animation: TAPE_ANIM }] }, 0), 24);
 });
 
-test("moths are small transparent sprites: no opaque background box, wings flap, they fly loops, strip closes", () => {
+test("the lamp strip no longer carries moths: their corner (x < 80, rows 5+) is clear in every frame", () => {
   const png = readPng("/rooms/servers/sprites/lamp-motes-strip.png");
   const w = png.w / 24;
-  const px = (f, x, y) => {
-    const i = (y * png.w + f * w + x) * 4;
-    return [png.data[i], png.data[i + 1], png.data[i + 2], png.data[i + 3]];
-  };
-  const mothPixels = (f) => {
-    const out = [];
-    for (let y = 5; y < png.h; y++) for (let x = 0; x < 80; x++) if (px(f, x, y)[3] > 0) out.push([x, y]);
-    return out;
-  };
-  const shapes = new Set();
-  const centres = new Set();
   for (let f = 0; f < 24; f++) {
-    const pts = mothPixels(f);
-    assert.ok(pts.length >= 14 && pts.length <= 40, `frame ${f}: ${pts.length} moth pixels (two small moths)`);
-    // No box: each moth's bounding box is at most about 55% filled, and nothing is translucent.
-    const seen = new Set();
-    for (const [x, y] of pts) {
-      if (seen.has(`${x},${y}`)) continue;
-      const stack = [[x, y]];
-      const comp = [];
-      while (stack.length) {
-        const [a, b] = stack.pop();
-        if (seen.has(`${a},${b}`)) continue;
-        if (!pts.some(([m, n]) => m === a && n === b)) continue;
-        seen.add(`${a},${b}`);
-        comp.push([a, b]);
-        for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) stack.push([a + dx, b + dy]);
-      }
-      const xs = comp.map((c) => c[0]), ys = comp.map((c) => c[1]);
-      const box = (Math.max(...xs) - Math.min(...xs) + 1) * (Math.max(...ys) - Math.min(...ys) + 1);
-      assert.ok(comp.length / box <= 0.72, `frame ${f}: a moth fills ${comp.length}/${box} of its box`);
-      assert.ok(Math.max(...xs) - Math.min(...xs) <= 7 && Math.max(...ys) - Math.min(...ys) <= 5, `frame ${f}: a moth is bigger than 7x5`);
-      centres.add(`${Math.round(xs.reduce((u, v) => u + v) / xs.length)},${Math.round(ys.reduce((u, v) => u + v) / ys.length)}`);
+    for (let y = 5; y < png.h; y++) {
+      for (let x = 0; x < 80; x++) assert.equal(png.data[(y * png.w + f * w + x) * 4 + 3], 0, `frame ${f} ${x},${y}`);
     }
-    for (const [x, y] of pts) assert.equal(px(f, x, y)[3], 255);
-    shapes.add(pts.map((p) => p.join(":")).join(";"));
   }
-  assert.ok(shapes.size >= 20, "the moths move and flap every frame");
-  assert.ok(centres.size >= 20, "they fly over many positions");
+});
+
+// Moths drawn by code (src/lib/rooms/moths.js, Dec 15, 2026): a 120-frame loop
+// with even, small steps, so they no longer jump 1-5 px in bursts.
+test("moths loop seamlessly over 120 frames: position and wing pose at frame 120 equal frame 0", () => {
+  assert.equal(MOTH_LOOP, 120);
+  assert.equal(MOTH_LOOP % 24, 0, "a whole number of strip turns");
+  assert.equal(MOTH_LOOP, LED_FRAMES, "same period as the room's 120-frame clock");
+  for (const f of [0, 1, 59, 119]) {
+    assert.deepEqual(mothsAt(f + MOTH_LOOP), mothsAt(f));
+    assert.deepEqual(mothsAt(f + 7 * MOTH_LOOP), mothsAt(f));
+    assert.deepEqual(mothsAt(f - MOTH_LOOP), mothsAt(f));
+  }
+  assert.deepEqual(mothsAt(-1), mothsAt(119));
+  assert.deepEqual(mothsAt(2.9), mothsAt(2), "fractional frames don't land between steps");
+});
+
+test("moths move evenly: every step, including 119 -> 0, is at most 1 px, and they keep flying", () => {
+  for (let k = 0; k < 2; k++) {
+    const pos = new Set();
+    let still = 0;
+    for (let f = 0; f < MOTH_LOOP; f++) {
+      const a = mothsAt(f)[k];
+      const b = mothsAt(f + 1)[k];
+      const step = Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+      assert.ok(step <= 1, `moth ${k} jumps ${step} px at frame ${f} -> ${f + 1}`);
+      if (step === 0) still++;
+      pos.add(`${a.x},${a.y}`);
+    }
+    assert.ok(pos.size >= 40, `moth ${k} only visits ${pos.size} spots`);
+    assert.ok(still <= MOTH_LOOP / 2, `moth ${k} stands still on ${still} frames`);
+  }
+});
+
+test("moths stay inside their corner of the lamp slot, below the lamp glints", () => {
+  for (let f = 0; f < MOTH_LOOP; f++) {
+    for (const m of mothsAt(f)) {
+      assert.ok(m.x >= MOTH_AREA.x0 && m.x + MOTH_W <= MOTH_AREA.x1, `x ${m.x} at frame ${f}`);
+      assert.ok(m.y >= MOTH_AREA.y0 && m.y + MOTH_H <= MOTH_AREA.y1, `y ${m.y} at frame ${f}`);
+    }
+  }
+});
+
+test("moths flap up, flat, down, flat, the two out of step, and keep the approved 7x5 shapes", () => {
+  const poses = Array.from({ length: 8 }, (_, f) => mothsAt(f).map((m) => m.pose));
+  assert.deepEqual(poses.slice(0, 4).map((p) => p[0]), ["up", "flat", "down", "flat"]);
+  assert.deepEqual(poses.slice(0, 4).map((p) => p[1]), ["down", "flat", "up", "flat"]);
+  for (const pose of ["up", "flat", "down"]) {
+    const px = mothPixels(pose);
+    assert.ok(px.length >= 7 && px.length <= 20, `${pose}: ${px.length} pixels`);
+    for (const { dx, dy, rgba } of px) {
+      assert.ok(dx >= 0 && dx < MOTH_W && dy >= 0 && dy < MOTH_H);
+      assert.equal(rgba[3], 255, "no translucent pixels");
+    }
+    assert.ok(px.length / (MOTH_W * MOTH_H) <= 0.72, `${pose}: no opaque box`);
+  }
+  const buf = new Uint8ClampedArray(206 * 68 * 4).fill(9);
+  paintMoths(buf, 206, 68, 0);
+  let opaque = 0;
+  for (let i = 3; i < buf.length; i += 4) if (buf[i]) opaque++;
+  const want = mothsAt(0).reduce((n, m) => n + mothPixels(m.pose).length, 0);
+  assert.equal(opaque, want, "paint clears the buffer and draws exactly the two moths");
 });
 
 test("a machine sprite gets exactly one floor shadow: its own baked one, or the shared one", () => {

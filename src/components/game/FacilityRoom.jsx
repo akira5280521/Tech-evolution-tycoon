@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { useRoomFrame, layerStyle } from "./roomFrame";
-import { StripLayer, LedLayer, ShadedStripLayer, useShadedSrc } from "./RoomStrip";
+import { StripLayer, LedLayer, MothLayer, ShadedStripLayer, useShadedSrc } from "./RoomStrip";
 import { RoomAmbient, useBackdropLighting } from "./RoomAmbient";
 import MineRoom from "./MineRoom";
 import { Lock } from "lucide-react";
@@ -61,6 +61,10 @@ function crtGlow(screen, mode) {
   };
 }
 
+// The hanging-lamp strip (glints and window motes); its moths are drawn by
+// MothLayer on top.
+const isLampMotes = (src) => !!(src && String(src).includes("lamp-motes"));
+
 function LayeredRoom({ room, state }) {
   const pref = useMonitorPref();
 
@@ -87,11 +91,14 @@ function LayeredRoom({ room, state }) {
     leds: variant.sprite ? ledsFor(variant.sprite, `${room.facilityId}:${variant.x},${variant.y}`) : null,
   }));
   const anyLeds = onScreen.some((o) => o.leds);
+  // The lamp moths (lib/rooms/moths.js) loop over MOTH_LOOP = LED_FRAMES
+  // (120) frames, so a room that shows them runs the 120-frame clock.
+  const anyMoths = onScreen.some((o) => isLampMotes(o.strip?.src));
   const base = pickBase(room, state);
   const lighting = useBackdropLighting(base.sprite);
   const anyAmbient = !!(lighting && (lighting.hangingLamp || lighting.deskLamp || lighting.shaft));
   const anyAnim = anyLeds || anyAmbient || onScreen.some((o) => o.strip || o.variant.screenVariants);
-  const { frame, ref, reduce } = useRoomFrame(anyAnim, ROOM_FRAME_MS, anyLeds ? LED_FRAMES : ROOM_FRAMES);
+  const { frame, ref, reduce } = useRoomFrame(anyAnim, ROOM_FRAME_MS, anyLeds || anyMoths ? LED_FRAMES : ROOM_FRAMES);
 
   // PLACEHOLDER ART (lib/rooms/placeholderRacks.js): owned computers with no
   // picture of their own stand in the room as a generic rack, behind the
@@ -156,13 +163,29 @@ function LayeredRoom({ room, state }) {
               y={variant.y}
               w={variant.w}
               h={variant.h}
-              catchLamp={!!(strip.src && String(strip.src).includes("lamp-motes"))}
+              catchLamp={isLampMotes(strip.src)}
               data-room-slot={slot.id}
               data-room-unlock={variant.unlockId || undefined}
               data-room-fan={fanStrip(variant.sprite) ? "" : undefined}
               style={{ ...layerStyle(variant.x, variant.y, variant.w, variant.h, room), zIndex: z }}
             />,
           );
+          if (isLampMotes(strip.src)) {
+            nodes.push(
+              <MothLayer
+                key={`${slot.id}-${variant.x}-${variant.y}-moths`}
+                frame={frame}
+                reduce={reduce}
+                lighting={lighting}
+                destX={variant.x}
+                destY={variant.y}
+                w={variant.w}
+                h={variant.h}
+                data-room-moths={slot.id}
+                style={{ ...layerStyle(variant.x, variant.y, variant.w, variant.h, room), zIndex: z }}
+              />,
+            );
+          }
         } else if (variant.sprite) {
           nodes.push(
             <img

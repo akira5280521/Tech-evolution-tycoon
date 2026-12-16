@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { fullNumber } from "@/lib/fullNumber";
-import { Loader2 } from "lucide-react";
 import { BUSINESSES, ERA_GATE, REFINED, SUPPLY_KEYS, blockedByGlass, eraOpen, frontierEra, isManaged, money, pluralName } from "@/lib/gameConfig";
 import { activeChallengeGoal, incomePerSecond, refiningOpen, shortageOn, supplyCap, supplyFullShown } from "@/lib/empire";
 import StorageSheet, { amount } from "./StorageSheet";
@@ -52,9 +51,6 @@ export default function GameScreen() {
   const game = useGameState();
   const { state, buyMode, setBuyMode, buy, hire, run, runAll, toggleManager, dismissOffline,
     dismissPrestigeReport, dismissArrivalCard, chooseDilemma, chooseStoryEvent, acceptContractOffer, skipContractOffer, cashOut, tutorialNext, tutorialSkip } = game;
-  const [, bumpTick] = useState(0);
-  const [pullDist, setPullDist] = useState(0);
-  const [refreshing, setRefreshing] = useState(false);
   const [compact, setCompact] = useState(false);
   const [collapseMaxed, setCollapseMaxed] = useState(true);
   const [expandedRows, setExpandedRows] = useState({});
@@ -78,9 +74,6 @@ export default function GameScreen() {
     setStorageHighlight(true);
   }, [location.hash]);
   const [scrollTo, setScrollTo] = useState(() => pendingRowId());
-  const startYRef = useRef(null);
-  const pullRef = useRef(0);
-  const refreshingRef = useRef(false);
   useLayoutEffect(() => {
     const apply = () => {
       const prefs = readPrefs();
@@ -94,40 +87,6 @@ export default function GameScreen() {
     return () => window.removeEventListener(PREFS_EVENT, apply);
   }, []);
 
-  useEffect(() => {
-    const onStart = (e) => {
-      startYRef.current = window.scrollY <= 0 ? e.touches[0].clientY : null;
-    };
-    const onMove = (e) => {
-      if (startYRef.current === null) return;
-      const d = e.touches[0].clientY - startYRef.current;
-      pullRef.current = d > 0 && window.scrollY <= 0 ? Math.min(d, 80) : 0;
-      setPullDist(pullRef.current);
-    };
-    const onEnd = () => {
-      if (startYRef.current === null) return;
-      startYRef.current = null;
-      const pulled = pullRef.current >= 60;
-      pullRef.current = 0;
-      setPullDist(0);
-      if (!pulled || refreshingRef.current) return;
-      refreshingRef.current = true;
-      setRefreshing(true);
-      setTimeout(() => {
-        refreshingRef.current = false;
-        setRefreshing(false);
-        bumpTick((n) => n + 1);
-      }, 600);
-    };
-    window.addEventListener("touchstart", onStart, { passive: true });
-    window.addEventListener("touchmove", onMove, { passive: true });
-    window.addEventListener("touchend", onEnd);
-    return () => {
-      window.removeEventListener("touchstart", onStart);
-      window.removeEventListener("touchmove", onMove);
-      window.removeEventListener("touchend", onEnd);
-    };
-  }, []);
 
   const cps = incomePerSecond(state, Date.now());
   const glass = state.challenge?.id === "glass";
@@ -207,13 +166,6 @@ export default function GameScreen() {
       )}
       {!state.offlineReport && !state.prestigeReport && !currentArrival(state) && !state.storyEvent && state.contract?.status !== "offered" && (
         <DilemmaModal dilemma={state.dilemma} onChoose={chooseDilemma} />
-      )}
-
-      {(pullDist > 0 || refreshing) && (
-        <div className="flex items-center justify-center gap-2 py-2 font-pixel text-[0.55rem] text-[var(--game-muted)]">
-          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-          {refreshing ? "REFRESHING" : "PULL TO REFRESH"}
-        </div>
       )}
 
       <StickyHud state={state} cps={cps} />

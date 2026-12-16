@@ -7,6 +7,7 @@
 import { memo, useEffect, useRef, useState } from "react";
 import { stripFrame } from "@/lib/roomClock";
 import { shadeSprite, catchLampLight, shadeChannels } from "@/lib/rooms/roomShade";
+import { mothPhase, paintMoths } from "@/lib/rooms/moths";
 
 export function useShadedSrc(src, lighting, x, y, sw, sh, { catchLamp = false } = {}) {
   const [url, setUrl] = useState(src);
@@ -172,3 +173,41 @@ export function ShadedStripLayer({ src, lighting, x, y, w, h, catchLamp = false,
   const shaded = useShadedSrc(src, lighting, x, y, w, h, { catchLamp });
   return <StripLayer src={shaded} originalSrc={src} {...rest} />;
 }
+
+// The moths round the hanging lamp (lib/rooms/moths.js): two 7x5 sprites on
+// a canvas the size of the lamp slot, redrawn from `frame % MOTH_LOOP` on the
+// room clock, then lit like the strip they used to be painted into (room
+// shading, plus the lamp's colour near the lamp). With reduced motion the
+// clock holds frame 0, so they sit still.
+function MothLayerBase({ frame, reduce = false, lighting, destX = 0, destY = 0, w, h, style, ...rest }) {
+  const ref = useRef(null);
+  const phase = reduce ? 0 : mothPhase(frame);
+  useEffect(() => {
+    const cv = ref.current;
+    const ctx = cv?.getContext?.("2d");
+    if (!ctx) return;
+    const id = ctx.createImageData(w, h);
+    paintMoths(id.data, w, h, phase);
+    let out = id.data;
+    if (lighting) {
+      out = shadeSprite(out, w, h, destX, destY, lighting);
+      if (lighting.hangingLamp) catchLampLight(out, w, h, destX, destY, lighting.hangingLamp, 1);
+    }
+    id.data.set(out);
+    ctx.clearRect(0, 0, w, h);
+    ctx.putImageData(id, 0, 0);
+  }, [phase, lighting, destX, destY, w, h]);
+  return (
+    <canvas
+      {...rest}
+      ref={ref}
+      width={w}
+      height={h}
+      data-moth-frame={phase}
+      aria-hidden="true"
+      className="facility-room-layer pixel-art"
+      style={{ ...style, pointerEvents: "none", imageRendering: "pixelated" }}
+    />
+  );
+}
+export const MothLayer = memo(MothLayerBase);

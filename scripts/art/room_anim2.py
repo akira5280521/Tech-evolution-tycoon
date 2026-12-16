@@ -442,6 +442,11 @@ def moth_path(k, f):
     return round(16 - 9 * math.sin(2 * th + 1.0)), round(17 + 4 * math.sin(th + 0.6))
 
 
+# Since Dec 15, 2026 the moths are drawn by the game on a 120-frame loop
+# (src/lib/rooms/moths.js, MothLayer), not painted here: a 24-frame strip made
+# them fly a whole lap in 1.68 s in 1-5 px jumps. moth_strip now only clears
+# their corner (x < 80, rows 5+), keeping the lamp glints and window motes.
+# moth_image / moth_path above stay as the record of the approved shapes.
 def moth_strip(strip):
     w = strip.width // FR
     out = strip.copy()
@@ -450,10 +455,6 @@ def moth_strip(strip):
         for y in range(5, strip.height):
             for x in range(0, 80):
                 px[f * w + x, y] = (0, 0, 0, 0)
-        for k in range(2):
-            cx, cy = moth_path(k, f)
-            m = moth_image(FLAP[(f + 2 * k) % 4])
-            out.alpha_composite(m, (f * w + cx - MOTH_W // 2, cy - MOTH_H // 2))
     return out
 
 

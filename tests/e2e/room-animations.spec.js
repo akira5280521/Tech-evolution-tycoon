@@ -1,5 +1,5 @@
 // Room animations (Dec 4, 2026): mine card fans, rack and case lights, case fans,
-// the CRT roll and the Cray panel lights. Same loop as the storage reels (24
+// the CRT roll, the Cray panel lights and (Dec 15) the lamp moths. Same loop as the storage reels (24
 // frames, 70 ms); held still with Reduce motion; paused while the page is hidden.
 import { test, expect } from "@playwright/test";
 import { expectClean, open, tipsOff } from "./helpers.js";
@@ -146,6 +146,26 @@ test.describe("motion on", () => {
     expectClean(seen);
   });
 
+  // The lamp moths (Dec 15, 2026): drawn on their own canvas from a
+  // 120-frame loop, not from the 24-frame lamp strip.
+  test("the lamp moths fly on the 120-frame loop and are really drawn", async ({ page }) => {
+    const seen = await open(page, "/facilities/servers", roomSave(1979, { servers: { cray1: 1 } }));
+    await tipsOff(page);
+    const moths = page.locator("[data-room-moths]");
+    await expect(moths).toHaveCount(1);
+    const frames = await sample(page, () => moths.evaluate((el) => Number(el.getAttribute("data-moth-frame"))), 2600, 70);
+    expect(frames.size).toBeGreaterThan(12);
+    expect(Math.max(...frames)).toBeGreaterThan(23); // past one strip turn: the 120-frame clock
+    const opaque = await moths.evaluate((cv) => {
+      const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+      let n = 0;
+      for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++;
+      return n;
+    });
+    expect(opaque).toBeGreaterThanOrEqual(14); // two small moths
+    expectClean(seen);
+  });
+
   test("everything pauses while the page is hidden", async ({ page }) => {
     const seen = await open(page, "/facilities/bench", roomSave(2009, { bench: BENCH }));
     await tipsOff(page);
@@ -188,6 +208,15 @@ test.describe("reduced motion", () => {
     const fan = page.locator("[data-mine-wall-fan]");
     await expect(fan).toHaveCount(1);
     expect([...(await sample(page, () => frameOf(fan), 800))]).toEqual([0]);
+    expectClean(seen);
+  });
+
+  test("the lamp moths hold frame 0", async ({ page }) => {
+    const seen = await open(page, "/facilities/servers", roomSave(1979, { servers: { cray1: 1 } }));
+    await tipsOff(page);
+    const moths = page.locator("[data-room-moths]");
+    await expect(moths).toHaveCount(1);
+    expect([...(await sample(page, () => moths.evaluate((el) => Number(el.getAttribute("data-moth-frame"))), 800))]).toEqual([0]);
     expectClean(seen);
   });
 

@@ -99,9 +99,13 @@ test("every PC has a supply: included with whole computers, period supplies for 
     const psu = bench.find((p) => p.kind === "psu" && p.year <= b.year && !fit({ [b.id]: 1 }, p.id).reason);
     assert.ok(psu, `${b.id} (${b.year}) has a supply of its day`);
   }
+  // Andrew, Nov 29, 2026: the 1970s supplies that came inside the first home
+  // computers are museum entries only, not POWER research rows.
+  const { MUSEUM_SUPPLIES } = await import("../../src/lib/museum.js");
   for (const id of ["pwr-altair", "pwr-holt", "pwr-trs80"]) {
-    const e = researchItem(id);
-    assert.ok(e && e.tab === "power" && e.year <= 1977, id);
+    assert.equal(researchItem(id), null, `${id} is no longer a research row`);
+    const m = MUSEUM_SUPPLIES.find((p) => p.id === id);
+    assert.ok(m && m.museumOnly && m.year <= 1977, `${id} is a museum-only exhibit`);
   }
   assert.ok(RESEARCH.filter((e) => e.tab === "power" && e.year < 1980).length >= 3);
   // Old saves: a build with no supply gets a matching one, once.

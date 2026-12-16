@@ -159,11 +159,6 @@ export const RESEARCH = [
   item({ id: "pwr-mgset", tab: "power", year: 1951, name: "Motor-generator set", spec: "A motor turning a generator: steady power for one machine-room computer", rd: 3, fixedCost: 2, durationMs: 25_000, prereq: null }),
   item({ id: "pwr-ups", tab: "power", year: 1967, name: "Battery UPS", spec: "Rectifier, batteries and inverter: the machine room rides through a power cut", rd: 4, durationMs: 25_000, prereq: "pwr-mgset" }),
   item({ id: "pwr-switch", icon: "/icons/research/pwr-switch.png", tab: "power", year: 1977, name: "Switch-mode supply", spec: "A small switching supply that runs cool, as in the first home computers", rd: 5, durationMs: 25_000, prereq: "pwr-ups" }),
-  // The supplies that came inside the first home computers: shown on the
-  // bench as INCLUDED WITH THIS BOARD.
-  item({ id: "pwr-altair", icon: "/icons/research/pwr-altair.png", tab: "power", year: 1975, name: "Mighty Systems Altair 8800 linear supply", spec: "Three transformers: +8 V at 8 A and ±16 V, unregulated, about 85 W; each card regulates its own", rd: 3, durationMs: 20_000, prereq: null }),
-  item({ id: "pwr-holt", icon: "/icons/research/pwr-holt.png", tab: "power", year: 1977, name: "Orchard II switching supply", spec: "Rod Holt's fanless flyback design: +5 V at 2.5 A, +12 V at 1.5 A, -5 V and -12 V, 38 W in use", rd: 4, durationMs: 20_000, prereq: "pwr-altair" }),
-  item({ id: "pwr-trs80", icon: "/icons/research/pwr-trs80.png", tab: "power", year: 1977, name: "Radio Shed Model I supply", spec: "An external brick: 14 V AC at 1 A and 19.8 V DC at 350 mA; the keyboard unit makes +5, +12 and -5 V", rd: 4, durationMs: 20_000, prereq: "pwr-altair" }),
   item({ id: "pwr-at", tab: "power", year: 1984, name: "AT supply", spec: "Hard-switched AT box, typically under 200 W", rd: 8, durationMs: 20_000, prereq: "pwr-switch" }),
   item({ id: "pwr-atx", tab: "power", year: 1995, name: "ATX supply", spec: "Soft power, 20-pin then 24-pin", rd: 14, durationMs: 35_000, prereq: "pwr-at" }),
   item({ id: "pwr-80", tab: "power", year: 2004, name: "80 Plus", spec: "80% efficient at 20, 50 and 100% load", rd: 20, durationMs: 45_000, prereq: "pwr-atx" }),
@@ -941,4 +936,42 @@ export function rescuePunchCardSave(state) {
   state.facilities = facilities;
   pushHeadline(state, "rescue-mark1", "R&D: YOUR FIRST RESEARCH SERVER, AN IRWELL MARK 1, IS RUNNING");
   return true;
+}
+
+// The three 1970s supplies that came inside the first home computers left
+// POWER research for the Museum (Andrew, Nov 29, 2026). Old saves that paid
+// for them get that R&D back, once (Andrew, Dec 16, 2026, 1:25 PM CT). These
+// are the rows as they were from 6fd29c4 (Nov 29, 2026) until they were
+// removed: same rd and year in every build that had them, and the cost curve
+// (RD_COST_SCALE 8, base 1970, doubling every 15 years) never changed, so
+// researchCost() gives exactly what the player paid. The cost depends only on
+// the row, never on the player's state.
+export const MUSEUM_SUPPLY_RESEARCH = {
+  "pwr-altair": { id: "pwr-altair", year: 1975, rd: 3 },
+  "pwr-holt": { id: "pwr-holt", year: 1977, rd: 4 },
+  "pwr-trs80": { id: "pwr-trs80", year: 1977, rd: 4 },
+};
+
+// Refund, from the raw saved lists (readTechDone / readTechJob drop these ids
+// now that the rows are gone). Each id counts once: researched (techDone) or
+// running when the save was written (techJob / techJob2, paid when it
+// started). Queued projects are not paid until they start, so they get
+// nothing. Once refunded the ids are gone from the save, so loading it again
+// refunds nothing: no new save field is needed. Returns the R&D credited.
+export function refundMuseumSupplyResearch(state, raw) {
+  if (!state || !raw || typeof raw !== "object") return 0;
+  const ids = new Set();
+  if (Array.isArray(raw.techDone)) for (const id of raw.techDone) if (typeof id === "string" && MUSEUM_SUPPLY_RESEARCH[id]) ids.add(id);
+  for (const job of [raw.techJob, raw.techJob2]) if (job && typeof job === "object" && MUSEUM_SUPPLY_RESEARCH[job.id]) ids.add(job.id);
+  // A queued one was never paid (it pays when it starts); drop it quietly.
+  if (Array.isArray(state.techQueue)) state.techQueue = state.techQueue.filter((id) => !(typeof id === "string" && MUSEUM_SUPPLY_RESEARCH[id]));
+  if (!ids.size) return 0;
+  let refund = 0;
+  for (const id of ids) refund += researchCost(MUSEUM_SUPPLY_RESEARCH[id]);
+  state.data = (Number(state.data) || 0) + refund;
+  const drop = (id) => typeof id === "string" && !!MUSEUM_SUPPLY_RESEARCH[id];
+  if (Array.isArray(state.techDone)) state.techDone = state.techDone.filter((id) => !drop(id));
+  for (const slot of ["techJob", "techJob2"]) if (state[slot] && drop(state[slot].id)) state[slot] = null;
+  pushHeadline(state, "museum-supply-refund", "1970S SUPPLIES MOVED TO THE MUSEUM: " + refund.toLocaleString("en-US") + " R&D REFUNDED");
+  return refund;
 }

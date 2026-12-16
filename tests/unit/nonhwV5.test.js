@@ -7,6 +7,7 @@ import { BUSINESSES } from "../../src/lib/gameConfig.js";
 import { FACILITIES } from "../../src/lib/facilities.js";
 import { FIRST_RESEARCH_ID, RESEARCH, TECH_OPENS, readTechDone, researchCost, researchIcon, researchItem, researchLock, researchOpenYear, researchRows, researchUnlocks } from "../../src/lib/research.js";
 import { techRevealed } from "../../src/lib/techFog.js";
+import { MUSEUM_SUPPLIES } from "../../src/lib/museum.js";
 import { ICON_FALLBACK } from "../../src/lib/iconFallback.js";
 import { pixelMarkCells } from "../../src/lib/pixelMark.js";
 
@@ -75,7 +76,18 @@ test("no code or test still points at a removed placeholder", () => {
 test("research icons: the 26 rows with no part picture show their v5 icon", () => {
   const ids = map("12c").map(([k]) => k);
   assert.equal(ids.length, 26);
+  // The three 1970s supplies are Museum-only exhibits now (Andrew, Nov 29,
+  // 2026); they keep the same v5 picture.
+  const museumOnly = ["pwr-altair", "pwr-holt", "pwr-trs80"];
   for (const id of ids) {
+    if (museumOnly.includes(id)) {
+      const ex = MUSEUM_SUPPLIES.find((p) => p.id === id);
+      assert.ok(ex && ex.museumOnly, id);
+      assert.equal(researchItem(id), null, `${id} is no longer a research row`);
+      assert.equal(ex.icon, `/icons/research/${id}.png`);
+      assert.deepEqual(pngSize(pub(ex.icon)), { w: 128, h: 128 }, id);
+      continue;
+    }
     const entry = researchItem(id);
     assert.ok(entry, id);
     assert.equal(researchUnlocks(id).filter((p) => p.icon).length, 0, `${id} opens no pictured part`);
@@ -87,7 +99,7 @@ test("research icons: the 26 rows with no part picture show their v5 icon", () =
   for (const entry of RESEARCH) assert.ok(researchIcon(entry), `${entry.id} has a picture`);
   const withPart = RESEARCH.find((e) => researchUnlocks(e.id)[0]?.icon);
   assert.equal(researchIcon({ ...withPart, icon: "/x.png" }).src, researchUnlocks(withPart.id)[0].icon);
-  assert.equal(RESEARCH.filter((e) => e.icon).length, 26);
+  assert.equal(RESEARCH.filter((e) => e.icon).length, 23);
 });
 
 test("PixelMark is the fallback when a row has no picture", () => {

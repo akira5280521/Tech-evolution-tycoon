@@ -73,7 +73,7 @@ import { FACILITIES, PARTS, REBUILD_SECONDS, buyFieldEngineers as takeFieldEngin
 import { OPENING, readStages } from "@/lib/stages";
 import { noteHubSeen } from "@/lib/hub";
 import { upgradeSaveResearch } from "@/lib/saveUpgrades";
-import { advanceResearch, researchSpeed, buyAwayShift, buyQueueSlot, noteCompanyYear, queueResearch, readResearchData, readTechDone, readTechJob, readTechQueue, startResearch, unqueueResearch } from "@/lib/research";
+import { advanceResearch, researchSpeed, buyAwayShift, buyQueueSlot, noteCompanyYear, queueResearch, readResearchData, readTechDone, readTechJob, readTechQueue, refundMuseumSupplyResearch, startResearch, unqueueResearch } from "@/lib/research";
 import { readGoalsDone, settleGoals } from "@/lib/goals";
 import { applyOrientation } from "@/lib/orientation";
 import { notesUnseen } from "@/lib/releaseNotes";
@@ -235,6 +235,9 @@ function applySavedMeta(state, raw) {
   state.techJob = readTechJob(m.techJob);
   state.techJob2 = readTechJob(m.techJob2);
   state.techQueue = readTechQueue(m.techQueue);
+  // 1970s supplies moved to the Museum: give back the R&D old saves paid for
+  // them, once (the ids are gone afterwards).
+  refundMuseumSupplyResearch(state, m);
   state.companyYear = m.companyYear && Number.isFinite(m.companyYear.year) && Number.isFinite(m.companyYear.at) ? { year: m.companyYear.year, at: m.companyYear.at } : null;
   state.goalsDone = readGoalsDone(m.goalsDone);
   state.boughtX10 = !!m.boughtX10;

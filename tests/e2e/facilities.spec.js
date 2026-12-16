@@ -307,9 +307,8 @@ test("the PC bench: a board, then a CPU for its socket and memory for its slots"
   await open(page, "/facilities/bench", { ...LATE, cash: 1e40, facilities: { mine: {}, cluster: {}, servers: {}, bench: {} } });
   await tipsOff(page);
   const bench = page.locator('[data-facility="bench"]');
-  // The newest few on screen; older parts on request.
-  await expect(bench.locator('[data-part="c-p2"]')).toHaveCount(0);
-  await bench.locator('[data-action="bench-show-all"]').click();
+  // Every reached part is listed (no SHOW OLDER any more, Dec 16, 2026).
+  await expect(bench.locator('[data-action="bench-show-all"]')).toHaveCount(0);
   await expect(bench.locator('[data-part="c-p2"] [data-part-value]')).toContainText("Needs a board with a Slot 1 socket");
   await bench.locator('[data-bench-tab="board"]').click();
   await bench.locator('[data-action="buy-b-440bx"]').click();
@@ -327,7 +326,6 @@ test("bench tabs read strictly oldest to newest, fitting parts badged; a misfit 
   await tipsOff(page);
   const bench = page.locator('[data-facility="bench"]');
   await bench.locator('[data-bench-tab="cpu"]').click();
-  await bench.locator('[data-action="bench-show-all"]').click();
   const ids = await bench.locator("[data-part]").evaluateAll((els) => els.map((e) => e.getAttribute("data-part")));
   expect(ids.indexOf("c-8080")).toBeLessThan(ids.indexOf("c-6502"));
   expect(ids.indexOf("c-6502")).toBeLessThan(ids.indexOf("c-z80"));
@@ -347,6 +345,5 @@ test("the bench names its bottleneck and checks plugs", async ({ page }) => {
   await expect(b.locator("[data-facility-limit]")).toContainText("Bottleneck: CPU");
   await expect(b.locator("[data-bench-build]")).toContainText("Graphics: Raster 4090");
   await b.locator('[data-bench-tab="psu"]').click();
-  await b.locator('[data-action="bench-show-all"]').click();
   await expect(b.locator('[data-part="p-atx250"] [data-part-value]')).toContainText("24-pin");
 });

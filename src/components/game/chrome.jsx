@@ -223,7 +223,8 @@ export default function ScreenShell({ title, subtitle, children, backTo, titleIc
       {/* The page title scrolls away; only money and the ticker stay. */}
       <header className="safe-x border-b-2 border-[var(--game-border)] bg-[var(--game-bg)] px-3 pb-3 pt-2">
         <div className="mx-auto max-w-4xl">
-          {title !== HUB_LABEL && <Breadcrumb title={title} />}
+          {/* The floor bar only on screens that are HQ floors (not MORE > SETTINGS / HOW TO PLAY). */}
+          {title !== HUB_LABEL && floorForPath(location.pathname) && <Breadcrumb title={title} />}
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-center gap-2.5">
               {titleIcon && (

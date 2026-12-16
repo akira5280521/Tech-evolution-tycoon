@@ -2081,18 +2081,16 @@ export function benchTabSoon(reached, later) {
   return later > 0 ? `COMING SOON: ${later} ${later === 1 ? "part comes" : "parts come"} with later eras.` : "COMING SOON";
 }
 
-// The order of a bench tab: the newest few the company's year has reached
-// (plus anything on the bench) stay on screen, older ones behind SHOW OLDER.
-// What shows is listed strictly oldest to newest, then cheapest first
-// (docs/game-rules.md, timeline integrity); parts that fit the PC carry a
-// FITS CURRENT BUILD badge instead of jumping the queue. `fits` stays in the
-// signature for callers that pass it.
-export const BENCH_SHOWN = 6;
-export function benchListOrder(reached, { counts = {}, showAll = false, shown = BENCH_SHOWN } = {}) {
-  const newest = reached.slice().sort((a, b) => b.year - a.year || b.cost - a.cost);
-  const keep = newest.filter((part, i) => showAll || i < shown || (counts[part.id] || 0) > 0);
-  keep.sort((a, b) => a.year - b.year || a.cost - b.cost || a.name.localeCompare(b.name));
-  return { parts: keep, hiddenOld: reached.length - keep.length };
+// The order of a bench tab: every part the company's year has reached,
+// listed strictly oldest to newest, then cheapest first (docs/game-rules.md,
+// timeline integrity; Andrew, Dec 6, 2026: hardware lists were out of year
+// order, so the player had to go past 1980s and 1990s hardware to reach
+// 1970s hardware). The old "newest 6, SHOW N OLDER" collapse hid exactly
+// those older parts, so it is gone. Parts that fit the PC carry a FITS
+// CURRENT BUILD badge instead of jumping the queue (same Dec 6 rule).
+export function benchListOrder(reached) {
+  const parts = reached.slice().sort((a, b) => a.year - b.year || a.cost - b.cost || a.name.localeCompare(b.name));
+  return { parts, hiddenOld: 0 };
 }
 
 // What buying a bench part takes off the bench: every part whose count drops

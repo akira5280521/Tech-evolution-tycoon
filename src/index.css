@@ -437,6 +437,13 @@ img[src*="/icons/"] {
   padding-bottom: calc(var(--tabbar-h, 8rem) + 1rem);
 }
 
+/* GAME stops dead at the top: no pull-down gap, no bounce (Dec 15, 2026;
+   the old pull-to-refresh is gone). The page itself is already
+   overscroll-behavior: none on html and body. */
+.game-root {
+  overscroll-behavior-y: none;
+}
+
 
 
 /* Hide sideways overflow without making a scroll container ("hidden" would

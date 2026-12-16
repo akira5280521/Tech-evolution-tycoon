@@ -108,7 +108,7 @@ export const HOWTO_GUIDES = [
     lines: [
       "The Hardware Museum is in PROGRESS > MUSEUM. It shows every piece of hardware in the game, room by room and decade by decade.",
       "Tap an exhibit to read about it. Dark ones are still to find. Use the search box to filter by name or model; locked pieces stay hidden as ??? and will not match. Finish a room for its badge.",
-      "Some pieces are only exhibits: the keyboards and mice, three workstations in MOTHERBOARDS (the SPARCstation 1, Indigo2 and Indy), and three 1970s power supplies in POWER SUPPLIES (the Altair 8800 linear supply, the Orchard II switching supply and the Model I supply brick) that used to be POWER research. They go on display when your year reaches theirs. A piece whose picture isn't drawn yet shows a placeholder.",
+      "Some pieces are only exhibits: the keyboards and mice, three workstations in MOTHERBOARDS (the SPARCstation 1, Indigo2 and Indy), and three 1970s power supplies in POWER SUPPLIES (the Altair 8800 linear supply, the Orchard II switching supply and the Model I supply brick) that used to be POWER research. If an old save paid to research them, that R&D is given back once when the save loads. They go on display when your year reaches theirs. A piece whose picture isn't drawn yet shows a placeholder.",
     ],
   },
 ];

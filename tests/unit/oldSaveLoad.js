@@ -5,7 +5,7 @@
 // tests can't load it; keep this in step with loadSave when that changes.
 import { migrateSave, remapBestEra } from "../../src/lib/gameSave.js";
 import { grantStarter, migrateFacilities, settleClosedParts } from "../../src/lib/facilities.js";
-import { readTechDone, readTechJob, readTechQueue } from "../../src/lib/research.js";
+import { readTechDone, readTechJob, readTechQueue, refundMuseumSupplyResearch } from "../../src/lib/research.js";
 import { readTutorial } from "../../src/lib/tutorial.js";
 import { cleanLab } from "../../src/lib/empire.js";
 import { upgradeSaveResearch } from "../../src/lib/saveUpgrades.js";
@@ -29,6 +29,7 @@ export function loadLikeGame(raw) {
     bestEra: m.bestEra == null ? null : Math.floor(Number(m.bestEra)),
     news: [],
   };
+  refundMuseumSupplyResearch(state, m);
   settleClosedParts(state);
   grantStarter(state);
   if (state.bestEra != null) state.bestEra = remapBestEra(state.bestEra, prior);

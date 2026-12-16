@@ -937,3 +937,41 @@ export function rescuePunchCardSave(state) {
   pushHeadline(state, "rescue-mark1", "R&D: YOUR FIRST RESEARCH SERVER, AN IRWELL MARK 1, IS RUNNING");
   return true;
 }
+
+// The three 1970s supplies that came inside the first home computers left
+// POWER research for the Museum (Andrew, Nov 29, 2026). Old saves that paid
+// for them get that R&D back, once (Andrew, Dec 16, 2026, 1:25 PM CT). These
+// are the rows as they were from 6fd29c4 (Nov 29, 2026) until they were
+// removed: same rd and year in every build that had them, and the cost curve
+// (RD_COST_SCALE 8, base 1970, doubling every 15 years) never changed, so
+// researchCost() gives exactly what the player paid. The cost depends only on
+// the row, never on the player's state.
+export const MUSEUM_SUPPLY_RESEARCH = {
+  "pwr-altair": { id: "pwr-altair", year: 1975, rd: 3 },
+  "pwr-holt": { id: "pwr-holt", year: 1977, rd: 4 },
+  "pwr-trs80": { id: "pwr-trs80", year: 1977, rd: 4 },
+};
+
+// Refund, from the raw saved lists (readTechDone / readTechJob drop these ids
+// now that the rows are gone). Each id counts once: researched (techDone) or
+// running when the save was written (techJob / techJob2, paid when it
+// started). Queued projects are not paid until they start, so they get
+// nothing. Once refunded the ids are gone from the save, so loading it again
+// refunds nothing: no new save field is needed. Returns the R&D credited.
+export function refundMuseumSupplyResearch(state, raw) {
+  if (!state || !raw || typeof raw !== "object") return 0;
+  const ids = new Set();
+  if (Array.isArray(raw.techDone)) for (const id of raw.techDone) if (typeof id === "string" && MUSEUM_SUPPLY_RESEARCH[id]) ids.add(id);
+  for (const job of [raw.techJob, raw.techJob2]) if (job && typeof job === "object" && MUSEUM_SUPPLY_RESEARCH[job.id]) ids.add(job.id);
+  // A queued one was never paid (it pays when it starts); drop it quietly.
+  if (Array.isArray(state.techQueue)) state.techQueue = state.techQueue.filter((id) => !(typeof id === "string" && MUSEUM_SUPPLY_RESEARCH[id]));
+  if (!ids.size) return 0;
+  let refund = 0;
+  for (const id of ids) refund += researchCost(MUSEUM_SUPPLY_RESEARCH[id]);
+  state.data = (Number(state.data) || 0) + refund;
+  const drop = (id) => typeof id === "string" && !!MUSEUM_SUPPLY_RESEARCH[id];
+  if (Array.isArray(state.techDone)) state.techDone = state.techDone.filter((id) => !drop(id));
+  for (const slot of ["techJob", "techJob2"]) if (state[slot] && drop(state[slot].id)) state[slot] = null;
+  pushHeadline(state, "museum-supply-refund", "1970S SUPPLIES MOVED TO THE MUSEUM: " + refund.toLocaleString("en-US") + " R&D REFUNDED");
+  return refund;
+}

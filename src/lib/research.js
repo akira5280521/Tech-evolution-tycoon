@@ -159,11 +159,6 @@ export const RESEARCH = [
   item({ id: "pwr-mgset", tab: "power", year: 1951, name: "Motor-generator set", spec: "A motor turning a generator: steady power for one machine-room computer", rd: 3, fixedCost: 2, durationMs: 25_000, prereq: null }),
   item({ id: "pwr-ups", tab: "power", year: 1967, name: "Battery UPS", spec: "Rectifier, batteries and inverter: the machine room rides through a power cut", rd: 4, durationMs: 25_000, prereq: "pwr-mgset" }),
   item({ id: "pwr-switch", icon: "/icons/research/pwr-switch.png", tab: "power", year: 1977, name: "Switch-mode supply", spec: "A small switching supply that runs cool, as in the first home computers", rd: 5, durationMs: 25_000, prereq: "pwr-ups" }),
-  // The supplies that came inside the first home computers: shown on the
-  // bench as INCLUDED WITH THIS BOARD.
-  item({ id: "pwr-altair", icon: "/icons/research/pwr-altair.png", tab: "power", year: 1975, name: "Mighty Systems Altair 8800 linear supply", spec: "Three transformers: +8 V at 8 A and ±16 V, unregulated, about 85 W; each card regulates its own", rd: 3, durationMs: 20_000, prereq: null }),
-  item({ id: "pwr-holt", icon: "/icons/research/pwr-holt.png", tab: "power", year: 1977, name: "Orchard II switching supply", spec: "Rod Holt's fanless flyback design: +5 V at 2.5 A, +12 V at 1.5 A, -5 V and -12 V, 38 W in use", rd: 4, durationMs: 20_000, prereq: "pwr-altair" }),
-  item({ id: "pwr-trs80", icon: "/icons/research/pwr-trs80.png", tab: "power", year: 1977, name: "Radio Shed Model I supply", spec: "An external brick: 14 V AC at 1 A and 19.8 V DC at 350 mA; the keyboard unit makes +5, +12 and -5 V", rd: 4, durationMs: 20_000, prereq: "pwr-altair" }),
   item({ id: "pwr-at", tab: "power", year: 1984, name: "AT supply", spec: "Hard-switched AT box, typically under 200 W", rd: 8, durationMs: 20_000, prereq: "pwr-switch" }),
   item({ id: "pwr-atx", tab: "power", year: 1995, name: "ATX supply", spec: "Soft power, 20-pin then 24-pin", rd: 14, durationMs: 35_000, prereq: "pwr-at" }),
   item({ id: "pwr-80", tab: "power", year: 2004, name: "80 Plus", spec: "80% efficient at 20, 50 and 100% load", rd: 20, durationMs: 45_000, prereq: "pwr-atx" }),

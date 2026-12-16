@@ -250,7 +250,6 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
   // Research servers (T3 item 52): machines, room equipment, and a pointer to
   // the Home PC parts on the bench.
   const [serverTab, setServerTab] = useState("machines");
-  const [showAll, setShowAll] = useState(false);
   // A status alert was tapped (RoomStatus onFix): open the tab that lists the
   // part it names, then bring that part's row into view.
   useEffect(() => {
@@ -268,10 +267,8 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
   }, [focus, facility.id]);
   let parts = PARTS.filter((part) => part.fits.includes(facility.id));
   // The bench has close to a hundred parts across 50 years: show one kind at a
-  // time, only what the company's year has reached: the newest few, oldest to
-  // newest (parts that fit the PC carry a FITS CURRENT BUILD badge), and the
-  // older ones on request.
-  let hiddenOld = 0;
+  // time, every part the company's year has reached, oldest to newest (parts
+  // that fit the PC carry a FITS CURRENT BUILD badge).
   let hiddenLater = 0;
   let tabSoon = null;
   if (bench) {
@@ -281,9 +278,7 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
     const reached = all.filter((part) => part.year <= year);
     hiddenLater = all.length - reached.length;
     tabSoon = benchTabSoon(reached.length, hiddenLater);
-    const order = benchListOrder(reached, { counts, showAll, fits: (part) => (counts[part.id] || 0) > 0 || !fitPart(counts, "bench", part.id).reason });
-    hiddenOld = order.hiddenOld;
-    parts = order.parts;
+    parts = benchListOrder(reached).parts;
   }
   // Before Mainframes, the server room only lists the starter machine.
   // Other locked plants show the need, not a wall of greyed parts.
@@ -486,13 +481,6 @@ function Plant({ facility, state, report, business, cash, onBuy, next, onToggleO
             />
           ))}
         </div>
-        {open && bench && hiddenOld > 0 && (
-          <div className="mt-2">
-            <GoldButton dataAttr="bench-show-all" onClick={() => setShowAll(true)}>
-              <span className="font-pixel text-[0.55rem]">SHOW {hiddenOld} OLDER</span>
-            </GoldButton>
-          </div>
-        )}
         {open && bench && hiddenLater > 0 && !tabSoon && (
           <p data-bench-later className="mt-2 break-words font-term text-base leading-5 text-[var(--game-muted)]">
             {hiddenLater} more come with later eras.

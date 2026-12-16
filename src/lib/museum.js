@@ -40,6 +40,17 @@ export const MUSEUM_BOARDS = [
   { id: "b-indy", kind: "board", name: "Silicon Pictures Indy", year: 1993, spec: "1993: a 100 MHz MIPS R4000PC, 16 or 32 MB to start and up to 256 MB, and a video camera on top as standard; the low-cost graphics workstation." },
 ].map((p) => ({ ...p, icon: `/icons/bench/${p.id}.png`, museumOnly: true }));
 
+// The supplies that came inside the first home computers (Andrew, Nov 29,
+// 2026: museum entries only, no spare supply unlock). They used to be POWER
+// research rows that cost R&D and opened nothing. Now they hang in the POWER
+// SUPPLIES room and go on display when the player's year reaches theirs. Each
+// keeps its existing v5 picture from /icons/research/.
+export const MUSEUM_SUPPLIES = [
+  { id: "pwr-altair", kind: "psu", name: "Mighty Systems Altair 8800 linear supply", year: 1975, spec: "1975: three transformers: +8 V at 8 A and ±16 V, unregulated, about 85 W; each card regulates its own. It came inside the Altair 8800 cabinet." },
+  { id: "pwr-holt", kind: "psu", name: "Orchard II switching supply", year: 1977, spec: "1977: Rod Holt's fanless flyback design: +5 V at 2.5 A, +12 V at 1.5 A, -5 V and -12 V, 38 W in use. It came inside the Orchard II." },
+  { id: "pwr-trs80", kind: "psu", name: "Radio Shed Model I supply", year: 1977, spec: "1977: an external brick: 14 V AC at 1 A and 19.8 V DC at 350 mA; the keyboard unit makes +5, +12 and -5 V. It came with the Model I." },
+].map((p) => ({ ...p, icon: `/icons/research/${p.id}.png`, museumOnly: true }));
+
 const benchKinds = (...kinds) => (p) => (p.fits || []).includes("bench") && kinds.includes(p.kind);
 
 // Compact section-bar labels. PERIPHERALS is abbreviated so four tabs fit
@@ -79,7 +90,7 @@ export const WINGS = [
       { id: "displays", name: "DISPLAYS", match: benchKinds("monitor") },
       { id: "sound", name: "SOUND", match: benchKinds("sound") },
       { id: "cards", name: "EXPANSION CARDS", match: benchKinds("addin") },
-      { id: "power", name: "POWER SUPPLIES", match: benchKinds("psu") },
+      { id: "power", name: "POWER SUPPLIES", match: (p) => benchKinds("psu")(p) || (p.museumOnly && p.kind === "psu") },
       { id: "cases", name: "CASES", match: benchKinds("case") },
       { id: "drives", name: "DRIVES", match: benchKinds("drive") },
       { id: "media", name: "STORAGE MEDIA", match: benchKinds("media") },
@@ -132,7 +143,7 @@ export const STATUS_LABEL = { owned: "IN USE", open: "RESEARCHED", retired: "OUT
 export function roomItems(roomId) {
   for (const wing of WINGS) {
     const room = wing.rooms.find((r) => r.id === roomId);
-    if (room) return [...PARTS, ...PERIPHERALS, ...MUSEUM_BOARDS].filter((p) => !p.soon && room.match(p)).sort((a, b) => a.year - b.year);
+    if (room) return [...PARTS, ...PERIPHERALS, ...MUSEUM_BOARDS, ...MUSEUM_SUPPLIES].filter((p) => !p.soon && room.match(p)).sort((a, b) => a.year - b.year);
   }
   return [];
 }
@@ -162,7 +173,7 @@ export function wingCounts(state, wing, { decade = null } = {}) {
 // Every hardware exhibit (parts, peripherals and the Museum-only
 // workstations, nothing still "coming soon").
 export function allExhibits() {
-  return [...PARTS.filter((p) => !p.soon), ...PERIPHERALS, ...MUSEUM_BOARDS];
+  return [...PARTS.filter((p) => !p.soon), ...PERIPHERALS, ...MUSEUM_BOARDS, ...MUSEUM_SUPPLIES];
 }
 
 // Decade chips run from the earliest exhibit through the latest, inclusive,

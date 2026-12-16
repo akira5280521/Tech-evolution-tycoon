@@ -1072,7 +1072,8 @@ export const BENCH_ADDINS = [
   Object.assign(addin("x-langcard", "Orchard Language Card", 1979, "add-langcard", "apple", 0.01, "mem", "1979: 16 KB in slot 0, taking the Orchard II to 64 KB, sold with Pascal."), { researchTab: "memory" }),
   addin("x-softcard", "Microsquish Z-80 SoftCard", 1980, "add-softcard", "apple", 0.012, "cpu", "1980: a Z80 on a card so the Orchard II ran CP/M; Microsquish's best seller that year."),
   addin("x-sixpak", "Aster Research SixPakPlus", 1983, "add-sixpak", "isa8", 0.012, "multi", "1983: memory to 384 KB, a clock, serial, printer and game ports on one card."),
-  addin("x-mpu401", "Rolando MPU-401", 1984, "add-mpu401", "isa8", 0.005, "midi", "1984: a MIDI interface: a box and an 8-bit card, the standard for years."),
+  // A MIDI interface belongs with the sound cards, not the other add-in cards on BOARDS.
+  Object.assign(addin("x-mpu401", "Rolando MPU-401", 1984, "add-mpu401", "isa8", 0.005, "midi", "1984: a MIDI interface: a box and an 8-bit card, the standard for years."), { researchTab: "sound" }),
   addin("x-aboveboard", "Chipwright Above Board", 1985, "add-aboveboard", "isa8", 0.01, "ems", "1985: expanded memory past 640 KB, paged in a window at a time."),
   addin("x-aha1540", "Adaptoid AHA-1540", 1987, "add-aha1540", "isa16", 0.012, "scsi", "1987: a 16-bit SCSI card that moved data without the CPU."),
 ];

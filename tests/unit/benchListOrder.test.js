@@ -2,7 +2,7 @@
 // won't fit says so on its button instead of showing a price.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { PARTS, BENCH_SHOWN, benchListOrder, fitPart, misfitLabel } from "../../src/lib/facilities.js";
+import { PARTS, benchListOrder, fitPart, misfitLabel } from "../../src/lib/facilities.js";
 
 const part = (id) => PARTS.find((p) => p.id === id);
 const fake = (id, year, cost) => ({ id, year, cost, name: id });
@@ -25,13 +25,18 @@ test("the Orchard II CPU tab: 8080, then 6502, then Z80 by year, even though the
   assert.deepEqual(benchListOrder(cpus, { counts, fits }).parts.map((p) => p.id), ["c-8080", "c-6502", "c-z80"]);
 });
 
-test("only the newest few stay on screen until SHOW OLDER; what is on the bench always shows", () => {
-  const list = Array.from({ length: BENCH_SHOWN + 3 }, (_, i) => fake(`p${i}`, 1980 + i, 1));
-  const short = benchListOrder(list, { counts: { p0: 1 } });
-  assert.equal(short.hiddenOld, 2);
-  assert.equal(short.parts[0].id, "p0", "the old part on the bench stays, listed first by year");
-  assert.ok(!short.parts.some((p) => p.id === "p1" || p.id === "p2"));
-  assert.equal(benchListOrder(list, { showAll: true }).hiddenOld, 0);
+// Dec 16, 2026 fix: every reached part is listed, oldest first, so the 1970s
+// parts sit at the top instead of behind SHOW OLDER (Andrew, Dec 6, 2026).
+test("every reached part is listed, oldest first, with nothing hidden behind SHOW OLDER", () => {
+  const list = Array.from({ length: 9 }, (_, i) => fake(`p${i}`, 1980 + i, 1)).reverse();
+  const order = benchListOrder(list, { counts: { p8: 1 } });
+  assert.deepEqual(order.parts.map((p) => p.id), ["p0", "p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"]);
+  assert.equal(order.hiddenOld, 0);
+  const cpus = PARTS.filter((p) => p.fits.includes("bench") && p.kind === "cpu" && p.year <= 1999);
+  const shown = benchListOrder(cpus).parts;
+  assert.equal(shown.length, cpus.length, "a late-1990s CPU tab lists every reached CPU");
+  assert.ok(shown.length > 6);
+  assert.ok(shown[0].year <= 1975, "the oldest 1970s CPU is first");
 });
 
 test("a part that doesn't fit says why on the button, not a price", () => {

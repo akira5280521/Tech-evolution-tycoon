@@ -85,7 +85,7 @@ GENERIC = "b-at"
 
 def boards():
     js = ('import("./src/lib/facilities.js").then(({ PARTS }) => console.log(JSON.stringify('
-          'PARTS.filter((p) => p.kind === "board" && p.fits.includes("bench")).map((p) => [p.id, p.icon, !!p.iconSoon]))))')
+          'PARTS.filter((p) => p.kind === "board" && p.fits.includes("bench")).map((p) => [p.id, p.icon]))))')
     return json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
 
 
@@ -145,9 +145,9 @@ def cut(path):
 def main():
     os.makedirs(OUT, exist_ok=True)
     sizes = {}
-    for pid, icon, soon in boards():
+    for pid, icon in boards():
         path = "public" + icon
-        if pid in HAS_FRONT or soon or not os.path.exists(path):
+        if pid in HAS_FRONT or not os.path.exists(path):
             continue
         im = cut(path)
         save_small(im, f"{OUT}/{pid[2:]}.png")

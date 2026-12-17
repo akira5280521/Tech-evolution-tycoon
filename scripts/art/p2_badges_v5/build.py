@@ -4,6 +4,21 @@ zlib.crc32 seeds only, so rebuilds are byte-identical."""
 import sys, os, math, zlib
 sys.path.insert(0, os.path.dirname(__file__))
 from cpukit import Icon, R, BG
+
+# Never overwrite the shipped icons (Dec 16, 2026): refuse an output folder
+# under public/icons, and skip any path in scripts/art/v5_locked_icons.txt.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from v5_lock import is_locked
+_ICONS = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'public', 'icons'))
+def out_dir(arg):
+    out = os.path.realpath(arg)
+    if out == _ICONS or out.startswith(_ICONS + os.sep):
+        sys.exit('refusing to write into public/icons (%s): those are the shipped, locked icons; pass a folder outside public/' % arg)
+    return out
+def save_guarded(ic, path):
+    if is_locked(path):
+        print('locked, skipped', path); return None
+    return ic.save(path)
 R['polyrod']=[(30,32,42),(48,50,62),(70,72,86),(98,100,114),(136,138,152),(180,182,194)]
 R['chunk']=[(60,66,86),(92,100,124),(130,138,162),(168,176,198),(206,212,228),(232,234,240)]
 R['ofcu']=[(92,40,28),(140,66,40),(188,100,58),(224,140,86),(242,182,128),(250,212,170)]
@@ -137,6 +152,6 @@ ALL+=[('badge-life-%d'%i,(lambda i=i: life_badge(i,'life-%d'%i))) for i in range
 ALL+=[('badge-made-polysilicon',lambda: refined_badge(draw_poly,'bpoly')),('badge-made-ofcopper',lambda: refined_badge(draw_ofcu,'bofcu')),('badge-made-hpge',lambda: refined_badge(draw_hpge,'bhpge'))]
 if __name__=='__main__':
     if len(sys.argv)<2: sys.exit('usage: python3 %s <output dir outside public/> (writes the approved bytes; never point it at public/icons)' % os.path.basename(__file__))
-    out=sys.argv[1]
+    out=out_dir(sys.argv[1])
     os.makedirs(out,exist_ok=True)
-    for n,f in ALL: k=f().save(os.path.join(out,n+'.png')); print(n,k)
+    for n,f in ALL: k=save_guarded(f(),os.path.join(out,n+'.png')); print(n,k)

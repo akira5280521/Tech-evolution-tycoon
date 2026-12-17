@@ -4,6 +4,7 @@ import sys, os, math, zlib
 sys.path.insert(0, os.path.dirname(__file__))
 from cpukit import Icon, R
 from build import fill, inpoly, plaque
+from build import out_dir, save_guarded
 R['cell']=[(16,24,64),(26,40,96),(40,62,130),(62,92,166),(98,130,196)]
 R['hull']=[(92,96,112),(124,128,140),(156,158,166),(186,186,190),(212,210,206),(234,230,222)]
 R['crayred']=[(70,14,20),(110,22,28),(156,34,36),(196,58,50),(226,98,80)]
@@ -262,6 +263,6 @@ B=[('compute-chippewa1','bronze',chippewa1),('compute-gigaflop','bronze',gigaflo
    ('room-upgrades','silver',room_upgrades),('room-plant','silver',room_plant)]
 if __name__=='__main__':
     if len(sys.argv)<2: sys.exit('usage: python3 %s <output dir outside public/> (writes the approved bytes; never point it at public/icons)' % os.path.basename(__file__))
-    out=sys.argv[1]
+    out=out_dir(sys.argv[1])
     os.makedirs(out,exist_ok=True)
-    for n,metal,fn in B: k=badge(metal,fn,n).save(os.path.join(out,'badge-'+n+'.png')); print(n,k)
+    for n,metal,fn in B: k=save_guarded(badge(metal,fn,n),os.path.join(out,'badge-'+n+'.png')); print(n,k)

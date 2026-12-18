@@ -137,12 +137,15 @@ releases were dropped on Dec 8, 2026. The last GitHub release is v0.0.15.
   (Dec 17).
 - **#257** 3F bench: build board with missing-part silhouettes, test lamp
   and snap cue (Dec 17).
+- **#258** 4F machine room motion (Claude), merged on `e975793`
+  (Dec 17, 2026).
 
 ### Next release: 0.0.39
 
 Andrew decided on Dec 17, 2026 to cut **0.0.39** right after **#258**
-(4F machine room motion, Claude's draft) merges. It carries #250-#257 and
-#258, plus the draft fixes below once they are approved and merged.
+(4F machine room motion, Claude) merged. **#258** is merged on `e975793`
+(Dec 17, 2026). 0.0.39 carries #250-#258, plus the draft fixes below once
+they are approved and merged.
 
 ### Approved work in progress (Dec 17, 2026)
 
@@ -221,7 +224,7 @@ hold: do not wire them until Andrew decides the Space Age calls.
 
 Checked Dec 17, 2026:
 
-- **#258** 4F machine room motion (Claude), draft. 0.0.39 follows its merge.
+- **#258** 4F machine room motion (Claude), merged on `e975793` (Dec 17, 2026).
 - **#229** Icon batch D was closed without merging: the 17 ICON_QUEUE parts
   got their v5 SotN art in the v5 hardware wiring (PR #244, Dec 13, 2026).
 - **#67** was closed Dec 9: main already has the 11 live Play Games

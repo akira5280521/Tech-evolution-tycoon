@@ -8,7 +8,7 @@ const standalone = BENCH_BOARDS.filter((b) => !b.builtin);
 const whole = BENCH_BOARDS.filter((b) => b.builtin);
 
 test("every standalone motherboard has a chipset, except the flagged boards with no named chipset", () => {
-  assert.equal(BENCH_BOARDS.length, 139);
+  assert.equal(BENCH_BOARDS.length, 140);
   assert.equal(standalone.length, 89);
   const missing = standalone.filter((b) => typeof b.chipset !== "string" || !b.chipset).map((b) => b.id).sort();
   assert.deepEqual(missing, [...NO_NAMED_CHIPSET].sort());
@@ -16,7 +16,7 @@ test("every standalone motherboard has a chipset, except the flagged boards with
 });
 
 test("whole computers are excluded from the chipset field", () => {
-  assert.equal(whole.length, 50);
+  assert.equal(whole.length, 51);
   assert.deepEqual(whole.filter((b) => b.chipset).map((b) => b.id), []);
   assert.deepEqual(MUSEUM_BOARDS.filter((b) => b.chipset).map((b) => b.id), []);
   for (const id of NO_NAMED_CHIPSET) assert.ok(!BENCH_BOARDS.find((b) => b.id === id).builtin, `${id} is standalone`);

@@ -112,12 +112,20 @@ export function machineLamps(state, room, prevLed = null, status = null) {
   return running ? "green" : "off";
 }
 
+// A refining batch is running: there is a job and its finish time hasn't
+// come yet (a job left past readyAt is done, waiting to be collected).
+export function refiningNow(state, now) {
+  const job = state?.refineJob;
+  if (!job) return false;
+  return Number.isFinite(job.readyAt) && Number.isFinite(now) ? now < job.readyAt : true;
+}
+
 // What the room shows now. `prev` is the last selection shown (or null).
-export function roomSelection(room, state, prev = null) {
+export function roomSelection(room, state, prev = null, now = Date.now()) {
   if (room === "b2") return { tier: heldLevel(warehouseFill(state), FILL_EDGES, prev?.tier) };
   if (room === "1f") {
     return {
-      refining: !!state?.refineJob,
+      refining: refiningNow(state, now),
       sand: 1 + heldLevel(stockRatio(state, "sand"), THIRDS, prev ? prev.sand - 1 : null),
       coils: 1 + heldLevel(stockRatio(state, "copper"), THIRDS, prev ? prev.coils - 1 : null),
       glass: 1 + heldLevel(stockRatio(state, "glass"), FILL_EDGES, prev ? prev.glass - 1 : null),
@@ -132,6 +140,55 @@ export function roomSelection(room, state, prev = null) {
 
 export function selectionKey(sel) {
   return Object.keys(sel).sort().map((k) => `${k}:${sel[k]}`).join(",");
+}
+
+// B2 and 1F hold each picture a little (owner, Dec 17, 2026), on top of
+// the 3% level hysteresis: a new look stays at least MIN_STAY_MS, and the
+// fire stays lit REFINE_COOL_MS after a batch ends, so back-to-back batches
+// or a bin bobbing round an edge never flicker the room. 4F is unchanged.
+export const MIN_STAY_MS = 2000;
+export const REFINE_COOL_MS = 1500;
+const HELD_ROOMS = new Set(["b2", "1f"]);
+
+// The room's view: `{ sel, at, litUntil }`, where `at` is when `sel` went up
+// and `litUntil` keeps the fire lit after a batch. Pass the last view (or
+// null) and `now`; returns the same object when nothing changes.
+export function nextRoomView(room, state, prev, now) {
+  let sel = roomSelection(room, state, prev?.sel ?? null, now);
+  if (!HELD_ROOMS.has(room)) {
+    return prev && selectionKey(prev.sel) === selectionKey(sel) ? prev : { sel, at: now, litUntil: 0 };
+  }
+  let litUntil = prev?.litUntil || 0;
+  if (room === "1f") {
+    if (sel.refining) litUntil = now + REFINE_COOL_MS;
+    else if (now < litUntil) sel = { ...sel, refining: true };
+  }
+  if (!prev) return { sel, at: now, litUntil };
+  const same = selectionKey(sel) === selectionKey(prev.sel);
+  if (same || now - prev.at < MIN_STAY_MS) {
+    return litUntil === prev.litUntil ? prev : { ...prev, litUntil };
+  }
+  return { sel, at: now, litUntil };
+}
+
+// The strip frame a moving layer shows at room-clock frame `clock`. Layers
+// without frames, and every layer under reduced motion, show frame 0.
+export function layerFrame(layer, clock, reduce = false) {
+  if (!layer?.frames || reduce || !Array.isArray(layer.seq) || !layer.seq.length) return 0;
+  const i = ((Math.floor(clock) % layer.seq.length) + layer.seq.length) % layer.seq.length;
+  const f = layer.seq[i];
+  return Number.isInteger(f) && f >= 0 && f < layer.frames ? f : 0;
+}
+
+// One room-clock loop that every strip's sequence divides evenly, so no
+// strip jumps when the clock wraps.
+export function roomLoop(room) {
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  let loop = 1;
+  for (const l of HQ_ROOM_LAYERS[room]?.layers || []) {
+    if (l.frames && l.seq?.length) loop = (loop * l.seq.length) / gcd(loop, l.seq.length);
+  }
+  return loop;
 }
 
 // The layers to draw, back to front.

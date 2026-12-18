@@ -10,11 +10,14 @@ import { supplyCap } from "../../src/lib/empire.js";
 
 const names = (layers) => layers.map((l) => l.src.split("/").pop().replace(".png", ""));
 
-test("B2 and 1F are layered rooms; other floors keep their single picture", () => {
+test("the HQ floors are layered rooms; the workbench keeps its facility room", () => {
   assert.equal(layeredRoom("storage"), "b2");
   assert.equal(layeredRoom("game"), "1f");
   assert.equal(layeredRoom("plants"), "4f");
-  assert.equal(layeredRoom("boost"), null);
+  assert.equal(layeredRoom("progress"), "b1");
+  assert.equal(layeredRoom("rd"), "2f");
+  assert.equal(layeredRoom("boost"), "5f");
+  assert.equal(layeredRoom("bench"), null);
 });
 
 test("levels follow the edges, and hold near an edge until clearly past it", () => {

@@ -5,19 +5,20 @@
 import { HQ_ROOM_LAYERS as V5_ROOM_LAYERS } from "./hqLayers.js";
 import { B1_LAYERS } from "./b1Layers.js";
 import { RD_LAYERS } from "./rdLayers.js";
+import { EXEC_LAYERS } from "./execLayers.js";
 import { RESEARCH } from "./research.js";
 import { ARCHIVE_DECADES, archiveSummary } from "./archiveRoom.js";
 
 // Every layered HQ room: the v5 kit rooms plus B1 (the approved archive
 // picture with its own layers, scripts/art/b1_archives.py).
-export const HQ_ROOM_LAYERS = { ...V5_ROOM_LAYERS, b1: B1_LAYERS, "2f": RD_LAYERS };
+export const HQ_ROOM_LAYERS = { ...V5_ROOM_LAYERS, b1: B1_LAYERS, "2f": RD_LAYERS, "5f": EXEC_LAYERS };
 import { warehouseShelves } from "./warehouse.js";
 import { supplyCap } from "./empire.js";
 import { PARTS, liveCounts } from "./facilities.js";
 import { roomStatus } from "./roomStatus.js";
 
 // HQ floor id to layered room.
-export const LAYERED_ROOMS = { storage: "b2", game: "1f", plants: "4f", progress: "b1", rd: "2f" };
+export const LAYERED_ROOMS = { storage: "b2", game: "1f", plants: "4f", progress: "b1", rd: "2f", boost: "5f" };
 
 // B2 fill tiers: 0-25, 25-50, 50-75 and 75-100% of the warehouse's room.
 export const FILL_EDGES = [0.25, 0.5, 0.75];
@@ -133,6 +134,12 @@ export function researchRunning(state) {
   return [state?.techJob, state?.techJob2].some((j) => j && typeof j === "object" && !(Number(j.progressMs) >= Number(j.durationMs)));
 }
 
+// 5F Executive Suite (owner, Dec 18, 2026): a boost is running. Display only.
+export function boostingNow(state, now) {
+  const until = Number(state?.boostUntil) || 0;
+  return Number.isFinite(now) && now < until;
+}
+
 // A refining batch is running: there is a job and its finish time hasn't
 // come yet (a job left past readyAt is done, waiting to be collected).
 export function refiningNow(state, now) {
@@ -159,6 +166,7 @@ export function roomSelection(room, state, prev = null, now = Date.now(), extra 
     for (const d of ARCHIVE_DECADES) sel[`d${d}`] = a.lit.includes(d) ? 1 : 0;
     return sel;
   }
+  if (room === "5f") return { boosting: boostingNow(state, now) ? 1 : 0 };
   if (room === "2f") {
     return { tier: heldLevel(researchShare(state), FILL_EDGES, prev?.tier), running: researchRunning(state) ? 1 : 0 };
   }
@@ -180,7 +188,7 @@ export function selectionKey(sel) {
 // machine count changing in a burst never flicker the room.
 export const MIN_STAY_MS = 2000;
 export const REFINE_COOL_MS = 1500;
-const HELD_ROOMS = new Set(["b2", "1f", "4f", "b1", "2f"]);
+const HELD_ROOMS = new Set(["b2", "1f", "4f", "b1", "2f", "5f"]);
 
 // The room's view: `{ sel, at, litUntil }`, where `at` is when `sel` went up
 // and `litUntil` keeps the fire lit after a batch. Pass the last view (or

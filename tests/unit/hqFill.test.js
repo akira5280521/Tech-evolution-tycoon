@@ -146,7 +146,7 @@ test("a refining batch counts only until its finish time", () => {
   assert.equal(refiningNow({ refineJob: { id: "x" } }, 5), true, "an old job with no readyAt still shows lit");
 });
 
-test("B2 and 1F hold each look at least 2 s; 4F changes at once", () => {
+test("B2, 1F and 4F hold each look at least 2 s", () => {
   const capOf = (k) => supplyCap({}, k);
   const empty = { supply: {} };
   const full = { supply: { wood: 1e30, paper: 1e30 } };
@@ -163,9 +163,12 @@ test("B2 and 1F hold each look at least 2 s; 4F changes at once", () => {
   let w = nextRoomView("b2", near(0.26), null, 0);
   for (let t = 0; t < 20_000; t += 250) w = nextRoomView("b2", near(t % 500 ? 0.24 : 0.27), w, t);
   assert.equal(w.sel.tier, 1);
-  // 4F is not held
+  // 4F is held too (owner, Dec 17, 2026; it changed at once before)
   const four = nextRoomView("4f", servers({}), null, 0);
   assert.equal(nextRoomView("4f", servers({}), four, 10), four);
+  const one = servers({ tab601: 1 });
+  assert.equal(nextRoomView("4f", one, four, MIN_STAY_MS - 1).sel.tier, 0, "too soon: the empty room stays");
+  assert.equal(nextRoomView("4f", one, four, MIN_STAY_MS).sel.tier, 1);
 });
 
 test("1F stays lit 1.5 s after a batch, so back-to-back batches never go cold", () => {
@@ -205,6 +208,31 @@ test("strip layers: frame 0 is the still, sequences stay in range, one loop fits
   const beacon = HQ_ROOM_LAYERS.b2.layers.find((l) => l.src.endsWith("forklift-beacon.png"));
   assert.deepEqual(beacon.tiers, [1, 2, 3]);
   for (const l of HQ_ROOM_LAYERS["1f"].layers.filter((x) => x.frames)) assert.equal(l.state?.refining, true, l.src);
-  // 4F has no strips (untouched)
-  assert.ok(!HQ_ROOM_LAYERS["4f"].layers.some((l) => l.frames));
+});
+
+test("4F motion: green and amber lamps are strips, the dark machines and cables are still", () => {
+  const four = HQ_ROOM_LAYERS["4f"].layers;
+  const loop = roomLoop("4f");
+  for (const l of four) {
+    const led = l.state?.led;
+    if (led === "green" || led === "amber") {
+      assert.equal(l.frames, led === "green" ? 4 : 2, l.src);
+      assert.equal(l.seq[0], 0, `${l.src} starts on the still`);
+      assert.ok(l.seq.every((f) => Number.isInteger(f) && f >= 0 && f < l.frames), `${l.src} seq in range`);
+      assert.ok(new Set(l.seq).size > 1, `${l.src} moves`);
+      assert.equal(loop % l.seq.length, 0, `${l.src} divides the room loop`);
+      // amber pulses about every 1.7 s on the 70 ms room clock
+      if (led === "amber") assert.equal(l.seq.length * 70, 1680);
+      assert.equal(layerFrame(l, 7, true), 0, "reduced motion holds frame 0");
+    } else {
+      assert.ok(!l.frames, `${l.src} is still`);
+    }
+  }
+  // lamps off: nothing that moves is on show, so the room starts no timer
+  for (const family of ["tab", "room", "rack"]) {
+    for (const tier of [0, 1, 4]) {
+      assert.ok(!roomLayers("4f", { family, tier, led: "off" }).some((l) => l.frames > 1), `${family} ${tier} off is still`);
+    }
+    assert.ok(roomLayers("4f", { family, tier: 4, led: "green" }).some((l) => l.frames > 1), `${family} green moves`);
+  }
 });

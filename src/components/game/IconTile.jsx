@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import { Image } from "@/components/ui/image";
 import { isManaged, money } from "@/lib/gameConfig";
+import { ICON_GRID, hasIconMotion, motionMarks, motionStep } from "@/lib/iconMotion";
+import { useRoomFrame } from "./roomFrame";
 
 // Start a run from pointerup (each finger has its own pointerId) rather than
 // click. Mobile browsers only synthesize click for the first finger, so two
@@ -10,7 +12,43 @@ import { isManaged, money } from "@/lib/gameConfig";
 const TAP_PX = 14;
 const CLICK_GUARD_MS = 500;
 
-export default function IconTile({ cfg, st, onRun, tapHint = false }) {
+// Moving marks over a working row's icon (lib/iconMotion.js). A 128 x 128
+// canvas sits exactly over the icon and is scaled the same way, so the marks
+// land on the icon's own pixel grid. It repaints only when the step changes,
+// on the shared room clock, which stops off-screen, while the app is hidden,
+// and for reduced motion or Room animations off (then the canvas is clear
+// and the icon is exactly the still PNG).
+function IconMotion({ id, cycleStart, cycleMs, active, loop }) {
+  const { frame, ref, reduce } = useRoomFrame(active);
+  const shown = useRef(-2);
+  useEffect(() => {
+    const canvas = ref.current;
+    const ctx = canvas?.getContext?.("2d");
+    if (!ctx) return;
+    const step = active && !reduce ? motionStep(id, { cycleStart, cycleMs, now: Date.now(), loop }) : -1;
+    if (step === shown.current) return;
+    shown.current = step;
+    canvas.dataset.step = String(step);
+    ctx.clearRect(0, 0, ICON_GRID, ICON_GRID);
+    for (const m of motionMarks(id, step)) {
+      ctx.fillStyle = m.c;
+      ctx.fillRect(m.x, m.y, m.w, m.h);
+    }
+  }, [frame, id, cycleStart, cycleMs, active, loop, reduce, ref]);
+  return (
+    <canvas
+      ref={ref}
+      width={ICON_GRID}
+      height={ICON_GRID}
+      aria-hidden="true"
+      data-icon-motion={id}
+      className="pixel-art pointer-events-none absolute left-0.5 top-0.5"
+      style={{ width: "calc(100% - 4px)", height: "calc(100% - 4px)" }}
+    />
+  );
+}
+
+export default function IconTile({ cfg, st, onRun, tapHint = false, cycleMs = 0, stalled = false }) {
   const ref = useRef(null);
   const gestures = useRef(new Map());
   const ignoreClickUntil = useRef(0);
@@ -93,6 +131,16 @@ export default function IconTile({ cfg, st, onRun, tapHint = false }) {
       }`}
     >
       <Image src={cfg.icon} alt="" fittingType="fit" className="pointer-events-none h-full w-full pixel-art" />
+      {hasIconMotion(cfg.id) && (
+        <IconMotion
+          id={cfg.id}
+          cycleStart={st.cycleStart || 0}
+          cycleMs={cycleMs}
+          // A row "making nothing" (out of a material) holds still.
+          active={st.owned > 0 && (isManaged(st) || !!st.running) && !commissioning && !stalled}
+          loop={isManaged(st)}
+        />
+      )}
       {ready && tapHint && (
         <span
           data-tap-run

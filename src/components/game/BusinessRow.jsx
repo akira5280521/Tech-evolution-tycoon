@@ -44,8 +44,22 @@ const BREAKS = [
   ["Mainframes", `Main${SOFT}frames`],
 ];
 
+function softWord(word) {
+  return BREAKS.reduce((text, [whole, soft]) => text.replace(whole, soft), word);
+}
+
+// Each word is its own inline-block, so a name with a space wraps at the
+// space ("Relay / Computers", not "Relay Com- / puters"). A word only
+// hyphenates when it is wider than the whole line by itself.
 function breakable(name) {
-  return BREAKS.reduce((text, [word, soft]) => text.replace(word, soft), name);
+  const words = String(name).split(" ");
+  if (words.length === 1) return softWord(name);
+  return words.map((word, i) => (
+    <Fragment key={i}>
+      {i > 0 ? " " : null}
+      <span className="inline-block max-w-full">{softWord(word)}</span>
+    </Fragment>
+  ));
 }
 
 // How far this business is from its next milestone, as a thin bar under the
@@ -190,7 +204,7 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
       data-laps={st.paidLaps || 0}
       data-help-scope
       className={`era-row ${(st.milestoneAt || 0) > Date.now() - 1500 ? "milestone-flash" : ""} grid grid-cols-[auto_minmax(0,1fr)] items-start border-2 border-[var(--game-border)] bg-[var(--game-card)] shadow-[4px_4px_0_0_#000] sm:grid-cols-[auto_minmax(0,1fr)_auto] ${compact ? "gap-2 p-2" : "gap-3 p-3"}`}>
-      <IconTile cfg={cfg} st={st} onRun={() => onRun(index)} tapHint={tapHint} />
+      <IconTile cfg={cfg} st={st} onRun={() => onRun(index)} tapHint={tapHint} cycleMs={cycle} stalled={shortOf.length > 0 && shortFed <= 0} />
 
       <div className="min-w-0 space-y-2">
         <div className="flex items-start gap-1">
@@ -359,7 +373,9 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
             }`}
           >
             <span className="block truncate">{managed ? "Auto ✓ ON" : "Auto OFF"}</span>
-            <span className="block truncate text-sm leading-4 text-[var(--game-muted)]">{cfg.managerName}</span>
+            {/* The name wraps instead of cutting off ("Keypunch Opera…"). It is
+                the same in both states, so ON/OFF still never moves the row. */}
+            <span data-manager-name className="block break-words text-sm leading-4 text-[var(--game-muted)]">{cfg.managerName}</span>
           </button>
         ) : (
           <button

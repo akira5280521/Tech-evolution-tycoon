@@ -100,7 +100,12 @@ export function CashTicker({ state, cps }) {
         </div>
         <div data-status-line className="flex h-[1.15em] items-baseline gap-2 pr-8 whitespace-nowrap font-term text-[clamp(12px,3.8vw,16px)] leading-[1.15] tabular-nums">
           <span data-era-progress aria-label={era ? `Current era: ${era}` : "Current era"} className="shrink-0 text-[var(--game-muted)]">{era}</span>
-          <span data-cash-rate data-exact={`${fullMoney(cps)}/s`} className="min-w-0 flex-1 truncate text-[var(--game-success)]">{money(cps)}/s income</span>
+          {/* "income" wraps onto a clipped second line when the bar is too
+              narrow, so the rate shows whole ("$1.70M/s") instead of "$1.70M/s i…". */}
+          <span data-cash-rate data-exact={`${fullMoney(cps)}/s`} className="flex h-[1.15em] min-w-0 flex-1 flex-wrap overflow-hidden text-[var(--game-success)]">
+            <span data-cash-rate-value className="min-w-0 truncate">{money(cps)}/s</span>
+            <span data-cash-rate-word className="pl-[0.5ch]"> income</span>
+          </span>
           <span data-rd-points aria-label={`R&D points: ${rdPoints(state.data)}`} className="shrink-0 text-[var(--game-accent)]">R&amp;D {rdPoints(state.data)}</span>
           <span data-calendar-month data-month={when.month} className="shrink-0 text-[var(--game-fg)]">{monthName(when.month)} {when.year}</span>
         </div>

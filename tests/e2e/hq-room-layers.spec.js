@@ -322,3 +322,44 @@ for (const how of ["reduced motion", "Room animations off"]) {
     expectClean(seen);
   });
 }
+
+// 5F Executive Suite (Dec 18, 2026): the banker's lamp off when idle; while a
+// boost runs the ticker rolls and the lamp is lit.
+const suite = (page) => page.locator("[data-hq-floor='boost'] [data-room-layers='5f']");
+
+test("5F idle: the lamp sits off on the table, nothing moves", async ({ page }) => {
+  const seen = await open(page, "/rigs", at("radios"));
+  await tipsOff(page);
+  const room = suite(page);
+  await room.scrollIntoViewIfNeeded();
+  await expect(room).toHaveAttribute("data-room-state", "boosting:0");
+  await expect(room.locator("[data-room-layer]")).toHaveCount(1);
+  await expect(room.locator("[data-room-layer='lamp-off']")).toHaveCount(1);
+  await expect(room).toHaveAttribute("data-room-moving", "0");
+  await expect.poll(() => loaded(room.locator("img"))).toBe(true);
+  expectClean(seen);
+});
+
+test("5F during a boost: the ticker rolls and the lamp is lit", async ({ page }) => {
+  const seen = await open(page, "/rigs", at("radios", { boostUntil: Date.now() + 3_600_000 }));
+  await tipsOff(page);
+  const room = suite(page);
+  await room.scrollIntoViewIfNeeded();
+  await expect(room).toHaveAttribute("data-room-state", "boosting:1");
+  for (const n of ["lamp-on", "lamp-pool", "ticker"]) await expect(room.locator(`[data-room-layer='${n}']`)).toHaveCount(1);
+  expect((await frames(room.locator("[data-room-layer='ticker']"), 2500)).size).toBeGreaterThan(4);
+  expectClean(seen);
+});
+
+for (const how of ["reduced motion", "Room animations off"]) {
+  test(`5F: ${how} holds the ticker on frame 0`, async ({ page }) => {
+    if (how === "reduced motion") await page.emulateMedia({ reducedMotion: "reduce" });
+    const opts = how === "reduced motion" ? undefined : { extra: { "pc-tycoon-prefs-v1": JSON.stringify({ roomAnim: false }) } };
+    const seen = await open(page, "/rigs", at("radios", { boostUntil: Date.now() + 3_600_000 }), opts);
+    await tipsOff(page);
+    const ticker = suite(page).locator("[data-room-layer='ticker']");
+    await ticker.scrollIntoViewIfNeeded();
+    expect([...(await frames(ticker, 1500))]).toEqual(["0"]);
+    expectClean(seen);
+  });
+}

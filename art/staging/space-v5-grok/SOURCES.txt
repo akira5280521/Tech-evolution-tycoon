@@ -1,0 +1,43 @@
+SOURCES - space-icons-v5 (SCRATCH, NOT PUSHED) - Grok Game Dev, Dec 13 2026
+Photos and diagrams: Wikimedia Commons (local 600 px thumbs in ref/).
+
+rockets     File:Aerobee 150 - Smithsonian Air and Space Museum - 2012-05-15.jpg
+            https://commons.wikimedia.org/wiki/File%3AAerobee_150_-_Smithsonian_Air_and_Space_Museum_-_2012-05-15.jpg  [CC BY-SA 2.0]  local ref/rockets_0.jpg
+rockets     File:Aerobee 150 launch assembly section - Smithsonian Air and Space Museum - 2012-05-15 (7276434576).jpg
+            https://commons.wikimedia.org/wiki/File%3AAerobee_150_launch_assembly_section_-_Smithsonian_Air_and_Space_Museum_-_2012-05-15_%287276434576%29.jpg  [CC BY-SA 2.0]  local ref/rockets_1.jpg
+satellites  File:Telstar satellite-CnAM 35181-IMG 5408-gradient.jpg
+            https://commons.wikimedia.org/wiki/File%3ATelstar_satellite-CnAM_35181-IMG_5408-gradient.jpg  [CC BY-SA 3.0 fr]  local ref/satellites_0.jpg
+satellites  File:Telstar 1 replica.jpg
+            https://commons.wikimedia.org/wiki/File%3ATelstar_1_replica.jpg  [CC BY 4.0]  local ref/satellites_1.jpg
+landers     File:Replica Apollo Lunar module, Speyer, 2014.JPG
+            https://commons.wikimedia.org/wiki/File%3AReplica_Apollo_Lunar_module%2C_Speyer%2C_2014.JPG  [CC BY-SA 4.0]  local ref/landers_0.jpg
+landers     File:Apollo 11 astronauts in front of lunar module mockup (48230315347).jpg
+            https://commons.wikimedia.org/wiki/File%3AApollo_11_astronauts_in_front_of_lunar_module_mockup_%2848230315347%29.jpg  [Public domain]  local ref/landers_1.jpg
+shuttles    File:STS orbiter 4-view diagram (EG-0076-07).png
+            https://commons.wikimedia.org/wiki/File%3ASTS_orbiter_4-view_diagram_%28EG-0076-07%29.png  [Public domain]  local ref/shuttles_0.jpg
+shuttles    File:STS-97 International Space Station seen from Space Shuttle Endeavour.jpg
+            https://commons.wikimedia.org/wiki/File%3ASTS-97_International_Space_Station_seen_from_Space_Shuttle_Endeavour.jpg  [Public domain]  local ref/shuttles_1.jpg
+stations    File:STS-134 International Space Station after undocking.jpg
+            https://commons.wikimedia.org/wiki/File%3ASTS-134_International_Space_Station_after_undocking.jpg  [Public domain]  local ref/stations_0.jpg
+stations    File:STS-134 International Space Station seen from Space Shuttle Endeavour.jpg
+            https://commons.wikimedia.org/wiki/File%3ASTS-134_International_Space_Station_seen_from_Space_Shuttle_Endeavour.jpg  [Public domain]  local ref/stations_1.jpg
+boosters    File:Launch of Falcon 9 carrying CRS-6 Dragon (17170624642).jpg
+            https://commons.wikimedia.org/wiki/File%3ALaunch_of_Falcon_9_carrying_CRS-6_Dragon_%2817170624642%29.jpg  [CC0]  local ref/boosters_0.jpg
+boosters    File:Falcon 9 Model Rocket with grid fins and legs (41634625014).jpg
+            https://commons.wikimedia.org/wiki/File%3AFalcon_9_Model_Rocket_with_grid_fins_and_legs_%2841634625014%29.jpg  [CC BY 2.0]  local ref/boosters_1.jpg
+orbitaldc   File:ARTIST CONCEPT - CUTAWAY VIEW SKYLAB 1 ORBITAL WORKSHOP (OWS) (S73-23919).jpg
+            https://commons.wikimedia.org/wiki/File%3AARTIST_CONCEPT_-_CUTAWAY_VIEW_SKYLAB_1_ORBITAL_WORKSHOP_%28OWS%29_%28S73-23919%29.jpg  [Public domain]  local ref/orbitaldc_0.jpg
+orbitaldc   File:Orbital propellant depot 1970 concept (MSFC-9902049).jpg
+            https://commons.wikimedia.org/wiki/File%3AOrbital_propellant_depot_1970_concept_%28MSFC-9902049%29.jpg  [Public domain]  local ref/orbitaldc_1.jpg
+asteroids   File:Solar power satellite from an asteroid.jpg
+            https://commons.wikimedia.org/wiki/File%3ASolar_power_satellite_from_an_asteroid.jpg  [Public domain]  local ref/asteroids_0.jpg
+dyson       File:Dyson Bubble.png
+            https://commons.wikimedia.org/wiki/File%3ADyson_Bubble.png  [CC BY 2.5]  local ref/dyson_0.jpg
+dyson       File:Dyson sphere.png
+            https://commons.wikimedia.org/wiki/File%3ADyson_sphere.png  [CC BY 4.0]  local ref/dyson_1.jpg
+
+Speculative-item basis (no photo exists; design inventions):
+  orbitaldc: refs are NASA PD orbital-workshop / propellant-depot concept art (form language only); concept basis = real 2020s orbital/space data-centre studies (e.g. ESA ASCEND feasibility study) - radiators + solar wings + compute module.
+  asteroids: NASA PD concept "Solar power satellite from an asteroid" (rock + attached spacecraft); NASA Asteroid Redirect Mission concept (craft docked to a boulder).
+  dyson:     Commons "Dyson Bubble.png" (CC BY 2.5) and "Dyson sphere.png" (CC BY 4.0) concept diagrams; Freeman Dyson 1960 swarm concept.
+Code: /workspace/scratch/postmerge-audit/repo src/lib/worldSpace.js (main 422d511; unchanged at origin/main cff3f99)

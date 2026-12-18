@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { hqFloorArt } from "@/lib/hqArt";
-import { HQ_ROOM_LAYERS } from "@/lib/hqLayers";
-import { layerFrame, layeredRoom, nextRoomView, roomLayers, roomLoop, selectionKey } from "@/lib/hqFill";
+import { HQ_ROOM_LAYERS, layerFrame, layeredRoom, nextRoomView, roomLayers, roomLoop, selectionKey } from "@/lib/hqFill";
+import { archiveSummary, archiveWaiting } from "@/lib/archiveRoom";
+import { PREFS_EVENT, readPrefs } from "@/lib/gamePrefs";
 import { StripLayer } from "./RoomStrip";
 import { useRoomFrame } from "./roomFrame";
 import { playerYear } from "@/lib/research";
@@ -20,9 +21,29 @@ const frame = "border-2 border-[var(--game-border-strong)]";
 // It runs only while one of them is on show, and holds frame 0 (the still
 // picture) off-screen, in the background, under a sheet, for reduced motion
 // and with Room animations off.
+// B1's reader: is something new waiting? Museum exhibits not yet opened and
+// cards earned since Progress was last opened, from prefs (read in effects
+// only), checked again when the save or the prefs change.
+function useArchiveWaiting(on, state) {
+  const [waiting, setWaiting] = useState(false);
+  const summary = on ? archiveSummary(state) : null;
+  const key = summary ? `${summary.cardCount}:${summary.foundExhibits.length}` : "";
+  const latest = useRef(summary);
+  latest.current = summary;
+  useEffect(() => {
+    if (!on) return undefined;
+    const check = () => setWaiting(archiveWaiting(latest.current, readPrefs()));
+    check();
+    window.addEventListener(PREFS_EVENT, check);
+    return () => window.removeEventListener(PREFS_EVENT, check);
+  }, [on, key]);
+  return on && waiting;
+}
+
 function LayeredRoom({ floor, room, state, className }) {
   const view = useRef(null);
-  const next = nextRoomView(room, state, view.current, Date.now());
+  const waiting = useArchiveWaiting(room === "b1", state);
+  const next = nextRoomView(room, state, view.current, Date.now(), { waiting });
   useEffect(() => {
     view.current = next;
   });
@@ -43,6 +64,7 @@ function LayeredRoom({ floor, room, state, className }) {
       data-machine-family={sel.family}
       data-machine-lamps={sel.led}
       data-room-state={key}
+      data-archive-waiting={room === "b1" ? (sel.waiting ? "1" : "0") : undefined}
       className={`relative w-full overflow-hidden ${frame} ${className}`}
     >
       <div className="absolute inset-x-0 top-[70%] aspect-[360/200] -translate-y-[70%]">

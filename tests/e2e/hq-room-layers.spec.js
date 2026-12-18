@@ -1,6 +1,9 @@
 // Layered HQ rooms (owner, Dec 7, 2026): B2 fills in four tiers with the
 // warehouse, and 1F swaps to a roaring kiln while a refining batch runs.
 import { test, expect } from "@playwright/test";
+import { HISTORY_CARDS } from "../../src/lib/history.js";
+import { generationCards } from "../../src/lib/generations.js";
+import { archiveSummary } from "../../src/lib/archiveRoom.js";
 import { expectClean, open, tipsOff } from "./helpers.js";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
 import { RESEARCH } from "../../src/lib/research.js";
@@ -198,3 +201,69 @@ for (const how of ["reduced motion", "Room animations off"]) {
     expectClean(seen);
   });
 }
+
+// B1 Archives & Museum (Dec 18, 2026): boxes by share collected, a lamp per
+// completed decade, the archivist's reader only while something waits.
+const everything = () => ({
+  ...at(BUSINESSES[BUSINESSES.length - 1].id),
+  museum: [...HISTORY_CARDS, ...generationCards()].map((c) => c.id),
+});
+const seenAll = (save) => {
+  const a = archiveSummary(save);
+  return { extra: { "pc-tycoon-prefs-v1": JSON.stringify({ museumViewed: a.foundExhibits, archiveSeen: a.cardCount }) } };
+};
+
+test("B1 with everything collected and seen: three box stacks, all ten lamps, no reader", async ({ page }) => {
+  const save = everything();
+  const seen = await open(page, "/rigs", save, seenAll(save));
+  await tipsOff(page);
+  const room = page.locator("[data-hq-floor='progress'] [data-room-layers='b1']");
+  await room.scrollIntoViewIfNeeded();
+  await expect(room).toHaveAttribute("data-room-state", /tier:3/);
+  await expect(room).toHaveAttribute("data-archive-waiting", "0");
+  for (const n of ["boxes-1", "boxes-2", "boxes-3"]) await expect(room.locator(`[data-room-layer='${n}']`)).toHaveCount(1);
+  await expect(room.locator("[data-room-layer^='lamp-']")).toHaveCount(10);
+  await expect(room.locator("[data-room-layer='reader'], [data-room-layer='archivist']")).toHaveCount(0);
+  await expect(room).toHaveAttribute("data-room-moving", "0");
+  await expect.poll(() => loaded(room.locator("img"))).toBe(true);
+  expectClean(seen);
+});
+
+test("B1: a new exhibit not yet opened brings the archivist to the reader, and the screen flickers", async ({ page }) => {
+  const save = everything();
+  const a = archiveSummary(save);
+  const opts = { extra: { "pc-tycoon-prefs-v1": JSON.stringify({ museumViewed: a.foundExhibits.slice(1), archiveSeen: a.cardCount }) } };
+  const seen = await open(page, "/rigs", save, opts);
+  await tipsOff(page);
+  const room = page.locator("[data-room-layers='b1']");
+  await room.scrollIntoViewIfNeeded();
+  await expect(room).toHaveAttribute("data-archive-waiting", "1", { timeout: 6000 });
+  await expect(room.locator("[data-room-layer='archivist']")).toHaveCount(1);
+  expect((await frames(room.locator("[data-room-layer='reader']"), 3000)).size).toBeGreaterThan(1);
+  expectClean(seen);
+});
+
+test("B1: opening Progress marks new cards seen", async ({ page }) => {
+  const save = everything();
+  const a = archiveSummary(save);
+  const opts = { extra: { "pc-tycoon-prefs-v1": JSON.stringify({ museumViewed: a.foundExhibits, archiveSeen: a.cardCount - 2 }) } };
+  const seen = await open(page, "/rigs", save, opts);
+  await tipsOff(page);
+  await expect(page.locator("[data-room-layers='b1']")).toHaveAttribute("data-archive-waiting", "1", { timeout: 6000 });
+  await page.goto("/progress");
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("pc-tycoon-prefs-v1") || "{}").archiveSeen)).toBe(a.cardCount);
+  expectClean(seen);
+});
+
+test("B1: reduced motion holds the reader on frame 0", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const save = everything();
+  const a = archiveSummary(save);
+  const opts = { extra: { "pc-tycoon-prefs-v1": JSON.stringify({ museumViewed: [], archiveSeen: a.cardCount }) } };
+  const seen = await open(page, "/rigs", save, opts);
+  await tipsOff(page);
+  const reader = page.locator("[data-room-layers='b1'] [data-room-layer='reader']");
+  await expect(reader).toHaveCount(1, { timeout: 6000 });
+  expect([...(await frames(reader, 2000))]).toEqual(["0"]);
+  expectClean(seen);
+});

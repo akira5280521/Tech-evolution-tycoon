@@ -38,8 +38,10 @@ const roomSave = (year, facilities) => {
 
 const MINE = { "rack-t12": 1, alder6990: 2, artix5870: 1, raster3060: 3, raster3090: 3, raster4090: 3, psu1600: 10, liquid: 10, ddr4_16: 1 };
 const MINE_NO_POWER = { "rack-t12": 1, raster3090: 3, ddr4_16: 1 };
-const SERVERS_1979 = { cray1: 1 };
-const SERVERS_2012 = { xc30: 1, rack1: 1, rack4: 1, calx: 1 };
+// Powered and cooled (Dec 18, 2026): an unpowered room now holds still and
+// pulses amber instead (servers-shortage.spec.js).
+const SERVERS_1979 = { cray1: 1, ups: 1, freon: 2, disk3380: 2 };
+const SERVERS_2012 = { xc30: 1, rack1: 1, rack4: 1, calx: 1, psu1200: 4, liquid: 4, ups: 3, chiller: 4 };
 const STORAGE = { tab601: 1, tape: 3, ramac: 2, pack2311: 4, pack3330: 3, disk3380: 4 };
 
 const OFF = { extra: { [PREFS_KEY]: JSON.stringify({ roomAnim: false }) } };

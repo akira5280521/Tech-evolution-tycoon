@@ -1,0 +1,48 @@
+// Servers room motion (owner, Dec 18, 2026; PR 5 audit follow-up). The machine
+// room and its storage tab move only while the machines run, and show 4F's
+// amber shortage cue when power or cooling is short:
+//   short   - plantShort() says power or cooling (not disk, RAM or the link),
+//             held until every power and cooling bar reaches SHORT_CLEAR, the
+//             same rule as 4F's lamps (hqFill machineLamps);
+//   running - the room's compute bar is above zero, or every machine is a
+//             tabulator (they need no power and always run).
+// Display only: reads roomStatus() and plantShort(); changes nothing.
+import { PARTS, liveCounts, plantShort, readFacilities } from "./facilities.js";
+import { roomStatus } from "./roomStatus.js";
+import { SHORT_CLEAR } from "./hqFill.js";
+
+// 4F's amber lamp pixels (public/rooms/hq/v5/4f/tab-*-amber.png): the bright
+// and the dim step. The one copy of these colours outside the art.
+export const AMBER_ON = "#fac860";
+export const AMBER_OFF = "#a05014";
+// 4F's pulse: 12 frames bright, 12 dim, on the 24-frame room clock.
+export const AMBER_PULSE = 24;
+
+export function amberLit(frame) {
+  const f = Number.isFinite(frame) ? Math.max(0, Math.floor(frame)) : 0;
+  return f % AMBER_PULSE < AMBER_PULSE / 2;
+}
+
+const KIND = new Map(PARTS.map((p) => [p.id, p.kind]));
+
+export function serversMotion(state, prevShort = false) {
+  const status = roomStatus(state, "servers");
+  const bars = status?.bars || [];
+  const get = (id) => bars.find((b) => b.id === id);
+  const limits = [get("power"), get("cooling")].filter((b) => b && b.need > 0);
+  const gap = plantShort(state, "servers");
+  const below = !!gap && (gap.kind === "power" || gap.kind === "cool");
+  const clear = limits.every((b) => b.made >= b.need * SHORT_CLEAR);
+  const short = below || (!!prevShort && limits.length > 0 && !clear);
+  const counts = liveCounts({ ...state, facilities: readFacilities(state?.facilities) }, "servers");
+  let machines = 0;
+  let tabs = 0;
+  for (const [id, n] of Object.entries(counts)) {
+    if (!(n > 0)) continue;
+    const kind = KIND.get(id);
+    if (kind === "tabulator") tabs += n;
+    if (kind === "tabulator" || kind === "server") machines += n;
+  }
+  const running = (get("compute")?.made || 0) > 0 || (machines > 0 && tabs === machines);
+  return { running, short };
+}

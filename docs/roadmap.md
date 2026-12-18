@@ -139,25 +139,31 @@ releases were dropped on Dec 8, 2026. The last GitHub release is v0.0.15.
   and snap cue (Dec 17).
 - **#258** 4F machine room motion (Claude), merged on `e975793`
   (Dec 17, 2026).
+- **#260** Mega-project badges earned by finishing the project, shortage
+  and recall backward-clock guard, dark rim-lit locked look, and the
+  locked-rim speck fix (Dec 18).
+- **#259** Cleanup: committed graphics proofs removed, 9 approved Space
+  icons staged (not wired), roadmap and names doc refreshed (Dec 18).
 
 ### Next release: 0.0.39
 
 Andrew decided on Dec 17, 2026 to cut **0.0.39** right after **#258**
 (4F machine room motion, Claude) merged. **#258** is merged on `e975793`
-(Dec 17, 2026). 0.0.39 carries #250-#258, plus the draft fixes below once
-they are approved and merged.
+(Dec 17, 2026). **#259** and **#260** merged on Dec 18, 2026 (main
+`37a5e39`). 0.0.39 carries #250-#260 and is cut from main `37a5e39`
+(Dec 18, 2026).
 
 ### Approved work in progress (Dec 17, 2026)
 
 Each is its own branch and PR, and nothing merges without Andrew's OK.
 
-- **Badges, clock safety and locked look** (draft PR): the pr-cable,
+- **#260 Badges, clock safety and locked look** (merged Dec 18, 2026): the pr-cable,
   pr-mainframe and pr-orbital badges become "finish that mega-project" and
   are granted on load to saves that already finished it (Andrew picked
   option A). The shortage and recall timers (`shortage.until`,
   `recall.until`) get backward-clock safety. Locked items get dark rim-lit
   silhouettes with no baked text or logos.
-- **Cleanup, staging and docs** (this draft PR): removes the committed
+- **#259 Cleanup, staging and docs** (merged Dec 18, 2026): removes the committed
   `art/staging/graphics-v5-grok/proofs/` files, stages the 9 approved
   Space-tier v5 icons under `art/staging/space-v5-grok/` without wiring
   them, and refreshes this roadmap and `docs/closed-testing-names.md`.
@@ -172,9 +178,9 @@ Each is its own branch and PR, and nothing merges without Andrew's OK.
   (`jobDone` in `src/lib/empire.js`, about line 1376), the era set-up
   bar (`settleEraBuildClock`), stage timers (`settleStageClock`), the lab
   timers (`settleLabClock`) and boosts (`rewindBoostClock`).
-- **Still open:** the shortage and recall timers (`shortage.until` and
-  `recall.until`, `src/lib/empire.js` about lines 305 and 313). Being
-  fixed in the separate draft PR above.
+- **Fixed in #260:** the shortage and recall timers (`shortage.until` and
+  `recall.until`, `src/lib/empire.js` about lines 305 and 313). Fixed in
+  #260 (merged Dec 18, 2026).
 - **Deferred:** offline project speed (project timers advance by the
   full elapsed time while away, with no away rate, `research.js`
   `progressMs` line) and the two different away caps

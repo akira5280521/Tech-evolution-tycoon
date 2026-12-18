@@ -1,7 +1,9 @@
 import { useCallback, useRef, useState } from "react";
 import { LOBBY_FULL_ROWS, LOBBY_GROW_MS, LOBBY_GROW_STEPS, LOBBY_REST_ROWS, lobbyFor, lobbyWindowPct, pickedFloor } from "@/lib/hqLobby";
 import { useGameState } from "./GameState";
-import { useReducedMotion } from "./roomFrame";
+import { useReducedMotion, useRoomFrame } from "./roomFrame";
+import { StripLayer } from "./RoomStrip";
+import { LOBBY_LOOP, lobbyFrame, lobbyMotionFor } from "@/lib/hqLobbyMotion";
 
 // The replayed click must pass the capture handler of whichever HqLobby is
 // mounted when it lands (the HQ page can remount in its first moments after
@@ -59,6 +61,12 @@ export function useHqLobby() {
 export default function HqLobby({ lobby }) {
   const { state } = useGameState();
   const { era, src } = lobbyFor(state);
+  // Decade motion (lib/hqLobbyMotion.js): the cat, the floor indicator, the
+  // clock and the door glass. Frame 0 is the picture itself; the shared room
+  // clock holds it off-screen, in the background, under a sheet, for reduced
+  // motion and with Room animations off.
+  const motion = lobbyMotionFor(state);
+  const { frame, ref: motionRef, reduce: still } = useRoomFrame(motion.length > 0, undefined, LOBBY_LOOP);
   const rows = lobby.open ? LOBBY_FULL_ROWS : LOBBY_REST_ROWS;
   const ms = lobby.reduce ? 0 : LOBBY_GROW_MS;
   return (
@@ -93,6 +101,25 @@ export default function HqLobby({ lobby }) {
             data-lobby-art={era}
             className="pixel-art absolute inset-x-0 bottom-0 block h-auto w-full max-w-none"
           />
+          <span
+            ref={motionRef}
+            data-lobby-motion={era}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 block w-full"
+            style={{ aspectRatio: "360 / 240" }}
+          >
+            {motion.map((l) => (
+              <StripLayer
+                key={l.src}
+                src={l.src}
+                frames={l.frames}
+                frame={lobbyFrame(l, frame, still)}
+                reduce={still}
+                data-lobby-layer={l.name}
+                style={{ position: "absolute", left: `${(l.x / 360) * 100}%`, top: `${(l.y / 240) * 100}%`, width: `${(l.w / 360) * 100}%`, height: `${(l.h / 240) * 100}%` }}
+              />
+            ))}
+          </span>
         </span>
       </button>
     </section>

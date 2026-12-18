@@ -144,3 +144,62 @@ test("the directory floors match the HQ cards: 5F down to B2", async ({ page }) 
   await expect(page.locator("[data-hq-floor='storage']")).toContainText("WAREHOUSE & SUPPLY VAULT");
   expectClean(seen);
 });
+
+// Lobby motion (Dec 18, 2026): strips over the picture on the room clock.
+async function lobbyFrames(page, name, ms = 3000) {
+  const layer = page.locator(`[data-hq-lobby] [data-lobby-layer='${name}']`);
+  await layer.scrollIntoViewIfNeeded();
+  const seen = new Set();
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    seen.add(await layer.getAttribute("data-strip-frame"));
+    await page.waitForTimeout(80);
+  }
+  return seen;
+}
+
+test("the 1980s lobby: the cat, the elevator arrow and the door glass are motion strips over the picture", async ({ page }) => {
+  const seen = await open(page, "/rigs", at("laptops"));
+  await tipsOff(page);
+  const motion = page.locator("[data-hq-lobby] [data-lobby-motion='1980s']");
+  await expect(motion).toHaveCount(1);
+  for (const n of ["cat", "lamp-l", "door"]) await expect(motion.locator(`[data-lobby-layer='${n}']`)).toHaveCount(1);
+  expect([...(await lobbyFrames(page, "lamp-l", 2500))].sort()).toEqual(["0", "1"]);
+  expectClean(seen);
+});
+
+test("the 1940s lobby: the dial needles swing and the clock ticks", async ({ page }) => {
+  const seen = await open(page, "/rigs", at("relay"));
+  await tipsOff(page);
+  expect((await lobbyFrames(page, "dial-l", 3500)).size).toBe(3);
+  expect((await lobbyFrames(page, "clock", 2500)).size).toBeGreaterThan(1);
+  expectClean(seen);
+});
+
+for (const how of ["reduced motion", "Room animations off"]) {
+  test(`the lobby holds frame 0 (the picture) with ${how}`, async ({ page }) => {
+    if (how === "reduced motion") await page.emulateMedia({ reducedMotion: "reduce" });
+    const opts = how === "reduced motion" ? undefined : { extra: { [PREFS_KEY]: JSON.stringify({ roomAnim: false }) } };
+    const seen = await open(page, "/rigs", at("laptops"), opts);
+    await tipsOff(page);
+    expect([...(await lobbyFrames(page, "lamp-l", 2000))]).toEqual(["0"]);
+    expectClean(seen);
+  });
+}
+
+test("the motion layers ride with the picture when the lobby opens", async ({ page }) => {
+  const seen = await open(page, "/rigs", at("laptops"));
+  await tipsOff(page);
+  const art = page.locator("[data-lobby-art='1980s']");
+  const motion = page.locator("[data-lobby-motion='1980s']");
+  const same = async () => {
+    const [a, m] = await Promise.all([art.boundingBox(), motion.boundingBox()]);
+    return Math.abs(a.x - m.x) < 0.5 && Math.abs(a.y - m.y) < 0.5 && Math.abs(a.width - m.width) < 0.5 && Math.abs(a.height - m.height) < 0.5;
+  };
+  expect(await same()).toBe(true);
+  await page.locator("[data-lobby-toggle]").click();
+  await expect(page.locator("[data-hq-lobby]")).toHaveAttribute("data-lobby-open", "");
+  await page.waitForTimeout(LOBBY_GROW_MS + 100);
+  expect(await same()).toBe(true);
+  expectClean(seen);
+});

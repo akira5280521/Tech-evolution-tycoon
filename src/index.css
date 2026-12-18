@@ -798,6 +798,13 @@ html[data-contrast="high"][data-colorblind="on"] {
 .museum-shadow {
   filter: brightness(0) invert(0.42);
 }
+/* Locked items from a later year (machine room, mine, cluster, R&D > TECH):
+   the rim light is painted per pixel in src/lib/silhouette.js, so no filter.
+   Nearest-neighbor scaling keeps the 1 px rim crisp. */
+.locked-rim {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
 .museum-new-dot {
   position: absolute;
   top: -3px;

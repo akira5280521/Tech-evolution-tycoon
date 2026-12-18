@@ -4,6 +4,7 @@
 // close to the corner color, and what is left is the piece's shape. The CSS
 // filter (.museum-sil / .museum-shadow) then paints that shape one dark shade.
 const cache = new Map();
+const rimCache = new Map();
 const SIZE = 96;
 const TOL = 48;
 
@@ -64,4 +65,64 @@ export function silhouetteOf(src) {
     );
   }
   return cache.get(src);
+}
+
+// Locked-item look (owner, Dec 17, 2026): a dark silhouette with a crisp 1 px
+// rim light, warm on the top-left edges and cool on the lower-right edges.
+// Built per pixel from the same keyed-out shape, so every edge is hard and
+// nothing is blurred. Done in code; no PNG is edited.
+export const RIM_BODY = [0x24, 0x20, 0x3c];
+export const RIM_WARM = [0xc9, 0x94, 0x4a];
+export const RIM_COOL = [0x4f, 0x6f, 0xa8];
+
+function rimOf(maskUrl) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const c = document.createElement("canvas");
+        c.width = SIZE;
+        c.height = SIZE;
+        const g = c.getContext("2d", { willReadFrequently: true });
+        g.imageSmoothingEnabled = false;
+        g.drawImage(img, 0, 0);
+        const d = g.getImageData(0, 0, SIZE, SIZE);
+        const px = d.data;
+        const shape = new Uint8Array(SIZE * SIZE);
+        for (let q = 0; q < SIZE * SIZE; q++) shape[q] = px[q * 4 + 3] >= 128 ? 1 : 0;
+        const solid = (x, y) => x >= 0 && y >= 0 && x < SIZE && y < SIZE && shape[y * SIZE + x] === 1;
+        for (let y = 0; y < SIZE; y++) {
+          for (let x = 0; x < SIZE; x++) {
+            const i = (y * SIZE + x) * 4;
+            if (!shape[y * SIZE + x]) {
+              px[i + 3] = 0;
+              continue;
+            }
+            // Lit side: the pixel above, left, or above-left is outside the shape.
+            const lit = !solid(x, y - 1) || !solid(x - 1, y) || !solid(x - 1, y - 1);
+            // Shadow side: the pixel below, right, or below-right is outside.
+            const shade = !solid(x, y + 1) || !solid(x + 1, y) || !solid(x + 1, y + 1);
+            const col = lit ? RIM_WARM : shade ? RIM_COOL : RIM_BODY;
+            px[i] = col[0];
+            px[i + 1] = col[1];
+            px[i + 2] = col[2];
+            px[i + 3] = 255;
+          }
+        }
+        g.putImageData(d, 0, 0);
+        resolve(c.toDataURL("image/png"));
+      } catch {
+        resolve(maskUrl);
+      }
+    };
+    img.onerror = () => resolve(maskUrl);
+    img.src = maskUrl;
+  });
+}
+
+/** Promise of a data URL: the icon's shape as a dark, rim-lit silhouette. */
+export function rimSilhouetteOf(src) {
+  if (!src || typeof document === "undefined") return Promise.resolve(src);
+  if (!rimCache.has(src)) rimCache.set(src, silhouetteOf(src).then(rimOf));
+  return rimCache.get(src);
 }

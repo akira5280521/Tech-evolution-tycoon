@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
-import { SHORTAGES, creditCycles, dilemmaSpec, resolveDilemma, shortageOn, tickDilemma } from "../../src/lib/empire.js";
+import { SHORTAGES, creditCycles, dilemmaSpec, resolveDilemma, SHORTAGE_MS, shortageOn, tickDilemma } from "../../src/lib/empire.js";
 import { migrateSave } from "../../src/lib/gameSave.js";
 
 const at = (id) => BUSINESSES.findIndex((b) => b.id === id);
@@ -50,7 +50,7 @@ test("paying costs cash; waiting halves the material for ten minutes; ignoring i
   assert.equal(shortageOn(waited, 2000 + 10 * 60 * 1000 + 1), null);
   const wafersRow = at("wafers");
   const a = inEra("gpu", { supply: { wafers: 0, silicon: 1e6 } });
-  const b = inEra("gpu", { supply: { wafers: 0, silicon: 1e6 }, shortage: { key: "wafers", until: 1e12 } });
+  const b = inEra("gpu", { supply: { wafers: 0, silicon: 1e6 }, shortage: { key: "wafers", until: 5000 + SHORTAGE_MS } });
   creditCycles(a, wafersRow, 1, 5000);
   creditCycles(b, wafersRow, 1, 5000);
   assert.ok(Math.abs(b.supply.wafers - a.supply.wafers / 2) < 1e-6);

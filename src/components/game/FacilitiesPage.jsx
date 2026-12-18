@@ -74,7 +74,7 @@ function PartRow({ part, owned, open, cash, onBuy, facilityId, state, best, busi
       <div data-part={part.id} data-part-future className="border-2 border-[var(--game-border)] bg-[var(--game-bg)] p-2" aria-label={`Unknown part from ${part.year}`}>
         <div className="flex items-start gap-2">
           <div className="relative h-14 w-14 shrink-0 overflow-hidden border-2 border-[var(--game-border-strong)] bg-[var(--game-card)]">
-            {part.icon && <MuseumIcon src={part.icon} shade="museum-sil" className="pixel-art h-full w-full scale-[1.4] object-contain" />}
+            {part.icon && <MuseumIcon src={part.icon} shade="locked-rim" className="pixel-art h-full w-full scale-[1.4] object-contain" />}
             <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center font-pixel text-base text-[var(--game-muted)]">?</span>
           </div>
           <div className="min-w-0 flex-1">

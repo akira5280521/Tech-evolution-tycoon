@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { hqFloorArt } from "@/lib/hqArt";
 import { HQ_ROOM_LAYERS } from "@/lib/hqLayers";
-import { layeredRoom, roomLayers, roomSelection, selectionKey } from "@/lib/hqFill";
+import { layerFrame, layeredRoom, nextRoomView, roomLayers, roomLoop, selectionKey } from "@/lib/hqFill";
+import { StripLayer } from "./RoomStrip";
+import { useRoomFrame } from "./roomFrame";
 import { playerYear } from "@/lib/research";
 import { useGameState } from "./GameState";
 
@@ -9,19 +11,32 @@ const frame = "border-2 border-[var(--game-border-strong)]";
 
 // A layered room (B2, 1F, 4F): the 360x200 shell with its prop layers on top,
 // cropped like the single pictures (object-cover, 50% 70%). The layers only
-// change when the fill tier or room state changes, and the box has a fixed
-// height, so nothing below it moves.
+// change when the fill tier or room state changes (B2 and 1F also hold each
+// look at least 2 s, lib/hqFill.js), and the box has a fixed height, so
+// nothing below it moves.
+//
+// Layers with frames (the B2 worker, cat and forklift lamp; the 1F fire,
+// firelight, moulds and stoking worker) are strips on the shared room clock.
+// It runs only while one of them is on show, and holds frame 0 (the still
+// picture) off-screen, in the background, under a sheet, for reduced motion
+// and with Room animations off.
 function LayeredRoom({ floor, room, state, className }) {
-  const [held, setHeld] = useState(null);
-  const sel = roomSelection(room, state, held);
-  const key = selectionKey(sel);
+  const view = useRef(null);
+  const next = nextRoomView(room, state, view.current, Date.now());
   useEffect(() => {
-    if (!held || selectionKey(held) !== key) setHeld(sel);
-  }, [key]);
+    view.current = next;
+  });
+  const sel = next.sel;
+  const key = selectionKey(sel);
   const layers = useMemo(() => roomLayers(room, sel), [room, key]);
+  const moving = layers.some((l) => l.frames > 1);
+  const loop = useMemo(() => roomLoop(room), [room]);
+  const { frame, ref, reduce } = useRoomFrame(moving, undefined, Math.max(2, loop));
   const info = HQ_ROOM_LAYERS[room];
   return (
     <div
+      ref={ref}
+      data-room-moving={moving ? "1" : "0"}
       data-room-layers={room}
       data-fill-tier={sel.tier ?? undefined}
       data-refining={sel.refining === undefined ? undefined : sel.refining ? "1" : "0"}
@@ -32,18 +47,14 @@ function LayeredRoom({ floor, room, state, className }) {
     >
       <div className="absolute inset-x-0 top-[70%] aspect-[360/200] -translate-y-[70%]">
         <img src={info.shell} alt="" width={360} height={200} data-floor-art={floor} className="pixel-art absolute inset-0 h-full w-full" />
-        {layers.map((l) => (
-          <img
-            key={l.src}
-            src={l.src}
-            alt=""
-            width={l.w}
-            height={l.h}
-            data-room-layer={l.src.split("/").pop().replace(".png", "")}
-            className="pixel-art absolute"
-            style={{ left: `${(l.x / 360) * 100}%`, top: `${(l.y / 200) * 100}%`, width: `${(l.w / 360) * 100}%`, height: `${(l.h / 200) * 100}%` }}
-          />
-        ))}
+        {layers.map((l) => {
+          const name = l.src.split("/").pop().replace(".png", "");
+          const style = { left: `${(l.x / 360) * 100}%`, top: `${(l.y / 200) * 100}%`, width: `${(l.w / 360) * 100}%`, height: `${(l.h / 200) * 100}%` };
+          if (l.frames > 1) {
+            return <StripLayer key={l.src} src={l.src} frames={l.frames} frame={layerFrame(l, frame, reduce)} reduce={reduce} data-room-layer={name} style={style} />;
+          }
+          return <img key={l.src} src={l.src} alt="" width={l.w} height={l.h} data-room-layer={name} className="pixel-art absolute" style={style} />;
+        })}
       </div>
     </div>
   );

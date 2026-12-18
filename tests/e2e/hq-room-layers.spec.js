@@ -37,10 +37,10 @@ test("a full warehouse shows B2 at tier 3 with every bay stocked and the overflo
   await tipsOff(page);
   const room = page.locator("[data-room-layers='b2']");
   await expect(room).toHaveAttribute("data-fill-tier", "3");
-  for (const n of ["shelf-low", "shelf-mid", "shelf-top", "bay-floor", "overflow", "forklift-double"]) {
+  for (const n of ["shelf-low", "shelf-mid", "shelf-top", "bay-floor", "overflow", "forklift-full", "cage-stock-3", "forklift-beacon"]) {
     await expect(room.locator(`[data-room-layer='${n}']`)).toHaveCount(1);
   }
-  await expect(room.locator("[data-room-layer='forklift']")).toHaveCount(0);
+  await expect(room.locator("[data-room-layer='forklift'], [data-room-layer='forklift-double']")).toHaveCount(0);
   expectClean(seen);
 });
 
@@ -68,6 +68,63 @@ test("1F is cold with no batch running, and the room strip keeps the old card he
   expect(Math.abs(shell.width - box.width)).toBeLessThan(5);
   expectClean(seen);
 });
+
+// Motion pass (Dec 17, 2026): strips on the room clock, still when it must be.
+const frames = async (loc, ms = 3000) => {
+  const seen = new Set();
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    seen.add(await loc.getAttribute("data-strip-frame"));
+    await loc.page().waitForTimeout(120);
+  }
+  return seen;
+};
+const refining = (over = {}) => at("cpu", { supply: { copper: 5000 }, refineJob: { id: "ofcopper", amount: 100, startedAt: Date.now(), readyAt: far }, ...over });
+
+test("1F moves only while a batch runs: fire, firelight, moulds and the stoking worker", async ({ page }) => {
+  const seen = await open(page, "/rigs", refining());
+  await tipsOff(page);
+  const room = page.locator("[data-room-layers='1f']");
+  await room.scrollIntoViewIfNeeded();
+  await expect(room).toHaveAttribute("data-room-moving", "1");
+  expect((await frames(room.locator("[data-room-layer='firebox-hot']"))).size).toBeGreaterThan(1);
+  expect((await frames(room.locator("[data-room-layer='worker-firelit']"), 4000)).size).toBeGreaterThan(1);
+  expectClean(seen);
+});
+
+test("1F is cold and still once a batch is past its finish time", async ({ page }) => {
+  const seen = await open(page, "/rigs", refining({ refineJob: { id: "ofcopper", amount: 100, startedAt: Date.now() - 60_000, readyAt: Date.now() - 1000 } }));
+  await tipsOff(page);
+  const room = page.locator("[data-room-layers='1f']");
+  await expect(room).toHaveAttribute("data-refining", "0");
+  await expect(room).toHaveAttribute("data-room-moving", "0");
+  await expect(room.locator("[data-strip-frame]")).toHaveCount(0);
+  expectClean(seen);
+});
+
+test("B2: the forklift lamp blinks only while loaded; the cat and worker are strips", async ({ page }) => {
+  const seen = await open(page, "/rigs", at("tubes", { supply: Object.fromEntries(["wood", "paper", "sand", "copper", "glass", "filament"].map((k) => [k, 1e30])) }));
+  await tipsOff(page);
+  const room = page.locator("[data-room-layers='b2']");
+  await room.scrollIntoViewIfNeeded();
+  expect((await frames(room.locator("[data-room-layer='forklift-beacon']"), 2500)).size).toBe(2);
+  await expect(room.locator("[data-room-layer='cat-crate'][data-strip-frame]")).toHaveCount(1);
+  await expect(room.locator("[data-room-layer='worker'][data-strip-frame]")).toHaveCount(1);
+  expectClean(seen);
+});
+
+for (const how of ["reduced motion", "Room animations off"]) {
+  test(`${how} holds every HQ strip on frame 0 (the still picture)`, async ({ page }) => {
+    if (how === "reduced motion") await page.emulateMedia({ reducedMotion: "reduce" });
+    const opts = how === "reduced motion" ? undefined : { extra: { "pc-tycoon-prefs-v1": JSON.stringify({ roomAnim: false }) } };
+    const seen = await open(page, "/rigs", refining(), opts);
+    await tipsOff(page);
+    const fire = page.locator("[data-room-layers='1f'] [data-room-layer='firebox-hot']");
+    await fire.scrollIntoViewIfNeeded();
+    expect([...(await frames(fire, 2000))]).toEqual(["0"]);
+    expectClean(seen);
+  });
+}
 
 const servers = (era, fac) => at(era, { supply: {}, facilities: { servers: fac, bench: {}, mine: {}, cluster: {} } });
 

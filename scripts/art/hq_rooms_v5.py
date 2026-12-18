@@ -287,10 +287,14 @@ def place(room, sprite, ax, ay):
 
 
 # ---------------------------------------------------------------- figures
-def figure(kind, facing=1):
+def figure(kind, facing=1, pose=0):
     """A 44-48 px worker built from posed parts, then finished by hand.
     kind: 'clipboard' (B2 logistics, hi-vis) or 'kiln' (1F, apron, gauntlets,
-    tongs). Local origin: feet on row 46, body centred near x=12."""
+    tongs). Local origin: feet on row 46, body centred near x=12.
+
+    pose (animation frames, Dec 17, 2026; 0 is the still picture):
+    clipboard 1 = looks up from the board, 2 = pencil stroke;
+    kiln 1-3 = the tongs and gauntlets push 1-3 px further into the fire."""
     c = Cells()
     cx = 12
     if kind in ("clipboard", "tech"):
@@ -370,8 +374,13 @@ def figure(kind, facing=1):
         # face: brow shadow, lowered eyes, ear, mouth
         for x in range(cx - 3, cx + 3):
             c.put(x, 5, "skin", 2)
-        c.put(cx - 2, 7, "hair", 1)
-        c.put(cx + 1, 7, "hair", 1)
+        eye = 6 if (kind == "clipboard" and pose == 1) else 7
+        if eye == 6:
+            for x in range(cx - 3, cx + 3):   # brow lifts with the eyes
+                c.put(x, 5, "skin", 3)
+            c.put(cx - 2, 4, "skin", 2)
+        c.put(cx - 2, eye, "hair", 1)
+        c.put(cx + 1, eye, "hair", 1)
         c.put(cx + 3, 6, "skin", 2)
         c.put(cx - 1, 9, "skin", 1)
         c.put(cx, 9, "skin", 1)
@@ -396,8 +405,14 @@ def figure(kind, facing=1):
         c.put(cx - 3, 21, "skin", 3)
         c.put(cx - 2, 21, "skin", 3)
         c.put(cx - 2, 22, "skin", 2)
-        c.put(cx - 1, 20, "yellow", 4)
-        c.put(cx, 19, "yellow", 3)
+        if kind == "clipboard" and pose == 2:
+            c.put(cx - 2, 20, "yellow", 4)   # pencil tip a step left: a stroke
+            c.put(cx - 1, 19, "yellow", 3)
+            c.put(cx - 3, 19, "paper", 1)
+            c.put(cx - 2, 19, "paper", 1)
+        else:
+            c.put(cx - 1, 20, "yellow", 4)
+            c.put(cx, 19, "yellow", 3)
     else:  # kiln
         shirt, legs = ("navy", 2), ("trou", 2)
         # back leg braced, front leg forward: leaning into the work
@@ -447,25 +462,26 @@ def figure(kind, facing=1):
         c.put(cx - 4, 6, "skin", 4)
         # front arm reaching out, long gauntlet
         thick(c, (cx - 4, 12.5), (cx - 7, 18), 3.4, "navy", 3)
-        thick(c, (cx - 7, 18), (cx - 11, 20), 3.6, "leather", 3)
-        thick(c, (cx - 6, 20.5), (cx - 10, 21.5), 3.2, "leather", 2)
+        thick(c, (cx - 7, 18), (cx - 11 - pose, 20), 3.6, "leather", 3)
+        thick(c, (cx - 6, 20.5), (cx - 10 - pose, 21.5), 3.2, "leather", 2)
     if kind == "kiln":
         # the tongs, held out toward the firebox (to the left)
         for i in range(0, 15):
-            x = cx - 12 - i
+            x = cx - 12 - i - pose
             y = 20 + i * 0.32
             c.put(x, round(y), "steel", 4 if i % 4 else 5)
             c.put(x, round(y) + 1, "steel", 2)
-        c.put(cx - 27, 25, "steel", 3)
-        c.put(cx - 27, 24, "steel", 4)
+        c.put(cx - 27 - pose, 25, "steel", 3)
+        c.put(cx - 27 - pose, 24, "steel", 4)
     c.outline()
     if facing < 0:
         c = c.flip()
     return c
 
 
-def sleeping_cat():
-    """Orange tabby, a curled loaf, tail round the front, head on paws."""
+def sleeping_cat(tail=0):
+    """Orange tabby, a curled loaf, tail round the front, head on paws.
+    tail 1-2: the tip lifts and curls (a dreaming twitch); 0 is the still."""
     rows = [
         "....3344....",
         "..23444443..",
@@ -490,6 +506,17 @@ def sleeping_cat():
     for x in (5, 8):
         c.put(x, 2, "cat", 2)
         c.put(x, 3, "cat", 2)
+    if tail:
+        # the tail tip (right end, rows 4-5) lifts off the crate and curls back
+        for p in ((12, 4), (12, 5)):
+            c.c.pop(p, None)
+        c.put(12, 3, "cat", 2)
+        c.put(11, 4, "cat", 2)
+        if tail == 2:
+            c.put(13, 2, "cat", 3)
+            c.put(12, 2, "cat", 4)
+        else:
+            c.put(13, 3, "cat", 3)
     c.outline()
     return c
 
@@ -603,7 +630,7 @@ def wrapped_load(w, h):
     return c
 
 
-def forklift(loaded=False, stack=1):
+def forklift(loaded=False, stack=1, topped=False):
     """A counterbalance forklift, mast at the left, forks forward, empty cab
     (the driver is off with the clipboard). About 2.1 m tall at the mast."""
     c = Cells()
@@ -684,7 +711,25 @@ def forklift(loaded=False, stack=1):
             p = wrapped_load(20, 12)
             oy = 30 - k * 17
             c.c.update(place(None, p, -13, oy).c)
+        if topped:
+            # a loose carton on the top load: full, but still under the mast head
+            c.c.update(place(None, carton(12, 7), -9, 30 - (stack - 1) * 17 - 7).c)
     c.outline()
+    return c
+
+
+def beacon(on=True):
+    """The forklift's amber warning lamp alone, at the forklift's own local
+    coordinates, for the blink strip: lit (frame 0, the still) or dark."""
+    c = Cells()
+    if on:
+        c.put(46, 2, "amber", 3, True)
+        c.put(46, 1, "amber", 4, True)
+        c.put(47, 2, "amber", 2, True)
+    else:
+        c.put(46, 2, "amber", 0, True)
+        c.put(46, 1, "amber", 1, True)
+        c.put(47, 2, "rust", 0, True)
     return c
 
 
@@ -871,8 +916,11 @@ def b2_layers():
     the warehouse fill tiers that show them (0-3)."""
     L = []
 
-    def add(name, sprite, ax, ay, tiers, note):
-        L.append({"name": name, "cells": sprite, "x": ax, "y": ay, "tiers": tiers, "note": note})
+    def add(name, sprite, ax, ay, tiers, note, frames=None, seq=None):
+        rec = {"name": name, "cells": sprite, "x": ax, "y": ay, "tiers": tiers, "note": note}
+        if frames:
+            rec["frames"], rec["seq"] = frames, seq
+        L.append(rec)
 
     # shelf stock per bay and level
     def shelf_stock(level, seed):
@@ -902,42 +950,62 @@ def b2_layers():
                 k += 1
         return s
 
+    # Each tier steps the racks, the cage, the forklift and the overflow pile
+    # together (Dec 17, 2026): 0 bare racks, 1 low shelves, 2 low and middle,
+    # 3 every shelf, the bay floors and the overflow.
     add("shelf-low", shelf_stock(1, 11), 0, 0, [1, 2, 3], "low rack shelves: crates and drums")
-    add("shelf-mid", shelf_stock(2, 23), 0, 0, [1, 2, 3], "middle rack shelves")
-    add("shelf-top", shelf_stock(3, 37), 0, 0, [2, 3], "top rack shelves")
+    add("shelf-mid", shelf_stock(2, 23), 0, 0, [2, 3], "middle rack shelves")
+    add("shelf-top", shelf_stock(3, 37), 0, 0, [3], "top rack shelves")
     floor_bays = Cells()
     for bi, (x0, x1) in enumerate(B2_BAYS):
         w = wrapped_load(x1 - x0 - 14, 14)
         floor_bays.c.update(place(None, w, x0 + 7, FL - 19).c)
     add("bay-floor", floor_bays, 0, 0, [3], "floor level of every bay full")
-    # cage interior
-    cage = Cells()
-    for i, (dx, w, h) in enumerate([(4, 14, 10), (19, 12, 14), (32, 16, 9), (6, 12, 8), (34, 12, 8)]):
-        y = FL - h if i < 3 else FL - 10 - h - [0, 0, 0, 0, 1][i]
-        sp = carton(w, h) if i % 2 == 0 else crate(w, h)
-        cage.c.update(place(None, sp, CAGE[0] + dx, y).c)
-    add("cage-stock", cage, 0, 0, [2, 3], "boxes inside the chain-link cage")
+    # cage interior, filling in three steps
+    boxes = [(4, 14, 10), (19, 12, 14), (32, 16, 9), (6, 12, 8), (34, 12, 8)]
+    for n, count in ((1, 2), (2, 3), (3, 5)):
+        cage = Cells()
+        for i, (dx, w, h) in enumerate(boxes[:count]):
+            y = FL - h if i < 3 else FL - 10 - h
+            sp = carton(w, h) if i % 2 == 0 else crate(w, h)
+            cage.c.update(place(None, sp, CAGE[0] + dx, y).c)
+        add(f"cage-stock-{n}", cage, 0, 0, [n], f"{count} boxes inside the chain-link cage")
     one = Cells()
     one.c.update(place(None, pallet(28), 0, 0).c)
     one.c.update(place(None, crate(14, 10), 3, -10).c)
     add("floor-pallet", one.drop_shadow(5), 102 - 0, FL - 5, [0, 1, 2, 3], "one floor pallet in front of the racks")
     by_cage = Cells()
     by_cage.c.update(place(None, wrapped_load(22, 16), 0, 0).c)
-    add("cage-pallets", by_cage.drop_shadow(21), 136, FL - 21, [2, 3], "extra pallet stacked by the cage")
+    add("cage-pallets", by_cage.drop_shadow(21), 136, FL - 21, [3], "extra pallet stacked by the cage")
     add("forklift", forklift(False).drop_shadow(46), 238, FL - 46, [0], "forklift, forks empty")
-    add("forklift-loaded", forklift(True, 1).drop_shadow(46), 238, FL - 46, [1, 2], "forklift carrying one pallet")
-    add("forklift-double", forklift(True, 2).drop_shadow(46), 238, FL - 46, [3], "forklift with double-stacked pallets")
-    add("worker", figure("clipboard", 1).drop_shadow(47, 5), 197, FL - 47, [0, 1, 2, 3], "logistics worker with a clipboard")
-    add("hand-truck", hand_truck().drop_shadow(40, 4), 291, FL - 40, [0, 1, 2, 3], "iron hand truck")
+    add("forklift-loaded", forklift(True, 1).drop_shadow(46), 238, FL - 46, [1], "forklift carrying one pallet")
+    add("forklift-double", forklift(True, 2).drop_shadow(46), 238, FL - 46, [2], "forklift with two pallets")
+    add("forklift-full", forklift(True, 2, topped=True).drop_shadow(46), 238, FL - 46, [3], "forklift with two pallets and a carton on top")
+    # The amber lamp blinks only while the forklift carries a load.
+    add("forklift-beacon", beacon(True), 238, FL - 46, [1, 2, 3], "forklift warning lamp, blinking while loaded",
+        frames=[beacon(True), beacon(False)], seq=[0] * 7 + [1] * 7)
+    worker = lambda pose: figure("clipboard", 1, pose).drop_shadow(47, 5)
+    add("worker", worker(0), 197, FL - 47, [0, 1, 2, 3], "logistics worker with a clipboard: looks up, makes a mark",
+        frames=[worker(0), worker(1), worker(2)],
+        seq=[0] * 40 + [1] * 14 + [0] * 36 + [2, 2, 0, 0, 2, 2, 0, 0, 2, 2] + [0] * 20)
+    hand = hand_truck().drop_shadow(40, 4)
+    add("hand-truck", hand, 291, FL - 40, [0, 1, 2, 3], "iron hand truck")
+    small = Cells()
+    small.c.update(place(None, crate(16, 13), 0, 0).c)
+    add("overflow-small", small.drop_shadow(13), 306, FL - 13, [2], "one overflow crate beside the hand truck")
     over = Cells()
     over.c.update(place(None, crate(16, 13), 0, 0).c)
     over.c.update(place(None, carton(12, 9), 18, 4).c)
     over.c.update(place(None, crate(13, 11), 2, -11).c)
     add("overflow", over.drop_shadow(13), 306, FL - 13, [3], "overflow crates beside the hand truck")
-    cat = Cells()
-    cat.c.update(place(None, crate(22, 15), 0, 7).c)
-    cat.c.update(place(None, sleeping_cat(), 5, 0).c)
-    add("cat-crate", cat.drop_shadow(22), 336, FL - 22, [0, 1, 2, 3], "front crate with the sleeping shop cat")
+    def cat_crate(tail):
+        cat = Cells()
+        cat.c.update(place(None, crate(22, 15), 0, 7).c)
+        cat.c.update(place(None, sleeping_cat(tail), 5, 0).c)
+        return cat.drop_shadow(22)
+    add("cat-crate", cat_crate(0), 336, FL - 22, [0, 1, 2, 3], "front crate with the sleeping shop cat; the tail twitches now and then",
+        frames=[cat_crate(0), cat_crate(1), cat_crate(2)],
+        seq=[0] * 70 + [1, 1, 2, 2, 1, 1, 2, 2, 1, 1] + [0] * 40)
     return L
 
 
@@ -1036,8 +1104,9 @@ def f1_bench_tools():
     return c
 
 
-def firebox(hot):
-    """What shows in the firebox mouth (x 44-76, y 132-156 in the room)."""
+def firebox(hot, phase=0):
+    """What shows in the firebox mouth (x 44-76, y 132-156 in the room).
+    phase 0-5: the flame tongues rise and fall, coals wink (0 is the still)."""
     c = Cells()
     w, h = 30, 22
     for y in range(h):
@@ -1046,7 +1115,7 @@ def firebox(hot):
             if y < 6 and arch > 1:
                 continue
             if hot:
-                g = h32(x, y, 77)
+                g = h32(x, y, 77 + phase)
                 if y >= h - 5:
                     s = 2 + int(g * 3)         # coals: dark and bright lumps
                     if g > 0.86:
@@ -1054,7 +1123,7 @@ def firebox(hot):
                 else:
                     # tongues: each column has its own height; brightest low
                     # and in the middle, ragged dark red at the tips
-                    hx = 6 + 11 * (0.5 + 0.5 * math.sin(x * 0.75 + 1.3)) * (0.6 + 0.4 * h32(x // 2, 5))
+                    hx = 6 + 11 * (0.5 + 0.5 * math.sin(x * 0.75 + 1.3 + phase * 1.05)) * (0.6 + 0.4 * h32(x // 2, 5 + phase))
                     hx *= 1 - (abs(x - w / 2) / (w / 2)) ** 2 * 0.5
                     top = (h - 5) - hx
                     if y < top:
@@ -1353,20 +1422,34 @@ def f1_fire():
 def f1_layers():
     L = []
 
-    def add(name, sprite, ax, ay, state, note, fire=False):
-        L.append({"name": name, "cells": sprite, "x": ax, "y": ay, "state": state, "note": note, "fire": fire})
+    def add(name, sprite, ax, ay, state, note, fire=False, frames=None, seq=None):
+        rec = {"name": name, "cells": sprite, "x": ax, "y": ay, "state": state, "note": note, "fire": fire}
+        if frames:
+            rec["frames"], rec["seq"] = frames, seq
+        L.append(rec)
 
+    # Everything that moves here moves only while a batch refines; idle is
+    # the still, cold room (Dec 17, 2026).
     add("firebox-cold", firebox(False), 46, 134, {"refining": False}, "cold firebox: ash, one warm coal")
-    add("firebox-hot", firebox(True), 46, 134, {"refining": True}, "roaring firebox while a batch refines", True)
-    glow = Cells()
-    for i in range(4):
-        for x in range(1, 9):
-            for y in range(1, 4):
-                glow.put(i * 11 + x, y, "fire", 4 if (y == 1 and x < 6) else 3, True)
-            glow.put(i * 11 + x, 0, "fire", 2, True)
-    add("moulds-glow", glow, 110, 157, {"refining": True}, "molten metal in the ingot moulds", True)
-    w = figure("kiln", 1).drop_shadow(47, 4)
-    add("worker", w, 85, FL - 47, {}, "kiln worker: apron, gauntlets, tongs into the firebox")
+    hot = [firebox(True, k) for k in range(6)]
+    add("firebox-hot", hot[0], 46, 134, {"refining": True}, "roaring firebox while a batch refines", True,
+        frames=hot, seq=[0, 0, 1, 1, 2, 2, 1, 1, 3, 3, 4, 4, 5, 5, 4, 4, 2, 2, 0, 0, 3, 3, 5, 5])
+
+    def moulds(t):
+        glow = Cells()
+        for i in range(4):
+            for x in range(1, 9):
+                for y in range(1, 4):
+                    hi = (y == 1 and x < 6)
+                    glow.put(i * 11 + x, y, "fire", (4 if hi else 3) + ([0, 1, -1][(t + i) % 3] if t and hi else 0) + (1 if t == 1 and not hi and (x + y) % 2 else 0), True)
+                glow.put(i * 11 + x, 0, "fire", 2, True)
+        return glow
+    add("moulds-glow", moulds(0), 110, 157, {"refining": True}, "molten metal in the ingot moulds, its skin glowing", True,
+        frames=[moulds(0), moulds(1), moulds(2)], seq=[0] * 8 + [1] * 8 + [0] * 8 + [2] * 8)
+    add("worker", figure("kiln", 1).drop_shadow(47, 4), 85, FL - 47, {"refining": False}, "kiln worker resting the tongs: cold room")
+    poses = [figure("kiln", 1, k).drop_shadow(47, 4) for k in range(4)]
+    add("worker-firelit", poses[0], 85, FL - 47, {"refining": True}, "kiln worker stoking: tongs push into the fire and back", True,
+        frames=poses, seq=[0] * 8 + [1] * 3 + [2] * 3 + [3] * 8 + [2] * 3 + [1] * 3)
     for n in (1, 2, 3):
         c = Cells()
         spots = [(0, 0), (12, 0), (6, -10)][:n]
@@ -1825,6 +1908,22 @@ def f4_shows(r, st):
 
 
 # ---------------------------------------------------------------- export
+FIRE_FLICKER = [1.0, 0.86, 1.14]           # firelight strengths, frame 0 = still
+FIRE_FLICKER_SEQ = [0, 0, 0, 1, 1, 0, 0, 2, 2, 2, 0, 0, 1, 1, 1, 0, 2, 2, 0, 0, 0, 1, 0, 2]
+
+
+def write_strip(ims, path):
+    """Frames side by side, cropped to the bounding box of all of them."""
+    boxes = [im.getbbox() for im in ims if im.getbbox()]
+    bb = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+    fw, fh = bb[2] - bb[0], bb[3] - bb[1]
+    strip = Image.new("RGBA", (fw * len(ims), fh), (0, 0, 0, 0))
+    for i, im in enumerate(ims):
+        strip.paste(im.crop(bb), (i * fw, 0))
+    strip.save(path)
+    return bb
+
+
 def export_room(room, shell, layers, light, outdir, fire=None):
     os.makedirs(os.path.join(outdir, "kit", room), exist_ok=True)
     lv = light.build()
@@ -1841,13 +1940,42 @@ def export_room(room, shell, layers, light, outdir, fire=None):
             for x in range(W):
                 if a[x, y] != b[x, y]:
                     f[x, y] = b[x, y]
-        bb = fl.getbbox()
-        fl.crop(bb).save(os.path.join(outdir, "kit", room, "firelight.png"))
+        # The light steps between three strengths (frame 0 = the still), so
+        # the stepped bands on the brick breathe with the fire. Each frame is
+        # the shell as the fire lights it, where any frame differs from cold.
+        frames = []
+        for k, strength in enumerate(FIRE_FLICKER):
+            if k == 0:
+                bf = base_fire
+            else:
+                fk = Light(ambient=0.0)
+                fk.cones = [(x, y, rx, ry, s * strength) for x, y, rx, ry, s in fire.cones]
+                bf = render(shell, lv, fire=fk.build())
+            frames.append(bf)
+        pa = [f.load() for f in frames]
+        lit = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        lp = lit.load()
+        for y in range(CROP[1]):              # the phone never shows lower
+            for x in range(W):
+                if any(p[x, y] != a[x, y] for p in pa):
+                    lp[x, y] = (255, 255, 255, 255)
+        mask = lit.getbbox()
+        ims = []
+        for p in pa:
+            fl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            f = fl.load()
+            for y in range(mask[1], mask[3]):
+                for x in range(mask[0], mask[2]):
+                    if lp[x, y][3]:
+                        f[x, y] = p[x, y]
+            ims.append(fl)
+        bb = write_strip(ims, os.path.join(outdir, "kit", room, "firelight.png"))
         out.append({"file": f"{room}/firelight.png", "x": bb[0], "y": bb[1], "w": bb[2] - bb[0], "h": bb[3] - bb[1],
-                    "note": "kiln firelight on walls and floor (drawn first)", "state": {"refining": True}})
+                    "note": "kiln firelight on walls and floor (drawn first), flickering in three steps", "state": {"refining": True},
+                    "frames": len(FIRE_FLICKER), "seq": FIRE_FLICKER_SEQ})
     expanded = []
     for L in layers:
-        if flv is not None and not L.get("fire") and "refining" not in L.get("state", {}):
+        if flv is not None and not L.get("fire") and "refining" not in L.get("state", {}) and not L.get("frames"):
             cells = place(None, L["cells"], L["x"], L["y"])
             if render(cells, lv, base=base).tobytes() != render(cells, lv, base=base_fire, fire=flv).tobytes():
                 expanded.append({**L, "state": {**L["state"], "refining": False}})
@@ -1855,15 +1983,21 @@ def export_room(room, shell, layers, light, outdir, fire=None):
                 continue
         expanded.append(L)
     for L in expanded:
-        cells = place(None, L["cells"], L["x"], L["y"])
         on_fire = L.get("fire")
         b = base_fire if on_fire else base
-        im = render(cells, lv, base=b, fire=flv if on_fire else None)
-        bb = im.getbbox()
-        crop = im.crop(bb)
         fn = f"{L['name']}.png"
-        crop.save(os.path.join(outdir, "kit", room, fn))
+        if L.get("frames"):
+            ims = [render(place(None, fc, L["x"], L["y"]), lv, base=b, fire=flv if on_fire else None) for fc in L["frames"]]
+            bb = write_strip(ims, os.path.join(outdir, "kit", room, fn))
+        else:
+            cells = place(None, L["cells"], L["x"], L["y"])
+            im = render(cells, lv, base=b, fire=flv if on_fire else None)
+            bb = im.getbbox()
+            crop = im.crop(bb)
+            crop.save(os.path.join(outdir, "kit", room, fn))
         rec = {"file": f"{room}/{fn}", "x": bb[0], "y": bb[1], "w": bb[2] - bb[0], "h": bb[3] - bb[1], "note": L["note"]}
+        if L.get("frames"):
+            rec["frames"], rec["seq"] = len(L["frames"]), L["seq"]
         for k in ("tiers", "state", "family"):
             if k in L:
                 rec[k] = L[k]
@@ -1878,6 +2012,8 @@ def compose(outdir, room, recs, keep, light_shell="shell.png"):
     for r in recs:
         if keep(r):
             sp = Image.open(os.path.join(outdir, "kit", r["file"])).convert("RGBA")
+            if r.get("frames"):
+                sp = sp.crop((0, 0, r["w"], r["h"]))
             im.alpha_composite(sp, (r["x"], r["y"]))
     return im.convert("RGB")
 
@@ -1926,6 +2062,9 @@ def install(repo, outdir="/tmp/hq-rooms-v5"):
                 e["tiers"] = r["tiers"]
             if r.get("state"):
                 e["state"] = r["state"]
+            if r.get("frames"):
+                e["frames"] = r["frames"]
+                e["seq"] = r["seq"]
             layers.append(e)
         rooms[room] = {"shell": f"/rooms/hq/v5/{info['shell']}", "layers": layers}
     lines = ["{"]

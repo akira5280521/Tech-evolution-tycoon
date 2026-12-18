@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { HQ_ROOM_LAYERS } from "../../src/lib/hqLayers.js";
-import { FILL_EDGES, LEVEL_HOLD, SHORT_CLEAR, THIRDS, heldLevel, layeredRoom, machineDensity, machineFamily, machineLamps, roomLayers, roomSelection, selectionKey, warehouseFill } from "../../src/lib/hqFill.js";
+import { FILL_EDGES, LEVEL_HOLD, MIN_STAY_MS, REFINE_COOL_MS, SHORT_CLEAR, THIRDS, heldLevel, layerFrame, layeredRoom, nextRoomView, refiningNow, roomLoop, machineDensity, machineFamily, machineLamps, roomLayers, roomSelection, selectionKey, warehouseFill } from "../../src/lib/hqFill.js";
 import { PARTS } from "../../src/lib/facilities.js";
 import { supplyCap } from "../../src/lib/empire.js";
 
@@ -45,12 +45,15 @@ test("every B2 tier shows its fill, plus the worker, cat, hand truck and one for
   const tiers = [0, 1, 2, 3].map((tier) => names(roomLayers("b2", { tier })));
   for (const t of tiers) {
     for (const always of ["worker", "cat-crate", "hand-truck", "floor-pallet"]) assert.ok(t.includes(always), always);
-    assert.equal(t.filter((n) => n.startsWith("forklift")).length, 1);
+    assert.equal(t.filter((n) => n.startsWith("forklift") && n !== "forklift-beacon").length, 1);
+    assert.ok(t.filter((n) => n.startsWith("cage-stock-")).length <= 1, "one cage fill at a time");
   }
-  assert.ok(!tiers[0].some((n) => n.startsWith("shelf")), "tier 0: empty bays");
-  assert.ok(tiers[1].includes("shelf-low") && tiers[1].includes("shelf-mid") && tiers[1].includes("forklift-loaded"));
-  assert.ok(tiers[2].includes("shelf-top") && tiers[2].includes("cage-stock") && !tiers[2].includes("overflow"));
-  assert.ok(tiers[3].includes("overflow") && tiers[3].includes("bay-floor") && tiers[3].includes("forklift-double"));
+  // Each tier steps racks, cage, forklift and overflow together (Dec 17, 2026).
+  assert.ok(!tiers[0].some((n) => n.startsWith("shelf") || n.startsWith("cage-stock") || n.startsWith("overflow")), "tier 0: empty");
+  assert.ok(tiers[0].includes("forklift") && !tiers[0].includes("forklift-beacon"), "the lamp blinks only while loaded");
+  assert.deepEqual(tiers[1].filter((n) => /^(shelf|cage-stock|overflow|forklift-)/.test(n)).sort(), ["cage-stock-1", "forklift-beacon", "forklift-loaded", "shelf-low"]);
+  assert.deepEqual(tiers[2].filter((n) => /^(shelf|cage-stock|overflow|forklift-)/.test(n)).sort(), ["cage-stock-2", "forklift-beacon", "forklift-double", "overflow-small", "shelf-low", "shelf-mid"]);
+  for (const n of ["shelf-low", "shelf-mid", "shelf-top", "bay-floor", "cage-stock-3", "cage-pallets", "forklift-full", "forklift-beacon", "overflow"]) assert.ok(tiers[3].includes(n), n);
 });
 
 test("1F: the fire, moulds, firelight and lit worker swap in only while refining", () => {
@@ -68,7 +71,7 @@ test("1F: the fire, moulds, firelight and lit worker swap in only while refining
 
 test("1F stock levels read sand, copper and glass against their bins", () => {
   const capOf = (k) => supplyCap({}, k);
-  const sel = roomSelection("1f", { supply: { sand: capOf("sand"), copper: 0, glass: capOf("glass") * 0.6 }, refineJob: { id: "ofcopper", amount: 10, startedAt: 0, readyAt: 1 } });
+  const sel = roomSelection("1f", { supply: { sand: capOf("sand"), copper: 0, glass: capOf("glass") * 0.6 }, refineJob: { id: "ofcopper", amount: 10, startedAt: 0, readyAt: 1e15 } }, null, 1000);
   assert.deepEqual(sel, { refining: true, sand: 3, coils: 1, glass: 3 });
   assert.equal(selectionKey(sel), "coils:1,glass:3,refining:true,sand:3");
 });
@@ -77,7 +80,7 @@ test("every layer's PNG exists at its listed size and sits inside the phone crop
   for (const [room, info] of Object.entries(HQ_ROOM_LAYERS)) {
     for (const l of [{ src: info.shell, x: 0, y: 76, w: 360, h: 200 }, ...info.layers]) {
       const buf = fs.readFileSync(new URL(`../../public${l.src}`, import.meta.url));
-      assert.equal(buf.readUInt32BE(16), l.w, `${l.src} width`);
+      assert.equal(buf.readUInt32BE(16), l.w * (l.frames || 1), `${l.src} width (frames side by side)`);
       assert.equal(buf.readUInt32BE(20), l.h, `${l.src} height`);
       if (l.src === info.shell) continue;
       assert.ok(l.y >= 76 && l.y + l.h <= 168, `${room} ${l.src} rows ${l.y}-${l.y + l.h}`);
@@ -134,4 +137,74 @@ test("every 4F family draws 1, 2, 5 and 8 machines for its tiers, each with gree
       }
     }
   }
+});
+
+test("a refining batch counts only until its finish time", () => {
+  assert.equal(refiningNow({}, 5), false);
+  assert.equal(refiningNow({ refineJob: { readyAt: 10 } }, 5), true);
+  assert.equal(refiningNow({ refineJob: { readyAt: 10 } }, 10), false, "done, waiting to be collected");
+  assert.equal(refiningNow({ refineJob: { id: "x" } }, 5), true, "an old job with no readyAt still shows lit");
+});
+
+test("B2 and 1F hold each look at least 2 s; 4F changes at once", () => {
+  const capOf = (k) => supplyCap({}, k);
+  const empty = { supply: {} };
+  const full = { supply: { wood: 1e30, paper: 1e30 } };
+  let v = nextRoomView("b2", empty, null, 0);
+  assert.equal(v.sel.tier, 0);
+  v = nextRoomView("b2", full, v, MIN_STAY_MS - 1);
+  assert.equal(v.sel.tier, 0, "too soon: the empty room stays");
+  v = nextRoomView("b2", full, v, MIN_STAY_MS);
+  assert.equal(v.sel.tier, 3);
+  const same = nextRoomView("b2", full, v, MIN_STAY_MS + 250);
+  assert.equal(same, v, "nothing changed: same view object");
+  // a bin bobbing round an edge inside the hold and the 3% band never flips
+  const near = (r) => ({ supply: { wood: capOf("wood") * r } });
+  let w = nextRoomView("b2", near(0.26), null, 0);
+  for (let t = 0; t < 20_000; t += 250) w = nextRoomView("b2", near(t % 500 ? 0.24 : 0.27), w, t);
+  assert.equal(w.sel.tier, 1);
+  // 4F is not held
+  const four = nextRoomView("4f", servers({}), null, 0);
+  assert.equal(nextRoomView("4f", servers({}), four, 10), four);
+});
+
+test("1F stays lit 1.5 s after a batch, so back-to-back batches never go cold", () => {
+  const job = (readyAt) => ({ supply: {}, refineJob: { id: "ofcopper", amount: 1, startedAt: 0, readyAt } });
+  let v = nextRoomView("1f", job(10_000), null, 0);
+  assert.equal(v.sel.refining, true);
+  v = nextRoomView("1f", job(10_000), v, 9_750);
+  // batch ends; the next starts 1 s later: the fire never goes out
+  v = nextRoomView("1f", { supply: {} }, v, 10_250);
+  assert.equal(v.sel.refining, true);
+  v = nextRoomView("1f", job(20_000), v, 11_000);
+  assert.equal(v.sel.refining, true);
+  // and a real stop goes cold once the cool-down (and the 2 s stay) pass
+  v = nextRoomView("1f", job(20_000), v, 19_750);
+  v = nextRoomView("1f", { supply: {} }, v, 20_100);
+  assert.equal(v.sel.refining, true, "still inside the cool-down");
+  v = nextRoomView("1f", { supply: {} }, v, 19_750 + REFINE_COOL_MS + 1);
+  assert.equal(v.sel.refining, false);
+});
+
+test("strip layers: frame 0 is the still, sequences stay in range, one loop fits all", () => {
+  for (const room of ["b2", "1f"]) {
+    const strips = HQ_ROOM_LAYERS[room].layers.filter((l) => l.frames);
+    assert.ok(strips.length >= 3, `${room} has moving layers`);
+    const loop = roomLoop(room);
+    for (const l of strips) {
+      assert.ok(l.frames >= 2 && l.seq.length > 0, l.src);
+      assert.equal(l.seq[0], 0, `${l.src} starts on the still`);
+      assert.ok(l.seq.every((f) => Number.isInteger(f) && f >= 0 && f < l.frames), `${l.src} seq in range`);
+      assert.equal(loop % l.seq.length, 0, `${l.src} divides the room loop`);
+      assert.equal(layerFrame(l, 12345, true), 0, "reduced motion holds frame 0");
+      assert.ok(new Set(l.seq).size > 1, `${l.src} actually moves`);
+    }
+  }
+  assert.equal(layerFrame({ src: "x" }, 5), 0, "a still layer");
+  // B2: the lamp only shows with a load; 1F: everything that moves needs a batch
+  const beacon = HQ_ROOM_LAYERS.b2.layers.find((l) => l.src.endsWith("forklift-beacon.png"));
+  assert.deepEqual(beacon.tiers, [1, 2, 3]);
+  for (const l of HQ_ROOM_LAYERS["1f"].layers.filter((x) => x.frames)) assert.equal(l.state?.refining, true, l.src);
+  // 4F has no strips (untouched)
+  assert.ok(!HQ_ROOM_LAYERS["4f"].layers.some((l) => l.frames));
 });

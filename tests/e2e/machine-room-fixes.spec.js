@@ -61,7 +61,7 @@ test("every machine-room tab lists parts oldest first; future parts are silhouet
     await expect(row).toHaveAttribute("data-part-future");
     await expect(row).toContainText("???");
     await expect(row.locator("[data-part-lock]")).toContainText(/Requires (1985|2005)/);
-    await expect(row.locator("img")).toHaveClass(/museum-sil/);
+    await expect(row.locator("img")).toHaveClass(/locked-rim/);
     await expect(row).not.toContainText("Token Ring");
     await expect(row).not.toContainText("chilled-water rack door");
   }

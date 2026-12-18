@@ -117,7 +117,7 @@ test("2016: the mine and cluster mask parts past 2016 as silhouettes, listed by 
     expect(await future.count(), `${room} has future parts`).toBeGreaterThan(0);
     for (const row of await future.all()) {
       await expect(row).toContainText(/\d{4}: \?\?\?/);
-      await expect(row.locator("img")).toHaveClass(/museum-sil/);
+      await expect(row.locator("img")).toHaveClass(/locked-rim/);
     }
   }
   expectClean(seen);

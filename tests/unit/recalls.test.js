@@ -64,12 +64,12 @@ test("riding it out halves that row, live and in batches, for ten minutes", () =
   assert.equal(recallMult(s, "cpu", 2000 + RECALL_MS + 1), 1);
 
   const plain = inEra("multimedia");
-  const hit = inEra("multimedia", { recall: { era: "cpu", until: 1e12 } });
+  const hit = inEra("multimedia", { recall: { era: "cpu", until: 5000 + RECALL_MS } });
   const a = creditCycles(plain, at("cpu"), 1, 5000);
   const b = creditCycles(hit, at("cpu"), 1, 5000);
   assert.ok(Math.abs(b - a / 2) <= a * 1e-9);
   // Other rows are untouched.
-  assert.equal(creditCycles(inEra("multimedia"), at("homepc"), 1, 5000), creditCycles(inEra("multimedia", { recall: { era: "cpu", until: 1e12 } }), at("homepc"), 1, 5000));
+  assert.equal(creditCycles(inEra("multimedia"), at("homepc"), 1, 5000), creditCycles(inEra("multimedia", { recall: { era: "cpu", until: 5000 + RECALL_MS } }), at("homepc"), 1, 5000));
   assert.ok(businessIncomePerSecond(hit, 5000) < businessIncomePerSecond(plain, 5000));
 });
 

@@ -23,7 +23,7 @@ export const HOWTO_GUIDES = [
     always: true,
     lines: [
       `Open ${HUB_LABEL} in the bottom bar and tap RESEARCH SERVERS. Buy the Inland 601 Multiplying Punch: it is cheap, and it starts making R&D points at once.`,
-      "R&D > TECH lists real inventions. Use the search box to filter by name or model. Spend R&D points to research one at a time; the timer keeps going while the app is closed. \"Requires 1985\" means your company hasn't reached that year yet. Finished research is kept when you prestige.",
+      "R&D > TECH lists real inventions. Use the search box to filter by name or model. Spend R&D points to research one at a time; the timer keeps going while the app is closed. \"Requires 1985\" means your company hasn't reached that year yet. Finished research is kept when you prestige. A project or part from a year your company hasn't reached shows as a dark shape with a thin rim of light, its year, ??? and Requires YEAR, never its name or picture.",
       "Once you have a queue slot, ADD TO QUEUE puts a project behind the one that is running. A queued row counts down to when it will start, or says why it is waiting (points, materials, or a project it needs first).",
     ],
   },

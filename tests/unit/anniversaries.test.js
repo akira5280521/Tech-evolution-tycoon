@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
 import { ERA_YEAR } from "../../src/lib/eraYear.js";
-import { businessIncomePerSecond, creditCycles } from "../../src/lib/empire.js";
+import { RECALL_MS, businessIncomePerSecond, creditCycles } from "../../src/lib/empire.js";
 import {
   ANNIVERSARIES, ANNIVERSARY_DAYS, ANNIVERSARY_MULT, anniversariesOn, anniversaryMult, nextAnniversary, ownedAnniversaries,
 } from "../../src/lib/anniversaries.js";
@@ -79,6 +79,6 @@ test("an anniversary and a recall on the same row both apply", () => {
   const s = (extra) => ({ cash: 0, lifetime: 0, biz: BUSINESSES.map((_, k) => ({ owned: k <= i ? 10 : 0, manager: true })), supply: {}, ...extra });
   const on = local(2026, 11, 16);
   const plain = creditCycles(s(), i, 1, local(2026, 11, 30));
-  const both = creditCycles(s({ recall: { era: "cpu", until: on + 1e6 } }), i, 1, on);
+  const both = creditCycles(s({ recall: { era: "cpu", until: on + RECALL_MS } }), i, 1, on);
   assert.ok(Math.abs(both - plain * ANNIVERSARY_MULT * 0.5) <= plain * 1e-9);
 });

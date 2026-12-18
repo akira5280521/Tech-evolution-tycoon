@@ -298,11 +298,19 @@ export const RECALLS = [
   ],
 }));
 export const RECALL_MS = 10 * 60 * 1000;
+export const SHORTAGE_MS = 10 * 60 * 1000;
+
+// A shortage or recall under way, guarded against a clock moved back (same
+// rule as jobDone below). They store only until, and every one lasts ten
+// minutes, so it started at until - 10 min. If the clock now reads more than
+// 5 s before that start, the event counts as over instead of running on.
+const eventOn = (ev, now, length) =>
+  !!ev && now > 0 && now < (ev.until || 0) && !(now < (ev.until || 0) - length - 5000);
 
 // The share a row earns right now: half while it rides out a recall.
 export function recallMult(state, id, now = 0) {
   const r = state?.recall;
-  return r && r.era === id && now > 0 && now < (r.until || 0) ? 0.5 : 1;
+  return r && r.era === id && eventOn(r, now, RECALL_MS) ? 0.5 : 1;
 }
 
 const ALL_DILEMMAS = () => [...DILEMMAS, ...SHORTAGES, ...RECALLS];
@@ -310,7 +318,7 @@ const ALL_DILEMMAS = () => [...DILEMMAS, ...SHORTAGES, ...RECALLS];
 // The material in a shortage right now (its rows make half), or null.
 export function shortageOn(state, now = 0) {
   const sh = state?.shortage;
-  return sh && now > 0 && now < (sh.until || 0) ? sh.key : null;
+  return eventOn(sh, now, SHORTAGE_MS) ? sh.key : null;
 }
 
 // Any event id a save might hold: dilemmas, shortages and recalls.
@@ -1646,10 +1654,13 @@ const LIFE_BADGES = [
   { id: "life-4", legacy: 1e12, need: 1e15, label: "$1.00Qa" },
   { id: "life-5", legacy: 1e15, need: 1e18, label: "$1.00Qi" },
 ];
+// Mega-project badges (owner, Dec 17, 2026): earned by finishing the
+// mega-project of the same name. The older career-earnings and owned-count
+// bars stay only in legacyBadgeIds, for saves from before save version 3.
 const PROJECT_BADGES = [
-  { id: "cable", legacy: 1e10, need: 1e13, label: "$10.00T" },
-  { id: "mainframe", legacy: 1e12, need: 1e15, label: "$1.00Qa" },
-  { id: "orbital", legacyOwned: 25, needOwned: 120 },
+  { id: "cable", legacy: 1e10 },
+  { id: "mainframe", legacy: 1e12 },
+  { id: "orbital", legacyOwned: 25 },
 ];
 
 const MATERIAL_BADGE = 100000;
@@ -1755,18 +1766,16 @@ const BADGE_DEFS = [
   })),
   ...PROJECT_BADGES.map((row) => {
     const project = PROJECTS.find((p) => p.id === row.id);
-    const desc = row.needOwned
-      ? `Own ${row.needOwned} Quantum Servers at once`
-      : `Career earnings reach ${row.label}`;
     return {
       id: `pr-${row.id}`,
       group: "MEGA-PROJECTS",
       name: project.name,
-      desc,
-      era: row.needOwned ? indexOfBusiness("quantum") : undefined,
-      earned: (s) => (row.needOwned
-        ? (s.biz?.[indexOfBusiness("quantum")]?.owned || 0) >= row.needOwned
-        : (s.careerEarnings || 0) >= row.need),
+      desc: `Finish the ${project.name} mega-project`,
+      era: row.id === "orbital" ? indexOfBusiness("quantum") : undefined,
+      // Finishing puts the project in projectsDone, so a save that already
+      // finished it gets the badge on its next load (collectBadges). Earned
+      // badges are stored and never taken away.
+      earned: (s) => (s.projectsDone || []).includes(row.id),
     };
   }),
   {

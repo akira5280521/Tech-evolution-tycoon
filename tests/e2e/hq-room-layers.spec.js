@@ -267,3 +267,58 @@ test("B1: reduced motion holds the reader on frame 0", async ({ page }) => {
   expect([...(await frames(reader, 2000))]).toEqual(["0"]);
   expectClean(seen);
 });
+
+// 2F R&D Lab (Dec 18, 2026): the lab fills with tech research done and comes
+// alive (scopes, lamp, scientist) only while a tech job runs.
+const TECH = RESEARCH.filter((r) => !r.soon).map((r) => r.id);
+// the longest research, so a late-game lab can't finish it during the test
+const LONG = RESEARCH.filter((r) => !r.soon).sort((x, y) => y.durationMs - x.durationMs)[0];
+const techJob = { id: LONG.id, progressMs: 0, durationMs: LONG.durationMs };
+const lab = (page) => page.locator("[data-hq-floor='rd'] [data-room-layers='2f']");
+
+test("2F idle with all research done: every bench prop, the lamp off, nothing moving", async ({ page }) => {
+  const seen = await open(page, "/rigs", at(BUSINESSES[BUSINESSES.length - 1].id, { techDone: TECH }));
+  await tipsOff(page);
+  const room = lab(page);
+  await room.scrollIntoViewIfNeeded();
+  await expect(room).toHaveAttribute("data-room-state", /running:0,tier:3/);
+  for (const n of ["shelf", "crates", "cabinet", "breadboard", "multimeter", "lamp-off"]) await expect(room.locator(`[data-room-layer='${n}']`)).toHaveCount(1);
+  await expect(room.locator("[data-room-layer='scientist'], [data-room-layer^='scope-'], [data-room-layer='lamp-on']")).toHaveCount(0);
+  await expect(room).toHaveAttribute("data-room-moving", "0");
+  await expect.poll(() => loaded(room.locator("img"))).toBe(true);
+  expectClean(seen);
+});
+
+test("2F while a tech job runs: traces sweep, the lamp is lit, the scientist works", async ({ page }) => {
+  const seen = await open(page, "/rigs", at(BUSINESSES[BUSINESSES.length - 1].id, { techDone: TECH.filter((id) => id !== LONG.id), techJob }));
+  await tipsOff(page);
+  const room = lab(page);
+  await room.scrollIntoViewIfNeeded();
+  await expect(room).toHaveAttribute("data-room-state", /running:1/);
+  await expect(room.locator("[data-room-layer='lamp-on']")).toHaveCount(1);
+  await expect(room.locator("[data-room-layer='scientist']")).toHaveCount(1);
+  expect((await frames(room.locator("[data-room-layer='scope-1']"), 2000)).size).toBe(4);
+  expectClean(seen);
+});
+
+test("2F early with a job: scopes and scientist, no tier props yet", async ({ page }) => {
+  const seen = await open(page, "/rigs", at("radios", { techDone: [], techJob }));
+  await tipsOff(page);
+  const room = lab(page);
+  await expect(room).toHaveAttribute("data-room-state", /running:1,tier:0/);
+  await expect(room.locator("[data-room-layer]")).toHaveCount(3);
+  expectClean(seen);
+});
+
+for (const how of ["reduced motion", "Room animations off"]) {
+  test(`2F: ${how} holds the scopes and scientist on frame 0`, async ({ page }) => {
+    if (how === "reduced motion") await page.emulateMedia({ reducedMotion: "reduce" });
+    const opts = how === "reduced motion" ? undefined : { extra: { "pc-tycoon-prefs-v1": JSON.stringify({ roomAnim: false }) } };
+    const seen = await open(page, "/rigs", at("radios", { techDone: [], techJob }), opts);
+    await tipsOff(page);
+    const scope = lab(page).locator("[data-room-layer='scope-1']");
+    await scope.scrollIntoViewIfNeeded();
+    expect([...(await frames(scope, 1500))]).toEqual(["0"]);
+    expectClean(seen);
+  });
+}

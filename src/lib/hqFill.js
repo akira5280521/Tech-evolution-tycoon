@@ -4,18 +4,20 @@
 // layer's anchor come from src/lib/hqLayers.js (scripts/art/hq_rooms_v5.py).
 import { HQ_ROOM_LAYERS as V5_ROOM_LAYERS } from "./hqLayers.js";
 import { B1_LAYERS } from "./b1Layers.js";
+import { RD_LAYERS } from "./rdLayers.js";
+import { RESEARCH } from "./research.js";
 import { ARCHIVE_DECADES, archiveSummary } from "./archiveRoom.js";
 
 // Every layered HQ room: the v5 kit rooms plus B1 (the approved archive
 // picture with its own layers, scripts/art/b1_archives.py).
-export const HQ_ROOM_LAYERS = { ...V5_ROOM_LAYERS, b1: B1_LAYERS };
+export const HQ_ROOM_LAYERS = { ...V5_ROOM_LAYERS, b1: B1_LAYERS, "2f": RD_LAYERS };
 import { warehouseShelves } from "./warehouse.js";
 import { supplyCap } from "./empire.js";
 import { PARTS, liveCounts } from "./facilities.js";
 import { roomStatus } from "./roomStatus.js";
 
 // HQ floor id to layered room.
-export const LAYERED_ROOMS = { storage: "b2", game: "1f", plants: "4f", progress: "b1" };
+export const LAYERED_ROOMS = { storage: "b2", game: "1f", plants: "4f", progress: "b1", rd: "2f" };
 
 // B2 fill tiers: 0-25, 25-50, 50-75 and 75-100% of the warehouse's room.
 export const FILL_EDGES = [0.25, 0.5, 0.75];
@@ -118,6 +120,19 @@ export function machineLamps(state, room, prevLed = null, status = null) {
   return running ? "green" : "off";
 }
 
+// 2F R&D Lab (owner, Dec 18, 2026): the lab fills with the share of the tech
+// tree researched (tech research only), and comes alive while a tech job
+// runs. Display only: reads techDone, techJob and techJob2.
+const TECH_TOTAL = RESEARCH.filter((r) => !r.soon).length;
+const TECH_IDS = new Set(RESEARCH.filter((r) => !r.soon).map((r) => r.id));
+export function researchShare(state) {
+  const done = Array.isArray(state?.techDone) ? new Set(state.techDone.filter((id) => TECH_IDS.has(id))).size : 0;
+  return TECH_TOTAL ? done / TECH_TOTAL : 0;
+}
+export function researchRunning(state) {
+  return [state?.techJob, state?.techJob2].some((j) => j && typeof j === "object" && !(Number(j.progressMs) >= Number(j.durationMs)));
+}
+
 // A refining batch is running: there is a job and its finish time hasn't
 // come yet (a job left past readyAt is done, waiting to be collected).
 export function refiningNow(state, now) {
@@ -144,6 +159,9 @@ export function roomSelection(room, state, prev = null, now = Date.now(), extra 
     for (const d of ARCHIVE_DECADES) sel[`d${d}`] = a.lit.includes(d) ? 1 : 0;
     return sel;
   }
+  if (room === "2f") {
+    return { tier: heldLevel(researchShare(state), FILL_EDGES, prev?.tier), running: researchRunning(state) ? 1 : 0 };
+  }
   if (room === "4f") {
     const m = machineRoom(state);
     return { family: machineFamily(m.newest), tier: machineDensity(m.n), led: machineLamps(state, m, prev?.led) };
@@ -162,7 +180,7 @@ export function selectionKey(sel) {
 // machine count changing in a burst never flicker the room.
 export const MIN_STAY_MS = 2000;
 export const REFINE_COOL_MS = 1500;
-const HELD_ROOMS = new Set(["b2", "1f", "4f", "b1"]);
+const HELD_ROOMS = new Set(["b2", "1f", "4f", "b1", "2f"]);
 
 // The room's view: `{ sel, at, litUntil }`, where `at` is when `sel` went up
 // and `litUntil` keeps the fire lit after a batch. Pass the last view (or

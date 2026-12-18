@@ -7,7 +7,7 @@ import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { PARTS } from "../../src/lib/facilities.js";
 
 const STAGING = new URL("../../art/staging/", import.meta.url);
-const DIRS = readdirSync(STAGING).filter((d) => d.endsWith("-v5-grok") && d !== "graphics-v5-grok" && !d.startsWith("nonhw-")).sort();
+const DIRS = readdirSync(STAGING).filter((d) => d.endsWith("-v5-grok") && d !== "graphics-v5-grok" && d !== "space-v5-grok" && !d.startsWith("nonhw-")).sort();
 const EXPECTED = { "cases-v5-grok": 36, "cooling-v5-grok": 39, "cpus-v5-grok": 92, "monitors-v5-grok": 22, "motherboards-v5-grok": 139, "network-v5-grok": 39, "other-v5-grok": 39, "power-v5-grok": 24, "ram-v5-grok": 62, "server-machines-11a-v5-grok": 36, "server-machines-11b-v5-grok": 27, "server-machines-11c-v5-grok": 43, "sound-v5-grok": 33, "storage-v5-grok": 56 };
 
 // The maps come in three shapes: { id: "icons_v5/KEY_v5sotn.png" }, { id: [key] } or { id: key }, and the

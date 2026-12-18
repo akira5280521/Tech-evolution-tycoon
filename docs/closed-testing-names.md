@@ -3,6 +3,9 @@
 Names only. Written for 0.0.22; synced to the names the live game shows as of
 0.0.36 (Dec 8, 2026): Raster for the graphics maker, ROC Swift for the
 monitors, and the parody product lines Blare, Rayon, Raster Link and WiseMouse.
+Checked again against the code on main 968e3b8 (0.0.38) on Dec 17, 2026, ahead
+of 0.0.39: every name below matches the game except the wording notes under
+"Name check, Dec 17, 2026".
 
 Row titles stay technology names, the way Microprocessors and Graphics Cards
 already do. Company and product names inside the history are parody. Model
@@ -24,7 +27,7 @@ Material rows stay where they are. These are only the new computing rows.
 | Minicomputers | 1965 | Maynard Equipment 8 | DEC PDP-8, introduced 22 March 1965 | 12-bit, diode-transistor logic, about the size of a refrigerator, introductory price about $18,500 |
 | Minicomputers | 1970 | Maynard Equipment 11 | DEC PDP-11/20, introduced 1970 | 16-bit, one Unibus linking processor, memory and devices, a complete system listed at $10,800 |
 | Game Consoles | 1977 | Paddle Arts 2600 | Atari Video Computer System, later called the 2600, on sale 11 September 1977 | MOS 6507 at 1.19 MHz, 128 bytes of RAM, games on cartridges, introductory price $189.95 |
-| Game Consoles | 1983 | Kyoto Family Deck | Nintendo Famicom, 15 July 1983 in Japan. The export Home Deck is the NES, New York test 18 October 1985 | Ricoh 2A03 (a 6502 core) at 1.79 MHz, 2 KB of work RAM |
+| Game Consoles | 1983 | Kyoto Family Deck | Nintendo Famicom, 15 July 1983 in Japan. The export Home Deck is the NES, New York test 18 October 1985 | Ricochet 2A03 (a 6502 core) at 1.79 MHz, 2 KB of work RAM |
 | Game Consoles | 1994 | Silverdisc Station | Sony PlayStation, 3 December 1994 in Japan | MIPS R3000A at 33.8688 MHz, 2 MB of main RAM, 1 MB of video RAM, games on CD |
 | Dial-up Web | 1991 | (no company; the lab stays CERN) | First public website, info.cern.ch, 6 August 1991 | One page, served from Tim Berners-Lee's machine at CERN |
 | Dial-up Web | 1994 | Mainsail Navigator, and a Stateside 28.8 modem | Netscape Navigator 1.0, December 1994, and a V.34 modem | Pictures and links in the browser. The modem moves 28.8 kbit/s over a phone line |
@@ -36,6 +39,21 @@ Material rows stay where they are. These are only the new computing rows.
 Suggested manager titles, if the row needs one: Relay Clerk, Mainframe
 Operator, Minicomputer Technician, Cartridge Librarian, Modem Wrangler,
 Datacenter Tech, Handset Lead, Accelerator Keeper.
+
+## Name check, Dec 17, 2026 (main 968e3b8, 0.0.38)
+
+- Game Consoles 1983: "Ricoh 2A03" is now **Ricochet 2A03**, the parody
+  decided on Nov 30, 2026. The game text itself (src/lib/history.js) says
+  only "A 2A03 chip, built on a 6502 core", with no maker name.
+- Game Consoles 1994: this list says "Silverdisc Station"; the game writes
+  "Silverdisc's Station". Same name, noted only.
+- Relay Computers 1944: this list says "Inland Automatic Sequencer"; the
+  game writes "Inland Business Machines' Automatic Sequencer". Same name.
+- Cloud Datacenters 2006: "Canopy Bucket" is a list label; the game says
+  "Canopy's bucket storage". "Canopy Instances" matches.
+- Ledger I (UNIVAC I) is still only a phase 1 note here; it is not in src/.
+- "Alder 32" matches the research row; the 2017 and 2019 server chips are
+  "Alder Epic 7601/7742", which Andrew kept on Dec 8, 2026.
 
 ## Calls made on purpose
 

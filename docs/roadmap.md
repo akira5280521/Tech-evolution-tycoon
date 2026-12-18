@@ -6,17 +6,31 @@ Planned updates, in order. Each one is meant to ship on its own. Nothing in
 ships, move it to "Done" and list the next items under "Coming soon" in the
 release notes (see `docs/release-notes-template.md`).
 
-Refreshed Dec 8, 2026, to match the real state: 0.0.36 is in Google Play
-closed testing, and releases are the Play AAB only. Brought up to date with
-main on Dec 9, 2026 (everything merged since 0.0.36 is under "Merged since
-0.0.36" below).
+Refreshed Dec 17, 2026 (main 968e3b8): the current closed-test build is
+0.0.38 ("Test build .19", uploaded Dec 15, 2026), and releases are the Play
+AAB only. Earlier refreshes: Dec 8 and Dec 9, 2026.
 
 ## Done
 
-Every release up to 0.0.36, newest first. Player-facing notes for each are
+Every release up to 0.0.38, newest first. Player-facing notes for each are
 in `docs/releases/`. The detailed notes kept from earlier versions of this
 roadmap are in the appendix at the end.
 
+- **0.0.38** (main 49638c8; version bump #243, merged Dec 14). Google Play
+  closed testing, "Test build .19", uploaded Dec 15, 2026. **Play AAB only.**
+  Bottom bar of five buttons in one row with PROGRESS in MORE and RUN ALL
+  beside BUY AMOUNT (#242), the Zaffre 280X Noxic and 6900 XT Noxic cards
+  (#238), real chipset codes on standalone motherboards (#236), catalog data
+  batch D-1 to D-11 and v5 SotN museum icons (#239), the Graphics v5 SotN
+  icons (#241), the v5 hardware icons for 687 ids (#244), the v5
+  non-hardware icons (#245), the last Museum icons so no item shows
+  ICON SOON (#247), the refined material and badge pictures (#249), the
+  Play-only cleanup that removed the sideload updater (#235) and the UI
+  cleanup with one way to HQ (#240).
+- **0.0.37** (#234, Dec 10): the floor bar for jumping to HQ or any floor,
+  bigger 48x48 buttons, polish and clock guards (#233), the WebView polish
+  with GPU-layer glows (#232), plus the icon batches, parody product-line
+  names and catalog work listed under "Merged since 0.0.36" below.
 - **0.0.36** (main 56eed68; version bump #212, Dec 7). Google Play closed
   testing, uploaded and sent for review Dec 8, 2026. **Play AAB only.**
   HQ floor directory 5F to B2 with the next-expansion card (#203), the B2
@@ -92,41 +106,88 @@ Earlier, as written before Dec 8, 2026:
 - **0.0.14** - Maintenance release. Needs a fresh install: export your save
   first, then import it. Gameplay unchanged.
 
-## Now: Closed testing (pre-launch), as of Dec 8, 2026
+## Now: Closed testing (pre-launch), as of Dec 17, 2026
 
-The current closed-test build is **0.0.36 (versionCode 36)**: main 56eed68,
+The current closed-test build is **0.0.38 (versionCode 38)**: main 49638c8,
 uploaded to Google Play closed testing ("Closed testing - Test build .19")
-and sent for review on Dec 8, 2026. Google still needs at least 12 testers
-opted in for 14 days in a row before an application for production. See
+on Dec 15, 2026. Google still needs at least 12 testers opted in for 14 days
+in a row before an application for production. See
 `docs/play-store/console-checklist.md`. Phase 1 starts when the game is
 live on Google Play after all testing.
 
 **Distribution:** Google Play only, as a Play AAB. Sideload APKs and GitHub
 releases were dropped on Dec 8, 2026. The last GitHub release is v0.0.15.
-Main (0.0.36) stays frozen while the current PRs settle.
 
-### Merged since 0.0.36 (on main, not yet in a build)
+### Merged since 0.0.38 (on main, not yet in a build)
 
-- **Icon art:** batches 0, 1, 2 and 3 with parody product-line names
-  (#215, #216, #218, #219, #221), the top-down CPU batches 3b and the
-  Master Art Rulebook (#223, #228), the 2009-2017 boards (#225, #227).
-- **Catalog:** the RAM and chipset pass, 11 sticks, LGA1200, Socket 370,
-  gap boards and 68k workstations (#224); duplicate display names, the
-  EPYC spelling check and the WiseMouse Optical year (#222); the
-  real-world counterparts of 26 items recorded in
-  `docs/hardware/real-counterparts-2026-12-09.md` (#230).
-- **Fixes:** the Dec 1977 findings (#226).
-- **Safety and save fixes (#217)** and the **servers-on pace-sim mode
-  (#220)**, rebased onto main and merged Dec 9 (see Queued work).
-- **WebView polish:** the prestige and hint glows run on their own GPU
-  layer instead of repainting every frame; the HIDE and dice buttons are
-  48 px wide (this PR).
-- **Roadmap:** the parked Play Games Services items (#231, below).
+- **#250** GAME stops dead at the top: the old pull-to-refresh is removed
+  (Dec 16).
+- **#251** Servers-room moths fly a smooth 120-frame loop (Dec 16).
+- **#252** Fixes: no floor bar on Settings and How to Play, the MPU-401
+  moves to SOUND, the three 1970s power supplies become museum-only with the
+  R&D spent on them refunded, and bench lists run in strict year order
+  (Dec 16).
+- **#253** Post-0.0.38 cleanup: rooms test timeout, p2 badge lock guard,
+  ICON SOON leftover, 0.0.38 old-save fixtures (Dec 16).
+- **#254** Bench room: board fronts recut from the v5 icons, plus the 5
+  missing ones (Dec 17).
+- **#255** GAME polish: name wrapping, manager names, income rate,
+  cycle-synced icon motion (Dec 17).
+- **#256** HQ B2 + 1F: clean fill-tier steps and state-driven room motion
+  (Dec 17).
+- **#257** 3F bench: build board with missing-part silhouettes, test lamp
+  and snap cue (Dec 17).
+- **#258** 4F machine room motion (Claude), merged on `e975793`
+  (Dec 17, 2026).
 
-### Queued work (after 0.0.36)
+### Next release: 0.0.39
 
-In this order. Each is its own branch and PR, and nothing merges without
-Andrew's OK.
+Andrew decided on Dec 17, 2026 to cut **0.0.39** right after **#258**
+(4F machine room motion, Claude) merged. **#258** is merged on `e975793`
+(Dec 17, 2026). 0.0.39 carries #250-#258, plus the draft fixes below once
+they are approved and merged.
+
+### Approved work in progress (Dec 17, 2026)
+
+Each is its own branch and PR, and nothing merges without Andrew's OK.
+
+- **Badges, clock safety and locked look** (draft PR): the pr-cable,
+  pr-mainframe and pr-orbital badges become "finish that mega-project" and
+  are granted on load to saves that already finished it (Andrew picked
+  option A). The shortage and recall timers (`shortage.until`,
+  `recall.until`) get backward-clock safety. Locked items get dark rim-lit
+  silhouettes with no baked text or logos.
+- **Cleanup, staging and docs** (this draft PR): removes the committed
+  `art/staging/graphics-v5-grok/proofs/` files, stages the 9 approved
+  Space-tier v5 icons under `art/staging/space-v5-grok/` without wiring
+  them, and refreshes this roadmap and `docs/closed-testing-names.md`.
+- **After 0.0.39: hardware gaps** (approved Dec 17, 2026, separate scoped
+  PR): a 1979-era 8086 S-100 CPU board, so the 1978 Chipwright 8086 does not
+  wait until 1982 for a board, and NuBus and MCA cards for the Mac II and
+  the PS/2 Model 50.
+
+### Backward-clock timer safety
+
+- **Guarded on main:** research, upgrade, project and refine jobs
+  (`jobDone` in `src/lib/empire.js`, about line 1376), the era set-up
+  bar (`settleEraBuildClock`), stage timers (`settleStageClock`), the lab
+  timers (`settleLabClock`) and boosts (`rewindBoostClock`).
+- **Still open:** the shortage and recall timers (`shortage.until` and
+  `recall.until`, `src/lib/empire.js` about lines 305 and 313). Being
+  fixed in the separate draft PR above.
+- **Deferred:** offline project speed (project timers advance by the
+  full elapsed time while away, with no away rate, `research.js`
+  `progressMs` line) and the two different away caps
+  (up to 48h+ on load and hide/show, 24h on a visible stall or clock jump).
+
+### Space Age: on hold
+
+The 9 Space-tier v5 icons are approved as-is (Dec 17, 2026) and staged in
+`art/staging/space-v5-grok/`. Wiring them into `public/icons/space/`
+waits on Space Age Stage 3. Moon Rocks and `src/lib/worldSpace.js` are on
+hold: do not wire them until Andrew decides the Space Age calls.
+
+### Earlier queued work (after 0.0.36), status on Dec 17, 2026
 
 - **PR 1: Safety & Save Fixes (#217, merged Dec 9).** An era set-up bar saved with
   the clock ahead restarts from now, so OPEN ERA can't lock. A save from a
@@ -140,35 +201,47 @@ Andrew's OK.
   chains, so it never bought the real server machines. PR 2 adds a
   purchasing loop behind a flag. Buying servers will shift the pace
   baselines, so it needs Andrew's pace call.
-- **Later: timer backward-clock safety PR.** Other saved timers still use
-  wall-clock end times and can wait out a clock that was moved back:
-  `researchJob`, `upgradeJob`, `projectJob`, `refineJob`, stage timers,
-  `shortage.until`, `recall.until` and `boostUntil`. Queued, not started.
-- **Deferred:** offline project speed (project timers advance by the
-  full elapsed time while away, with no away rate, `research.js`
-  `progressMs` line) and the two different away caps
-  (up to 48h+ on load and hide/show, 24h on a visible stall or clock jump).
+
+### Merged since 0.0.36 (shipped in 0.0.37 or 0.0.38)
+
+- **Icon art:** batches 0, 1, 2 and 3 with parody product-line names
+  (#215, #216, #218, #219, #221), the top-down CPU batches 3b and the
+  Master Art Rulebook (#223, #228), the 2009-2017 boards (#225, #227).
+- **Catalog:** the RAM and chipset pass, 11 sticks, LGA1200, Socket 370,
+  gap boards and 68k workstations (#224); duplicate display names, the
+  EPYC spelling check and the WiseMouse Optical year (#222); the
+  real-world counterparts of 26 items recorded in
+  `docs/hardware/real-counterparts-2026-12-09.md` (#230).
+- **Fixes:** the Dec 1977 findings (#226).
+- **Safety and save fixes (#217)** and the **servers-on pace-sim mode
+  (#220)**, rebased onto main and merged Dec 9.
+- **WebView polish:** the prestige and hint glows run on their own GPU
+  layer instead of repainting every frame; the HIDE and dice buttons are
+  48 px wide (#232).
+- **Roadmap:** the parked Play Games Services items (#231, below).
 
 ### Open pull requests
 
-- **#229** Icon batch D (Claude): 51 top-down icons, parked in review
-  until the Dark Hero / Noxie recipe pass. The 17 ICON_QUEUE parts got
-  their v5 SotN art in the v5 hardware wiring (PR #244, Dec 13, 2026), which
-  also replaced the bench icons #229 touches.
+Checked Dec 17, 2026:
+
+- **#258** 4F machine room motion (Claude), merged on `e975793` (Dec 17, 2026).
+- **#229** Icon batch D was closed without merging: the 17 ICON_QUEUE parts
+  got their v5 SotN art in the v5 hardware wiring (PR #244, Dec 13, 2026).
 - **#67** was closed Dec 9: main already has the 11 live Play Games
   achievement ids; any new achievements are built fresh on main in the
   Play Games Services pass below.
 
 ### Closed-testing items still open
 
-Checked against `src/` on main 56eed68 (Dec 8):
+Checked against `src/` on main 968e3b8 (Dec 17):
 
 - **Play Games sign-in and cloud save:** the Play Console steps in
   `docs/play-games.md`.
 - **Play Games achievements:** built fresh in the Play Games Services pass (parked below; #67 closed).
 - **Parody company names:** the parody name-check tests are on main, and
   near-copy maker names were swapped in 0.0.33 (#187). The approval list
-  is `docs/closed-testing-names.md`; check it before calling this done.
+  is `docs/closed-testing-names.md` (synced to 0.0.38 on Dec 17); check it
+  before calling this done.
 - **Bug and balance fixes from testers:** ongoing.
 - **Hold Buy to preview "+$X per second":** not found in `src/`.
 - **12 testers for 14 days,** then the production application.
@@ -177,7 +250,6 @@ Done since the old list: colorblind colors and naming the company
 (0.0.30), the RESEARCH DONE notification switch, starter goals (0.0.23),
 the first-prestige screen and abandoning a challenge (0.0.22), lab
 projects, and the eras that fill the timeline gaps (0.0.23, 0.0.28).
-
 ## Parked: Play Games Services (after the hardware art bundle)
 
 Two Play Console Inbox items for Tech Evolution Tycoon (owner, Dec 9, 2026).

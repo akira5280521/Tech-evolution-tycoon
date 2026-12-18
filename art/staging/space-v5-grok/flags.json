@@ -1,0 +1,271 @@
+{
+ "_meta": {
+  "status": "STAGED. Approved as-is by Andrew on Dec 17, 2026 (10:49 PM CT). Not wired into the game.",
+  "generator": "src/build.py + src/cpukit.py (v5 engine copy)",
+  "ground": "#0D0E20, no stars (skipped on purpose: sparse star pixels would read as stray pixels / hurt icon_qa; space context left to the UI)",
+  "parody": "worldSpace.js uses only generic names (no brands). Icons carry no text, logos, flags, agency marks or mission insignia.",
+  "scratch_status_note": "SCRATCH, NOT PUSHED",
+  "wiring": "Wiring into public/icons/space/ and scripts/art/v5_locked_icons.txt waits on Space Age Stage 3. Moon Rocks and worldSpace.js are ON HOLD: do not wire.",
+  "staging_notes": [
+   "stations: bbox x 19-108, y 23-104; sits 1 px inside the x18-110 safe box.",
+   "orbitaldc: bbox x 19-108, y 23-100; sits 1 px inside the x18-110 safe box.",
+   "boosters: body widened for 64 px readability (flagged; kept as approved).",
+   "asteroids: mining craft not to scale (flagged; kept as approved)."
+  ]
+ },
+ "rockets": {
+  "depicts": "Aerobee-style sounding rocket on its launch rail, nose up, small flame",
+  "camera": "front elevation",
+  "provenance": "Aerobee 150 at Smithsonian NASM (Commons CC BY-SA 2.0)",
+  "INFERRED": [
+   "Red nose/fins and two dark roll bands are a game palette choice for readability (Aerobee was mostly white/natural metal)",
+   "Launch tower simplified to one rail with three arms"
+  ],
+  "qa": {
+   "colours": 50,
+   "brightest": [
+    234,
+    230,
+    222
+   ],
+   "brightest_sum": 686,
+   "bbox": [
+    37,
+    19,
+    90,
+    108
+   ],
+   "identical": true,
+   "sha": "8ba1d18f0b49d2b6f7d3d738115505ecbfb3ec2dc24ca4b2ec37a37626104c62"
+  }
+ },
+ "satellites": {
+  "depicts": "Telstar-style faceted ball: solar-cell facets, equator band of antenna ports, top helix antenna",
+  "camera": "front elevation",
+  "provenance": "Telstar 1 replicas (Commons CC BY-SA 3.0 fr / CC BY 4.0); tagline \"beeping metal ball\" c.1962 = Telstar",
+  "INFERRED": [
+   "Facets as a regular 7 px checker (real Telstar has 72 facets)",
+   "Equator ports drawn as gold squares"
+  ],
+  "qa": {
+   "colours": 50,
+   "brightest": [
+    222,
+    218,
+    212
+   ],
+   "brightest_sum": 652,
+   "bbox": [
+    33,
+    23,
+    96,
+    98
+   ],
+   "identical": true,
+   "sha": "90fc66cb6ce5769f3ac4aa7d9a164effbad961132445f5a43d4f80bb9e31c02b"
+  }
+ },
+ "landers": {
+  "depicts": "Apollo-LM-style lander: grey ascent stage (triangular windows, hatch, RCS quads, docking tunnel, dish) on gold-foil descent stage, 3 visible legs, front ladder",
+  "camera": "front elevation",
+  "provenance": "Apollo LM replica (Commons CC BY-SA 4.0) + NASA PD mockup photo",
+  "INFERRED": [
+   "Descent stage drawn as chamfered box; foil folds as 3 seams",
+   "Side legs drawn as single struts (real legs have secondary struts)"
+  ],
+  "qa": {
+   "colours": 50,
+   "brightest": [
+    234,
+    230,
+    222
+   ],
+   "brightest_sum": 686,
+   "bbox": [
+    21,
+    22,
+    108,
+    104
+   ],
+   "identical": true,
+   "sha": "829a7113504d3e13259283efc5cfa9ef09b1753e96f3af19465396b42cdc487c"
+  }
+ },
+ "shuttles": {
+  "depicts": "Shuttle orbiter planform, nose up: white top, dark RCC leading edges and nose cap, payload-bay door seams, OMS pods, edge-on fin, body flap/engines",
+  "camera": "straight top-down",
+  "provenance": "NASA PD STS orbiter 4-view diagram (EG-0076-07)",
+  "INFERRED": [
+   "Wingspan/length ~0.66 (true 23.8/37.2 m = 0.64)",
+   "Cockpit windows as 4 dark blocks"
+  ],
+  "NOT VISIBLE": [
+   "Black belly tiles (underside); no flag, USA or NASA marks (rule)"
+  ],
+  "qa": {
+   "colours": 50,
+   "brightest": [
+    234,
+    230,
+    222
+   ],
+   "brightest_sum": 686,
+   "bbox": [
+    35,
+    19,
+    94,
+    104
+   ],
+   "identical": true,
+   "sha": "e1216e8b98ee1ef15e8d80b4873277fbd105800e046244447a6e34513ce0490e"
+  }
+ },
+ "stations": {
+  "depicts": "ISS-style station: long truss, four copper solar-array columns above and below, central module stack, two side labs, two radiator panels",
+  "camera": "front elevation",
+  "provenance": "NASA PD STS-134 ISS after undocking (Commons)",
+  "INFERRED": [
+   "8 arrays shown as 4 columns x 2 wings; module layout simplified",
+   "Radiators shown face-on as small white panels (real ones are often edge-on)"
+  ],
+  "qa": {
+   "colours": 50,
+   "brightest": [
+    238,
+    237,
+    229
+   ],
+   "brightest_sum": 704,
+   "bbox": [
+    19,
+    23,
+    108,
+    104
+   ],
+   "identical": true,
+   "sha": "cd7a228211c11edeb514c92279c6a43bb704181e7b37c82eb0be787f097df00a"
+  },
+  "staging_notes": [
+   "1 px inside the x18-110 safe box edge (bbox x 19-108)"
+  ]
+ },
+ "boosters": {
+  "depicts": "Falcon 9-style first stage landing: dark interstage with grid fins, white sooty body, four deployed legs (two visible), landing burn onto a pad",
+  "camera": "front elevation",
+  "provenance": "Falcon 9 CRS-6 launch (Commons CC0) + Falcon 9 model with grid fins and legs (CC BY 2.0)",
+  "INFERRED": [
+   "Body widened for 64 px readability (real stage is much slimmer, ~3.7 m x 41 m)",
+   "Pad is generic (no droneship markings, no X target)"
+  ],
+  "parody": "No SpaceX or Falcon wordmarks or flag; generic reusable booster",
+  "qa": {
+   "colours": 50,
+   "brightest": [
+    234,
+    230,
+    222
+   ],
+   "brightest_sum": 686,
+   "bbox": [
+    27,
+    19,
+    102,
+    108
+   ],
+   "identical": true,
+   "sha": "b28bd37d63513825bfef9ca5330a2b6dc34cc864fe9d12c6bfa0d66bdb14e74a"
+  },
+  "staging_notes": [
+   "Body widened for 64 px readability"
+  ]
+ },
+ "orbitaldc": {
+  "depicts": "Orbital data center: compute module with a server-rack face (blade rows + green/blue status LEDs), radiator fin stack on top, two blue solar wings on booms, gold uplink dish",
+  "camera": "front elevation",
+  "SYMBOLIC": [
+   "Whole design is a game invention; rack face is visible for tech-theme readability (a real module would be enclosed)"
+  ],
+  "basis": "2020s orbital data centre studies (ESA ASCEND) + NASA PD station concept art",
+  "qa": {
+   "colours": 50,
+   "brightest": [
+    222,
+    218,
+    212
+   ],
+   "brightest_sum": 652,
+   "bbox": [
+    19,
+    23,
+    108,
+    100
+   ],
+   "identical": true,
+   "sha": "4a746f90b5a4d3511a771b0b944856bbbfa52a4f6f4bd8cccf22137757514f50"
+  },
+  "staging_notes": [
+   "1 px inside the x18-110 safe box edge (bbox x 19-108)"
+  ]
+ },
+ "asteroids": {
+  "depicts": "Lumpy cratered asteroid with a platinum ore seam, small gold mining craft with blue solar panel and a drill arm into the rock",
+  "camera": "front elevation",
+  "SYMBOLIC": [
+   "Ore seam as a dotted silver vein",
+   "Craft design is invented"
+  ],
+  "INFERRED": [
+   "Rock shape procedurally lumpy (seeded); craft not to scale"
+  ],
+  "basis": "NASA PD asteroid concept art; NASA ARM concept",
+  "qa": {
+   "colours": 50,
+   "brightest": [
+    222,
+    218,
+    212
+   ],
+   "brightest_sum": 652,
+   "bbox": [
+    28,
+    21,
+    108,
+    102
+   ],
+   "identical": true,
+   "sha": "fd946474726f5b9bea77d57da41331183c565faf31f816c25644031082e38f70"
+  },
+  "staging_notes": [
+   "Mining craft not to scale"
+  ]
+ },
+ "dyson": {
+  "depicts": "Dyson swarm face-on: stepped-band sun, one segmented ring of blue collector tiles, eight free-flying collectors on an outer orbit",
+  "camera": "straight face-on (top-down on the swarm plane); no tilted ellipses",
+  "SYMBOLIC": [
+   "Collectors drawn as tiles/panels; a real swarm would be countless tiny units",
+   "Sun glow is stepped bands with Bayer at the steps (no soft glow)"
+  ],
+  "INFERRED": [
+   "Panels lit warm top-left like the rest of the family rather than from the sun (family consistency)"
+  ],
+  "basis": "Freeman Dyson 1960; Commons Dyson bubble/sphere concept diagrams",
+  "qa": {
+   "colours": 50,
+   "brightest": [
+    252,
+    226,
+    150
+   ],
+   "brightest_sum": 628,
+   "bbox": [
+    20,
+    21,
+    109,
+    108
+   ],
+   "identical": true,
+   "sha": "852ab552c85634ec5e5bb4f8625cb4f17a384af8dc8c9d490fd34baa9103daeb"
+  }
+ }
+}

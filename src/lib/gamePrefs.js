@@ -51,6 +51,9 @@ export function normalizePrefs(raw) {
     museumViewed: Array.isArray(src.museumViewed)
       ? [...new Set(src.museumViewed.map((id) => String(id)).filter(Boolean))].slice(0, 2500)
       : [],
+    // History cards the player had when they last opened Progress (B1's
+    // microfilm reader lights for cards earned since). null: not yet set.
+    archiveSeen: Number.isFinite(Number(src.archiveSeen)) && src.archiveSeen !== null && Number(src.archiveSeen) >= 0 ? Math.floor(Number(src.archiveSeen)) : null,
   };
 }
 

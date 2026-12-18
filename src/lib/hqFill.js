@@ -2,14 +2,20 @@
 // "Dynamic room fill"; owner, Dec 7, 2026). Pure functions over the stock and
 // jobs that already exist: no save fields, no game math. The art and each
 // layer's anchor come from src/lib/hqLayers.js (scripts/art/hq_rooms_v5.py).
-import { HQ_ROOM_LAYERS } from "./hqLayers.js";
+import { HQ_ROOM_LAYERS as V5_ROOM_LAYERS } from "./hqLayers.js";
+import { B1_LAYERS } from "./b1Layers.js";
+import { ARCHIVE_DECADES, archiveSummary } from "./archiveRoom.js";
+
+// Every layered HQ room: the v5 kit rooms plus B1 (the approved archive
+// picture with its own layers, scripts/art/b1_archives.py).
+export const HQ_ROOM_LAYERS = { ...V5_ROOM_LAYERS, b1: B1_LAYERS };
 import { warehouseShelves } from "./warehouse.js";
 import { supplyCap } from "./empire.js";
 import { PARTS, liveCounts } from "./facilities.js";
 import { roomStatus } from "./roomStatus.js";
 
 // HQ floor id to layered room.
-export const LAYERED_ROOMS = { storage: "b2", game: "1f", plants: "4f" };
+export const LAYERED_ROOMS = { storage: "b2", game: "1f", plants: "4f", progress: "b1" };
 
 // B2 fill tiers: 0-25, 25-50, 50-75 and 75-100% of the warehouse's room.
 export const FILL_EDGES = [0.25, 0.5, 0.75];
@@ -121,7 +127,8 @@ export function refiningNow(state, now) {
 }
 
 // What the room shows now. `prev` is the last selection shown (or null).
-export function roomSelection(room, state, prev = null, now = Date.now()) {
+// extra: what the room can't read from the save (B1: { waiting }, from prefs).
+export function roomSelection(room, state, prev = null, now = Date.now(), extra = {}) {
   if (room === "b2") return { tier: heldLevel(warehouseFill(state), FILL_EDGES, prev?.tier) };
   if (room === "1f") {
     return {
@@ -130,6 +137,12 @@ export function roomSelection(room, state, prev = null, now = Date.now()) {
       coils: 1 + heldLevel(stockRatio(state, "copper"), THIRDS, prev ? prev.coils - 1 : null),
       glass: 1 + heldLevel(stockRatio(state, "glass"), FILL_EDGES, prev ? prev.glass - 1 : null),
     };
+  }
+  if (room === "b1") {
+    const a = archiveSummary(state);
+    const sel = { tier: heldLevel(a.share, FILL_EDGES, prev?.tier), waiting: extra?.waiting ? 1 : 0 };
+    for (const d of ARCHIVE_DECADES) sel[`d${d}`] = a.lit.includes(d) ? 1 : 0;
+    return sel;
   }
   if (room === "4f") {
     const m = machineRoom(state);
@@ -149,13 +162,13 @@ export function selectionKey(sel) {
 // machine count changing in a burst never flicker the room.
 export const MIN_STAY_MS = 2000;
 export const REFINE_COOL_MS = 1500;
-const HELD_ROOMS = new Set(["b2", "1f", "4f"]);
+const HELD_ROOMS = new Set(["b2", "1f", "4f", "b1"]);
 
 // The room's view: `{ sel, at, litUntil }`, where `at` is when `sel` went up
 // and `litUntil` keeps the fire lit after a batch. Pass the last view (or
 // null) and `now`; returns the same object when nothing changes.
-export function nextRoomView(room, state, prev, now) {
-  let sel = roomSelection(room, state, prev?.sel ?? null, now);
+export function nextRoomView(room, state, prev, now, extra = {}) {
+  let sel = roomSelection(room, state, prev?.sel ?? null, now, extra);
   if (!HELD_ROOMS.has(room)) {
     return prev && selectionKey(prev.sel) === selectionKey(sel) ? prev : { sel, at: now, litUntil: 0 };
   }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { getSaveData } from "@/lib/gameSave";
+import { readPrefs, writePrefs } from "@/lib/gamePrefs";
 import { useGameState } from "./GameState";
 import ScreenShell, { Embedded, SubTabs } from "./chrome";
 import RunsPage from "./RunsPage";
@@ -20,6 +21,12 @@ export const PROGRESS_TABS = [
 
 export default function ProgressPage() {
   const { state } = useGameState();
+  // Opening Progress counts as looking at the archive: B1's reader stops
+  // for the history cards earned so far (prefs.archiveSeen).
+  const cardCount = Array.isArray(state?.museum) ? state.museum.length : 0;
+  useEffect(() => {
+    if (readPrefs().archiveSeen !== cardCount) writePrefs({ archiveSeen: cardCount });
+  }, [cardCount]);
   const location = useLocation();
   const navigate = useNavigate();
   const hash = (location.hash || "").replace("#", "");

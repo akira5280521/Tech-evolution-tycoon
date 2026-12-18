@@ -43,7 +43,11 @@ const roomSave = (year, facilities) => {
 };
 
 const MINE = { "rack-t12": 1, alder6990: 2, artix5870: 1, raster3060: 3, raster3090: 3, raster4090: 3, psu1600: 10, liquid: 10, ddr4_16: 1 };
-const SERVERS_2012 = { xc30: 1, rack1: 1, rack4: 1, calx: 1 };
+// Powered and cooled (Dec 18, 2026): an unpowered servers room now holds
+// still and pulses amber instead (servers-shortage.spec.js).
+const SERVERS_2012 = { xc30: 1, rack1: 1, rack4: 1, calx: 1, psu1200: 4, liquid: 4, ups: 3, chiller: 4 };
+const CRAY = { cray1: 1, ups: 1, freon: 2 };
+const XMP = { xmp: 1, ups: 2, freon: 3 };
 const BENCH = { "k-haf932": 1, "y-5151": 1 };
 
 const frameOf = (loc) => loc.first().evaluate((el) => Number(el.getAttribute("data-strip-frame")));
@@ -86,7 +90,7 @@ test.describe("motion on", () => {
     expectClean(seen);
   });
 
-  for (const [name, year, servers] of [["Cray-1", 1979, { cray1: 1 }], ["X-MP", 1985, { xmp: 1 }]]) {
+  for (const [name, year, servers] of [["Cray-1", 1979, CRAY], ["X-MP", 1985, XMP]]) {
     test(`the ${name} panel lights glow in slow patterns`, async ({ page }) => {
       const seen = await open(page, "/facilities/servers", roomSave(year, { servers }));
       await tipsOff(page);
@@ -149,7 +153,7 @@ test.describe("motion on", () => {
   // The lamp moths (Dec 15, 2026): drawn on their own canvas from a
   // 120-frame loop, not from the 24-frame lamp strip.
   test("the lamp moths fly on the 120-frame loop and are really drawn", async ({ page }) => {
-    const seen = await open(page, "/facilities/servers", roomSave(1979, { servers: { cray1: 1 } }));
+    const seen = await open(page, "/facilities/servers", roomSave(1979, { servers: CRAY }));
     await tipsOff(page);
     const moths = page.locator("[data-room-moths]");
     await expect(moths).toHaveCount(1);
@@ -212,7 +216,7 @@ test.describe("reduced motion", () => {
   });
 
   test("the lamp moths hold frame 0", async ({ page }) => {
-    const seen = await open(page, "/facilities/servers", roomSave(1979, { servers: { cray1: 1 } }));
+    const seen = await open(page, "/facilities/servers", roomSave(1979, { servers: CRAY }));
     await tipsOff(page);
     const moths = page.locator("[data-room-moths]");
     await expect(moths).toHaveCount(1);
@@ -234,7 +238,7 @@ test.describe("reduced motion", () => {
   });
 
   test("Cray lights stand still", async ({ page }) => {
-    const seen = await open(page, "/facilities/servers", roomSave(1985, { servers: { xmp: 1 } }));
+    const seen = await open(page, "/facilities/servers", roomSave(1985, { servers: XMP }));
     await tipsOff(page);
     const leds = page.locator("[data-room-leds]");
     await expect(leds).toHaveCount(1);

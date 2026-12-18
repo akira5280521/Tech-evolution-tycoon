@@ -8,6 +8,7 @@ import { memo, useEffect, useRef, useState } from "react";
 import { stripFrame } from "@/lib/roomClock";
 import { shadeSprite, catchLampLight, shadeChannels } from "@/lib/rooms/roomShade";
 import { mothPhase, paintMoths } from "@/lib/rooms/moths";
+import { amberLit, AMBER_ON, AMBER_OFF } from "@/lib/roomMotion";
 
 export function useShadedSrc(src, lighting, x, y, sw, sh, { catchLamp = false } = {}) {
   const [url, setUrl] = useState(src);
@@ -131,7 +132,10 @@ export function StripLayer({ src, originalSrc, frames = 24, frame, reduce = fals
 // (one pixel per sprite pixel, stretched with nearest-neighbour like the art).
 // Only the lights are painted, so the machine keeps its own picture under it and
 // a rack in front still hides the lights of the rack behind it.
-function LedLayerBase({ leds, frame, style, spriteW, spriteH, ledOn, lighting, destX = 0, destY = 0, ...rest }) {
+// `amber` (servers room short of power or cooling, lib/roomMotion.js): every
+// light shows 4F's amber instead of its own pattern, bright then dim on
+// AMBER_PULSE; frame 0 (Reduce motion, Room animations off) holds it bright.
+function LedLayerBase({ leds, frame, style, spriteW, spriteH, ledOn, lighting, destX = 0, destY = 0, amber = false, ...rest }) {
   const ref = useRef(null);
   useEffect(() => {
     const cv = ref.current;
@@ -140,9 +144,9 @@ function LedLayerBase({ leds, frame, style, spriteW, spriteH, ledOn, lighting, d
     ctx.clearRect(0, 0, spriteW, spriteH);
     let lit = 0;
     for (const l of leds) {
-      const on = ledOn(l.kind, l.seed, frame);
+      const on = amber ? amberLit(frame) : ledOn(l.kind, l.seed, frame);
       if (on) lit++;
-      let color = on ? l.on : l.off;
+      let color = amber ? (on ? AMBER_ON : AMBER_OFF) : on ? l.on : l.off;
       if (lighting) {
         const r = parseInt(color.slice(1, 3), 16);
         const g = parseInt(color.slice(3, 5), 16);
@@ -154,7 +158,8 @@ function LedLayerBase({ leds, frame, style, spriteW, spriteH, ledOn, lighting, d
       ctx.fillRect(l.x, l.y, l.w, l.h);
     }
     cv.dataset.ledLit = String(lit);
-  }, [leds, frame, spriteW, spriteH, ledOn, lighting, destX, destY]);
+    cv.dataset.ledAmber = amber ? "1" : "0";
+  }, [leds, frame, spriteW, spriteH, ledOn, lighting, destX, destY, amber]);
   return (
     <canvas
       {...rest}

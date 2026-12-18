@@ -18,6 +18,7 @@ import {
 import { STORAGE_ROOM, storageLayout, storageSummary, storageLoopFrames } from "@/lib/rooms/storageRoom";
 import { ledsFor, ledOn, fanStrip, spriteStrip, screenStrip, LED_FRAMES, NO_BAKED_SHADOW } from "@/lib/rooms/roomAnim";
 import { ROOM_FRAMES, ROOM_FRAME_MS } from "@/lib/roomClock";
+import { serversMotion } from "@/lib/roomMotion";
 import { BENCH_BUILD_BOARD } from "@/lib/rooms/benchSlots";
 import { boardMoving, lampFrame, nextBuildBoard, snapFrame } from "@/lib/rooms/benchBuild";
 
@@ -91,6 +92,19 @@ function BenchBoard({ view, frame, reduce, room }) {
   );
 }
 
+// The servers room and its storage tab (owner, Dec 18, 2026; lib/roomMotion.js):
+// they move only while the machines run; short of power or cooling, only the
+// lights move, pulsing 4F's amber, and everything else holds frame 0. The
+// amber hold (SHORT_CLEAR) remembers the last render's answer.
+function useServersMotion(state, on) {
+  const shortRef = useRef(false);
+  const motion = on ? serversMotion(state, shortRef.current) : null;
+  useEffect(() => {
+    shortRef.current = !!motion?.short;
+  });
+  return motion;
+}
+
 function LayeredRoom({ room, state }) {
   const pref = useMonitorPref();
   const boardRef = useRef(null);
@@ -128,8 +142,13 @@ function LayeredRoom({ room, state }) {
   const base = pickBase(room, state);
   const lighting = useBackdropLighting(base.sprite);
   const anyAmbient = !!(lighting && (lighting.hangingLamp || lighting.deskLamp || lighting.shaft));
+  const motion = useServersMotion(state, room.facilityId === "servers");
+  const short = !!motion?.short;
   const anyAnim = anyLeds || anyAmbient || onScreen.some((o) => o.strip || o.variant.screenVariants) || boardMoving(board, Date.now());
-  const { frame, ref, reduce } = useRoomFrame(anyAnim, ROOM_FRAME_MS, anyLeds || anyMoths ? LED_FRAMES : ROOM_FRAMES);
+  const animate = motion ? (short ? anyLeds : motion.running && anyAnim) : anyAnim;
+  const { frame: clock, ref, reduce } = useRoomFrame(animate, ROOM_FRAME_MS, anyLeds || anyMoths ? LED_FRAMES : ROOM_FRAMES);
+  // Short: the lights pulse on the clock, the rest holds frame 0.
+  const frame = short ? 0 : clock;
 
   // PLACEHOLDER ART (lib/rooms/placeholderRacks.js): owned computers with no
   // picture of their own stand in the room as a generic rack, behind the
@@ -145,7 +164,14 @@ function LayeredRoom({ room, state }) {
   }
 
   return (
-    <div ref={ref} data-facility-room={room.facilityId} className="facility-room" style={{ aspectRatio: `${room.width} / ${room.height}` }}>
+    <div
+      ref={ref}
+      data-facility-room={room.facilityId}
+      data-room-running={motion ? (motion.running ? "1" : "0") : undefined}
+      data-room-short={motion ? (short ? "1" : "0") : undefined}
+      className="facility-room"
+      style={{ aspectRatio: `${room.width} / ${room.height}` }}
+    >
       <img
         src={base.sprite}
         alt=""
@@ -236,7 +262,8 @@ function LayeredRoom({ room, state }) {
             <LedLayer
               key={`${slot.id}-${variant.x}-${variant.y}-leds`}
               leds={leds}
-              frame={frame}
+              frame={short ? clock : frame}
+              amber={short}
               spriteW={variant.w}
               spriteH={variant.h}
               ledOn={ledOn}
@@ -288,12 +315,18 @@ export function StorageRoom({ state }) {
   // (a whole number of strip turns) when any are drawn.
   const ledMap = new Map(layout.items.map((it) => [it.partId, ledsFor(it.sprite, `storage:${it.x},${it.y}`)]));
   const anyLeds = [...ledMap.values()].some(Boolean);
-  const { frame, ref, reduce } = useRoomFrame(!!anim || anyAmbient || anyLeds, anim?.durationMs || ROOM_FRAME_MS, storageLoopFrames(layout, anyLeds ? LED_FRAMES : 0) || ROOM_FRAMES);
+  const motion = useServersMotion(state, true);
+  const short = motion.short;
+  const animate = short ? anyLeds : motion.running && (!!anim || anyAmbient || anyLeds);
+  const { frame: clock, ref, reduce } = useRoomFrame(animate, short ? ROOM_FRAME_MS : anim?.durationMs || ROOM_FRAME_MS, storageLoopFrames(layout, anyLeds ? LED_FRAMES : 0) || ROOM_FRAMES);
+  const frame = short ? 0 : clock;
   return (
     <div
       ref={ref}
       data-facility-room="servers"
       data-storage-room={layout.group.id}
+      data-room-running={motion.running ? "1" : "0"}
+      data-room-short={short ? "1" : "0"}
       role="img"
       aria-label={storageSummary(state)}
       className="facility-room"
@@ -308,7 +341,8 @@ export function StorageRoom({ state }) {
           <LedLayer
             key={`${item.partId}-leds`}
             leds={leds}
-            frame={frame}
+            frame={short ? clock : frame}
+            amber={short}
             spriteW={item.w}
             spriteH={item.h}
             ledOn={ledOn}

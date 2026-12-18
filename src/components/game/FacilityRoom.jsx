@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { useRoomFrame, layerStyle } from "./roomFrame";
 import { StripLayer, LedLayer, MothLayer, ShadedStripLayer, useShadedSrc } from "./RoomStrip";
 import { RoomAmbient, useBackdropLighting } from "./RoomAmbient";
@@ -18,6 +18,8 @@ import {
 import { STORAGE_ROOM, storageLayout, storageSummary, storageLoopFrames } from "@/lib/rooms/storageRoom";
 import { ledsFor, ledOn, fanStrip, spriteStrip, screenStrip, LED_FRAMES, NO_BAKED_SHADOW } from "@/lib/rooms/roomAnim";
 import { ROOM_FRAMES, ROOM_FRAME_MS } from "@/lib/roomClock";
+import { BENCH_BUILD_BOARD } from "@/lib/rooms/benchSlots";
+import { boardMoving, lampFrame, nextBuildBoard, snapFrame } from "@/lib/rooms/benchBuild";
 
 function useMonitorPref() {
   return usePrefs().monitorDisplay;
@@ -65,8 +67,37 @@ function crtGlow(screen, mode) {
 // MothLayer on top.
 const isLampMotes = (src) => !!(src && String(src).includes("lamp-motes"));
 
+// The bench's build board (lib/rooms/benchBuild.js): a pegboard with a
+// chalk silhouette per missing part, a test lamp, and a short snap when a
+// part is fitted. Frame 0 of the lamp is its still; the snap shows only
+// while it plays.
+function BenchBoard({ view, frame, reduce, room }) {
+  const B = BENCH_BUILD_BOARD;
+  const now = Date.now();
+  const at = ([x, y, w, h], z = B.z) => ({ ...layerStyle(x, y, w, h, room), zIndex: z });
+  const lampSrc = B.lampFrames[view.lamp] > 1 ? `${B.dir}/lamp-${view.lamp}-strip.png` : `${B.dir}/lamp-${view.lamp}.png`;
+  return (
+    <>
+      <img src={`${B.dir}/board.png`} alt="" data-build-board={view.lamp} className="facility-room-layer pixel-art" style={at(B.board)} draggable={false} />
+      {view.gaps.map((k) => (
+        <img key={k} src={`${B.dir}/sil-${k}.png`} alt="" data-build-gap={k} className="facility-room-layer pixel-art" style={at(B.kinds[k].sil)} draggable={false} />
+      ))}
+      {Object.keys(B.kinds).map((k) => {
+        const f = snapFrame(view, k, now, reduce);
+        return f < 0 ? null : <StripLayer key={`snap-${k}`} src={`${B.dir}/snap-${k}-strip.png`} frames={B.snapFrames} frame={f} data-build-snap={k} style={at(B.kinds[k].snap)} />;
+      })}
+      <StripLayer src={lampSrc} frames={B.lampFrames[view.lamp]} frame={lampFrame(view, frame, reduce)} reduce={reduce} data-build-lamp={view.lamp} data-build-testing={view.building ? "1" : "0"} style={at(B.lamp)} />
+    </>
+  );
+}
+
 function LayeredRoom({ room, state }) {
   const pref = useMonitorPref();
+  const boardRef = useRef(null);
+  const board = room.facilityId === "bench" ? nextBuildBoard(state, boardRef.current, Date.now()) : null;
+  useEffect(() => {
+    boardRef.current = board;
+  });
 
   // Worked out on every render. `state` is one object the game changes in
   // place, so a memo keyed on it never refreshed: the base art swapped with
@@ -97,7 +128,7 @@ function LayeredRoom({ room, state }) {
   const base = pickBase(room, state);
   const lighting = useBackdropLighting(base.sprite);
   const anyAmbient = !!(lighting && (lighting.hangingLamp || lighting.deskLamp || lighting.shaft));
-  const anyAnim = anyLeds || anyAmbient || onScreen.some((o) => o.strip || o.variant.screenVariants);
+  const anyAnim = anyLeds || anyAmbient || onScreen.some((o) => o.strip || o.variant.screenVariants) || boardMoving(board, Date.now());
   const { frame, ref, reduce } = useRoomFrame(anyAnim, ROOM_FRAME_MS, anyLeds || anyMoths ? LED_FRAMES : ROOM_FRAMES);
 
   // PLACEHOLDER ART (lib/rooms/placeholderRacks.js): owned computers with no
@@ -239,6 +270,7 @@ function LayeredRoom({ room, state }) {
         }
         return nodes;
       })}
+      {board && <BenchBoard view={board} frame={frame} reduce={reduce} room={room} />}
     </div>
   );
 }

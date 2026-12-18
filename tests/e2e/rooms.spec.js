@@ -228,3 +228,65 @@ test("the bench room draws inside the banner in each stage (items 28 and 55)", a
     await page.close();
   }
 });
+
+// Build board (owner, Dec 17, 2026): silhouettes for missing parts, a test
+// lamp, and motion only while testing or running full.
+const ALL_TECH = PARTS.map((p) => p.research).filter(Boolean);
+const boardSave = (parts, year, extra = {}, prefs = {}) => {
+  const { save, opts } = benchSave(200, parts, prefs, year);
+  return { save: { ...save, techDone: ALL_TECH, ...extra }, opts };
+};
+const FULL_2018 = { "k-meshifyc": 1, "b-b350": 1, "c-2700x": 1, "h-wraith": 1, "m-ddr4-3000": 2, "v-1080": 1, "p-sf750": 1, "d-mx500": 1, "y-pg27uq": 1 };
+async function lampFrames(page, ms = 3500) {
+  const lamp = page.locator("[data-facility-room='bench'] [data-build-lamp]").first();
+  await lamp.scrollIntoViewIfNeeded();
+  const seen = new Set();
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    seen.add(await lamp.getAttribute("data-strip-frame"));
+    await page.waitForTimeout(60);
+  }
+  return seen;
+}
+const gaps = (page) => page.locator("[data-facility-room='bench'] [data-build-gap]").evaluateAll((els) => els.map((e) => e.dataset.buildGap));
+
+test("build board: a bare 1984 board shows every missing part and a steady red lamp", async ({ page }) => {
+  const { save, opts } = boardSave({ "b-at": 1 }, 1984);
+  const seen = await open(page, "/facilities/bench", save, opts);
+  await tipsOff(page);
+  await expect(page.locator("[data-facility-room='bench'] [data-build-board]")).toHaveCount(1);
+  expect(await gaps(page)).toEqual(["cpu", "ram", "gpu", "storage", "psu"]);
+  await expect(page.locator("[data-build-lamp]").first()).toHaveAttribute("data-build-lamp", "red");
+  expect([...(await lampFrames(page, 2000))]).toEqual(["0"]);
+  expectClean(seen);
+});
+
+test("build board: a full 2018 build has no silhouettes and a green lamp with a heartbeat", async ({ page }) => {
+  const { save, opts } = boardSave(FULL_2018, 2018);
+  const seen = await open(page, "/facilities/bench", save, opts);
+  await tipsOff(page);
+  expect(await gaps(page)).toEqual([]);
+  await expect(page.locator("[data-build-lamp]").first()).toHaveAttribute("data-build-lamp", "green");
+  expect((await lampFrames(page)).size).toBe(2);
+  expectClean(seen);
+});
+
+test("build board: the lamp blinks while the PC is being built", async ({ page }) => {
+  const { save, opts } = boardSave({ "b-at": 1 }, 1984, { stages: [{ id: "bench-e2e", kind: "bench", facilityId: "bench", partId: null, set: "bench", startedAt: Date.now(), readyAt: Date.now() + 60_000 }] });
+  const seen = await open(page, "/facilities/bench", save, opts);
+  await tipsOff(page);
+  await expect(page.locator("[data-build-lamp]").first()).toHaveAttribute("data-build-testing", "1");
+  expect((await lampFrames(page, 2500)).size).toBe(2);
+  expectClean(seen);
+});
+
+for (const how of ["reduced motion", "Room animations off"]) {
+  test(`build board: ${how} holds the lamp on frame 0`, async ({ page }) => {
+    if (how === "reduced motion") await page.emulateMedia({ reducedMotion: "reduce" });
+    const { save, opts } = boardSave(FULL_2018, 2018, {}, how === "reduced motion" ? {} : { roomAnim: false });
+    const seen = await open(page, "/facilities/bench", save, opts);
+    await tipsOff(page);
+    expect([...(await lampFrames(page, 2500))]).toEqual(["0"]);
+    expectClean(seen);
+  });
+}

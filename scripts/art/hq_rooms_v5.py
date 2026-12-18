@@ -1505,30 +1505,36 @@ F4_MID, F4_HIGH = ("b2", "b4", "b5"), ("b1", "b3", "b6")
 
 
 def lamps(c, pts, on, color):
-    """Indicator lamps: off they are dark glass; on, a lit pixel (fixed)."""
+    """Indicator lamps: off they are dark glass; on, a lit pixel (fixed).
+    'amber-dim' is the low step of the amber warning pulse."""
     for x, y in pts:
         if on:
-            ramp, st = ("phos", 4) if color == "green" else ("amber", 3)
+            ramp, st = ("phos", 4) if color == "green" else (("amber", 1) if color == "amber-dim" else ("amber", 3))
             c.put(x, y, ramp, st, True)
         else:
             c.put(x, y, "ink", 2, True)
 
 
-def screen(c, x0, y0, w, h, on, color):
+def screen(c, x0, y0, w, h, on, color, phase=0):
+    """phase > 0: the glyph blocks have moved on (the screen updating)."""
     for y in range(y0, y0 + h):
         for x in range(x0, x0 + w):
             if on:
                 ramp = "phos" if color == "green" else "amber"
                 st = (2 if (y - y0) % 2 else 3) if ramp == "phos" else (1 if (y - y0) % 2 else 2)
-                if (y - y0) % 2 == 0 and h32(x, y, 5) < 0.35:
+                if (y - y0) % 2 == 0 and h32(x, y, 5 + phase * 17) < 0.35:
                     st += 1                       # scan lines with blocks of glyph-like light, no readable text
                 c.put(x, y, ramp, st, True)
             else:
                 c.put(x, y, "glass", 1 if (x + y) % 3 else 2, True)
 
 
-def unit(kind, mode="off"):
-    """mode: off (base sprite), green or amber (overlay pixels only)."""
+def unit(kind, mode="off", frame=0):
+    """mode: off (base sprite), green or amber (overlay pixels only).
+    frame (motion pass, Dec 17, 2026; 0 is the still): green 1-3 move a few
+    lamps, update the screen and turn the tape reels; amber 1 is the low
+    step of the warning pulse (reels stand still while power or cooling is
+    short)."""
     c = Cells()
     on = mode != "off"
     base = mode == "off"
@@ -1702,9 +1708,24 @@ def unit(kind, mode="off"):
         # running: lamps on (some off, so it doesn't read as a solid block)
         for i, (x, y) in enumerate(pts):
             lit = mode == "amber" or h32(x, y, len(kind)) < 0.72
-            lamps(c, [(x, y)], lit, "green" if mode == "green" else "amber")
+            if mode == "green" and frame and h32(x, y, frame, 99) < 0.3:
+                lit = not lit                     # a few lamps change each step
+            color = "green" if mode == "green" else ("amber-dim" if frame else "amber")
+            lamps(c, [(x, y)], lit, color)
         if scr:
-            screen(c, *scr, True, mode)
+            screen(c, *scr, True, mode, phase=frame if mode == "green" else 0)
+        if kind == "tape" and mode == "green" and frame:
+            # the reels turn: same disc as the base sprite, spokes rotated
+            for cy in (9, 21):
+                for y in range(cy - 5, cy + 6):
+                    for x in range(4, 16):
+                        d = math.hypot(x + 0.5 - 10, y + 0.5 - cy)
+                        if d <= 5:
+                            st = 1 if d < 1.5 else (3 if d > 4 else 2)
+                            a = math.atan2(y - cy, x - 10) + frame * math.pi / 6 * (1 if cy == 9 else -1)
+                            if d <= 4 and int(math.floor(a * 3 / math.pi)) % 2 == 0:
+                                st = 4
+                            c.put(x, y, "steel", st)
         return c
     lamps(c, pts, False, "")
     if scr:
@@ -1823,13 +1844,22 @@ def f4_light():
     return L
 
 
+# Motion (Dec 17, 2026), on the room clock (70 ms a frame): green steps
+# every 6 frames (lamps chase, screens update, reels turn); amber pulses
+# about once a second and a half. Frame 0 is the still.
+F4_GREEN_SEQ = [0] * 6 + [1] * 6 + [2] * 6 + [3] * 6
+F4_AMBER_SEQ = [0] * 12 + [1] * 12
+
+
 def f4_layers():
     L = []
 
-    def add(name, sprite, ax, ay, family, tiers, state, note):
+    def add(name, sprite, ax, ay, family, tiers, state, note, frames=None, seq=None):
         e = {"name": name, "cells": sprite, "x": ax, "y": ay, "tiers": tiers, "note": note, "state": state}
         if family:
             e["family"] = family
+        if frames:
+            e["frames"], e["seq"] = frames, seq
         L.append(e)
 
     fam = {
@@ -1857,8 +1887,10 @@ def f4_layers():
             if slot.startswith("b"):
                 base.drop_shadow(size[k][1] + 2, 4)
             add(f"{f}-{slot}", base, ax, ay, f, tiers, {}, f"{k}, dark")
-            add(f"{f}-{slot}-green", unit(k, "green"), ax, ay, f, tiers, {"led": "green"}, f"{k}: running lamps and screen")
-            add(f"{f}-{slot}-amber", unit(k, "amber"), ax, ay, f, tiers, {"led": "amber"}, f"{k}: amber, power or cooling short")
+            add(f"{f}-{slot}-green", unit(k, "green"), ax, ay, f, tiers, {"led": "green"}, f"{k}: running lamps and screen, changing as it works",
+                frames=[unit(k, "green", n) for n in range(4)], seq=F4_GREEN_SEQ)
+            add(f"{f}-{slot}-amber", unit(k, "amber"), ax, ay, f, tiers, {"led": "amber"}, f"{k}: amber, power or cooling short, pulsing",
+                frames=[unit(k, "amber", n) for n in range(2)], seq=F4_AMBER_SEQ)
     # cable bundles laid in the tray over the occupied bays, with drops
     cables = []
     for name, bays, tiers in (("cables-mid", F4_MID, [3, 4]), ("cables-high", F4_HIGH, [4])):

@@ -142,13 +142,14 @@ export function selectionKey(sel) {
   return Object.keys(sel).sort().map((k) => `${k}:${sel[k]}`).join(",");
 }
 
-// B2 and 1F hold each picture a little (owner, Dec 17, 2026), on top of
-// the 3% level hysteresis: a new look stays at least MIN_STAY_MS, and the
-// fire stays lit REFINE_COOL_MS after a batch ends, so back-to-back batches
-// or a bin bobbing round an edge never flicker the room. 4F is unchanged.
+// B2, 1F and 4F hold each picture a little (owner, Dec 17, 2026), on top
+// of the 3% level hysteresis (and 4F's SHORT_CLEAR amber hold): a new look
+// stays at least MIN_STAY_MS, and the fire stays lit REFINE_COOL_MS after a
+// batch ends, so back-to-back batches, a bin bobbing round an edge or a
+// machine count changing in a burst never flicker the room.
 export const MIN_STAY_MS = 2000;
 export const REFINE_COOL_MS = 1500;
-const HELD_ROOMS = new Set(["b2", "1f"]);
+const HELD_ROOMS = new Set(["b2", "1f", "4f"]);
 
 // The room's view: `{ sel, at, litUntil }`, where `at` is when `sel` went up
 // and `litUntil` keeps the fire lit after a batch. Pass the last view (or

@@ -164,3 +164,37 @@ test("a full rack-era 4F fills every bay and keeps the card height", async ({ pa
   expect(Math.round((await room.boundingBox()).height)).toBe(96);
   expectClean(seen);
 });
+
+// 4F motion (Dec 17, 2026): lamps work while green, pulse while amber, and
+// hold frame 0 for reduced motion or Room animations off.
+async function fourFrames(page, sel, ms = 3000) {
+  const loc = page.locator(`[data-room-layers='4f'] ${sel}`).first();
+  await loc.scrollIntoViewIfNeeded();
+  return frames(loc, ms);
+}
+
+test("4F green: the tabulators' lamps work through their patterns", async ({ page }) => {
+  const seen = await open(page, "/rigs", servers("tubes", { tab601: 2 }));
+  await tipsOff(page);
+  await expect(page.locator("[data-room-layers='4f']")).toHaveAttribute("data-room-moving", "1");
+  expect((await fourFrames(page, "[data-room-layer='tab-bench1-green']")).size).toBeGreaterThan(2);
+  expectClean(seen);
+});
+
+test("4F amber: a machine short of power pulses its lamps", async ({ page }) => {
+  const seen = await open(page, "/rigs", servers("mainframes", { tab601: 6, mark1: 1 }));
+  await tipsOff(page);
+  expect([...(await fourFrames(page, "[data-room-layer$='-amber']", 3500))].sort()).toEqual(["0", "1"]);
+  expectClean(seen);
+});
+
+for (const how of ["reduced motion", "Room animations off"]) {
+  test(`4F: ${how} holds the lamps on frame 0`, async ({ page }) => {
+    if (how === "reduced motion") await page.emulateMedia({ reducedMotion: "reduce" });
+    const opts = how === "reduced motion" ? undefined : { extra: { "pc-tycoon-prefs-v1": JSON.stringify({ roomAnim: false }) } };
+    const seen = await open(page, "/rigs", servers("tubes", { tab601: 2 }), opts);
+    await tipsOff(page);
+    expect([...(await fourFrames(page, "[data-room-layer='tab-bench1-green']", 2000))]).toEqual(["0"]);
+    expectClean(seen);
+  });
+}

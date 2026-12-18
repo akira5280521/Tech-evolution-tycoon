@@ -214,6 +214,11 @@ export const BENCH_BOARDS = [
   board("b-a500", "Commodious Amiga 500", 1987, "68000", ["68000"], "dip", 1, 0, [], "none", 0, "1987: a 7.09 MHz 68000, 512 KB and a trapdoor for 512 KB more; the best-selling Amiga."),
   board("b-mac2", "Orchard Macintosh II", 1987, "68020", ["68020"], "simm30", 8, 0, [], "none", 0, "1987: a 16 MHz 68020, a 68881 math chip and six NuBus slots; the first color Mac."),
   board("b-ps2m50", "Inland PS/2 Model 50", 1987, "286", ["286"], "simm30", 2, 0, [], "none", 0, "1987: a 10 MHz 286, 1 MB, VGA on the board and four Micro Channel slots."),
+  // The 1978 Chipwright 8086 had no board until the 1982 PC-9801. The first
+  // 8086 board to ship was this S-100 CPU card (November 1979). Its maker,
+  // Seattle Computer Products, has no approved parody yet, so the part is
+  // named by its real model number until Andrew picks one.
+  board("b-scp200b", "200B 8086 S-100 CPU board", 1979, "8086", ["8086"], "dip", 4, 0, [], "s100", 0, "1979: the first 8086 board to ship, an S-100 CPU card at 4 or 8 MHz that ran in 8- or 16-bit bus mode, on sale from November 1979."),
   board("b-a310", "Oaken Archimedes A310", 1987, "arm2", ["arm2"], "dip", 1, 0, [], "none", 0, "1987: an 8 MHz ARM2, 1 MB (4 MB with an upgrade board) and 256 colors; the first home computer on an ARM chip."),
   board("b-4dx2", "Getaway 4DX2-66V board", 1992, "486", ["486"], "simm30", 8, 0, [], "vlb", 0, "1992: a 66 MHz 486DX2 with VL-Bus graphics, sold by mail in a cow-spotted box."),
   board("b-420tx", "Chipwright 420TX board", 1992, "486", ["486"], "simm30", 8, 0, [], "pci", 0, "1992: the first PCI chipset, for 486 boards, with ISA slots beside the new ones."),
@@ -491,6 +496,8 @@ const BUILTIN = {
   "b-800xl": 0, "b-lisa": 150, "b-portable": 0, "b-tandy1000": 54, "b-pcjr": 0, "b-cpc464": 0, "b-c128": 0, "b-turbopc": 135, "b-iigs": 60, "b-macplus": 60,
   "b-1040st": 0, "b-pc1512": 0, "b-a500": 0, "b-mac2": 230, "b-ps2m50": 94, "b-a310": 0, "b-a1200": 0, "b-pm6100": 0, "b-imac": 0,
   "b-a2000": 0, "b-a4000": 0, "b-nextcube": 0,
+  // The S-100 8086 CPU card sat in an S-100 card cage with its own supply, like the Altair.
+  "b-scp200b": 0,
 };
 // Whole computers with the screen in the case: no display to add.
 const OWN_SCREEN = ["b-pet", "b-trs80m3", "b-mac128", "b-osborne", "b-lisa", "b-portable", "b-cpc464", "b-macplus", "b-pc1512", "b-imac", "b-nextcube"];
@@ -514,6 +521,7 @@ const OWN_VIDEO = {
   "b-iigs": ["composite"], "b-macplus": [], "b-1040st": ["composite"], "b-pc1512": [], "b-a500": ["composite"], "b-mac2": ["vga"], "b-ps2m50": ["vga"],
   "b-a310": ["composite"], "b-a1200": ["composite"], "b-pm6100": ["vga"], "b-imac": [],
   "b-a2000": ["composite"], "b-a4000": ["composite"], "b-nextcube": [],
+  "b-scp200b": ["serial"],
 };
 // Expansion slots of the whole computers: the Altair's S-100 card cage, the
 // Orchard II's eight slots, the Model I's expansion edge, the PC's five ISA.
@@ -523,13 +531,19 @@ const OWN_BUS = {
   "b-mac128": ["mac"], "b-amiga1000": [], "b-520st": [], "b-ps2m30": ["isa8"],
   "b-imsai": ["s100"], "b-orchard2p": ["apple"], "b-coco": [], "b-zx80": [], "b-zx81": [], "b-ti994a": [], "b-bbcb": [], "b-osborne": [], "b-pc9801": [],
   "b-zxspectrum": [], "b-800xl": [], "b-lisa": [], "b-portable": ["isa8"], "b-tandy1000": ["isa8"], "b-pcjr": [], "b-cpc464": [], "b-c128": [],
-  "b-turbopc": ["isa8"], "b-iigs": ["apple"], "b-macplus": ["mac"], "b-1040st": [], "b-pc1512": ["isa8"], "b-a500": [], "b-mac2": ["mac"], "b-ps2m50": [],
+  "b-turbopc": ["isa8"], "b-iigs": ["apple"], "b-macplus": ["mac"], "b-1040st": [], "b-pc1512": ["isa8"], "b-a500": [], "b-mac2": ["mac", "nubus"], "b-ps2m50": ["mca"],
   "b-a310": [], "b-a1200": [], "b-pm6100": ["mac"], "b-imac": [],
   // The Amigas' Zorro slots and the Cube's own card slots have no cards in the game yet.
   "b-a2000": [], "b-a4000": [], "b-nextcube": [],
+  "b-scp200b": ["s100"],
 };
 // What came in the box, shown greyed as "Included with this board" on its tab.
 export const BOARD_INCLUDED = {
+  "b-scp200b": {
+    case: "An S-100 card cage with its own supply, like the Altair's",
+    psu: "Supply inside the card cage; each card regulates its own power",
+    video: "No picture of its own: a terminal on a serial card",
+  },
   "b-altair": {
     case: "Blue-and-grey Altair cabinet with a front panel of switches and lights",
     psu: "Mighty Systems linear supply inside the cabinet: +8 V at 8 A and ±16 V, unregulated, about 85 W; each card regulates its own",
@@ -698,6 +712,10 @@ export const BENCH_CARDS = [
   card("v-vdm1", "Processed Technology VDM-1", 1975, "vid-vdm1", "s100", null, 0, 0.6, 5, "none", 250, "1975: the first S-100 video card, 64 by 16 text on a TV or monitor."),
   card("v-dazzler", "Chromeco Dazzler", 1976, "vid-dazzler", "s100", null, 0, 0.7, 8, "none", 250, "1976: the first color graphics for a microcomputer, on two S-100 cards."),
   card("v-videoterm", "Vidiot Videoterm", 1980, "vid-videoterm", "apple", null, 0, 0.75, 3, "none", 200, "1980: 80-column text for the Orchard II, $345."),
+  // NuBus and Micro Channel cards (approved Dec 17, 2026): the Mac II and the
+  // PS/2 Model 50 had no cards for their slots before these.
+  card("v-mac2video", "Orchard Macintosh II Video Card", 1987, "vid-mac2video", "nubus", null, 0, 1.1, 8, "none", 300, "1987: the Mac II's own NuBus video card, 640 by 480 in 16 colors, or 256 colors with a memory upgrade."),
+  card("v-8514a", "Inland 8514/A", 1987, "vid-8514a", "mca", null, 0, 1.3, 10, "none", 300, "1987: a Micro Channel card that drew lines and filled areas itself, at 1024 by 768 in 256 colors."),
   card("v-colorplus", "Planetronics ColorPlus", 1982, "vid-colorplus", "isa8", null, 0, 0.68, 6, "none", 330, "1982: a CGA card that also does sixteen colors at 320 by 200."),
   card("v-millennium", "Matrocks Millennium", 1995, "vid-millennium", "pci", null, 0, 3.1, 8, "none", 200, "1995: 2 to 8 MB of fast WRAM and the best 2D picture of its day."),
   card("v-ti4600", "Raster 4 Ti 4600", 2002, "vid-ti4600", "agp", "1.5", 0, 8.4, 35, "none", 215, "2002: DirectX 8.1, 128 MB, the fastest card of early 2002."),
@@ -974,6 +992,8 @@ export const BENCH_NET = [
   net("n-ax200", "Chipwright AX200", 2019, "net-ax", "pcie", 0.06, "2019: Wi-Fi 6."),
   net("n-be200", "Chipwright BE200", 2024, "net-be", "pcie", 0.065, "2024: Wi-Fi 7."),
   net("n-80103a", "Hayseed 80-103A", 1977, "net-80103a", "s100", 0.006, "1977: a 300 bit/s modem on an S-100 card, from a maker gone by 1999."),
+  net("n-ethertalknb", "Orchard EtherTalk NB Card", 1987, "net-ethertalknb", "nubus", 0.02, "1987: Ethernet for the Mac II on a NuBus card, with thin coax and a 15-pin transceiver port."),
+  net("n-tradapter", "Inland Token-Ring Network Adapter/A", 1987, "net-tradapter", "mca", 0.02, "1987: a 4 Mbit/s token ring card for the PS/2's Micro Channel, with 16 KB of its own memory."),
   net("n-micromodem", "Hayseed Micromodem II", 1979, "net-micromodem", "apple", 0.008, "1979: a 300 bit/s modem card for the Orchard II that plugged straight into the phone line."),
   net("n-localtalk", "Orchard LocalTalk", 1985, "net-localtalk", "mac", 0.012, "1985: a 230 kbit/s network for Macintoshes and printers, on the serial port."),
   net("n-ne2000", "Novella NE2000", 1987, "net-ne2000", "isa16", 0.025, "1987: a cheap 16-bit Ethernet card that nearly every clone copied."),
@@ -1170,6 +1190,17 @@ export const BENCH_PARTS = [...BENCH_BOARDS, ...BENCH_CPUS, ...BENCH_STICKS, ...
 const MEM_CAP = { "b-deskpro": 10, "b-a310": 4, "b-a1200": 10, "b-a2000": 9, "b-a4000": 16, "b-nextcube": 64 };
 for (const b of BENCH_BOARDS) if (MEM_CAP[b.id]) b.memCap = MEM_CAP[b.id];
 for (const part of BENCH_PARTS) if (LOST_TO[part.id]) part.retiredBy = LOST_TO[part.id];
+// Icons for the 8086 S-100 board and the NuBus/MCA cards are not drawn yet
+// (public/icons/ is not touched by this change), so each one borrows the
+// closest existing picture as a temporary placeholder until its own art pass.
+const PLACEHOLDER_ICONS = {
+  "b-scp200b": "/icons/bench/b-altair.png",
+  "v-mac2video": "/icons/bench/v-vga.png",
+  "v-8514a": "/icons/bench/v-vga.png",
+  "n-ethertalknb": "/icons/bench/n-localtalk.png",
+  "n-tradapter": "/icons/bench/n-tokenring.png",
+};
+for (const part of BENCH_PARTS) if (PLACEHOLDER_ICONS[part.id]) part.icon = PLACEHOLDER_ICONS[part.id];
 // Parts added from the 2026 hardware audit. Their icons are first drafts
 // (placeholders until a reference-photo detail pass).
 export const AUDIT_PARTS = new Set([

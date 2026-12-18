@@ -36,6 +36,12 @@ const hdr = parseCsv(csv[0]);
 const real = {};
 for (const l of csv.slice(1)) { const r = parseCsv(l); const o = {}; hdr.forEach((h, i) => o[h] = r[i]); real[o.id] = o.real_model; }
 const extraReal = {
+  // 8086 S-100 board and NuBus/MCA cards (approved Dec 17, 2026).
+  "b-scp200b": "Seattle Computer Products SCP 200B 8086 CPU board (S-100), shipping November 1979",
+  "v-mac2video": "Apple Macintosh II Video Card (NuBus), March 1987",
+  "v-8514a": "IBM 8514/A Micro Channel display adapter, April 1987",
+  "n-ethertalknb": "Apple EtherTalk Interface Card / EtherTalk NB Card (NuBus), August 1987",
+  "n-tradapter": "IBM Token-Ring Network Adapter/A (Micro Channel), April 1987",
   "m-cpq1": "Compaq Deskpro 386 32-bit system memory board (docs/hardware/board-memory-2026-12-03.md)",
   "m-cpq2": "Compaq Deskpro 386 32-bit system memory board (docs/hardware/board-memory-2026-12-03.md)",
   "m-cpq4": "Compaq Deskpro 386 4-8 MB piggyback memory board (docs/hardware/board-memory-2026-12-03.md)",

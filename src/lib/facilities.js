@@ -1573,7 +1573,7 @@ const SUPPLY_FITS = { xt: ["xt"], at: ["at"], atx: ["atx", "sfx"], sfx: ["sfx"] 
 function supplyFits(caseForm, psuForm) {
   return (SUPPLY_FITS[caseForm] || [caseForm]).includes(psuForm);
 }
-const BUS_NAMES = { lpt: "printer port", serial: "serial port", midi: "MIDI", mac: "Macintosh serial port", s100: "S-100", apple: "Orchard II", trs80: "Model I expansion", isa8: "8-bit ISA", isa16: "16-bit ISA", vlb: "VL-Bus", pci: "PCI", agp: "AGP", pcie: "PCI Express" };
+const BUS_NAMES = { lpt: "printer port", serial: "serial port", midi: "MIDI", mac: "Macintosh serial port", s100: "S-100", nubus: "NuBus", mca: "Micro Channel", apple: "Orchard II", trs80: "Model I expansion", isa8: "8-bit ISA", isa16: "16-bit ISA", vlb: "VL-Bus", pci: "PCI", agp: "AGP", pcie: "PCI Express" };
 
 const MAIN_NAMES = { at: "AT power plugs", atx20: "a 20-pin ATX plug", atx24: "a 24-pin ATX plug" };
 const CPU_PLUG_NAMES = { p4: "a 4-pin 12 V CPU plug", eps8: "an 8-pin EPS CPU plug" };

@@ -792,3 +792,25 @@ BENCH_ROOM.slots.push(builtBoardSlot(
   BENCH_PARTS.filter((p) => p.kind === "board").map((p) => p.id),
   BENCH_PARTS.filter((p) => p.kind === "case").map((p) => p.id),
 ));
+
+// The build board (owner, Dec 17, 2026): a pegboard on the wall below the
+// window, right of the desk, with a chalk silhouette for each build part
+// still missing and a test lamp. Room units [x, y, w, h], from
+// scripts/art/bench_build_board.py; sprites in /rooms/bench/sprites/build/.
+// What shows is worked out by src/lib/rooms/benchBuild.js.
+export const BENCH_BUILD_BOARD = {
+  dir: "/rooms/bench/sprites/build",
+  z: 18,
+  board: [300, 113, 42, 24],
+  lamp: [338, 114, 4, 4],
+  kinds: {
+    cpu: { sil: [303, 117, 11, 8], snap: [302, 116, 13, 10] },
+    cooler: { sil: [316, 117, 11, 8], snap: [315, 116, 13, 10] },
+    ram: { sil: [329, 117, 11, 8], snap: [328, 116, 13, 10] },
+    gpu: { sil: [303, 127, 11, 8], snap: [302, 126, 13, 10] },
+    storage: { sil: [316, 127, 11, 8], snap: [315, 126, 13, 10] },
+    psu: { sil: [329, 127, 11, 8], snap: [328, 126, 13, 10] },
+  },
+  snapFrames: 3,
+  lampFrames: { off: 1, red: 2, amber: 2, green: 2 },
+};

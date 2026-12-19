@@ -54,6 +54,13 @@ export const STORAGE_SPRITES = {
   he6: { zone: "shelf", w: 33, h: 21 },
   flasharray: { zone: "shelf", w: 36, h: 14 },
   ssd2t: { zone: "shelf", w: 30, h: 18 },
+  // Borrowed storage-room placeholder sprites for the server storage R&D gap parts.
+  disk1301: { zone: "floor", w: 48, h: 56, file: "ramac" },
+  disk2314: { zone: "floor", w: 32, h: 52, file: "disk3380" },
+  disk3340: { zone: "floor", w: 32, h: 52, file: "disk3380" },
+  disk3350: { zone: "floor", w: 32, h: 52, file: "disk3380" },
+  ra81: { zone: "floor", w: 32, h: 52, file: "disk3380" },
+  lto3: { zone: "shelf", w: 24, h: 24, file: "lto1" },
 };
 export const SHADOW_ROWS = 2;
 
@@ -106,7 +113,8 @@ export function storageArtGroup(group, partId) {
 }
 
 export function storageSprite(group, partId) {
-  return `${STORAGE_ART}/${storageArtGroup(group, partId).id}/${partId}.png`;
+  const artId = STORAGE_SPRITES[partId]?.file || partId;
+  return `${STORAGE_ART}/${storageArtGroup(group, artId).id}/${artId}.png`;
 }
 
 export function storageTapeStrip(group) {

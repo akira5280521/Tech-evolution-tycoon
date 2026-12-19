@@ -75,7 +75,7 @@ test("every backdrop and sprite file exists at its stated size", () => {
 });
 
 test("hard drives, SSDs, cards and rack boxes on the shelf are landscape", () => {
-  const cartridges = new Set(["tape3480", "lto1"]);
+  const cartridges = new Set(["tape3480", "lto1", "lto3"]);
   for (const [id, art] of Object.entries(STORAGE_SPRITES)) {
     if (art.zone !== "shelf" || cartridges.has(id)) continue;
     assert.ok(art.w > art.h, `${id} is ${art.w}x${art.h}`);

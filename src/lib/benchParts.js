@@ -763,6 +763,10 @@ export const BENCH_SOUND = [
   sound("s-lapc", "Rolando LAPC-I", 1989, "snd-lapc", "isa8", 0.03, "1989: a studio synthesizer's sound on a card, for games that supported it."),
   sound("s-sb", "Creativox Blare 1.0", 1989, "snd-sb", "isa8", 0.03, "1989: FM music plus digital sound effects."),
   sound("s-dss", "Castle Sound Source", 1990, "snd-dss", "lpt", 0.02, "1990: a little speaker box on the printer port."),
+  // Follow-up NuBus and Micro Channel sound cards left out of #268.
+  // Digidesign has no approved parody yet, so the Audiomedia card uses its real model name.
+  sound("s-audiomedia", "Audiomedia NuBus audio card", 1990, "snd-audiomedia", "nubus", 0.035, "1990: NuBus 16-bit 44.1 kHz stereo digital audio card with a 56001 DSP chip for direct-to-disk recording on the Macintosh II."),
+  sound("s-sbmcv", "Creativox Blare MCV", 1990, "snd-sbmcv", "mca", 0.03, "1990: Micro Channel edition of the Blare 1.5 with OPL2 FM synthesis and 8-bit digital audio for PS/2 Models 50 through 80."),
   sound("s-pas", "Media Mirage Pro Audio Spectrum", 1991, "snd-pas", "isa16", 0.035, "1991: from a maker that collapsed in 1994."),
   sound("s-sbpro", "Creativox Blare Pro", 1991, "snd-sbpro", "isa8", 0.035, "1991: stereo, two FM chips; an 8-bit card whose longer edge only adds IRQ 10, so it fits an XT slot too."),
   sound("s-sb16", "Creativox Blare 16", 1992, "snd-sb16", "isa16", 0.04, "1992: 16-bit CD-quality sound."),
@@ -803,8 +807,10 @@ function psu(id, name, year, research, form, watts, plugs, spec) {
 }
 export const BENCH_PSUS = [
   psu("p-at150", "192 W AT supply", 1984, "pwr-at", "at", 192, ["none", "molex"], "1984: the PC/AT's own 192 W supply, two 6-pin plugs to the board and a big mains switch."),
+  psu("p-ps2-80", "Inland PS/2 225 W supply", 1987, "pwr-ps2-80", "at", 225, ["none", "molex"], "1987: 225 W switching power supply built for the Micro Channel PS/2 Model 80 floor tower and its 386 board."),
   psu("p-at230", "230 W AT supply", 1990, "pwr-at230", "at", 230, ["none", "molex"], "1990: enough for a 486 with a few drives."),
   psu("p-atx250", "250 W ATX supply", 1995, "pwr-atx", "atx", 250, ["none", "molex"], "1995: one 20-pin plug, and the PC can switch itself off."),
+  psu("p-atx235", "235 W ATX 2.0 supply", 1997, "pwr-atx235", "atx", 235, ["none", "molex"], "1997: 235 W ATX 2.01 supply with a dedicated 3.3 V rail and soft power control for late-1990s mid-towers."),
   psu("p-atx12v", "300 W ATX12V supply", 2000, "pwr-atx12v", "atx", 300, ["none", "molex"], "2000: the ATX12V standard adds a 4-pin 12 V plug, first needed by Pentium 4 boards."),
   psu("p-atx400", "400 W ATX supply", 2002, "pwr-atx400", "atx", 400, ["none", "molex"], "2002: adds the 4-pin 12 V plug Pentium 4-era boards need."),
   psu("p-500", "500 W 80 Plus supply", 2004, "pwr-80", "atx", 500, ["none", "molex", "6pin"], "2004: 80% efficient, with a 6-pin plug for PCI Express cards."),
@@ -947,6 +953,8 @@ function media(id, name, year, research, iface, bonus, spec) {
 }
 export const BENCH_MEDIA = [
   media("r-8inch", "Inland 8-inch floppy drive", 1971, "store-floppy", "floppy", 0.015, "1971: about 80 KB on a floppy disk eight inches across."),
+  media("r-sa800", "Shoegart SA-800", 1973, "med-sa800", "floppy", 0.016, "1973: 8-inch single-sided floppy drive storing 250 KB on soft-sectored disks; the SA-400 later shrank its interface to 5.25 inches."),
+  media("r-88dcdd", "Mighty Systems 88-DCDD", 1975, "med-88dcdd", "floppy", 0.017, "1975: 8-inch 310 KB floppy disk drive and S-100 controller built for the Altair 8800."),
   media("r-sa400", "Shoegart SA-400", 1976, "med-sa400", "floppy", 0.018, "1976: the first 5.25-inch floppy drive, from a maker long gone; the Model I ran it from its Expansion Interface."),
   media("r-disk2", "Orchard Disk II", 1978, "med-disk2", "floppy", 0.02, "1978: a 5.25-inch floppy drive, 140 KB a disk."),
   media("r-360k", "5.25-inch 360 KB drive", 1982, "med-360k", "floppy", 0.02, "1982: double-sided disks for the Inland PC."),
@@ -980,6 +988,7 @@ function modem(id, name, year, research, bonus, spec) {
 }
 export const BENCH_NET = [
   net("n-3c501", "Tricycle Networks EtherLink", 1982, "net-3c501", "isa8", 0.02, "1982: Ethernet on an 8-bit card, from a maker gone since 2010."),
+  net("n-3c503", "Tricycle Networks EtherLink II", 1988, "net-3c503", "isa8", 0.025, "1988: 8-bit ISA 10 Mbit/s coaxial Ethernet card (3C503) that replaced the 3C501 as the staple office LAN card."),
   net("n-tokenring", "Inland Token Ring card", 1985, "net-tokenring", "isa8", 0.02, "1985: a network that passed a token from machine to machine; Ethernet won."),
   net("n-3c509", "Tricycle Networks EtherLink III", 1994, "net-3c509", "isa16", 0.03, "1994: the ISA network card nearly every office had."),
   net("n-3c595", "Tricycle Networks Fast EtherLink", 1995, "net-100", "pci", 0.04, "1995: 100 Mbit/s on PCI."),
@@ -1025,11 +1034,13 @@ const LGA_OLD = ["lga775", "lga1366", "lga1156", "lga1155", "lga1150"];
 const LGA_NEW = ["lga1151", "lga1151v2", "lga1700", "lga1851"];
 export const BENCH_COOLERS = [
   cooler("h-clip", "Clip-on heatsink", 1989, "cool-sink", ["386", "486"], 10, 20, "1989: an aluminium block clipped to the chip, no fan."),
+  cooler("h-486fan", "486DX2 heatsink and fan", 1992, "cool-486fan", ["486"], 18, 28, "1992: clip-on aluminum finned heatsink topped with a 40 mm fan to keep clock-doubled 486DX2 chips cool."),
   cooler("h-586fan", "586 heatsink and fan", 1993, "cool-586fan", ["486", "socket4", "nx586", "socket7", "socket8"], 35, 40, "1993: a small fan on a heatsink, which the 586 needed."),
   cooler("h-slot", "Slot cartridge cooler", 1997, "cool-slot", ["slot1", "slota"], 60, 40, "1997: a heatsink and fans bolted to the CPU cartridge."),
   cooler("h-orb", "Thermalbake Golden Orb", 1999, "cool-orb", ["socket7", "s370", "socketa"], 70, 45, "1999: a round gold heatsink with a fan sunk in the middle."),
   cooler("h-pal8045", "Beta Nova PAL8045", 2000, "cool-pal8045", ["socketa", "s478"], 95, 60, "2000: a tall copper-based heatsink for Socket A, from a maker long gone."),
   cooler("h-cnps7000", "Zillman CNPS7000", 2003, "cool-cnps7000", ["socketa", "s478", "s754", "s939", "lga775"], 115, 105, "2003: a copper flower of fins, from a maker that went bankrupt in 2014."),
+  cooler("h-cnps9500", "Zillman CNPS9500", 2006, "cool-cnps9500", ["s754", "s939", "am2", "lga775"], 150, 125, "2006: figure-eight copper heatpipes feeding a radial flower of fins around a quiet 92 mm fan."),
   cooler("h-ninja", "Sickle Ninja", 2005, "cool-ninja", ["s754", "s939", "lga775", "am2"], 130, 155, "2005: a heatpipe tower quiet enough to run with no fan."),
   cooler("h-212", "Cooler Mister Hyper 212", 2008, "cool-212", ["lga775", "lga1366", "lga1156", "am2", "am3"], 150, 160, "2008: a cheap heatpipe tower that sold for over a decade."),
   cooler("h-d14", "Nocturne NH-D14", 2009, "cool-d14", [...LGA_OLD, "am2", "am3", "lga1151", "lga1151v2", "lga1200", "am4"], 190, 160, "2009: two towers and two fans; new mounting kits kept it going."),
@@ -1096,6 +1107,10 @@ export const BENCH_ADDINS = [
   Object.assign(addin("x-mpu401", "Rolando MPU-401", 1984, "add-mpu401", "isa8", 0.005, "midi", "1984: a MIDI interface: a box and an 8-bit card, the standard for years."), { researchTab: "sound" }),
   addin("x-aboveboard", "Chipwright Above Board", 1985, "add-aboveboard", "isa8", 0.01, "ems", "1985: expanded memory past 640 KB, paged in a window at a time."),
   addin("x-aha1540", "Adaptoid AHA-1540", 1987, "add-aha1540", "isa16", 0.012, "scsi", "1987: a 16-bit SCSI card that moved data without the CPU."),
+  // Follow-up NuBus and Micro Channel storage/SCSI cards left out of #268.
+  // PLI has no approved parody yet, so QuickSCSI uses its real model name.
+  Object.assign(addin("x-mcascsi", "Inland Micro Channel SCSI Adapter", 1990, "add-mcascsi", "mca", 0.012, "scsi", "1990: bus-mastering 16-bit Micro Channel SCSI adapter at 5 MB/s for up to seven drives on PS/2 systems."), { researchTab: "storage" }),
+  Object.assign(addin("x-quickscsi", "QuickSCSI NuBus SCSI card", 1990, "add-quickscsi", "nubus", 0.012, "scsi", "1990: NuBus SCSI accelerator card with DMA and caching up to 4.4 MB/s for Macintosh II drives."), { researchTab: "storage" }),
 ];
 // The PhysX chip went out of production when its maker's buyer put it on
 // graphics cards.
@@ -1190,6 +1205,22 @@ export const BENCH_PARTS = [...BENCH_BOARDS, ...BENCH_CPUS, ...BENCH_STICKS, ...
 const MEM_CAP = { "b-deskpro": 10, "b-a310": 4, "b-a1200": 10, "b-a2000": 9, "b-a4000": 16, "b-nextcube": 64 };
 for (const b of BENCH_BOARDS) if (MEM_CAP[b.id]) b.memCap = MEM_CAP[b.id];
 for (const part of BENCH_PARTS) if (LOST_TO[part.id]) part.retiredBy = LOST_TO[part.id];
+// Borrowed placeholder icons for the follow-up NuBus/MCA cards and Home PC R&D
+// gap parts (public/icons/ is untouched by this pass; replace in a future v5 art pass).
+const PLACEHOLDER_ICONS = {
+  "s-audiomedia": "/icons/bench/s-lapc.png",
+  "s-sbmcv": "/icons/bench/s-sb.png",
+  "x-mcascsi": "/icons/bench/x-aha1540.png",
+  "x-quickscsi": "/icons/bench/x-aha1540.png",
+  "p-ps2-80": "/icons/bench/p-at150.png",
+  "p-atx235": "/icons/bench/p-atx250.png",
+  "r-sa800": "/icons/bench/r-8inch.png",
+  "r-88dcdd": "/icons/bench/r-8inch.png",
+  "n-3c503": "/icons/bench/n-3c501.png",
+  "h-486fan": "/icons/bench/h-clip.png",
+  "h-cnps9500": "/icons/bench/h-cnps7000.png",
+};
+for (const part of BENCH_PARTS) if (PLACEHOLDER_ICONS[part.id]) part.icon = PLACEHOLDER_ICONS[part.id];
 // Parts added from the 2026 hardware audit. Their icons are first drafts
 // (placeholders until a reference-photo detail pass).
 export const AUDIT_PARTS = new Set([

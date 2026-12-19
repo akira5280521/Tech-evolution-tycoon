@@ -137,6 +137,12 @@ export const RELEASE_MONTH = {
   "board-imsai": 12, "board-orchard2p": 6, "board-coco": 8, "board-zx80": 1, "board-zx81": 3, "board-ti994a": 6, "board-bbcb": 12, "board-osborne": 4, "board-pc9801": 10, "board-zxspectrum": 4, "board-800xl": 6, "board-lisa": 1, "board-portable": 3, "board-tandy1000": 11, "board-pcjr": 3, "board-cpc464": 4, "board-c128": 1, "board-turbopc": 6, "board-iigs": 9, "board-macplus": 1, "board-1040st": 6, "board-pc1512": 9, "board-neat": 6, "board-a500": 4, "board-mac2": 3, "board-ps2m50": 4, "board-a310": 6, "board-4dx2": 6, "board-420tx": 11, "board-a1200": 10, "board-pm6100": 3, "board-imac": 8, "board-bp6": 6, "board-850": 8, "cpu-6809": 6, "cpu-68020": 6, "cpu-65c816": 6, "cpu-8502": 1, "cpu-arm2": 6, "cpu-68030": 6, "cpu-68040": 1, "cpu-486dx2": 3, "cpu-ppc601": 10, "cpu-am5x86": 11, "cpu-ppc750": 11, "cpu-p3-1000": 3, "vid-millennium": 6, "vid-ti4600": 2, "vid-4870": 6, "snd-sc55": 6, "drv-st412": 6, "drv-hardcard": 6, "drv-7200-10": 6, "med-810": 6, "med-1541": 6, "med-12mb": 8, "med-usbkey": 6, "mod-vicmodem": 6, "mod-hst": 6, "mon-1084s": 6, "cool-vapochill": 6,
   // 8086 S-100 board and NuBus/MCA cards (approved Dec 17, 2026).
   "board-scp200b": 11, "vid-mac2video": 3, "vid-8514a": 4, "net-ethertalknb": 8, "net-tradapter": 4,
+  // Server R&D gap fills, Home PC R&D gap fills, and NuBus/MCA sound & storage cards.
+  "mem-cray1": 3, "mem-cray2": 6, "mem-ddrrdimm": 5, "mem-ddr2rdimm": 6, "mem-ddr3lrdimm": 3, "mem-ddr4rdimm": 7, "mem-optanepmem": 4,
+  "store-1301": 6, "store-2314": 4, "store-3340": 3, "store-3350": 7, "store-ra81": 5, "store-lto3": 1,
+  "cool-tcm3081": 11, "cool-aisle92": 6, "pwr-eps550": 4, "net-10gbe-early": 6,
+  "med-sa800": 10, "med-88dcdd": 8, "pwr-ps2-80": 4, "pwr-atx235": 5, "cool-486fan": 3, "cool-cnps9500": 1, "net-3c503": 3,
+  "add-mcascsi": 3, "add-quickscsi": 6, "snd-audiomedia": 3, "snd-sbmcv": 11,
 };
 
 export const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

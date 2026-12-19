@@ -19,7 +19,7 @@ import {
 import { STORAGE_ROOM, storageLayout, storageSummary, storageLoopFrames } from "@/lib/rooms/storageRoom";
 import { ledsFor, ledOn, fanStrip, spriteStrip, screenStrip, LED_FRAMES, NO_BAKED_SHADOW } from "@/lib/rooms/roomAnim";
 import { ROOM_FRAMES, ROOM_FRAME_MS } from "@/lib/roomClock";
-import { serversMotion } from "@/lib/roomMotion";
+import { serversMotion, roomAlert, ALERT_LABEL, AMBER_ON, AMBER_OFF } from "@/lib/roomMotion";
 import { BENCH_BUILD_BOARD } from "@/lib/rooms/benchSlots";
 import { boardMoving, lampFrame, nextBuildBoard, snapFrame } from "@/lib/rooms/benchBuild";
 
@@ -424,11 +424,47 @@ function RoomArt({ room, state, onRack = null }) {
   return <LayeredRoom room={room} state={state} />;
 }
 
+// Shortage sign on the room frame (owner, Dec 19, 2026; lib/roomMotion.js
+// roomAlert): a "NO POWER" / "SHORT" pill in the top right corner and a 1 px
+// amber line just inside the frame, in the amber pulse colours. The hold
+// (SHORT_CLEAR) remembers the last render's answer.
+function RoomAlertFrame({ facilityId, state, children }) {
+  const prev = useRef(null);
+  const alert = roomAlert(state, facilityId, prev.current);
+  useEffect(() => {
+    prev.current = alert;
+  });
+  return (
+    <div data-room-alert-host={facilityId} data-room-alert={alert || undefined} className="relative">
+      {children}
+      {alert && (
+        <>
+          <div aria-hidden="true" data-room-alert-border className="pointer-events-none absolute inset-[2px] border" style={{ borderColor: AMBER_ON }} />
+          <span
+            role="status"
+            data-room-alert-pill
+            className="pointer-events-none absolute right-2 top-2 border-2 px-1.5 py-0.5 font-pixel text-[0.55rem] leading-3 shadow-[2px_2px_0_0_#000]"
+            style={{ borderColor: AMBER_OFF, backgroundColor: "#2a1608", color: AMBER_ON }}
+          >
+            {ALERT_LABEL[alert]}
+          </span>
+        </>
+      )}
+    </div>
+  );
+}
+
 // A room the player hasn't reached this run keeps its picture, dimmed, with a
 // lock and what opens it. Only a room whose art isn't made yet says "coming
 // soon" (the cluster).
 export default function FacilityRoom({ facilityId, state, lockedNeed = null, view = "room", onRack = null }) {
-  if (facilityId === "servers" && view === "storage") return <StorageRoom state={state} />;
+  if (facilityId === "servers" && view === "storage") {
+    return (
+      <RoomAlertFrame facilityId="servers" state={state}>
+        <StorageRoom state={state} />
+      </RoomAlertFrame>
+    );
+  }
   const room = roomFor(facilityId);
   if (!room?.ready) {
     return (
@@ -450,5 +486,9 @@ export default function FacilityRoom({ facilityId, state, lockedNeed = null, vie
       </div>
     );
   }
-  return <RoomArt room={room} state={state} onRack={onRack} />;
+  return (
+    <RoomAlertFrame facilityId={facilityId} state={state}>
+      <RoomArt room={room} state={state} onRack={onRack} />
+    </RoomAlertFrame>
+  );
 }

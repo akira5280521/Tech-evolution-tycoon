@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { inflateSync } from "node:zlib";
-import { serversMotion, amberLit, AMBER_ON, AMBER_OFF, AMBER_PULSE } from "../../src/lib/roomMotion.js";
+import { serversMotion, amberLit, AMBER_ON, AMBER_OFF, AMBER_PULSE, roomAlert, ALERT_LABEL, ALERT_LIMITS } from "../../src/lib/roomMotion.js";
 import { SHORT_CLEAR } from "../../src/lib/hqFill.js";
 
 const st = (servers) => ({ facilities: { servers, bench: {}, mine: {}, cluster: {} }, techDone: [] });
@@ -110,4 +110,40 @@ test("the amber colours are 4F's lamp pixels", () => {
     }
   }
   assert.deepEqual([...seen].sort(), [AMBER_OFF, AMBER_ON].sort());
+});
+
+// Room-frame shortage sign (owner, Dec 19, 2026).
+const bars = (list) => ({ bars: list.map(([id, made, need]) => ({ id, made, need })) });
+
+test("roomAlert: servers, mine and cluster only; labels NO POWER and SHORT", () => {
+  assert.deepEqual(Object.keys(ALERT_LIMITS).sort(), ["cluster", "mine", "servers"]);
+  assert.deepEqual(ALERT_LABEL, { nopower: "NO POWER", short: "SHORT" });
+  assert.equal(roomAlert(st({ cray1: 1 }), "bench"), null);
+});
+
+test("roomAlert: no power, short, fed and empty rooms", () => {
+  assert.equal(roomAlert(st({ cray1: 1 }), "servers"), "nopower");
+  assert.equal(roomAlert(st({ cray1: 1, ups: 1, freon: 1 }), "servers"), "short", "short of Freon");
+  assert.equal(roomAlert(st({ cray1: 1, ups: 1, freon: 3, mgset: 1, disk3380: 2 }), "servers"), null);
+  assert.equal(roomAlert(st({ cray1: 1, ups: 1, freon: 3, mgset: 1 }), "servers"), null, "short of disk only: no sign");
+  assert.equal(roomAlert(st({}), "servers"), null);
+  const cluster = { facilities: { servers: {}, bench: {}, mine: {}, cluster: { tensorH100: 4 } }, techDone: [] };
+  assert.equal(roomAlert(cluster, "cluster"), "nopower");
+  cluster.facilities.cluster = { tensorH100: 4, psu1600: 24, liquid: 24 };
+  assert.equal(roomAlert(cluster, "cluster"), null);
+});
+
+test("roomAlert: the mine and cluster use POWER and HEAT; memory and network don't count", () => {
+  assert.equal(roomAlert({}, "mine", null, bars([["power", 700, 700], ["heat", 600, 700], ["memory", 0, 4]])), "short");
+  assert.equal(roomAlert({}, "cluster", null, bars([["power", 600, 600], ["heat", 600, 600], ["memory", 0, 32], ["network", 0, 42]])), null);
+  assert.equal(roomAlert({}, "cluster", null, bars([["power", 0, 600], ["heat", 0, 600]])), "nopower");
+});
+
+test("roomAlert: SHORT holds until power and cooling reach SHORT_CLEAR", () => {
+  const exact = bars([["power", 100, 100], ["cooling", 100, 100]]);
+  assert.equal(roomAlert({}, "servers", null, exact), null);
+  assert.equal(roomAlert({}, "servers", "short", exact), "short");
+  assert.equal(roomAlert({}, "servers", "nopower", exact), "short");
+  const spare = bars([["power", 100 * SHORT_CLEAR, 100], ["cooling", 100 * SHORT_CLEAR, 100]]);
+  assert.equal(roomAlert({}, "servers", "short", spare), null);
 });

@@ -284,6 +284,11 @@
 .news-ticker-track {
   position: absolute;
   inset: 0;
+  /* Edge fade in three hard 4 px steps (33/66/100%), not a smooth ramp, to
+     match the pixel style (owner, Dec 19, 2026). */
+  --ticker-fade: linear-gradient(to right, rgb(0 0 0 / 0.33) 0 4px, rgb(0 0 0 / 0.66) 4px 8px, #000 8px calc(100% - 8px), rgb(0 0 0 / 0.66) calc(100% - 8px) calc(100% - 4px), rgb(0 0 0 / 0.33) calc(100% - 4px));
+  -webkit-mask-image: var(--ticker-fade);
+  mask-image: var(--ticker-fade);
 }
 
 .news-item {

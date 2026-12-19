@@ -36,7 +36,7 @@ import { eraReachedIndex, pushRun } from "./records.js";
 import { generationAt } from "./generations.js";
 import { acceptContract, finishContract, tickContracts } from "./contracts.js";
 import { resolveStoryEvent, tickStoryEvents } from "./storyEvents.js";
-import { ladderOf } from "./world.js";
+import { earthLifetime, earthView, ladderOf, resetWorlds } from "./world.js";
 
 export function freshBiz(mode) {
   return BUSINESSES.map((cfg, i) => ({
@@ -53,6 +53,9 @@ export function freshBiz(mode) {
 export function freshState(now = Date.now()) {
   return {
     ...blankMeta(),
+    // Space Age Stage 2 (lib/world.js): Earth on top, no parked world yet.
+    activeWorld: "earth",
+    worlds: {},
     cash: 0,
     lifetime: 0,
     investors: 0,
@@ -171,7 +174,8 @@ export function buyForeman(state) {
 
 export function prestigeGain(state) {
   if (state.challenge) return 0;
-  const gained = investorsFor(state.lifetime);
+  // Investors come from Earth's run only, whichever world is on screen.
+  const gained = investorsFor(earthLifetime(state));
   return Number.isFinite(gained) && gained >= 1 ? gained : 0;
 }
 
@@ -182,6 +186,8 @@ export function prestigeWouldDouble(state) {
 }
 
 export function applyPrestige(state, now = Date.now()) {
+  // Read the run Earth-side up: its businesses, records and perks are Earth's.
+  state = earthView(state);
   const gained = prestigeGain(state);
   if (!(gained >= 1)) return null;
   const nextInvestors = state.investors + gained;
@@ -201,6 +207,8 @@ export function applyPrestige(state, now = Date.now()) {
   next.lifetime = 0;
   next.gateHold = null; // per run, like lifetime (Design B)
   next.prestiged = true;
+  // One reset clears both worlds: Space starts over with one Sounding Rocket.
+  resetWorlds(next);
   next.runStartedAt = now;
   next.dilemma = null;
   next.challenge = null;
@@ -226,6 +234,7 @@ export function canFork(state) {
 
 export function applyFork(state, now = Date.now()) {
   if (!canFork(state)) return null;
+  state = earthView(state);
   const bill = forkCost(state.singularities || 0);
   pushRun(state, { investorsGained: 0 });
   const meta = snapshotMeta(state, { resetRunUpgrades: true });
@@ -238,6 +247,8 @@ export function applyFork(state, now = Date.now()) {
   next.lifetime = 0;
   next.gateHold = null; // per run, like lifetime (Design B)
   next.singularities = (state.singularities || 0) + 1;
+  // Both worlds start over; the first fork opens Space (SPACE_UNLOCK).
+  resetWorlds(next);
   next.runStartedAt = now;
   next.dilemma = null;
   next.challenge = null;

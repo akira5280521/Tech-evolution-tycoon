@@ -8,8 +8,10 @@ import { BUSINESSES } from "../../src/lib/gameConfig.js";
 import { ladderOf } from "../../src/lib/world.js";
 import { effectiveCycleMs, managerPrice, masteryNeed, speedNeed, upgradeOffer } from "../../src/lib/empire.js";
 
-test("ladderOf is the Earth ladder, the same array, for any state", () => {
-  for (const s of [undefined, null, {}, { activeWorld: "space" }, { biz: [] }]) assert.equal(ladderOf(s), BUSINESSES);
+test("ladderOf is the Earth ladder, the same array, unless Space is on screen", () => {
+  for (const s of [undefined, null, {}, { activeWorld: "earth" }, { activeWorld: "mars" }, { biz: [] }]) assert.equal(ladderOf(s), BUSINESSES);
+  // Stage 2 (Dec 19, 2026): the Space world reads its own ladder (worlds.test.js).
+  assert.notEqual(ladderOf({ activeWorld: "space" }), BUSINESSES);
 });
 
 test("the index helpers read the same rows with or without a state", () => {

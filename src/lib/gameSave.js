@@ -5,6 +5,7 @@ import { BUSINESSES, ERA_GATE, blankSupply, managerNeed, normalizeBuyMode, readE
 import { readStages } from "./stages.js";
 import { readRigs } from "./rigs.js";
 import { backupDue, backupSave } from "./saveBackups.js";
+import { readActiveWorld, readWorlds } from "./world.js";
 
 export const SAVE_KEY = "pc-tycoon-save-v1";
 
@@ -212,6 +213,11 @@ export function migrateSave(data) {
     newerVersion,
     cash: finiteNumber(data.cash, 0),
     lifetime: finiteNumber(data.lifetime, 0),
+    // Space Age Stage 2 (lib/world.js): saves are written Earth-side up, so
+    // only the parked Space world and which world was on screen are new.
+    // Older saves have neither: Earth only.
+    worlds: readWorlds(data.worlds),
+    activeWorld: readActiveWorld(data.activeWorld),
     investors,
     lastSeen,
     briefingDay,

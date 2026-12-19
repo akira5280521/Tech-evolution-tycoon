@@ -347,11 +347,11 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
           }`}
         >
           <span className="font-pixel text-sm uppercase leading-5">Buy ×{count}</span>
-          <span data-exact={fullMoney(cost)} className="mt-1 block font-term text-lg leading-5">{money(cost)}</span>
+          <span data-exact={fullMoney(cost)} className="mt-1 block font-term text-lg leading-5 tabular-nums">{money(cost)}</span>
           {/* The "need more" line keeps its room when affordable, so the
               button (and the row) keeps one height as cash comes and goes. */}
           {Number.isFinite(cost) && (
-            <span data-need={canBuy ? undefined : ""} aria-hidden={canBuy} className={`block truncate whitespace-nowrap font-term text-sm leading-4 ${canBuy ? "invisible" : ""}`}>
+            <span data-need={canBuy ? undefined : ""} aria-hidden={canBuy} className={`block truncate whitespace-nowrap font-term text-sm leading-4 tabular-nums ${canBuy ? "invisible" : ""}`}>
               {canBuy ? "\u00a0" : `${money(cost - cash)} to go`}
             </span>
           )}
@@ -398,7 +398,7 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
             </span>
             {/* Room kept for "need more cash" while it is affordable too. */}
             {!hireLocked && (
-              <span data-hire-need={affordable ? undefined : ""} aria-hidden={affordable || noBoss} className={`block truncate whitespace-nowrap font-term text-sm leading-4 ${affordable || noBoss ? "invisible" : ""}`}>
+              <span data-hire-need={affordable ? undefined : ""} aria-hidden={affordable || noBoss} className={`block truncate whitespace-nowrap font-term text-sm leading-4 tabular-nums ${affordable || noBoss ? "invisible" : ""}`}>
                 {affordable || noBoss ? "\u00a0" : `${money(hirePrice - cash)} to go`}
               </span>
             )}

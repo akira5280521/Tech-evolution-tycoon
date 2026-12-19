@@ -7,6 +7,9 @@
 import { roomStatus } from "@/lib/roomStatus";
 
 const TONES = { blue: "#5698ec", green: "#56ce74", orange: "#ec9a4e", yellow: "#ecc84e", red: "#e24a4a", ice: "#7fd8f0" };
+// Helper and figure text: 7.7:1 on the panel (#201c32); was #9690ac, 5.4:1
+// (owner, Dec 19, 2026).
+const SOFT = "#b4aec8";
 
 // 10x10 pixel icons, drawn after the mockup's (a chip, a disk platter, a
 // flame, a lightning bolt, a memory stick, a network plug).
@@ -85,15 +88,33 @@ function StatIcon({ kind, color }) {
   );
 }
 
+// A bar at 0 of a need is blocking: red figure, icon and label even before its
+// alert fires. A bar at 0 with nothing needed (nothing installed) is dimmed
+// to 60% (owner, Dec 19, 2026).
+export function barTint(b) {
+  if (!(b.made > 0) && b.need > 0) return "blocking";
+  if (!(b.made > 0) && !(b.need > 0)) return "idle";
+  return null;
+}
+
 export function StatusBar({ b, onFix }) {
-  const color = b.bad ? TONES.red : TONES[b.tone] || TONES.blue;
+  const tint = barTint(b);
+  const red = b.bad || tint === "blocking";
+  const color = red ? TONES.red : TONES[b.tone] || TONES.blue;
   const empty = b.made <= 0 && b.need <= 0;
   return (
-    <div data-status-bar={b.id} data-bad={b.bad ? "" : undefined} data-fill={(b.fill * 100).toFixed(2)} data-mark={(b.mark * 100).toFixed(2)}>
+    <div
+      data-status-bar={b.id}
+      data-bad={b.bad ? "" : undefined}
+      data-tint={tint || undefined}
+      data-fill={(b.fill * 100).toFixed(2)}
+      data-mark={(b.mark * 100).toFixed(2)}
+      className={tint === "idle" ? "opacity-60" : undefined}
+    >
       <div className="flex items-center gap-2">
         <StatIcon kind={b.icon} color={color} />
-        <span className="font-status text-base font-bold leading-5">{b.label}</span>
-        <span data-status-value className={`ml-auto text-right font-status text-sm leading-5 ${b.bad ? "text-[#ffb4b4]" : "text-[#9690ac]"}`}>{b.text}</span>
+        <span data-status-label className={`font-status text-base font-bold leading-5 ${red ? "text-[#ffb4b4]" : ""}`}>{b.label}</span>
+        <span data-status-value className={`ml-auto text-right font-status text-sm leading-5 tabular-nums ${red ? "text-[#ffb4b4]" : "text-[#b4aec8]"}`}>{b.text}</span>
       </div>
       <div className="relative mt-1 mb-3">
         <div className="status-track h-4 w-full overflow-hidden">
@@ -138,12 +159,12 @@ export default function RoomStatus({ facilityId, state, summary, locked = false,
     <section data-room-status={facilityId} data-locked={locked ? "" : undefined} aria-label="Room status" className={`status-frame p-3 ${locked ? "opacity-60" : ""}`}>
       <div className="flex items-baseline gap-2 border-b border-[#7060a4] pb-2">
         <h3 className="font-status text-lg font-bold leading-6">ROOM STATUS</h3>
-        <span data-status-summary className="ml-auto text-right font-status text-sm leading-5 text-[#56ce74]">
+        <span data-status-summary className="ml-auto text-right font-status text-sm leading-5 tabular-nums text-[#56ce74]">
           {locked ? "LOCKED" : `${status.online.toLocaleString("en-US")} online${status.installing ? ` · ${status.installing} installing` : ""}${summary ? `  ${summary}` : ""}`}
         </span>
       </div>
       {status.bars.length > 0 && (
-        <p data-status-legend className="mt-1 font-status text-xs leading-4 text-[#9690ac]">
+        <p data-status-legend className="mt-1 font-status text-xs leading-4" style={{ color: SOFT }}>
           Bar = made · ▲ = needed · figures read made / needed
         </p>
       )}

@@ -46,3 +46,25 @@ export function serversMotion(state, prevShort = false) {
   const running = (get("compute")?.made || 0) > 0 || (machines > 0 && tabs === machines);
   return { running, short };
 }
+
+// The room frame's shortage sign (owner, Dec 19, 2026; UI polish before
+// 0.0.40): the servers room (and its storage tab), the mine and the cluster
+// show "NO POWER" while a POWER bar has made nothing against a need, and
+// "SHORT" while power or cooling is below need, held until every power and
+// cooling bar reaches SHORT_CLEAR (4F's rule). Memory, disk and the network
+// link don't count. Display only: reads roomStatus().
+export const ALERT_LIMITS = { servers: ["power", "cooling"], mine: ["power", "heat"], cluster: ["power", "heat"] };
+export const ALERT_LABEL = { nopower: "NO POWER", short: "SHORT" };
+
+export function roomAlert(state, facilityId, prev = null, status = null) {
+  const ids = ALERT_LIMITS[facilityId];
+  if (!ids) return null;
+  const bars = (status || roomStatus(state, facilityId))?.bars || [];
+  const limits = ids.map((id) => bars.find((b) => b.id === id)).filter((b) => b && b.need > 0);
+  if (!limits.length) return null;
+  const power = limits.find((b) => b.id === "power");
+  if (power && !(power.made > 0)) return "nopower";
+  if (limits.some((b) => b.made < b.need)) return "short";
+  if (prev && !limits.every((b) => b.made >= b.need * SHORT_CLEAR)) return "short";
+  return null;
+}

@@ -11,6 +11,13 @@ const Toaster = ({
     (<Sonner
       theme={theme}
       className="toaster group"
+      // Bottom centre, just above the game's tab bar (--tabbar-h, measured in
+      // BottomTabs.jsx, already holds the phone's navigation-bar space), and
+      // never more than two at once (owner, Dec 19, 2026).
+      position="bottom-center"
+      visibleToasts={2}
+      offset={{ bottom: "calc(var(--tabbar-h, 0px) + 0.5rem)" }}
+      mobileOffset={{ bottom: "calc(var(--tabbar-h, 0px) + 0.5rem)" }}
       toastOptions={{
         classNames: {
           toast:

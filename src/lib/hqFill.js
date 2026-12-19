@@ -6,12 +6,14 @@ import { HQ_ROOM_LAYERS as V5_ROOM_LAYERS } from "./hqLayers.js";
 import { B1_LAYERS } from "./b1Layers.js";
 import { RD_LAYERS } from "./rdLayers.js";
 import { EXEC_LAYERS } from "./execLayers.js";
+import { AI_WING_LAYERS } from "./aiWingLayers.js";
 import { RESEARCH } from "./research.js";
 import { ARCHIVE_DECADES, archiveSummary } from "./archiveRoom.js";
 
 // Every layered HQ room: the v5 kit rooms plus B1 (the approved archive
-// picture with its own layers, scripts/art/b1_archives.py).
-export const HQ_ROOM_LAYERS = { ...V5_ROOM_LAYERS, b1: B1_LAYERS, "2f": RD_LAYERS, "5f": EXEC_LAYERS };
+// picture with its own layers, scripts/art/b1_archives.py), and the 4F AI
+// WING ("ai", the cluster's room on its facility page; scripts/art/ai_wing.py).
+export const HQ_ROOM_LAYERS = { ...V5_ROOM_LAYERS, b1: B1_LAYERS, "2f": RD_LAYERS, "5f": EXEC_LAYERS, ai: AI_WING_LAYERS };
 import { warehouseShelves } from "./warehouse.js";
 import { supplyCap } from "./empire.js";
 import { PARTS, liveCounts } from "./facilities.js";
@@ -148,6 +150,48 @@ export function refiningNow(state, now) {
   return Number.isFinite(job.readyAt) && Number.isFinite(now) ? now < job.readyAt : true;
 }
 
+// 4F AI WING, the cluster (owner, Dec 18, 2026). The hardware family follows
+// the newest data-centre card (cluster-only cards: P100 to H100 are 8-GPU
+// baseboard nodes, 2024's B200 the liquid-cooled racks); with consumer cards
+// only (the ones the mine takes too) it is the PCIe boxes. Density by cards
+// installed: 1-3, 4-7, 8-15, 16+. Lamps follow 4F's rule on the cluster's
+// POWER and HEAT bars (amber until SHORT_CLEAR); green while it computes.
+export const AI_NVL_YEAR = 2024;
+export const AI_TIER_EDGES = [1, 4, 8, 16];
+
+export function aiCluster(state) {
+  const counts = liveCounts(state, "cluster");
+  let n = 0;
+  let newestDc = 0;
+  for (const part of PARTS) {
+    const c = counts[part.id] || 0;
+    if (c <= 0 || part.kind !== "gpu" || !part.fits?.includes("cluster")) continue;
+    n += c;
+    if (!part.fits.includes("mine")) newestDc = Math.max(newestDc, part.year || 0);
+  }
+  return { n, newestDc };
+}
+
+export function aiFamily(newestDc) {
+  if (!(newestDc > 0)) return "pcie";
+  return newestDc >= AI_NVL_YEAR ? "nvl" : "sxm";
+}
+
+export function aiDensity(n) {
+  return AI_TIER_EDGES.filter((e) => n >= e).length;
+}
+
+export function aiLamps(state, n, prevLed = null, status = null) {
+  if (!(n > 0)) return "off";
+  const bars = (status || roomStatus(state, "cluster"))?.bars || [];
+  const get = (id) => bars.find((b) => b.id === id);
+  const limits = [get("power"), get("heat")].filter((b) => b && b.need > 0);
+  const below = limits.some((b) => b.made < b.need);
+  const clear = limits.every((b) => b.made >= b.need * SHORT_CLEAR);
+  if (below || (prevLed === "amber" && !clear)) return "amber";
+  return (get("compute")?.made || 0) > 0 ? "green" : "off";
+}
+
 // What the room shows now. `prev` is the last selection shown (or null).
 // extra: what the room can't read from the save (B1: { waiting }, from prefs).
 export function roomSelection(room, state, prev = null, now = Date.now(), extra = {}) {
@@ -174,6 +218,10 @@ export function roomSelection(room, state, prev = null, now = Date.now(), extra 
     const m = machineRoom(state);
     return { family: machineFamily(m.newest), tier: machineDensity(m.n), led: machineLamps(state, m, prev?.led) };
   }
+  if (room === "ai") {
+    const a = aiCluster(state);
+    return { family: aiFamily(a.newestDc), tier: aiDensity(a.n), led: aiLamps(state, a.n, prev?.led) };
+  }
   return {};
 }
 
@@ -188,7 +236,7 @@ export function selectionKey(sel) {
 // machine count changing in a burst never flicker the room.
 export const MIN_STAY_MS = 2000;
 export const REFINE_COOL_MS = 1500;
-const HELD_ROOMS = new Set(["b2", "1f", "4f", "b1", "2f", "5f"]);
+const HELD_ROOMS = new Set(["b2", "1f", "4f", "b1", "2f", "5f", "ai"]);
 
 // The room's view: `{ sel, at, litUntil }`, where `at` is when `sel` went up
 // and `litUntil` keeps the fire lit after a batch. Pass the last view (or

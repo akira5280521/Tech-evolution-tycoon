@@ -36,7 +36,8 @@ export const ROOMS = {
   bench: BENCH_ROOM,
   servers: SERVERS_ROOM,
   mine: { facilityId: "mine", ready: true, custom: true, width: 360, height: 200, slots: [] },
-  cluster: { facilityId: "cluster", ready: false, width: 360, height: 200, slots: [] },
+  // The 4F AI WING (Dec 18, 2026): drawn as the layered room "ai" (lib/hqFill.js).
+  cluster: { facilityId: "cluster", ready: true, custom: true, width: 360, height: 200, slots: [] },
 };
 
 // Generic stand-in racks for owned server computers that have no room picture

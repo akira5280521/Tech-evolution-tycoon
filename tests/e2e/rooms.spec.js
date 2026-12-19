@@ -106,7 +106,7 @@ test("MORE > Settings lists Monitor Display after text size, and the pref is kep
   expectClean(seen);
 });
 
-test("the servers room shows the 1930s starter punch and the 1976 Cray-1, and cluster is a coming-soon strip", async ({ page, browser }) => {
+test("the servers room shows the 1930s starter punch and the 1976 Cray-1, and cluster shows its room", async ({ page, browser }) => {
   const start = serversSave({ tab601: 1 }, 1931);
   const seen = await open(page, "/facilities/servers", start.save, start.opts);
   await tipsOff(page);
@@ -124,7 +124,9 @@ test("the servers room shows the 1930s starter punch and the 1976 Cray-1, and cl
   expect(clip).toEqual({ overflow: "hidden", isolation: "isolate" });
   await page.goto("/facilities/cluster");
   await page.locator("nav[aria-label='Main navigation']").waitFor();
-  await expect(page.locator("[data-facility-room='cluster'][data-room-soon]")).toContainText("Room coming soon");
+  // The cluster's 4F AI WING room replaced the "coming soon" strip (Dec 18, 2026).
+  await expect(page.locator("[data-facility-room='cluster'] [data-room-layers='ai']")).toBeAttached();
+  await expect(page.locator("[data-room-soon]")).toHaveCount(0);
   expectClean(seen);
 
   // A new page is required: seed() writes an init script that only runs once per session.

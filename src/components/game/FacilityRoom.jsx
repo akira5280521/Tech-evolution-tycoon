@@ -3,6 +3,7 @@ import { useRoomFrame, layerStyle } from "./roomFrame";
 import { StripLayer, LedLayer, MothLayer, ShadedStripLayer, useShadedSrc } from "./RoomStrip";
 import { RoomAmbient, useBackdropLighting } from "./RoomAmbient";
 import MineRoom from "./MineRoom";
+import { LayeredRoom as HqLayeredRoom } from "./FloorArt";
 import { Lock } from "lucide-react";
 import { usePrefs } from "@/hooks/usePrefs";
 import {
@@ -407,6 +408,22 @@ export function StorageRoom({ state }) {
   );
 }
 
+// The 4F AI WING (owner, Dec 18, 2026): the cluster's room is the v5 layered
+// room "ai" (lib/hqFill.js, scripts/art/ai_wing.py), shown whole in the banner.
+function ClusterRoom({ state }) {
+  return (
+    <div data-facility-room="cluster" className="facility-room" style={{ aspectRatio: "360 / 200" }}>
+      <HqLayeredRoom floor="ai" room="ai" state={state} framed={false} className="h-full" />
+    </div>
+  );
+}
+
+function RoomArt({ room, state, onRack = null }) {
+  if (room.facilityId === "mine") return <MineRoom state={state} onRack={onRack} />;
+  if (room.facilityId === "cluster") return <ClusterRoom state={state} />;
+  return <LayeredRoom room={room} state={state} />;
+}
+
 // A room the player hasn't reached this run keeps its picture, dimmed, with a
 // lock and what opens it. Only a room whose art isn't made yet says "coming
 // soon" (the cluster).
@@ -424,7 +441,7 @@ export default function FacilityRoom({ facilityId, state, lockedNeed = null, vie
     return (
       <div data-room-locked={facilityId} className="relative">
         <div className="[filter:brightness(0.4)_saturate(0.5)]" aria-hidden="true">
-          {room.facilityId === "mine" ? <MineRoom state={state} /> : <LayeredRoom room={room} state={state} />}
+          <RoomArt room={room} state={state} />
         </div>
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 px-3 text-center">
           <Lock className="h-8 w-8 text-[var(--game-fg)]" aria-hidden="true" />
@@ -433,6 +450,5 @@ export default function FacilityRoom({ facilityId, state, lockedNeed = null, vie
       </div>
     );
   }
-  if (room.facilityId === "mine") return <MineRoom state={state} onRack={onRack} />;
-  return <LayeredRoom room={room} state={state} />;
+  return <RoomArt room={room} state={state} onRack={onRack} />;
 }

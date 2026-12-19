@@ -48,12 +48,13 @@ test("every bench and servers unlockId is a real part", () => {
   }
 });
 
-test("the bench, servers and mine rooms are ready; the cluster waits on art", async () => {
+// The cluster's room (the 4F AI WING) is ready since Dec 18, 2026.
+test("the bench, servers, mine and cluster rooms are all ready", async () => {
   const { ROOMS } = await import("../../src/lib/rooms/index.js");
   assert.equal(BENCH_ROOM.ready, true);
   assert.equal(SERVERS_ROOM.ready, true);
   assert.equal(ROOMS.mine.ready, true);
-  assert.equal(ROOMS.cluster.ready, false);
+  assert.equal(ROOMS.cluster.ready, true);
 });
 
 test("Start, Mid and Maxed bench rooms pick the in-era parts the player owns", () => {

@@ -40,7 +40,9 @@ function useArchiveWaiting(on, state) {
   return on && waiting;
 }
 
-function LayeredRoom({ floor, room, state, className }) {
+// Also the 4F AI WING on the cluster's facility page (FacilityRoom.jsx):
+// framed false drops the HQ card border so the room fills its banner.
+export function LayeredRoom({ floor, room, state, className, framed = true }) {
   const view = useRef(null);
   const waiting = useArchiveWaiting(room === "b1", state);
   const next = nextRoomView(room, state, view.current, Date.now(), { waiting });
@@ -65,7 +67,7 @@ function LayeredRoom({ floor, room, state, className }) {
       data-machine-lamps={sel.led}
       data-room-state={key}
       data-archive-waiting={room === "b1" ? (sel.waiting ? "1" : "0") : undefined}
-      className={`relative w-full overflow-hidden ${frame} ${className}`}
+      className={`relative w-full overflow-hidden ${framed ? frame : ""} ${className}`}
     >
       <div className="absolute inset-x-0 top-[70%] aspect-[360/200] -translate-y-[70%]">
         <img src={info.shell} alt="" width={360} height={200} data-floor-art={floor} className="pixel-art absolute inset-0 h-full w-full" />

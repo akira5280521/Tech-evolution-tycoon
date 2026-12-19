@@ -36,6 +36,7 @@ import { eraReachedIndex, pushRun } from "./records.js";
 import { generationAt } from "./generations.js";
 import { acceptContract, finishContract, tickContracts } from "./contracts.js";
 import { resolveStoryEvent, tickStoryEvents } from "./storyEvents.js";
+import { ladderOf } from "./world.js";
 
 export function freshBiz(mode) {
   return BUSINESSES.map((cfg, i) => ({
@@ -69,7 +70,7 @@ export function freshState(now = Date.now()) {
 
 export function buyBusiness(state, index, mode, now = Date.now()) {
   if (!canBuyIndex(state, index)) return { ok: false };
-  const cfg = BUSINESSES[index];
+  const cfg = ladderOf(state)[index];
   const st = state.biz[index];
   const count = Math.floor(buyCount(mode, cfg, st.owned, state.cash, state));
   if (!Number.isFinite(count) || count < 1 || count > MAX_BUY) return { ok: false };
@@ -104,7 +105,7 @@ export function hireManager(state, index, now = Date.now()) {
   const price = managerPrice(state, index);
   state.cash -= price;
   if (state.shop?.freeManager) state.shop = { ...state.shop, freeManager: false };
-  const cycle = effectiveCycleMs(BUSINESSES[index], state);
+  const cycle = effectiveCycleMs(ladderOf(state)[index], state);
   state.biz = state.biz.map((b, j) => (j === index ? {
     ...b,
     manager: true,
@@ -130,7 +131,7 @@ export function startRun(state, index, now = Date.now()) {
   if (!(st.owned > 0 && !isManaged(st) && !st.running)) return false;
   state.sawPit = true;
   settleGoals(state, { pay: true });
-  const cycle = effectiveCycleMs(BUSINESSES[index], state);
+  const cycle = effectiveCycleMs(ladderOf(state)[index], state);
   state.biz = state.biz.map((b, j) => (j === index ? {
     ...b,
     running: true,
@@ -149,7 +150,7 @@ export function startAllRuns(state, now = Date.now()) {
   state.biz = state.biz.map((b, j) => {
     if (b.owned > 0 && !isManaged(b) && !b.running && !((b.commissionUntil || 0) > now)) {
       any = true;
-      return { ...b, running: true, progress: 0, cycleStart: now, cycleAt: effectiveCycleMs(BUSINESSES[j], state), paidLaps: 0, holdUntil: 0 };
+      return { ...b, running: true, progress: 0, cycleStart: now, cycleAt: effectiveCycleMs(ladderOf(state)[j], state), paidLaps: 0, holdUntil: 0 };
     }
     return b;
   });

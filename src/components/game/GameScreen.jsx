@@ -4,6 +4,7 @@ import { fullNumber } from "@/lib/fullNumber";
 import { BUSINESSES, ERA_GATE, REFINED, SUPPLY_KEYS, blockedByGlass, eraOpen, frontierEra, isManaged, money, pluralName } from "@/lib/gameConfig";
 import { activeChallengeGoal, incomePerSecond, refiningOpen, shortageOn, supplyCap, supplyFullShown } from "@/lib/empire";
 import StorageSheet, { amount } from "./StorageSheet";
+import { ladderOf } from "@/lib/world";
 import { PREFS_EVENT, PREF_DEFAULTS, readPrefs, writePrefs } from "@/lib/gamePrefs";
 import { SECTIONS, makerOf, rowSection, sectionOfId, sectionOfTarget, shownSection, supplyAlerts, pendingRowId, focusRowLater } from "@/lib/sections";
 import { currentTip } from "@/lib/tips";
@@ -281,7 +282,7 @@ export default function GameScreen() {
           )}
           {/* Prestige moved to BOOST > PRESTIGE (T3 item 10). */}
 
-          {BUSINESSES.map((cfg, i) => {
+          {ladderOf(state).map((cfg, i) => {
             if (blockedByGlass(state, i)) return null;
             if (!eraOpen(state, i)) return null;
             if (rowSection(i) !== section) return null;
@@ -316,7 +317,7 @@ export default function GameScreen() {
           {/* The next era waits at the end of the TECH list (or of SUPPLY
               before any TECH row is open). */}
           {firstLocked > 0 && (section === "tech" || !techOpen) && (
-            <LockedRow index={firstLocked} id={BUSINESSES[firstLocked].id} state={state} onOpen={game.openEraAt} onNeed={showMaker} />
+            <LockedRow index={firstLocked} id={ladderOf(state)[firstLocked].id} state={state} onOpen={game.openEraAt} onNeed={showMaker} />
           )}
         </main>
       </div>

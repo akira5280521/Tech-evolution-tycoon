@@ -13,6 +13,7 @@ import { ROOMS, exhibitStatus, roomComplete } from "./museum.js";
 import { badgeIcon } from "./badgeIcons.js";
 import { readRigs } from "./rigs.js";
 import { settleLadder } from "./ladder.js";
+import { ladderOf } from "./world.js";
 import { noteContractProgress } from "./contracts.js";
 import { COMPUTE_RECORDS, computePower, flopsLabel, moorePoints } from "./compute.js";
 import {
@@ -57,12 +58,12 @@ export const DATA_PER_ERA = 0;
 export const SPECIALTY_COST = 10;
 // Speed gate, mastery bar and badge count live on each era in BUSINESSES, so
 // the order of the rows can change without shifting these numbers.
-export function speedNeed(index) {
-  return BUSINESSES[index]?.speedNeed ?? 150;
+export function speedNeed(index, state = null) {
+  return ladderOf(state)[index]?.speedNeed ?? 150;
 }
 
-export function masteryNeed(index) {
-  return BUSINESSES[index]?.masteryNeed ?? 200;
+export function masteryNeed(index, state = null) {
+  return ladderOf(state)[index]?.masteryNeed ?? 200;
 }
 
 // Fork 1, 2, 3… costs this many investors. The curve is meant to put the first
@@ -73,8 +74,8 @@ export function forkCost(points) {
 }
 
 
-export function upgradeOffer(index) {
-  const cfg = BUSINESSES[index];
+export function upgradeOffer(index, state = null) {
+  const cfg = ladderOf(state)[index];
   const names = cfg.upgrades || ["Revenue Upgrade", "Triple revenue.", "Speed Upgrade", "Twice the speed."];
   return {
     id: cfg.id,
@@ -93,7 +94,7 @@ export function upgradeOffer(index) {
       blurb: names[3],
       badge: "2X SPD",
       cost: cfg.spdCost ?? cfg.managerCost * 200,
-      need: speedNeed(index),
+      need: speedNeed(index, state),
     },
   };
 }
@@ -977,13 +978,13 @@ export function upgradesOf(state, id) {
 
 export function isMastered(state, index) {
   const st = state.biz?.[index];
-  if (!st || st.owned < masteryNeed(index)) return false;
-  const up = upgradesOf(state, BUSINESSES[index].id);
+  if (!st || st.owned < masteryNeed(index, state)) return false;
+  const up = upgradesOf(state, ladderOf(state)[index].id);
   return !!(up.rev && up.spd);
 }
 
 export function masteredCount(state) {
-  return BUSINESSES.reduce((n, _, i) => n + (isMastered(state, i) ? 1 : 0), 0);
+  return ladderOf(state).reduce((n, _, i) => n + (isMastered(state, i) ? 1 : 0), 0);
 }
 
 // Eras no longer make R&D points (0.0.29): research machines in HQ > RESEARCH SERVERS
@@ -1069,7 +1070,7 @@ export function empireFactors(state, now = 0) {
 }
 
 export function effectiveCycleMs(cfg, state) {
-  const index = BUSINESSES.findIndex((entry) => entry.id === cfg?.id);
+  const index = ladderOf(state).findIndex((entry) => entry.id === cfg?.id);
   const owned = index >= 0 ? state?.biz?.[index]?.owned || 0 : 0;
   const up = upgradesOf(state, cfg.id);
   let speed = up.spd ? 2 : 1;
@@ -1084,7 +1085,7 @@ export function businessIncomePerSecond(state, now = 0) {
   (state.biz || []).forEach((st, i) => {
     if (!st || st.owned <= 0) return;
     if (!isManaged(st) && !st.running) return;
-    const cfg = BUSINESSES[i];
+    const cfg = ladderOf(state)[i];
     const up = upgradesOf(state, cfg.id);
     const rev = (up.rev ? 3 : 1) * generationPayMult(cfg.id, st.owned, state?.techDone) * anniversaryMult(cfg.id, now) * recallMult(state, cfg.id, now);
     sum += (cfg.revenue * rev * st.owned * milestoneMult(st.owned) * mult * supplyFactor(state, cfg) * 1000) / effectiveCycleMs(cfg, state);
@@ -1102,7 +1103,7 @@ export function incomePerSecond(state, now = 0) {
 // rate: share of the normal pay (OFFLINE_RATE for time away).
 export function creditCycles(state, index, cycles, now = 0, rate = 1) {
   if (cycles <= 0) return 0;
-  const cfg = BUSINESSES[index];
+  const cfg = ladderOf(state)[index];
   const st = state.biz?.[index];
   if (!st || st.owned <= 0) return 0;
   const rev = (upgradesOf(state, cfg.id).rev ? 3 : 1) * generationPayMult(cfg.id, st.owned, state?.techDone) * anniversaryMult(cfg.id, now) * recallMult(state, cfg.id, now);
@@ -1206,7 +1207,8 @@ export function gateHoldTarget(state) {
 }
 
 export function replayAway(state, elapsed, end, rate = 1, options = {}) {
-  const gains = new Array(BUSINESSES.length).fill(0);
+  const ladder = ladderOf(state);
+  const gains = new Array(ladder.length).fill(0);
   let facilityGain = 0;
   if (!(elapsed > 0)) return { gain: 0, rows: [], data: 0 };
   const start = end - elapsed;
@@ -1233,7 +1235,7 @@ export function replayAway(state, elapsed, end, rate = 1, options = {}) {
     const due = state.biz.map((st, i) => {
       const tapping = alsoManual && st.owned > 0 && !st.managerOff;
       if ((!isManaged(st) && !tapping) || st.owned <= 0) return 0;
-      const cycle = effectiveCycleMs(BUSINESSES[i], state);
+      const cycle = effectiveCycleMs(ladder[i], state);
       if (!(cycle > 0)) return 0;
       st.activeMs = (st.activeMs || 0) + step;
       st.progress = (st.progress || 0) + step;
@@ -1250,7 +1252,7 @@ export function replayAway(state, elapsed, end, rate = 1, options = {}) {
       shortMs[key] = (shortMs[key] || 0) + step;
       const users = shortRows[key] || (shortRows[key] = new Set());
       due.forEach((n, i) => {
-        if (n > 0 && BUSINESSES[i].uses?.[key]) users.add(BUSINESSES[i].name);
+        if (n > 0 && ladder[i].uses?.[key]) users.add(ladder[i].name);
       });
     }
     for (const key of Object.keys(stats.full)) fullMs[key] = (fullMs[key] || 0) + step;
@@ -1271,7 +1273,7 @@ export function replayAway(state, elapsed, end, rate = 1, options = {}) {
   gains.forEach((amount, i) => {
     if (amount > 0) {
       gain += amount;
-      rows.push({ name: BUSINESSES[i].name, amount });
+      rows.push({ name: ladder[i].name, amount });
     }
   });
   if (facilityGain > 0) {
@@ -1333,7 +1335,7 @@ export function grantTokens(state, id, amount) {
 }
 
 export function notePurchase(state, index, before, after) {
-  const id = BUSINESSES[index].id;
+  const id = ladderOf(state)[index].id;
   if (before <= 0 && after > 0) grantTokens(state, `era:${id}`, 5);
   for (const ms of MILESTONES) {
     if (before < ms.owned && after >= ms.owned) grantTokens(state, `ms:${id}:${ms.owned}`, 2);
@@ -1400,7 +1402,7 @@ export function beginResearch(state, id, now) {
 }
 
 function applyUpgradeFlag(state, index, kind) {
-  const cfg = BUSINESSES[index];
+  const cfg = ladderOf(state)[index];
   if (!cfg || (kind !== "rev" && kind !== "spd")) return false;
   const up = { ...upgradesOf(state, cfg.id) };
   if (up[kind]) return false;
@@ -1420,7 +1422,7 @@ export function installSecondsLeft(job, now = Date.now()) {
 // Spend now, install over a visible timer. The tick applies the flag.
 export function buyUpgrade(state, index, kind, now = Date.now()) {
   if (timedJob(state.upgradeJob)) return false;
-  const offer = upgradeOffer(index);
+  const offer = upgradeOffer(index, state);
   const piece = offer?.[kind];
   if (!piece) return false;
   const up = upgradesOf(state, offer.id);
@@ -1430,7 +1432,7 @@ export function buyUpgrade(state, index, kind, now = Date.now()) {
   if (!(state.cash >= piece.cost) || !Number.isFinite(piece.cost)) return false;
   state.cash -= piece.cost;
   // id as well as index, so a save still finds the row if the rows are reordered.
-  state.upgradeJob = { index, id: BUSINESSES[index].id, kind, startedAt: now, readyAt: now + (state.lab?.crew ? 0 : UPGRADE_MS) };
+  state.upgradeJob = { index, id: ladderOf(state)[index].id, kind, startedAt: now, readyAt: now + (state.lab?.crew ? 0 : UPGRADE_MS) };
   state.modStamp = (state.modStamp || 0) + 1;
   return true;
 }
@@ -1629,7 +1631,7 @@ export function commitSpecialty(state, id, cost = specialtyCost(state)) {
 
 export function managerPrice(state, index) {
   if (state.shop?.freeManager) return 0;
-  return BUSINESSES[index].managerCost;
+  return ladderOf(state)[index].managerCost;
 }
 
 export function canHireIndex(state, index) {
@@ -2054,10 +2056,10 @@ export function startingBiz(state, biz, prev = null) {
 export function autoBuyUpgrade(state, now = Date.now()) {
   if (!state.autoUpgrades || !hasPerk(state, "auto-upgrades") || timedJob(state.upgradeJob)) return false;
   let best = null;
-  BUSINESSES.forEach((cfg, i) => {
+  ladderOf(state).forEach((cfg, i) => {
     const owned = state.biz?.[i]?.owned || 0;
     if (owned <= 0) return;
-    const offer = upgradeOffer(i);
+    const offer = upgradeOffer(i, state);
     const up = upgradesOf(state, cfg.id);
     for (const kind of ["rev", "spd"]) {
       const piece = offer[kind];

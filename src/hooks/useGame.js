@@ -3,6 +3,7 @@ import { resetFullShown } from "@/lib/empire";
 import { resetShortHold, shortBusy } from "@/lib/shortHold";
 import { toast } from "sonner";
 import { applyBriefing } from "@/lib/briefing";
+import { ladderOf } from "@/lib/world";
 import {
   AWAY_GRACE_MS,
   AWAY_MODAL_MS,
@@ -684,7 +685,7 @@ export function useGame() {
       const st = s.biz[i];
       if (!st || st.owned <= 0) return false;
       const wall = Date.now();
-      const cycle = effectiveCycleMs(BUSINESSES[i], s);
+      const cycle = effectiveCycleMs(ladderOf(s)[i], s);
       if (!(cycle > 0)) return false;
       if (!isManaged(st) && !st.running) {
         if (st.holdUntil && wall >= st.holdUntil) {
@@ -743,7 +744,7 @@ export function useGame() {
         clearDue(i);
         return;
       }
-      const cycle = effectiveCycleMs(BUSINESSES[i], stateRef.current);
+      const cycle = effectiveCycleMs(ladderOf(stateRef.current)[i], stateRef.current);
       if (!(cycle > 0)) return;
       const key = `${st.cycleStart}:${Math.round(cycle)}`;
       const existing = dueTimers.get(i);
@@ -777,7 +778,7 @@ export function useGame() {
     const payAway = (s, rawAway, away, now) => {
       s.biz = s.biz.map((st) => {
         if (!isManaged(st) || !st.cycleStart) return st;
-        const cycle = st.cycleAt || effectiveCycleMs(BUSINESSES[s.biz.indexOf(st)], s);
+        const cycle = st.cycleAt || effectiveCycleMs(ladderOf(s)[s.biz.indexOf(st)], s);
         const into = cycle > 0 ? Math.max(0, now - away - st.cycleStart) % cycle : 0;
         return { ...st, progress: into, cycleStart: 0, paidLaps: 0 };
       });
@@ -975,7 +976,7 @@ export function useGame() {
       const purchased = buyBusiness(s, i, buyMode, now);
       if (!purchased.ok) return;
       const { count, before, after, beforeGen, afterGen, goalPay } = purchased;
-      const cfg = BUSINESSES[i];
+      const cfg = ladderOf(s)[i];
       if (before === 0) queueEraArrival(s, cfg.id);
       if (afterGen && afterGen.id !== beforeGen?.id) queueGenerationArrival(s, cfg.id, afterGen);
       playBuy();
@@ -1018,7 +1019,7 @@ export function useGame() {
       if (!st?.manager) return;
       const off = !st.managerOff;
       const now = Date.now();
-      const cycle = effectiveCycleMs(BUSINESSES[i], s);
+      const cycle = effectiveCycleMs(ladderOf(s)[i], s);
       s.biz = s.biz.map((b, j) =>
         j === i
           ? off

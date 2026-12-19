@@ -20,6 +20,7 @@ import { ANNIVERSARY_MULT, anniversaryMult } from "@/lib/anniversaries";
 import { heldShort, shortBusy } from "@/lib/shortHold";
 import { effectiveCycleMs, empireFactors, makesOf, managerPrice, recallMult, runYield, supplyCap, supplyFactor, supplyFullShown, upgradesOf } from "@/lib/empire";
 import { amount } from "./StorageSheet";
+import { ladderOf } from "@/lib/world";
 import { generationAt, generationPayMult } from "@/lib/generations";
 import IconTile from "./IconTile";
 import ProgressTrack from "./ProgressTrack";
@@ -134,7 +135,7 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
     window.addEventListener("pointercancel", stopHold);
     arm();
   };
-  const cfg = BUSINESSES[index];
+  const cfg = ladderOf(state)[index];
   const st = row;
   const managed = isManaged(st);
   const count = buyCount(buyMode, cfg, st.owned, cash, state);
@@ -414,7 +415,7 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
 // row redraws when one of those changes, not on every payout anywhere.
 // Uses the same maths as BusinessRow below.
 export function rowCashKey(index, row, cash, state, buyMode) {
-  const cfg = BUSINESSES[index];
+  const cfg = ladderOf(state)[index];
   const count = buyCount(buyMode, cfg, row.owned, cash, state);
   const cost = costOf(cfg, row.owned, count, state);
   const hirePrice = managerPrice(state, index);
@@ -461,7 +462,7 @@ function sameRowView(a, b) {
 // warning that is up or still settling.
 function rowIsTimed(next, now) {
   const st = next.row;
-  const id = BUSINESSES[next.index]?.id;
+  const id = ladderOf(next.state)[next.index]?.id;
   return (st.commissionUntil || 0) > now
     || (st.milestoneAt || 0) > now - 1600
     || (next.state?.recall?.era === id && (next.state.recall.until || 0) > now)

@@ -1,3 +1,4 @@
+import { ladderOf } from "@/lib/world";
 import { BUSINESSES, FOREMAN_COST, UPGRADE_MS, eraOpen, investorsFor, money } from "@/lib/gameConfig";
 import { LAB_CLEAN, empireFactors, incomePerSecond, installSecondsLeft, hasPerk, isMastered, masteryNeed, overclockOn, upgradeOffer, upgradesOf } from "@/lib/empire";
 import { useEffect } from "react";
@@ -27,7 +28,7 @@ function boostTimers(state, now) {
   if (overclockOn(state, now)) out.push({ id: "overclock", name: "OVERCLOCK", text: "faster income from the Lab", until: state.lab.overclockUntil });
   if (now < (state.lab?.cleanUntil || 0)) out.push({ id: "cleanroom", name: "CLEAN ROOM", text: `TECH research x${LAB_CLEAN.speed}`, until: state.lab.cleanUntil });
   const job = state.upgradeJob;
-  if (job && job.readyAt > now) out.push({ id: "install", name: "INSTALLING UPGRADE", text: BUSINESSES[job.index]?.name || "an upgrade", until: job.readyAt });
+  if (job && job.readyAt > now) out.push({ id: "install", name: "INSTALLING UPGRADE", text: ladderOf(state)[job.index]?.name || "an upgrade", until: job.readyAt });
   return out;
 }
 
@@ -40,8 +41,8 @@ function left(ms) {
 // Whether a business has an upgrade it can buy right now (cash and owned count).
 function upgradeReady(state, index) {
   const owned = state.biz[index]?.owned || 0;
-  const offer = upgradeOffer(index);
-  const up = upgradesOf(state, BUSINESSES[index].id);
+  const offer = upgradeOffer(index, state);
+  const up = upgradesOf(state, ladderOf(state)[index].id);
   return ["rev", "spd"].some((kind) => !up[kind] && owned >= offer[kind].need && state.cash >= offer[kind].cost);
 }
 
@@ -60,7 +61,7 @@ export default function BoostPage() {
   const now = Date.now();
   const timers = boostTimers(state, now);
   const total = empireFactors(state, now).total;
-  const anyUpgrade = BUSINESSES.some((cfg, i) => eraOpen(state, i) && upgradeReady(state, i));
+  const anyUpgrade = ladderOf(state).some((cfg, i) => eraOpen(state, i) && upgradeReady(state, i));
   const tabs = [
     { id: "now", label: "NOW", dot: false },
     { id: "upgrades", label: "UPGRADES", short: "UPGRADE", dot: anyUpgrade || (!state.foreman && state.cash >= FOREMAN_COST) },
@@ -243,7 +244,7 @@ function FieldEngineersPerk() {
 
 function UpgradesTab() {
   const { state, purchaseUpgrade, setAutoUpgrades } = useGameState();
-  const open = BUSINESSES.map((cfg, index) => ({ cfg, index })).filter(({ index }) => eraOpen(state, index));
+  const open = ladderOf(state).map((cfg, index) => ({ cfg, index })).filter(({ index }) => eraOpen(state, index));
   const done = ({ cfg }) => { const up = upgradesOf(state, cfg.id); return up.rev && up.spd; };
   const active = open.filter((row) => !done(row) && (state.biz[row.index]?.owned || 0) > 0);
   const ready = active.filter(({ index }) => upgradeReady(state, index));
@@ -283,7 +284,7 @@ function UpgradesTab() {
 
 function BizUpgrades({ state, cfg, index, onBuy }) {
   const owned = state.biz[index]?.owned || 0;
-  const offer = upgradeOffer(index);
+  const offer = upgradeOffer(index, state);
   const up = upgradesOf(state, cfg.id);
   const mastered = isMastered(state, index);
   const face = generationAt(cfg.id, owned, state?.techDone);
@@ -317,7 +318,7 @@ function BizUpgrades({ state, cfg, index, onBuy }) {
       <UpgradeCard state={state} id={cfg.id} piece={offer.spd} owned={owned} bought={up.spd} cash={state.cash} job={state.upgradeJob} index={index} onBuy={() => onBuy(index, "spd")} />
       <p className="mt-3 flex items-start gap-2 break-words font-term text-base leading-5 text-[var(--game-muted)]">
         <span>
-          ERA MASTERY: {owned >= masteryNeed(index) ? "✓" : "X"} {Math.min(owned, masteryNeed(index))}/{masteryNeed(index)} owned · {up.rev && up.spd ? "✓" : "X"} both upgrades
+          ERA MASTERY: {owned >= masteryNeed(index, state) ? "✓" : "X"} {Math.min(owned, masteryNeed(index, state))}/{masteryNeed(index, state)} owned · {up.rev && up.spd ? "✓" : "X"} both upgrades
           {mastered ? " · +5% to all income this run" : " → +5% to all income this run"}
         </span>
         <HelpTip term="mastery" />

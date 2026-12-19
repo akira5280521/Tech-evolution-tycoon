@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { inflateSync } from "node:zlib";
 import {
   AI_TIER_EDGES,
   HQ_ROOM_LAYERS,
@@ -11,6 +12,7 @@ import {
   aiCluster,
   aiDensity,
   aiFamily,
+  aiImmersion,
   aiLamps,
   layerFrame,
   nextRoomView,
@@ -112,7 +114,7 @@ test("the AI wing holds each look 2 s", () => {
   v = nextRoomView("ai", busy, v, MIN_STAY_MS - 1);
   assert.equal(v.sel.tier, 0);
   v = nextRoomView("ai", busy, v, MIN_STAY_MS);
-  assert.deepEqual(v.sel, { family: "sxm", tier: 3, led: "green" });
+  assert.deepEqual(v.sel, { family: "sxm", tier: 3, led: "green", immersion: 0 });
 });
 
 test("display only: reading the room never changes the save", () => {
@@ -121,5 +123,96 @@ test("display only: reading the room never changes the save", () => {
   roomSelection("ai", s, null, 0);
   nextRoomView("ai", s, null, 0);
   assert.equal(JSON.stringify(s), before);
-  assert.deepEqual(roomSelection("ai", null), { family: "pcie", tier: 0, led: "off" });
+  assert.deepEqual(roomSelection("ai", null), { family: "pcie", tier: 0, led: "off", immersion: 0 });
+});
+
+function decodePngRgba(url) {
+  const b = fs.readFileSync(pub(url));
+  const w = b.readUInt32BE(16);
+  const h = b.readUInt32BE(20);
+  assert.equal(b[25], 6, `${url} must be 8-bit RGBA`);
+  const idat = [];
+  for (let o = 8; o < b.length; ) {
+    const len = b.readUInt32BE(o);
+    if (b.toString("ascii", o + 4, o + 8) === "IDAT") idat.push(b.subarray(o + 8, o + 8 + len));
+    o += 12 + len;
+  }
+  const raw = inflateSync(Buffer.concat(idat));
+  const stride = w * 4;
+  const out = Buffer.alloc(stride * h);
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * (stride + 1)];
+    for (let x = 0; x < stride; x++) {
+      const v = raw[y * (stride + 1) + 1 + x];
+      const a = x >= 4 ? out[y * stride + x - 4] : 0;
+      const up = y ? out[(y - 1) * stride + x] : 0;
+      const c = x >= 4 && y ? out[(y - 1) * stride + x - 4] : 0;
+      let p = 0;
+      if (f === 1) p = a;
+      else if (f === 2) p = up;
+      else if (f === 3) p = (a + up) >> 1;
+      else if (f === 4) {
+        const pp = a + up - c;
+        const pa = Math.abs(pp - a), pb = Math.abs(pp - up), pc = Math.abs(pp - c);
+        p = pa <= pb && pa <= pc ? a : pb <= pc ? up : c;
+      }
+      out[y * stride + x] = (v + p) & 255;
+    }
+  }
+  return { w, h, data: out };
+}
+
+test("2022 immersion tank: shown when owned in cluster, hidden when unowned", () => {
+  assert.equal(aiImmersion(st({})), false);
+  assert.equal(aiImmersion(st({ immersion: 1 })), true);
+  assert.equal(roomSelection("ai", st({ tensorH100: 4, ...FED })).immersion, 0);
+  assert.equal(roomSelection("ai", st({ tensorH100: 4, ...FED, immersion: 1 })).immersion, 1);
+
+  const withoutImm = names(roomSelection("ai", st({ tensorH100: 4, ...FED })));
+  assert.ok(!withoutImm.some((n) => n.startsWith("immersion-tank")), "hidden when unowned");
+
+  const idleImm = names(roomSelection("ai", st({ immersion: 1 })));
+  assert.ok(idleImm.includes("immersion-tank") && !idleImm.includes("immersion-tank-strip"), "static still when idle");
+  assert.ok(!roomLayers("ai", roomSelection("ai", st({ immersion: 1 }))).some((l) => l.frames > 1), "idle immersion tank does not move");
+
+  const greenImm = names(roomSelection("ai", st({ tensorH100: 4, ...FED, immersion: 1 })));
+  assert.ok(greenImm.includes("immersion-tank-strip") && !greenImm.includes("immersion-tank"), "animated strip when running");
+
+  const amberImm = names(roomSelection("ai", st({ tensorH100: 4, immersion: 1 })));
+  assert.ok(amberImm.includes("immersion-tank-strip") && !amberImm.includes("immersion-tank"), "animated strip when amber");
+});
+
+test("2022 immersion tank assets: 30x38 static / 180x38 6-frame strip, frame 0 parity, binary alpha, safe zone, 72-tick loop & 2.10 s hold", () => {
+  const staticPng = decodePngRgba("/rooms/hq/v5/ai/immersion-tank.png");
+  const stripPng = decodePngRgba("/rooms/hq/v5/ai/immersion-tank-strip.png");
+  assert.deepEqual([staticPng.w, staticPng.h], [30, 38]);
+  assert.deepEqual([stripPng.w, stripPng.h], [180, 38]);
+
+  for (const png of [staticPng, stripPng]) {
+    for (let i = 3; i < png.data.length; i += 4) {
+      const alpha = png.data[i];
+      assert.ok(alpha === 0 || alpha === 255, `non-binary alpha ${alpha}`);
+    }
+  }
+
+  for (let y = 0; y < staticPng.h; y++) {
+    for (let x = 0; x < staticPng.w; x++) {
+      const so = (y * staticPng.w + x) * 4;
+      const to = (y * stripPng.w + x) * 4;
+      assert.equal(stripPng.data[to], staticPng.data[so]);
+      assert.equal(stripPng.data[to + 1], staticPng.data[so + 1]);
+      assert.equal(stripPng.data[to + 2], staticPng.data[so + 2]);
+      assert.equal(stripPng.data[to + 3], staticPng.data[so + 3]);
+    }
+  }
+
+  const stripLayer = AI_WING_LAYERS.layers.find((l) => l.src === "/rooms/hq/v5/ai/immersion-tank-strip.png");
+  assert.ok(stripLayer);
+  assert.deepEqual([stripLayer.x, stripLayer.y, stripLayer.w, stripLayer.h], [165, 129, 30, 38]);
+  assert.ok(stripLayer.y >= 76 && stripLayer.y + stripLayer.h - 1 <= 167, "inside rows 76..167 safe zone");
+  assert.equal(stripLayer.frames, 6);
+  assert.equal(stripLayer.seq.length, 72);
+  assert.equal(roomLoop("ai"), 72);
+  for (let t = 0; t < 30; t++) assert.equal(stripLayer.seq[t], 0, `hold tick ${t}`);
+  assert.equal(stripLayer.seq[30], 1, "animation starts after 30-tick hold");
 });

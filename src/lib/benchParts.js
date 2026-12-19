@@ -1190,17 +1190,6 @@ export const BENCH_PARTS = [...BENCH_BOARDS, ...BENCH_CPUS, ...BENCH_STICKS, ...
 const MEM_CAP = { "b-deskpro": 10, "b-a310": 4, "b-a1200": 10, "b-a2000": 9, "b-a4000": 16, "b-nextcube": 64 };
 for (const b of BENCH_BOARDS) if (MEM_CAP[b.id]) b.memCap = MEM_CAP[b.id];
 for (const part of BENCH_PARTS) if (LOST_TO[part.id]) part.retiredBy = LOST_TO[part.id];
-// Icons for the 8086 S-100 board and the NuBus/MCA cards are not drawn yet
-// (public/icons/ is not touched by this change), so each one borrows the
-// closest existing picture as a temporary placeholder until its own art pass.
-const PLACEHOLDER_ICONS = {
-  "b-scp200b": "/icons/bench/b-altair.png",
-  "v-mac2video": "/icons/bench/v-vga.png",
-  "v-8514a": "/icons/bench/v-vga.png",
-  "n-ethertalknb": "/icons/bench/n-localtalk.png",
-  "n-tradapter": "/icons/bench/n-tokenring.png",
-};
-for (const part of BENCH_PARTS) if (PLACEHOLDER_ICONS[part.id]) part.icon = PLACEHOLDER_ICONS[part.id];
 // Parts added from the 2026 hardware audit. Their icons are first drafts
 // (placeholders until a reference-photo detail pass).
 export const AUDIT_PARTS = new Set([

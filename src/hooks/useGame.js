@@ -3,7 +3,7 @@ import { resetFullShown } from "@/lib/empire";
 import { resetShortHold, shortBusy } from "@/lib/shortHold";
 import { toast } from "sonner";
 import { applyBriefing } from "@/lib/briefing";
-import { ladderOf } from "@/lib/world";
+import { activeWorldOf, earthView, ensureSpace, ladderOf, payWorldAway, switchWorld, writeWorlds } from "@/lib/world";
 import {
   AWAY_GRACE_MS,
   AWAY_MODAL_MS,
@@ -270,7 +270,10 @@ function pack(s) {
   ensureRunStartedAt(s);
   settleCareerEarnings(s);
   ensureManagersHired(s);
-  return stampNewerSave(packFields(s), newerLoaded);
+  // Written Earth-side up (lib/world.js), with the parked Space world and
+  // which world was on screen beside it.
+  const view = earthView(s);
+  return stampNewerSave({ ...packFields(view), worlds: writeWorlds(view.worlds), activeWorld: activeWorldOf(s) }, newerLoaded);
 }
 
 function packFields(s) {
@@ -453,6 +456,10 @@ function loadSave() {
     state.stages = readStages(data.stages);
     state.roomsBuilt = Array.isArray(data.roomsBuilt) ? data.roomsBuilt : null;
     state.shortage = data.shortage && typeof data.shortage === "object" && Number.isFinite(data.shortage.until) ? data.shortage : null;
+    // The parked Space world (Space Age Stage 2); a save from the first fork
+    // on, written before Stage 2, gets a fresh one.
+    state.worlds = data.worlds && typeof data.worlds === "object" ? data.worlds : {};
+    ensureSpace(state);
     state.recall = data.recall || null;
     state.foreman = !!data.foreman;
     state.sawPit = !!data.sawPit;
@@ -520,12 +527,17 @@ function loadSave() {
       // R&D comes from the research servers inside the replay (data).
       ({ gain: offlineGain, rows, short, full, held, data: dataGain } = replayAway(state, elapsed, Date.now(), rate));
       endArrivalCatchup(state, elapsed);
+      // Each parked world is paid on its own, up to the same away cap.
+      for (const id of Object.keys(state.worlds || {})) payWorldAway(state, id, rawAway, offlineCapMs(state), rate, Date.now());
     }
     if (offlineGain > 0 && elapsed >= AWAY_MODAL_MS) {
       state.offlineReport = { amount: offlineGain, awayMs: elapsed, rawAwayMs: rawAway, data: dataGain, rows, short, full, held };
     }
     applyBriefing(state);
     finishTimedWork(state, Date.now());
+    // Back to the world that was on screen (nothing switches in play before
+    // Stage 3, so this is Earth for every save today).
+    if (data.activeWorld === "space") switchWorld(state, "space");
     applyOrientation(state.orientation);
     return { state };
   } catch {
@@ -788,6 +800,7 @@ export function useGame() {
         const { gain, rows, short, full, held, data: dataGain } = replayAway(s, away, now, rate);
         endArrivalCatchup(s, away);
         if (gain > 0 && away >= AWAY_MODAL_MS) s.offlineReport = { amount: gain, awayMs: away, rawAwayMs: rawAway, data: dataGain, rows, short, full, held };
+        for (const id of Object.keys(s.worlds || {})) payWorldAway(s, id, away, offlineCapMs(s), rate, now);
       }
       lastWall = now;
       saveNow();

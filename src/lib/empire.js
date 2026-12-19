@@ -13,7 +13,7 @@ import { ROOMS, exhibitStatus, roomComplete } from "./museum.js";
 import { badgeIcon } from "./badgeIcons.js";
 import { readRigs } from "./rigs.js";
 import { settleLadder } from "./ladder.js";
-import { ladderOf } from "./world.js";
+import { cloneWorlds, earthView, ladderOf } from "./world.js";
 import { noteContractProgress } from "./contracts.js";
 import { COMPUTE_RECORDS, computePower, flopsLabel, moorePoints } from "./compute.js";
 import {
@@ -2093,6 +2093,11 @@ export function snapshotMeta(state, options = {}) {
     news: Array.isArray(state.news) ? state.news.slice(-40) : [],
     specialties: [...(state.specialties || [])],
     upgrades: resetRunUpgrades ? {} : JSON.parse(JSON.stringify(state.upgrades || {})),
+    // The parked worlds (Space Age Stage 2) carry over as they are; a prestige
+    // or fork then starts them over (playState resetWorlds). The new run is
+    // always on Earth.
+    worlds: cloneWorlds(earthView(state).worlds),
+    activeWorld: "earth",
     challengesDone: [...(state.challengesDone || [])],
     projectsDone: [...(state.projectsDone || [])],
     shop: { ...(state.shop || blankMeta().shop) },

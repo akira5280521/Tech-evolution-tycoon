@@ -5,6 +5,7 @@
 import { BUSINESSES } from "./gameConfig.js";
 import { furthestRevealedEra, grantTokens } from "./empire.js";
 import { generationCardIds, generationCards } from "./generations.js";
+import { earthBiz } from "./world.js";
 
 export const MUSEUM_SET_TOKENS = 3;
 
@@ -165,7 +166,7 @@ export function isHistoryCardId(id) {
 
 function ownedOf(state, eraId) {
   const i = BUSINESSES.findIndex((b) => b.id === eraId);
-  return i >= 0 ? state.biz?.[i]?.owned || 0 : 0;
+  return i >= 0 ? earthBiz(state)[i]?.owned || 0 : 0;
 }
 
 // Adds any cards the player now qualifies for. Returns the new cards.

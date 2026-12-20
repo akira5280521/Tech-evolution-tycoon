@@ -12,10 +12,11 @@ import { BUSINESSES, costOf, eraOpen, managerNeed } from "./gameConfig.js";
 import { HUB_LABEL } from "./hub.js";
 import { FIRST_RESEARCH_ID } from "./research.js";
 import { STARTER_PART_ID, facilityUnlocked } from "./facilities.js";
+import { earthBiz, earthLifetime } from "./world.js";
 
 const indexOf = (id) => BUSINESSES.findIndex((cfg) => cfg.id === id);
-const ownedOf = (state, id) => state?.biz?.[indexOf(id)]?.owned || 0;
-const managerOf = (state, id) => !!state?.biz?.[indexOf(id)]?.manager;
+const ownedOf = (state, id) => earthBiz(state)[indexOf(id)]?.owned || 0;
+const managerOf = (state, id) => !!earthBiz(state)[indexOf(id)]?.manager;
 
 // Same price hire() charges, without importing empire.js (that file imports
 // this one). A free-manager token makes the next hire cost nothing.
@@ -43,7 +44,7 @@ export const TUTORIAL_STEPS = [
     title: "RUN IT",
     text: "Tap the Timber Camp picture to run the business. The bar fills, then it pays you cash.",
     target: '[data-tile="timber"]',
-    done: (s) => (s.lifetime || 0) > 0 || (s.careerEarnings || 0) > 0,
+    done: (s) => earthLifetime(s) > 0 || (s.careerEarnings || 0) > 0,
   },
   {
     id: "buy",

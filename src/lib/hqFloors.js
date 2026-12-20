@@ -10,6 +10,7 @@
 import { FACILITY_UNLOCK, facilityNeed, facilityUnlocked, roomJob } from "./facilities.js";
 import { playerYear } from "./eraYear.js";
 import { BUSINESSES } from "./gameConfig.js";
+import { earthBiz } from "./world.js";
 
 // Top floor first, as the building reads. `id` is the HQ card's
 // data-hq-floor (existing ids kept so links and tests stay stable).
@@ -61,7 +62,7 @@ export function expansionInReach(state, exp) {
   if (index <= 0) return true;
   const prev = BUSINESSES[index - 1].id;
   const at = BUSINESSES.findIndex((b) => b.id === prev);
-  return (Number(state?.biz?.[at]?.owned) || 0) >= 1;
+  return (Number(earthBiz(state)[at]?.owned) || 0) >= 1;
 }
 
 // What HQ shows of each expansion: built ones as normal rooms, and the

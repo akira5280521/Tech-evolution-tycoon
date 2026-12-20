@@ -8,6 +8,7 @@
 // nothing, and the contract waits for the materials if they run short.
 
 import { indexOfBusiness } from "./gameConfig.js";
+import { earthBiz, spaceOnScreen } from "./world.js";
 
 export const CONTRACTS = [
   {
@@ -98,7 +99,7 @@ export function materialsReady(state, spec) {
 
 function eraReached(state, eraId) {
   const i = indexOfBusiness(eraId);
-  return i >= 0 && (state?.biz?.[i]?.owned || 0) > 0;
+  return i >= 0 && (earthBiz(state)[i]?.owned || 0) > 0;
 }
 
 function nextSpec(state) {
@@ -191,6 +192,8 @@ export function noteContractProgress(state, index, cycles, owned) {
   const live = readContract(state.contract);
   if (!live || live.status !== "active") return;
   if (state.awayReplay) return;
+  // Contracts are Earth's: Space rows never count (Space Age Stage 3).
+  if (spaceOnScreen(state)) return;
   const spec = contractSpec(live.id);
   if (!spec) return;
   if (indexOfBusiness(spec.era) !== index || !(cycles > 0)) return;

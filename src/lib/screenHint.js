@@ -6,6 +6,7 @@ import { forkCost, singularityMult, upgradeOffer, upgradesOf } from "./empire.js
 import { queueSlots, techJobs, techQueue } from "./research.js";
 import { nextGoal } from "./nextGoal.js";
 import { starterHint } from "./hub.js";
+import { earthBiz, earthLifetime, earthView } from "./world.js";
 
 // Which hint set a route uses: the same keys the first-visit tips use.
 export function hintPage(pathname, hash) {
@@ -24,7 +25,7 @@ export function hintPage(pathname, hash) {
 function upgradeReady(state) {
   return BUSINESSES.some((cfg, i) => {
     if (!eraOpen(state, i)) return false;
-    const owned = state.biz?.[i]?.owned || 0;
+    const owned = earthBiz(state)[i]?.owned || 0;
     const offer = upgradeOffer(i);
     const up = upgradesOf(state, cfg.id);
     return ["rev", "spd"].some((k) => !up[k] && owned >= offer[k].need && (state.cash || 0) >= offer[k].cost);
@@ -32,12 +33,15 @@ function upgradeReady(state) {
 }
 
 function idle(state) {
-  const biz = state.biz || [];
+  const biz = earthBiz(state);
   return biz.some((b) => (b?.owned || 0) > 0) && !biz.some((b) => b?.running || b?.manager);
 }
 
 export function screenHint(state, page) {
   if (!state) return { text: "", stuck: false };
+  // The lightbulb's lines are about Earth's run (Space Age C1): its rows, cash
+  // and upgrades. Space's own hints come with the toggle (C2).
+  state = earthView(state);
   const stuck = page === "game" && idle(state);
   const text = hintText(state, page);
   return { text, stuck };
@@ -45,7 +49,7 @@ export function screenHint(state, page) {
 
 function hintText(state, page) {
   const investors = state.investors || 0;
-  const claimable = investorsFor(state.lifetime);
+  const claimable = investorsFor(earthLifetime(state));
   switch (page) {
     case "game": {
       if (idle(state)) return "Nothing is running: tap a business picture to start it.";

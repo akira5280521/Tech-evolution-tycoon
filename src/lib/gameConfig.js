@@ -8,6 +8,7 @@
 // tuning, so the first prestige (~3 h) and first fork (~4 days nonstop) stay
 // where they were. Checked with the pacing simulation after the history
 // reorder.
+import { earthBiz, earthLifetime, earthView } from "./world.js";
 
 export const BUSINESSES = [
   // Rows run in historical order. Each material sits just before the first
@@ -750,7 +751,7 @@ export function eraDecadeLabel(index) {
 // the first row's decade.
 export function reachedEraLabel(state) {
   let at = 0;
-  (state?.biz || []).forEach((st, i) => {
+  earthBiz(state).forEach((st, i) => {
     if ((st?.owned || 0) > 0) at = i;
   });
   return eraDecadeLabel(at);
@@ -859,7 +860,7 @@ export function readGateHold(raw) {
 export function eraStarted(state, id) {
   const i = BUSINESSES.findIndex((cfg) => cfg.id === id);
   if (i < 0) return true;
-  return (state?.biz?.[i]?.owned || 0) > 0 || (state?.erasOpened || []).includes(id) || state?.eraBuild?.id === id;
+  return (earthBiz(state)[i]?.owned || 0) > 0 || (state?.erasOpened || []).includes(id) || state?.eraBuild?.id === id;
 }
 
 // The hold still in force (its era not opened yet), or null.
@@ -870,7 +871,7 @@ export function activeGateHold(state) {
 
 // This run's earnings as the era earn gates count them.
 export function gateEarnings(state) {
-  const life = Number(state?.lifetime) || 0;
+  const life = earthLifetime(state);
   const hold = activeGateHold(state);
   return hold ? Math.max(0, life - hold.amount) : life;
 }
@@ -964,7 +965,7 @@ export function eraNeeds(state, index) {
   const prev = BUSINESSES[index - 1];
   const needs = [];
   if (prev) {
-    const have = state?.biz?.[index - 1]?.owned || 0;
+    const have = earthBiz(state)[index - 1]?.owned || 0;
     needs.push({ kind: "own", have, need: ERA_GATE, met: have >= ERA_GATE, label: `Own ${ERA_GATE} ${pluralName(prev.name)}` });
   }
   const earn = eraEarnNeed(state, index);
@@ -1003,7 +1004,7 @@ export function eraNeeds(state, index) {
 export function eraOpen(state, index) {
   if (index <= 0) return true;
   if (blockedByGlass(state, index)) return false;
-  const biz = state?.biz || [];
+  const biz = earthBiz(state);
   if ((biz[index]?.owned || 0) > 0) return true;
   // Still being set up after OPEN ERA: it opens when the bar fills.
   if (state?.eraBuild?.id === BUSINESSES[index]?.id) return false;
@@ -1356,7 +1357,7 @@ function rateOf(cfg, owned) {
 // something you already run.
 // A row that is short of a material, and the row that makes it, or null.
 export function shortMaterial(state) {
-  const biz = Array.isArray(state?.biz) ? state.biz : [];
+  const biz = earthBiz(state);
   const supply = state?.supply || {};
   if (state?.challenge?.id === "glass") return null;
   for (let i = 0; i < BUSINESSES.length; i++) {
@@ -1375,7 +1376,7 @@ export function shortMaterial(state) {
 // The first era that isn't open yet, if the one before it is owned (so the
 // player is working toward it), or -1.
 export function frontierEra(state) {
-  const biz = state?.biz || [];
+  const biz = earthBiz(state);
   for (let i = 1; i < BUSINESSES.length; i++) {
     if (blockedByGlass(state, i)) continue;
     if (eraOpen(state, i)) continue;
@@ -1385,7 +1386,9 @@ export function frontierEra(state) {
 }
 
 export function nextMove(state) {
-  const biz = Array.isArray(state?.biz) ? state.biz : [];
+  // Earth's hint: Earth's rows, cash and upgrades (Space Age C1).
+  state = earthView(state);
+  const biz = earthBiz(state);
   const cash = Number.isFinite(state?.cash) ? state.cash : 0;
 
   const noBoss = state?.challenge?.id === "noboss";
@@ -1412,7 +1415,7 @@ export function nextMove(state) {
 
   // Prestige guide: once a prestige would at least double your investors.
   if (!state?.challenge) {
-    const claimNow = investorsFor(state?.lifetime);
+    const claimNow = investorsFor(earthLifetime(state));
     const have = Math.floor(state?.investors || 0);
     if (claimNow >= 1 && claimNow >= Math.max(1, have)) {
       return `Good time to prestige: ${claimNow} new investors would ${have > 0 ? "at least double yours" : "join your board"}.`;
@@ -1483,7 +1486,7 @@ export function nextMove(state) {
   }
   if (best) return `Buy another ${best.name} for ${money(best.cost)}.`;
 
-  const claim = investorsFor(state?.lifetime);
+  const claim = investorsFor(earthLifetime(state));
   if (claim >= 1) {
     const noun = claim === 1 ? "investor" : "investors";
     return `Prestige to recruit ${claim} ${noun}.`;

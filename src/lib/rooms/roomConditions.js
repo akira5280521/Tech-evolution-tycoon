@@ -6,6 +6,7 @@ import { eraReachedIndex } from "../records.js";
 import { playerYear } from "../eraYear.js";
 import { upgradesOf } from "../empire.js";
 import { SERVERS_STAGE_DEFS } from "./serversRoom.js";
+import { earthBiz } from "../world.js";
 
 // First purchase (owned >= 1) plus the real business milestones.
 export const ROOM_MILESTONES = [1, ...MILESTONES.map((m) => m.owned)];
@@ -14,7 +15,7 @@ export function generatorOwned(state, id) {
   if (!id) return 0;
   const index = BUSINESSES.findIndex((b) => b.id === id);
   if (index < 0) return 0;
-  return Math.max(0, Math.floor(Number(state?.biz?.[index]?.owned) || 0));
+  return Math.max(0, Math.floor(Number(earthBiz(state)[index]?.owned) || 0));
 }
 
 export function partOwned(state, facilityId, partId) {

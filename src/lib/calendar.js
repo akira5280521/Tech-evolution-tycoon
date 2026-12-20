@@ -11,6 +11,7 @@
 // kept through prestige.
 import { BUSINESSES, runBonus } from "./gameConfig.js";
 import { ERA_YEAR } from "./eraYear.js";
+import { earthBiz } from "./world.js";
 
 const MIN = 60e3;
 const H = 60 * MIN;
@@ -141,7 +142,7 @@ export const HISTORY_TOKENS_PER_RUN = 10;
 // Returns the eras recorded just now as [{ id, ahead, best }].
 export function noteCalendar(state, now = Date.now()) {
   if (!state) return [];
-  const owned = BUSINESSES.filter((cfg, i) => (state.biz?.[i]?.owned || 0) > 0).map((cfg) => cfg.id);
+  const owned = BUSINESSES.filter((cfg, i) => (earthBiz(state)[i]?.owned || 0) > 0).map((cfg) => cfg.id);
   if (!state.calendar || typeof state.calendar !== "object") {
     // A new run, or a save from before the calendar: what's already owned
     // isn't scored.

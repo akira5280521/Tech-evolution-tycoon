@@ -4,9 +4,10 @@
 
 import { BUSINESSES } from "./gameConfig.js";
 import { tutorialActive } from "./tutorial.js";
+import { earthBiz, spaceOnScreen } from "./world.js";
 
 const indexOf = (id) => BUSINESSES.findIndex((cfg) => cfg.id === id);
-const owned = (state, id) => state?.biz?.[indexOf(id)]?.owned || 0;
+const owned = (state, id) => earthBiz(state)[indexOf(id)]?.owned || 0;
 
 export const STARTER_GOALS = [
   {
@@ -33,8 +34,8 @@ export const STARTER_GOALS = [
     detail: "Hire your first manager with cash. They run that business for you.",
     reward: 10,
     goal: 1,
-    progress: (s) => ((s?.biz || []).some((row) => row?.manager) ? 1 : 0),
-    met: (s) => (s?.biz || []).some((row) => row?.manager),
+    progress: (s) => (earthBiz(s).some((row) => row?.manager) ? 1 : 0),
+    met: (s) => earthBiz(s).some((row) => row?.manager),
   },
   {
     id: "timber10",
@@ -108,6 +109,8 @@ export function settleGoals(state, { pay = false, migrate = false } = {}) {
   if (!state) return { reward: 0 };
   if (!Array.isArray(state.goalsDone)) state.goalsDone = [];
   if (tutorialActive(state)) return { reward: 0 };
+  // Goals are Earth's: they wait while Space is on screen (Space Age Stage 3).
+  if (spaceOnScreen(state)) return { reward: 0 };
   const done = new Set(state.goalsDone);
   const current = STARTER_GOALS.find((goal) => !done.has(goal.id));
   if (!current) return { reward: 0 };

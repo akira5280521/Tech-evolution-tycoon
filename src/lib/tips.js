@@ -12,12 +12,13 @@ import { currentCoach, tutorialActive } from "./tutorial.js";
 import { facilityUnlocked } from "./facilities.js";
 import { queueSlots, serverOutput } from "./research.js";
 import { HUB_LABEL } from "./hub.js";
+import { earthBiz, earthLifetime } from "./world.js";
 
-const maxOwned = (s) => Math.max(0, ...(s?.biz || []).map((b) => b?.owned || 0));
+const maxOwned = (s) => Math.max(0, ...earthBiz(s).map((b) => b?.owned || 0));
 
 function upgradeAffordable(s) {
   return BUSINESSES.some((cfg, i) => {
-    if ((s.biz?.[i]?.owned || 0) <= 0) return false;
+    if ((earthBiz(s)[i]?.owned || 0) <= 0) return false;
     const up = upgradesOf(s, cfg.id);
     return !up.rev && s.cash >= upgradeOffer(i).rev.cost;
   });
@@ -27,7 +28,7 @@ function upgradeAffordable(s) {
 function hireBlockedByCash(s) {
   if (!s || s.challenge?.id === "noboss") return false;
   return BUSINESSES.some((_, i) => {
-    const st = s.biz?.[i];
+    const st = earthBiz(s)[i];
     if (!st || st.manager) return false;
     if ((st.owned || 0) < managerNeed(i)) return false;
     const price = managerPrice(s, i);
@@ -60,7 +61,7 @@ export const TIPS = [
     title: "YOU CAN PRESTIGE",
     text: "You can now recruit investors. A prestige starts you over: it wipes your businesses, cash and upgrades, but every investor makes everything earn more, forever. Your next run goes much faster. Waiting a bit longer gets you more investors. It's in BOOST > PRESTIGE.",
     target: '[data-tab="boost"]',
-    when: (s) => !s.challenge && !s.prestiged && investorsFor(s.lifetime) >= 1,
+    when: (s) => !s.challenge && !s.prestiged && investorsFor(earthLifetime(s)) >= 1,
   },
   {
     id: "fork",
@@ -76,7 +77,7 @@ export const TIPS = [
     title: "RUNNING LOW",
     text: "A business has run out of a material, so it has stopped paying. Buy more of the row that makes it, hire that row's manager, or buy its x3 upgrade on the BOOST tab to make 3 times as much.",
     target: "[data-supply]",
-    when: (s) => !!shortMaterial(s) && (s.lifetime || 0) > 0,
+    when: (s) => !!shortMaterial(s) && earthLifetime(s) > 0,
   },
   {
     id: "hire-cash",

@@ -4,6 +4,7 @@ import { BUSINESSES, eraOpen } from "./gameConfig.js";
 import { LAB_PROJECTS, SPECIALTIES, canCommit, labQuote, upgradeOffer, upgradesOf } from "./empire.js";
 import { facilityUnlocked } from "./facilities.js";
 import { queueSlotQuote, researchUnlocks } from "./research.js";
+import { earthBiz, earthView } from "./world.js";
 
 const BUCKETS = ["boost", "research", "tech", "hq"];
 
@@ -27,12 +28,12 @@ function boostKeys(state) {
   const out = [];
   const cash = Number(state?.cash) || 0;
   BUSINESSES.forEach((cfg, i) => {
-    if (!eraOpen(state, i) || !((state?.biz?.[i]?.owned || 0) > 0)) return;
+    if (!eraOpen(state, i) || !((earthBiz(state)[i]?.owned || 0) > 0)) return;
     const offer = upgradeOffer(i);
     const up = upgradesOf(state, cfg.id);
     for (const kind of ["rev", "spd"]) {
       const piece = offer[kind];
-      if (up[kind] || (state?.biz?.[i]?.owned || 0) < piece.need) continue;
+      if (up[kind] || (earthBiz(state)[i]?.owned || 0) < piece.need) continue;
       if (Number.isFinite(piece.cost) && cash >= piece.cost) out.push(`${cfg.id}:${kind}`);
     }
   });
@@ -76,7 +77,8 @@ function hqKeys(state) {
 export function readyKeys(state, now = Date.now()) {
   if (!state) return { boost: [], research: [], tech: [], hq: [] };
   return {
-    boost: boostKeys(state),
+    // BOOST upgrades here are Earth's rows, cash and upgrades (Space Age C1).
+    boost: boostKeys(earthView(state)),
     research: researchKeys(state, now),
     tech: techKeys(state),
     hq: hqKeys(state),

@@ -5,6 +5,7 @@
 import { BUSINESSES, isManaged } from "./gameConfig.js";
 import { effectiveCycleMs, makesOf, offlineCapMs, supplyCap } from "./empire.js";
 import { researchSpeed, techJobs } from "./research.js";
+import { earthBiz } from "./world.js";
 
 export const NOTIFY_COOLDOWN_MS = 30 * 60 * 1000;
 export const NOTE_IDS = { cap: 22022, research: 22023, bins: 22024 };
@@ -45,7 +46,7 @@ export function binFillIn(state, now = Date.now()) {
     if (!(cap > have)) continue;
     let net = 0;
     BUSINESSES.forEach((cfg, i) => {
-      const st = state.biz?.[i];
+      const st = earthBiz(state)[i];
       if (!isManaged(st) || !(st.owned > 0)) return;
       const cycle = effectiveCycleMs(cfg, state) / 1000;
       if (!(cycle > 0)) return;

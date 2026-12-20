@@ -1,5 +1,6 @@
 import { BUSINESSES } from "@/lib/gameConfig";
 import { investorPeak } from "@/lib/empire";
+import { earthBiz } from "./world.js";
 
 // Play Console achievement ids. Replace each placeholder in Play Console,
 // then paste the real id here. A placeholder is never sent to Play Games.
@@ -93,18 +94,18 @@ export function achievementsLive() {
 
 function owned(state, id) {
   const i = BUSINESSES.findIndex((cfg) => cfg.id === id);
-  return i >= 0 && (state?.biz?.[i]?.owned || 0) > 0;
+  return i >= 0 && (earthBiz(state)[i]?.owned || 0) > 0;
 }
 
 function boughtABusiness(state) {
   if ((state?.businessesBought || 0) > 0) return true;
-  return (state?.biz || []).some((row, i) => (row?.owned || 0) > (i === 0 ? 1 : 0));
+  return earthBiz(state).some((row, i) => (row?.owned || 0) > (i === 0 ? 1 : 0));
 }
 
 export function achievementIdsFor(state) {
   const ids = [];
   if (boughtABusiness(state)) ids.push("first-business");
-  if ((state?.biz || []).some((row) => row?.manager)) ids.push("first-manager");
+  if (earthBiz(state).some((row) => row?.manager)) ids.push("first-manager");
   if (owned(state, "punchcards")) ids.push("era-punchcards");
   if (owned(state, "tubes")) ids.push("era-tubes");
   if (owned(state, "transistors")) ids.push("era-transistors");

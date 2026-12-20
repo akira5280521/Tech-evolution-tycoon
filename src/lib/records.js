@@ -1,4 +1,5 @@
 import { BUSINESSES } from "./gameConfig.js";
+import { earthBiz, earthLifetime } from "./world.js";
 
 function num(n) {
   return typeof n === "number" && Number.isFinite(n) && n >= 0 ? n : 0;
@@ -7,7 +8,7 @@ function num(n) {
 // Highest business the player has actually owned, or the best remembered.
 export function eraReachedIndex(state) {
   let best = -1;
-  (state?.biz || []).forEach((row, i) => {
+  earthBiz(state).forEach((row, i) => {
     if ((row?.owned || 0) > 0) best = i;
   });
   const remembered = Math.floor(num(state?.bestEra));
@@ -35,7 +36,7 @@ export function pushRun(state, extra = {}, now = Date.now()) {
   const era = Math.max(0, eraReachedIndex(state));
   const cfg = BUSINESSES[era] || BUSINESSES[0];
   const rec = {
-    earnings: num(state.lifetime),
+    earnings: earthLifetime(state),
     lengthMs: runLengthMs(state, now),
     eraId: cfg.id,
     eraName: cfg.name,
@@ -135,7 +136,7 @@ export function closedRunEarnings(state) {
 // Never lowers a total; old saves that never stored careerEarnings get raised.
 export function settleCareerEarnings(state) {
   if (!state) return false;
-  const floor = num(state.lifetime) + closedRunEarnings(state);
+  const floor = earthLifetime(state) + closedRunEarnings(state);
   if (num(state.careerEarnings) >= floor) return false;
   state.careerEarnings = floor;
   return true;
@@ -213,7 +214,7 @@ export function earliestTracked(state) {
 // The longest any one business has run. Rows run side by side, so this is
 // the honest estimate for a save from before the timer, never the sum.
 export function longestRowMs(state) {
-  return (state?.biz || []).reduce((best, row) => Math.max(best, num(row?.activeMs)), 0);
+  return earthBiz(state).reduce((best, row) => Math.max(best, num(row?.activeMs)), 0);
 }
 
 // Slack for clock jitter before a saved total counts as impossible.

@@ -65,6 +65,7 @@ import { RESEARCH, RESEARCH_TABS, awayBankCap, awayBankHours, playerYear, resear
 import { FACILITIES, MEM_NAMES, PARTS, SHARE_CAP, SOCKET_NAMES, diskSize, facilityReport, facilityUnlocked, isRoomSupply, partPlantOpen, FORM_NAMES, memSize, partCost, partLock, partMax, partMaxed, PORT_NAMES, withArticle } from "./facilities.js";
 import { stickPriceMult } from "./benchParts.js";
 import { HUB_LABEL } from "./hub.js";
+import { earthBiz, earthLifetime } from "./world.js";
 
 export const LOCKED_TEXT = "Unlocks later in the timeline.";
 export const SOON_TEXT = "Coming soon: it isn't in the game yet.";
@@ -136,7 +137,7 @@ export const FACILITY_FACTS = {
 // ---------------------------------------------------------------------------
 
 const indexOf = (id) => BUSINESSES.findIndex((cfg) => cfg.id === id);
-const ownedOf = (state, id) => state?.biz?.[indexOf(id)]?.owned || 0;
+const ownedOf = (state, id) => earthBiz(state)[indexOf(id)]?.owned || 0;
 
 function secs(ms) {
   const s = ms / 1000;
@@ -207,7 +208,7 @@ function eraInfo(state, id) {
   const index = indexOf(id);
   const cfg = BUSINESSES[index];
   if (!cfg) return null;
-  const row = state?.biz?.[index] || {};
+  const row = earthBiz(state)[index] || {};
   const owned = row.owned || 0;
   const what = chipInfo(cfg, state, owned) || ERA_FACTS[id] || cfg.tagline;
   const cycle = effectiveCycleMs(cfg, state);
@@ -245,7 +246,7 @@ function lockedEraInfo(state, id) {
   const material = ERA_MATERIAL[BUSINESSES[index]?.id];
   return {
     title: "??? NEXT ERA",
-    text: `${LOCKED_TEXT} Own ${ERA_GATE} ${prev ? pluralName(prev.name) : "of the last era"} to open it (you have ${count(Math.min(have, ERA_GATE))})${earn > 0 ? `, and earn ${money(earn)} this run (you have ${money(Math.min(state?.lifetime || 0, earn))})` : ""}${project ? `, and finish ${project.name} on TECH${(state?.techDone || []).includes(project.id) ? " (done)" : ""}` : ""}${material && !eraPaid(state, index) ? `; the first time, OPEN ERA uses ${materialList(material)}` : ""}.`,
+    text: `${LOCKED_TEXT} Own ${ERA_GATE} ${prev ? pluralName(prev.name) : "of the last era"} to open it (you have ${count(Math.min(have, ERA_GATE))})${earn > 0 ? `, and earn ${money(earn)} this run (you have ${money(Math.min(earthLifetime(state), earn))})` : ""}${project ? `, and finish ${project.name} on TECH${(state?.techDone || []).includes(project.id) ? " (done)" : ""}` : ""}${material && !eraPaid(state, index) ? `; the first time, OPEN ERA uses ${materialList(material)}` : ""}.`,
   };
 }
 
@@ -253,7 +254,7 @@ function managerInfo(state, id) {
   const index = indexOf(id);
   const cfg = BUSINESSES[index];
   if (!cfg) return null;
-  const row = state?.biz?.[index] || {};
+  const row = earthBiz(state)[index] || {};
   const owned = row.owned || 0;
   const need = managerNeed(index);
   const what = `The ${cfg.managerName} runs ${cfg.name} for you, every cycle, without a tap.`;
@@ -314,12 +315,12 @@ function materialsInfo(state, shown = SUPPLY_KEYS) {
 function moneyInfo(state) {
   const now = Date.now();
   const cps = incomePerSecond(state, now);
-  const claim = investorsFor(state?.lifetime || 0);
+  const claim = investorsFor(earthLifetime(state));
   const nextAt = Math.pow(claim + 1, 2) * PRESTIGE_UNIT;
   const rows = [
     { label: "CASH", text: `Money on hand: ${money(state?.cash || 0)}. BUY, Hire and upgrades spend it.` },
     { label: "INCOME", text: `What your businesses${incomePerSecond(state, now) > businessIncomePerSecond(state, now) ? " and plants" : ""} make each second right now: ${money(cps)}. Only rows that are running count.` },
-    { label: "EARNED THIS RUN", text: `Not shown in this box: ${money(state?.lifetime || 0)} since your last prestige, on the locked next era and in MORE > STATS. It opens eras and decides how many investors a prestige brings; the next comes at ${money(nextAt)}.` },
+    { label: "EARNED THIS RUN", text: `Not shown in this box: ${money(earthLifetime(state))} since your last prestige, on the locked next era and in MORE > STATS. It opens eras and decides how many investors a prestige brings; the next comes at ${money(nextAt)}.` },
   ];
   if (overclockOn(state, now)) rows.push({ label: "OVERCLOCKED", text: "A lab project: all income ×1.5 until the timer runs out." });
   return { title: "MONEY PANEL", text: "Your cash and your income each second.", rows };
@@ -531,7 +532,7 @@ function boardText(facilityId, part) {
 
 function prestigeInfo(state) {
   const investors = state?.investors || 0;
-  const claim = investorsFor(state?.lifetime || 0);
+  const claim = investorsFor(earthLifetime(state));
   const nextAt = Math.pow(claim + 1, 2) * PRESTIGE_UNIT;
   const now = claim > 0
     ? `Prestige now for ${count(claim)} more; the next comes at ${money(nextAt)} earned this run.`

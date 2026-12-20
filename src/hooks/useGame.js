@@ -3,7 +3,7 @@ import { resetFullShown } from "@/lib/empire";
 import { resetShortHold, shortBusy } from "@/lib/shortHold";
 import { toast } from "sonner";
 import { applyBriefing } from "@/lib/briefing";
-import { activeWorldOf, earthView, ensureSpace, ladderOf, payWorldAway, switchWorld, writeWorlds } from "@/lib/world";
+import { activeWorldOf, enterWorld, ensureSpace, ladderOf, payParked, paySpaceOnScreen, saveWorlds, spaceOnScreen, switchWorld } from "@/lib/world";
 import {
   AWAY_GRACE_MS,
   AWAY_MODAL_MS,
@@ -272,8 +272,8 @@ function pack(s) {
   ensureManagersHired(s);
   // Written Earth-side up (lib/world.js), with the parked Space world and
   // which world was on screen beside it.
-  const view = earthView(s);
-  return stampNewerSave({ ...packFields(view), worlds: writeWorlds(view.worlds), activeWorld: activeWorldOf(s) }, newerLoaded);
+  const { view, worlds } = saveWorlds(s, Date.now());
+  return stampNewerSave({ ...packFields(view), worlds, activeWorld: activeWorldOf(s) }, newerLoaded);
 }
 
 function packFields(s) {
@@ -512,7 +512,10 @@ function loadSave() {
     // Opened on a phone whose clock is behind the save: timed boosts keep the
     // time they had left.
     if (Number.isFinite(data.lastSeen) && data.lastSeen > Date.now()) rewindBoostClock(state, data.lastSeen - Date.now());
-    const rawAway = Math.max(Date.now() - (data.lastSeen || Date.now()), 0);
+    // Earth is replayed from when it was last paid: the last save, or, when
+    // Space was on screen, the moment Earth was parked (Space Age Stage 3).
+    const earthFrom = data.activeWorld === "space" && Number.isFinite(data.earthPaidTo) ? Math.min(data.earthPaidTo, data.lastSeen || Date.now()) : data.lastSeen || Date.now();
+    const rawAway = Math.max(Date.now() - earthFrom, 0);
     const elapsed = Math.min(rawAway, offlineCapMs(state));
     let offlineGain = 0;
     let rows = [];
@@ -527,9 +530,11 @@ function loadSave() {
       // R&D comes from the research servers inside the replay (data).
       ({ gain: offlineGain, rows, short, full, held, data: dataGain } = replayAway(state, elapsed, Date.now(), rate));
       endArrivalCatchup(state, elapsed);
-      // Each parked world is paid on its own, up to the same away cap.
-      for (const id of Object.keys(state.worlds || {})) payWorldAway(state, id, rawAway, offlineCapMs(state), rate, Date.now());
     }
+    // The parked Space world is paid from its own paidTo stamp (an older save
+    // without one: from the last save), at OFFLINE_RATE, up to the away cap.
+    if (state.worlds?.space && !Number.isFinite(state.worlds.space.paidTo)) state.worlds.space.paidTo = data.lastSeen || Date.now();
+    payParked(state, Date.now());
     if (offlineGain > 0 && elapsed >= AWAY_MODAL_MS) {
       state.offlineReport = { amount: offlineGain, awayMs: elapsed, rawAwayMs: rawAway, data: dataGain, rows, short, full, held };
     }
@@ -537,7 +542,7 @@ function loadSave() {
     finishTimedWork(state, Date.now());
     // Back to the world that was on screen (nothing switches in play before
     // Stage 3, so this is Earth for every save today).
-    if (data.activeWorld === "space") switchWorld(state, "space");
+    if (data.activeWorld === "space" && switchWorld(state, "space")) state.worlds.earth.paidTo = Date.now();
     applyOrientation(state.orientation);
     return { state };
   } catch {
@@ -796,12 +801,19 @@ export function useGame() {
       });
       if (away > 0) {
         const rate = away < AWAY_GRACE_MS ? 1 : OFFLINE_RATE;
-        beginArrivalCatchup(s);
-        const { gain, rows, short, full, held, data: dataGain } = replayAway(s, away, now, rate);
-        endArrivalCatchup(s, away);
-        if (gain > 0 && away >= AWAY_MODAL_MS) s.offlineReport = { amount: gain, awayMs: away, rawAwayMs: rawAway, data: dataGain, rows, short, full, held };
-        for (const id of Object.keys(s.worlds || {})) payWorldAway(s, id, away, offlineCapMs(s), rate, now);
+        if (spaceOnScreen(s)) {
+          // Space on screen: its managers are paid; Earth's full replay runs
+          // Earth-side up inside payParked below (Space Age Stage 3).
+          paySpaceOnScreen(s, away, offlineCapMs(s), rate, now);
+        } else {
+          beginArrivalCatchup(s);
+          const { gain, rows, short, full, held, data: dataGain } = replayAway(s, away, now, rate);
+          endArrivalCatchup(s, away);
+          if (gain > 0 && away >= AWAY_MODAL_MS) s.offlineReport = { amount: gain, awayMs: away, rawAwayMs: rawAway, data: dataGain, rows, short, full, held };
+        }
       }
+      // Every parked world from its own paidTo stamp: no time is paid twice.
+      payParked(s, now);
       lastWall = now;
       saveNow();
     };
@@ -872,33 +884,37 @@ export function useGame() {
         armDue(i);
       });
       s.data = (s.data || 0) + dataPerSecond(s) * (dt / 1000);
-      const business = businessIncomePerSecond(s, wall);
-      const plant = facilityReport(s, business).perSecond * (dt / 1000);
+      // Space on screen (Space Age Stage 3): Earth-only systems pause (plant
+      // cash, era set-up, Earth events, calendar and records); shared timers
+      // (R&D points, research, lab, boosts) keep running.
+      const space = spaceOnScreen(s);
+      const business = space ? 0 : businessIncomePerSecond(s, wall);
+      const plant = space ? 0 : facilityReport(s, business).perSecond * (dt / 1000);
       if (plant > 0) creditAmount(s, plant, wall);
-      if (noteFacilityNews(s, business)) dirty = true;
+      if (!space && noteFacilityNews(s, business)) dirty = true;
       if (noteHubSeen(s)) dirty = true;
       const researchMoved = advanceResearch(s, dt);
       if (researchMoved === "done") dirty = true;
       if (!s.runStartedAt) s.runStartedAt = wall;
       s.playMs = (s.playMs || 0) + playStep(dt, NORMAL_TICK_MS);
-      if (noteMilestones(s, wall)) dirty = true;
-      const reachedNow = noteCalendar(s, wall);
+      if (!space && noteMilestones(s, wall)) dirty = true;
+      const reachedNow = space ? [] : noteCalendar(s, wall);
       if (reachedNow.length) dirty = true;
       if (autoBuyUpgrade(s, wall)) dirty = true;
       // No dilemma starts while Welcome Back, the prestige report, What's New
       // or the fresh-start offer is up.
       const blocked = !!s.offlineReport || !!s.prestigeReport || (!!s.restartSuggested && !s.restartSeen) || notesUnseen() || !!currentArrival(s);
-      const historyNotes = playHistory(s, wall, { blocked, hidden: false });
+      const historyNotes = space ? [] : playHistory(s, wall, { blocked, hidden: false });
       const eventUp = !!s.storyEvent || s.contract?.status === "offered";
-      const notes = tickDilemma(s, wall, { blocked: blocked || eventUp }).concat(finishTimedWork(s, wall), tickBubble(s, wall), historyNotes);
-      const cards = collectHistory(s);
+      const notes = (space ? [] : tickDilemma(s, wall, { blocked: blocked || eventUp })).concat(finishTimedWork(s, wall), space ? [] : tickBubble(s, wall), historyNotes);
+      const cards = space ? [] : collectHistory(s);
       if (cards.length) notes.push({ type: "history", cards });
-      const built = finishEraBuild(s, wall);
+      const built = space ? null : finishEraBuild(s, wall);
       if (built) {
         queueEraArrival(s, built);
         notes.push({ type: "era-open", id: built });
       }
-      for (const r of noteComputeRecords(s)) notes.push({ type: "compute", record: r });
+      for (const r of space ? [] : noteComputeRecords(s)) notes.push({ type: "compute", record: r });
       for (const r of reachedNow) notes.push({ type: "calendar", ...r });
       if (notes.length) {
         announce(notes);
@@ -918,7 +934,7 @@ export function useGame() {
       // nothing else on the screen changes: a stopped manual row that just
       // ran out of paper never painted again (Dec 5, 2026). Display only.
       const passive = plant > 0 || jobRunning || researchMoved === "gain" || (s.stages || []).length > 0 || !!s.eraBuild
-        || s.biz.some((row, i) => row.owned > 0 && shortBusy(BUSINESSES[i]?.id));
+        || (!space && s.biz.some((row, i) => row.owned > 0 && shortBusy(BUSINESSES[i]?.id)));
       // Payouts and finished work paint on the short cadence. A plant or
       // research counter that is merely counting paints about once a second.
       if (dirty && wall - lastRender >= RENDER_MS) {
@@ -1542,6 +1558,16 @@ export function useGame() {
     buyMode,
     setBuyMode,
     markReadyView,
+    // EARTH / SPACE (Space Age Stage 3; the toggle itself is C2). The world
+    // you go back to is paid for its time parked (lib/world.js enterWorld).
+    switchWorld: (id) => {
+      const s = stateRef.current;
+      if (!enterWorld(s, id, Date.now())) return false;
+      resetDisplayHolds();
+      saveNow();
+      bump();
+      return true;
+    },
     buy,
     hire,
     run,

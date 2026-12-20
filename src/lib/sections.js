@@ -3,6 +3,7 @@
 // no game math lives here.
 import { BUSINESSES, REFINED, SUPPLY_KEYS, blockedByGlass, eraOpen } from "./gameConfig.js";
 import { refiningOpen, shortageOn, supplyFullShown } from "./empire.js";
+import { earthBiz } from "./world.js";
 
 export const SECTIONS = [
   { id: "tech", label: "TECH" },
@@ -50,7 +51,7 @@ export function makerOf(key) {
 // Materials a row is short of right now (each copy needs its own share).
 export function rowShortOf(state, index) {
   const cfg = BUSINESSES[index];
-  const owned = state?.biz?.[index]?.owned || 0;
+  const owned = earthBiz(state)[index]?.owned || 0;
   if (!cfg?.uses || !(owned > 0)) return [];
   if (state?.challenge?.id === "glass" && cfg.id === "tubes") return [];
   const supply = state?.supply || {};
@@ -79,7 +80,7 @@ export function supplyAlerts(state, now = Date.now()) {
       out.push({ key, kind: "shortage" });
       continue;
     }
-    const needed = BUSINESSES.some((cfg, i) => cfg.uses?.[key] && (state?.biz?.[i]?.owned || 0) > 0);
+    const needed = BUSINESSES.some((cfg, i) => cfg.uses?.[key] && (earthBiz(state)[i]?.owned || 0) > 0);
     if (needed && !((supply[key] || 0) > 0)) out.push({ key, kind: "empty" });
     else if (supplyFullShown(state, key)) out.push({ key, kind: "full" });
   }

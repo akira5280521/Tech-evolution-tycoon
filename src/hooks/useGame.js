@@ -3,6 +3,7 @@ import { resetFullShown } from "@/lib/empire";
 import { resetShortHold, shortBusy } from "@/lib/shortHold";
 import { toast } from "sonner";
 import { applyBriefing } from "@/lib/briefing";
+import { readMoonRocks, buyMoonBoost } from "@/lib/moonRocks";
 import { activeWorldOf, enterWorld, ensureSpace, ladderOf, payParked, paySpaceOnScreen, saveWorlds, spaceOnScreen, switchWorld } from "@/lib/world";
 import {
   AWAY_GRACE_MS,
@@ -281,6 +282,7 @@ function packFields(s) {
     version: SAVE_VERSION,
     cash: Number.isFinite(s.cash) && s.cash >= 0 ? s.cash : 0,
     lifetime: Number.isFinite(s.lifetime) && s.lifetime >= 0 ? s.lifetime : 0,
+    moonRocks: readMoonRocks(s.moonRocks),
     investors: Number.isFinite(s.investors) && s.investors >= 0 ? Math.floor(s.investors) : 0,
     investorPeak: investorPeak(s),
     autoUpgrades: !!s.autoUpgrades,
@@ -459,6 +461,7 @@ function loadSave() {
     // The parked Space world (Space Age Stage 2); a save from the first fork
     // on, written before Stage 2, gets a fresh one.
     state.worlds = data.worlds && typeof data.worlds === "object" ? data.worlds : {};
+    state.moonRocks = readMoonRocks(data.moonRocks);
     ensureSpace(state);
     state.recall = data.recall || null;
     state.foreman = !!data.foreman;
@@ -1560,6 +1563,13 @@ export function useGame() {
     markReadyView,
     // EARTH / SPACE (Space Age Stage 3; the toggle itself is C2). The world
     // you go back to is paid for its time parked (lib/world.js enterWorld).
+    // Moon Rocks (Space Age Stage 4): rocks only, never cash.
+    buyMoonBoost: (id) => {
+      if (!buyMoonBoost(stateRef.current, id)) return false;
+      saveNow();
+      bump();
+      return true;
+    },
     switchWorld: (id) => {
       const s = stateRef.current;
       if (!enterWorld(s, id, Date.now())) return false;

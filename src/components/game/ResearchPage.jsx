@@ -8,6 +8,7 @@ import {
   researchItem,
   researchIcon,
   researchCost,
+  researchPrice,
   researchLock,
   researchPrereqs,
   researchRows,
@@ -297,7 +298,7 @@ export default function TechList({ focusId = "" }) {
                   ) : (
                     <div className="mt-2">
                       <p className="font-term text-base leading-5 text-[var(--game-muted)]">
-                        {researchCost(entry).toLocaleString("en-US")} R&amp;D
+                        {researchPrice(state, entry).toLocaleString("en-US")} R&amp;D
                         {researchMaterials(entry) && (
                           <span data-research-materials className={hasResearchMaterials(state, entry) ? "" : "text-[var(--game-danger)]"}>
                             {" + "}

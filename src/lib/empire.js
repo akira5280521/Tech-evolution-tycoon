@@ -15,6 +15,7 @@ import { readRigs } from "./rigs.js";
 import { settleLadder } from "./ladder.js";
 import { cloneWorlds, earthView, ladderOf, provideEconomy } from "./world.js";
 import { spaceRowOpen } from "./worldSpace.js";
+import { moonIncomeMult, moonSpeedMult, readMoonRocks, settleMoonRocks } from "./moonRocks.js";
 import { noteContractProgress } from "./contracts.js";
 import { COMPUTE_RECORDS, computePower, flopsLabel, moorePoints } from "./compute.js";
 import {
@@ -1053,7 +1054,8 @@ export function activeChallengeGoal(state) {
 
 // Investors, singularity, mastery, challenges, mega-projects, and research
 // revenue specialties multiply together, then pass through the soft ceiling.
-export function empireFactors(state, now = 0) {
+// `space: true` (a parked Space world's pay) leaves out Earth's Moon Rocks boost.
+export function empireFactors(state, now = 0, { space = false } = {}) {
   const investors = prestigeMult(state?.investors || 0);
   const singularity = singularityMult(state?.singularities || 0);
   const mastery = 1 + 0.05 * masteredCount(state);
@@ -1066,8 +1068,11 @@ export function empireFactors(state, now = 0) {
   const raw = investors * singularity * mastery * challenges * projects * specialty;
   const safeRaw = Number.isFinite(raw) && raw > 0 ? raw : 1;
   const temp = (now > 0 && now < (state?.boostUntil || 0) ? 1.15 : 1) * (overclockOn(state, now) ? LAB_OVERCLOCK.mult : 1);
-  const total = softenMultiplier(safeRaw * temp, state?.singularities || 0);
-  return { investors, singularity, mastery, challenges, projects, specialty, raw: safeRaw, temp, total, ceiling: incomeCeiling(state?.singularities || 0) };
+  // Moon Rocks' EARTH INCOME track (moonRocks.js): Earth only, applied after
+  // the soft ceiling so "+2% a level" is exactly that (at most x2).
+  const moon = space ? 1 : moonIncomeMult(state);
+  const total = softenMultiplier(safeRaw * temp, state?.singularities || 0) * moon;
+  return { investors, singularity, mastery, challenges, projects, specialty, moon, raw: safeRaw, temp, total, ceiling: incomeCeiling(state?.singularities || 0) };
 }
 
 export function effectiveCycleMs(cfg, state) {
@@ -1077,6 +1082,8 @@ export function effectiveCycleMs(cfg, state) {
   let speed = up.spd ? 2 : 1;
   if ((state?.specialties || []).includes("velocity")) speed *= 1.08;
   speed *= milestoneSpeed(owned);
+  // Moon Rocks' EARTH CYCLES track: Earth rows only (1 with Space on screen).
+  speed *= moonSpeedMult(state);
   return cfg.cycleMs / speed;
 }
 
@@ -1316,6 +1323,8 @@ export function creditAmount(state, amount, now = 0) {
   // (Space Age, Andrew Dec 19-20, 2026).
   const earth = state.activeWorld !== "space";
   if (earth) state.careerEarnings = (state.careerEarnings || 0) + amount;
+  // Space earnings pay Moon Rocks as they go (moonRocks.js).
+  else settleMoonRocks(state);
   if (earth && state.challenge) {
     state.challenge.earnings += amount;
     const spec = CHALLENGES.find((c) => c.id === state.challenge.id);
@@ -2103,6 +2112,8 @@ export function snapshotMeta(state, options = {}) {
     // or fork then starts them over (playState resetWorlds). The new run is
     // always on Earth.
     worlds: cloneWorlds(earthView(state).worlds),
+    // Moon Rocks are kept forever (a prestige or fork resets only the run count).
+    moonRocks: readMoonRocks(state.moonRocks),
     activeWorld: "earth",
     challengesDone: [...(state.challengesDone || [])],
     projectsDone: [...(state.projectsDone || [])],

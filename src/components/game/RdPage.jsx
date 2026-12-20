@@ -10,7 +10,7 @@ import {
   queueSlots,
   queueStarts,
   queueWait,
-  researchCost,
+  researchPrice,
   researchItem,
   researchSpeed,
   researchWhereLabel,
@@ -135,7 +135,7 @@ function QueueView({ state, onPick, onUnqueue }) {
                   <div className="min-w-0 flex-1">
                     <p className="break-words font-pixel text-[0.5rem] leading-4 text-[var(--game-fg)]">{i + 1}. {entry.year} · {entry.name}</p>
                     <p className="font-term text-base leading-5 text-[var(--game-muted)]">
-                      {researchCost(entry).toLocaleString("en-US")} R&amp;D · {minutes(entry.durationMs / speed)}
+                      {researchPrice(state, entry).toLocaleString("en-US")} R&amp;D · {minutes(entry.durationMs / speed)}
                       {i === 0 && wait ? ` · ${wait}` : ""}
                     </p>
                   </div>

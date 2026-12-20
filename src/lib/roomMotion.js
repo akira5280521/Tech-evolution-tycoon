@@ -68,3 +68,27 @@ export function roomAlert(state, facilityId, prev = null, status = null) {
   if (prev && !limits.every((b) => b.made >= b.need * SHORT_CLEAR)) return "short";
   return null;
 }
+
+// Cray-1 plinth panel lamps, isolated dimming (owner, Dec 20, 2026). Only the
+// Cray-1's own 14 lamps change; every other machine's lights, the hanging
+// lamp, its pool and the moths are untouched.
+//   active   - unchanged (its own slow green/amber pattern)
+//   idle     - all 14 steady at CRAY1_IDLE_DIM of their own lit colour
+//   shortage - the same 4F amber pulse, dimmed to CRAY1_SHORT_DIM, so the
+//              Cray-1 still echoes the room frame's SHORT pill
+// Display only.
+export const CRAY1_SPRITE = "/rooms/servers/sprites/cray1.png";
+export const CRAY1_IDLE_DIM = 0.4;
+export const CRAY1_SHORT_DIM = 0.28;
+
+// "idle" | "short" | null (null = draw exactly as before).
+export function cray1LampMode(sprite, motion) {
+  if (sprite !== CRAY1_SPRITE || !motion) return null;
+  if (motion.short) return "short";
+  return motion.running ? null : "idle";
+}
+
+// One channel of a lamp colour taken down to `level`, rounded like the art.
+export function dimChannel(v, level) {
+  return Math.max(0, Math.min(255, Math.round(v * level)));
+}

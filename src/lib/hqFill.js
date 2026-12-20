@@ -192,6 +192,10 @@ export function aiLamps(state, n, prevLed = null, status = null) {
   return (get("compute")?.made || 0) > 0 ? "green" : "off";
 }
 
+export function aiImmersion(state) {
+  return (liveCounts(state, "cluster").immersion || 0) > 0;
+}
+
 // What the room shows now. `prev` is the last selection shown (or null).
 // extra: what the room can't read from the save (B1: { waiting }, from prefs).
 export function roomSelection(room, state, prev = null, now = Date.now(), extra = {}) {
@@ -220,7 +224,12 @@ export function roomSelection(room, state, prev = null, now = Date.now(), extra 
   }
   if (room === "ai") {
     const a = aiCluster(state);
-    return { family: aiFamily(a.newestDc), tier: aiDensity(a.n), led: aiLamps(state, a.n, prev?.led) };
+    return {
+      family: aiFamily(a.newestDc),
+      tier: aiDensity(a.n),
+      led: aiLamps(state, a.n, prev?.led),
+      immersion: aiImmersion(state) ? 1 : 0,
+    };
   }
   return {};
 }

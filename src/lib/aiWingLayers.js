@@ -82,6 +82,9 @@ export const AI_WING_LAYERS = {
     {"src": "/rooms/hq/v5/ai/nvl-b6-amber.png", "x": 277, "y": 107, "w": 2, "h": 49, "family": "nvl", "tiers": [4], "state": {"led": "amber"}, "frames": 2, "seq": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]},
     {"src": "/rooms/hq/v5/ai/dash-green.png", "x": 129, "y": 89, "w": 46, "h": 22, "tiers": [1, 2, 3, 4], "state": {"led": "green"}, "frames": 4, "seq": [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3]},
     {"src": "/rooms/hq/v5/ai/dash-amber.png", "x": 129, "y": 89, "w": 46, "h": 22, "tiers": [1, 2, 3, 4], "state": {"led": "amber"}, "frames": 2, "seq": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]},
+    {"src": "/rooms/hq/v5/ai/immersion-tank.png", "x": 165, "y": 129, "w": 30, "h": 38, "tiers": [0, 1, 2, 3, 4], "state": {"immersion": 1, "led": "off"}},
+    {"src": "/rooms/hq/v5/ai/immersion-tank-strip.png", "x": 165, "y": 129, "w": 30, "h": 38, "tiers": [0, 1, 2, 3, 4], "state": {"immersion": 1, "led": "green"}, "frames": 6, "seq": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
+    {"src": "/rooms/hq/v5/ai/immersion-tank-strip.png", "x": 165, "y": 129, "w": 30, "h": 38, "tiers": [0, 1, 2, 3, 4], "state": {"immersion": 1, "led": "amber"}, "frames": 6, "seq": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
     {"src": "/rooms/hq/v5/ai/researcher.png", "x": 143, "y": 116, "w": 20, "h": 49, "tiers": [0, 1, 2, 3, 4]},
   ],
 };

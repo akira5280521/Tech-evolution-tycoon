@@ -5,7 +5,7 @@ import { starterHint } from "./hub.js";
 import { currentGoal } from "./goals.js";
 import { sectionOfId } from "./sections.js";
 import { canStartResearch, FIRST_RESEARCH_ID, researchItem, researchLock } from "./research.js";
-import { earthBiz, earthView } from "./world.js";
+import { earthBiz, earthView, spaceOnScreen } from "./world.js";
 
 function milestoneLine(cfg, next) {
   const bonus = next.speed ? `${next.speed}× speed` : `${next.mult}× pay`;
@@ -19,7 +19,8 @@ function jumpForRow(id) {
 // The single best next step, or null when nothing useful is queued.
 export function nextGoal(state) {
   if (!state) return null;
-  // Earth's goal line: Earth's rows, cash and upgrades (Space Age C1).
+  // Earth's goal line: hidden while Space is on screen (Space Age C2).
+  if (spaceOnScreen(state)) return null;
   state = earthView(state);
 
   const starter = starterHint(state);

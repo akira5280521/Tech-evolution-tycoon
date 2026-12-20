@@ -84,18 +84,21 @@ export function buyBusiness(state, index, mode, now = Date.now()) {
   const after = before + count;
   // A business's first opening this run takes a while (T5 item 62): longer
   // for later eras, half as long once an earlier run reached it.
-  const opening = before === 0 ? openingMs(index, index <= (state.bestEra || 0)) : 0;
+  // Space rows open at once: no opening or retooling timers (Space Age C2).
+  const space = state.activeWorld === "space";
+  const opening = before === 0 && !space ? openingMs(index, index <= (state.bestEra || 0)) : 0;
   const beforeGen = generationAt(cfg.id, before, state.techDone);
   state.cash -= cost;
   state.biz = state.biz.map((b, j) => (j === index ? {
     ...b,
     owned: after,
-    commissionUntil: before === 0 ? now + opening : b.commissionUntil,
-    commissionMs: before === 0 ? opening : b.commissionMs,
+    commissionUntil: before === 0 && opening > 0 ? now + opening : b.commissionUntil,
+    commissionMs: before === 0 && opening > 0 ? opening : b.commissionMs,
   } : b));
   notePurchase(state, index, before, after);
   state.businessesBought = (state.businessesBought || 0) + count;
-  const reachedEra = eraReachedIndex(state);
+  // The best era is Earth's (eraReachedIndex reads Earth's rows).
+  const reachedEra = space ? 0 : eraReachedIndex(state);
   if (reachedEra > (state.bestEra || 0)) state.bestEra = reachedEra;
   const afterGen = generationAt(cfg.id, after, state.techDone);
   const goalPay = settleGoals(state, { pay: true });

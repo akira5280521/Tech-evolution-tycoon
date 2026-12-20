@@ -908,3 +908,13 @@ public/icons/timber.png
 public/icons/transistors.png
 public/icons/tubes.png
 public/icons/wafers.png
+# Space Age Stage 3 C2 (Dec 20, 2026): the 9 Space row icons, approved as-is by Andrew on Dec 17, 2026 (art/staging/space-v5-grok/), copied byte-for-byte.
+public/icons/space/rockets.png
+public/icons/space/satellites.png
+public/icons/space/landers.png
+public/icons/space/shuttles.png
+public/icons/space/stations.png
+public/icons/space/boosters.png
+public/icons/space/orbitaldc.png
+public/icons/space/asteroids.png
+public/icons/space/dyson.png

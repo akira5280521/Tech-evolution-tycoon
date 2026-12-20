@@ -3,7 +3,8 @@ import { fullMoney } from "@/lib/fullNumber";
 import { Link, useLocation } from "@tanstack/react-router";
 import { Lightbulb } from "lucide-react";
 import { hintPage, screenHint } from "@/lib/screenHint";
-import { incomePerSecond, overclockOn } from "@/lib/empire";
+import { businessIncomePerSecond, incomePerSecond, overclockOn } from "@/lib/empire";
+import { spaceOnScreen } from "@/lib/world";
 import { money, reachedEraLabel } from "@/lib/gameConfig";
 import { inGameMonth } from "@/lib/research";
 import { monthName } from "@/lib/releaseMonths";
@@ -81,7 +82,12 @@ function HintBulb({ state }) {
   );
 }
 
-export function CashTicker({ state, cps }) {
+export function CashTicker({ state, cps: given }) {
+  // Space on screen (Space Age C2): Space's cash and its businesses' income;
+  // Earth's plants are paused, so their share isn't in it. The era and month
+  // stay Earth's (the company calendar is shared).
+  const space = spaceOnScreen(state);
+  const cps = space ? businessIncomePerSecond(state, Date.now()) : given;
   const era = reachedEraLabel(state);
   const when = inGameMonth(state);
   const oc = overclockOn(state, Date.now());
@@ -92,6 +98,11 @@ export function CashTicker({ state, cps }) {
         <HintBulb state={state} />
         <div className="flex items-baseline gap-2 pr-16">
           <span data-cash-label className="shrink-0 font-pixel text-[8px] leading-[10px] text-[var(--game-muted)]">CASH</span>
+          {space && (
+            <span data-cash-world="space" className="shrink-0 border border-[var(--game-accent)] px-1 font-pixel text-[7px] leading-[10px] text-[var(--game-accent)]">
+              SPACE
+            </span>
+          )}
           <span data-cash data-exact={fullMoney(state.cash)} className="shrink-0 whitespace-nowrap font-term text-2xl leading-none text-[var(--game-success)] tabular-nums">{money(state.cash)}</span>
           {/* Fixed slot: an Overclock never changes the bar's height. */}
           <span data-overclock className="ml-auto min-w-0 flex-1 truncate whitespace-nowrap text-right font-pixel text-[0.45rem] leading-4 text-[var(--game-accent)]">

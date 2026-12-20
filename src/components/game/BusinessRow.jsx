@@ -147,7 +147,10 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
   const cycleSeconds = cycleLabel(cycle);
   const rev = upgradesOf(state, cfg.id).rev ? 3 : 1;
   const fed = supplyFactor(state, cfg);
-  const face = generationAt(cfg.id, st.owned, state?.techDone);
+  // A Space row (Space Age C2): same card, its own "?" text; no materials,
+  // TECH generations or opening timers (Space rows have none to show).
+  const space = state?.activeWorld === "space";
+  const face = space ? null : generationAt(cfg.id, st.owned, state?.techDone);
   const shownName = face?.name || cfg.name;
   const shownTag = face?.tagline || cfg.tagline;
   const shownEra = face?.year ? `c. ${face.year}` : cfg.era;
@@ -220,7 +223,7 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
             </span>
           )}
         </div>
-        <ItemHelp kind="era" id={cfg.id} state={state} name={shownName} className="-mr-2 -mt-2.5 mb-0" />
+        <ItemHelp kind={space ? "space" : "era"} id={cfg.id} state={state} name={shownName} className="-mr-2 -mt-2.5 mb-0" />
         {canCollapse && (
           <button
             type="button"
@@ -404,7 +407,7 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
             )}
           </button>
         )}
-        <ItemHelp kind="manager" id={cfg.id} state={state} name={cfg.managerName} className="my-0 self-center" />
+        <ItemHelp kind={space ? "space-manager" : "manager"} id={cfg.id} state={state} name={cfg.managerName} className="my-0 self-center" />
       </div>
     </div>
   );

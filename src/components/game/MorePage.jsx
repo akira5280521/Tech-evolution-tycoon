@@ -22,7 +22,7 @@ import { HelpTip, ItemHelp } from "./HintSheet";
 import { GLOSSARY, GLOSSARY_ORDER } from "@/lib/glossary";
 import { AchievementsButton, AwayReminder, DisplaySettings, FeedbackButton, PlayToggles, ResetProgress, SettingsGroup, SoundSettings, WhatsNewButton } from "./SettingsControls";
 import { HUB_LABEL } from "@/lib/hub";
-import { HOWTO_GUIDES, guideLocked } from "@/lib/howto";
+import { HOWTO_GUIDES, guideLocked, guideShown } from "@/lib/howto";
 import { labSummary, specialtySummary } from "@/lib/rdSummary";
 import { earthBiz } from "@/lib/world";
 
@@ -300,7 +300,7 @@ function HowTo({ state, tipsOff, onTips }) {
           </ul>
         </details>
       ))}
-      {HOWTO_GUIDES.map((guide) => {
+      {HOWTO_GUIDES.filter((guide) => guideShown(state, guide)).map((guide) => {
         const locked = guideLocked(state, guide);
         return (
           <details key={guide.id} data-howto={guide.id} data-howto-locked={locked ? "" : undefined} className="howto-section border-2 border-[var(--game-border-strong)] bg-[var(--game-card)] shadow-[4px_4px_0_0_#000]">

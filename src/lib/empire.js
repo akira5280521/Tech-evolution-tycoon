@@ -14,6 +14,7 @@ import { badgeIcon } from "./badgeIcons.js";
 import { readRigs } from "./rigs.js";
 import { settleLadder } from "./ladder.js";
 import { cloneWorlds, earthView, ladderOf, provideEconomy } from "./world.js";
+import { spaceRowOpen } from "./worldSpace.js";
 import { noteContractProgress } from "./contracts.js";
 import { COMPUTE_RECORDS, computePower, flopsLabel, moorePoints } from "./compute.js";
 import {
@@ -1645,6 +1646,8 @@ export function canHireIndex(state, index) {
 }
 
 export function canBuyIndex(state, index) {
+  // Space rows open in their own sequence: own one of the row before.
+  if (state?.activeWorld === "space") return !!state.biz?.[index] && spaceRowOpen(state.biz, index);
   if (blockedByGlass(state, index)) return false;
   return eraOpen(state, index);
 }

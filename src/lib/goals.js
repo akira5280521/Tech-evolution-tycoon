@@ -92,6 +92,8 @@ export function readGoalsDone(raw) {
 }
 
 export function currentGoal(state) {
+  // Earth's goals hide while Space is on screen (Space Age C2).
+  if (spaceOnScreen(state)) return null;
   const done = new Set(state?.goalsDone || []);
   return STARTER_GOALS.find((goal) => !done.has(goal.id)) || null;
 }

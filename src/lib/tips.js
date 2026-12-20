@@ -12,7 +12,7 @@ import { currentCoach, tutorialActive } from "./tutorial.js";
 import { facilityUnlocked } from "./facilities.js";
 import { queueSlots, serverOutput } from "./research.js";
 import { HUB_LABEL } from "./hub.js";
-import { earthBiz, earthLifetime } from "./world.js";
+import { earthBiz, earthLifetime, spaceOnScreen, spaceOpen } from "./world.js";
 
 const maxOwned = (s) => Math.max(0, ...earthBiz(s).map((b) => b?.owned || 0));
 
@@ -47,6 +47,16 @@ function forkReady(s) {
 // when: checked against the live game state; omitted means "on first visit".
 export const TIPS = [
   // ---- Game screen, roughly in the order a new player meets them ----
+  {
+    // Space Age C2 (Andrew, Dec 20, 2026): once, after the first fork.
+    id: "space-open",
+    page: "game",
+    title: "THE SPACE AGE",
+    text: "Your fork opened a second world. Tap SPACE at the top to run a new ladder of businesses with its own cash, starting with one Sounding Rocket. Investors, forks, tokens, badges and R&D are shared. Switching back pays the world you left for its time away, at half speed, up to your away cap.",
+    target: "[data-world-toggle]",
+    space: "both",
+    when: (s) => spaceOpen(s) && !s.challenge,
+  },
   {
     id: "bubble",
     page: "game",
@@ -281,8 +291,11 @@ export function currentTip(state, page) {
     const tip = TIPS.find((t) => t.id === id);
     if (tip && tip.page === page) return tip;
   }
+  // With Space on screen only the Space tips show: Earth's wait on Earth.
+  const space = spaceOnScreen(state);
   for (const tip of TIPS) {
     if (tip.page !== page || seen.includes(tip.id)) continue;
+    if (space && !tip.space) continue;
     if (tip.when && !tip.when(state)) continue;
     return tip;
   }

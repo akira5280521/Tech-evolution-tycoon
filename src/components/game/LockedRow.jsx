@@ -4,6 +4,8 @@ import { eraCanOpen, eraNeeds, money } from "@/lib/gameConfig";
 import { HISTORY_PACE_MS, calendarYear } from "@/lib/calendar";
 import { ERA_YEAR } from "@/lib/eraYear";
 import { ItemHelp } from "./HintSheet";
+import MuseumIcon from "./MuseumIcon";
+import { SPACE_BUSINESSES } from "@/lib/worldSpace";
 
 // The next era, still hidden ("???") until every need is met: owning enough
 // of the one before it, and earning enough this run. Each need shows its
@@ -147,6 +149,32 @@ function EraBuildBar({ build }) {
       </p>
       <div className="mt-1 h-4 border-2 border-[var(--game-accent)] bg-[var(--game-bg)]">
         <div className="h-full bg-[var(--game-accent)]" style={{ width: `${pct}%` }} />
+      </div>
+    </div>
+  );
+}
+
+// The next Space row (Space Age C2, Andrew Dec 20, 2026): Space runs as its
+// own sequence, so the row waits only for one of the row before it. Until
+// then it shows its year, "???" and the locked silhouette with a "?", never
+// its name, picture or numbers.
+export function SpaceLockedRow({ index, state }) {
+  const cfg = SPACE_BUSINESSES[index];
+  const prev = SPACE_BUSINESSES[index - 1];
+  if (!cfg || !prev) return null;
+  return (
+    <div data-locked-era data-space-locked={index} data-help-scope className="flex items-center gap-3 border-2 border-dashed border-[var(--game-border)] bg-[var(--game-bg-deep)] p-3 opacity-80">
+      <div className="relative grid h-16 w-16 shrink-0 place-items-center border-2 border-[var(--game-border)] bg-[var(--game-bg)]">
+        <MuseumIcon src={cfg.icon} shade="locked-rim" className="pixel-art h-14 w-14" />
+        <span aria-hidden="true" className="absolute inset-0 grid place-items-center font-pixel text-lg text-[var(--game-border-strong)]">?</span>
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-start justify-between gap-1">
+          <h3 className="font-pixel text-sm text-[var(--game-dim)]">??? — NEXT ROW LOCKED</h3>
+          <ItemHelp kind="space-locked" id={index} state={state} name="the next Space row" className="-mr-2 -mt-2.5" />
+        </div>
+        <p data-space-locked-year className="font-term text-base leading-5 text-[var(--game-muted)]">{cfg.era}</p>
+        <p data-era-need="own" className="font-term text-base leading-5 text-[var(--game-muted)]">Own 1 {prev.name.replace(/s$/, "")} to open it.</p>
       </div>
     </div>
   );

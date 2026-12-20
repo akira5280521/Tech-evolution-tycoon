@@ -1,19 +1,12 @@
-// DRAFT - not imported anywhere yet. Second world for after the first fork.
-//
-// The Space Age is a separate ladder with its own cash, like AdVenture
-// Capitalist's Moon. The numbers copy the Vacuum Tubes -> Quantum ladder one to
-// one, because that ladder is already tuned and simulated; the theme and names
-// are new. Tune them separately once the world is playable.
-//
-// To wire it in (suggested):
-//   1. state.worlds = { earth: { cash, lifetime, biz }, space: { cash, lifetime, biz } }
-//      plus an activeWorld key. Investors, singularity, tokens and badges stay shared.
-//   2. Unlock at the first fork (SPACE_UNLOCK) so forking has a visible payoff.
-//   3. Space earnings could also pay "Moon Rocks" that buy permanent Earth boosts,
-//      so both worlds stay worth running.
-//   4. Managers keep both worlds earning while offline; the 24h cap applies per world.
-//   5. Icons: add /icons/space/<id>.png in the same pixel style.
-// Raw materials (sand, paper, glass and the rest) are Earth-only, so these eras have no `uses`.
+// The Space Age: the second world, open from the first fork (Andrew, Dec 18-20,
+// 2026; docs/space-age-plan.md). A separate ladder with its own cash, lifetime,
+// businesses and upgrades, played from the EARTH | SPACE switch on the Game
+// screen; investors, forks, tokens, badges and R&D are shared (lib/world.js).
+// The numbers copy the Vacuum Tubes -> Quantum ladder one to one, because that
+// ladder is already tuned and simulated; the theme and names are new.
+// Raw materials (sand, paper, glass and the rest) are Earth-only, so these rows
+// have no `uses`, no TECH generations and no opening or retooling timers.
+// Moon Rocks (Stage 4) are still to come.
 
 export const SPACE_UNLOCK = { singularities: 1 };
 
@@ -136,3 +129,22 @@ export const SPACE_BUSINESSES = [
     managerCost: 360000000000,
   },
 ];
+
+// Space runs as its own sequence (Andrew, Dec 20, 2026): a row opens once you
+// own one of the row before it. Until then the next row shows only its year,
+// "???" and a silhouette (LockedRow), never its name, picture or numbers.
+export function spaceRowOpen(biz, index) {
+  if (index <= 0) return true;
+  const rows = Array.isArray(biz) ? biz : [];
+  return (rows[index]?.owned || 0) > 0 || (rows[index - 1]?.owned || 0) >= 1;
+}
+
+// The first Space row that isn't open yet, or -1 when all are.
+export function spaceNextLocked(biz) {
+  for (let i = 1; i < SPACE_BUSINESSES.length; i++) if (!spaceRowOpen(biz, i)) return i;
+  return -1;
+}
+
+export function spaceIndexOf(id) {
+  return SPACE_BUSINESSES.findIndex((b) => b.id === id);
+}

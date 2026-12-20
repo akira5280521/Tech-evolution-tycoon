@@ -2,9 +2,11 @@ import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { fullNumber } from "@/lib/fullNumber";
 import { BUSINESSES, ERA_GATE, REFINED, SUPPLY_KEYS, blockedByGlass, eraOpen, frontierEra, isManaged, money, pluralName } from "@/lib/gameConfig";
-import { activeChallengeGoal, incomePerSecond, refiningOpen, shortageOn, supplyCap, supplyFullShown } from "@/lib/empire";
+import { activeChallengeGoal, businessIncomePerSecond, incomePerSecond, refiningOpen, shortageOn, supplyCap, supplyFullShown } from "@/lib/empire";
 import StorageSheet, { amount } from "./StorageSheet";
-import { ladderOf } from "@/lib/world";
+import { ladderOf, spaceOnScreen } from "@/lib/world";
+import { spaceNextLocked, spaceRowOpen } from "@/lib/worldSpace";
+import WorldToggle from "./WorldToggle";
 import { PREFS_EVENT, PREF_DEFAULTS, readPrefs, writePrefs } from "@/lib/gamePrefs";
 import { SECTIONS, makerOf, rowSection, sectionOfId, sectionOfTarget, shownSection, supplyAlerts, pendingRowId, focusRowLater } from "@/lib/sections";
 import { currentTip } from "@/lib/tips";
@@ -12,7 +14,7 @@ import { applyAudioPrefs } from "@/lib/sfx";
 import { useGameState } from "./GameState";
 import TopBar from "./TopBar";
 import BusinessRow, { rowCashKey, rowSupplyKey } from "./BusinessRow";
-import LockedRow from "./LockedRow";
+import LockedRow, { SpaceLockedRow } from "./LockedRow";
 import WelcomeBack from "./WelcomeBack";
 import PrestigeReport from "./PrestigeReport";
 import BottomTabs from "./BottomTabs";
@@ -89,10 +91,15 @@ export default function GameScreen() {
   }, []);
 
 
-  const cps = incomePerSecond(state, Date.now());
-  const glass = state.challenge?.id === "glass";
-  const canRunAll = !!state.foreman && state.biz.some((st, i) => st.owned > 0 && !isManaged(st) && !st.running && !blockedByGlass(state, i) && !((st.commissionUntil || 0) > Date.now()));
-  const firstLocked = glass ? -1 : frontierEra(state);
+  // Space on screen (Space Age C2): Space's rows and cash only. Earth's
+  // materials, sections, events and goal cards wait on Earth; Earth's plants
+  // are paused, so the income is the Space businesses'.
+  const space = spaceOnScreen(state);
+  const cps = space ? businessIncomePerSecond(state, Date.now()) : incomePerSecond(state, Date.now());
+  const glass = !space && state.challenge?.id === "glass";
+  const canRunAll = !!state.foreman && state.biz.some((st, i) => st.owned > 0 && !isManaged(st) && !st.running && (space || !blockedByGlass(state, i)) && !((st.commissionUntil || 0) > Date.now()));
+  const firstLocked = space ? -1 : glass ? -1 : frontierEra(state);
+  const spaceLocked = space ? spaceNextLocked(state.biz) : -1;
   const supply = state.supply || {};
 
   // TECH or SUPPLY. A tutorial step or tip that points at a row in the other
@@ -156,24 +163,27 @@ export default function GameScreen() {
       <div className="crt-scanlines pointer-events-none fixed inset-0 z-50 opacity-30" />
       <WelcomeBack report={state.offlineReport} onDismiss={dismissOffline} state={state} />
       <PrestigeReport report={state.offlineReport ? null : state.prestigeReport} onDismiss={dismissPrestigeReport} />
-      {!state.offlineReport && !state.prestigeReport && !tutorialActive(state) && (
+      {!space && !state.offlineReport && !state.prestigeReport && !tutorialActive(state) && (
         <ArrivalCard arrival={currentArrival(state)} onDismiss={dismissArrivalCard} />
       )}
-      {!state.offlineReport && !state.prestigeReport && !currentArrival(state) && (
+      {!space && !state.offlineReport && !state.prestigeReport && !currentArrival(state) && (
         <StoryEventModal event={state.storyEvent} onChoose={chooseStoryEvent} />
       )}
-      {!state.offlineReport && !state.prestigeReport && !currentArrival(state) && !state.storyEvent && (
+      {!space && !state.offlineReport && !state.prestigeReport && !currentArrival(state) && !state.storyEvent && (
         <ContractCard contract={state.contract} state={state} onAccept={acceptContractOffer} onSkip={skipContractOffer} />
       )}
-      {!state.offlineReport && !state.prestigeReport && !currentArrival(state) && !state.storyEvent && state.contract?.status !== "offered" && (
+      {!space && !state.offlineReport && !state.prestigeReport && !currentArrival(state) && !state.storyEvent && state.contract?.status !== "offered" && (
         <DilemmaModal dilemma={state.dilemma} onChoose={chooseDilemma} />
       )}
 
       <StickyHud state={state} cps={cps} />
-      {storageKey && <StorageSheet state={state} materialKey={storageKey} onUpgrade={game.upgradeStorage} onRefine={game.refine} onSell={game.sellStock} onSwap={game.swapStock} shown={SUPPLY_KEYS.filter((key) => supplyShown(state, key))} highlight={storageHighlight} onClose={() => { setStorageKey(null); setStorageHighlight(false); if (parseStorageHash(location.hash)) navigate({ to: "/", hash: "", replace: true }); }} />}
+      {!space && storageKey && <StorageSheet state={state} materialKey={storageKey} onUpgrade={game.upgradeStorage} onRefine={game.refine} onSell={game.sellStock} onSwap={game.swapStock} shown={SUPPLY_KEYS.filter((key) => supplyShown(state, key))} highlight={storageHighlight} onClose={() => { setStorageKey(null); setStorageHighlight(false); if (parseStorageHash(location.hash)) navigate({ to: "/", hash: "", replace: true }); }} />}
 
       <div className="game-frame">
         <div className="game-side">
+          <div className="safe-x mx-auto max-w-4xl px-3 pt-2 empty:hidden">
+            <WorldToggle state={state} onSwitch={game.switchWorld} />
+          </div>
           <TopBar
             state={state}
             buyMode={buyMode}
@@ -185,7 +195,7 @@ export default function GameScreen() {
             canRunAll={canRunAll}
             onRunAll={runAll}
           />
-          <div className="safe-x mx-auto max-w-4xl px-3 pt-2">
+          {!space && <div className="safe-x mx-auto max-w-4xl px-3 pt-2">
             <p
               data-supply
               onClick={(event) => {
@@ -268,14 +278,14 @@ export default function GameScreen() {
                 )}
               </p>
             )}
-          </div>
+          </div>}
         </div>
 
         <main className="safe-x mx-auto min-w-0 max-w-4xl space-y-2 overflow-x-hidden px-3 py-2">
-          <BubbleBanner state={state} onCashOut={cashOut} />
-          <CompanyNameCard state={state} onName={game.nameCompany} />
-          <AnniversaryBanner state={state} />
-          {state.challenge && (
+          {!space && <BubbleBanner state={state} onCashOut={cashOut} />}
+          {!space && <CompanyNameCard state={state} onName={game.nameCompany} />}
+          {!space && <AnniversaryBanner state={state} />}
+          {!space && state.challenge && (
             <p className="break-words border-2 border-[var(--game-accent)] bg-[var(--game-accent-bg)] p-3 font-term text-lg leading-6 text-[var(--game-accent)]">
               Challenge running: {state.challenge.id} · {money(state.challenge.earnings)} / {money(activeChallengeGoal(state))} this run.
             </p>
@@ -283,9 +293,13 @@ export default function GameScreen() {
           {/* Prestige moved to BOOST > PRESTIGE (T3 item 10). */}
 
           {ladderOf(state).map((cfg, i) => {
-            if (blockedByGlass(state, i)) return null;
-            if (!eraOpen(state, i)) return null;
-            if (rowSection(i) !== section) return null;
+            if (space) {
+              if (!spaceRowOpen(state.biz, i)) return null;
+            } else {
+              if (blockedByGlass(state, i)) return null;
+              if (!eraOpen(state, i)) return null;
+              if (rowSection(i) !== section) return null;
+            }
             return (
               <BusinessRow
                 key={cfg.id}
@@ -296,14 +310,14 @@ export default function GameScreen() {
                 investors={state.investors}
                 modStamp={state.modStamp || 0}
                 boostUntil={state.boostUntil || 0}
-                supplyKey={rowSupplyKey(i, state)}
+                supplyKey={space ? "" : rowSupplyKey(i, state)}
                 state={state}
                 buyMode={buyMode}
                 compact={compact}
                 collapsed={shouldCollapseRow(state, i, { collapseMaxed }, !!expandedRows[cfg.id])}
                 canCollapse={collapseMaxed && rowFullyUpgraded(state, i)}
                 onToggleCollapse={toggleRow}
-                supplyCard={section === "supply"}
+                supplyCard={!space && section === "supply"}
                 onNeed={showMaker}
                 tapHint={tutorialActive(state)}
                 onBuy={buy}
@@ -316,6 +330,7 @@ export default function GameScreen() {
 
           {/* The next era waits at the end of the TECH list (or of SUPPLY
               before any TECH row is open). */}
+          {spaceLocked > 0 && <SpaceLockedRow index={spaceLocked} state={state} />}
           {firstLocked > 0 && (section === "tech" || !techOpen) && (
             <LockedRow index={firstLocked} id={ladderOf(state)[firstLocked].id} state={state} onOpen={game.openEraAt} onNeed={showMaker} />
           )}

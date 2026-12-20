@@ -65,7 +65,8 @@ import { RESEARCH, RESEARCH_TABS, awayBankCap, awayBankHours, playerYear, resear
 import { FACILITIES, MEM_NAMES, PARTS, SHARE_CAP, SOCKET_NAMES, diskSize, facilityReport, facilityUnlocked, isRoomSupply, partPlantOpen, FORM_NAMES, memSize, partCost, partLock, partMax, partMaxed, PORT_NAMES, withArticle } from "./facilities.js";
 import { stickPriceMult } from "./benchParts.js";
 import { HUB_LABEL } from "./hub.js";
-import { earthBiz, earthLifetime } from "./world.js";
+import { earthBiz, earthLifetime, spaceOnScreen } from "./world.js";
+import { SPACE_BUSINESSES, spaceIndexOf } from "./worldSpace.js";
 
 export const LOCKED_TEXT = "Unlocks later in the timeline.";
 export const SOON_TEXT = "Coming soon: it isn't in the game yet.";
@@ -644,7 +645,60 @@ function projectInfo(state, id) {
   };
 }
 
+// Space rows (Space Age C2, Andrew Dec 20, 2026): the "?" on a Space row, its
+// manager and the next masked row. Space has no materials, TECH generations or
+// opening timers; a row opens once you own one of the row before it.
+function spaceRow(state, id) {
+  const index = spaceIndexOf(id);
+  const rows = spaceOnScreen(state) ? state.biz : state?.worlds?.space?.biz;
+  return { index, cfg: SPACE_BUSINESSES[index], row: (Array.isArray(rows) ? rows[index] : null) || {} };
+}
+
+function spaceInfo(state, id) {
+  const { index, cfg, row } = spaceRow(state, id);
+  if (!cfg) return null;
+  const owned = row.owned || 0;
+  const cycle = effectiveCycleMs(cfg, state);
+  let does = `Each one pays ${money(payOne(state, cfg, owned))} every ${secs(cycle)}`;
+  if (owned > 0) {
+    const perSec = (payOne(state, cfg, owned) * owned * 1000) / cycle;
+    does += isManaged(row) || row.running ? `; your ${count(owned)} make ${money(perSec)} a second.` : `; tap the picture to run your ${count(owned)}, or hire its manager.`;
+  } else {
+    does += ".";
+  }
+  const rows = [{ label: "SPACE", text: "Space has its own cash, earnings and upgrades. Investors, forks, tokens, badges and R&D are shared with Earth. A prestige or fork starts both worlds over." }];
+  const next = nextMilestone(owned);
+  if (next) rows.push({ label: "NEXT MILESTONE", text: `${next.speed ? `${next.speed}× speed` : `${next.mult}× pay`} at ${next.owned} owned.` });
+  const after = SPACE_BUSINESSES[index + 1];
+  if (after && owned < 1) rows.push({ label: "NEXT ROW", text: "The next Space row opens when you own 1 of these." });
+  return { title: cfg.name.toUpperCase(), text: `${cfg.era}. ${cfg.tagline} ${does}`, rows };
+}
+
+function spaceManagerInfo(state, id) {
+  const { index, cfg, row } = spaceRow(state, id);
+  if (!cfg) return null;
+  const need = managerNeed(index);
+  const owned = row.owned || 0;
+  const what = `The ${cfg.managerName} runs ${cfg.name} for you, every cycle, without a tap.`;
+  const does = row.manager
+    ? "Hired: it keeps running while you're on Earth or away, paid at half speed when you come back, up to your away cap."
+    : owned < need
+      ? `Hire one once you own ${need}; you have ${count(owned)}.`
+      : `Hire for ${money(cfg.managerCost)}.`;
+  return { title: cfg.managerName.toUpperCase(), text: `${what} ${does}` };
+}
+
+function spaceLockedInfo(state, index) {
+  const cfg = SPACE_BUSINESSES[Number(index)];
+  const prev = SPACE_BUSINESSES[Number(index) - 1];
+  if (!cfg || !prev) return null;
+  return { title: "??? — NEXT SPACE ROW", text: `${LOCKED_TEXT} ${cfg.era}. Own 1 of the ${prev.name} to open it.` };
+}
+
 const KINDS = {
+  space: spaceInfo,
+  "space-manager": spaceManagerInfo,
+  "space-locked": spaceLockedInfo,
   challenge: challengeInfo,
   project: projectInfo,
   era: eraInfo,

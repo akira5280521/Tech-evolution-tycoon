@@ -3,6 +3,7 @@
 // this career.
 import { facilityEverUnlocked } from "./facilities.js";
 import { HUB_LABEL } from "./hub.js";
+import { spaceOpen } from "./world.js";
 
 export const HOWTO_GUIDES = [
   {
@@ -102,6 +103,19 @@ export const HOWTO_GUIDES = [
     ],
   },
   {
+    id: "howto-space",
+    title: "SPACE AGE",
+    always: true,
+    hiddenUntil: "space",
+    lines: [
+      "Your first timeline fork opens a second world. EARTH | SPACE at the top of the GAME screen switches between them. The cash box says SPACE while you are there.",
+      "Space has its own cash, earnings, businesses and upgrades, starting with one Sounding Rocket. Investors, forks, tokens, badges, specialties, R&D and your rooms are shared. Space has no materials, no TECH rows and no opening timers.",
+      "A Space row opens when you own one of the row before it; until then it shows only its year, ??? and a dark shape.",
+      "While you are in Space, Earth waits: its plants, materials, events and goals pause, and R&D, research, the lab and boosts keep running. Going back to a world pays its managers for the time it was left, at half speed, up to your away cap, the same as coming back to the app.",
+      "A prestige or a fork starts both worlds over, Space back at one Sounding Rocket. Investors come from your Earth run only.",
+    ],
+  },
+  {
     id: "howto-museum",
     title: "HARDWARE MUSEUM",
     always: true,
@@ -112,6 +126,14 @@ export const HOWTO_GUIDES = [
     ],
   },
 ];
+
+// A guide that must not exist yet: the SPACE AGE guide stays out of the list
+// entirely (not padlocked) until the first fork, so nothing about Space shows
+// before then (timeline rule, Andrew Dec 20, 2026).
+export function guideShown(state, guide) {
+  if (guide?.hiddenUntil === "space") return spaceOpen(state);
+  return !!guide;
+}
 
 export function guideLocked(state, guide) {
   if (!guide || guide.always || !guide.facilityId) return false;

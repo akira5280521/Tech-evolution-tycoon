@@ -55,7 +55,6 @@ const READERS = {
   eraNeeds: (s) => BUSINESSES.map((_, i) => (i > 0 ? eraNeeds(s, i) : null)),
   shortMaterial: (s) => shortMaterial(s),
   nextMove: (s) => nextMove(s),
-  currentGoal: (s) => currentGoal(s),
   currentTip: (s) => currentTip(s)?.id ?? null,
   anniversaries: (s) => ownedAnniversaries(s, Date.UTC(2026, 5, 1)),
   sections: (s) => BUSINESSES.map((_, i) => rowSection(s, i)),
@@ -64,7 +63,6 @@ const READERS = {
   facilityUnlocked: (s) => ["servers", "bench", "mine", "cluster"].map((id) => facilityUnlocked(s, id)),
   eraReachedIndex: (s) => eraReachedIndex(s),
   screenHint: (s) => ["game", "boost", "rigs", "tech", "hq"].map((p) => screenHint(s, p)),
-  nextGoal: (s) => nextGoal(s),
   readyKeys: (s) => readyKeys(s),
   itemInfo: (s) => BUSINESSES.slice(0, 10).map((cfg) => JSON.stringify(itemInfo("business", cfg.id, s) || null)),
   partOwned: (s) => ["tubes", "transistors", "cpu"].map((id) => partOwned(s, id)),
@@ -120,6 +118,19 @@ test("Space earnings aren't career earnings and never count for an Earth challen
   const earth = earthRun();
   creditAmount(earth, 1000, 1);
   assert.equal(earth.careerEarnings, 9e12 + 1000);
+});
+
+// C2 (Dec 20, 2026): Earth's goal chips hide on the Space screen, so the two
+// goal readers no longer match Earth there; they answer null instead.
+test("Earth's goal and next-goal lines hide while Space is on screen, and come back on Earth", () => {
+  const earth = earthRun();
+  const space = onSpace();
+  assert.notEqual(currentGoal(earth), null);
+  assert.equal(currentGoal(space), null);
+  assert.equal(nextGoal(space), null);
+  switchWorld(space, "earth");
+  assert.deepEqual(currentGoal(space), currentGoal(earth));
+  assert.deepEqual(nextGoal(space), nextGoal(earth));
 });
 
 test("goals and contracts wait while Space is on screen", () => {

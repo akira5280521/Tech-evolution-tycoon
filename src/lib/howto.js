@@ -113,6 +113,7 @@ export const HOWTO_GUIDES = [
       "A Space row opens when you own one of the row before it; until then it shows only its year, ??? and a dark shape.",
       "While you are in Space, Earth waits: its plants, materials, events and goals pause, and R&D, research, the lab and boosts keep running. Going back to a world pays its managers for the time it was left, at half speed, up to your away cap, the same as coming back to the app.",
       "A prestige or a fork starts both worlds over, Space back at one Sounding Rocket. Investors come from your Earth run only.",
+      "MOON ROCKS come from Space's earnings as they grow, on the same curve as investors, and stay yours through prestiges and forks. Spend them in BOOST > BONUSES on three permanent Earth boosts: Earth income, faster Earth cycles and cheaper TECH research. Money can't buy them.",
     ],
   },
   {

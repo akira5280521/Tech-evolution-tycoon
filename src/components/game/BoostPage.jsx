@@ -1,4 +1,5 @@
-import { ladderOf } from "@/lib/world";
+import { ladderOf, spaceOpen } from "@/lib/world";
+import { MOON_BOOSTS, MOON_ROCKS_ICON, moonEffectText, moonLevel, moonNext, moonOf } from "@/lib/moonRocks";
 import { BUSINESSES, FOREMAN_COST, UPGRADE_MS, eraOpen, investorsFor, money } from "@/lib/gameConfig";
 import { LAB_CLEAN, empireFactors, incomePerSecond, installSecondsLeft, hasPerk, isMastered, masteryNeed, overclockOn, upgradeOffer, upgradesOf } from "@/lib/empire";
 import { useEffect } from "react";
@@ -78,10 +79,63 @@ export default function BoostPage() {
       <SubTabs tabs={tabs} active={tab} onPick={(id) => navigate({ to: "/boost", hash: id, replace: true })} name="boost" />
       {tab === "now" && <NowTab timers={timers} now={now} />}
       {tab === "upgrades" && <UpgradesTab />}
-      {tab === "bonuses" && <Embedded><BoardPage /></Embedded>}
+      {tab === "bonuses" && (
+        <>
+          <MoonRocksPanel />
+          <Embedded><BoardPage /></Embedded>
+        </>
+      )}
       {tab === "prestige" && <PrestigeTab />}
       {tab === "contracts" && <ContractsTab now={now} />}
     </ScreenShell>
+  );
+}
+
+// Moon Rocks (Space Age Stage 4, Andrew Dec 20, 2026): three permanent Earth
+// boosts bought with rocks only. Shown from the first fork on.
+function MoonRocksPanel() {
+  const { state, buyMoonBoost } = useGameState();
+  if (!spaceOpen(state)) return null;
+  const m = moonOf(state);
+  return (
+    <Panel className="mt-2">
+      <div data-moon-panel className="flex items-start gap-3">
+        <img src={MOON_ROCKS_ICON} alt="" className="pixel-art h-12 w-12 shrink-0" />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-1">
+            <h2 className="font-pixel text-[0.6rem] leading-5 text-[var(--game-accent)]">MOON ROCKS</h2>
+            <ItemHelp kind="moonrocks" state={state} name="Moon Rocks" className="-mr-2 -mt-2.5" />
+          </div>
+          <p className="font-term text-lg leading-6">
+            <span data-moon-have className="tabular-nums">{m.have.toLocaleString("en-US")}</span> to spend · {m.earned.toLocaleString("en-US")} earned in Space. Boosts are Earth's and kept forever.
+          </p>
+        </div>
+      </div>
+      <div className="mt-2 space-y-2">
+        {MOON_BOOSTS.map((b) => {
+          const level = moonLevel(state, b.id);
+          const next = moonNext(state, b.id);
+          const can = !!next && m.have >= next.cost;
+          return (
+            <div key={b.id} data-moon-boost={b.id} data-level={level} className="flex items-center gap-2 border-2 border-[var(--game-border)] p-2">
+              <div className="min-w-0 flex-1">
+                <p className="font-pixel text-[0.5rem] leading-4">{b.label} · LV {level}/{b.cap}</p>
+                <p className="font-term text-base leading-5 text-[var(--game-muted)]">{level > 0 ? moonEffectText(b.id, level) : "Not bought yet"}{next ? ` → ${moonEffectText(b.id, next.level)}` : " · MAX"}</p>
+              </div>
+              <button
+                type="button"
+                data-moon-buy={b.id}
+                disabled={!can}
+                onClick={() => buyMoonBoost(b.id)}
+                className={`min-h-12 w-24 shrink-0 border-2 px-1 font-pixel text-[0.5rem] leading-4 shadow-[3px_3px_0_0_#000] ${can ? "border-[var(--game-accent)] bg-[var(--game-accent)] text-black" : "cursor-not-allowed border-[var(--game-border)] text-[var(--game-dim)]"}`}
+              >
+                {next ? `BUY · ${next.cost} ${next.cost === 1 ? "ROCK" : "ROCKS"}` : "MAX"}
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    </Panel>
   );
 }
 

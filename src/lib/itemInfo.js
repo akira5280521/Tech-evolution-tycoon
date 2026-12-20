@@ -61,12 +61,13 @@ import {
   upgradesOf,
 } from "./empire.js";
 import { GENERATIONS, GENERATION_BONUS, generationAt, generationIndex, generationPayMult } from "./generations.js";
-import { RESEARCH, RESEARCH_TABS, awayBankCap, awayBankHours, playerYear, researchCost, researchItem, researchLock, researchOpenYear, researchPrereqs, researchSpeed, researchUnlocks, serverOutput } from "./research.js";
+import { RESEARCH, RESEARCH_TABS, awayBankCap, awayBankHours, playerYear, researchItem, researchPrice, researchLock, researchOpenYear, researchPrereqs, researchSpeed, researchUnlocks, serverOutput } from "./research.js";
 import { FACILITIES, MEM_NAMES, PARTS, SHARE_CAP, SOCKET_NAMES, diskSize, facilityReport, facilityUnlocked, isRoomSupply, partPlantOpen, FORM_NAMES, memSize, partCost, partLock, partMax, partMaxed, PORT_NAMES, withArticle } from "./facilities.js";
 import { stickPriceMult } from "./benchParts.js";
 import { HUB_LABEL } from "./hub.js";
 import { earthBiz, earthLifetime, spaceOnScreen } from "./world.js";
 import { SPACE_BUSINESSES, spaceIndexOf } from "./worldSpace.js";
+import { moonOf, nextMoonRockAt } from "./moonRocks.js";
 
 export const LOCKED_TEXT = "Unlocks later in the timeline.";
 export const SOON_TEXT = "Coming soon: it isn't in the game yet.";
@@ -407,7 +408,7 @@ function researchInfo(state, id) {
   if (done) status = "Done.";
   else if (state?.techJob?.id === id || state?.techJob2?.id === id) status = "In progress; it keeps going while the app is closed.";
   else if (lock) status = playerYear(state) < researchOpenYear(entry) ? `Opens when your newest era reaches ${researchOpenYear(entry)}.` : `${lock}.`;
-  else status = `Costs ${rd(researchCost(entry))} R&D points and takes ${duration(entry.durationMs / researchSpeed(state))}.`;
+  else status = `Costs ${rd(researchPrice(state, entry))} R&D points and takes ${duration(entry.durationMs / researchSpeed(state))}.`;
   const rows = [{ label: "NOW", text: status }];
   if (opensText && gen && gen.index > 0) rows.push({ label: "RIGS", text: opensText });
   return { title, text: `${what} ${effect}`, rows };
@@ -695,7 +696,19 @@ function spaceLockedInfo(state, index) {
   return { title: "??? — NEXT SPACE ROW", text: `${LOCKED_TEXT} ${cfg.era}. Own 1 of the ${prev.name} to open it.` };
 }
 
+// Moon Rocks (Space Age Stage 4): the "?" on the Space chip and the BONUSES panel.
+function moonRocksInfo(state) {
+  const m = moonOf(state);
+  const rows = [
+    { label: "EARNING", text: `Space's earnings this run pay them as they grow: the first at ${money(nextMoonRockAt(0))}, the second at ${money(nextMoonRockAt(1))}, and so on (the same curve as investors). Each is yours the moment it comes, through prestige and forks.` },
+    { label: "SPENDING", text: "BOOST > BONUSES: Earth income +2% a level (up to 50), Earth cycles 1% faster a level (up to 25), TECH research 2% cheaper a level (up to 20). Level n costs n rocks. Space itself gets none of these." },
+    { label: "YOURS", text: `${m.have.toLocaleString("en-US")} to spend, ${m.earned.toLocaleString("en-US")} earned so far.` },
+  ];
+  return { title: "MOON ROCKS", text: "Moon Rocks come only from Space; money can't buy them.", rows };
+}
+
 const KINDS = {
+  moonrocks: moonRocksInfo,
   space: spaceInfo,
   "space-manager": spaceManagerInfo,
   "space-locked": spaceLockedInfo,

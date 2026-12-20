@@ -26,9 +26,9 @@ test("all 34 P2 icons are byte-identical to the approved files", () => {
   }
 });
 
-// 913 since Dec 20, 2026: + the 9 Space row icons (Space Age C2).
-test("the v5 lock list holds 913 icons, no repeats, all on disk, the 34 P2 icons included", () => {
-  assert.equal(LOCK.length, 913);
+// 914 since Dec 20, 2026: + the 9 Space row icons (Space Age C2) and the Moon Rocks icon (Stage 4).
+test("the v5 lock list holds 914 icons, no repeats, all on disk, the 34 P2 icons included", () => {
+  assert.equal(LOCK.length, 914);
   assert.equal(new Set(LOCK).size, LOCK.length);
   for (const p of LOCK) assert.ok(existsSync(file(p)), p);
   for (const [, path] of SHA) assert.ok(LOCK.includes(path), path + " locked");

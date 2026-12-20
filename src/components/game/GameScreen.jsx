@@ -7,6 +7,7 @@ import StorageSheet, { amount } from "./StorageSheet";
 import { ladderOf, spaceOnScreen } from "@/lib/world";
 import { spaceNextLocked, spaceRowOpen } from "@/lib/worldSpace";
 import WorldToggle from "./WorldToggle";
+import { MOON_ROCKS_ICON, moonOf, nextMoonRockAt } from "@/lib/moonRocks";
 import { PREFS_EVENT, PREF_DEFAULTS, readPrefs, writePrefs } from "@/lib/gamePrefs";
 import { SECTIONS, makerOf, rowSection, sectionOfId, sectionOfTarget, shownSection, supplyAlerts, pendingRowId, focusRowLater } from "@/lib/sections";
 import { currentTip } from "@/lib/tips";
@@ -183,6 +184,18 @@ export default function GameScreen() {
         <div className="game-side">
           <div className="safe-x mx-auto max-w-4xl px-3 pt-2 empty:hidden">
             <WorldToggle state={state} onSwitch={game.switchWorld} />
+            {/* Moon Rocks on the Space screen (Space Age Stage 4): what you
+                have, what this Space run has earned, and when the next comes.
+                Spent in BOOST > BONUSES. A fixed one-line slot. */}
+            {space && (
+              <p data-moon-chip className="mt-2 flex min-h-8 items-center gap-2 border-2 border-[var(--game-border)] bg-[var(--game-panel)] px-2 font-term text-base leading-5">
+                <img src={MOON_ROCKS_ICON} alt="" className="pixel-art h-6 w-6 shrink-0" />
+                <span className="font-pixel text-[0.45rem] leading-4 text-[var(--game-accent)]">MOON ROCKS</span>
+                <span data-moon-chip-have className="tabular-nums">{moonOf(state).have.toLocaleString("en-US")}</span>
+                <span className="ml-auto min-w-0 truncate tabular-nums text-[var(--game-muted)]">next at {money(nextMoonRockAt(moonOf(state).run))} earned</span>
+                <ItemHelp kind="moonrocks" state={state} name="Moon Rocks" className="my-0" />
+              </p>
+            )}
           </div>
           <TopBar
             state={state}

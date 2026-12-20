@@ -6,6 +6,7 @@ import { readStages } from "./stages.js";
 import { readRigs } from "./rigs.js";
 import { backupDue, backupSave } from "./saveBackups.js";
 import { readActiveWorld, readEarthPaidTo, readWorlds } from "./world.js";
+import { readMoonRocks } from "./moonRocks.js";
 
 export const SAVE_KEY = "pc-tycoon-save-v1";
 
@@ -219,6 +220,8 @@ export function migrateSave(data) {
     worlds: readWorlds(data.worlds),
     activeWorld: readActiveWorld(data.activeWorld),
     earthPaidTo: readEarthPaidTo(data.worlds),
+    // Moon Rocks (Space Age Stage 4): kept forever; older saves have none.
+    moonRocks: readMoonRocks(data.moonRocks),
     investors,
     lastSeen,
     briefingDay,

@@ -19,6 +19,7 @@ import { AWAY_SHIFTS, awayShifts } from "./empire.js";
 import { calendarYearAt } from "./calendar.js";
 import { RELEASE_MONTH, monthName } from "./releaseMonths.js";
 import { earthBiz } from "./world.js";
+import { moonResearchMult } from "./moonRocks.js";
 
 export { playerYear };
 
@@ -50,6 +51,12 @@ const RD_CAP = 1e9;
 export const RD_COST_SCALE = 8;
 const RD_BASE_YEAR = 1970;
 const RD_DOUBLING_YEARS = 15;
+
+// What a TECH project costs this player: its cost less the Moon Rocks
+// R&D COSTS track (moonRocks.js). Old refunds keep researchCost.
+export function researchPrice(state, entry) {
+  return Math.round(researchCost(entry) * moonResearchMult(state));
+}
 
 export function researchCost(entry) {
   if (!entry) return 0;
@@ -607,7 +614,7 @@ export function canStartResearch(state, id) {
   if ((state?.techDone || []).includes(id)) return false;
   if (researchLock(state, entry)) return false;
   if (!hasResearchMaterials(state, entry)) return false;
-  return (Number(state?.data) || 0) >= researchCost(entry);
+  return (Number(state?.data) || 0) >= researchPrice(state, entry);
 }
 
 // ---- Research queue (T3 item 23/24) ----
@@ -760,7 +767,7 @@ export function queueWait(state) {
   const lock = researchLock(state, entry);
   if (lock) return lock;
   if (!hasResearchMaterials(state, entry)) return "Waiting for materials";
-  const cost = researchCost(entry);
+  const cost = researchPrice(state, entry);
   if ((Number(state.data) || 0) < cost) return `Waiting for ${cost.toLocaleString("en-US")} R&D`;
   return null;
 }
@@ -837,7 +844,7 @@ export function serverTier(entry) {
 export function startResearch(state, id) {
   const entry = byId[id];
   if (!canStartResearch(state, id)) return { ok: false };
-  state.data = Math.max(0, (Number(state.data) || 0) - researchCost(entry));
+  state.data = Math.max(0, (Number(state.data) || 0) - researchPrice(state, entry));
   const need = researchMaterials(entry);
   if (need) {
     const supply = { ...(state.supply || {}) };

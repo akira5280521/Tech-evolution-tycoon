@@ -33,6 +33,7 @@
 // The EARTH/SPACE toggle is C2.
 import { BUSINESSES, OFFLINE_RATE, isManaged, milestoneMult, milestoneSpeed } from "./gameConfig.js";
 import { SPACE_BUSINESSES, SPACE_UNLOCK } from "./worldSpace.js";
+import { newMoonRun, settleMoonRocks } from "./moonRocks.js";
 // The economy (empire.js) hands its functions in when it loads (provideEconomy):
 // importing empire.js here would load it before gameConfig.js has finished
 // whenever an Earth module that reads earthBiz loads first.
@@ -230,6 +231,7 @@ export function earthLifetime(state) {
 
 // A new run (prestige or fork): back to Earth, with a fresh Space when open.
 export function resetWorlds(next) {
+  newMoonRun(next);
   next.activeWorld = "earth";
   next.worlds = spaceOpen(next) ? { space: freshSpaceWorld() } : {};
   return next;
@@ -253,7 +255,7 @@ export function paySpaceOnScreen(state, elapsed, capMs, rate = 1, now = 0) {
 function payRows(state, world, ladder, elapsed, capMs, rate, now) {
   const ms = Math.min(amount(elapsed), amount(capMs));
   if (!world || !ladder || !(ms > 0) || !(rate > 0)) return 0;
-  const mult = empireFactors(state, now).total;
+  const mult = empireFactors(state, now, { space: true }).total;
   const fast = (state.specialties || []).includes("velocity") ? 1.08 : 1;
   let paid = 0;
   world.biz.forEach((st, i) => {
@@ -269,6 +271,7 @@ function payRows(state, world, ladder, elapsed, capMs, rate, now) {
   if (paid > 0 && Number.isFinite(paid)) {
     world.cash = amount(world.cash) + paid;
     world.lifetime = amount(world.lifetime) + paid;
+    if (ladder === SPACE_BUSINESSES) settleMoonRocks(state);
   }
   return Number.isFinite(paid) ? paid : 0;
 }

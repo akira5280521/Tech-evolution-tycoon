@@ -48,16 +48,6 @@ function forkReady(s) {
 export const TIPS = [
   // ---- Game screen, roughly in the order a new player meets them ----
   {
-    // Space Age C2 (Andrew, Dec 20, 2026): once, after the first fork.
-    id: "space-open",
-    page: "game",
-    title: "THE SPACE AGE",
-    text: "Your fork opened a second world. Tap SPACE at the top to run a new ladder of businesses with its own cash, starting with one Sounding Rocket. Investors, forks, tokens, badges and R&D are shared. Switching back pays the world you left for its time away, at half speed, up to your away cap.",
-    target: "[data-world-toggle]",
-    space: "both",
-    when: (s) => spaceOpen(s) && !s.challenge,
-  },
-  {
     id: "bubble",
     page: "game",
     title: "A STOCK BUBBLE",
@@ -80,6 +70,17 @@ export const TIPS = [
     text: "You have enough investors to fork the timeline in BOOST > BONUSES. It's like a prestige, but it spends investors to give you a big multiplier that you keep forever, and opens another research slot.",
     target: '[data-tab="boost"]',
     when: (s) => !s.challenge && forkReady(s),
+  },
+  {
+    // Space Age C2 (Andrew, Dec 20, 2026): once, after the first fork; it waits
+    // behind the prestige and fork tips (tips.spec.js order).
+    id: "space-open",
+    page: "game",
+    title: "THE SPACE AGE",
+    text: "Your fork opened a second world. Tap SPACE at the top to run a new ladder of businesses with its own cash, starting with one Sounding Rocket. Investors, forks, tokens, badges and R&D are shared. Switching back pays the world you left for its time away, at half speed, up to your away cap.",
+    target: "[data-world-toggle]",
+    space: "both",
+    when: (s) => spaceOpen(s) && !s.challenge,
   },
   {
     id: "running-low",

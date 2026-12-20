@@ -1205,13 +1205,9 @@ export const BENCH_PARTS = [...BENCH_BOARDS, ...BENCH_CPUS, ...BENCH_STICKS, ...
 const MEM_CAP = { "b-deskpro": 10, "b-a310": 4, "b-a1200": 10, "b-a2000": 9, "b-a4000": 16, "b-nextcube": 64 };
 for (const b of BENCH_BOARDS) if (MEM_CAP[b.id]) b.memCap = MEM_CAP[b.id];
 for (const part of BENCH_PARTS) if (LOST_TO[part.id]) part.retiredBy = LOST_TO[part.id];
-// Borrowed placeholder icons for the follow-up NuBus/MCA cards and Home PC R&D
+// Borrowed placeholder icons for the Home PC R&D
 // gap parts (public/icons/ is untouched by this pass; replace in a future v5 art pass).
 const PLACEHOLDER_ICONS = {
-  "s-audiomedia": "/icons/bench/s-lapc.png",
-  "s-sbmcv": "/icons/bench/s-sb.png",
-  "x-mcascsi": "/icons/bench/x-aha1540.png",
-  "x-quickscsi": "/icons/bench/x-aha1540.png",
   "p-ps2-80": "/icons/bench/p-at150.png",
   "p-atx235": "/icons/bench/p-atx250.png",
   "r-sa800": "/icons/bench/r-8inch.png",

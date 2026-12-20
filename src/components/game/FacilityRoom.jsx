@@ -271,6 +271,8 @@ function LayeredRoom({ room, state }) {
               lighting={lighting}
               destX={variant.x}
               destY={variant.y}
+              sprite={variant.sprite}
+              motion={motion}
               data-room-leds={slot.id}
               style={{ ...layerStyle(variant.x, variant.y, variant.w, variant.h, room), zIndex: z }}
             />,

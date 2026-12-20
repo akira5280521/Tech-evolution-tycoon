@@ -8,7 +8,7 @@ import { memo, useEffect, useRef, useState } from "react";
 import { stripFrame } from "@/lib/roomClock";
 import { shadeSprite, catchLampLight, shadeChannels } from "@/lib/rooms/roomShade";
 import { mothPhase, paintMoths } from "@/lib/rooms/moths";
-import { amberLit, AMBER_ON, AMBER_OFF } from "@/lib/roomMotion";
+import { amberLit, AMBER_ON, AMBER_OFF, cray1LampMode, dimChannel, CRAY1_IDLE_DIM, CRAY1_SHORT_DIM } from "@/lib/roomMotion";
 
 export function useShadedSrc(src, lighting, x, y, sw, sh, { catchLamp = false } = {}) {
   const [url, setUrl] = useState(src);
@@ -135,7 +135,11 @@ export function StripLayer({ src, originalSrc, frames = 24, frame, reduce = fals
 // `amber` (servers room short of power or cooling, lib/roomMotion.js): every
 // light shows 4F's amber instead of its own pattern, bright then dim on
 // AMBER_PULSE; frame 0 (Reduce motion, Room animations off) holds it bright.
-function LedLayerBase({ leds, frame, style, spriteW, spriteH, ledOn, lighting, destX = 0, destY = 0, amber = false, ...rest }) {
+// `sprite` + `motion` (Cray-1 only, lib/roomMotion.js cray1LampMode): idle dims
+// all of the Cray-1's plinth lamps to 40% of their lit colour, steady; short
+// keeps the amber pulse dimmed to 28%. Any other sprite ignores them.
+function LedLayerBase({ leds, frame, style, spriteW, spriteH, ledOn, lighting, destX = 0, destY = 0, amber = false, sprite = null, motion = null, ...rest }) {
+  const crayMode = cray1LampMode(sprite, motion);
   const ref = useRef(null);
   useEffect(() => {
     const cv = ref.current;
@@ -144,28 +148,32 @@ function LedLayerBase({ leds, frame, style, spriteW, spriteH, ledOn, lighting, d
     ctx.clearRect(0, 0, spriteW, spriteH);
     let lit = 0;
     for (const l of leds) {
-      const on = amber ? amberLit(frame) : ledOn(l.kind, l.seed, frame);
+      const idleDim = crayMode === "idle";
+      const on = idleDim ? true : amber ? amberLit(frame) : ledOn(l.kind, l.seed, frame);
       if (on) lit++;
-      let color = amber ? (on ? AMBER_ON : AMBER_OFF) : on ? l.on : l.off;
-      if (lighting) {
-        const r = parseInt(color.slice(1, 3), 16);
-        const g = parseInt(color.slice(3, 5), 16);
-        const b = parseInt(color.slice(5, 7), 16);
-        const [nr, ng, nb] = shadeChannels(r, g, b, destX + l.x, destY + l.y, lighting);
-        color = `rgb(${nr},${ng},${nb})`;
+      let color = idleDim ? l.on : amber ? (on ? AMBER_ON : AMBER_OFF) : on ? l.on : l.off;
+      let r = parseInt(color.slice(1, 3), 16);
+      let g = parseInt(color.slice(3, 5), 16);
+      let b = parseInt(color.slice(5, 7), 16);
+      if (lighting) [r, g, b] = shadeChannels(r, g, b, destX + l.x, destY + l.y, lighting);
+      if (crayMode) {
+        const level = idleDim ? CRAY1_IDLE_DIM : CRAY1_SHORT_DIM;
+        r = dimChannel(r, level); g = dimChannel(g, level); b = dimChannel(b, level);
       }
+      if (lighting || crayMode) color = `rgb(${r},${g},${b})`;
       ctx.fillStyle = color;
       ctx.fillRect(l.x, l.y, l.w, l.h);
     }
     cv.dataset.ledLit = String(lit);
     cv.dataset.ledAmber = amber ? "1" : "0";
-  }, [leds, frame, spriteW, spriteH, ledOn, lighting, destX, destY, amber]);
+  }, [leds, frame, spriteW, spriteH, ledOn, lighting, destX, destY, amber, crayMode]);
   return (
     <canvas
       {...rest}
       ref={ref}
       width={spriteW}
       height={spriteH}
+      data-led-cray-dim={crayMode || undefined}
       aria-hidden="true"
       className="facility-room-layer pixel-art"
       style={{ ...style, pointerEvents: "none", imageRendering: "pixelated" }}

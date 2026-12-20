@@ -18,6 +18,7 @@ import { playerYear } from "./eraYear.js";
 import { AWAY_SHIFTS, awayShifts } from "./empire.js";
 import { calendarYearAt } from "./calendar.js";
 import { RELEASE_MONTH, monthName } from "./releaseMonths.js";
+import { earthBiz } from "./world.js";
 
 export { playerYear };
 
@@ -902,7 +903,7 @@ export function advanceResearch(state, ms, rate = 1, cap = Infinity, out = null)
 
 export function grantOwnedResearch(state) {
   const done = new Set(readTechDone(state?.techDone));
-  const biz = state?.biz || [];
+  const biz = earthBiz(state);
   for (const rowId of ["cpu", "gpu"]) {
     const index = BUSINESSES.findIndex((cfg) => cfg.id === rowId);
     const owned = index >= 0 ? (biz[index]?.owned || 0) : 0;

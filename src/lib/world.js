@@ -20,21 +20,54 @@
 //   are new. Old saves have neither and load as Earth only.
 // - A parked world is paid for time away on its own (payWorldAway), up to the
 //   player's own away cap (offlineCapMs), apart from the active world's.
-// Nothing here switches worlds in play yet: that is Stage 3 (the toggle).
-import { BUSINESSES, isManaged, milestoneMult, milestoneSpeed } from "./gameConfig.js";
+//
+// Stage 3 C1 (Andrew, Dec 20, 2026): guards and switching, no UI yet.
+// - Earth-only content reads Earth's rows wherever they sit (earthBiz) and
+//   Earth's run earnings (earthLifetime), so Space on screen never changes the
+//   company year, era gates, goals, badges, tips or records.
+// - Every parked world carries a paidTo stamp. Going back to a world
+//   (enterWorld) or coming back to the app (payParked) pays it like an
+//   absence from that stamp: at OFFLINE_RATE, up to the player's own away cap,
+//   so the same time is never paid twice. Earth gets its full replay
+//   (materials, plants, R&D), Space its managers (payWorldAway).
+// The EARTH/SPACE toggle is C2.
+import { BUSINESSES, OFFLINE_RATE, isManaged, milestoneMult, milestoneSpeed } from "./gameConfig.js";
 import { SPACE_BUSINESSES, SPACE_UNLOCK } from "./worldSpace.js";
-import { empireFactors } from "./empire.js";
+// The economy (empire.js) hands its functions in when it loads (provideEconomy):
+// importing empire.js here would load it before gameConfig.js has finished
+// whenever an Earth module that reads earthBiz loads first.
+let econ = null;
+export function provideEconomy(fns) {
+  econ = fns;
+}
+const empireFactors = (...a) => econ.empireFactors(...a);
+const offlineCapMs = (...a) => econ.offlineCapMs(...a);
+const replayAway = (...a) => econ.replayAway(...a);
 
 export const WORLD_IDS = ["earth", "space"];
 export const WORLD_FIELDS = ["cash", "lifetime", "biz", "upgrades", "upgradeJob"];
-const LADDERS = { earth: BUSINESSES, space: SPACE_BUSINESSES };
+// A function, not a table: many Earth modules import this file, and some of
+// them load before gameConfig.js has finished (import cycles), so nothing here
+// may touch BUSINESSES while the module loads.
+const ladderTable = (id) => (id === "earth" ? BUSINESSES : id === "space" ? SPACE_BUSINESSES : null);
 
 export function activeWorldOf(state) {
   return state?.activeWorld === "space" ? "space" : "earth";
 }
 
+export function spaceOnScreen(state) {
+  return activeWorldOf(state) === "space";
+}
+
+// Earth's business rows, on top or parked.
+export function earthBiz(state) {
+  if (!spaceOnScreen(state)) return Array.isArray(state?.biz) ? state.biz : [];
+  const biz = state?.worlds?.earth?.biz;
+  return Array.isArray(biz) ? biz : [];
+}
+
 export function ladderFor(id) {
-  return LADDERS[id] || BUSINESSES;
+  return ladderTable(id) || BUSINESSES;
 }
 
 export function ladderOf(state) {
@@ -58,7 +91,7 @@ const amount = (n) => (typeof n === "number" && Number.isFinite(n) && n >= 0 ? n
 // One parked world from a save: rows matched by id over that world's ladder,
 // so a reordered or longer ladder still loads. Bad values read as a fresh row.
 export function readWorld(raw, id) {
-  const ladder = LADDERS[id];
+  const ladder = ladderTable(id);
   if (!ladder || !raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const rows = Array.isArray(raw.biz) ? raw.biz : [];
   const biz = ladder.map((cfg, i) => {
@@ -85,7 +118,15 @@ export function readWorld(raw, id) {
     job && typeof job === "object" && Number.isFinite(job.readyAt) && Number.isFinite(job.startedAt) && job.readyAt >= job.startedAt && ladder.some((cfg) => cfg.id === job.id)
       ? { ...job }
       : null;
-  return { cash: amount(raw.cash), lifetime: amount(raw.lifetime), biz, upgrades, upgradeJob };
+  const out = { cash: amount(raw.cash), lifetime: amount(raw.lifetime), biz, upgrades, upgradeJob };
+  if (Number.isFinite(raw.paidTo) && raw.paidTo > 0) out.paidTo = raw.paidTo;
+  return out;
+}
+
+// When Earth was parked at save time: the moment it was last paid.
+export function readEarthPaidTo(raw) {
+  const t = raw && typeof raw === "object" ? raw.earthPaidTo : null;
+  return Number.isFinite(t) && t > 0 ? t : null;
 }
 
 // Saves hold only the parked Space world (Earth is always the top level).
@@ -117,8 +158,24 @@ export function writeWorlds(worlds) {
       upgrades: space.upgrades || {},
       upgradeJob: space.upgradeJob || null,
     };
+    if (Number.isFinite(space.paidTo) && space.paidTo > 0) out.space.paidTo = space.paidTo;
   }
+  if (Number.isFinite(worlds?.earthPaidTo) && worlds.earthPaidTo > 0) out.earthPaidTo = worlds.earthPaidTo;
   return out;
+}
+
+// What a save stores (pack): Earth on top, the parked Space world with its
+// paidTo, and, when Space was on screen, when Earth was last paid. The world on
+// screen has been earning live, so its stamp is the save moment.
+export function saveWorlds(state, now) {
+  const view = earthView(state);
+  const worlds = writeWorlds(view.worlds);
+  if (spaceOnScreen(state)) {
+    if (worlds.space) worlds.space.paidTo = now;
+    const t = state.worlds?.earth?.paidTo;
+    if (Number.isFinite(t) && t > 0) worlds.earthPaidTo = t;
+  }
+  return { view, worlds };
 }
 
 function cloneWorld(w) {
@@ -144,7 +201,7 @@ export function ensureSpace(state) {
 // Swap which world's fields sit at the top level. Stage 3's toggle calls this.
 export function switchWorld(state, id) {
   const from = activeWorldOf(state);
-  if (!LADDERS[id] || id === from) return false;
+  if (!ladderTable(id) || id === from) return false;
   const target = state.worlds?.[id];
   if (!target) return false;
   const parked = {};
@@ -183,8 +240,17 @@ export function resetWorlds(next) {
 // shared empire multiplier (investors and forks are shared). Space has no
 // materials, so there is no supply to settle. Returns what was paid.
 export function payWorldAway(state, id, elapsed, capMs, rate = 1, now = 0) {
-  const world = state?.worlds?.[id];
-  const ladder = LADDERS[id];
+  return payRows(state, state?.worlds?.[id], ladderTable(id), elapsed, capMs, rate, now);
+}
+
+// Space on screen and the app comes back: its managers are paid the same way
+// (Space has no materials, so the Earth replay doesn't apply).
+export function paySpaceOnScreen(state, elapsed, capMs, rate = 1, now = 0) {
+  if (!spaceOnScreen(state)) return 0;
+  return payRows(state, state, SPACE_BUSINESSES, elapsed, capMs, rate, now);
+}
+
+function payRows(state, world, ladder, elapsed, capMs, rate, now) {
   const ms = Math.min(amount(elapsed), amount(capMs));
   if (!world || !ladder || !(ms > 0) || !(rate > 0)) return 0;
   const mult = empireFactors(state, now).total;
@@ -205,4 +271,69 @@ export function payWorldAway(state, id, elapsed, capMs, rate = 1, now = 0) {
     world.lifetime = amount(world.lifetime) + paid;
   }
   return Number.isFinite(paid) ? paid : 0;
+}
+
+// Time a parked world is owed: since its paidTo stamp, up to the away cap.
+function owed(world, now, capMs) {
+  const from = Number.isFinite(world?.paidTo) && world.paidTo > 0 ? world.paidTo : now;
+  return Math.min(Math.max(0, now - from), amount(capMs));
+}
+
+// Earth parked: its full replay, Earth-side up for the moment.
+function replayParkedEarth(state, ms, now) {
+  if (!(ms > 0) || !state.worlds?.earth) return { gain: 0 };
+  switchWorld(state, "earth");
+  let out = { gain: 0 };
+  try {
+    out = replayAway(state, ms, now, OFFLINE_RATE) || out;
+  } finally {
+    switchWorld(state, "space");
+  }
+  return out;
+}
+
+// Coming back to the app (or a long stall): every parked world is paid from
+// its paidTo stamp and stamped now. Returns the total paid.
+export function payParked(state, now) {
+  const capMs = offlineCapMs(state);
+  let total = 0;
+  for (const id of WORLD_IDS) {
+    const world = state?.worlds?.[id];
+    if (!world) continue;
+    const ms = owed(world, now, capMs);
+    if (id === "space") total += payWorldAway(state, "space", ms, capMs, OFFLINE_RATE, now);
+    else total += replayParkedEarth(state, ms, now).gain || 0;
+    if (state.worlds[id]) state.worlds[id].paidTo = now;
+  }
+  return total;
+}
+
+// Clocks of a world coming back on screen restart from where its rows are
+// (the live timers of the last visit mean nothing now).
+function restartClocks(state) {
+  if (!Array.isArray(state.biz)) return;
+  state.biz = state.biz.map((st) => (st ? { ...st, cycleStart: 0, paidLaps: 0, cycleAt: 0 } : st));
+}
+
+// The switch (Stage 3's toggle calls this). The world you go back to is paid
+// for the time it was parked, like an absence, then shown; the one you leave
+// is stamped now. Returns { paid, ms } or null when it can't switch.
+export function enterWorld(state, id, now) {
+  const from = activeWorldOf(state);
+  const target = state?.worlds?.[id];
+  if (!ladderTable(id) || id === from || !target) return null;
+  const capMs = offlineCapMs(state);
+  const ms = owed(target, now, capMs);
+  let paid = 0;
+  if (id === "space") {
+    paid = payWorldAway(state, "space", ms, capMs, OFFLINE_RATE, now);
+    switchWorld(state, "space");
+  } else {
+    switchWorld(state, "earth");
+    if (ms > 0) paid = replayAway(state, ms, now, OFFLINE_RATE)?.gain || 0;
+  }
+  delete state.paidTo;
+  state.worlds[from].paidTo = now;
+  restartClocks(state);
+  return { paid, ms };
 }

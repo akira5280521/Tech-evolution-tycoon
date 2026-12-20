@@ -1,6 +1,7 @@
 // Anniversary weeks: in the week that starts on a real launch day, that
 // era's row earns a little more. Dates are real; company names are parody.
 import { BUSINESSES } from "./gameConfig.js";
+import { earthBiz } from "./world.js";
 
 export const ANNIVERSARY_MULT = 1.25;
 export const ANNIVERSARY_DAYS = 7;
@@ -63,7 +64,7 @@ export function anniversaryMult(eraId, now = 0) {
 
 // The anniversary weeks for eras this company owns, for the banner.
 export function ownedAnniversaries(state, now = Date.now()) {
-  const owned = new Set(BUSINESSES.filter((b, i) => (state?.biz?.[i]?.owned || 0) > 0).map((b) => b.id));
+  const owned = new Set(BUSINESSES.filter((b, i) => (earthBiz(state)[i]?.owned || 0) > 0).map((b) => b.id));
   return anniversariesOn(now).filter((a) => owned.has(a.era));
 }
 

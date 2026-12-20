@@ -3,6 +3,7 @@
 // until the player chooses or defers.
 
 import { BUSINESSES, MOORE_ID, MOORE_MULT, MOORE_YEAR } from "./gameConfig.js";
+import { earthBiz } from "./world.js";
 
 export { MOORE_ID, MOORE_MULT, MOORE_YEAR };
 export const MOTH_ID = "moth";
@@ -35,7 +36,7 @@ export const STORY_EVENTS = [
 
 function eraReachedIndex(state) {
   let best = -1;
-  (state?.biz || []).forEach((row, i) => {
+  earthBiz(state).forEach((row, i) => {
     if ((row?.owned || 0) > 0) best = i;
   });
   return best;

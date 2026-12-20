@@ -2,6 +2,7 @@
 // and research projects open in their real year: a 1999 server can't be
 // bought, or researched, before the company reaches the 1990s.
 import { BUSINESSES } from "./gameConfig.js";
+import { earthBiz } from "./world.js";
 
 export const ERA_YEAR = {
   timber: 1,
@@ -45,7 +46,7 @@ export const ERA_YEAR = {
 
 export function playerYear(state) {
   let year = 0;
-  const biz = state?.biz || [];
+  const biz = earthBiz(state);
   BUSINESSES.forEach((cfg, index) => {
     if ((biz[index]?.owned || 0) > 0) year = Math.max(year, ERA_YEAR[cfg.id] || 0);
   });

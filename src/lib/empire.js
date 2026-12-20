@@ -13,7 +13,7 @@ import { ROOMS, exhibitStatus, roomComplete } from "./museum.js";
 import { badgeIcon } from "./badgeIcons.js";
 import { readRigs } from "./rigs.js";
 import { settleLadder } from "./ladder.js";
-import { cloneWorlds, earthView, ladderOf } from "./world.js";
+import { cloneWorlds, earthView, ladderOf, provideEconomy } from "./world.js";
 import { noteContractProgress } from "./contracts.js";
 import { COMPUTE_RECORDS, computePower, flopsLabel, moorePoints } from "./compute.js";
 import {
@@ -1311,8 +1311,11 @@ export function creditAmount(state, amount, now = 0) {
   if (!Number.isFinite(state.cash) || !Number.isFinite(state.lifetime)) return 0;
   state.cash += amount;
   state.lifetime += amount;
-  state.careerEarnings = (state.careerEarnings || 0) + amount;
-  if (state.challenge) {
+  // Space's earnings are its own: not career earnings, not an Earth challenge
+  // (Space Age, Andrew Dec 19-20, 2026).
+  const earth = state.activeWorld !== "space";
+  if (earth) state.careerEarnings = (state.careerEarnings || 0) + amount;
+  if (earth && state.challenge) {
     state.challenge.earnings += amount;
     const spec = CHALLENGES.find((c) => c.id === state.challenge.id);
     if (spec && state.challenge.earnings >= activeChallengeGoal(state)) {
@@ -2270,3 +2273,6 @@ export function headlinesFor(state) {
   const lines = [...recentNews(state), ...dated, ...extra];
   return lines.length ? lines : [HEADLINES[0].text];
 }
+
+// world.js pays parked worlds with these (it can't import this file: cycle).
+provideEconomy({ empireFactors, offlineCapMs, replayAway });

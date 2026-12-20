@@ -14,6 +14,7 @@ import { BUSINESSES } from "./gameConfig.js";
 import { ERA_YEAR, playerYear } from "./eraYear.js";
 import { BENCH_PARTS, BENCH_RD, MULTI_FAMILY, price } from "./benchParts.js";
 import { FIELD_ENGINEERS, benchBuildMs, installMs, installSet, readStages, roomBuildMs } from "./stages.js";
+import { earthBiz } from "./world.js";
 
 export const SHARE_CAP = 0.05;
 export const STARTER_SHARE = 0.0009;
@@ -544,7 +545,7 @@ export function pushHeadline(state, id, text) {
 
 function ownedId(state, id) {
   const index = BUSINESSES.findIndex((cfg) => cfg.id === id);
-  return index >= 0 ? (state?.biz?.[index]?.owned || 0) : 0;
+  return index >= 0 ? (earthBiz(state)[index]?.owned || 0) : 0;
 }
 
 // The business each plant needs owned this run. The mine also needs the GPU
@@ -591,7 +592,7 @@ export function grantStarter(state) {
   if (facilityUnlocked(state, "servers")) return false;
   // Brand-new games buy the machine themselves. Old saves with real
   // progress (more than the starting camp, or leftover R&D) still get one.
-  const played = (state.biz || []).some((row, i) => (row?.owned || 0) > (i === 0 ? 1 : 0));
+  const played = earthBiz(state).some((row, i) => (row?.owned || 0) > (i === 0 ? 1 : 0));
   if (!played && !(Number(state.data) > 0)) return false;
   const facilities = readFacilities(state.facilities);
   const servers = facilities.servers || {};

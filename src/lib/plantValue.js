@@ -5,6 +5,7 @@
 
 import { PARTS, SHARE_CAP, benchStock, facilityReport, fitPart, memSize, partMax, partPlantOpen, plantShort, roomSupplyShortfall, serverStock, supportPlan, unitPlan } from "./facilities.js";
 import { awayBankHours, serverOutput } from "./research.js";
+import { earthBiz } from "./world.js";
 
 // The page asks for every row's value on every tick; the answer only moves
 // when the plant, the research or (roughly) the business income changes, so
@@ -14,7 +15,7 @@ function cacheKey(state, facilityId, partId, biz) {
   const done = state?.techDone || [];
   const counts = JSON.stringify(state?.facilities?.[facilityId] || {});
   const coarse = biz > 0 ? Number(biz.toPrecision(2)) : 0;
-  return `${facilityId}|${partId}|${counts}|${done.length}|${done[done.length - 1] || ""}|${coarse}|${state?.benchOc !== false}|${(state?.biz || []).filter((b) => b?.owned > 0).length}`;
+  return `${facilityId}|${partId}|${counts}|${done.length}|${done[done.length - 1] || ""}|${coarse}|${state?.benchOc !== false}|${earthBiz(state).filter((b) => b?.owned > 0).length}`;
 }
 
 export function partValue(state, facilityId, partId, businessPerSecond) {

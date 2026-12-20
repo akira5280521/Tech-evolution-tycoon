@@ -5,7 +5,7 @@ import { BUSINESSES, ERA_GATE, blankSupply, managerNeed, normalizeBuyMode, readE
 import { readStages } from "./stages.js";
 import { readRigs } from "./rigs.js";
 import { backupDue, backupSave } from "./saveBackups.js";
-import { readActiveWorld, readWorlds } from "./world.js";
+import { readActiveWorld, readEarthPaidTo, readWorlds } from "./world.js";
 
 export const SAVE_KEY = "pc-tycoon-save-v1";
 
@@ -218,6 +218,7 @@ export function migrateSave(data) {
     // Older saves have neither: Earth only.
     worlds: readWorlds(data.worlds),
     activeWorld: readActiveWorld(data.activeWorld),
+    earthPaidTo: readEarthPaidTo(data.worlds),
     investors,
     lastSeen,
     briefingDay,

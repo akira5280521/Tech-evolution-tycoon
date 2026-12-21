@@ -1205,18 +1205,6 @@ export const BENCH_PARTS = [...BENCH_BOARDS, ...BENCH_CPUS, ...BENCH_STICKS, ...
 const MEM_CAP = { "b-deskpro": 10, "b-a310": 4, "b-a1200": 10, "b-a2000": 9, "b-a4000": 16, "b-nextcube": 64 };
 for (const b of BENCH_BOARDS) if (MEM_CAP[b.id]) b.memCap = MEM_CAP[b.id];
 for (const part of BENCH_PARTS) if (LOST_TO[part.id]) part.retiredBy = LOST_TO[part.id];
-// Borrowed placeholder icons for the Home PC R&D
-// gap parts (public/icons/ is untouched by this pass; replace in a future v5 art pass).
-const PLACEHOLDER_ICONS = {
-  "p-ps2-80": "/icons/bench/p-at150.png",
-  "p-atx235": "/icons/bench/p-atx250.png",
-  "r-sa800": "/icons/bench/r-8inch.png",
-  "r-88dcdd": "/icons/bench/r-8inch.png",
-  "n-3c503": "/icons/bench/n-3c501.png",
-  "h-486fan": "/icons/bench/h-clip.png",
-  "h-cnps9500": "/icons/bench/h-cnps7000.png",
-};
-for (const part of BENCH_PARTS) if (PLACEHOLDER_ICONS[part.id]) part.icon = PLACEHOLDER_ICONS[part.id];
 // Parts added from the 2026 hardware audit. Their icons are now v5 SotN art
 // (redrawn in the v5 icon passes; no longer first-draft placeholders).
 export const AUDIT_PARTS = new Set([

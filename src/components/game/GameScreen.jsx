@@ -186,15 +186,20 @@ export default function GameScreen() {
             <WorldToggle state={state} onSwitch={game.switchWorld} />
             {/* Moon Rocks on the Space screen (Space Age Stage 4): what you
                 have, what this Space run has earned, and when the next comes.
-                Spent in BOOST > BONUSES. A fixed one-line slot. */}
+                Spent in BOOST > BONUSES. E2 (Dec 21, 2026): two fixed lines,
+                so "next at" never wraps or cuts off at 320-412 px. */}
             {space && (
-              <p data-moon-chip className="mt-2 flex min-h-8 items-center gap-2 border-2 border-[var(--game-border)] bg-[var(--game-panel)] px-2 font-term text-base leading-5">
-                <img src={MOON_ROCKS_ICON} alt="" className="pixel-art h-6 w-6 shrink-0" />
-                <span className="font-pixel text-[0.45rem] leading-4 text-[var(--game-accent)]">MOON ROCKS</span>
-                <span data-moon-chip-have className="tabular-nums">{moonOf(state).have.toLocaleString("en-US")}</span>
-                <span className="ml-auto min-w-0 truncate tabular-nums text-[var(--game-muted)]">next at {money(nextMoonRockAt(moonOf(state).run))} earned</span>
-                <ItemHelp kind="moonrocks" state={state} name="Moon Rocks" className="my-0" />
-              </p>
+              <div data-moon-chip className="mt-2 flex h-[3.75rem] items-center gap-2 border-2 border-[var(--game-border)] bg-[var(--game-panel)] px-2 font-term text-base leading-5">
+                <img src={MOON_ROCKS_ICON} alt="" className="pixel-art h-8 w-8 shrink-0" />
+                <div className="min-w-0 flex-1">
+                  <p className="flex items-baseline gap-2">
+                    <span className="font-pixel text-[0.45rem] leading-4 text-[var(--game-accent)]">MOON ROCKS</span>
+                    <span data-moon-chip-have className="tabular-nums">{moonOf(state).have.toLocaleString("en-US")}</span>
+                  </p>
+                  <p data-moon-chip-next className="whitespace-nowrap tabular-nums text-[var(--game-muted)]">next at {money(nextMoonRockAt(moonOf(state).run))} earned</p>
+                </div>
+                <ItemHelp kind="moonrocks" state={state} name="Moon Rocks" className="my-0 shrink-0" />
+              </div>
             )}
           </div>
           <TopBar

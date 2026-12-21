@@ -2036,8 +2036,10 @@ export function offlineCapMs(state) {
 // Lifetime "Managers hired" must be at least how many are hired right now.
 // Older saves only counted managers present when the stat was added, and
 // managers granted later (a new era row, or crews kept by a perk) were missed.
+// Earth's managers only: Space's never count for Earth's stat or badge, with
+// either world on screen (Space Age E2).
 export function countManagers(state) {
-  return (state?.biz || []).reduce((n, row) => n + (row?.manager ? 1 : 0), 0);
+  return earthBiz(state).reduce((n, row) => n + (row?.manager ? 1 : 0), 0);
 }
 
 export function ensureManagersHired(state) {

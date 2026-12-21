@@ -282,10 +282,12 @@ export function paySpaceOnScreen(state, elapsed, capMs, rate = 1, now = 0) {
   return payRows(state, state, SPACE_BUSINESSES, elapsed, capMs, rate, now);
 }
 
-function payRows(state, world, ladder, elapsed, capMs, rate, now) {
+// `dry` works out the pay without paying it (parkedOwed's "waiting" cue);
+// `mult` is the empire multiplier to use (default: Space's).
+function payRows(state, world, ladder, elapsed, capMs, rate, now, { dry = false, mult: given = null } = {}) {
   const ms = Math.min(amount(elapsed), amount(capMs));
   if (!world || !ladder || !(ms > 0) || !(rate > 0)) return 0;
-  const mult = empireFactors(state, now, { space: true }).total;
+  const mult = Number.isFinite(given) ? given : empireFactors(state, now, { space: true }).total;
   const fast = (state.specialties || []).includes("velocity") ? 1.08 : 1;
   let paid = 0;
   world.biz.forEach((st, i) => {
@@ -294,16 +296,50 @@ function payRows(state, world, ladder, elapsed, capMs, rate, now) {
     const up = world.upgrades?.[cfg.id] || {};
     const cycle = cfg.cycleMs / ((up.spd ? 2 : 1) * fast * milestoneSpeed(st.owned));
     const cycles = Math.floor((amount(st.progress) + ms) / cycle);
-    st.progress = (amount(st.progress) + ms) % cycle;
+    if (!dry) st.progress = (amount(st.progress) + ms) % cycle;
     if (cycles <= 0) return;
     paid += cycles * cfg.revenue * (up.rev ? 3 : 1) * st.owned * milestoneMult(st.owned) * mult * rate;
   });
-  if (paid > 0 && Number.isFinite(paid)) {
+  if (!dry && paid > 0 && Number.isFinite(paid)) {
     world.cash = amount(world.cash) + paid;
     world.lifetime = amount(world.lifetime) + paid;
     if (ladder === SPACE_BUSINESSES) settleMoonRocks(state);
   }
   return Number.isFinite(paid) ? paid : 0;
+}
+
+// What the parked world has waiting (the "+$X waiting" cue on the EARTH |
+// SPACE switch, Space Age E2, Andrew Dec 21, 2026): { id, amount, ms, exact }
+// or null with nothing parked. Nothing is paid. Space parked: its own managed
+// rows, exactly as enterWorld will pay them. Earth parked: a light estimate
+// from Earth's managed rows at the same rate (the full Earth replay, with
+// materials and plants, is too heavy to run every second), so exact is false.
+export function parkedOwed(state, now) {
+  const id = activeWorldOf(state) === "space" ? "earth" : "space";
+  const world = state?.worlds?.[id];
+  if (!world || !econ) return null;
+  const capMs = offlineCapMs(state);
+  const ms = owed(world, now, capMs);
+  if (!(ms > 0)) return { id, amount: 0, ms: 0, exact: id === "space" };
+  if (id === "space") return { id, amount: payRows(state, world, SPACE_BUSINESSES, ms, capMs, OFFLINE_RATE, now, { dry: true }), ms, exact: true };
+  const earth = earthView(state);
+  const mult = empireFactors(earth, now).total;
+  return { id, amount: payRows(earth, earth, BUSINESSES, ms, capMs, OFFLINE_RATE, now, { dry: true, mult }), ms, exact: false };
+}
+
+// Earth's timed events (dilemma, bubble, windfall) don't run while Space is on
+// screen, so their times pass. Coming back, any due within the grace moves to
+// the end of it, so they don't all fire the moment Earth is back (Space Age
+// E2, Andrew Dec 21, 2026: 60 s). Ones due later keep their time.
+export const RETURN_GRACE_MS = 60 * 1000;
+const EARTH_EVENT_CLOCKS = ["nextDilemmaAt", "nextBubbleAt", "nextWindfallAt"];
+
+export function graceEarthEvents(state, now) {
+  const until = now + RETURN_GRACE_MS;
+  for (const key of EARTH_EVENT_CLOCKS) {
+    const at = state?.[key];
+    if (Number.isFinite(at) && at > 0 && at < until) state[key] = until;
+  }
 }
 
 // Time a parked world is owed: since its paidTo stamp, up to the away cap.
@@ -384,6 +420,7 @@ export function enterWorld(state, id, now) {
   } else {
     switchWorld(state, "earth");
     if (ms > 0) paid = replayAway(state, ms, now, OFFLINE_RATE)?.gain || 0;
+    graceEarthEvents(state, now);
   }
   delete state.paidTo;
   state.worlds[from].paidTo = now;

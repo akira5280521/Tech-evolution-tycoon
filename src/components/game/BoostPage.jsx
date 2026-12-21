@@ -62,7 +62,10 @@ export default function BoostPage() {
   useEffect(() => { markReadyView?.("boost"); }, [markReadyView, state.cash, state.modStamp]);
   const now = Date.now();
   const timers = boostTimers(state, now);
-  const total = empireFactors(state, now).total;
+  // Space on screen: Space's own multiplier (no Earth-only Moon Rocks income
+  // boost), and the header says so (Space Age E2).
+  const inSpace = spaceOnScreen(state);
+  const total = empireFactors(state, now, { space: inSpace }).total;
   const anyUpgrade = ladderOf(state).some((cfg, i) => rowOpen(state, i) && upgradeReady(state, i));
   const tabs = [
     { id: "now", label: "NOW", dot: false },
@@ -74,7 +77,7 @@ export default function BoostPage() {
   return (
     <ScreenShell title="BOOST" subtitle="" floor="boost">
       <p data-boost-total className="font-term text-lg leading-6 text-[var(--game-accent)]">
-        All boosts: income x{total < 100 ? total.toFixed(2) : Math.round(total).toLocaleString("en-US")}
+        {inSpace ? "Space income" : "All boosts: income"} x{total < 100 ? total.toFixed(2) : Math.round(total).toLocaleString("en-US")}
         {timers.length ? ` · ${timers.length} running now` : ""}
       </p>
       <SubTabs tabs={tabs} active={tab} onPick={(id) => navigate({ to: "/boost", hash: id, replace: true })} name="boost" />

@@ -14,7 +14,7 @@ import { BUSINESSES } from "./gameConfig.js";
 import { ERA_YEAR, playerYear } from "./eraYear.js";
 import { BENCH_PARTS, BENCH_RD, MULTI_FAMILY, price } from "./benchParts.js";
 import { FIELD_ENGINEERS, benchBuildMs, installMs, installSet, readStages, roomBuildMs } from "./stages.js";
-import { earthBiz } from "./world.js";
+import { addEarthCash, canSpendEarthCash, earthBiz, spendEarthCash } from "./world.js";
 
 export const SHARE_CAP = 0.05;
 export const STARTER_SHARE = 0.0009;
@@ -2645,7 +2645,7 @@ export function rebuildPlants(state, limits = null) {
       if (!rebuildOk(state, row, cost, limits)) continue;
       best = { ...row, cost };
     }
-    if (!best || !(state.cash >= best.cost)) break;
+    if (!best || !canSpendEarthCash(state, best.cost)) break;
     const done = purchasePart(state, best.facilityId, best.partId);
     if (!done.ok) break;
     bought++;
@@ -2692,17 +2692,18 @@ export function purchasePart(state, facilityId, partId, now = Date.now()) {
   const fit = fitPart(facilities[facilityId], facilityId, partId);
   if (fit.reason) return { ok: false, reason: fit.reason };
   const cost = partCost(part, owned);
-  if (!Number.isFinite(state.cash) || !(state.cash >= cost)) return { ok: false };
+  // Earth's cash, whichever world is on screen (Space Age E1).
+  if (!canSpendEarthCash(state, cost)) return { ok: false };
   const short = partShort(state, part);
   if (short.length) return { ok: false, reason: `Needs ${short.map((x) => `${x.need} ${x.key}`).join(", ")}.` };
-  state.cash -= cost;
+  spendEarthCash(state, cost);
   const need = partMaterials(part);
   if (need) {
     const supply = { ...(state.supply || {}) };
     for (const [key, n] of Object.entries(need)) supply[key] = Math.max(0, (supply[key] || 0) - n);
     state.supply = supply;
   }
-  state.cash += fit.refund;
+  addEarthCash(state, fit.refund);
   const benchBefore = facilityId === "bench" ? benchStock(facilities.bench || {}) : null;
   facilities[facilityId] = fit.counts;
   state.facilities = facilities;

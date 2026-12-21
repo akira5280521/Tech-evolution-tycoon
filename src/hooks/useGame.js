@@ -3,8 +3,8 @@ import { resetFullShown } from "@/lib/empire";
 import { resetShortHold, shortBusy } from "@/lib/shortHold";
 import { toast } from "sonner";
 import { applyBriefing } from "@/lib/briefing";
-import { readMoonRocks, buyMoonBoost } from "@/lib/moonRocks";
-import { activeWorldOf, enterWorld, ensureSpace, ladderOf, payParked, paySpaceOnScreen, saveWorlds, spaceOnScreen, switchWorld } from "@/lib/world";
+import { readMoonRocks, buyMoonBoost, moonOf } from "@/lib/moonRocks";
+import { activeWorldOf, earthView, enterWorld, ensureSpace, ladderOf, payParked, paySpaceOnScreen, saveWorlds, spaceAwayBlock, spaceOnScreen, switchWorld } from "@/lib/world";
 import {
   AWAY_GRACE_MS,
   AWAY_MODAL_MS,
@@ -537,9 +537,13 @@ function loadSave() {
     // The parked Space world is paid from its own paidTo stamp (an older save
     // without one: from the last save), at OFFLINE_RATE, up to the away cap.
     if (state.worlds?.space && !Number.isFinite(state.worlds.space.paidTo)) state.worlds.space.paidTo = data.lastSeen || Date.now();
-    payParked(state, Date.now());
-    if (offlineGain > 0 && elapsed >= AWAY_MODAL_MS) {
-      state.offlineReport = { amount: offlineGain, awayMs: elapsed, rawAwayMs: rawAway, data: dataGain, rows, short, full, held };
+    const parked = {};
+    payParked(state, Date.now(), parked);
+    // The parked Space world's pay and Moon Rocks join the welcome-back sheet
+    // (Space Age E1); Earth's rows come from the replay above.
+    const space = parked.space ? spaceAwayBlock(parked.space.paid, parked.space.ms, parked.space.rocks) : null;
+    if ((offlineGain > 0 || space) && elapsed >= AWAY_MODAL_MS) {
+      state.offlineReport = { amount: offlineGain, awayMs: elapsed, rawAwayMs: rawAway, data: dataGain, rows, short, full, held, space };
     }
     applyBriefing(state);
     finishTimedWork(state, Date.now());
@@ -802,21 +806,33 @@ export function useGame() {
         const into = cycle > 0 ? Math.max(0, now - away - st.cycleStart) % cycle : 0;
         return { ...st, progress: into, cycleStart: 0, paidLaps: 0 };
       });
+      let earthOut = null;
+      let space = null;
       if (away > 0) {
         const rate = away < AWAY_GRACE_MS ? 1 : OFFLINE_RATE;
         if (spaceOnScreen(s)) {
           // Space on screen: its managers are paid; Earth's full replay runs
           // Earth-side up inside payParked below (Space Age Stage 3).
-          paySpaceOnScreen(s, away, offlineCapMs(s), rate, now);
+          const rocksBefore = moonOf(s).earned;
+          const paid = paySpaceOnScreen(s, away, offlineCapMs(s), rate, now);
+          space = spaceAwayBlock(paid, away, moonOf(s).earned - rocksBefore);
         } else {
           beginArrivalCatchup(s);
-          const { gain, rows, short, full, held, data: dataGain } = replayAway(s, away, now, rate);
+          earthOut = replayAway(s, away, now, rate);
           endArrivalCatchup(s, away);
-          if (gain > 0 && away >= AWAY_MODAL_MS) s.offlineReport = { amount: gain, awayMs: away, rawAwayMs: rawAway, data: dataGain, rows, short, full, held };
         }
       }
       // Every parked world from its own paidTo stamp: no time is paid twice.
-      payParked(s, now);
+      const parked = {};
+      payParked(s, now, parked);
+      // Earth parked (Space on screen): its rows come from the parked replay.
+      if (!earthOut && parked.earth?.ms > 0) earthOut = parked.earth;
+      if (!space && parked.space) space = spaceAwayBlock(parked.space.paid, parked.space.ms, parked.space.rocks);
+      const gain = earthOut?.gain || 0;
+      if ((gain > 0 || space) && away >= AWAY_MODAL_MS) {
+        const { rows = [], short = [], full = [], held = null, data: dataGain = 0 } = earthOut || {};
+        s.offlineReport = { amount: gain, awayMs: away, rawAwayMs: rawAway, data: dataGain, rows, short, full, held, space };
+      }
       lastWall = now;
       saveNow();
     };
@@ -1633,9 +1649,11 @@ export function useGame() {
     rebuildFacilities: () => {
       const s = stateRef.current;
       const now = Date.now();
-      const done = rebuildPlants(s, { maxCost: Math.max(0, incomePerSecond(s, now)) * REBUILD_SECONDS, businessPerSecond: businessIncomePerSecond(s, now) });
+      // Plants are Earth's: Earth's income sets the budget and pays (Space Age E1).
+      const earth = earthView(s);
+      const done = rebuildPlants(s, { maxCost: Math.max(0, incomePerSecond(earth, now)) * REBUILD_SECONDS, businessPerSecond: businessIncomePerSecond(earth, now) });
       if (done.bought > 0) {
-        noteFacilityNews(stateRef.current, businessIncomePerSecond(stateRef.current, Date.now()));
+        if (!spaceOnScreen(s)) noteFacilityNews(s, businessIncomePerSecond(s, Date.now()));
         buzzLight();
         playBuy();
         saveNow();

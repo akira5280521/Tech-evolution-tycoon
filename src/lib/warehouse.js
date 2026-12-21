@@ -4,6 +4,7 @@
 // their price and what is lost past them all come from src/lib/empire.js.
 import { BUSINESSES, REFINED, SUPPLY_KEYS, eraOpen } from "./gameConfig.js";
 import { STORAGE_MAX, refiningOpen, storageCost, storageLevel, supplyCap, supplyFullShown } from "./empire.js";
+import { canSpendEarthCash } from "./world.js";
 
 // The shelf picture: public/rooms/hq/warehouse-shelf.png, four 64x40 frames
 // (empty, a few cartons, half, full), drawn by scripts/art/warehouse_shelves.py.
@@ -53,7 +54,7 @@ export function shelf(state, key) {
     maxLevel: STORAGE_MAX,
     cost,
     nextCap: cost == null ? null : supplyCap(state, key, level + 1),
-    afford: cost != null && Number.isFinite(state?.cash) && state.cash >= cost,
+    afford: cost != null && canSpendEarthCash(state, cost),
   };
 }
 

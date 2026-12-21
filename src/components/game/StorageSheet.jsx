@@ -3,6 +3,7 @@ import { commas } from "@/lib/fullNumber";
 import { useArm } from "./useArm";
 import { MARKET_LOT, STORAGE_STEP, SWAP_FEE, materialPrice, refineAmount, refineBlock, refiningOpen, storageCost, storageLevel, supplyCap, supplyFullShown, swapOffer } from "@/lib/empire";
 import { REFINED, REFINE_MS, REFINE_RATIO, SUPPLY_KEYS, fmt, money, unitPrice } from "@/lib/gameConfig";
+import { canSpendEarthCash } from "@/lib/world";
 
 // Whole numbers up to a million read best with commas: "840 / 1,000".
 export function amount(n) {
@@ -24,7 +25,7 @@ export default function StorageSheet({ state, materialKey, onUpgrade, onRefine, 
   const level = storageLevel(state, materialKey);
   const cost = storageCost(state, materialKey);
   const nextCap = supplyCap(state, materialKey, level + 1);
-  const afford = cost != null && state.cash >= cost;
+  const afford = cost != null && canSpendEarthCash(state, cost);
   const pct = Math.min(100, cap > 0 ? (have / cap) * 100 : 0);
   return (
     <div

@@ -7,6 +7,7 @@
 // their business owned this run to work.
 import { BUSINESSES } from "./gameConfig.js";
 import { FACILITIES, FACILITY_UNLOCK, PARTS, STARTER_PART_ID, anyFacilityOpen, facilityNeed, facilityUnlocked, partCost, readNews } from "./facilities.js";
+import { earthCash } from "./world.js";
 
 // The top button's name, in one place so it can be renamed.
 export const HUB_LABEL = "HQ";
@@ -38,7 +39,7 @@ export function starterReady(state) {
   const part = PARTS.find((p) => p.id === STARTER_PART_ID);
   if (!part) return false;
   if ((state.facilities?.servers?.[part.id] || 0) > 0) return true;
-  return (Number(state.cash) || 0) >= partCost(part, 0);
+  return earthCash(state) >= partCost(part, 0);
 }
 
 // HQ is reachable from the first era so the starter machine can be bought

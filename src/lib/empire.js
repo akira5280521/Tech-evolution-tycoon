@@ -13,7 +13,7 @@ import { ROOMS, exhibitStatus, roomComplete } from "./museum.js";
 import { badgeIcon } from "./badgeIcons.js";
 import { readRigs } from "./rigs.js";
 import { settleLadder } from "./ladder.js";
-import { cloneWorlds, earthView, ladderOf, provideEconomy } from "./world.js";
+import { addEarthCash, cloneWorlds, earthBiz, earthView, ladderOf, provideEconomy, spendEarthCash } from "./world.js";
 import { spaceRowOpen } from "./worldSpace.js";
 import { moonIncomeMult, moonSpeedMult, readMoonRocks, settleMoonRocks } from "./moonRocks.js";
 import { noteContractProgress } from "./contracts.js";
@@ -437,7 +437,7 @@ export const PROJECTS = [
 ];
 
 function owns(state, id, n) {
-  return (state.biz?.[indexOfBusiness(id)]?.owned || 0) >= n;
+  return (earthBiz(state)[indexOfBusiness(id)]?.owned || 0) >= n;
 }
 
 // The furthest era the player has discovered: on screen now, or proven by a
@@ -821,8 +821,7 @@ export function startRefine(state, key, now) {
 export function buyStorage(state, key) {
   if (!SUPPLY_KEYS.includes(key)) return false;
   const cost = storageCost(state, key);
-  if (cost == null || !(state.cash >= cost) || !Number.isFinite(state.cash)) return false;
-  state.cash -= cost;
+  if (cost == null || !spendEarthCash(state, cost)) return false;
   state.storage = { ...(state.storage || {}), [key]: storageLevel(state, key) + 1 };
   return true;
 }
@@ -860,7 +859,7 @@ export function sellMaterial(state, key, amount, now = Date.now()) {
   if (!(n > 0) || !SUPPLY_KEYS.includes(key)) return 0;
   const cash = n * materialPrice(key, now);
   state.supply = { ...ensureSupply(state), [key]: have - n };
-  state.cash = (state.cash || 0) + cash;
+  addEarthCash(state, cash);
   state.materialsSold = (state.materialsSold || 0) + n;
   return cash;
 }
@@ -1691,7 +1690,7 @@ const BADGE_DEFS = [
     desc: `Own ${badgeOwned(index)} ${cfg.name}`,
     icon: cfg.icon,
     era: index,
-    earned: (s) => (s.biz?.[index]?.owned || 0) >= badgeOwned(index),
+    earned: (s) => (earthBiz(s)[index]?.owned || 0) >= badgeOwned(index),
   })),
   ...BUSINESSES.map((cfg, index) => ({
     id: `master-${cfg.id}`,
@@ -1835,9 +1834,11 @@ const BADGE_DEFS = [
 // Badges a save already showed before the thresholds moved. Evaluated once,
 // then stored, so a raised bar never takes a collected badge away.
 export function legacyBadgeIds(state) {
+  // Earth's run only: Space rows never count for Earth badges (Space Age E1).
+  state = earthView(state);
   const ids = [];
   BUSINESSES.forEach((cfg, index) => {
-    if ((state.biz?.[index]?.owned || 0) > 0) ids.push(`era-${cfg.id}`);
+    if ((earthBiz(state)[index]?.owned || 0) > 0) ids.push(`era-${cfg.id}`);
     if (isMastered(state, index)) ids.push(`master-${cfg.id}`);
   });
   for (const row of LIFE_BADGES) {
@@ -1849,7 +1850,7 @@ export function legacyBadgeIds(state) {
   for (const row of PROJECT_BADGES) {
     const byProject = (state.projectsDone || []).includes(row.id);
     const byLegacy = row.legacyOwned
-      ? (state.biz?.[indexOfBusiness("quantum")]?.owned || 0) >= row.legacyOwned
+      ? (earthBiz(state)[indexOfBusiness("quantum")]?.owned || 0) >= row.legacyOwned
       : (state.careerEarnings || 0) >= row.legacy;
     if (byProject || byLegacy) ids.push(`pr-${row.id}`);
   }
@@ -1864,8 +1865,11 @@ export function legacyBadgeIds(state) {
 export function collectBadges(state) {
   const held = new Set(Array.isArray(state.badgesEarned) ? state.badgesEarned : []);
   let changed = false;
+  // Badges are read Earth-side up, so Space's rows, mastery and cash never
+  // earn an Earth badge while Space is on screen (Space Age E1, Dec 20, 2026).
+  const view = earthView(state);
   for (const badge of BADGE_DEFS) {
-    if (!held.has(badge.id) && badge.earned(state)) {
+    if (!held.has(badge.id) && badge.earned(view)) {
       held.add(badge.id);
       changed = true;
     }
@@ -2267,8 +2271,10 @@ export const HEADLINES = [
 const HEADLINE_COUNT = 8;
 
 // The furthest era owned in this run (-1 if none).
+// Earth's furthest era (the news ticker, dilemma picks, the refinery), wherever
+// Earth's rows sit: Space on screen never moves it (Space Age E1).
 export function currentEraIndex(state) {
-  const biz = state?.biz || [];
+  const biz = earthBiz(state);
   for (let i = biz.length - 1; i >= 0; i--) if ((biz[i]?.owned || 0) > 0) return i;
   return -1;
 }

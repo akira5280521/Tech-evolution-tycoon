@@ -1,5 +1,6 @@
 import { money } from "@/lib/gameConfig";
 import { fullMoney } from "@/lib/fullNumber";
+import { MOON_ROCKS_ICON } from "@/lib/moonRocks";
 import { awayCap, awayLabel, binsLine, heldLine, shiftBriefing } from "@/lib/awayReport";
 
 const cap = (s) => `${s[0].toUpperCase()}${s.slice(1)}`;
@@ -55,6 +56,26 @@ export default function WelcomeBack({ report, onDismiss, state }) {
             {bins && <li data-offline-bins>{bins}</li>}
           </ul>
         )}
+        {report.space ? (
+          // The Space world earned on its own while away (Space Age E1).
+          <div data-offline-space data-paid={fullMoney(report.space.paid)} data-rocks={report.space.rocks} className="mt-2 shrink-0 border-2 border-[var(--game-border)] bg-[var(--game-bg)] p-2 font-term text-base leading-5 text-[var(--game-muted)]">
+            <p className="font-pixel text-[0.6rem] text-[var(--game-accent)]">SPACE</p>
+            <p className="mt-1 flex items-baseline justify-between gap-2">
+              <span>Cash paid</span>
+              <span data-offline-space-cash data-exact={`+${fullMoney(report.space.paid)}`} className="shrink-0 text-[var(--game-success)]">+{money(report.space.paid)}</span>
+            </p>
+            {report.space.rocks > 0 ? (
+              <p data-offline-space-rocks className="flex items-center justify-between gap-2">
+                <span className="flex items-center gap-1">
+                  <img src={MOON_ROCKS_ICON} alt="" width={16} height={16} className="pixel-art h-4 w-4" />
+                  Moon Rocks earned
+                </span>
+                <span className="shrink-0 tabular-nums text-[var(--game-accent)]">+{report.space.rocks.toLocaleString("en-US")}</span>
+              </p>
+            ) : null}
+            <p data-offline-space-note className="mt-1 text-sm">At half speed, up to your away cap.</p>
+          </div>
+        ) : null}
         {held ? (
           <p data-offline-held className="mt-2 shrink-0 font-term text-base leading-5 text-[var(--game-accent)]">{held}</p>
         ) : null}

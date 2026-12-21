@@ -325,9 +325,11 @@ public/icons/bench/f-387.png
 public/icons/bench/f-8087.png
 public/icons/bench/f-fasmath.png
 public/icons/bench/h-212.png
+public/icons/bench/h-486fan.png
 public/icons/bench/h-586fan.png
 public/icons/bench/h-clip.png
 public/icons/bench/h-cnps7000.png
+public/icons/bench/h-cnps9500.png
 public/icons/bench/h-d14.png
 public/icons/bench/h-d15.png
 public/icons/bench/h-d15g2.png
@@ -432,6 +434,7 @@ public/icons/bench/m-simm72-4.png
 public/icons/bench/m-simm72.png
 public/icons/bench/m-tms4030.png
 public/icons/bench/n-3c501.png
+public/icons/bench/n-3c503.png
 public/icons/bench/n-3c509.png
 public/icons/bench/n-3c595.png
 public/icons/bench/n-7260.png
@@ -466,9 +469,11 @@ public/icons/bench/p-750.png
 public/icons/bench/p-at150.png
 public/icons/bench/p-at230.png
 public/icons/bench/p-atx12v.png
+public/icons/bench/p-atx235.png
 public/icons/bench/p-atx250.png
 public/icons/bench/p-atx3.png
 public/icons/bench/p-atx400.png
+public/icons/bench/p-ps2-80.png
 public/icons/bench/p-sf1000.png
 public/icons/bench/p-sf750.png
 public/icons/bench/p-sfx450.png
@@ -481,6 +486,7 @@ public/icons/bench/r-144.png
 public/icons/bench/r-1541.png
 public/icons/bench/r-360k.png
 public/icons/bench/r-810.png
+public/icons/bench/r-88dcdd.png
 public/icons/bench/r-8inch.png
 public/icons/bench/r-atari410.png
 public/icons/bench/r-bd.png
@@ -497,6 +503,7 @@ public/icons/bench/r-hddvd.png
 public/icons/bench/r-jaz.png
 public/icons/bench/r-ls120.png
 public/icons/bench/r-sa400.png
+public/icons/bench/r-sa800.png
 public/icons/bench/r-usbkey.png
 public/icons/bench/r-zip.png
 public/icons/bench/s-adlib.png

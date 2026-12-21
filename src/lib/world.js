@@ -33,7 +33,7 @@
 // The EARTH/SPACE toggle is C2.
 import { BUSINESSES, OFFLINE_RATE, isManaged, milestoneMult, milestoneSpeed } from "./gameConfig.js";
 import { SPACE_BUSINESSES, SPACE_UNLOCK } from "./worldSpace.js";
-import { newMoonRun, settleMoonRocks } from "./moonRocks.js";
+import { moonOf, newMoonRun, settleMoonRocks } from "./moonRocks.js";
 // The economy (empire.js) hands its functions in when it loads (provideEconomy):
 // importing empire.js here would load it before gameConfig.js has finished
 // whenever an Earth module that reads earthBiz loads first.
@@ -58,6 +58,36 @@ export function activeWorldOf(state) {
 
 export function spaceOnScreen(state) {
   return activeWorldOf(state) === "space";
+}
+
+// Earth's wallet, on top or parked (Space Age E1, Andrew Dec 20, 2026): HQ,
+// room, part, bench, stage and warehouse buys are Earth's and always charge
+// Earth cash, and material sales pay it, whichever world is on screen.
+function earthWallet(state) {
+  return spaceOnScreen(state) ? state?.worlds?.earth || null : state;
+}
+
+export function earthCash(state) {
+  const c = earthWallet(state)?.cash;
+  return Number.isFinite(c) && c > 0 ? c : 0;
+}
+
+export function canSpendEarthCash(state, cost) {
+  return Number.isFinite(cost) && cost >= 0 && earthCash(state) >= cost;
+}
+
+export function spendEarthCash(state, cost) {
+  const w = earthWallet(state);
+  if (!w || !canSpendEarthCash(state, cost)) return false;
+  w.cash -= cost;
+  return true;
+}
+
+export function addEarthCash(state, amount) {
+  const w = earthWallet(state);
+  if (!w || !(amount > 0) || !Number.isFinite(amount)) return 0;
+  w.cash = (Number.isFinite(w.cash) ? w.cash : 0) + amount;
+  return amount;
 }
 
 // Earth's business rows, on top or parked.
@@ -296,19 +326,39 @@ function replayParkedEarth(state, ms, now) {
 }
 
 // Coming back to the app (or a long stall): every parked world is paid from
-// its paidTo stamp and stamped now. Returns the total paid.
-export function payParked(state, now) {
+// its paidTo stamp and stamped now. Returns the total paid. A `report` object,
+// when given, gets what each parked world earned for the welcome-back sheet
+// (Space Age E1): report.space = { paid, ms, rocks } and report.earth = the
+// Earth replay's own output plus { ms }.
+export function payParked(state, now, report = null) {
   const capMs = offlineCapMs(state);
   let total = 0;
   for (const id of WORLD_IDS) {
     const world = state?.worlds?.[id];
     if (!world) continue;
     const ms = owed(world, now, capMs);
-    if (id === "space") total += payWorldAway(state, "space", ms, capMs, OFFLINE_RATE, now);
-    else total += replayParkedEarth(state, ms, now).gain || 0;
+    if (id === "space") {
+      const rocksBefore = moonOf(state).earned;
+      const paid = payWorldAway(state, "space", ms, capMs, OFFLINE_RATE, now);
+      total += paid;
+      if (report) report.space = { paid, ms, rocks: Math.max(0, moonOf(state).earned - rocksBefore) };
+    } else {
+      const out = replayParkedEarth(state, ms, now);
+      total += out.gain || 0;
+      if (report) report.earth = { ...out, ms };
+    }
     if (state.worlds[id]) state.worlds[id].paidTo = now;
   }
   return total;
+}
+
+// The SPACE block of the welcome-back sheet: Space cash paid while away and
+// the Moon Rocks it earned, or null when Space earned nothing.
+export function spaceAwayBlock(paid, ms, rocks) {
+  const cash = Number.isFinite(paid) && paid > 0 ? paid : 0;
+  const got = Number.isFinite(rocks) && rocks > 0 ? Math.floor(rocks) : 0;
+  if (!(cash > 0) && !(got > 0)) return null;
+  return { paid: cash, ms: amount(ms), rocks: got };
 }
 
 // Clocks of a world coming back on screen restart from where its rows are

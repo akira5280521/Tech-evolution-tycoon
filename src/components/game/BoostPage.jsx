@@ -1,4 +1,5 @@
-import { ladderOf, spaceOpen } from "@/lib/world";
+import { ladderOf, spaceOnScreen, spaceOpen } from "@/lib/world";
+import { spaceRowOpen } from "@/lib/worldSpace";
 import { MOON_BOOSTS, MOON_ROCKS_ICON, moonEffectText, moonLevel, moonNext, moonOf } from "@/lib/moonRocks";
 import { BUSINESSES, FOREMAN_COST, UPGRADE_MS, eraOpen, investorsFor, money } from "@/lib/gameConfig";
 import { LAB_CLEAN, empireFactors, incomePerSecond, installSecondsLeft, hasPerk, isMastered, masteryNeed, overclockOn, upgradeOffer, upgradesOf } from "@/lib/empire";
@@ -62,7 +63,7 @@ export default function BoostPage() {
   const now = Date.now();
   const timers = boostTimers(state, now);
   const total = empireFactors(state, now).total;
-  const anyUpgrade = ladderOf(state).some((cfg, i) => eraOpen(state, i) && upgradeReady(state, i));
+  const anyUpgrade = ladderOf(state).some((cfg, i) => rowOpen(state, i) && upgradeReady(state, i));
   const tabs = [
     { id: "now", label: "NOW", dot: false },
     { id: "upgrades", label: "UPGRADES", short: "UPGRADE", dot: anyUpgrade || (!state.foreman && state.cash >= FOREMAN_COST) },
@@ -93,6 +94,12 @@ export default function BoostPage() {
 
 // Moon Rocks (Space Age Stage 4, Andrew Dec 20, 2026): three permanent Earth
 // boosts bought with rocks only. Shown from the first fork on.
+// A row whose upgrades can show: Space rows open in their own sequence (own 1
+// of the row before); Earth rows by their era (Space Age E1, Dec 20, 2026).
+function rowOpen(state, index) {
+  return spaceOnScreen(state) ? spaceRowOpen(state.biz, index) : eraOpen(state, index);
+}
+
 function MoonRocksPanel() {
   const { state, buyMoonBoost } = useGameState();
   if (!spaceOpen(state)) return null;
@@ -298,7 +305,7 @@ function FieldEngineersPerk() {
 
 function UpgradesTab() {
   const { state, purchaseUpgrade, setAutoUpgrades } = useGameState();
-  const open = ladderOf(state).map((cfg, index) => ({ cfg, index })).filter(({ index }) => eraOpen(state, index));
+  const open = ladderOf(state).map((cfg, index) => ({ cfg, index })).filter(({ index }) => rowOpen(state, index));
   const done = ({ cfg }) => { const up = upgradesOf(state, cfg.id); return up.rev && up.spd; };
   const active = open.filter((row) => !done(row) && (state.biz[row.index]?.owned || 0) > 0);
   const ready = active.filter(({ index }) => upgradeReady(state, index));

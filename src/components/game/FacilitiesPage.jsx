@@ -57,6 +57,7 @@ import RoomStatus, { MachineSpecBars } from "./RoomStatus";
 import { supplyReadout } from "@/lib/roomStatus";
 import StageBar from "./StageBar";
 import { machineSpec, specBars } from "@/lib/machineSpecs";
+import { earthCash, earthView, spaceOnScreen } from "@/lib/world";
 
 function percent(share) {
   if (!(share > 0)) return "0%";
@@ -518,9 +519,11 @@ const BENCH_TABS = [
 function RebuildPanel({ state, onRebuild }) {
   const left = rebuildCost(state);
   if (left.parts <= 0) return null;
-  const cash = state.cash || 0;
+  // HQ buys charge Earth cash, whichever world is on screen (Space Age E1).
+  const cash = earthCash(state);
   const now = Date.now();
-  const ready = rebuildReady(state, { maxCost: Math.max(0, incomePerSecond(state, now)) * REBUILD_SECONDS, businessPerSecond: businessIncomePerSecond(state, now) });
+  const earth = earthView(state);
+  const ready = rebuildReady(state, { maxCost: Math.max(0, incomePerSecond(earth, now)) * REBUILD_SECONDS, businessPerSecond: businessIncomePerSecond(earth, now) });
   const first = ready.cheapestCost;
   const can = first != null && cash >= first;
   const later = left.parts - ready.parts;
@@ -552,8 +555,10 @@ function RebuildPanel({ state, onRebuild }) {
 export default function FacilitiesPage({ facilityId }) {
   const { state, buyFacilityPart, rebuildFacilities, toggleBenchOc, noteTutorialPage, markReadyView } = useGameState();
   const facility = FACILITIES.find((item) => item.id === facilityId);
-  const business = businessIncomePerSecond(state, Date.now());
-  const report = facilityReport(state, business);
+  // Plants are Earth's: their pay is a share of Earth's businesses, whichever
+  // world is on screen (Space Age E1).
+  const business = businessIncomePerSecond(earthView(state), Date.now());
+  const report = facilityReport(earthView(state), business);
   const plantsOpen = facilitiesOpen(state);
   const location = useLocation();
   const navigate = useNavigate();
@@ -631,8 +636,13 @@ export default function FacilitiesPage({ facilityId }) {
           {`Best next part: ${next.name} for the ${next.facilityId === "mine" ? "mine" : "cluster"}${next.extras?.length ? `, with ${extrasText(next.extras)} to run it` : ""}, ${money(next.bundleCost || next.cost)}${next.payback ? `; pays for itself in about ${Math.max(1, Math.round(next.payback / 60))} min` : " to get it running"}.`}
         </p>
       )}
+      {spaceOnScreen(state) && (
+        <p data-earth-wallet className="mt-2 border-2 border-[var(--game-border)] bg-[var(--game-panel)] px-2 py-1 font-term text-base leading-5 text-[var(--game-muted)]">
+          HQ is Earth's: parts are paid from EARTH cash, <span className="tabular-nums text-[var(--game-fg)]">{money(earthCash(state))}</span>.
+        </p>
+      )}
       {showRebuild && <RebuildPanel state={state} onRebuild={rebuildFacilities} />}
-      <Plant facility={facility} state={state} report={report} business={business} cash={state.cash || 0} onBuy={buyFacilityPart} next={next} onToggleOc={toggleBenchOc} focus={focus} />
+      <Plant facility={facility} state={state} report={report} business={business} cash={earthCash(state)} onBuy={buyFacilityPart} next={next} onToggleOc={toggleBenchOc} focus={focus} />
       </>
       )}
     </ScreenShell>

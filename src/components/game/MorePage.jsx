@@ -20,7 +20,7 @@ import LabProjects from "./LabProjects";
 import AccountPanel from "./AccountPanel";
 import { HelpTip, ItemHelp } from "./HintSheet";
 import { GLOSSARY, GLOSSARY_ORDER } from "@/lib/glossary";
-import { AchievementsButton, AwayReminder, DisplaySettings, FeedbackButton, PlayToggles, ResetProgress, SettingsGroup, SoundSettings, WhatsNewButton } from "./SettingsControls";
+import { AchievementsButton, AwayReminder, CrashReports, DisplaySettings, FeedbackButton, PlayToggles, ResetProgress, SettingsGroup, SoundSettings, WhatsNewButton } from "./SettingsControls";
 import { HUB_LABEL } from "@/lib/hub";
 import { HOWTO_GUIDES, guideLocked, guideShown } from "@/lib/howto";
 import { labSummary, specialtySummary } from "@/lib/rdSummary";
@@ -91,6 +91,7 @@ export default function MorePage() {
             <WhatsNewButton />
             <AchievementsButton />
             <FeedbackButton state={state} />
+            <CrashReports />
           </SettingsGroup>
           <AppVersionFooter />
         </div>

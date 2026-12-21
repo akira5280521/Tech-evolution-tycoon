@@ -7,6 +7,7 @@ import { StripLayer } from "./RoomStrip";
 import { useRoomFrame } from "./roomFrame";
 import { playerYear } from "@/lib/research";
 import { useGameState } from "./GameState";
+import HqChristmasOverlay from "./HqChristmasOverlay";
 
 const frame = "border-2 border-[var(--game-border-strong)]";
 
@@ -79,6 +80,8 @@ export function LayeredRoom({ floor, room, state, className, framed = true }) {
           }
           return <img key={l.src} src={l.src} alt="" width={l.w} height={l.h} data-room-layer={name} className="pixel-art absolute" style={style} />;
         })}
+        {/* December HQ holiday decorations on 2F and B1: separate transparent layer over the prop layers. */}
+        {(room === "2f" || room === "b1") && <HqChristmasOverlay floor={room} />}
       </div>
     </div>
   );

@@ -54,6 +54,8 @@ export function normalizePrefs(raw) {
     // History cards the player had when they last opened Progress (B1's
     // microfilm reader lights for cards earned since). null: not yet set.
     archiveSeen: Number.isFinite(Number(src.archiveSeen)) && src.archiveSeen !== null && Number(src.archiveSeen) >= 0 ? Math.floor(Number(src.archiveSeen)) : null,
+    // HQ holiday decorations (Christmas overlay): "auto" (default, Dec 1-31), "on" or "off".
+    christmas: src.christmas === "on" || src.christmas === "off" ? src.christmas : "auto",
   };
 }
 

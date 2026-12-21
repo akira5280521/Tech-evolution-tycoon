@@ -16,6 +16,7 @@ export const HOWTO_GUIDES = [
       "A business's first opening in a run (hiring, stocking, grand opening) and a new era (retooling) each show a bar with what is happening. Later eras take longer, up to a few minutes. Ordinary buys are instant. Numbers are short (1.20B). Press and hold cash, income or an amount to see the exact figure. In MORE > SETTINGS you can turn on a tick or a buzz for every tap, pick one of three text sizes, and switch on colorblind colors. Settings come in groups: GAME, SOUND, NOTIFICATIONS, DISPLAY, SAVE (export and import a save code) and ABOUT.",
       "Only PRESTIGE and selling materials ask you to tap twice; everything else happens on one tap. Time away pays for up to 24 hours at first: investor milestones and the AWAY SHIFTS projects in R&D > LAB (bought with R&D points) make it longer.",
       "The LOBBY picture on HQ's ground floor (between 1F and B1) follows the decade your company has reached (everything before the 1940s shares one Art Deco lobby). Tap it to look up at the ceiling and the sign; tapping a floor does the same as you head in. The directory lists 4F BOARDROOM, 3F R&D LAB, 2F HARDWARE, G SHOP FLOOR and B1 ARCHIVES, the basement. With Reduce motion or ROOM ANIMATIONS off in SETTINGS, the lobby stays put and a floor opens at once.",
+      "In December the HQ Lobby, 2F R&D LAB and B1 ARCHIVES dress up for the holidays with twinkling string lights, stockings and Santa hats on the cats. MORE > SETTINGS > DISPLAY > HOLIDAY DECORATIONS picks AUTO (on Dec 1 to Dec 31), ON (always) or OFF.",
     ],
   },
   {

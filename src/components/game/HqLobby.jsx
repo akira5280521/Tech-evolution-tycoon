@@ -4,6 +4,7 @@ import { useGameState } from "./GameState";
 import { useReducedMotion, useRoomFrame } from "./roomFrame";
 import { StripLayer } from "./RoomStrip";
 import { LOBBY_LOOP, lobbyFrame, lobbyMotionFor } from "@/lib/hqLobbyMotion";
+import HqChristmasOverlay from "./HqChristmasOverlay";
 
 // The replayed click must pass the capture handler of whichever HqLobby is
 // mounted when it lands (the HQ page can remount in its first moments after
@@ -60,7 +61,7 @@ export function useHqLobby() {
 
 export default function HqLobby({ lobby }) {
   const { state } = useGameState();
-  const { era, src } = lobbyFor(state);
+  const { era, decade, src } = lobbyFor(state);
   // Decade motion (lib/hqLobbyMotion.js): the cat, the floor indicator, the
   // clock and the door glass. Frame 0 is the picture itself; the shared room
   // clock holds it off-screen, in the background, under a sheet, for reduced
@@ -119,6 +120,8 @@ export default function HqLobby({ lobby }) {
                 style={{ position: "absolute", left: `${(l.x / 360) * 100}%`, top: `${(l.y / 240) * 100}%`, width: `${(l.w / 360) * 100}%`, height: `${(l.h / 240) * 100}%` }}
               />
             ))}
+            {/* December HQ holiday decorations: separate transparent layer over the motion strips. */}
+            <HqChristmasOverlay floor="lobby" decade={decade} />
           </span>
         </span>
       </button>

@@ -187,6 +187,19 @@ export function DisplaySettings() {
         ROOM ANIMATIONS: {prefs.roomAnim ? "ON" : "OFF"}
       </button>
       <p className="mt-1 font-term text-base leading-5 text-[var(--game-muted)]">Fans, lights, the CRT roll, the desk lamp and dust. Off holds them still, like Reduce motion on your phone.</p>
+      <p className="mt-3 font-pixel text-[0.5rem] leading-4 text-[var(--game-fg)]">HOLIDAY DECORATIONS</p>
+      <p className="mt-1 font-term text-base leading-5 text-[var(--game-muted)]">Christmas lights, stockings, a small tree and Santa hats on the cats in the HQ Lobby, 2F R&amp;D Lab and B1 Archives. Auto shows them from Dec 1 to Dec 31.</p>
+      <div className="mt-2 grid grid-cols-3 gap-2" role="group" aria-label="Holiday decorations">
+        {[
+          ["auto", "AUTO"],
+          ["on", "ON"],
+          ["off", "OFF"],
+        ].map(([id, label]) => (
+          <button key={id} type="button" data-christmas-pref={id} aria-pressed={prefs.christmas === id} onClick={() => set({ christmas: id })} className={choice + " " + (prefs.christmas === id ? on : off)}>
+            {label}
+          </button>
+        ))}
+      </div>
     </Panel>
   );
 }

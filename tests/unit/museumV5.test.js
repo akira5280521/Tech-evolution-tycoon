@@ -55,10 +55,10 @@ test("the ICON SOON scaffolding is gone from src, and the orphan tile file with 
   assert.deepEqual(hits, []);
 });
 
-test("the v5 lock list: 914 paths (870 + the 34 P2 icons, Dec 14, 2026, + the 9 Space row icons and the Moon Rocks icon, Dec 20, 2026), all on disk, the 5 Museum PNGs included", () => {
+test("the v5 lock list: 923 paths (870 + the 34 P2 icons, Dec 14, 2026, + the 9 Space row icons and the Moon Rocks icon, Dec 20, 2026), all on disk, the 5 Museum PNGs included", () => {
   const lines = readFileSync(new URL("scripts/art/v5_locked_icons.txt", ROOT), "utf8").split("\n").filter((l) => l && !l.startsWith("#"));
-  assert.equal(lines.length, 914);
-  assert.equal(new Set(lines).size, 914, "no duplicates");
+  assert.equal(lines.length, 923);
+  assert.equal(new Set(lines).size, 923, "no duplicates");
   assert.deepEqual(lines.filter((p) => !existsSync(new URL(p, ROOT))), []);
   for (const p of Object.keys(FIVE)) assert.ok(lines.includes(p), p);
 });

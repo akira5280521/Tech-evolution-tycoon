@@ -154,6 +154,7 @@ public/icons/bench/b-portable.png
 public/icons/bench/b-pro133a.png
 public/icons/bench/b-ps2m30.png
 public/icons/bench/b-ps2m50.png
+public/icons/bench/b-scp200b.png
 public/icons/bench/b-ss1.png
 public/icons/bench/b-tandy1000.png
 public/icons/bench/b-ti994.png
@@ -438,6 +439,7 @@ public/icons/bench/n-80103a.png
 public/icons/bench/n-aqc107.png
 public/icons/bench/n-ax200.png
 public/icons/bench/n-be200.png
+public/icons/bench/n-ethertalknb.png
 public/icons/bench/n-killer.png
 public/icons/bench/n-localtalk.png
 public/icons/bench/n-micromodem.png
@@ -445,6 +447,7 @@ public/icons/bench/n-ne2000.png
 public/icons/bench/n-orinoco.png
 public/icons/bench/n-pro1000.png
 public/icons/bench/n-tokenring.png
+public/icons/bench/n-tradapter.png
 public/icons/bench/n-wmp54g.png
 public/icons/bench/o-1200.png
 public/icons/bench/o-14k.png
@@ -501,6 +504,7 @@ public/icons/bench/s-ae5.png
 public/icons/bench/s-ae7.png
 public/icons/bench/s-audigy.png
 public/icons/bench/s-audigy2.png
+public/icons/bench/s-audiomedia.png
 public/icons/bench/s-audiopci.png
 public/icons/bench/s-awe32.png
 public/icons/bench/s-awe64.png
@@ -517,6 +521,7 @@ public/icons/bench/s-mx300.png
 public/icons/bench/s-pas.png
 public/icons/bench/s-sb.png
 public/icons/bench/s-sb16.png
+public/icons/bench/s-sbmcv.png
 public/icons/bench/s-sbpro.png
 public/icons/bench/s-sc55.png
 public/icons/bench/s-soundscape.png
@@ -541,6 +546,7 @@ public/icons/bench/v-6800.png
 public/icons/bench/v-6800xt.png
 public/icons/bench/v-7900xtx.png
 public/icons/bench/v-7970.png
+public/icons/bench/v-8514a.png
 public/icons/bench/v-8800.png
 public/icons/bench/v-928.png
 public/icons/bench/v-9700.png
@@ -558,6 +564,7 @@ public/icons/bench/v-gtx480.png
 public/icons/bench/v-gtx680.png
 public/icons/bench/v-gtx980.png
 public/icons/bench/v-herc.png
+public/icons/bench/v-mac2video.png
 public/icons/bench/v-mda.png
 public/icons/bench/v-millennium.png
 public/icons/bench/v-r4000.png
@@ -584,8 +591,10 @@ public/icons/bench/x-aha1540.png
 public/icons/bench/x-fasttrak.png
 public/icons/bench/x-hd60.png
 public/icons/bench/x-langcard.png
+public/icons/bench/x-mcascsi.png
 public/icons/bench/x-mpu401.png
 public/icons/bench/x-physx.png
+public/icons/bench/x-quickscsi.png
 public/icons/bench/x-raid5805.png
 public/icons/bench/x-sixpak.png
 public/icons/bench/x-softcard.png

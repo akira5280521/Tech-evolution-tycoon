@@ -92,3 +92,70 @@ export function cray1LampMode(sprite, motion) {
 export function dimChannel(v, level) {
   return Math.max(0, Math.min(255, Math.round(v * level)));
 }
+
+// X-MP plinth panel lamps, isolated dimming (owner, Dec 20, 2026; 0.0.40
+// quick wins). The same pass as the Cray-1 above, on the X-MP's own 7 plinth
+// lamps (roomLeds.js "/rooms/servers/sprites/xmp", kind "P") only; every
+// other machine's lights stay as they are.
+//   active   - unchanged (its own slow green/amber pattern)
+//   idle     - all 7 steady at XMP_IDLE_DIM of their own lit colour
+//   shortage - the same 4F amber pulse, dimmed to XMP_SHORT_DIM, so the X-MP
+//              echoes the room frame's SHORT pill like the Cray-1
+// Display only.
+export const XMP_SPRITE = "/rooms/servers/sprites/xmp.png";
+export const XMP_IDLE_DIM = 0.4;
+export const XMP_SHORT_DIM = 0.28;
+
+// "idle" | "short" | null (null = draw exactly as before).
+export function xmpLampMode(sprite, motion) {
+  if (sprite !== XMP_SPRITE || !motion) return null;
+  if (motion.short) return "short";
+  return motion.running ? null : "idle";
+}
+
+// The plinth-lamp dimming mode for one servers-room machine: the Cray-1's or
+// the X-MP's own mode, or null for every other machine. `level` is the
+// brightness the dimmed lamps are taken down to.
+export function plinthLampDim(sprite, motion) {
+  const cray = cray1LampMode(sprite, motion);
+  if (cray) return { mode: cray, level: cray === "idle" ? CRAY1_IDLE_DIM : CRAY1_SHORT_DIM };
+  const xmp = xmpLampMode(sprite, motion);
+  if (xmp) return { mode: xmp, level: xmp === "idle" ? XMP_IDLE_DIM : XMP_SHORT_DIM };
+  return null;
+}
+
+// Mine riser LEDs follow the mine's shortage sign (owner, Dec 20, 2026; 0.0.40
+// quick wins). Before, they blinked bright green while the cards ran, even
+// when power or heat was short and the room frame showed SHORT, and only went
+// dim green when the mine stopped.
+//   run   - running with no shortage: the normal green blink (unchanged)
+//   short - the frame's SHORT pill shows: a dimmed amber pulse, the same 4F
+//           amber dimmed to MINE_LED_SHORT_DIM as the Cray-1 / X-MP shortage
+//   off   - stopped, including NO POWER: steady dim green (unchanged)
+// Display only: reads roomAlert() and mineRun().
+export const MINE_LED_ON = "#62ff8a";
+export const MINE_LED_DIM = "#1f6a34";
+export const MINE_LED_SHORT_DIM = 0.28;
+
+const dimHex = (c, level) => `#${[1, 3, 5].map((i) => dimChannel(parseInt(c.slice(i, i + 2), 16), level).toString(16).padStart(2, "0")).join("")}`;
+export const MINE_LED_AMBER_ON = dimHex(AMBER_ON, MINE_LED_SHORT_DIM);
+export const MINE_LED_AMBER_OFF = dimHex(AMBER_OFF, MINE_LED_SHORT_DIM);
+
+// "run" | "short" | "off". `alert` is roomAlert(state, "mine", prev).
+export function mineLedMode(running, alert) {
+  if (alert === "short") return "short";
+  if (alert === "nopower") return "off";
+  return running ? "run" : "off";
+}
+
+// One riser LED: { state, color }. `step` is the mine's 420 ms LED step and
+// `i` the card's index (neighbours blink out of step while running); `frame`
+// is the room clock (the shortage pulse, 12 frames bright, 12 dim).
+export function mineLedLook(mode, step, i, frame) {
+  if (mode === "short") {
+    const lit = amberLit(frame);
+    return { state: lit ? "short" : "short-dim", color: lit ? MINE_LED_AMBER_ON : MINE_LED_AMBER_OFF };
+  }
+  const on = mode === "run" && (step + i) % 2 === 0;
+  return { state: on ? "on" : "dim", color: on ? MINE_LED_ON : MINE_LED_DIM };
+}

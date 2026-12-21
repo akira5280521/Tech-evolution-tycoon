@@ -91,6 +91,9 @@ export const BUILT_CASE_SLOT = {
 // scripts/art/bench_board_fronts.py. Any case on the bench wins (its own
 // slot draws it), and a board with a front of its own (CASE_FRONTS) is drawn
 // there. A board whose icon isn't drawn yet shows the generic board.
+// b-scp200b (the 1979 8086 S-100 board, #268) was missing from BOARD_FRONTS
+// and fell back to generic.png; its front is cut from its v5 icon the same
+// way (0.0.40 quick wins, Dec 20, 2026).
 const FRONTED = new Set(Object.keys(CASE_FRONTS).filter((id) => id.startsWith("b-")));
 
 const boardVariant = (id, [w, h], sprite, condition) => ({

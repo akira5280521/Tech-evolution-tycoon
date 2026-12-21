@@ -4,19 +4,27 @@
 // opens its rack sheet.
 import { mineLayout } from "@/lib/rooms";
 import { mineRun, liveCounts, readFacilities } from "@/lib/facilities";
+import { useEffect, useRef } from "react";
 import { useRoomFrame, layerStyle } from "./roomFrame";
 import { ShadedStripLayer } from "./RoomStrip";
 import { RoomAmbient, useBackdropLighting } from "./RoomAmbient";
 import { tailStrip, wallFanFor } from "@/lib/rooms/roomAnim";
 import { ROOM_FRAMES, ROOM_FRAME_MS } from "@/lib/roomClock";
-
-const LED_ON = "#62ff8a";
-const LED_DIM = "#1f6a34";
+import { roomAlert, mineLedMode, mineLedLook } from "@/lib/roomMotion";
 
 export default function MineRoom({ state, onRack = null }) {
   const layout = mineLayout(state);
   const counts = liveCounts({ ...state, facilities: readFacilities(state?.facilities) }, "mine");
   const running = mineRun(counts).speed > 0;
+  // The riser LEDs follow the room frame's shortage sign (lib/roomMotion.js
+  // roomAlert, the same hold as the SHORT / NO POWER pill): SHORT turns them
+  // into a dimmed amber pulse; stopped or NO POWER keeps them dim green.
+  const alertRef = useRef(null);
+  const alert = roomAlert(state, "mine", alertRef.current);
+  useEffect(() => {
+    alertRef.current = alert;
+  });
+  const ledMode = mineLedMode(running, alert);
   // The room clock (lib/roomClock.js: 24 frames, 70 ms): the fan blades seen
   // through the tails of open-air cards, and the riser lights (a 420 ms step,
   // as before). Both stop with reduced motion, a hidden page or when the mine
@@ -26,6 +34,7 @@ export default function MineRoom({ state, onRack = null }) {
   const anyAmbient = !!(lighting && (lighting.hangingLamp || lighting.deskLamp || lighting.shaft));
   const { frame, ref, reduce } = useRoomFrame(running && (layout.total > 0 || wallFan || anyAmbient), ROOM_FRAME_MS, ROOM_FRAMES);
   const ledStep = Math.floor(frame / 6);
+  const ledLook = (i) => mineLedLook(ledMode, ledStep, i, frame);
   const room = layout;
   return (
     <div
@@ -101,9 +110,9 @@ export default function MineRoom({ state, onRack = null }) {
             <div
               key={`${f.label}-led-${i}`}
               aria-hidden="true"
-              data-mine-led={(ledStep + i) % 2 ? "dim" : "on"}
+              data-mine-led={ledLook(i).state}
               className="facility-room-layer"
-              style={{ ...layerStyle(c.x + 5, c.y + c.h, 2, 1, room), zIndex: 4, backgroundColor: running && (ledStep + i) % 2 === 0 ? LED_ON : LED_DIM }}
+              style={{ ...layerStyle(c.x + 5, c.y + c.h, 2, 1, room), zIndex: 4, backgroundColor: ledLook(i).color }}
             />
           ))}
           {onRack && (

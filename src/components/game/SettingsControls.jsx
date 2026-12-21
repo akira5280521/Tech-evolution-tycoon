@@ -9,6 +9,7 @@ import { WhatsNewDialog } from "./WhatsNew";
 import { useCloud } from "./CloudSync";
 import { Panel } from "./chrome";
 import { statsText } from "@/lib/statsText";
+import { clearCrashes, copyText, formatCrashReport, readCrashes } from "@/lib/crashReport";
 
 const choice = "min-h-12 border-2 px-1 font-pixel text-[0.5rem]";
 const on = "border-[var(--game-accent)] text-[var(--game-accent)]";
@@ -319,6 +320,47 @@ export function FeedbackButton({ state }) {
       <button type="button" data-feedback onClick={send} className={`${choice} mt-2 w-full ${on}`}>
         SEND FEEDBACK
       </button>
+    </Panel>
+  );
+}
+
+// MORE > SETTINGS > ABOUT, under FEEDBACK (Andrew, Dec 21, 2026): the crashes
+// kept on this phone, ready to paste into Stoat. Not shown with none.
+export function CrashReports() {
+  const [list, setList] = useState([]);
+  useEffect(() => {
+    setList(readCrashes());
+  }, []);
+  if (!list.length) return null;
+  const latest = list[list.length - 1];
+  const copy = async () => {
+    if (await copyText(formatCrashReport(latest))) toast("Copied — paste into Stoat");
+    else toast("Couldn't copy the crash report");
+  };
+  const clear = () => {
+    clearCrashes();
+    setList(readCrashes());
+    toast("Crash reports cleared");
+  };
+  return (
+    <Panel>
+      <div data-crash-reports={list.length}>
+        <h2 className="font-pixel text-[0.6rem]">
+          CRASH REPORTS <span data-crash-count className="tabular-nums text-[var(--game-danger)]">{list.length}</span>
+        </h2>
+        <p data-crash-latest className="mt-2 break-words font-term text-base leading-5 text-[var(--game-muted)]">
+          Latest: {latest.message}
+          {latest.count > 1 ? ` (x${latest.count})` : ""}. Kept on this phone only; copy one and paste it into Stoat.
+        </p>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <button type="button" data-crash-copy-latest onClick={copy} className={`${choice} w-full ${on}`}>
+            COPY LATEST
+          </button>
+          <button type="button" data-crash-clear onClick={clear} className={`${choice} w-full ${off}`}>
+            CLEAR
+          </button>
+        </div>
+      </div>
     </Panel>
   );
 }

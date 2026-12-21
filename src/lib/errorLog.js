@@ -3,6 +3,8 @@
 // feedback; never sent on its own. Messages are cut short and stripped of
 // long paths so they stay small.
 
+import { recordCrash } from "./crashReport.js";
+
 const KEY = "pc-tycoon-errors-v1";
 const MAX = 10;
 const MAX_LEN = 180;
@@ -51,6 +53,13 @@ let installed = false;
 export function installErrorLog(version = "") {
   if (installed || typeof window === "undefined") return;
   installed = true;
-  window.addEventListener("error", (event) => recordError(event.error || event.message, version));
-  window.addEventListener("unhandledrejection", (event) => recordError(event.reason, version));
+  // Each one also goes to the crash reporter (MORE > SETTINGS > ABOUT).
+  window.addEventListener("error", (event) => {
+    recordError(event.error || event.message, version);
+    recordCrash(event.error || event.message, { version, source: "error" });
+  });
+  window.addEventListener("unhandledrejection", (event) => {
+    recordError(event.reason, version);
+    recordCrash(event.reason, { version, source: "promise" });
+  });
 }

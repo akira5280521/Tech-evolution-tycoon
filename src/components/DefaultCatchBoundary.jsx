@@ -27,7 +27,7 @@ export function DefaultCatchBoundary({ error }) {
     const ok = await copyText(text);
     setCopied(ok);
     if (ok) toast(COPIED);
-    else toast("Couldn't copy: select the report below");
+    else toast("Couldn't copy. Long-press the message above instead.");
   };
 
   return (

@@ -1998,7 +1998,7 @@ export const INVESTOR_MILESTONES = [
   { at: 10, id: "start-timber", title: "HEAD START", text: "Every run starts with 25 Timber Camps, so the Paper Mill is open from the first minute." },
   { at: 50, id: "keep-crews", title: "LOYAL CREWS", text: "Managers of material businesses (Timber Camp, Paper Mill, Sand Quarry and the rest) stay hired when you prestige or fork." },
   { at: 250, id: "away-36", title: "NIGHT SHIFT", text: "Time away pays for up to 36 hours instead of 24." },
-  { at: 1000, id: "auto-upgrades", title: "PURCHASING DEPARTMENT", text: "Upgrades can buy themselves when you can afford them. Turn it on in the BOOST tab." },
+  { at: 1000, id: "auto-upgrades", title: "PURCHASING DEPARTMENT", text: "Upgrades can buy themselves when you can afford them. Turn it on in the UPGRADES tab." },
   { at: 5000, id: "away-48", title: "WEEKEND SHIFT", text: "Time away pays for up to 48 hours." },
   // The id stays "start-ics" so players who have it keep it; since the era
   // gates it covers only the first ten businesses.

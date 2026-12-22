@@ -22,7 +22,7 @@ export const LADDER = [
   { id: "inv2000", title: "2,000 INVESTORS", detail: "Hold 2,000 investors.", tokens: 20, ...investors(2000) },
   { id: "era-gpu", title: eraName("gpu").toUpperCase(), detail: `Reach ${eraName("gpu")} in any run.`, tokens: 20, ...era("gpu") },
   { id: "inv5000", title: "5,000 INVESTORS", detail: "Hold 5,000 investors.", tokens: 25, ...investors(5000) },
-  { id: "fork", title: "READY TO FORK", detail: `Hold ${FORK_INVESTORS.toLocaleString("en-US")} investors: fork the timeline in BOOST > PRESTIGE.`, tokens: 30, goal: FORK_INVESTORS, progress: (s) => ((s?.singularities || 0) >= 1 ? FORK_INVESTORS : Math.min(FORK_INVESTORS, Math.floor(Number(s?.investors) || 0))) },
+  { id: "fork", title: "READY TO FORK", detail: `Hold ${FORK_INVESTORS.toLocaleString("en-US")} investors: fork the timeline in UPGRADES > PRESTIGE.`, tokens: 30, goal: FORK_INVESTORS, progress: (s) => ((s?.singularities || 0) >= 1 ? FORK_INVESTORS : Math.min(FORK_INVESTORS, Math.floor(Number(s?.investors) || 0))) },
 ];
 
 export function rungMet(state, rung) {

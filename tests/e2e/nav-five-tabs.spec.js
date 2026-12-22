@@ -22,7 +22,7 @@ test.describe("360x800", () => {
     const seen = await open(page, "/", "late");
     await tipsOff(page);
     const tabs = await boxes(page, `${NAV} [data-tab]`);
-    expect(tabs.map((t) => t.id)).toEqual(["game", "hq", "research", "boost", "more"]);
+    expect(tabs.map((t) => t.id)).toEqual(["game", "research", "hq", "boost", "more"]);
     // One row: every tab has the same top.
     for (const t of tabs) expect(Math.abs(t.y - tabs[0].y), t.id).toBeLessThan(1);
     // Inside the screen, in order, no overlap.

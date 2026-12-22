@@ -153,7 +153,7 @@ test("How to Play describes BACK from an HQ floor", async ({ page }) => {
   const seen = await open(page, "/more#howto", quietLate());
   await tipsOff(page);
   const nav = page.locator("[data-howto='howto-nav']");
-  await expect(nav).toContainText("BACK, or the HQ button in the bottom bar, returns you to HQ");
+  await expect(nav).toContainText("BACK, or the HQ HUB button in the bottom bar, returns you to HQ");
   await expect(nav).toContainText("BACK on HQ returns to the screen you opened it from");
   expectClean(seen);
 });

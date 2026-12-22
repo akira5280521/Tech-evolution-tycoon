@@ -6,7 +6,6 @@ import { activeChallengeGoal, businessIncomePerSecond, incomePerSecond, refining
 import StorageSheet, { amount } from "./StorageSheet";
 import { ladderOf, spaceOnScreen } from "@/lib/world";
 import { spaceNextLocked, spaceRowOpen } from "@/lib/worldSpace";
-import WorldToggle from "./WorldToggle";
 import { MOON_ROCKS_ICON, moonOf, nextMoonRockAt } from "@/lib/moonRocks";
 import { PREFS_EVENT, PREF_DEFAULTS, readPrefs, writePrefs } from "@/lib/gamePrefs";
 import { SECTIONS, makerOf, rowSection, sectionOfId, sectionOfTarget, shownSection, supplyAlerts, pendingRowId, focusRowLater } from "@/lib/sections";
@@ -183,7 +182,6 @@ export default function GameScreen() {
       <div className="game-frame">
         <div className="game-side">
           <div className="safe-x mx-auto max-w-4xl px-3 pt-2 empty:hidden">
-            <WorldToggle state={state} onSwitch={game.switchWorld} />
             {/* Moon Rocks on the Space screen (Space Age Stage 4): what you
                 have, what this Space run has earned, and when the next comes.
                 Spent in BOOST > BONUSES. E2 (Dec 21, 2026): two fixed lines,

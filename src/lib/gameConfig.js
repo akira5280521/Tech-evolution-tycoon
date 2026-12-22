@@ -1404,7 +1404,7 @@ export function nextMove(state) {
     const user = BUSINESSES[short.user].name;
     const tripled = !!state?.upgrades?.[maker.id]?.rev;
     if (!tripled && Number.isFinite(maker.revCost) && cash >= maker.revCost) {
-      return `${user} is short of ${short.key}. Buy the ${maker.name}'s x3 upgrade on the BOOST tab to make 3 times as much.`;
+      return `${user} is short of ${short.key}. Buy the ${maker.name}'s x3 upgrade on the UPGRADES tab to make 3 times as much.`;
     }
     if (!noBoss && !mst.manager && (mst.owned || 0) >= managerNeed(short.maker) && cash >= maker.managerCost) {
       return `${user} is short of ${short.key}. Hire the ${maker.managerName} so the ${maker.name} keeps making it.`;

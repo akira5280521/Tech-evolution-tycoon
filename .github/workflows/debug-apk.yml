@@ -1,0 +1,48 @@
+# Sideload test build (Andrew, Dec 22, 2026; UI redesign R1, decision G):
+# run by hand from the Actions tab ("Run workflow", pick a branch). It builds
+# a DEBUG-signed APK (Android's own debug key, made on the runner) and keeps it
+# as a workflow artifact for on-device testing. It never uses the release
+# keystore or any secret, never uploads to Google Play and never makes a
+# GitHub release.
+name: Debug APK (sideload)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - name: Build the Android web bundle
+        run: npm run android:bundle
+      - name: Copy the bundle into the Android project
+        run: npx cap sync android
+      - name: Build the debug APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew --no-daemon assemblePlayDebug
+      - name: Name the APK after the branch and commit
+        run: |
+          short=$(git rev-parse --short HEAD)
+          branch=$(echo "${GITHUB_REF_NAME}" | tr '/' '-')
+          mkdir -p out
+          cp android/app/build/outputs/apk/play/debug/*.apk "out/tet-debug-${branch}-${short}.apk"
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tet-debug-apk
+          path: out/*.apk
+          retention-days: 14

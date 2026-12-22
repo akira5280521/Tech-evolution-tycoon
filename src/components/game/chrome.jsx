@@ -1,11 +1,13 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { fullMoney } from "@/lib/fullNumber";
-import { Link, useLocation } from "@tanstack/react-router";
-import { Lightbulb } from "lucide-react";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+import { Lightbulb, Settings, TriangleAlert } from "lucide-react";
 import { hintPage, screenHint } from "@/lib/screenHint";
 import { businessIncomePerSecond, incomePerSecond, overclockOn } from "@/lib/empire";
-import { spaceOnScreen } from "@/lib/world";
-import { money, reachedEraLabel } from "@/lib/gameConfig";
+import { spaceOnScreen, spaceOpen } from "@/lib/world";
+import { money } from "@/lib/gameConfig";
+import { alertCountLabel, alertItems, eraHud } from "@/lib/hudFigures";
+import { MOON_ROCKS_ICON, moonOf } from "@/lib/moonRocks";
 import { inGameMonth } from "@/lib/research";
 import { monthName } from "@/lib/releaseMonths";
 import { PREFS_EVENT } from "@/lib/gamePrefs";
@@ -18,6 +20,7 @@ import { ItemHelp, TipCard } from "./HintSheet";
 import NewsTicker from "./NewsTicker";
 import { useGameState } from "./GameState";
 import FloorArt from "./FloorArt";
+import WorldToggle from "./WorldToggle";
 
 export function BackButton({ to = "/" }) {
   const dest = parseDest(to);
@@ -64,7 +67,7 @@ function HintBulb({ state }) {
         aria-label="Hint for this screen"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className={`hit48 absolute right-[60px] top-0.5 flex h-6 w-7 items-center justify-center border-2 ${open ? "border-[var(--game-accent)] text-[var(--game-accent)]" : "border-[var(--game-border-strong)] text-[var(--game-muted)]"} ${hint.stuck && !open ? "hint-glow" : ""}`}
+        className={`hit48 flex h-6 w-6 items-center justify-center border-2 ${open ? "border-[var(--game-accent)] text-[var(--game-accent)]" : "border-[var(--game-border-strong)] text-[var(--game-muted)]"} ${hint.stuck && !open ? "hint-glow" : ""}`}
       >
         <Lightbulb className="h-4 w-4" aria-hidden="true" />
       </button>
@@ -82,43 +85,115 @@ function HintBulb({ state }) {
   );
 }
 
+// The shared top of every screen (UI redesign R1, Andrew Dec 22, 2026):
+// a top bar (gear to SETTINGS, EARTH | SPACE with its "+$X waiting" cue, the
+// alert badge), then a 3-column stats bar: cash and income, the era (with the
+// month), and Moon Rocks once Space is open (R&D points under them; R&D
+// points take the column before that). Figures come from src/lib
+// (hudFigures.js, empire.js): nothing is summed here.
+function HudTopBar({ state }) {
+  const navigate = useNavigate();
+  const { switchWorld } = useGameState();
+  const alerts = alertItems(state, Date.now());
+  const count = alertCountLabel(alerts.length);
+  const first = alerts[0];
+  return (
+    <div data-hud-top className="relative flex h-12 items-center gap-2">
+      <button
+        type="button"
+        data-hud-gear
+        aria-label="Settings"
+        title="Settings"
+        onClick={() => navigate({ to: "/more", hash: "settings" })}
+        className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-[var(--game-border-strong)] bg-[var(--game-panel)] text-[var(--game-muted)] shadow-[2px_2px_0_0_#000] hover:text-[var(--game-accent)]"
+      >
+        <Settings className="h-5 w-5" aria-hidden="true" />
+      </button>
+      {/* The hint bulb sits beside the gear; its line opens under the bar. */}
+      {/* 4 px each side plus the row's 8 px gap: the bulb's 48 px touch
+          area stays clear of the gear and the switch. */}
+      <div className="flex shrink-0 items-center px-1">
+        <HintBulb state={state} />
+      </div>
+      <div className="min-w-0 flex-1">
+        <WorldToggle state={state} onSwitch={switchWorld} />
+      </div>
+      <button
+        type="button"
+        data-hud-alert={alerts.length}
+        aria-label={alerts.length ? `${alerts.length} thing${alerts.length === 1 ? "" : "s"} ready. Go to the first.` : "Nothing waiting"}
+        title={alerts.length ? "Ready" : "Nothing waiting"}
+        disabled={!first}
+        onClick={() => first && navigate({ to: first.to })}
+        className={`flex h-11 w-14 shrink-0 items-center justify-center gap-1 border-2 shadow-[2px_2px_0_0_#000] ${first ? "border-[var(--game-danger)] bg-[var(--game-danger)] text-white" : "border-[var(--game-border)] bg-[var(--game-panel)] text-[var(--game-dim)]"}`}
+      >
+        <TriangleAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <span data-hud-alert-count className="w-4 font-pixel text-[0.55rem] leading-4 tabular-nums">{count}</span>
+      </button>
+    </div>
+  );
+}
+
 export function CashTicker({ state, cps: given }) {
   // Space on screen (Space Age C2): Space's cash and its businesses' income;
   // Earth's plants are paused, so their share isn't in it. The era and month
   // stay Earth's (the company calendar is shared).
   const space = spaceOnScreen(state);
   const cps = space ? businessIncomePerSecond(state, Date.now()) : given;
-  const era = reachedEraLabel(state);
+  const era = eraHud(state);
   const when = inGameMonth(state);
   const oc = overclockOn(state, Date.now());
+  const rocks = spaceOpen(state);
+  const label = "font-pixel text-[0.45rem] leading-3 text-[var(--game-muted)] whitespace-nowrap";
   return (
     <div data-cash-ticker className="space-y-1">
-      <div data-cash-panel data-status-bar className="relative border-2 border-[var(--game-border-strong)] bg-[var(--game-bg-deep)] px-2 py-0.5 shadow-[3px_3px_0_0_#000]">
-        <ItemHelp kind="money" state={state} name="the money panel" className="absolute right-0 top-0 my-0" />
-        <HintBulb state={state} />
-        <div className="flex items-baseline gap-2 pr-16">
-          <span data-cash-label className="shrink-0 font-pixel text-[8px] leading-[10px] text-[var(--game-muted)]">CASH</span>
-          {space && (
-            <span data-cash-world="space" className="shrink-0 border border-[var(--game-accent)] px-1 font-pixel text-[7px] leading-[10px] text-[var(--game-accent)]">
-              SPACE
-            </span>
-          )}
-          <span data-cash data-exact={fullMoney(state.cash)} className="shrink-0 whitespace-nowrap font-term text-2xl leading-none text-[var(--game-success)] tabular-nums">{money(state.cash)}</span>
-          {/* Fixed slot: an Overclock never changes the bar's height. */}
-          <span data-overclock className="ml-auto min-w-0 flex-1 truncate whitespace-nowrap text-right font-pixel text-[0.45rem] leading-4 text-[var(--game-accent)]">
-            {oc ? `OVERCLOCKED x1.5 · ${Math.ceil((state.lab.overclockUntil - Date.now()) / 60000)} MIN LEFT` : ""}
-          </span>
+      <HudTopBar state={state} />
+      <div data-cash-panel data-status-bar className="relative grid grid-cols-[1.2fr_1fr_0.95fr_1.75rem] border-2 border-[var(--game-border-strong)] bg-[var(--game-bg-deep)] shadow-[3px_3px_0_0_#000]">
+        <div data-hud-col="cash" className="min-w-0 px-1.5 py-1">
+          {/* One fixed label slot: an Overclock takes it over, so the bar
+              never changes height. */}
+          <p className="flex h-3 items-center gap-1 overflow-hidden">
+            {oc ? (
+              <span data-overclock aria-label={`Overclocked x1.5, ${Math.ceil((state.lab.overclockUntil - Date.now()) / 60000)} min left`} className={`${label} text-[var(--game-accent)]`}>OC x1.5 · {Math.ceil((state.lab.overclockUntil - Date.now()) / 60000)}m</span>
+            ) : (
+              <>
+                <span data-cash-label className={label}>{space ? "SPACE" : "EARTH"} CASH</span>
+                {space && <span data-cash-world="space" className="sr-only">SPACE</span>}
+                <span data-overclock className="hidden" />
+              </>
+            )}
+          </p>
+          <p data-cash data-exact={fullMoney(state.cash)} className="truncate whitespace-nowrap font-term text-xl leading-6 text-[var(--game-gold,var(--game-accent))] tabular-nums">{money(state.cash)}</p>
+          <p data-cash-rate data-exact={`${fullMoney(cps)}/s`} className="truncate whitespace-nowrap font-term text-base leading-4 text-[var(--game-success)] tabular-nums">
+            <span data-cash-rate-value>+{money(cps)}/s</span>
+          </p>
         </div>
-        <div data-status-line className="flex h-[1.15em] items-baseline gap-2 pr-8 whitespace-nowrap font-term text-[clamp(12px,3.8vw,16px)] leading-[1.15] tabular-nums">
-          <span data-era-progress aria-label={era ? `Current era: ${era}` : "Current era"} className="shrink-0 text-[var(--game-muted)]">{era}</span>
-          {/* "income" wraps onto a clipped second line when the bar is too
-              narrow, so the rate shows whole ("$1.70M/s") instead of "$1.70M/s i…". */}
-          <span data-cash-rate data-exact={`${fullMoney(cps)}/s`} className="flex h-[1.15em] min-w-0 flex-1 flex-wrap overflow-hidden text-[var(--game-success)]">
-            <span data-cash-rate-value className="min-w-0 truncate">{money(cps)}/s</span>
-            <span data-cash-rate-word className="pl-[0.5ch]"> income</span>
-          </span>
-          <span data-rd-points aria-label={`R&D points: ${rdPoints(state.data)}`} className="shrink-0 text-[var(--game-accent)]">R&amp;D {rdPoints(state.data)}</span>
-          <span data-calendar-month data-month={when.month} className="shrink-0 text-[var(--game-fg)]">{monthName(when.month)} {when.year}</span>
+        <div data-hud-col="era" className="min-w-0 border-l-2 border-[var(--game-border)] px-1.5 py-1">
+          <p className="flex h-3 items-center gap-1 overflow-hidden">
+            <span className={label}>ERA</span>
+            <span data-calendar-month data-month={when.month} className={`${label} text-[var(--game-fg)]`}>{monthName(when.month)} {when.year}</span>
+          </p>
+          <p data-era-progress aria-label={era.decade ? `Current era: ${era.decade}, ${era.name}` : "Current era"} className="truncate whitespace-nowrap font-term text-xl leading-6 text-[var(--game-fg)] tabular-nums">{era.decade}</p>
+          <p data-era-name className="truncate whitespace-nowrap font-term text-base leading-4 text-[var(--game-muted)]">{era.name}</p>
+        </div>
+        <div data-hud-col={rocks ? "moon" : "rd"} className="min-w-0 border-l-2 border-[var(--game-border)] px-1.5 py-1">
+          <p className="flex h-3 items-center overflow-hidden">
+            <span className={label}>{rocks ? "MOON ROCKS" : "R&D POINTS"}</span>
+          </p>
+          {rocks ? (
+            <p data-hud-moon className="flex items-center gap-1 truncate whitespace-nowrap font-term text-xl leading-6 text-[var(--game-accent)] tabular-nums">
+              <img src={MOON_ROCKS_ICON} alt="" width={16} height={16} className="pixel-art h-4 w-4 shrink-0" />
+              {money(moonOf(state).have).replace(/^\$/, "")}
+            </p>
+          ) : (
+            <p aria-hidden="true" className="truncate whitespace-nowrap font-term text-xl leading-6 text-[var(--game-accent)] tabular-nums">{rdPoints(state.data)}</p>
+          )}
+          <p data-rd-points aria-label={`R&D points: ${rdPoints(state.data)}`} className="truncate whitespace-nowrap font-term text-base leading-4 text-[var(--game-muted)] tabular-nums">R&amp;D {rdPoints(state.data)}</p>
+        </div>
+        {/* Its own narrow column, so the hint bulb and the help mark never
+            cover a figure. */}
+        <div data-hud-col="help" className="flex flex-col items-center justify-start border-l-2 border-[var(--game-border)] py-0.5">
+          <ItemHelp kind="money" state={state} name="the money panel" className="my-0" />
         </div>
       </div>
       <NewsTicker state={state} />
@@ -240,7 +315,7 @@ export default function ScreenShell({ title, subtitle, children, backTo, titleIc
       <header className="safe-x border-b-2 border-[var(--game-border)] bg-[var(--game-bg)] px-3 pb-3 pt-2">
         <div className="mx-auto max-w-4xl">
           {/* The floor bar only on screens that are HQ floors (not MORE > SETTINGS / HOW TO PLAY). */}
-          {title !== HUB_LABEL && floorForPath(location.pathname) && <Breadcrumb title={title} />}
+          {floorForPath(location.pathname) && floorForPath(location.pathname) !== "hq" && <Breadcrumb title={title} />}
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-center gap-2.5">
               {titleIcon && (

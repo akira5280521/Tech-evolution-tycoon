@@ -500,6 +500,11 @@ img[src*="/icons/"] {
     overflow-y: auto;
   }
 
+  /* The bottom status line (UI redesign R1) has no room on the side rail. */
+  .safe-nav .tab-status {
+    display: none;
+  }
+
   .game-root,
   .screen-shell {
     padding-bottom: 0.75rem;

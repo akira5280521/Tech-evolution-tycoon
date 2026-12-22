@@ -98,7 +98,7 @@ test("CASH box shows cash and income only, with a fixed height; the locked era s
   let seen = await go(page, beforeIcs(23_900));
   const panel = page.locator("[data-cash-panel]");
   await expect(panel).not.toContainText("earned this run");
-  await expect(page.locator("[data-cash-rate]")).toContainText("/s income");
+  await expect(page.locator("[data-cash-rate]")).toContainText(/^\+\$.+\/s$/);
   const h = (await panel.boundingBox()).height;
   // The locked era waits at the end of the TECH list.
   await expect.poll(async () => {
@@ -129,8 +129,10 @@ test("the CASH box keeps the same height while an Overclock is running", async (
   const page2 = await context.newPage();
   seen = await go(page2, { ...base, lab: { ...(base.lab || {}), overclockUntil: Date.now() + 8 * 60 * 1000 } });
   const panel2 = page2.locator("[data-cash-panel]");
-  await expect(panel2.locator("[data-overclock]")).toContainText("OVERCLOCKED x1.5");
-  await expect(panel2.locator("[data-overclock]")).toContainText("MIN LEFT");
+  // UI redesign R1: the short form fits the cash column; the full words are
+  // its accessible name.
+  await expect(panel2.locator("[data-overclock]")).toHaveText(/^OC x1\.5 · \d+m$/);
+  await expect(panel2.locator("[data-overclock]")).toHaveAttribute("aria-label", /^Overclocked x1\.5, \d+ min left$/);
   expect((await panel2.boundingBox()).height).toBe(h);
   expectClean(seen);
 });

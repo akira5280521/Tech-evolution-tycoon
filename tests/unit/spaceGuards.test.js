@@ -258,3 +258,78 @@ test("the welcome-back report gets the parked Space pay and its Moon Rocks", asy
   assert.ok(Array.isArray(r2.earth.rows));
   assert.equal(spaceOnScreen(sp), true, "back on Space after the Earth replay");
 });
+
+// Space Age E2 (Andrew, Dec 21, 2026): UI quick wins.
+
+test("parkedOwed: Space parked is exact and pays nothing; Earth parked is an estimate", async () => {
+  const { parkedOwed, enterWorld } = await import("../../src/lib/world.js");
+  const s = earthRun();
+  s.worlds.space.paidTo = 1_000;
+  const before = JSON.stringify(s.worlds.space);
+  const owed = parkedOwed(s, 1_000 + 3600e3);
+  assert.equal(owed.id, "space");
+  assert.equal(owed.exact, true);
+  assert.equal(owed.ms, 3600e3);
+  assert.ok(owed.amount > 0);
+  assert.equal(JSON.stringify(s.worlds.space), before, "nothing paid or moved");
+  // The switch then pays exactly that.
+  const cash = s.worlds.space.cash;
+  const out = enterWorld(s, "space", 1_000 + 3600e3);
+  assert.ok(Math.abs(out.paid - owed.amount) <= owed.amount * 1e-9);
+  assert.ok(Math.abs(s.cash - cash - owed.amount) <= owed.amount * 1e-9);
+  // Earth parked: an estimate, nothing paid.
+  s.worlds.earth.paidTo = 1_000 + 3600e3;
+  const earthBefore = JSON.stringify(s.worlds.earth);
+  const e = parkedOwed(s, 1_000 + 2 * 3600e3);
+  assert.equal(e.id, "earth");
+  assert.equal(e.exact, false);
+  assert.ok(e.amount > 0);
+  assert.equal(JSON.stringify(s.worlds.earth), earthBefore);
+  assert.equal(spaceOnScreen(s), true);
+  // Nothing parked yet / no Space world.
+  assert.equal(parkedOwed(freshState(0), 5), null);
+  const just = earthRun();
+  just.worlds.space.paidTo = 9_000;
+  assert.deepEqual(parkedOwed(just, 9_000), { id: "space", amount: 0, ms: 0, exact: true });
+});
+
+test("coming back to Earth gives overdue dilemma, bubble and windfall a 60 s grace", async () => {
+  const { enterWorld, graceEarthEvents, RETURN_GRACE_MS } = await import("../../src/lib/world.js");
+  assert.equal(RETURN_GRACE_MS, 60_000);
+  const s = onSpace();
+  const now = 10 * 3600e3;
+  s.worlds.earth.paidTo = now - 60_000;
+  s.nextDilemmaAt = now - 5 * 60_000;
+  s.nextBubbleAt = now + 20_000;
+  s.nextWindfallAt = now + 10 * 60_000;
+  enterWorld(s, "earth", now);
+  assert.equal(spaceOnScreen(s), false);
+  assert.equal(s.nextDilemmaAt, now + 60_000);
+  assert.equal(s.nextBubbleAt, now + 60_000);
+  assert.equal(s.nextWindfallAt, now + 10 * 60_000, "later ones keep their time");
+  // Unset clocks (0) stay unset; going to Space adds no grace.
+  const t = { nextDilemmaAt: 0, nextBubbleAt: undefined, nextWindfallAt: 5 };
+  graceEarthEvents(t, 100);
+  assert.deepEqual(t, { nextDilemmaAt: 0, nextBubbleAt: undefined, nextWindfallAt: 60_100 });
+  const e = earthRun();
+  e.worlds.space.paidTo = now;
+  e.nextDilemmaAt = now - 1;
+  enterWorld(e, "space", now);
+  assert.equal(e.nextDilemmaAt, now - 1);
+});
+
+test("Space managers never count for Earth's manager stat", async () => {
+  const { countManagers, ensureManagersHired } = await import("../../src/lib/empire.js");
+  const earth = earthRun();
+  const space = onSpace();
+  assert.equal(countManagers(space), countManagers(earth));
+  assert.equal(countManagers(earth), 8);
+  const fresh = freshState(0);
+  fresh.singularities = 1;
+  ensureSpace(fresh);
+  fresh.worlds.space.biz.forEach((st) => Object.assign(st, { owned: 1, manager: true }));
+  switchWorld(fresh, "space");
+  fresh.managersHired = 0;
+  ensureManagersHired(fresh);
+  assert.equal(fresh.managersHired, 0);
+});

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { resetFullShown } from "@/lib/empire";
 import { resetShortHold, shortBusy } from "@/lib/shortHold";
 import { toast } from "sonner";
+import { awayLabel } from "@/lib/awayReport";
 import { applyBriefing } from "@/lib/briefing";
 import { readMoonRocks, buyMoonBoost, moonOf } from "@/lib/moonRocks";
 import { activeWorldOf, earthView, enterWorld, ensureSpace, ladderOf, payParked, paySpaceOnScreen, saveWorlds, spaceAwayBlock, spaceOnScreen, switchWorld } from "@/lib/world";
@@ -1588,8 +1589,11 @@ export function useGame() {
     },
     switchWorld: (id) => {
       const s = stateRef.current;
-      if (!enterWorld(s, id, Date.now())) return false;
+      const entered = enterWorld(s, id, Date.now());
+      if (!entered) return false;
       resetDisplayHolds();
+      // What the world just earned while parked (Space Age E2).
+      if (entered.paid > 0) toast(`${id === "space" ? "SPACE" : "EARTH"}: +${money(entered.paid)}`, { description: `Earned while parked for ${awayLabel(entered.ms)}, at half speed.` });
       saveNow();
       bump();
       return true;

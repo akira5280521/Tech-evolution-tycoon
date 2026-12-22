@@ -145,13 +145,72 @@ releases were dropped on Dec 8, 2026. The last GitHub release is v0.0.15.
 - **#259** Cleanup: committed graphics proofs removed, 9 approved Space
   icons staged (not wired), roadmap and names doc refreshed (Dec 18).
 
-### Next release: 0.0.39
+### Next release: 0.0.39 (shipped)
 
 Andrew decided on Dec 17, 2026 to cut **0.0.39** right after **#258**
 (4F machine room motion, Claude) merged. **#258** is merged on `e975793`
 (Dec 17, 2026). **#259** and **#260** merged on Dec 18, 2026 (main
 `37a5e39`). 0.0.39 carries #250-#260 and is cut from main `37a5e39`
-(Dec 18, 2026).
+(Dec 18, 2026). The 0.0.39 bump (**#262**) merged on Dec 18, 2026.
+
+### Merged since 0.0.39 (on main, for 0.0.40)
+
+- **#261** G Lobby: decade motion layers (cat, floor indicator, clock,
+  door light) (Dec 18).
+- **#263** B1 Archives & Museum: archive boxes, decade case lamps,
+  archivist at the reader (Dec 18).
+- **#264** 2F R&D Lab: bench props by research done; scopes, lamp and
+  scientist while research runs (Dec 18).
+- **#265** 5F Executive Suite: banker's lamp and rolling ticker tied to
+  boosts (Dec 18).
+- **#266** Room motion audit: servers, storage and mine hold frame 0 with
+  reduce motion or Room animations off; mine stops when not running
+  (Dec 18).
+- **#267** Servers room: idle motion stops when machines aren't running;
+  4F amber pulse when short of power or cooling (Dec 18).
+- **#268** 1979 8086 S-100 board and NuBus/MCA cards for the Mac II and
+  the PS/2 Model 50 (Dec 18).
+- **#269** v5 SotN icons for the #268 parts (Dec 18).
+- **#270** 4F AI Wing: the cluster's layered room (Dec 18).
+- **#271** Server/Home PC R&D gaps filled, NuBus/MCA sound & storage
+  cards, legacy 1970s PSU v19 save fixture (Dec 18).
+- **#272** Space Age Stage 1: run code reads the ladder through
+  `ladderOf(state)` (Dec 18).
+- **#273** UI polish: toasts above the tab bar, room-frame NO POWER/SHORT
+  pill, ROOM STATUS contrast, stepped ticker fade, tabular figures
+  (Dec 19).
+- **#274** Space Age Stage 2: two worlds in the save behind the first
+  fork (Dec 19).
+- **#275** 2022 immersion tank prop in the 4F AI Wing (Dec 20).
+- **#276** v5 SotN icons for the #271 NuBus/MCA cards (Dec 20).
+- **#277** Servers room: isolated Cray-1 plinth lamp dimming (Dec 20).
+- **#278**, **#279** Space Age Stage 3: Earth-only guards, world
+  switching, EARTH | SPACE switch, Space rows, tip and guide (Dec 20).
+- **#280** Approved Moon Rocks v5 icon staged for Space Age Stage 4
+  (Dec 20).
+- **#281** Space Age Stage 4: Moon Rocks, with permanent Earth boosts
+  (Dec 20).
+- **#282** 0.0.40 quick wins: mine riser LEDs follow SHORT, X-MP plinth
+  lamp dimming, 9 v5 icons locked, b-scp200b board front (Dec 21).
+- **#283** Space Age E1 fixes: badges, news era, BOOST gating, Earth
+  cash, welcome-back SPACE (Dec 21).
+- **#284** HQ Christmas overlay for the Lobby, 2F R&D Lab and B1, with
+  the Holiday decorations setting (Dec 21).
+- **#285** In-game crash reporter: crash reports kept on the device,
+  copied from the crash screen or MORE > SETTINGS > ABOUT > CRASH
+  REPORTS, nothing sent (Dec 21).
+- **#286** Bespoke v5 SotN icons for the 7 Home PC R&D gap parts
+  (Dec 21).
+- **#287** Space Age E2 UI quick wins: moon chip, switch toast, waiting
+  cue, 60 s grace, BOOST header, managers (Dec 21).
+- **#288** Pre-0.0.40 copy polish: live HQ directory in How to Play,
+  crash reporter and Space cue help, crash copy-fail wording (Dec 21).
+
+### Next release: 0.0.40
+
+0.0.40 carries #261 and #263-#288 and is cut from main `97ebcd3`
+(Dec 21, 2026). It ships only as a Google Play AAB to closed testing,
+with no sideload APK or GitHub release.
 
 ### Approved work in progress (Dec 17, 2026)
 
@@ -167,8 +226,8 @@ Each is its own branch and PR, and nothing merges without Andrew's OK.
   `art/staging/graphics-v5-grok/proofs/` files, stages the 9 approved
   Space-tier v5 icons under `art/staging/space-v5-grok/` without wiring
   them, and refreshes this roadmap and `docs/closed-testing-names.md`.
-- **After 0.0.39: hardware gaps** (approved Dec 17, 2026, separate scoped
-  PR): a 1979-era 8086 S-100 CPU board, so the 1978 Chipwright 8086 does not
+- **After 0.0.39: hardware gaps** (approved Dec 17, 2026; merged in
+  **#268** and **#271**, Dec 18, 2026): a 1979-era 8086 S-100 CPU board, so the 1978 Chipwright 8086 does not
   wait until 1982 for a board, and NuBus and MCA cards for the Mac II and
   the PS/2 Model 50.
 
@@ -186,12 +245,13 @@ Each is its own branch and PR, and nothing merges without Andrew's OK.
   `progressMs` line) and the two different away caps
   (up to 48h+ on load and hide/show, 24h on a visible stall or clock jump).
 
-### Space Age: on hold
+### Space Age: built for 0.0.40
 
 The 9 Space-tier v5 icons are approved as-is (Dec 17, 2026) and staged in
 `art/staging/space-v5-grok/`. Wiring them into `public/icons/space/`
-waits on Space Age Stage 3. Moon Rocks and `src/lib/worldSpace.js` are on
-hold: do not wire them until Andrew decides the Space Age calls.
+waited on Space Age Stage 3. Space Age Stages 1-4 are now merged (#272,
+#274, #278, #279, #281), including the EARTH | SPACE switch and Moon
+Rocks, with the E1 and E2 follow-ups (#283, #287).
 
 ### Earlier queued work (after 0.0.36), status on Dec 17, 2026
 

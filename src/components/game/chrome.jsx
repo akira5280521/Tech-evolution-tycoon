@@ -105,7 +105,7 @@ function HudTopBar({ state }) {
         aria-label="Settings"
         title="Settings"
         onClick={() => navigate({ to: "/more", hash: "settings" })}
-        className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-[var(--game-border-strong)] bg-[var(--game-panel)] text-[var(--game-muted)] shadow-[2px_2px_0_0_#000] hover:text-[var(--game-accent)]"
+        className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-[var(--game-border-strong)] bg-[var(--game-panel)] text-[var(--game-muted)] shadow-[2px_2px_0_0_#000] hover:text-[var(--game-accent)]"
       >
         <Settings className="h-5 w-5" aria-hidden="true" />
       </button>
@@ -125,7 +125,7 @@ function HudTopBar({ state }) {
         title={alerts.length ? "Ready" : "Nothing waiting"}
         disabled={!first}
         onClick={() => first && navigate({ to: first.to })}
-        className={`flex h-11 w-14 shrink-0 items-center justify-center gap-1 border-2 shadow-[2px_2px_0_0_#000] ${first ? "border-[var(--game-danger)] bg-[var(--game-danger)] text-white" : "border-[var(--game-border)] bg-[var(--game-panel)] text-[var(--game-dim)]"}`}
+        className={`flex h-12 w-14 shrink-0 items-center justify-center gap-1 border-2 shadow-[2px_2px_0_0_#000] ${first ? "border-[var(--game-danger)] bg-[var(--game-danger)] text-white" : "border-[var(--game-border)] bg-[var(--game-panel)] text-[var(--game-dim)]"}`}
       >
         <TriangleAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
         <span data-hud-alert-count className="w-4 font-pixel text-[0.55rem] leading-4 tabular-nums">{count}</span>

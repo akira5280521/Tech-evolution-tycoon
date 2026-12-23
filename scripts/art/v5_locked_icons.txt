@@ -687,6 +687,7 @@ public/icons/museum/ms-superlight.png
 public/icons/museum/ms-wooden.png
 public/icons/ofcopper.png
 public/icons/paper.png
+public/icons/parts/aisle92.png
 public/icons/parts/alder6990.png
 public/icons/parts/alder7970.png
 public/icons/parts/alpha8400.png
@@ -721,6 +722,10 @@ public/icons/parts/ddr5_128.png
 public/icons/parts/ddr5_64.png
 public/icons/parts/deepblue.png
 public/icons/parts/disk10k.png
+public/icons/parts/disk1301.png
+public/icons/parts/disk2314.png
+public/icons/parts/disk3340.png
+public/icons/parts/disk3350.png
 public/icons/parts/disk3380.png
 public/icons/parts/disk3390.png
 public/icons/parts/dl380.png
@@ -748,6 +753,7 @@ public/icons/parts/ibm7090.png
 public/icons/parts/immersion.png
 public/icons/parts/iodrive.png
 public/icons/parts/kcomputer.png
+public/icons/parts/l-10gbe.png
 public/icons/parts/l-3705.png
 public/icons/parts/l-ags.png
 public/icons/parts/l-cat5000.png
@@ -765,6 +771,7 @@ public/icons/parts/l-tokenring.png
 public/icons/parts/labfan.png
 public/icons/parts/liquid.png
 public/icons/parts/lto1.png
+public/icons/parts/lto3.png
 public/icons/parts/mark1.png
 public/icons/parts/mgset.png
 public/icons/parts/microvax.png
@@ -782,9 +789,11 @@ public/icons/parts/pod.png
 public/icons/parts/psu1200.png
 public/icons/parts/psu1600.png
 public/icons/parts/psu400.png
+public/icons/parts/psu550.png
 public/icons/parts/psu750.png
 public/icons/parts/psuAT.png
 public/icons/parts/r710.png
+public/icons/parts/ra81.png
 public/icons/parts/rack-4u8.png
 public/icons/parts/rack-t12.png
 public/icons/parts/rack-t6.png
@@ -823,9 +832,16 @@ public/icons/parts/sc-x5570.png
 public/icons/parts/sc-zeon400.png
 public/icons/parts/sm-2361.png
 public/icons/parts/sm-core.png
+public/icons/parts/sm-cray1mem.png
+public/icons/parts/sm-cray2mem.png
+public/icons/parts/sm-ddr2rdimm.png
+public/icons/parts/sm-ddr3lrdimm.png
 public/icons/parts/sm-ddr3r.png
+public/icons/parts/sm-ddr4rdimm.png
+public/icons/parts/sm-ddrrdimm.png
 public/icons/parts/sm-fbdimm.png
 public/icons/parts/sm-mos145.png
+public/icons/parts/sm-optanepmem.png
 public/icons/parts/sm-rdimm.png
 public/icons/parts/smartups.png
 public/icons/parts/ssd2t.png
@@ -839,6 +855,7 @@ public/icons/parts/tab601.png
 public/icons/parts/tandem.png
 public/icons/parts/tape.png
 public/icons/parts/tape3480.png
+public/icons/parts/tcm3081.png
 public/icons/parts/tensorA100.png
 public/icons/parts/tensorB200.png
 public/icons/parts/tensorH100.png

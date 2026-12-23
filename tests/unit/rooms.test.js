@@ -62,15 +62,16 @@ test("Start, Mid and Maxed bench rooms pick the in-era parts the player owns", (
   assert.equal(generatorOwned(start, "homepc"), 1);
   assert.equal(pickVariant(start, slot("case-primary"), "bench")?.unlockId, "k-atdesk");
   assert.equal(pickVariant(start, slot("monitor"), "bench")?.unlockId, "y-5151");
-  assert.equal(pickVariant(start, slot("cat"), "bench")?.x, 177);
-  assert.equal(pickVariant(start, slot("cat"), "bench")?.y, 88);
+  // The shared 25 px cat (Dec 22, 2026): lying at the start, same floor line.
+  assert.equal(pickVariant(start, slot("cat"), "bench")?.x, 176);
+  assert.equal(pickVariant(start, slot("cat"), "bench")?.y, 92);
   assert.equal(pickVariant(start, slot("case-babyat"), "bench"), null);
   assert.equal(pickVariant(start, slot("mat"), "bench"), null);
 
   const mid = at(50, { "k-atdesk": 1, "k-attower": 1, "y-5151": 1, "y-8513": 1, "h-586fan": 1, "p-at230": 1 });
   assert.equal(pickVariant(mid, slot("case-primary"), "bench")?.unlockId, "k-attower");
   assert.equal(pickVariant(mid, slot("monitor"), "bench")?.unlockId, "y-8513");
-  assert.equal(pickVariant(mid, slot("cat"), "bench")?.x, 266);
+  assert.equal(pickVariant(mid, slot("cat"), "bench")?.x, 268);
   assert.equal(pickVariant(mid, slot("mat"), "bench")?.sprite.includes("mat.png"), true);
   // Owning the later tower is not enough before the milestone, or without the part.
   const earlyTower = at(1, { "k-attower": 1, "y-5151": 1 });
@@ -87,8 +88,8 @@ test("Start, Mid and Maxed bench rooms pick the in-era parts the player owns", (
   assert.equal(pickVariant(maxed, slot("case-babyat"), "bench")?.unlockId, "k-babyat");
   assert.equal(pickVariant(maxed, slot("case-atdesk-closed"), "bench")?.unlockId, "k-atdesk");
   assert.equal(pickVariant(maxed, slot("drive-cp3044"), "bench")?.unlockId, "d-cp3044");
-  assert.equal(pickVariant(maxed, slot("cat"), "bench")?.x, 266);
-  assert.equal(pickVariant(maxed, slot("cat"), "bench")?.y, 84);
+  assert.equal(pickVariant(maxed, slot("cat"), "bench")?.x, 268);
+  assert.equal(pickVariant(maxed, slot("cat"), "bench")?.y, 76);
 });
 
 test("a flavor object uses the generator count, not a fake part id", () => {

@@ -50,6 +50,10 @@ export function isChristmasSeason(now = new Date()) {
 export function christmasOn(now = new Date(), pref = "auto", search = undefined) {
   const url = xmasUrlOverride(search);
   if (url) return url === "on";
+  // Dev / tester check for the July overlay: ?summer=on hides Christmas so the
+  // two never stack (only matters in December or with Holiday decorations ON).
+  // An explicit ?xmas=on above still wins.
+  if (summerUrlOverride(search) === "on") return false;
   const p = normalizeChristmasPref(pref);
   if (p === "on") return true;
   if (p === "off") return false;
@@ -162,6 +166,9 @@ export function activeSeason(now = new Date(), pref = "auto", search = undefined
   // ?spring=on forces Spring / Easter, so the Q1 overlay steps aside (never
   // two holidays at once).
   if (springUrlOverride(search) === "on" && !christmasOn(now, pref, search)) return null;
+  // ?summer=on forces July 4th, so the Q1 overlay steps aside (never two
+  // holidays at once) unless Christmas is showing instead.
+  if (summerUrlOverride(search) === "on" && !christmasOn(now, pref, search)) return null;
   if (normalizeChristmasPref(pref) !== "auto") return null;
   return q1SeasonOn(now);
 }
@@ -290,6 +297,14 @@ export function springOn(now = new Date(), pref = "auto", search = undefined) {
   // An explicit ?season=newyear|valentine|patrick wins over ?spring=on.
   const q1 = seasonUrlOverride(search);
   if (q1 && q1 !== "off") return false;
+  // ?summer=on forces July 4th, so Spring / Easter steps aside (never two
+  // holidays at once) unless Christmas is showing instead.
+  if (
+    url !== "on" &&
+    summerUrlOverride(search) === "on" &&
+    !christmasOn(now, pref, search)
+  )
+    return false;
   // ?spring=on forces Spring / Easter on, but still never stacks on December.
   if (url === "on") return !christmasOn(now, pref, search);
   if (normalizeChristmasPref(pref) === "off") return false;
@@ -329,5 +344,128 @@ export function benchSpringEars(catSprite) {
   if (catSprite.endsWith("/cat-start.png"))
     return springEarsAt(ROOM_CATS["3f-start"]);
   if (catSprite.endsWith("/cat.png")) return springEarsAt(ROOM_CATS["3f"]);
+  return null;
+}
+
+// July 4th / Summer HQ decorations (seasonal prep, Dec 23, 2026): transparent
+// red, white and blue pennant bunting on the HQ Lobby (G), B1 Archives &
+// Museum, 5F Executive Suite, 2F R&D Lab and 3F Workbench, with an Uncle Sam
+// top hat on each sitting cat (a straw boater on the 3F starter cat lying on
+// the bench). Same rules as Christmas: the Holiday decorations setting
+// (Auto / On / Off) and a ?summer=on|off dev override.
+//
+//   Auto  on from Jul 1 to Jul 31 by the device's local calendar date.
+//   On    always on.   Off  always off.
+//   ?summer=on / ?summer=off in the page URL wins over both.
+// Christmas keeps priority: when the Christmas overlay shows (December in
+// Auto, or Holiday decorations ON), the summer overlay stays hidden, unless
+// ?summer=on asks for the summer overlay (then Christmas hides instead).
+export const SUMMER_FRAMES = ["a", "b", "c", "d"];
+// Same ~0.95 s step as the Christmas twinkle: a few sparkles change in place.
+export const SUMMER_STEP_MS = XMAS_STEP_MS;
+export const SUMMER_DIR = "/rooms/hq/summer";
+export const SUMMER_ROOMS = ["lobby", "b1", "5f", "2f", "3f"];
+export const SUMMER_SIZES = Object.freeze({
+  lobby: { w: 360, h: 240 },
+  b1: { w: 360, h: 200 },
+  "5f": { w: 360, h: 200 },
+  "2f": { w: 360, h: 200 },
+  "3f": { w: 360, h: 200 },
+});
+
+export function summerUrlOverride(search) {
+  let s = search;
+  if (s === undefined) {
+    if (typeof window === "undefined") return null;
+    s = window.location.search || "";
+    const hash = window.location.hash || "";
+    const q = hash.indexOf("?");
+    if (!s && q >= 0) s = hash.slice(q);
+  }
+  if (!s) return null;
+  try {
+    const v = new URLSearchParams(String(s).replace(/^[^?]*\?/, "")).get("summer");
+    const k = v === null ? null : v.trim().toLowerCase();
+    return k === "on" || k === "off" ? k : null;
+  } catch {
+    return null;
+  }
+}
+
+// Is July on the local calendar? Jul 1 (month 6, day 1) to Jul 31.
+export function isSummerSeason(now = new Date()) {
+  const d = now instanceof Date ? now : new Date(now);
+  return !Number.isNaN(d.getTime()) && d.getMonth() === 6;
+}
+
+// Should the HQ summer overlay show?
+// URL override > Holiday decorations setting > July date gate (Auto),
+// and never on top of the Christmas overlay.
+export function summerOn(now = new Date(), pref = "auto", search = undefined) {
+  const url = summerUrlOverride(search);
+  let want;
+  if (url) want = url === "on";
+  else {
+    const p = normalizeChristmasPref(pref);
+    // Holiday decorations ON pins Christmas all year; summer only shows then
+    // if Christmas is switched off by its own ?xmas=off override.
+    want = p === "on" ? xmasUrlOverride(search) === "off" : p === "off" ? false : isSummerSeason(now);
+  }
+  if (!want) return false;
+  // ?xmas=on always wins (never two holidays).
+  if (xmasUrlOverride(search) === "on") return false;
+  // An explicit ?season=newyear|valentine|patrick wins over ?summer=on.
+  const q1 = seasonUrlOverride(search);
+  if (q1 && q1 !== "off") return false;
+  // ?spring=on forces Spring / Easter, so summer steps aside unless Christmas
+  // would be showing (then spring itself steps aside).
+  // An explicit ?spring=on wins over the July overlay.
+  if (springUrlOverride(search) === "on" && !christmasOn(now, pref, search)) return false;
+  if (url === "on") return true;
+  return !christmasOn(now, pref, search);
+}
+
+export function summerOverlaySrc(room, frame = 0) {
+  const f = SUMMER_FRAMES[((frame % 4) + 4) % 4];
+  return SUMMER_DIR + "/summer-" + room + "-" + f + ".png";
+}
+export const SUMMER_CAT_HAT_SRC = SUMMER_DIR + "/summer-cat-hat.png";
+export const SUMMER_LIE_HAT_SRC = SUMMER_DIR + "/summer-cat-lie-hat.png";
+// 10x7 Uncle Sam top hat; 11x4 straw boater for the lying cat.
+export const SUMMER_CAT_HAT_SIZE = Object.freeze({ w: 10, h: 7 });
+export const SUMMER_LIE_HAT_SIZE = Object.freeze({ w: 11, h: 4 });
+// Top-left from the sitting cat's top-left: x + 2 like the Santa hat, one row
+// higher (y - 4) so the 7-row hat's brim lands where the 6-row Santa brim does.
+export const SUMMER_HAT_OFFSET = Object.freeze({ x: 2, y: -4 });
+// Straw boater on the lying starter cat: over its head at the left end.
+export const SUMMER_LIE_HAT_OFFSET = Object.freeze({ x: -1, y: -3 });
+
+// Hat positions come from the shared cat spots (src/lib/roomCast.js), so the
+// summer hats stay on the 25 px cat wherever it sits.
+export function summerSitHatAt(spot) {
+  const box = catBox(spot);
+  return { x: box.x + SUMMER_HAT_OFFSET.x, y: box.y + SUMMER_HAT_OFFSET.y };
+}
+export function summerLieHatAt(spot) {
+  const box = catBox(spot);
+  return { x: box.x + SUMMER_LIE_HAT_OFFSET.x, y: box.y + SUMMER_LIE_HAT_OFFSET.y };
+}
+
+// Lobby desk cat hat, per decade (the cat moves between decade pictures).
+export const SUMMER_LOBBY_HAT_POS = Object.freeze(
+  Object.fromEntries(
+    Object.keys(ROOM_CATS)
+      .filter((k) => k.startsWith("lobby-"))
+      .map((k) => [Number(k.slice(6, 10)), Object.freeze(summerSitHatAt(ROOM_CATS[k]))]),
+  ),
+);
+export function summerLobbyHatPos(decade) {
+  return SUMMER_LOBBY_HAT_POS[decade] || SUMMER_LOBBY_HAT_POS[1970];
+}
+
+// Which 3F bench cat is drawn: its sprite tells the pose (null = no cat yet).
+export function summerBenchCatPose(sprite) {
+  if (sprite === "/rooms/bench/sprites/cat-start.png") return "lie";
+  if (sprite === "/rooms/bench/sprites/cat.png") return "sit";
   return null;
 }

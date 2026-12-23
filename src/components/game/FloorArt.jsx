@@ -10,6 +10,7 @@ import { useGameState } from "./GameState";
 import HqChristmasOverlay from "./HqChristmasOverlay";
 import HqSeasonalOverlay from "./HqSeasonalOverlay";
 import HqSpringOverlay from "./HqSpringOverlay";
+import HqSummerOverlay from "./HqSummerOverlay";
 
 const frame = "border-2 border-[var(--game-border-strong)]";
 
@@ -87,6 +88,8 @@ export function LayeredRoom({ floor, room, state, className, framed = true }) {
         {(room === "2f" || room === "b1") && <HqSeasonalOverlay floor={room} />}
         {/* Spring / Easter decorations on 2F, B1 and 5F: separate transparent layer. */}
         {(room === "2f" || room === "b1" || room === "5f") && <HqSpringOverlay room={room} />}
+        {/* July HQ summer decorations on B1, 5F and 2F: separate transparent layer over the prop layers. */}
+        {(room === "b1" || room === "5f" || room === "2f") && <HqSummerOverlay floor={room} />}
       </div>
     </div>
   );
@@ -110,6 +113,8 @@ export default function FloorArt({ floor, className = "h-24" }) {
           <HqSeasonalOverlay floor="5f" />
           {/* Spring / Easter decorations on the 5F Executive Suite: same separate layer. */}
           <HqSpringOverlay room="5f" />
+          {/* July HQ summer decorations on the 5F Executive Suite: same separate layer. */}
+          <HqSummerOverlay floor="5f" />
         </div>
       </div>
     );

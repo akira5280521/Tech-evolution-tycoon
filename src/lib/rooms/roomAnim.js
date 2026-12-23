@@ -170,9 +170,26 @@ export const COOLANT_STRIPS = {
 export function coolantStrip(spriteUrl) {
   return COOLANT_STRIPS[spriteUrl]?.strip || null;
 }
-// Any strip a placed sprite gets from these registries (fan, then coolant).
+// Machine-room cooling and power sprites that used to stand still (Draft PR B,
+// scripts/art/cooling_power_strips.py): the rack fan's blades turn behind its
+// fixed cross guard, the room air conditioner's fan turns behind its guard, the
+// motor-generator set's two run lamps breathe, and the Freon unit's louvre slots
+// shimmer in place. 24 frames on the shared room clock; frame 0 is the resting
+// pose (the still itself for mgset and freon), which reduced motion holds.
+export const COOLING_POWER_STRIPS = {
+  "/rooms/servers/sprites/labfan.png": { strip: "/rooms/servers/sprites/labfan-strip.png", what: "fan blades behind the cross guard" },
+  "/rooms/servers/sprites/mgset.png": { strip: "/rooms/servers/sprites/mgset-strip.png", what: "two run lamps breathing" },
+  "/rooms/servers/sprites/roomac.png": { strip: "/rooms/servers/sprites/roomac-strip.png", what: "fan blades behind the guard" },
+  "/rooms/servers/sprites/roomac-floor.png": { strip: "/rooms/servers/sprites/roomac-floor-strip.png", what: "fan blades behind the guard" },
+  "/rooms/servers/sprites/freon.png": { strip: "/rooms/servers/sprites/freon-strip.png", what: "cool shimmer in the louvre slots" },
+};
+export function coolingPowerStrip(spriteUrl) {
+  return COOLING_POWER_STRIPS[spriteUrl]?.strip || null;
+}
+// Any strip a placed sprite gets from these registries (fan, then coolant,
+// then the cooling / power strips).
 export function spriteStrip(spriteUrl) {
-  return fanStrip(spriteUrl) || coolantStrip(spriteUrl);
+  return fanStrip(spriteUrl) || coolantStrip(spriteUrl) || coolingPowerStrip(spriteUrl);
 }
 
 // Machine sprites that carry no soft shadow of their own (the bottom rows are fully opaque or empty).

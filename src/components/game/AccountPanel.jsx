@@ -68,7 +68,7 @@ export default function AccountPanel({ state, onExport, onImport }) {
       <Panel>
         <h2 className="font-pixel text-[0.6rem]">ACCOUNT</h2>
         <p data-account-off className="mt-2 font-term text-lg leading-6 text-[var(--game-muted)]">
-          Google Play Games sign-in and cloud save come with the Google Play version of the game. Until then, use Save Backup to move your progress.
+          Google Play Games sign-in and cloud save come with the Google Play version of the game. Until then, use SAVE BACKUP to move your progress.
         </p>
       </Panel>
     );

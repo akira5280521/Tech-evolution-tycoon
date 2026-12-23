@@ -4,6 +4,7 @@ import base44 from "@base44/vite-plugin";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { currentReleaseNotes } from "./vite.release-notes.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
@@ -17,6 +18,7 @@ export default defineConfig({
     },
   },
   plugins: [
+    currentReleaseNotes(),
     base44({
       hmrNotifier: false,
       navigationNotifier: false,

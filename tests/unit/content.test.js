@@ -106,11 +106,17 @@ test("release notes exist for the current version", () => {
   const code = readFileSync(new URL("../../src/lib/appVersion.js", import.meta.url), "utf8").match(/WEB_VERSION_NAME = "([\d.]+)"/)[1];
   assert.ok(existsSync(new URL(`../../docs/releases/v${code}.md`, import.meta.url)), `docs/releases/v${code}.md`);
   const notes = readFileSync(new URL("../../src/lib/releaseNotes.js", import.meta.url), "utf8");
-  // releaseNotes.js loads every docs/releases/v*.md with an eager Vite glob and
-  // picks the one named by WEB_VERSION_NAME, so the file name is built, not written.
-  assert.ok(notes.includes("import.meta.glob("), "releaseNotes.js loads the release notes files");
-  assert.ok(notes.includes("docs/releases/v*.md"), "releaseNotes.js globs docs/releases/v*.md");
-  assert.ok(notes.includes("v${WEB_VERSION_NAME}.md"), "releaseNotes.js reads this version's notes");
+  // releaseNotes.js imports virtual:current-release-notes, which the
+  // current-release-notes Vite plugin resolves to docs/releases/v<WEB_VERSION_NAME>.md.
+  assert.ok(notes.includes('"virtual:current-release-notes"'), "releaseNotes.js reads this version's notes");
+  for (const config of ["vite.config.js", "vite.android.config.js"]) {
+    const text = readFileSync(new URL(`../../${config}`, import.meta.url), "utf8");
+    assert.ok(text.includes("currentReleaseNotes()"), `${config} installs the current-release-notes plugin`);
+  }
+  const plugin = readFileSync(new URL("../../vite.release-notes.js", import.meta.url), "utf8");
+  assert.ok(plugin.includes('"virtual:current-release-notes"'), "plugin handles virtual:current-release-notes");
+  assert.ok(plugin.includes("WEB_VERSION_NAME"), "plugin keys the notes file off WEB_VERSION_NAME");
+  assert.ok(plugin.includes("docs/releases"), "plugin resolves docs/releases/v<WEB_VERSION_NAME>.md");
 });
 
 test("Android version matches the web version", () => {

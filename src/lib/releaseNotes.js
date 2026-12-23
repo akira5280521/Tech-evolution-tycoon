@@ -1,12 +1,12 @@
+import notesMd from "virtual:current-release-notes";
 import { WEB_VERSION_CODE, WEB_VERSION_NAME } from "@/lib/appVersion";
 
-// Every docs/releases/v*.md, loaded as raw text at build time by Vite.
-const notesFiles = import.meta.glob("../../docs/releases/v*.md", { query: "?raw", import: "default", eager: true });
+// docs/releases/v<WEB_VERSION_NAME>.md as raw text. The current-release-notes Vite
+// plugin (vite.release-notes.js) resolves this to that one file at build time,
+// so a version bump needs no import change here and no other notes are bundled.
 
 // The release file is the list players see. This only reads it.
-// It picks docs/releases/v<WEB_VERSION_NAME>.md, so a version bump needs no import change here.
 export function releaseNotes() {
-  const notesMd = notesFiles[`../../docs/releases/v${WEB_VERSION_NAME}.md`] ?? "";
   const lines = String(notesMd).split(/\r?\n/);
   const start = lines.findIndex((line) => line.trim() === "## What's new");
   const items = [];

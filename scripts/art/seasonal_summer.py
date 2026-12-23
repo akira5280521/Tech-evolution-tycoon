@@ -28,11 +28,11 @@ def C(h):
 
 P = {
     "ink": C("1a1226"),       # tinted outline
-    "cord": C("3a2a3a"),
-    "cord_hi": C("5a4450"),
+    "cord": C("6e5236"),        # warm rope, matches the brightened St. Patrick's garland cord
+    "cord_hi": C("8c6d4d"),
     "r_dk": C("6e1f28"), "r_md": C("a8323a"), "r_lt": C("c9484a"), "r_hi": C("d9605a"),
     "w_dk": C("9a8662"), "w_md": C("c9b58c"), "w_lt": C("e6d6ae"), "w_hi": C("f4e8c8"),
-    "b_dk": C("1a2450"), "b_md": C("2c3f80"), "b_lt": C("4258a0"), "b_hi": C("5a72b8"),
+    "b_dk": C("2c3f80"), "b_md": C("4258a0"), "b_lt": C("5a72b8"), "b_hi": C("5a72b8"),
     "star": C("f4e8c8"),
     "gold": C("e8b84a"), "gold_hi": C("fbe6a0"), "gold_dk": C("9a6e22"),
     "wood": C("6a4424"), "wood_dk": C("3a2414"), "wood_lt": C("94642f"),

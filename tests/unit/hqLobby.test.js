@@ -22,10 +22,12 @@ test("there are ten decade lobbies, each a 360x240 PNG in public/", () => {
 });
 
 // The approved Dec 5 picture (was 54c72f24a309e2e2) with only its directory
-// board repainted for the new HQ floors (owner approved, Dec 6, 2026).
-test("the 1970s lobby is the one Andrew approved, with the Dec 6 directory board", () => {
+// board repainted for the new HQ floors (owner approved, Dec 6, 2026; was
+// f40d7b2902a2faf7), then the desk cat redrawn at the shared 25 px size
+// (owner approved, Dec 22, 2026, scripts/art/room_cat.py).
+test("the 1970s lobby is the one Andrew approved, with the Dec 6 directory board and the Dec 22 cat", () => {
   const bytes = readFileSync(new URL(`../../public${HQ_LOBBY_ART[1970]}`, import.meta.url));
-  assert.equal(createHash("sha256").update(bytes).digest("hex").slice(0, 16), "f40d7b2902a2faf7");
+  assert.equal(createHash("sha256").update(bytes).digest("hex").slice(0, 16), "75144244b37dc3bd");
 });
 
 test("the lobby follows the decade of the newest era: everything before the 1940s is the 1930s", () => {

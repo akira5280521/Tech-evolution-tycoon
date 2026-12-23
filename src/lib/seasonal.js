@@ -63,21 +63,21 @@ export function xmasOverlaySrc(floor, frame = 0) {
 export const XMAS_LOBBY_HAT_SRC = XMAS_DIR + "/xmas-lobby-cat-hat.png";
 
 // The Lobby desk cat sits in a different spot in each decade's lobby picture,
-// so the 13x8 Santa hat sprite is placed per decade (top-left, picture pixels
-// of the 360x240 lobby). Template-matched on the approved v3 previews; the hat
-// stays 5 rows above the cat blink strip in every decade.
-export const LOBBY_CAT_HAT_SIZE = { w: 13, h: 8 };
+// so the 10x6 Santa hat sprite is placed per decade (top-left, picture pixels
+// of the 360x240 lobby). Since Dec 22, 2026 every room has the same 25 px cat
+// (src/lib/roomCast.js); the hat sits 3 rows above its head, 2 px in.
+export const LOBBY_CAT_HAT_SIZE = { w: 10, h: 6 };
 export const LOBBY_CAT_HAT_POS = Object.freeze({
-  1930: { x: 168, y: 77 },
-  1940: { x: 168, y: 77 },
-  1950: { x: 168, y: 77 },
-  1960: { x: 168, y: 77 },
-  1970: { x: 176, y: 80 },
-  1980: { x: 170, y: 76 },
-  1990: { x: 172, y: 76 },
-  2000: { x: 172, y: 76 },
-  2010: { x: 174, y: 76 },
-  2020: { x: 176, y: 76 },
+  1930: { x: 165, y: 91 },
+  1940: { x: 165, y: 91 },
+  1950: { x: 165, y: 91 },
+  1960: { x: 165, y: 91 },
+  1970: { x: 173, y: 94 },
+  1980: { x: 167, y: 90 },
+  1990: { x: 169, y: 90 },
+  2000: { x: 169, y: 90 },
+  2010: { x: 171, y: 90 },
+  2020: { x: 173, y: 90 },
 });
 
 export function lobbyCatHatPos(decade) {

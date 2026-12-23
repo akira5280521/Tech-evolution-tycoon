@@ -6,9 +6,9 @@ Planned updates, in order. Each one is meant to ship on its own. Nothing in
 ships, move it to "Done" and list the next items under "Coming soon" in the
 release notes (see `docs/release-notes-template.md`).
 
-Refreshed Dec 17, 2026 (main 968e3b8): the current closed-test build is
-0.0.38 ("Test build .19", uploaded Dec 15, 2026), and releases are the Play
-AAB only. Earlier refreshes: Dec 8 and Dec 9, 2026.
+Refreshed Dec 23, 2026 (main 5d6c338): the current closed-test build is
+0.0.40 ("Test build .19", uploaded Dec 22, 2026), and releases are the Play
+AAB only. Earlier refreshes: Dec 8, Dec 9 and Dec 17, 2026.
 
 ## Done
 
@@ -108,9 +108,9 @@ Earlier, as written before Dec 8, 2026:
 
 ## Now: Closed testing (pre-launch), as of Dec 17, 2026
 
-The current closed-test build is **0.0.38 (versionCode 38)**: main 49638c8,
+The current closed-test build is **0.0.40 (versionCode 40)**: main 8a6f599,
 uploaded to Google Play closed testing ("Closed testing - Test build .19")
-on Dec 15, 2026. Google still needs at least 12 testers opted in for 14 days
+on Dec 22, 2026. Google still needs at least 12 testers opted in for 14 days
 in a row before an application for production. See
 `docs/play-store/console-checklist.md`. Phase 1 starts when the game is
 live on Google Play after all testing.

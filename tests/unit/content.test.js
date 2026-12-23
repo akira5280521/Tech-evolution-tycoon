@@ -106,7 +106,11 @@ test("release notes exist for the current version", () => {
   const code = readFileSync(new URL("../../src/lib/appVersion.js", import.meta.url), "utf8").match(/WEB_VERSION_NAME = "([\d.]+)"/)[1];
   assert.ok(existsSync(new URL(`../../docs/releases/v${code}.md`, import.meta.url)), `docs/releases/v${code}.md`);
   const notes = readFileSync(new URL("../../src/lib/releaseNotes.js", import.meta.url), "utf8");
-  assert.ok(notes.includes(`v${code}.md`), "releaseNotes.js reads this version's notes");
+  // releaseNotes.js loads every docs/releases/v*.md with an eager Vite glob and
+  // picks the one named by WEB_VERSION_NAME, so the file name is built, not written.
+  assert.ok(notes.includes("import.meta.glob("), "releaseNotes.js loads the release notes files");
+  assert.ok(notes.includes("docs/releases/v*.md"), "releaseNotes.js globs docs/releases/v*.md");
+  assert.ok(notes.includes("v${WEB_VERSION_NAME}.md"), "releaseNotes.js reads this version's notes");
 });
 
 test("Android version matches the web version", () => {

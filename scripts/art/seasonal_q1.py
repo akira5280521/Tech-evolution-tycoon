@@ -50,6 +50,13 @@ P = {k: C(v) for k, v in {
     "shadow": "1a1220",
     "pot": "2a2230", "pot_hi": "4a3e52", "pot_rim": "5e5068",
     "coin": "c89a3a", "coin_hi": "f0d27a", "coin_dk": "7a5a1e",
+    "gl_dk": "2f6a2a",
+    "gl_md": "4e9a3a",
+    "gl_lt": "7cc856",
+    "gl_hi": "b0e47e",
+    "gl_off": "24501f",
+    "gl_dim": "3c7e30",
+    "cord_gar": "6e5236",
 }.items()}
 
 class Canvas:
@@ -88,7 +95,7 @@ def curve_y(x, x0, x1, y_end, sag):
 FRAMES = ["a", "b", "c", "d"]
 
 def ramp(kind, state):
-    pre = {"gold": "g", "silver": "s", "blue": "b", "red": "r", "pink": "p", "green": "e", "lime": "l", "orange": "o", "cream": "c"}[kind]
+    pre = {"gold": "g", "silver": "s", "blue": "b", "red": "r", "pink": "p", "green": "e", "lime": "l", "glime": "gl", "orange": "o", "cream": "c"}[kind]
     if state == "peak":
         return pre + "_hi", pre + "_lt", pre + "_md"
     if state == "fade":
@@ -150,10 +157,10 @@ def heart_garland(cv, spans, frame):
             n += 1
             x += 8
 
-def shamrock(cv, x, y, state="fade", small=False):
-    hi, lt, md = ramp("lime", state)
+def shamrock(cv, x, y, state="fade", small=False, kind="lime"):
+    hi, lt, md = ramp(kind, state)
     if small:
-        art = [".o.o.", "ololo", ".olo.", "ololo", "..s.."]
+        art = [".o.o.", "ohlho", ".olo.", "ololo", "..s.."]
     else:
         art = ["..oo.oo..", ".ohloOlo.", "ollllllro", ".ollllro.", "oollllloo", "ohlllllro", ".oololoo.", "...oso...", "....s...."]
     cv.stamp(art, x, y, {"o": "ink", "h": hi, "l": lt, "r": md, "O": lt, "s": "e_md"})
@@ -162,7 +169,7 @@ def shamrock_garland(cv, spans, frame):
     n = 0
     for (x0, x1, ye, sag) in spans:
         for x in range(x0, x1 + 1):
-            cv.put(x, round(curve_y(x, x0, x1, ye, sag)), "cord")
+            cv.put(x, round(curve_y(x, x0, x1, ye, sag)), "cord_gar")
         x = x0 + 3
         while x + 6 <= x1 - 1:
             top = round(curve_y(x + 3, x0, x1, ye, sag)) + 1
@@ -171,7 +178,7 @@ def shamrock_garland(cv, spans, frame):
                 art = [".ooo.", "ohglo", "ol.lo", "ol.lo", "og.ho", ".o.o."]
                 cv.stamp(art, x + 1, top, {"o": "ink", "h": "g_hi", "g": "g_lt", "l": "g_md"})
             else:
-                shamrock(cv, x, top, state_for(n, frame), small=True)
+                shamrock(cv, x, top, state_for(n, frame), small=True, kind="glime")
             n += 1
             x += 9
 

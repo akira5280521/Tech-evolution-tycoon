@@ -155,7 +155,7 @@ OLD_HEAD = {"1930s": (154, 78), "1940s": (154, 78), "1950s": (154, 78), "1960s":
             "1980s": (156, 77), "1990s": (158, 77), "2000s": (158, 77), "2010s": (160, 77), "2020s": (162, 77)}
 # rows (relative to the head box) filled from a set side: an object beside
 # the cat on the other side would otherwise be copied into the gap
-LOBBY_SIDE = {"1930s": [(24, 44, "R")], "1950s": [(-4, 16, "R")], "1960s": [(18, 29, "L"), (30, 44, "R")], "2020s": [(-4, 27, "L"), (28, 44, "R")]}
+LOBBY_SIDE = {"1930s": [(24, 44, "R")], "1950s": [(-4, 16, "R")], "1960s": [(18, 44, "L")], "2020s": [(-4, 27, "L"), (28, 44, "R")]}
 CLOCK_1950S = (160, -10, 18, 190)     # centre x, rows (relative), right limit
 
 
@@ -313,6 +313,15 @@ def repaint_b1():
         for x in range(118, 131):
             if (x, y) in m:
                 po[x, y] = po[x, y - 8]
+    # the 8-row copy repeats a knot: lone dark pixels on the strip become
+    # the wood around them (the frame line at x 117 and the grain at x 126
+    # stay)
+    dark = lambda c: sum(c) < 200
+    for y in range(133, 170):
+        for x in range(118, 131):
+            if x != 126 and (x, y) in m and dark(po[x, y]) and not dark(po[x, y - 1]):
+                po[x, y] = po[x, y - 1]
+    po[120, 157] = po[120, 156]            # a knot by the old cat's back, now in the open
     for y in range(158, 170):              # the strip's dark left frame line
         po[117, y] = px[117, 157] if y <= 163 else po[118, y]
     for y in range(133, 177):              # table top, wainscot, baseboard

@@ -65,18 +65,19 @@ test("the twinkle steps about once a second and frames map to a-d", () => {
   ]);
 });
 
-test("the Lobby cat Santa hat has a position for all 10 decades, on the approved v3 spots", () => {
+// Dec 22, 2026: on the shared 25 px cat's head (src/lib/roomCast.js), 10x6.
+test("the Lobby cat Santa hat has a position for all 10 decades, on the shared cat's head", () => {
   assert.deepEqual(Object.keys(LOBBY_CAT_HAT_POS).map(Number), LOBBY_DECADES);
   const want = {
-    1930: [168, 77], 1940: [168, 77], 1950: [168, 77], 1960: [168, 77], 1970: [176, 80],
-    1980: [170, 76], 1990: [172, 76], 2000: [172, 76], 2010: [174, 76], 2020: [176, 76],
+    1930: [165, 91], 1940: [165, 91], 1950: [165, 91], 1960: [165, 91], 1970: [173, 94],
+    1980: [167, 90], 1990: [169, 90], 2000: [169, 90], 2010: [171, 90], 2020: [173, 90],
   };
   for (const d of LOBBY_DECADES) {
     const p = lobbyCatHatPos(d);
     assert.deepEqual([p.x, p.y], want[d], d + "s hat");
     assert.ok(p.x >= 0 && p.x + LOBBY_CAT_HAT_SIZE.w <= 360 && p.y >= 0 && p.y + LOBBY_CAT_HAT_SIZE.h <= 240);
   }
-  assert.deepEqual(LOBBY_CAT_HAT_SIZE, { w: 13, h: 8 });
+  assert.deepEqual(LOBBY_CAT_HAT_SIZE, { w: 10, h: 6 });
 });
 
 // Minimal PNG reader (8-bit RGBA, not interlaced), as in hqLobbyMotion.test.js.
@@ -122,7 +123,7 @@ function readPng(file) {
 const DIR = new URL("../../public/rooms/hq/xmas/", import.meta.url);
 const EXPECT = {
   "xmas-lobby-a.png": [360, 240], "xmas-lobby-b.png": [360, 240], "xmas-lobby-c.png": [360, 240], "xmas-lobby-d.png": [360, 240],
-  "xmas-lobby-cat-hat.png": [13, 8],
+  "xmas-lobby-cat-hat.png": [10, 6],
   "xmas-2f-a.png": [360, 200], "xmas-2f-b.png": [360, 200], "xmas-2f-c.png": [360, 200], "xmas-2f-d.png": [360, 200],
   "xmas-b1-a.png": [360, 200], "xmas-b1-b.png": [360, 200], "xmas-b1-c.png": [360, 200], "xmas-b1-d.png": [360, 200],
 };

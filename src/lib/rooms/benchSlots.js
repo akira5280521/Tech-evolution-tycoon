@@ -593,10 +593,10 @@ export const BENCH_ROOM = {
         {
           "sprite": "/rooms/bench/sprites/cat-start.png",
           "strip": "/rooms/bench/sprites/cat-start-strip.png",
-          "x": 177,
-          "y": 88,
-          "w": 27,
-          "h": 18,
+          "x": 176,
+          "y": 92,
+          "w": 26,
+          "h": 13,
           "condition": {
             "generatorId": "homepc",
             "minOwned": 1
@@ -610,10 +610,10 @@ export const BENCH_ROOM = {
         {
           "sprite": "/rooms/bench/sprites/cat.png",
           "strip": "/rooms/bench/sprites/cat-strip.png",
-          "x": 266,
-          "y": 84,
-          "w": 27,
-          "h": 18,
+          "x": 268,
+          "y": 76,
+          "w": 20,
+          "h": 25,
           "condition": {
             "generatorId": "homepc",
             "minOwned": 50,
@@ -628,10 +628,10 @@ export const BENCH_ROOM = {
         {
           "sprite": "/rooms/bench/sprites/cat.png",
           "strip": "/rooms/bench/sprites/cat-strip.png",
-          "x": 266,
-          "y": 84,
-          "w": 27,
-          "h": 18,
+          "x": 268,
+          "y": 76,
+          "w": 20,
+          "h": 25,
           "condition": {
             "generatorId": "homepc",
             "minOwned": 100,

@@ -151,9 +151,9 @@ function LayeredRoom({ room, state }) {
   // Short: the lights pulse on the clock, the rest holds frame 0.
   const frame = short ? 0 : clock;
 
-  // PLACEHOLDER ART (lib/rooms/placeholderRacks.js): owned computers with no
-  // picture of their own stand in the room as a generic rack, behind the
-  // machines that do have art. To be replaced by real-model sprites.
+  // Back-row stand-ins (lib/rooms/placeholderRacks.js): owned computers with no
+  // stage picture of their own stand in the back row, behind the machines that
+  // do have art, each with its own v5 SotN sprite (grey rack as fallback).
   const stand = placeholdersFor(room, state);
 
   const glowRects = [];

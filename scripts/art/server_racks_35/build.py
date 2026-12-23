@@ -1,5 +1,7 @@
-"""Draw the 35 bespoke room sprites that replace the grey placeholder rack.
-Usage: python3 build.py <outdir>
+"""Draw the 35 v5 SotN room sprites for the back-row stand-in slots (approved by
+Andrew, Dec 23, 2026, Draft PR #298). Writes <id>.png into <outdir>; with no
+argument it writes public/rooms/servers/sprites/<id>.png.
+Usage: python3 build.py [<outdir>]
 Reference: approved v5 SotN part icons public/icons/parts/<id>.png (Batches 11A-11C)
 plus the reference photos in /workspace/ref-photos/photos."""
 import sys, os
@@ -620,6 +622,7 @@ def build(outdir, ref_path):
         s.im.save(os.path.join(outdir, name + ".png"), optimize=False)
 
 if __name__ == "__main__":
-    out = sys.argv[1]
-    ref = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "public", "rooms", "servers", "sprites", "rack1.png")
+    HERE = os.path.dirname(os.path.abspath(__file__))
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "..", "..", "public", "rooms", "servers", "sprites")
+    ref = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "..", "..", "..", "public", "rooms", "servers", "sprites", "rack1.png")
     build(out, ref)

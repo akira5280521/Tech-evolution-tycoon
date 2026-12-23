@@ -159,6 +159,9 @@ export function activeSeason(now = new Date(), pref = "auto", search = undefined
   if (xmasUrlOverride(search) === "on") return null;
   const url = seasonUrlOverride(search);
   if (url) return url === "off" ? null : url;
+  // ?spring=on forces Spring / Easter, so the Q1 overlay steps aside (never
+  // two holidays at once).
+  if (springUrlOverride(search) === "on" && !christmasOn(now, pref, search)) return null;
   if (normalizeChristmasPref(pref) !== "auto") return null;
   return q1SeasonOn(now);
 }
@@ -214,4 +217,117 @@ export function benchCatSpotId(variants) {
   if (!variants || !variants.length) return null;
   const v = variants[variants.length - 1];
   return v && /cat-start\.png$/.test(v.sprite || "") ? "3f-start" : "3f";
+}
+
+// ---------------------------------------------------------------------------
+// Spring / Easter HQ overlay (Q2 seasonal overlays, draft for Andrew's review).
+// Transparent overlays for the HQ Lobby (G), B1 Archives & Museum, 2F R&D Lab,
+// 5F Boardroom and the 3F bench, plus a bunny-ear band on the shared 25 px cat
+// (src/lib/roomCast.js) in each of those rooms.
+//
+//   Auto  on from Mar 20 to Apr 30 by the device's local calendar date (every
+//         Easter Sunday, Mar 22 - Apr 25, falls inside), off otherwise.
+//   On    always on.   Off  always off.
+//   ?spring=on / ?spring=off in the page URL wins over both (dev / tester).
+// It shares the Settings "Holiday decorations" choice (Auto / On / Off) with
+// Christmas. Holiday decorations ON keeps showing the December overlay all
+// year (as shipped in 0.0.40), so Spring / Easter steps aside whenever the
+// Christmas overlay is on and the two never stack. To preview it in December,
+// use ?spring=on&xmas=off. The art is static (one frame, "a"), so reduced
+// motion and Room animations off always show that one frame.
+
+export const SPRING_DIR = "/rooms/hq/spring";
+export const SPRING_FRAMES = ["a"];
+// Local calendar window, inclusive: [month (1-12), day].
+export const SPRING_START = Object.freeze([3, 20]);
+export const SPRING_END = Object.freeze([4, 30]);
+export const SPRING_ROOMS = Object.freeze({
+  lobby: { w: 360, h: 240 },
+  b1: { w: 360, h: 200 },
+  "2f": { w: 360, h: 200 },
+  "5f": { w: 360, h: 200 },
+  "3f": { w: 360, h: 200 },
+});
+
+export function springUrlOverride(search) {
+  let s = search;
+  if (s === undefined) {
+    if (typeof window === "undefined") return null;
+    s = window.location.search || "";
+    const hash = window.location.hash || "";
+    const q = hash.indexOf("?");
+    if (!s && q >= 0) s = hash.slice(q);
+  }
+  if (!s) return null;
+  try {
+    const v = new URLSearchParams(String(s).replace(/^[^?]*\?/, "")).get(
+      "spring",
+    );
+    const k = v === null ? null : v.trim().toLowerCase();
+    return k === "on" || k === "off" ? k : null;
+  } catch {
+    return null;
+  }
+}
+
+// Mar 20 to Apr 30 on the local calendar?
+export function isSpringSeason(now = new Date()) {
+  const d = now instanceof Date ? now : new Date(now);
+  if (Number.isNaN(d.getTime())) return false;
+  const md = (d.getMonth() + 1) * 100 + d.getDate();
+  return (
+    md >= SPRING_START[0] * 100 + SPRING_START[1] &&
+    md <= SPRING_END[0] * 100 + SPRING_END[1]
+  );
+}
+
+// Should the Spring / Easter overlay show?
+// ?spring=off > December overlay on (never stacks) > ?spring=on > Holiday
+// decorations Off > Mar 20 - Apr 30 date gate (Auto).
+export function springOn(now = new Date(), pref = "auto", search = undefined) {
+  const url = springUrlOverride(search);
+  if (url === "off") return false;
+  // An explicit ?season=newyear|valentine|patrick wins over ?spring=on.
+  const q1 = seasonUrlOverride(search);
+  if (q1 && q1 !== "off") return false;
+  // ?spring=on forces Spring / Easter on, but still never stacks on December.
+  if (url === "on") return !christmasOn(now, pref, search);
+  if (normalizeChristmasPref(pref) === "off") return false;
+  if (christmasOn(now, pref, search)) return false;
+  return isSpringSeason(now);
+}
+
+// The overlay picture for a room. Static art: every frame index is frame "a".
+export function springOverlaySrc(room) {
+  return SPRING_DIR + "/spring-" + room + "-a.png";
+}
+export const SPRING_EARS_SRC = SPRING_DIR + "/spring-cat-ears.png";
+export const SPRING_EARS_LIE_SRC = SPRING_DIR + "/spring-cat-ears-lie.png";
+export const SPRING_EARS_SIZE = Object.freeze({ w: 10, h: 9 });
+export const SPRING_EARS_LIE_SIZE = Object.freeze({ w: 9, h: 7 });
+
+// Bunny-ear band top-left for a roomCast cat spot. Sitting cats use the Santa
+// hat anchor (catHatAt) and the band sits where the hat brim sits, with the
+// ears rising 3 rows higher. The lying 3F starter cat gets the smaller band
+// over its head on the left.
+export function springEarsAt(spot) {
+  const hat = catHatAt(spot);
+  if (spot?.pose === "lie")
+    return { x: hat.x - 1, y: hat.y - 2, ...SPRING_EARS_LIE_SIZE, lie: true };
+  return { x: hat.x, y: hat.y - 3, ...SPRING_EARS_SIZE, lie: false };
+}
+
+export function lobbySpringEarsPos(decade) {
+  return springEarsAt(
+    ROOM_CATS["lobby-" + decade + "s"] || ROOM_CATS["lobby-1970s"],
+  );
+}
+
+// 3F bench: which cat is drawn (benchSlots.js slot "cat"), from its sprite.
+export function benchSpringEars(catSprite) {
+  if (!catSprite) return null;
+  if (catSprite.endsWith("/cat-start.png"))
+    return springEarsAt(ROOM_CATS["3f-start"]);
+  if (catSprite.endsWith("/cat.png")) return springEarsAt(ROOM_CATS["3f"]);
+  return null;
 }

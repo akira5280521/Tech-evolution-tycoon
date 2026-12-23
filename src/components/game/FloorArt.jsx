@@ -9,6 +9,7 @@ import { playerYear } from "@/lib/research";
 import { useGameState } from "./GameState";
 import HqChristmasOverlay from "./HqChristmasOverlay";
 import HqSeasonalOverlay from "./HqSeasonalOverlay";
+import HqSpringOverlay from "./HqSpringOverlay";
 
 const frame = "border-2 border-[var(--game-border-strong)]";
 
@@ -84,6 +85,8 @@ export function LayeredRoom({ floor, room, state, className, framed = true }) {
         {/* December HQ holiday decorations on 2F and B1: separate transparent layer over the prop layers. */}
         {(room === "2f" || room === "b1") && <HqChristmasOverlay floor={room} />}
         {(room === "2f" || room === "b1") && <HqSeasonalOverlay floor={room} />}
+        {/* Spring / Easter decorations on 2F, B1 and 5F: separate transparent layer. */}
+        {(room === "2f" || room === "b1" || room === "5f") && <HqSpringOverlay room={room} />}
       </div>
     </div>
   );
@@ -105,6 +108,8 @@ export default function FloorArt({ floor, className = "h-24" }) {
         <div className="absolute inset-x-0 top-[70%] aspect-[360/200] -translate-y-[70%]">
           <img src={src} alt="" width={360} height={200} data-floor-art={floor} className="pixel-art absolute inset-0 h-full w-full" />
           <HqSeasonalOverlay floor="5f" />
+          {/* Spring / Easter decorations on the 5F Executive Suite: same separate layer. */}
+          <HqSpringOverlay room="5f" />
         </div>
       </div>
     );

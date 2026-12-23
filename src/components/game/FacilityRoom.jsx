@@ -6,6 +6,7 @@ import MineRoom from "./MineRoom";
 import { LayeredRoom as HqLayeredRoom } from "./FloorArt";
 import HqSeasonalOverlay from "./HqSeasonalOverlay";
 import { benchCatSpotId } from "@/lib/seasonal";
+import HqSpringOverlay from "./HqSpringOverlay";
 import { Lock } from "lucide-react";
 import { usePrefs } from "@/hooks/usePrefs";
 import {
@@ -309,6 +310,10 @@ function LayeredRoom({ room, state }) {
       {/* 3F Q1 seasonal overlay: cat prop only on the cat the bench draws now. */}
       {room.facilityId === "bench" && (
         <HqSeasonalOverlay floor="3f" catSpot={benchCatSpotId(drawn.filter((d) => d.slot.id === "cat").map((d) => d.variant))} />
+      )}
+      {/* Spring / Easter decorations on the 3F bench: separate transparent layer over the slots. */}
+      {room.facilityId === "bench" && (
+        <HqSpringOverlay room="3f" catSprite={onScreen.find((o) => o.slot.id === "cat")?.variant.sprite || null} />
       )}
     </div>
   );

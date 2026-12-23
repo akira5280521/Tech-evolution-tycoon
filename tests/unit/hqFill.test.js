@@ -227,14 +227,23 @@ test("4F motion: green and amber lamps are strips, the dark machines and cables 
       // amber pulses about every 1.7 s on the 70 ms room clock
       if (led === "amber") assert.equal(l.seq.length * 70, 1680);
       assert.equal(layerFrame(l, 7, true), 0, "reduced motion holds frame 0");
+    } else if (l.src.endsWith("/cat/cat-sit-blink-strip.png")) {
+      // the sitting cat (roomCast.js 0.5x rule, Dec 23, 2026) blinks on the lobby cat's timing
+      assert.equal(l.frames, 2);
+      assert.equal(l.seq[0], 0, "starts on the still");
+      assert.ok(l.seq.every((f) => f === 0 || f === 1));
+      assert.equal(l.seq.length, 120);
+      assert.equal(loop % l.seq.length, 0, "divides the room loop");
+      assert.equal(layerFrame(l, 7, true), 0, "reduced motion holds frame 0");
     } else {
       assert.ok(!l.frames, `${l.src} is still`);
     }
   }
-  // lamps off: nothing that moves is on show, so the room starts no timer
+  // lamps off: only the cat blinks; the machines start no motion
   for (const family of ["tab", "room", "rack"]) {
     for (const tier of [0, 1, 4]) {
-      assert.ok(!roomLayers("4f", { family, tier, led: "off" }).some((l) => l.frames > 1), `${family} ${tier} off is still`);
+      assert.deepEqual(roomLayers("4f", { family, tier, led: "off" }).filter((l) => l.frames > 1).map((l) => l.src),
+        ["/rooms/hq/cat/cat-sit-blink-strip.png"], `${family} ${tier} off: only the cat blinks`);
     }
     assert.ok(roomLayers("4f", { family, tier: 4, led: "green" }).some((l) => l.frames > 1), `${family} green moves`);
   }

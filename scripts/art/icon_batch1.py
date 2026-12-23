@@ -582,7 +582,9 @@ def cpu():
         # grey bands across the white ceramic (no lettering)
         for k in (3, D - 4):
             for xx in range(x0 + k // 2, x0 + L + k // 2):
-                if not (cx0 - 2 + k // 2 <= xx <= cx0 + 24 + k // 2):
+                # keep each band on the top face (left edge x0 + k): the back band
+                # (k = D - 4) used to run past it and stick out left of the package
+                if not (cx0 - 2 + k // 2 <= xx <= cx0 + 24 + k // 2) and xx >= x0 + k:
                     ic2.put(xx, y0 - 1 - k, "ceram", 2)
 
     dip_package(ic, x0, y0, L, D, 16, "ceram", 3, lid)

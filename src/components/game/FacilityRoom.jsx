@@ -139,6 +139,9 @@ function LayeredRoom({ room, state }) {
   const anyLeds = onScreen.some((o) => o.leds);
   // The lamp moths (lib/rooms/moths.js) loop over MOTH_LOOP = LED_FRAMES
   // (120) frames, so a room that shows them runs the 120-frame clock.
+  // Lamp flicker and window dust (RoomAmbient) also loop over 120 frames, so a
+  // room with ambient light runs the 120-frame clock too (a whole number of
+  // 24-frame strip turns, so every strip stays in step).
   const anyMoths = onScreen.some((o) => isLampMotes(o.strip?.src));
   const base = pickBase(room, state);
   const lighting = useBackdropLighting(base.sprite);
@@ -147,7 +150,7 @@ function LayeredRoom({ room, state }) {
   const short = !!motion?.short;
   const anyAnim = anyLeds || anyAmbient || onScreen.some((o) => o.strip || o.variant.screenVariants) || boardMoving(board, Date.now());
   const animate = motion ? (short ? anyLeds : motion.running && anyAnim) : anyAnim;
-  const { frame: clock, ref, reduce } = useRoomFrame(animate, ROOM_FRAME_MS, anyLeds || anyMoths ? LED_FRAMES : ROOM_FRAMES);
+  const { frame: clock, ref, reduce } = useRoomFrame(animate, ROOM_FRAME_MS, anyLeds || anyMoths || anyAmbient ? LED_FRAMES : ROOM_FRAMES);
   // Short: the lights pulse on the clock, the rest holds frame 0.
   const frame = short ? 0 : clock;
 
@@ -315,13 +318,14 @@ export function StorageRoom({ state }) {
   const lighting = useBackdropLighting(layout.base);
   const anyAmbient = !!(lighting && (lighting.hangingLamp || lighting.deskLamp || lighting.shaft));
   // Cabinet and drive lights (roomLeds.js) blink on the same clock; the loop is LED_FRAMES
-  // (a whole number of strip turns) when any are drawn.
+  // (a whole number of strip turns) when any are drawn. Window dust (RoomAmbient)
+  // also loops over 120 frames, so the loop is LED_FRAMES when the backdrop has it.
   const ledMap = new Map(layout.items.map((it) => [it.partId, ledsFor(it.sprite, `storage:${it.x},${it.y}`)]));
   const anyLeds = [...ledMap.values()].some(Boolean);
   const motion = useServersMotion(state, true);
   const short = motion.short;
   const animate = short ? anyLeds : motion.running && (!!anim || anyAmbient || anyLeds);
-  const { frame: clock, ref, reduce } = useRoomFrame(animate, short ? ROOM_FRAME_MS : anim?.durationMs || ROOM_FRAME_MS, storageLoopFrames(layout, anyLeds ? LED_FRAMES : 0) || ROOM_FRAMES);
+  const { frame: clock, ref, reduce } = useRoomFrame(animate, short ? ROOM_FRAME_MS : anim?.durationMs || ROOM_FRAME_MS, storageLoopFrames(layout, (anyLeds ? LED_FRAMES : 0) || (anyAmbient ? LED_FRAMES : 0)) || ROOM_FRAMES);
   const frame = short ? 0 : clock;
   return (
     <div

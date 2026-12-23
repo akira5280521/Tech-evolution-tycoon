@@ -9,7 +9,7 @@ import { useRoomFrame, layerStyle } from "./roomFrame";
 import { ShadedStripLayer } from "./RoomStrip";
 import { RoomAmbient, useBackdropLighting } from "./RoomAmbient";
 import { tailStrip, wallFanFor } from "@/lib/rooms/roomAnim";
-import { ROOM_FRAMES, ROOM_FRAME_MS } from "@/lib/roomClock";
+import { ROOM_FRAMES, LED_FRAMES, ROOM_FRAME_MS } from "@/lib/roomClock";
 import { roomAlert, mineLedMode, mineLedLook } from "@/lib/roomMotion";
 
 export default function MineRoom({ state, onRack = null }) {
@@ -32,7 +32,11 @@ export default function MineRoom({ state, onRack = null }) {
   const wallFan = wallFanFor(layout.base);
   const lighting = useBackdropLighting(layout.base);
   const anyAmbient = !!(lighting && (lighting.hangingLamp || lighting.deskLamp || lighting.shaft));
-  const { frame, ref, reduce } = useRoomFrame(running && (layout.total > 0 || wallFan || anyAmbient), ROOM_FRAME_MS, ROOM_FRAMES);
+  // The 2011 hanging lamp flickers on a 120-frame period (roomShade.js lampFlicker),
+  // so a room with ambient light runs the 120-frame clock (LED_FRAMES, a whole number
+  // of 24-frame strip turns) and the flicker wraps without a jump. Rooms with no
+  // lamp or window keep the 24-frame clock.
+  const { frame, ref, reduce } = useRoomFrame(running && (layout.total > 0 || wallFan || anyAmbient), ROOM_FRAME_MS, anyAmbient ? LED_FRAMES : ROOM_FRAMES);
   const ledStep = Math.floor(frame / 6);
   const ledLook = (i) => mineLedLook(ledMode, ledStep, i, frame);
   const room = layout;

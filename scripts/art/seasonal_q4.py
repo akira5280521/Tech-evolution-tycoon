@@ -44,6 +44,12 @@ C = {k: rgb(v) for k, v in {
     # brown (pilgrim hats, wheat, pie crust)
     "b0": "2C1A12", "b1": "3A2414", "b2": "5A3A22", "b3": "6A4424", "b4": "94642F",
     "k0": "2C0F1A", "k1": "0E1E1A",
+    # 3F contrast pass (Dec 23, 2026): the #1F3A24 cord vanished on the dark
+    # 3F wall (about 1.2:1), so the garlands read as loose floating bulbs.
+    # Brighter pine cord for Thanksgiving / December extra, a matching pine
+    # green cord for Halloween; brighter dim purple / dim red bulbs.
+    "cord_pine": "3A7E4A", "cord_spooky": "3A7E4A",
+    "v_dim": "624096", "r_dim": "882C36",
 }.items()}
 
 
@@ -268,7 +274,7 @@ GARLAND_LEAF = [  # 5x4 leaf for garlands
 ]
 
 # ---------------------------------------------------------------- garlands
-def garland(cv, x0, x1, y, sag, bulbs, frame, leaf=None, leaf_every=9):
+def garland(cv, x0, x1, y, sag, bulbs, frame, leaf=None, leaf_every=9, cord="cord_pine"):
     """A sagging cord from x0 to x1 with hanging ornaments every few px.
     bulbs: list of (lit key, dim key) cycled along the cord; frame shifts
     which ones are lit, so the twinkle never moves a pixel."""
@@ -279,9 +285,9 @@ def garland(cv, x0, x1, y, sag, bulbs, frame, leaf=None, leaf_every=9):
         yy = y + int(round(sag * 4 * t * (1 - t)))
         pts.append((x0 + i, yy))
     for i, (x, yy) in enumerate(pts):
-        cv.put(x, yy, "garland")
+        cv.put(x, yy, cord)
         if 0 < i < n and pts[i - 1][1] != yy:
-            cv.put(x, min(yy, pts[i - 1][1]), "garland")
+            cv.put(x, min(yy, pts[i - 1][1]), cord)
     k = 0
     for i in range(4, n - 2, 6):
         x, yy = pts[i]
@@ -301,9 +307,9 @@ def garland(cv, x0, x1, y, sag, bulbs, frame, leaf=None, leaf_every=9):
             cv.stamp(leaf, x - 2, yy - 3)
 
 
-HALLOWEEN_BULBS = [("o3", "o1"), ("v2", "v0"), ("o4", "o2"), ("v3", "v1")]
+HALLOWEEN_BULBS = [("o3", "o1"), ("v2", "v_dim"), ("o4", "o2"), ("v3", "v1")]
 AUTUMN_BULBS = [("o3", "o1"), ("r4", "r1"), ("y1", "y0"), ("o4", "o2")]
-XMAS_BULBS = [("o3", "o1"), ("r3", "r1"), ("g5", "g2"), ("y1", "y0")]
+XMAS_BULBS = [("o3", "o1"), ("r3", "r_dim"), ("g5", "g2"), ("y1", "y0")]
 
 # ---------------------------------------------------------------- candles
 def candle(cv, x, y, frame):
@@ -367,8 +373,8 @@ def halloween(room, frame):
     cv = Canvas(w, h)
     B = HALLOWEEN_BULBS
     if room == "lobby":
-        garland(cv, 4, 124, 42, 6, B, frame)
-        garland(cv, 236, 309, 42, 6, B, frame)
+        garland(cv, 4, 124, 42, 6, B, frame, cord="cord_spooky")
+        garland(cv, 236, 309, 42, 6, B, frame, cord="cord_spooky")
         # jack-o'-lanterns where the December stockings hang (desk front)
         pumpkin(cv, 125, 130, frame)
         pumpkin(cv, 143, 130, frame, small=True)
@@ -380,28 +386,28 @@ def halloween(room, frame):
         cv.stamp(BAT, 128, 60)
         cv.stamp(BAT, 300, 61)
     elif room == "2f":
-        garland(cv, 62, 150, 23, 4, B, frame)
-        garland(cv, 154, 244, 23, 4, B, frame)
-        garland(cv, 248, 322, 23, 4, B, frame)
+        garland(cv, 62, 150, 23, 4, B, frame, cord="cord_spooky")
+        garland(cv, 154, 244, 23, 4, B, frame, cord="cord_spooky")
+        garland(cv, 248, 322, 23, 4, B, frame, cord="cord_spooky")
         # mini pumpkin-light strand along the bench front (crop rows)
-        garland(cv, 74, 142, 132, 2, B, frame)
-        garland(cv, 176, 218, 132, 2, B, frame)
+        garland(cv, 74, 142, 132, 2, B, frame, cord="cord_spooky")
+        garland(cv, 176, 218, 132, 2, B, frame, cord="cord_spooky")
         pumpkin(cv, 144, 132, frame)
         pumpkin(cv, 161, 132, frame, small=True)
         pumpkin(cv, 259, 132, frame)
         cv.stamp(BAT, 110, 40)
         cv.stamp(BAT, 262, 40)
     elif room == "b1":
-        garland(cv, 12, 86, 9, 4, B, frame)
-        garland(cv, 138, 192, 122, 2, B, frame)
+        garland(cv, 12, 86, 9, 4, B, frame, cord="cord_spooky")
+        garland(cv, 138, 192, 122, 2, B, frame, cord="cord_spooky")
         pumpkin(cv, 164, 132, frame)
         pumpkin(cv, 184, 132, frame, small=True)
         ghost(cv, 100, 150, frame)
         candle(cv, 150, 158, frame)
         cv.stamp(BAT, 200, 30)
     elif room == "5f":
-        garland(cv, 66, 140, 6, 5, B, frame)
-        garland(cv, 214, 290, 6, 5, B, frame)
+        garland(cv, 66, 140, 6, 5, B, frame, cord="cord_spooky")
+        garland(cv, 214, 290, 6, 5, B, frame, cord="cord_spooky")
         # pumpkins, a candle and a skull on the open floor at the left
         # (the right cabinet carries the 5F ticker layer, so it stays clear)
         pumpkin(cv, 8, 168, frame)
@@ -411,8 +417,8 @@ def halloween(room, frame):
         cv.stamp(BAT, 150, 50)
         cv.stamp(BAT, 236, 52)
     elif room == "3f":
-        garland(cv, 40, 150, 30, 5, B, frame)
-        garland(cv, 160, 262, 30, 5, B, frame)
+        garland(cv, 40, 150, 30, 5, B, frame, cord="cord_spooky")
+        garland(cv, 160, 262, 30, 5, B, frame, cord="cord_spooky")
         # desk top: pumpkins left of the lamp side, candle at the right end
         pumpkin(cv, 214, 91, frame)
         pumpkin(cv, 231, 93, frame, small=True)

@@ -118,7 +118,7 @@ export default function CloudSync({ game }) {
             {money(local.career || 0)} career · {count(local.investors || 0)} investors · {local.eras || 0} era{local.eras === 1 ? "" : "s"}
           </p>
         </div>
-        <p className="mt-3 font-term text-base leading-5 text-[var(--game-muted)]">The one you don't pick is replaced. To keep both, export this phone's save from Save Backup first.</p>
+        <p className="mt-3 font-term text-base leading-5 text-[var(--game-muted)]">The one you don't pick is replaced. To keep both, export this phone's save from SAVE BACKUP first.</p>
         </div>
         <div className="hint-sheet-actions mt-3 flex flex-col gap-2">
           <button type="button" data-cloud-load onClick={loadIt} className="min-h-12 border-2 border-[var(--game-accent)] bg-[var(--game-accent)] px-3 font-pixel text-[0.6rem] text-black shadow-[3px_3px_0_0_#000]">

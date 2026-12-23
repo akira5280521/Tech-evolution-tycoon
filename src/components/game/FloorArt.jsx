@@ -11,6 +11,7 @@ import HqChristmasOverlay from "./HqChristmasOverlay";
 import HqSeasonalOverlay from "./HqSeasonalOverlay";
 import HqSpringOverlay from "./HqSpringOverlay";
 import HqSummerOverlay from "./HqSummerOverlay";
+import HqQ4Overlay from "./HqQ4Overlay";
 
 const frame = "border-2 border-[var(--game-border-strong)]";
 
@@ -90,6 +91,12 @@ export function LayeredRoom({ floor, room, state, className, framed = true }) {
         {(room === "2f" || room === "b1" || room === "5f") && <HqSpringOverlay room={room} />}
         {/* July HQ summer decorations on B1, 5F and 2F: separate transparent layer over the prop layers. */}
         {(room === "b1" || room === "5f" || room === "2f") && <HqSummerOverlay floor={room} />}
+        {/* October / November HQ holiday decorations on 2F and B1. */}
+        {(room === "2f" || room === "b1") && <HqQ4Overlay room={room} />}
+        {/* 5F Executive Suite: December string lights + Santa hat, and the
+            October / November overlays (separate transparent layers). */}
+        {room === "5f" && <HqQ4Overlay room="5f" xmasExtra />}
+        {room === "5f" && <HqQ4Overlay room="5f" />}
       </div>
     </div>
   );
@@ -115,6 +122,9 @@ export default function FloorArt({ floor, className = "h-24" }) {
           <HqSpringOverlay room="5f" />
           {/* July HQ summer decorations on the 5F Executive Suite: same separate layer. */}
           <HqSummerOverlay floor="5f" />
+          {/* 5F December string lights + Santa hat, and October / November overlays. */}
+          <HqQ4Overlay room="5f" xmasExtra />
+          <HqQ4Overlay room="5f" />
         </div>
       </div>
     );

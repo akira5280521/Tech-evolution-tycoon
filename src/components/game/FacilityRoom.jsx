@@ -8,6 +8,7 @@ import HqSeasonalOverlay from "./HqSeasonalOverlay";
 import { benchCatSpotId } from "@/lib/seasonal";
 import HqSpringOverlay from "./HqSpringOverlay";
 import HqSummerOverlay from "./HqSummerOverlay";
+import HqQ4Overlay from "./HqQ4Overlay";
 import { Lock } from "lucide-react";
 import { usePrefs } from "@/hooks/usePrefs";
 import {
@@ -134,6 +135,8 @@ function LayeredRoom({ room, state }) {
   // fans), the CRT roll and the blinking lights. One clock for the room; it
   // stops by itself when the room is off-screen, the page is hidden or the
   // player asked for reduced motion (lib/roomClock.js).
+  const benchCat = room.facilityId === "bench" ? drawn.find(({ slot }) => slot.id === "cat") : null;
+  const benchCatPose = !benchCat ? null : benchCat.variant.sprite.includes("cat-start") ? "lie" : "sit";
   const onScreen = drawn.map(({ slot, variant }) => ({
     slot,
     variant,
@@ -319,6 +322,15 @@ function LayeredRoom({ room, state }) {
       {/* July HQ summer decorations on the 3F Workbench; the cat hat follows whichever bench cat is drawn. */}
       {room.facilityId === "bench" && (
         <HqSummerOverlay floor="3f" benchCat={onScreen.find((o) => o.slot.id === "cat")?.variant.sprite ?? null} />
+      {/* December, October and November holiday decorations on the 3F
+          Workbench: separate transparent layer over every sprite, with the
+          cat's hat on whichever cat (lying starter / sitting later) shows. */}
+      {room.facilityId === "bench" && (
+        <>
+          <HqQ4Overlay room="3f" benchPose={benchCatPose} xmasExtra />
+          <HqQ4Overlay room="3f" benchPose={benchCatPose} />
+        </>
+      )}
       )}
     </div>
   );

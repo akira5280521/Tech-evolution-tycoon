@@ -1,11 +1,83 @@
 "use client";
+import { useEffect } from "react"
 import { useTheme } from "next-themes"
 import { Toaster as Sonner } from "sonner"
+
+// Tips, "?" explanations, museum and storage sheets (.hint-sheet) sit just
+// above the tab bar, where bottom toasts also sit, and the toaster's
+// z-index (999999999) paints toasts over them. On a 320/360 px phone that
+// covered the sheet's GOT IT / OK buttons, so they couldn't be tapped.
+// While a bottom sheet is open, publish how far its top is from the bottom
+// of the screen as --hint-sheet-lift; index.css moves the toasts up by it.
+const SHEET = ".hint-sheet"
+const LIFT = "--hint-sheet-lift"
+// Full-screen pop-ups (What's New, story events, Welcome back, ...) dim the
+// whole screen; their cards reach down into the toast band on short phones.
+const MODAL = ".fixed.inset-0[role='dialog'], .fixed.inset-0[role='alertdialog']"
+const MODAL_ATTR = "data-toast-over-modal"
+const STACK = "--toast-stack-h"
+
+function useLiftToastsAboveSheets() {
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined
+    const root = document.documentElement
+    let frame = 0
+    const measure = () => {
+      frame = 0
+      let lift = 0
+      for (const sheet of document.querySelectorAll(SHEET)) {
+        // Sheets moved to the top of the screen don't meet the toasts.
+        if (sheet.classList.contains("hint-sheet-top") || sheet.getAttribute("data-help-place") === "top") continue
+        const rect = sheet.getBoundingClientRect()
+        if (!rect.height) continue
+        lift = Math.max(lift, window.innerHeight - rect.top)
+      }
+      if (lift > 0) root.style.setProperty(LIFT, `${Math.ceil(lift)}px`)
+      else root.style.removeProperty(LIFT)
+      const modal = [...document.querySelectorAll(MODAL)].some((el) => {
+        const rect = el.getBoundingClientRect()
+        return rect.width > 0 && rect.height > 0 && getComputedStyle(el).visibility !== "hidden"
+      })
+      if (modal) {
+        // Bottom toasts hang above the toaster line, so the line goes this
+        // far below the top edge for the whole stack to show.
+        let stack = 0
+        for (const toast of document.querySelectorAll("[data-sonner-toast]")) stack = Math.max(stack, toast.offsetHeight)
+        root.style.setProperty(STACK, `${Math.ceil(stack)}px`)
+        root.setAttribute(MODAL_ATTR, "")
+      } else {
+        root.removeAttribute(MODAL_ATTR)
+        root.style.removeProperty(STACK)
+      }
+    }
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(measure)
+    }
+    const observer = new MutationObserver(schedule)
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style", "data-help-place"] })
+    const resizer = typeof ResizeObserver === "function" ? new ResizeObserver(schedule) : null
+    if (resizer) resizer.observe(document.body)
+    window.addEventListener("resize", schedule)
+    window.addEventListener("orientationchange", schedule)
+    schedule()
+    return () => {
+      observer.disconnect()
+      if (resizer) resizer.disconnect()
+      window.removeEventListener("resize", schedule)
+      window.removeEventListener("orientationchange", schedule)
+      if (frame) window.cancelAnimationFrame(frame)
+      root.style.removeProperty(LIFT)
+      root.removeAttribute(MODAL_ATTR)
+      root.style.removeProperty(STACK)
+    }
+  }, [])
+}
 
 const Toaster = ({
   ...props
 }) => {
   const { theme = "system" } = useTheme()
+  useLiftToastsAboveSheets()
 
   return (
     (<Sonner

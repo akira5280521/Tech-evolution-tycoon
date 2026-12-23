@@ -643,6 +643,23 @@ img[src*="/icons/"] {
   flex: none;
 }
 
+/* While a bottom sheet (tip, "?" help, museum exhibit, storage) is open, its
+   top edge is published as --hint-sheet-lift (src/components/ui/sonner.jsx).
+   Toasts move up to sit just above the sheet instead of covering its
+   buttons on 320/360 px phones. Without a sheet the variable is unset and
+   toasts stay just above the tab bar. */
+html[style*="--hint-sheet-lift"] [data-sonner-toaster][data-y-position="bottom"] {
+  bottom: calc(var(--hint-sheet-lift) + 0.5rem) !important;
+}
+
+/* While a full-screen pop-up is open (data-toast-over-modal, same file as
+   above), toasts move to the top of the screen, clear of the card's bottom
+   buttons (What's New's GOT IT was covered at 320x568 and 360x640). */
+html[data-toast-over-modal] [data-sonner-toaster][data-y-position="bottom"] {
+  top: calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + 0.75rem + var(--toast-stack-h, 6rem)) !important;
+  bottom: auto !important;
+}
+
 /* A tip moves to the top when it would cover the thing it points at. */
 .hint-sheet.hint-sheet-top {
   top: calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + 0.75rem);

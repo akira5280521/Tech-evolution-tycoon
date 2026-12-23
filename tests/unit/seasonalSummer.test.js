@@ -60,8 +60,10 @@ test("?summer=on / ?summer=off win over the setting and the date, but never cove
   assert.equal(summerOn(at(2027, 3, 3), "auto", "?summer=on"), true);
   assert.equal(summerOn(at(2027, 3, 3), "off", "?summer=on"), true);
   assert.equal(summerOn(at(2027, 7, 4), "auto", "?summer=off"), false);
-  // ?summer=on asks for summer even while Christmas would show.
-  assert.equal(summerOn(at(2027, 7, 4), "auto", "?summer=on&xmas=on"), true);
+  // ?summer=on asks for summer even while Christmas would show, but an explicit
+  // ?xmas=on always wins (same rule as Q1 / Q2: never two holidays).
+  assert.equal(summerOn(at(2027, 7, 4), "auto", "?summer=on&xmas=on"), false);
+  assert.equal(christmasOn(at(2027, 7, 4), "auto", "?summer=on&xmas=on"), true);
   assert.equal(summerOn(at(2026, 12, 15), "auto", "?summer=on"), true);
   assert.equal(christmasOn(at(2026, 12, 15), "auto", "?summer=on"), false);
   assert.equal(christmasOn(at(2026, 12, 15), "auto", "?summer=off"), true);

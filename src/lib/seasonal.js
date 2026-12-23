@@ -162,7 +162,12 @@ export function seasonUrlOverride(search) {
 export function activeSeason(now = new Date(), pref = "auto", search = undefined) {
   if (xmasUrlOverride(search) === "on") return null;
   const url = seasonUrlOverride(search);
-  if (url) return url === "off" ? null : url;
+  if (url) {
+    if (url === "off") return null;
+    // An explicit ?season= never stacks on the Christmas overlay (December in
+    // Auto, or Holiday decorations ON); add ?xmas=off to preview it then.
+    return christmasOn(now, pref, search) ? null : url;
+  }
   // ?spring=on forces Spring / Easter, so the Q1 overlay steps aside (never
   // two holidays at once).
   if (springUrlOverride(search) === "on" && !christmasOn(now, pref, search)) return null;
@@ -409,7 +414,13 @@ export function summerOn(now = new Date(), pref = "auto", search = undefined) {
     const p = normalizeChristmasPref(pref);
     // Holiday decorations ON pins Christmas all year; summer only shows then
     // if Christmas is switched off by its own ?xmas=off override.
-    want = p === "on" ? xmasUrlOverride(search) === "off" : p === "off" ? false : isSummerSeason(now);
+    // With ?xmas=off the date decides, so July only (never all year).
+    want =
+      p === "off"
+        ? false
+        : p === "on" && xmasUrlOverride(search) !== "off"
+          ? false
+          : isSummerSeason(now);
   }
   if (!want) return false;
   // ?xmas=on always wins (never two holidays).

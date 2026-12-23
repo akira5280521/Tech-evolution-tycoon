@@ -189,7 +189,7 @@ export function DisplaySettings() {
       </button>
       <p className="mt-1 font-term text-base leading-5 text-[var(--game-muted)]">Fans, lights, the CRT roll, the desk lamp and dust. Off holds them still, like Reduce motion on your phone.</p>
       <p className="mt-3 font-pixel text-[0.5rem] leading-4 text-[var(--game-fg)]">HOLIDAY DECORATIONS</p>
-      <p className="mt-1 font-term text-base leading-5 text-[var(--game-muted)]">Christmas lights, stockings, a small tree and Santa hats on the cats in the HQ Lobby, 2F R&amp;D Lab and B1 Archives. Auto shows them from Dec 1 to Dec 31.</p>
+      <p className="mt-1 font-term text-base leading-5 text-[var(--game-muted)]">The HQ rooms dress up for the seasons: New Year's bunting, Valentine's hearts, St. Patrick's shamrocks, and Christmas lights, stockings, a small tree and Santa hats on the cats. Auto shows each holiday on its own dates; On keeps Christmas up all year.</p>
       <div className="mt-2 grid grid-cols-3 gap-2" role="group" aria-label="Holiday decorations">
         {[
           ["auto", "AUTO"],

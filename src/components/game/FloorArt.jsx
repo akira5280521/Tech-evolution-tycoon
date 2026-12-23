@@ -8,6 +8,7 @@ import { useRoomFrame } from "./roomFrame";
 import { playerYear } from "@/lib/research";
 import { useGameState } from "./GameState";
 import HqChristmasOverlay from "./HqChristmasOverlay";
+import HqSeasonalOverlay from "./HqSeasonalOverlay";
 
 const frame = "border-2 border-[var(--game-border-strong)]";
 
@@ -82,6 +83,7 @@ export function LayeredRoom({ floor, room, state, className, framed = true }) {
         })}
         {/* December HQ holiday decorations on 2F and B1: separate transparent layer over the prop layers. */}
         {(room === "2f" || room === "b1") && <HqChristmasOverlay floor={room} />}
+        {(room === "2f" || room === "b1") && <HqSeasonalOverlay floor={room} />}
       </div>
     </div>
   );
@@ -95,6 +97,18 @@ export default function FloorArt({ floor, className = "h-24" }) {
   if (room) return <LayeredRoom floor={floor} room={room} state={state} className={className} />;
   const src = hqFloorArt(floor, playerYear(state) || undefined);
   if (!src) return null;
+  if (floor === "boost") {
+    // 5F Executive Suite: the same single picture, in the layered rooms' crop
+    // box (same 360x200 at 50% 70%), so the Q1 seasonal overlay lines up.
+    return (
+      <div className={`relative w-full overflow-hidden ${frame} ${className}`}>
+        <div className="absolute inset-x-0 top-[70%] aspect-[360/200] -translate-y-[70%]">
+          <img src={src} alt="" width={360} height={200} data-floor-art={floor} className="pixel-art absolute inset-0 h-full w-full" />
+          <HqSeasonalOverlay floor="5f" />
+        </div>
+      </div>
+    );
+  }
   return (
     <img
       src={src}

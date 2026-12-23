@@ -5,6 +5,7 @@ import { useReducedMotion, useRoomFrame } from "./roomFrame";
 import { StripLayer } from "./RoomStrip";
 import { LOBBY_LOOP, lobbyFrame, lobbyMotionFor } from "@/lib/hqLobbyMotion";
 import HqChristmasOverlay from "./HqChristmasOverlay";
+import HqSeasonalOverlay from "./HqSeasonalOverlay";
 
 // The replayed click must pass the capture handler of whichever HqLobby is
 // mounted when it lands (the HQ page can remount in its first moments after
@@ -122,6 +123,8 @@ export default function HqLobby({ lobby }) {
             ))}
             {/* December HQ holiday decorations: separate transparent layer over the motion strips. */}
             <HqChristmasOverlay floor="lobby" decade={decade} />
+            {/* Q1 seasonal overlays (New Year's, Valentine's, St. Patrick's): same separate layer. */}
+            <HqSeasonalOverlay floor="lobby" decade={decade} />
           </span>
         </span>
       </button>

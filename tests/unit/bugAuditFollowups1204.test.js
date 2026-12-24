@@ -9,7 +9,7 @@ import { RESEARCH } from "../../src/lib/research.js";
 import { roomStatus } from "../../src/lib/roomStatus.js";
 import { BENCH_ROOM, SERVERS_ROOM, pickVariant, placeholdersFor, roomUnlockIds } from "../../src/lib/rooms/index.js";
 import { CASE_FRONTS, BUILT_CASE_SLOT } from "../../src/lib/rooms/benchCases.js";
-import { PLACEHOLDER_RACK_SPOTS, unsprited } from "../../src/lib/rooms/placeholderRacks.js";
+import { PLACEHOLDER_RACK_SPOTS, STAND_IN_SPRITE_IDS, standInSprite, unsprited } from "../../src/lib/rooms/placeholderRacks.js";
 import { yearReachedAt } from "../../src/lib/techFog.js";
 import { HOWTO_GUIDES } from "../../src/lib/howto.js";
 import { TIPS } from "../../src/lib/tips.js";
@@ -60,7 +60,7 @@ test("the room draws the case the bench PC was built with, flat from the front",
   assert.equal(pick({ "b-pm6100": 1 }), "b-pm6100");
 });
 
-test("owned machines with no room picture stand in as a plain rack, and say so in code", () => {
+test("owned machines with no room picture stand in the back row with their own sprite", () => {
   const ids = roomUnlockIds(SERVERS_ROOM);
   const missing = unsprited(ids).map((p) => p.id);
   assert.ok(missing.length >= 30, `${missing.length} machines still have no picture`);
@@ -73,8 +73,18 @@ test("owned machines with no room picture stand in as a plain rack, and say so i
   assert.deepEqual(placeholdersFor(SERVERS_ROOM, { facilities: { servers: { cray1: 1 } } }), []);
   assert.deepEqual(placeholdersFor(BENCH_ROOM, { facilities: { servers: owned } }), []);
   assert.ok(existsSync(pub("/rooms/servers/sprites/placeholder-rack.png")));
-  const src = readFileSync(new URL("../../src/lib/rooms/placeholderRacks.js", import.meta.url), "utf8");
-  assert.match(src, /PLACEHOLDER ART/);
+  // Dec 23, 2026 (Draft PR #298): every one of the 35 has its own 48 x 97 sprite.
+  assert.deepEqual([...STAND_IN_SPRITE_IDS].sort(), [...missing].sort());
+  for (const id of missing) {
+    const sprite = standInSprite(id);
+    assert.equal(sprite, `/rooms/servers/sprites/${id}.png`);
+    assert.ok(existsSync(pub(sprite)), `${id} sprite missing`);
+    const png = readFileSync(pub(sprite));
+    assert.equal(png.readUInt32BE(16), 48, `${id} width`);
+    assert.equal(png.readUInt32BE(20), 97, `${id} height`);
+  }
+  assert.ok(racks.every((r) => r.sprite === standInSprite(r.partId)));
+  assert.equal(standInSprite("some-future-machine"), "/rooms/servers/sprites/placeholder-rack.png");
 });
 
 test("a locked room says LOCKED with what opens it, never COMING SOON; only unfinished rooms say coming soon", () => {

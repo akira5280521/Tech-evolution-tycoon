@@ -565,3 +565,105 @@ export function roomCatSpots(room, decade, benchPose) {
   }
   return ROOM_CATS[room] ? [{ id: room, spot: ROOM_CATS[room] }] : [];
 }
+
+// ---------------------------------------------------------------------------
+// Unified holiday picker & Start Screen seasonal overlays (Option A).
+// Exposes all 8 holidays through one helper while keeping activeHoliday()
+// unchanged for Q4's HqQ4Overlay and unit tests.
+
+export const ALL_HOLIDAYS = Object.freeze([
+  "newyear",
+  "valentine",
+  "stpatrick",
+  "easter",
+  "july4",
+  "halloween",
+  "thanksgiving",
+  "christmas",
+]);
+
+export const START_SCREEN_DIR = "/start-screen";
+
+const HOLIDAY_ALIASES = Object.freeze({
+  newyear: "newyear",
+  valentine: "valentine",
+  patrick: "stpatrick",
+  stpatrick: "stpatrick",
+  easter: "easter",
+  spring: "easter",
+  july4: "july4",
+  summer: "july4",
+  halloween: "halloween",
+  thanksgiving: "thanksgiving",
+  christmas: "christmas",
+  xmas: "christmas",
+});
+
+function readSearchString(search) {
+  let s = search;
+  if (s === undefined) {
+    if (typeof window === "undefined") return "";
+    s = window.location.search || "";
+    const hash = window.location.hash || "";
+    const q = hash.indexOf("?");
+    if (!s && q >= 0) s = hash.slice(q);
+  }
+  return s ? String(s) : "";
+}
+
+// Explicit ?holiday=<id|off> (or extended ?season=<id> beyond Q1) for previewing
+// any of the 8 holidays on the Start Screen. Returns holiday id, "off", or null.
+export function holidayUrlOverride(search) {
+  const s = readSearchString(search);
+  if (!s) return null;
+  try {
+    const params = new URLSearchParams(s.replace(/^[^?]*\?/, ""));
+    const h = params.get("holiday");
+    if (h !== null) {
+      const k = h.trim().toLowerCase();
+      if (k === "off") return "off";
+      if (HOLIDAY_ALIASES[k]) return HOLIDAY_ALIASES[k];
+    }
+    const sec = params.get("season");
+    if (sec !== null) {
+      const k = sec.trim().toLowerCase();
+      // Q1 values ("newyear", "valentine", "patrick", "off") are handled by activeSeason;
+      // extended names ("stpatrick", "easter", "july4", "halloween", "thanksgiving", "christmas")
+      // also work here for convenient previewing.
+      if (k !== "off" && !Q1_SEASONS.includes(k) && HOLIDAY_ALIASES[k]) {
+        return HOLIDAY_ALIASES[k];
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+// Unified active holiday across all 8 holidays, or null.
+// Honors:
+//   - ?xmas=on always wins -> "christmas"
+//   - Explicit ?holiday=<id|off> or extended ?season=<id>
+//   - Settings Holiday decorations: On -> "christmas" year-round, Off -> null,
+//     Auto -> exact local calendar window with zero stacking across 2026-2027.
+//   - Existing ?xmas=off, ?season=newyear|valentine|patrick, ?spring=on, ?summer=on.
+export function currentHoliday(now = new Date(), pref = "auto", search = undefined) {
+  if (xmasUrlOverride(search) === "on") return "christmas";
+  const explicit = holidayUrlOverride(search);
+  if (explicit === "off") return null;
+  if (explicit) return explicit;
+  if (christmasOn(now, pref, search)) return "christmas";
+  const q1 = activeSeason(now, pref, search);
+  if (q1) return q1 === "patrick" ? "stpatrick" : q1;
+  if (springOn(now, pref, search)) return "easter";
+  if (summerOn(now, pref, search)) return "july4";
+  const q4 = activeHoliday(now, pref, search);
+  if (q4) return q4;
+  return null;
+}
+
+export function startScreenOverlaySrc(holiday) {
+  return holiday && ALL_HOLIDAYS.includes(holiday)
+    ? START_SCREEN_DIR + "/seasonal/" + holiday + ".png"
+    : null;
+}

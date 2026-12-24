@@ -148,7 +148,7 @@ export function DisplaySettings() {
     <Panel>
       <h2 className="font-pixel text-[0.6rem]">DISPLAY</h2>
       <p className="mt-2 font-term text-base leading-5 text-[var(--game-muted)]">Numbers: 1.20B, 1.2e9, or 1.2 billion. Long-press money or an amount to see the exact value.</p>
-      <div className="mt-2 grid grid-cols-3 gap-2">
+      <div data-format-row className="mt-2 grid grid-cols-3 gap-2">
         {formats.map(([id, label]) => (
           <button key={id} type="button" data-format={id} aria-pressed={prefs.numberFormat === id} onClick={() => set({ numberFormat: id })} className={`${choice} ${prefs.numberFormat === id ? on : off}`}>
             {label}

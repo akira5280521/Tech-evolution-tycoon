@@ -1007,3 +1007,26 @@ html[data-contrast="high"][data-colorblind="on"] {
     gap: 0.375rem;
   }
 }
+
+/* DISPLAY number-format row (SHORT / SCIENTIFIC / FULL NAMES): SCIENTIFIC is
+   one long pixel word, so in three equal columns on narrow phones it ran past
+   its button border. On phones the middle column gets a little more of the
+   row, so every label keeps its normal size and sits inside its border. The
+   side padding also drops to 2px on phones for a little more room. */
+@media (max-width: 411px) {
+  [data-format-row] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+  [data-format-row] button[data-format] {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+}
+/* 320px-wide phones with EXTRA LARGE text: even the wider middle column is
+   (and up to 359px) about 10px too narrow for SCIENTIFIC, so the three labels step down to 8px
+   (whole pixels, still crisp) there only. */
+@media (max-width: 359px) {
+  html[data-text="xl"] [data-format-row] button[data-format] {
+    font-size: 8px;
+  }
+}

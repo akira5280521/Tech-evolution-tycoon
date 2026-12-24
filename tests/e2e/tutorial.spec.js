@@ -5,7 +5,7 @@ import { coachStep, expectClean, open, saved } from "./helpers.js";
 test("a new player walks all 13 steps and the starter goals take over", async ({ page }) => {
   test.setTimeout(120_000);
   const seen = await open(page, "/", "newrich");
-  expect(await coachStep(page)).toBe("run");
+  await expect.poll(() => coachStep(page)).toBe("run");
   await expect(page.locator("[data-coach-spot]")).toHaveCount(1);
   await expect(page.locator("[data-starter-goal]")).toHaveCount(0);
   await expect(page.locator("[data-tip]")).toHaveCount(0);
@@ -21,7 +21,7 @@ test("a new player walks all 13 steps and the starter goals take over", async ({
     await page.waitForTimeout(250);
   };
   await buy("timber", 1);
-  expect(await coachStep(page)).toBe("modes");
+  await expect.poll(() => coachStep(page)).toBe("modes");
 
   const mode = async () => (await page.locator("[data-buy-modes]").innerText()).replace(/\s+/g, " ");
   const first = await mode();
@@ -48,11 +48,11 @@ test("a new player walks all 13 steps and the starter goals take over", async ({
   await page.reload();
   await page.locator("nav[aria-label='Main navigation']").waitFor();
   await page.waitForTimeout(700);
-  expect(await coachStep(page)).toBe("next");
+  await expect.poll(() => coachStep(page)).toBe("next");
   await buy("timber", 5);
   await expect(page.locator('[data-buy="paper"]'), "10 camps open the Paper Mill").toHaveCount(1);
   await buy("paper", 1);
-  expect(await coachStep(page)).toBe("materials");
+  await expect.poll(() => coachStep(page)).toBe("materials");
 
   await page.click("[data-supply]");
   if (await page.locator("[data-help-close]").count()) await page.click("[data-help-close]");
@@ -77,10 +77,18 @@ test("a new player walks all 13 steps and the starter goals take over", async ({
   await expect.poll(() => coachStep(page), { timeout: 8000 }).toBe("tech");
   await page.locator("[data-tab='research']").click();
       await page.locator("[data-sub-tab='tech']").click();
-  await expect.poll(() => coachStep(page), { timeout: 8000 }).toBe("project");
+  // Step 11 "tech" -> step 12 "project" (FIRST RESEARCH): on a heavily
+  // throttled CPU the TECH tab click and one coach read can each take several
+  // seconds, so the old 8 s poll ran out even though the coach had already
+  // reached "project". Poll the coach card's own attribute with more room.
+  await expect(page.locator("[data-coach]")).toHaveAttribute("data-coach", "project", { timeout: 30_000 });
   const startFirst = page.locator("[data-action='research-tab-hollerith']");
   if (!(await startFirst.count())) await page.locator("[data-research-tab='storage']").click();
   await expect(startFirst).toBeVisible();
+  // Under 10x CPU throttle the Hollerith START button ended up under the
+  // sticky money panel after scrolling, which swallowed pointer clicks until
+  // the test timeout. Center it below the panel, then press it.
+  await startFirst.evaluate((el) => el.scrollIntoView({ block: "center" }));
   await startFirst.click();
   await expect.poll(() => coachStep(page), { timeout: 8000 }).toBe("later");
   await expect(page.locator("[data-coach]")).toContainText("13/13");

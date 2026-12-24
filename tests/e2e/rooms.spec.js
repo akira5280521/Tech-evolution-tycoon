@@ -242,13 +242,22 @@ const FULL_2018 = { "k-meshifyc": 1, "b-b350": 1, "c-2700x": 1, "h-wraith": 1, "
 async function lampFrames(page, ms = 3500) {
   const lamp = page.locator("[data-facility-room='bench'] [data-build-lamp]").first();
   await lamp.scrollIntoViewIfNeeded();
-  const seen = new Set();
-  const end = Date.now() + ms;
-  while (Date.now() < end) {
-    seen.add(await lamp.getAttribute("data-strip-frame"));
-    await page.waitForTimeout(60);
-  }
-  return seen;
+  // Watch the lamp from inside the page: a MutationObserver records every
+  // data-strip-frame change, so the green heartbeat (frame 1 for only 2 clock
+  // frames, ~140 ms) can't fall between samples. Polling getAttribute every
+  // 60 ms from Node left gaps of 270-850 ms on a slow machine and saw only
+  // frame 0 (CI flake, Dec 21, 2026). The window is timed in the page too.
+  const frames = await lamp.evaluate((el, ms) => new Promise((resolve) => {
+    const seen = new Set([el.getAttribute("data-strip-frame")]);
+    const obs = new MutationObserver(() => seen.add(el.getAttribute("data-strip-frame")));
+    obs.observe(el, { attributes: true, attributeFilter: ["data-strip-frame"] });
+    setTimeout(() => {
+      obs.disconnect();
+      seen.add(el.getAttribute("data-strip-frame"));
+      resolve([...seen]);
+    }, ms);
+  }), ms);
+  return new Set(frames);
 }
 const gaps = (page) => page.locator("[data-facility-room='bench'] [data-build-gap]").evaluateAll((els) => els.map((e) => e.dataset.buildGap));
 

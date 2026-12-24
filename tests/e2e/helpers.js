@@ -80,7 +80,7 @@ export async function watch(page) {
   return { errors, outside };
 }
 
-export async function dismissOverlays(page) {
+export async function dismissOverlays(page, { tips = false } = {}) {
   for (let i = 0; i < 6; i++) {
     const arrival = page.locator("[data-arrival-dismiss]");
     if (await arrival.count()) {
@@ -97,6 +97,20 @@ export async function dismissOverlays(page) {
     const contract = page.locator("[data-contract-skip]");
     if (await contract.count()) {
       await contract.click();
+      await page.waitForTimeout(150);
+      continue;
+    }
+    // One-time TIP cards (e.g. THE MUSEUM) sit above the tab bar and can
+    // cover buttons lower on the page, so GOT IT clears them like the
+    // arrival, story and contract cards. Only when asked
+    // ({ tips: true }): the tip tests read the card right after open().
+    // Pressed from inside the page: a pointer click on GOT IT took ~45 s
+    // under 10x CPU throttle.
+    if (tips && (await page.evaluate(() => {
+      const ok = document.querySelector("[data-tip] [data-tip-ok]");
+      if (ok) ok.click();
+      return !!ok;
+    }))) {
       await page.waitForTimeout(150);
       continue;
     }

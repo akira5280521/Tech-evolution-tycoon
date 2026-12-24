@@ -523,6 +523,16 @@ export function awayBankHours(state) {
   return Math.min(AWAY_BANK.maxHours, AWAY_BANK.baseHours + AWAY_BANK.hoursPerSet * sets);
 }
 
+// The Welcome Back line on the R&D disk cap (Andrew, Dec 24, 2026): the hours
+// of full output the disks held, to one decimal ("2.4", "8"), and whether
+// more disk would raise it (below AWAY_BANK.maxHours).
+export function awayBankLine(hours) {
+  const h = Math.max(0, Math.floor((Number(hours) || 0) * 10) / 10);
+  const shown = Number.isInteger(h) ? String(h) : h.toFixed(1);
+  const more = h < AWAY_BANK.maxHours ? " More disk raises it." : "";
+  return `R&D banked up to ${shown}h of full output (disk storage cap).${more}`;
+}
+
 export function awayBankCap(state) {
   const out = serverOutput(state);
   return (out.perSecond - out.starter) * 3600 * awayBankHours(state) + out.starter * 24 * 3600;
@@ -874,13 +884,18 @@ function finishResearch(state, id) {
 // project timer itself runs on the real clock, like upgrade installs.
 // cap: the most R&D this call may add (awayBankCap for a stretch away).
 // `out`, when given, gets `banked`: the R&D points this call really added
-// (after the away cap and RD_CAP), for the Welcome Back report.
+// (after the away cap and RD_CAP), for the Welcome Back report, and
+// `capped`: whether the away cap held some back (Dec 24, 2026).
 export function advanceResearch(state, ms, rate = 1, cap = Infinity, out = null) {
-  if (out) out.banked = 0;
+  if (out) {
+    out.banked = 0;
+    out.capped = false;
+  }
   if (!state || !(ms > 0) || !Number.isFinite(ms)) return false;
   noteCompanyYear(state);
   const made = serverOutput(state).perSecond * (ms / 1000) * (rate > 0 ? rate : 0);
   const gain = Math.min(made, cap >= 0 ? cap : 0);
+  if (out) out.capped = made > gain;
   if (gain > 0) {
     const before = Number(state.data) || 0;
     state.data = Math.min(RD_CAP, before + gain);

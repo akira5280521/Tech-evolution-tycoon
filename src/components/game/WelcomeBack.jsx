@@ -1,6 +1,7 @@
 import { money } from "@/lib/gameConfig";
 import { fullMoney } from "@/lib/fullNumber";
 import { MOON_ROCKS_ICON } from "@/lib/moonRocks";
+import { awayBankLine } from "@/lib/research";
 import { awayCap, awayLabel, binsLine, heldLine, shiftBriefing } from "@/lib/awayReport";
 
 const cap = (s) => `${s[0].toUpperCase()}${s.slice(1)}`;
@@ -78,6 +79,12 @@ export default function WelcomeBack({ report, onDismiss, state }) {
         ) : null}
         {held ? (
           <p data-offline-held className="mt-2 shrink-0 font-term text-base leading-5 text-[var(--game-accent)]">{held}</p>
+        ) : null}
+        {report.rdCap ? (
+          // The servers' disks held some R&D back (Andrew, Dec 24, 2026).
+          <p data-offline-rd-cap data-hours={report.rdCap.hours} className="mt-2 shrink-0 font-term text-sm leading-5 text-[var(--game-muted)]">
+            {awayBankLine(report.rdCap.hours)}
+          </p>
         ) : null}
         <p data-offline-cap className="mt-2 shrink-0 font-term text-sm leading-5 text-[var(--game-muted)]">
           {capped ? `Away time pays for up to ${Math.round(capMs / 3600e3)}h, and you hit it.` : `Away time pays for up to ${Math.round(capMs / 3600e3)}h.`}

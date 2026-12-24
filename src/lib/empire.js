@@ -4,7 +4,7 @@
 // that rises with singularity points keeps the product finite.
 
 import { blankFacilities, facilityReport, noteFacilityNews, plantsHaveParts, readFacilities, recentNews, settleStages } from "./facilities.js";
-import { advanceResearch, awayBankCap } from "./research.js";
+import { advanceResearch, awayBankCap, awayBankHours, serverOutput } from "./research.js";
 import { playerYear } from "./eraYear.js";
 import { generationPayMult } from "./generations.js";
 import { anniversaryMult } from "./anniversaries.js";
@@ -1274,6 +1274,7 @@ export function replayAway(state, elapsed, end, rate = 1, options = {}) {
   // The servers bank at most what their disks hold while you're away. What
   // they banked is the Welcome Back report's R&D line (`data`).
   const banked = {};
+  const rdHours = awayBankHours(state);
   advanceResearch(state, elapsed, rate, awayBankCap(state), banked);
   const rows = [];
   let gain = 0;
@@ -1310,7 +1311,12 @@ export function replayAway(state, elapsed, end, rate = 1, options = {}) {
       held = { era: target.id, amount: extra };
     }
   }
-  return { gain, rows, short, full, held, data: banked.banked || 0 };
+  // rdCap: the disks held some R&D back (the Welcome Back cap line). Only
+  // the starter's punched cards running: their own all-day stack, not a disk
+  // cap, so no line.
+  const servers = serverOutput(state);
+  const rdCap = banked.capped && servers.perSecond - servers.starter > 0 ? { hours: rdHours } : null;
+  return { gain, rows, short, full, held, data: banked.banked || 0, rdCap };
 }
 
 export function creditAmount(state, amount, now = 0) {

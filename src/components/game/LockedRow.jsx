@@ -27,7 +27,7 @@ export default function LockedRow({ index, id, state, onOpen, onNeed = null }) {
           {id && <ItemHelp kind="locked-era" id={id} state={state} name="the next era" className="-mr-2 -mt-2.5" />}
         </div>
         {cal != null && real != null && (
-          <p data-calendar={cal} className={`h-5 truncate whitespace-nowrap font-term text-base leading-5 tabular-nums ${cal <= real ? "text-[var(--game-success)]" : "text-[var(--game-muted)]"}`}>
+          <p data-calendar={cal} className={`break-words font-term text-base leading-5 tabular-nums ${cal <= real ? "text-[var(--game-success)]" : "text-[var(--game-muted)]"}`}>
             Calendar {cal} · history got here in {real}
           </p>
         )}
@@ -93,11 +93,11 @@ export default function LockedRow({ index, id, state, onOpen, onNeed = null }) {
             // and income): one fixed-height line with tabular figures.
             return (
               <div key={n.kind} data-era-need={n.kind} data-met={n.met ? "1" : "0"} className="mt-1">
-                <p className={`truncate whitespace-nowrap font-term text-base leading-5 ${n.met ? "text-[var(--game-accent)]" : "text-[var(--game-muted)]"}`}>
+                <p className={`break-words font-term text-base leading-5 ${n.met ? "text-[var(--game-accent)]" : "text-[var(--game-muted)]"}`}>
                   {n.met ? "✓ " : ""}
                   {n.label}
                 </p>
-                <p data-era-earned className="h-5 truncate whitespace-nowrap font-term text-base leading-5 tabular-nums text-[var(--game-muted)]">
+                <p data-era-earned className="break-words font-term text-base leading-5 tabular-nums text-[var(--game-muted)]">
                   {money(Math.min(n.have, n.need))} of {money(n.need)} earned this run
                 </p>
                 <div className="mt-0.5 h-3 border-2 border-[var(--game-border)] bg-[var(--game-bg)]" aria-hidden="true">

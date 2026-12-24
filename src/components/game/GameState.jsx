@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useGame } from "@/hooks/useGame";
 import { PREFS_EVENT, readPrefs } from "@/lib/gamePrefs";
 import { setNumberFormat } from "@/lib/gameConfig";
@@ -12,6 +12,25 @@ import TapFeedback from "./TapFeedback";
 
 const GameContext = createContext(null);
 
+let sessionStartDone = false;
+
+function startScreenQueryMode() {
+  if (typeof window === "undefined") return null;
+  let s = window.location.search || "";
+  const hash = window.location.hash || "";
+  const q = hash.indexOf("?");
+  if (!s && q >= 0) s = hash.slice(q);
+  if (!s) return null;
+  try {
+    const params = new URLSearchParams(s.replace(/^[^?]*\?/, ""));
+    const raw = (params.get("start") ?? params.get("title") ?? "").trim().toLowerCase();
+    if (raw === "hold" || raw === "skip") return raw;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 function applyDisplay(prefs) {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
@@ -23,6 +42,8 @@ function applyDisplay(prefs) {
 
 export function GameStateProvider({ children }) {
   const game = useGame();
+  const [startMode] = useState(() => startScreenQueryMode());
+  const [startDone, setStartDone] = useState(() => sessionStartDone || startMode === "skip");
   // Display prefs (number format, text size, contrast) are read in the
   // effect below, never while drawing. It runs before the game screens first
   // draw (they wait for the save to load), and a change gives the screens a
@@ -40,7 +61,14 @@ export function GameStateProvider({ children }) {
     window.addEventListener(PREFS_EVENT, apply);
     return () => window.removeEventListener(PREFS_EVENT, apply);
   }, []);
-  if (!api.ready) return <LoadingScreen />;
+  const finishStart = useCallback(() => {
+    sessionStartDone = true;
+    setStartDone(true);
+  }, []);
+  const holdStart = startMode === "hold";
+  if (!api.ready || holdStart || !startDone) {
+    return <LoadingScreen ready={api.ready} hold={holdStart} onDone={finishStart} />;
+  }
   return (
     <GameContext.Provider value={api}>
       {children}

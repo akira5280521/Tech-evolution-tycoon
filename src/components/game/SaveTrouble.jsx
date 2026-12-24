@@ -41,7 +41,7 @@ export function SaveTroubleGate({ game }) {
           )}
           {confirm && (
             <p data-save-trouble-confirm className="mt-2 font-term text-lg leading-6 text-[var(--game-danger)]">
-              A new game replaces this save. Your backups stay in MORE &gt; Settings &gt; Save Backup for a while. Tap again to confirm.
+              A new game replaces this save. Your backups stay in MORE &gt; SETTINGS &gt; SAVE BACKUP for a while. Tap again to confirm.
             </p>
           )}
         </div>

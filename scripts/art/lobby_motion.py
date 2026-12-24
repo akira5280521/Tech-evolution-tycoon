@@ -35,9 +35,9 @@ from PIL import Image
 LOBBY = "public/rooms/hq/lobby"
 DECADES = ["1930s", "1940s", "1950s", "1960s", "1970s", "1980s", "1990s", "2000s", "2010s", "2020s"]
 LOOP = 120
-# the cat (top-left of the head box) in each picture
-CAT = {"1930s": (154, 78), "1940s": (154, 78), "1950s": (154, 78), "1960s": (154, 78), "1970s": (162, 81),
-       "1980s": (156, 77), "1990s": (158, 77), "2000s": (158, 77), "2010s": (160, 77), "2020s": (162, 77)}
+# the cat (top-left of the head box) in each picture: the shared 25 px cat
+# since Dec 22, 2026 (scripts/art/room_cat.py), head box 6 px up-left of it
+CAT = {"1930s": (157, 88), "1940s": (157, 88), "1950s": (157, 88), "1960s": (157, 88), "1970s": (165, 91), "1980s": (159, 87), "1990s": (161, 87), "2000s": (161, 87), "2010s": (163, 87), "2020s": (165, 87)}
 # indicator lamps: (lit rect, unlit rect to borrow colours from); x0, y0, x1, y1 inclusive
 LAMPS = {
     "1950s": [("lamp-l", (209, 58, 216, 65), (218, 58, 225, 65))],
@@ -121,7 +121,7 @@ def frames_cat(im, d):
     x0, y0 = CAT[d]
     eyes = []
     for y in range(y0 + 9, y0 + 15):            # the eye band of the head
-        for x in range(x0 + 10, x0 + 28):
+        for x in range(x0 + 10, x0 + 17):           # the two eyes of the 20 px cat
             c = px[x, y]
             up, dn = px[x, y - 1], px[x, y + 1]
             if lum(c) < 60 and lum(up) > 110 and lum(dn) > 110 and up[0] > up[2] + 40:

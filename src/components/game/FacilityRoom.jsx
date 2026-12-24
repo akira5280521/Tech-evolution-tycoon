@@ -4,6 +4,11 @@ import { StripLayer, LedLayer, MothLayer, ShadedStripLayer, useShadedSrc } from 
 import { RoomAmbient, useBackdropLighting } from "./RoomAmbient";
 import MineRoom from "./MineRoom";
 import { LayeredRoom as HqLayeredRoom } from "./FloorArt";
+import HqSeasonalOverlay from "./HqSeasonalOverlay";
+import { benchCatSpotId } from "@/lib/seasonal";
+import HqSpringOverlay from "./HqSpringOverlay";
+import HqSummerOverlay from "./HqSummerOverlay";
+import HqQ4Overlay from "./HqQ4Overlay";
 import { Lock } from "lucide-react";
 import { usePrefs } from "@/hooks/usePrefs";
 import {
@@ -130,6 +135,8 @@ function LayeredRoom({ room, state }) {
   // fans), the CRT roll and the blinking lights. One clock for the room; it
   // stops by itself when the room is off-screen, the page is hidden or the
   // player asked for reduced motion (lib/roomClock.js).
+  const benchCat = room.facilityId === "bench" ? drawn.find(({ slot }) => slot.id === "cat") : null;
+  const benchCatPose = !benchCat ? null : benchCat.variant.sprite.includes("cat-start") ? "lie" : "sit";
   const onScreen = drawn.map(({ slot, variant }) => ({
     slot,
     variant,
@@ -139,6 +146,9 @@ function LayeredRoom({ room, state }) {
   const anyLeds = onScreen.some((o) => o.leds);
   // The lamp moths (lib/rooms/moths.js) loop over MOTH_LOOP = LED_FRAMES
   // (120) frames, so a room that shows them runs the 120-frame clock.
+  // Lamp flicker and window dust (RoomAmbient) also loop over 120 frames, so a
+  // room with ambient light runs the 120-frame clock too (a whole number of
+  // 24-frame strip turns, so every strip stays in step).
   const anyMoths = onScreen.some((o) => isLampMotes(o.strip?.src));
   const base = pickBase(room, state);
   const lighting = useBackdropLighting(base.sprite);
@@ -147,13 +157,13 @@ function LayeredRoom({ room, state }) {
   const short = !!motion?.short;
   const anyAnim = anyLeds || anyAmbient || onScreen.some((o) => o.strip || o.variant.screenVariants) || boardMoving(board, Date.now());
   const animate = motion ? (short ? anyLeds : motion.running && anyAnim) : anyAnim;
-  const { frame: clock, ref, reduce } = useRoomFrame(animate, ROOM_FRAME_MS, anyLeds || anyMoths ? LED_FRAMES : ROOM_FRAMES);
+  const { frame: clock, ref, reduce } = useRoomFrame(animate, ROOM_FRAME_MS, anyLeds || anyMoths || anyAmbient ? LED_FRAMES : ROOM_FRAMES);
   // Short: the lights pulse on the clock, the rest holds frame 0.
   const frame = short ? 0 : clock;
 
-  // PLACEHOLDER ART (lib/rooms/placeholderRacks.js): owned computers with no
-  // picture of their own stand in the room as a generic rack, behind the
-  // machines that do have art. To be replaced by real-model sprites.
+  // Back-row stand-ins (lib/rooms/placeholderRacks.js): owned computers with no
+  // stage picture of their own stand in the back row, behind the machines that
+  // do have art, each with its own v5 SotN sprite (grey rack as fallback).
   const stand = placeholdersFor(room, state);
 
   const glowRects = [];
@@ -301,6 +311,27 @@ function LayeredRoom({ room, state }) {
         return nodes;
       })}
       {board && <BenchBoard view={board} frame={frame} reduce={reduce} room={room} />}
+      {/* 3F Q1 seasonal overlay: cat prop only on the cat the bench draws now. */}
+      {room.facilityId === "bench" && (
+        <HqSeasonalOverlay floor="3f" catSpot={benchCatSpotId(drawn.filter((d) => d.slot.id === "cat").map((d) => d.variant))} />
+      )}
+      {/* Spring / Easter decorations on the 3F bench: separate transparent layer over the slots. */}
+      {room.facilityId === "bench" && (
+        <HqSpringOverlay room="3f" catSprite={onScreen.find((o) => o.slot.id === "cat")?.variant.sprite || null} />
+      )}
+      {/* July HQ summer decorations on the 3F Workbench; the cat hat follows whichever bench cat is drawn. */}
+      {room.facilityId === "bench" && (
+        <HqSummerOverlay floor="3f" benchCat={onScreen.find((o) => o.slot.id === "cat")?.variant.sprite ?? null} />
+      )}
+      {/* December, October and November holiday decorations on the 3F
+          Workbench: separate transparent layer over every sprite, with the
+          cat's hat on whichever cat (lying starter / sitting later) shows. */}
+      {room.facilityId === "bench" && (
+        <>
+          <HqQ4Overlay room="3f" benchPose={benchCatPose} xmasExtra />
+          <HqQ4Overlay room="3f" benchPose={benchCatPose} />
+        </>
+      )}
     </div>
   );
 }
@@ -315,13 +346,14 @@ export function StorageRoom({ state }) {
   const lighting = useBackdropLighting(layout.base);
   const anyAmbient = !!(lighting && (lighting.hangingLamp || lighting.deskLamp || lighting.shaft));
   // Cabinet and drive lights (roomLeds.js) blink on the same clock; the loop is LED_FRAMES
-  // (a whole number of strip turns) when any are drawn.
+  // (a whole number of strip turns) when any are drawn. Window dust (RoomAmbient)
+  // also loops over 120 frames, so the loop is LED_FRAMES when the backdrop has it.
   const ledMap = new Map(layout.items.map((it) => [it.partId, ledsFor(it.sprite, `storage:${it.x},${it.y}`)]));
   const anyLeds = [...ledMap.values()].some(Boolean);
   const motion = useServersMotion(state, true);
   const short = motion.short;
   const animate = short ? anyLeds : motion.running && (!!anim || anyAmbient || anyLeds);
-  const { frame: clock, ref, reduce } = useRoomFrame(animate, short ? ROOM_FRAME_MS : anim?.durationMs || ROOM_FRAME_MS, storageLoopFrames(layout, anyLeds ? LED_FRAMES : 0) || ROOM_FRAMES);
+  const { frame: clock, ref, reduce } = useRoomFrame(animate, short ? ROOM_FRAME_MS : anim?.durationMs || ROOM_FRAME_MS, storageLoopFrames(layout, (anyLeds ? LED_FRAMES : 0) || (anyAmbient ? LED_FRAMES : 0)) || ROOM_FRAMES);
   const frame = short ? 0 : clock;
   return (
     <div

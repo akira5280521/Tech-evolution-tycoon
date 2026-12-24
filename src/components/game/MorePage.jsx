@@ -165,7 +165,7 @@ const HOW_TO = [
     lines: [
       "Tap a business's picture to run it. The bar fills, then it pays you cash.",
       "Tap BUY to get another one. BUY spends cash, the big CASH number. What you earned this run is not cash.",
-      "The buy-amount button at the top, or the slim bar at the bottom of the FACTORY list (×1, ×10, ×100, Max), sets how many one BUY tap gets. Both use the same setting, and the game remembers it.",
+      "The buy-amount button at the top, or the slim bar at the bottom of the FACTORY list (X1, X10, X100, MAX), sets how many one BUY tap gets. Both use the same setting, and the game remembers it.",
       "Own 10 of a business to open the next one. Each era also needs some earnings this run, and more with more investors and forks.",
       "The late eras need a TECH project first, and from Mainframes on, opening an era the first time uses some material when you tap OPEN ERA.",
     ],
@@ -211,7 +211,7 @@ const HOW_TO = [
     id: "buying",
     title: "BUYING FASTER",
     lines: [
-      "X1 buys one business per tap. X10, X25, X50, X75 and X100 buy that many. MAX buys as many as your cash allows. The bar at the bottom of the FACTORY list jumps to ×1, ×10, ×100 or Max; the top BUY AMOUNT button still cycles every amount, including the in-between ones.",
+      "X1 buys one business per tap. X10, X25, X50, X75 and X100 buy that many. MAX buys as many as your cash allows. The bar at the bottom of the FACTORY list jumps to X1, X10, X100 or MAX; the top BUY AMOUNT button still cycles every amount, including the in-between ones.",
       "Milestones come at 25, 50, 75, 100, 150 and 200 of one business. At 25, 50 and 100 it runs twice as fast; at 75 and 150 it pays twice as much, and at 200 three times as much.",
     ],
   },
@@ -276,7 +276,7 @@ const HOW_TO = [
     id: "fork",
     title: "THE BIGGER RESET (FORK)",
     lines: [
-      "Much later, with thousands of investors, you can fork the timeline in UPGRADES > BONUSES. It spends investors to start over like a prestige, with a multiplier you keep forever (up to x4), a higher income limit, and another research slot.",
+      "Much later, with thousands of investors, you can fork the timeline in UPGRADES > BONUSES. It spends investors to start over like a prestige, with a multiplier you keep forever (up to ×4), a higher income limit, and another research slot.",
     ],
   },
   {

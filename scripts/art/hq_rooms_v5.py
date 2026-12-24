@@ -2043,7 +2043,11 @@ def compose(outdir, room, recs, keep, light_shell="shell.png"):
     im = Image.open(os.path.join(outdir, "kit", room, light_shell)).convert("RGBA")
     for r in recs:
         if keep(r):
-            sp = Image.open(os.path.join(outdir, "kit", r["file"])).convert("RGBA")
+            if r["file"].startswith("cat/"):   # shared roomCast.js cat sprite, from the repo
+                repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+                sp = Image.open(os.path.join(repo, "public", "rooms", "hq", r["file"])).convert("RGBA")
+            else:
+                sp = Image.open(os.path.join(outdir, "kit", r["file"])).convert("RGBA")
             if r.get("frames"):
                 sp = sp.crop((0, 0, r["w"], r["h"]))
             im.alpha_composite(sp, (r["x"], r["y"]))
@@ -2060,6 +2064,9 @@ def main(outdir):
         manifest["rooms"]["1f"] = {"shell": "1f/shell.png", "state": "refining on/off; sand, coil and glass levels", "layers": f1}
     f4 = export_room("4f", f4_shell(), f4_layers(), f4_light(), outdir)
     manifest["rooms"]["4f"] = {"shell": "4f/shell.png", "state": "family room/rack; density 0-4; led off/green/amber", "layers": f4}
+    manifest = apply_cat_scale(manifest, outdir)
+    b2 = manifest["rooms"]["b2"]["layers"]
+    f4 = manifest["rooms"]["4f"]["layers"]
     with open(os.path.join(outdir, "kit", "manifest.json"), "w") as f:
         json.dump(manifest, f, indent=1)
     # composites straight from the exported PNGs (proves the kit works)
@@ -2087,7 +2094,9 @@ def install(repo, outdir="/tmp/hq-rooms-v5"):
     for room, info in m["rooms"].items():
         layers = []
         for r in info["layers"]:
-            e = {"src": f"/rooms/hq/v5/{r['file']}", "x": r["x"], "y": r["y"], "w": r["w"], "h": r["h"]}
+            # the 4F cat is the shared sprite in /rooms/hq/cat/, not a v5 kit file
+            src = f"/rooms/hq/{r['file']}" if r["file"].startswith("cat/") else f"/rooms/hq/v5/{r['file']}"
+            e = {"src": src, "x": r["x"], "y": r["y"], "w": r["w"], "h": r["h"]}
             if "family" in r:
                 e["family"] = r["family"]
             if "tiers" in r:
@@ -2119,6 +2128,99 @@ def install(repo, outdir="/tmp/hq-rooms-v5"):
                 "// list their machine family, density tiers (0-4) and lamp state.\n"
                 f"export const HQ_ROOM_LAYERS = {body};\n")
 
+
+
+
+# ---------------------------------------------------------------- cats at the roomCast.js 0.5x scale
+# Andrew approved the 4F and B2 cat previews on Dec 23, 2026.
+# B2: the sleeping crate cat is redrawn at the shared #294 cat scale (head
+# and body match cat-lie.png). The crate keeps its pixels and place; the
+# strip grows 4 rows upward (25x26 -> 25x30, y 141 -> 137).
+# 4F: the shared sitting cat (public/rooms/hq/cat/cat-sit-blink-strip.png,
+# 20x25, frame 0 eyes open) sits beside the operator at x 161, feet row 164.
+CAT_PAL = {
+    "K": (52, 22, 34), "k": (150, 70, 36), "S": (112, 46, 40), "D": (178, 80, 34),
+    "M": (226, 128, 48), "L": (245, 175, 75), "H": (254, 220, 150), "C": (232, 196, 150),
+    "W": (250, 236, 206), "E": (28, 30, 20), "N": (220, 118, 112),
+}
+CAT_DITHER = {"z": ("D", "M"), "x": ("M", "L")}
+B2_SLEEP_CAT = [
+    "....K...K..............",
+    "...kLK.KSK...kkkkkk....",
+    "...kLLkMSKkkLLLxLLLk...",
+    "..kLLLLLDLkLLxLLxLLLk..",
+    ".kLLEELLLLLLxLLxLLMMDk.",
+    ".kLLEELLLLLxLLLxLMMDDK.",
+    ".kLLLCCLLLMMzMMzMMDDSK.",
+    "..kLCCWCMMMzMMMzMDDSDK.",
+    "..kKCCWCKMDDDSDDSDDSDK.",
+    "...KKCKKKSDDSDDSDDDDS..",
+]
+B2_SLEEP_TAILS = {
+    0: [],
+    1: [((20, 5), "D"), ((21, 5), "K"), ((21, 4), "M"), ((22, 4), "K"), ((22, 3), "D"), ((22, 2), "K")],
+    2: [((20, 5), "D"), ((21, 5), "K"), ((21, 4), "M"), ((22, 4), "K"), ((22, 3), "M"), ((22, 2), "L"),
+        ((22, 1), "K"), ((21, 2), "K"), ((21, 1), "K")],
+}
+B2_OLD_FUR = {(106, 46, 22), (166, 88, 38), (214, 138, 70), (242, 190, 126), (48, 18, 14), (18, 22, 34)}
+F4_CAT_SEQ = [0] * 57 + [1] * 2 + [0] * 61   # the lobby cat's blink timing
+
+
+def _paint_sleep_cat(tail):
+    rows = B2_SLEEP_CAT
+    im = Image.new("RGBA", (max(len(r) for r in rows), len(rows)), (0, 0, 0, 0))
+    px = im.load()
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch == ".":
+                continue
+            if ch in CAT_DITHER:
+                ch = CAT_DITHER[ch][(x + y) % 2]
+            px[x, y] = CAT_PAL[ch] + (255,)
+    for (x, y), ch in B2_SLEEP_TAILS[tail]:
+        px[x, y] = CAT_PAL[ch] + (255,)
+    return im
+
+
+def b2_cat_crate_05x(path):
+    """Rewrite a generated 75x26 cat-crate strip as the 75x30 strip with the
+    0.5x sleeping cat. Reads the old strip (3 frames of 25x26)."""
+    old = Image.open(path).convert("RGBA")
+    if old.size == (75, 30):
+        return                      # already the new strip
+    assert old.size == (75, 26), old.size
+    out = Image.new("RGBA", (75, 30), (0, 0, 0, 0))
+    for f in range(3):
+        crate = old.crop((f * 25, 0, f * 25 + 25, 26))
+        px = crate.load()
+        for y in range(0, 8):       # paint out the old small cat
+            for x in range(25):
+                if px[x, y][3] and px[x, y][:3] in B2_OLD_FUR:
+                    px[x, y] = (0, 0, 0, 0)
+        for x in range(7, 19):      # crate top edge under the old cat
+            px[x, 7] = (54, 30, 22, 255)
+        for x in range(8, 18):      # the old cat's dark seam on the crate top
+            if px[x, 8][:3] == (48, 18, 14):
+                px[x, 8] = (166, 120, 68, 255)
+        fr = Image.new("RGBA", (25, 30), (0, 0, 0, 0))
+        fr.alpha_composite(crate, (0, 4))
+        fr.alpha_composite(_paint_sleep_cat(f), (2, 2))
+        out.alpha_composite(fr, (f * 25, 0))
+    out.save(path)
+
+
+def apply_cat_scale(manifest, outdir):
+    b2 = manifest["rooms"]["b2"]["layers"]
+    for r in b2:
+        if r["file"] == "b2/cat-crate.png":
+            b2_cat_crate_05x(os.path.join(outdir, "kit", "b2", "cat-crate.png"))
+            r["y"], r["h"] = r["y"] - 4, 30
+    f4 = manifest["rooms"]["4f"]["layers"]
+    if not any(r["file"] == "cat/cat-sit-blink-strip.png" for r in f4):
+        f4.append({"file": "cat/cat-sit-blink-strip.png", "x": 161, "y": 140, "w": 20, "h": 25,
+                   "tiers": [0, 1, 2, 3, 4], "frames": 2, "seq": F4_CAT_SEQ,
+                   "note": "shared 25 px sitting cat beside the operator (roomCast.js 0.5x rule)"})
+    return manifest
 
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "--install":

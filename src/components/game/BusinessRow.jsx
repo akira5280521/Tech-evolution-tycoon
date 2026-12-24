@@ -320,7 +320,7 @@ function BusinessRow({ index, row, cash, state, buyMode, onBuy, onHire, onRun, o
           </span>
           <span data-next-milestone>
             {next
-              ? `next ${next.speed ? `${next.speed}× speed` : `${next.mult}× pay`} at ${next.owned} · ${next.owned - st.owned} to go`
+              ? `next ${next.speed ? `${next.speed}× speed` : `${next.mult}× pay`} at ${next.owned} · ${next.owned - st.owned}\u00a0to\u00a0go`
               : "all milestones earned"}
           </span>
         </div>

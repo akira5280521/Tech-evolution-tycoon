@@ -1,10 +1,13 @@
-# Sideload test build (Andrew, Dec 22, 2026; UI redesign R1, decision G):
-# run by hand from the Actions tab ("Run workflow", pick a branch). It builds
-# a DEBUG-signed APK (Android's own debug key, made on the runner) and keeps it
-# as a workflow artifact for on-device testing. It never uses the release
-# keystore or any secret, never uploads to Google Play and never makes a
-# GitHub release.
-name: Debug APK (sideload)
+# Manual only: this never runs on a push, a pull request, or a schedule.
+# Builds one debug-signed APK of the Play flavor (assemblePlayDebug), signed
+# with Android's standard debug key that Gradle makes on the runner. It uses
+# no keystore secrets, builds no release or AAB, uploads nothing to Play, and
+# creates no GitHub release or tag. The APK is only kept as a workflow
+# artifact for 14 days, for checking a build on a phone by hand.
+#
+# The sideload flavor was retired in 0.0.36 (Dec 8, 2026), so there is no
+# assembleSideloadDebug task. assemblePlayDebug is the only debug APK task.
+name: Debug APK (manual)
 
 on:
   workflow_dispatch:
@@ -12,37 +15,64 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: debug-apk-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  apk:
+  debug-apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+
+      # Capacitor 8 compiles the Android code for Java 21.
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Make sure Android SDK platform 36 and build-tools 36 are installed
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
       - run: npm ci
+
       - name: Build the Android web bundle
         run: npm run android:bundle
-      - name: Copy the bundle into the Android project
+
+      - name: Copy the web bundle and plugins into the Android project
         run: npx cap sync android
-      - name: Build the debug APK
+
+      - name: Build the debug-signed APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew --no-daemon assemblePlayDebug
-      - name: Name the APK after the branch and commit
+        run: ./gradlew assemblePlayDebug --no-daemon
+
+      - name: Check the APK is signed with the debug key
         run: |
-          short=$(git rev-parse --short HEAD)
-          branch=$(echo "${GITHUB_REF_NAME}" | tr '/' '-')
-          mkdir -p out
-          cp android/app/build/outputs/apk/play/debug/*.apk "out/tet-debug-${branch}-${short}.apk"
-          ls -l out
-      - uses: actions/upload-artifact@v4
+          APK=$(ls android/app/build/outputs/apk/play/debug/*.apk)
+          echo "APK: $APK"
+          "$ANDROID_HOME"/build-tools/36.0.0/apksigner verify --print-certs "$APK" | tee apk-certs.txt
+          grep -q "CN=Android Debug" apk-certs.txt
+          "$ANDROID_HOME"/build-tools/36.0.0/aapt dump badging "$APK" | grep -E "^package:|uses-permission" || true
+          if "$ANDROID_HOME"/build-tools/36.0.0/aapt dump permissions "$APK" | grep -q REQUEST_INSTALL_PACKAGES; then
+            echo "REQUEST_INSTALL_PACKAGES must not be in the Play flavor"; exit 1
+          fi
+          SHORT_SHA=$(echo "$GITHUB_SHA" | cut -c1-7)
+          mkdir -p apk-artifact
+          cp "$APK" "apk-artifact/tech-evolution-tycoon-debug-${SHORT_SHA}-run${GITHUB_RUN_NUMBER}.apk"
+          (cd apk-artifact && sha256sum *.apk > SHA256SUMS.txt)
+
+      - name: Keep the debug APK as an artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: tet-debug-apk
-          path: out/*.apk
+          name: debug-apk-${{ github.sha }}-run-${{ github.run_number }}
+          path: apk-artifact/
           retention-days: 14
+          if-no-files-found: error

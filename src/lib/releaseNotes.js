@@ -1,5 +1,9 @@
-import notesMd from "../../docs/releases/v0.0.40.md?raw";
+import notesMd from "virtual:current-release-notes";
 import { WEB_VERSION_CODE, WEB_VERSION_NAME } from "@/lib/appVersion";
+
+// docs/releases/v<WEB_VERSION_NAME>.md as raw text. The current-release-notes Vite
+// plugin (vite.release-notes.js) resolves this to that one file at build time,
+// so a version bump needs no import change here and no other notes are bundled.
 
 // The release file is the list players see. This only reads it.
 export function releaseNotes() {

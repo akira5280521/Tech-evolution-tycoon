@@ -466,6 +466,17 @@ export const BENCH_ROOM = {
             "generatorId": "homepc",
             "minOwned": 50
           }
+        },
+        {
+          "sprite": "/rooms/bench/sprites/tray-compartments.png",
+          "x": 188,
+          "y": 100,
+          "w": 20,
+          "h": 11,
+          "condition": {
+            "generatorId": "homepc",
+            "minOwned": 50
+          }
         }
       ]
     },
@@ -504,6 +515,41 @@ export const BENCH_ROOM = {
             "generatorId": "homepc",
             "minOwned": 50
           }
+        },
+        {
+          "sprite": "/rooms/bench/sprites/bowl-clean.png",
+          "x": 56,
+          "y": 100,
+          "w": 20,
+          "h": 14,
+          "condition": {
+            "generatorId": "homepc",
+            "minOwned": 50
+          }
+        },
+        {
+          "sprite": "/rooms/bench/sprites/bowl-diner.png",
+          "x": 56,
+          "y": 100,
+          "w": 20,
+          "h": 14,
+          "condition": {
+            "generatorId": "homepc",
+            "minOwned": 50,
+            "maxYear": 1989
+          }
+        },
+        {
+          "sprite": "/rooms/bench/sprites/bowl-travel.png",
+          "x": 56,
+          "y": 100,
+          "w": 20,
+          "h": 14,
+          "condition": {
+            "generatorId": "homepc",
+            "minOwned": 50,
+            "minYear": 2006
+          }
         }
       ]
     },
@@ -522,6 +568,30 @@ export const BENCH_ROOM = {
           "condition": {
             "generatorId": "homepc",
             "minOwned": 50
+          }
+        },
+        {
+          "sprite": "/rooms/bench/sprites/paper-tractor.png",
+          "x": 270,
+          "y": 106,
+          "w": 27,
+          "h": 10,
+          "condition": {
+            "generatorId": "homepc",
+            "minOwned": 50,
+            "maxYear": 1989
+          }
+        },
+        {
+          "sprite": "/rooms/bench/sprites/paper-notes.png",
+          "x": 270,
+          "y": 106,
+          "w": 27,
+          "h": 10,
+          "condition": {
+            "generatorId": "homepc",
+            "minOwned": 50,
+            "minYear": 2006
           }
         }
       ]
@@ -593,10 +663,10 @@ export const BENCH_ROOM = {
         {
           "sprite": "/rooms/bench/sprites/cat-start.png",
           "strip": "/rooms/bench/sprites/cat-start-strip.png",
-          "x": 177,
-          "y": 88,
-          "w": 27,
-          "h": 18,
+          "x": 176,
+          "y": 92,
+          "w": 26,
+          "h": 13,
           "condition": {
             "generatorId": "homepc",
             "minOwned": 1
@@ -610,10 +680,10 @@ export const BENCH_ROOM = {
         {
           "sprite": "/rooms/bench/sprites/cat.png",
           "strip": "/rooms/bench/sprites/cat-strip.png",
-          "x": 266,
-          "y": 84,
-          "w": 27,
-          "h": 18,
+          "x": 268,
+          "y": 76,
+          "w": 20,
+          "h": 25,
           "condition": {
             "generatorId": "homepc",
             "minOwned": 50,
@@ -628,10 +698,10 @@ export const BENCH_ROOM = {
         {
           "sprite": "/rooms/bench/sprites/cat.png",
           "strip": "/rooms/bench/sprites/cat-strip.png",
-          "x": 266,
-          "y": 84,
-          "w": 27,
-          "h": 18,
+          "x": 268,
+          "y": 76,
+          "w": 20,
+          "h": 25,
           "condition": {
             "generatorId": "homepc",
             "minOwned": 100,

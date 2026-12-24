@@ -103,3 +103,99 @@ test("every layer: size, placement, only the boardroom's colours; ticker frame 0
     }
   }
 });
+
+// The right-wall ticker updates in place (Andrew, Dec 22, 2026; video_1.mp4):
+// no marquee. Every frame is the still with some digit cells switched off or
+// dimmed at their own pixels; 1-2 cells change per beat, in no steady
+// left-or-right order.
+function tickerFrames() {
+  const t = HQ_ROOM_LAYERS["5f"].layers.find((l) => l.src.endsWith("/ticker.png"));
+  const im = readPng(t.src);
+  const frame = (k) => (x, y) => im.px(k * t.w + x, y).slice(0, 3);
+  return { t, frames: Array.from({ length: t.frames }, (_, k) => frame(k)) };
+}
+const lum = ([r, g, b]) => r * 0.3 + g * 0.59 + b * 0.11;
+function changed(t, a, b) {
+  const out = [];
+  for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) if (a(x, y).join() !== b(x, y).join()) out.push([x, y]);
+  return out;
+}
+// Groups of pixels within 2 px of each other: one group per digit cell.
+function groups(points) {
+  const left = new Set(points.map((p) => p.join()));
+  let n = 0;
+  const xs = [];
+  for (const p of points) {
+    if (!left.has(p.join())) continue;
+    n += 1;
+    const stack = [p];
+    left.delete(p.join());
+    let sum = 0;
+    let count = 0;
+    while (stack.length) {
+      const [x, y] = stack.pop();
+      sum += x;
+      count += 1;
+      for (let dx = -2; dx <= 2; dx++) {
+        for (let dy = -2; dy <= 2; dy++) {
+          const k = `${x + dx},${y + dy}`;
+          if (left.has(k)) {
+            left.delete(k);
+            stack.push([x + dx, y + dy]);
+          }
+        }
+      }
+    }
+    xs.push(sum / count);
+  }
+  return { n, xs };
+}
+
+test("the ticker never pans: frames only darken the still's lit digits, in place", () => {
+  const { t, frames } = tickerFrames();
+  const still = frames[0];
+  for (let k = 1; k < t.frames; k++) {
+    const diff = changed(t, still, frames[k]);
+    assert.ok(diff.length > 0, `frame ${k} changes something`);
+    assert.ok(diff.length <= 40, `frame ${k}: ${diff.length} px change (a scroll would change hundreds)`);
+    for (const [x, y] of diff) {
+      const was = still(x, y);
+      const now = frames[k](x, y);
+      assert.ok(lum(was) > 120, `frame ${k} ${x},${y}: only lit digit pixels change`);
+      assert.ok(lum(now) < lum(was), `frame ${k} ${x},${y}: a digit only goes dim or dark`);
+    }
+    // Not the still slid sideways or up/down by a few pixels.
+    for (let dx = -4; dx <= 4; dx++) {
+      for (let dy = -2; dy <= 2; dy++) {
+        if (!dx && !dy) continue;
+        let same = 0;
+        let total = 0;
+        for (let y = 2; y < t.h - 2; y++) {
+          for (let x = 4; x < t.w - 4; x++) {
+            if (lum(still(x, y)) <= 120) continue;
+            total += 1;
+            if (frames[k](x + dx, y + dy).join() === still(x, y).join()) same += 1;
+          }
+        }
+        assert.ok(same < total * 0.6, `frame ${k} is not the still shifted by ${dx},${dy}`);
+      }
+    }
+  }
+});
+
+test("the ticker changes 1-2 digit cells per beat, in no steady direction", () => {
+  const { t, frames } = tickerFrames();
+  const order = [...new Set(t.seq)];
+  assert.deepEqual(order, [0, 1, 2, 3, 4, 5, 6, 7], "frames play in order, then loop");
+  const centres = [];
+  for (let k = 0; k < t.frames; k++) {
+    const g = groups(changed(t, frames[k], frames[(k + 1) % t.frames]));
+    assert.ok(g.n >= 1 && g.n <= 2, `beat ${k}->${(k + 1) % t.frames}: ${g.n} cells change`);
+    centres.push(...g.xs);
+  }
+  const steps = centres.slice(1).map((x, i) => Math.sign(x - centres[i])).filter(Boolean);
+  assert.ok(steps.includes(1) && steps.includes(-1), `changes wander both ways: ${centres.map((x) => x.toFixed(0)).join(", ")}`);
+  // Uneven holds, still one 24-tick loop.
+  assert.equal(t.seq.length, 24);
+  assert.ok(new Set(order.map((f) => t.seq.filter((s) => s === f).length)).size > 1, "holds are uneven");
+});

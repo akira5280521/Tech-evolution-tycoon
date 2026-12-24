@@ -58,12 +58,15 @@ test("the bench room shows the case the PC was built with", async ({ page }) => 
   expectClean(seen);
 });
 
-test("machines with no room picture stand in as plain racks", async ({ page }) => {
+test("machines with no room picture stand in the back row with their own sprite", async ({ page }) => {
   const seen = await open(page, "/facilities/servers", mkSave(1977, { servers: { tab601: 1, mark1: 1, cdc6600: 1, ibm701: 1 } }));
   await tipsOff(page);
   const racks = page.locator("[data-room-placeholder]");
   await expect(racks).toHaveCount(2);
   for (const rack of await racks.all()) expect(await rack.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+  // Newest first: Command Data 6600 (1964), then Inland 701 (1952), each with its own sprite.
+  await expect(racks.nth(0)).toHaveAttribute("src", "/rooms/servers/sprites/cdc6600.png");
+  await expect(racks.nth(1)).toHaveAttribute("src", "/rooms/servers/sprites/ibm701.png");
   expectClean(seen);
 });
 

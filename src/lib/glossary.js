@@ -23,7 +23,7 @@ export const GLOSSARY = {
   },
   materials: {
     term: "MATERIALS",
-    text: "Some businesses use what an earlier one makes: the Paper Mill turns wood into card stock, glass works need sand, and so on. Each one makes 1 per cycle until you buy its x3 upgrade, which makes it 3. The strip at the top shows what you have. If a material runs out, the business that needs it stops paying until more is made. Each material's bins hold so much (840 / 1,000 means 840 stored of 1,000); when FULL, new output is lost. Tap a material to buy bigger bins with cash. They stay through prestige and forks.",
+    text: "Some businesses use what an earlier one makes: the Paper Mill turns wood into card stock, glass works need sand, and so on. Each one makes 1 per cycle until you buy its ×3 upgrade, which makes it 3. The strip at the top shows what you have. If a material runs out, the business that needs it stops paying until more is made. Each material's bins hold so much (840 / 1,000 means 840 stored of 1,000); when FULL, new output is lost. Tap a material to buy bigger bins with cash. They stay through prestige and forks.",
   },
   manager: {
     term: "MANAGER",
@@ -63,15 +63,15 @@ export const GLOSSARY = {
   },
   fork: {
     term: "FORK THE TIMELINE",
-    text: "A bigger reset, in UPGRADES > BONUSES. It spends investors and starts your run over. In return you get a singularity point (x1.2 income, then x1.4 and so on, up to x4) that is never lost, a higher income limit, and another research slot. Each fork needs more investors.",
+    text: "A bigger reset, in UPGRADES > BONUSES. It spends investors and starts your run over. In return you get a singularity point (×1.2 income, then ×1.4 and so on, up to ×4) that is never lost, a higher income limit, and another research slot. Each fork needs more investors.",
   },
   singularity: {
     term: "SINGULARITY",
-    text: "The multiplier from forking the timeline: +0.2x for each fork, up to x4. It never resets.",
+    text: "The multiplier from forking the timeline: +0.2× for each fork, up to ×4. It never resets.",
   },
   ceiling: {
     term: "INCOME LIMIT",
-    text: "All your bonuses multiply together, but the closer they get to the limit, the less each new bonus adds, so income can't run away forever. The limit starts at x42 and rises by 5 with each fork.",
+    text: "All your bonuses multiply together, but the closer they get to the limit, the less each new bonus adds, so income can't run away forever. The limit starts at ×42 and rises by 5 with each fork.",
   },
   research: {
     term: "R&D POINTS",
@@ -83,7 +83,7 @@ export const GLOSSARY = {
   },
   lab: {
     term: "LAB PROJECTS",
-    text: "Ways to spend spare R&D points whenever you like: Overclock (all income x1.5 for 10 minutes, then a 20-minute cool-down), Patent Filing (R&D points for an era token, 5 a day) and the Install Crew (upgrades install instantly, kept forever). Prices are fixed, and nothing is left to chance.",
+    text: "Ways to spend spare R&D points whenever you like: Overclock (all income ×1.5 for 10 minutes, then a 20-minute cool-down), Patent Filing (R&D points for an era token, 5 a day) and the Install Crew (upgrades install instantly, kept forever). Prices are fixed, and nothing is left to chance.",
   },
   specialty: {
     term: "COMPANY SPECIALTY",

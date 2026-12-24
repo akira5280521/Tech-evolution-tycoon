@@ -11,7 +11,7 @@ import { inflateSync } from "node:zlib";
 import {
   CAT_HATS,
   LOBBY_CAT_HAT_POS,
-  SEASON_ROOMS,
+  Q4_ROOM_SIZE,
   activeHoliday,
   catHatPos,
   christmasOn,
@@ -115,8 +115,11 @@ const SEASON_DIR = new URL("../../public/rooms/hq/seasonal/", import.meta.url);
 const XMAS_DIR = new URL("../../public/rooms/hq/xmas/", import.meta.url);
 
 function expectPngs(dir, expect) {
-  const files = readdirSync(dir).filter((f) => f.endsWith(".png")).sort();
-  assert.deepEqual(files, Object.keys(expect).sort());
+  // The seasonal folder is shared with the Q1 overlays (New Year's,
+  // Valentine's, St. Patrick's) on main, so check the expected files exist.
+  const present = new Set(readdirSync(dir).filter((f) => f.endsWith(".png")));
+  const files = Object.keys(expect).sort();
+  for (const f of files) assert.ok(present.has(f), f + " missing");
   for (const f of files) {
     const { w, h, out } = readPng(new URL(f, dir));
     assert.deepEqual([w, h], expect[f], f);
@@ -142,8 +145,8 @@ function expectPngs(dir, expect) {
 
 test("the 50 Q4 overlay PNGs exist at the exact room size, binary alpha, no pure white or black", () => {
   const expect = { "witch-hat.png": [10, 9], "pilgrim-hat.png": [10, 7] };
-  for (const room of Object.keys(SEASON_ROOMS)) {
-    const { w, h } = SEASON_ROOMS[room];
+  for (const room of Object.keys(Q4_ROOM_SIZE)) {
+    const { w, h } = Q4_ROOM_SIZE[room];
     for (const f of "abcd") {
       expect["halloween-" + room + "-" + f + ".png"] = [w, h];
       expect["thanksgiving-" + room + "-" + f + ".png"] = [w, h];
@@ -165,7 +168,7 @@ test("the December overlay PNGs (Lobby, 2F, B1, Lobby Santa hat) keep their exac
 
 test("every frame differs from frame a only inside fixed pixels (twinkle / flicker, nothing pans)", () => {
   for (const prefix of ["halloween", "thanksgiving"]) {
-    for (const room of Object.keys(SEASON_ROOMS)) {
+    for (const room of Object.keys(Q4_ROOM_SIZE)) {
       const a = readPng(new URL(prefix + "-" + room + "-a.png", SEASON_DIR));
       for (const f of "bcd") {
         const b = readPng(new URL(prefix + "-" + room + "-" + f + ".png", SEASON_DIR));
@@ -253,16 +256,47 @@ test("the December 2F and B1 overlays still carry the Santa hat on the shared ca
 });
 
 test("the Q4 overlay is wired as a separate, tap-through layer on all five rooms", () => {
-  const comp = readFileSync(new URL("../../src/components/game/HqSeasonalOverlay.jsx", import.meta.url), "utf8");
+  const comp = readFileSync(new URL("../../src/components/game/HqQ4Overlay.jsx", import.meta.url), "utf8");
   assert.match(comp, /pointer-events-none/);
   assert.match(comp, /data-season-overlay/);
   assert.match(comp, /useRoomFrame\(on, SEASON_STEP_MS/);
   assert.match(comp, /const f = reduce \? 0 : frame/);
   const lobby = readFileSync(new URL("../../src/components/game/HqLobby.jsx", import.meta.url), "utf8");
-  assert.match(lobby, /<HqSeasonalOverlay room="lobby" decade=\{decade\} \/>/);
+  assert.match(lobby, /<HqQ4Overlay room="lobby" decade=\{decade\} \/>/);
   const floor = readFileSync(new URL("../../src/components/game/FloorArt.jsx", import.meta.url), "utf8");
-  assert.match(floor, /\(room === "2f" \|\| room === "b1"\) && <HqSeasonalOverlay room=\{room\} \/>/);
-  assert.match(floor, /<HqSeasonalOverlay room="5f" xmasExtra \/>/);
+  assert.match(floor, /\(room === "2f" \|\| room === "b1"\) && <HqQ4Overlay room=\{room\} \/>/);
+  assert.match(floor, /<HqQ4Overlay room="5f" xmasExtra \/>/);
   const bench = readFileSync(new URL("../../src/components/game/FacilityRoom.jsx", import.meta.url), "utf8");
-  assert.match(bench, /<HqSeasonalOverlay room="3f" benchPose=\{benchCatPose\} xmasExtra \/>/);
+  assert.match(bench, /<HqQ4Overlay room="3f" benchPose=\{benchCatPose\} xmasExtra \/>/);
+});
+
+test("zero stacking: Q4 steps aside for explicit previews of other holidays, and ?xmas=on always wins", async () => {
+  const { activeSeason, springOn, summerOn } = await import("../../src/lib/seasonal.js");
+  for (const [m, d, q4] of [[10, 15, "halloween"], [11, 15, "thanksgiving"]]) {
+    assert.equal(activeHoliday(at(2026, m, d), "auto", ""), q4);
+    for (const q of ["?season=newyear", "?season=valentine", "?season=patrick", "?spring=on", "?summer=on"]) {
+      assert.equal(activeHoliday(at(2026, m, d), "auto", q), null, q4 + " " + q);
+    }
+    assert.equal(activeHoliday(at(2026, m, d), "auto", "?season=off"), q4);
+    assert.equal(activeHoliday(at(2026, m, d), "on", "?xmas=off"), q4);
+    assert.equal(activeHoliday(at(2026, m, d), "auto", "?season=newyear&xmas=on"), "christmas");
+  }
+  // Across 2026-2027 at most one holiday overlay is ever active on a day.
+  for (const y of [2026, 2027]) {
+    for (let t = new Date(y, 0, 1, 12); t.getFullYear() === y; t = new Date(y, t.getMonth(), t.getDate() + 1, 12)) {
+      for (const pref of ["auto", "on", "off"]) {
+        const q4 = activeHoliday(t, pref, "");
+        const shown = [
+          christmasOn(t, pref, ""),
+          !!activeSeason(t, pref, ""),
+          springOn(t, pref, ""),
+          summerOn(t, pref, ""),
+          q4 === "halloween" || q4 === "thanksgiving",
+        ].filter(Boolean).length;
+        assert.ok(shown <= 1, t.toDateString() + " " + pref + ": " + shown + " holidays");
+        if (pref === "on") assert.equal(q4, "christmas");
+        if (pref === "off") assert.equal(q4, null);
+      }
+    }
+  }
 });

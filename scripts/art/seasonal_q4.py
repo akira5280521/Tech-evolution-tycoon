@@ -308,7 +308,7 @@ def garland(cv, x0, x1, y, sag, bulbs, frame, leaf=None, leaf_every=9, cord="cor
 
 
 HALLOWEEN_BULBS = [("o3", "o1"), ("v2", "v_dim"), ("o4", "o2"), ("v3", "v1")]
-AUTUMN_BULBS = [("o3", "o1"), ("r4", "r1"), ("y1", "y0"), ("o4", "o2")]
+AUTUMN_BULBS = [("o3", "o1"), ("r4", "r_dim"), ("y1", "y0"), ("o4", "o2")]  # Thanksgiving dim red lifted #5E1A22 -> #882C36 (Andrew, Dec 23)
 XMAS_BULBS = [("o3", "o1"), ("r3", "r_dim"), ("g5", "g2"), ("y1", "y0")]
 
 # ---------------------------------------------------------------- candles

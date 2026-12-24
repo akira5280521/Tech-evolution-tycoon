@@ -167,7 +167,9 @@ for (const s of Q1_SEASONS) {
 }
 
 test("the 66 Q1 PNGs exist at the room's exact size, binary alpha, no pure white or black", () => {
-  const files = readdirSync(DIR).filter((f) => f.endsWith(".png")).sort();
+  // The seasonal folder is shared with the Q4 overlays (Halloween,
+  // Thanksgiving, December 5F / 3F extras, witch / pilgrim hats).
+  const files = readdirSync(DIR).filter((f) => f.endsWith(".png") && Q1_SEASONS.some((q) => f.startsWith(q + "-"))).sort();
   assert.equal(Object.keys(EXPECT).length, 66);
   assert.deepEqual(files, Object.keys(EXPECT).sort());
   for (const f of files) {

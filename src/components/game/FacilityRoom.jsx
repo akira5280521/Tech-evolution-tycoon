@@ -322,6 +322,7 @@ function LayeredRoom({ room, state }) {
       {/* July HQ summer decorations on the 3F Workbench; the cat hat follows whichever bench cat is drawn. */}
       {room.facilityId === "bench" && (
         <HqSummerOverlay floor="3f" benchCat={onScreen.find((o) => o.slot.id === "cat")?.variant.sprite ?? null} />
+      )}
       {/* December, October and November holiday decorations on the 3F
           Workbench: separate transparent layer over every sprite, with the
           cat's hat on whichever cat (lying starter / sitting later) shows. */}
@@ -330,7 +331,6 @@ function LayeredRoom({ room, state }) {
           <HqQ4Overlay room="3f" benchPose={benchCatPose} xmasExtra />
           <HqQ4Overlay room="3f" benchPose={benchCatPose} />
         </>
-      )}
       )}
     </div>
   );

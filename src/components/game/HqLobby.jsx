@@ -7,6 +7,7 @@ import { LOBBY_LOOP, lobbyFrame, lobbyMotionFor } from "@/lib/hqLobbyMotion";
 import HqChristmasOverlay from "./HqChristmasOverlay";
 import HqSeasonalOverlay from "./HqSeasonalOverlay";
 import HqSpringOverlay from "./HqSpringOverlay";
+import HqSummerOverlay from "./HqSummerOverlay";
 
 // The replayed click must pass the capture handler of whichever HqLobby is
 // mounted when it lands (the HQ page can remount in its first moments after
@@ -128,6 +129,8 @@ export default function HqLobby({ lobby }) {
             <HqSeasonalOverlay floor="lobby" decade={decade} />
             {/* Spring / Easter decorations: separate transparent layer, same spot. */}
             <HqSpringOverlay room="lobby" decade={decade} />
+            {/* July HQ summer decorations: separate transparent layer, hidden while Christmas shows. */}
+            <HqSummerOverlay floor="lobby" decade={decade} />
           </span>
         </span>
       </button>

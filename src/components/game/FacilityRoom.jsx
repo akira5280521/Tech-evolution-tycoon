@@ -7,6 +7,7 @@ import { LayeredRoom as HqLayeredRoom } from "./FloorArt";
 import HqSeasonalOverlay from "./HqSeasonalOverlay";
 import { benchCatSpotId } from "@/lib/seasonal";
 import HqSpringOverlay from "./HqSpringOverlay";
+import HqSummerOverlay from "./HqSummerOverlay";
 import { Lock } from "lucide-react";
 import { usePrefs } from "@/hooks/usePrefs";
 import {
@@ -314,6 +315,10 @@ function LayeredRoom({ room, state }) {
       {/* Spring / Easter decorations on the 3F bench: separate transparent layer over the slots. */}
       {room.facilityId === "bench" && (
         <HqSpringOverlay room="3f" catSprite={onScreen.find((o) => o.slot.id === "cat")?.variant.sprite || null} />
+      )}
+      {/* July HQ summer decorations on the 3F Workbench; the cat hat follows whichever bench cat is drawn. */}
+      {room.facilityId === "bench" && (
+        <HqSummerOverlay floor="3f" benchCat={onScreen.find((o) => o.slot.id === "cat")?.variant.sprite ?? null} />
       )}
     </div>
   );

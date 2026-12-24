@@ -153,7 +153,7 @@ export const TUTORIAL_STEPS = [
   {
     id: "later",
     title: "WHAT'S AHEAD",
-    text: `Other plants open later: the PC Build Bench, then the Bitbark Mine, then the training cluster. A short guide walks you through each one when it unlocks. They are on HQ's HARDWARE floor. BOOST holds upgrades and prestige, MORE > PROGRESS your runs, badges and the museum, and MORE > HOW TO PLAY explains every word. Three badges are earned by finishing the mega-project of the same name: TRANSCONTINENTAL CABLE, NATIONAL MAINFRAME and ORBITAL ARRAY. Hardware and research from a year you have not reached shows as a dark shape with a thin rim of light, marked ??? with the year it needs.`,
+    text: `Other plants open later: the PC Build Bench, then the Bitbark Mine, then the training cluster. A short guide walks you through each one when it unlocks. They are on HQ's HARDWARE floor. UPGRADES holds upgrades and prestige, MORE > PROGRESS your runs, badges and the museum, and MORE > HOW TO PLAY explains every word. Three badges are earned by finishing the mega-project of the same name: TRANSCONTINENTAL CABLE, NATIONAL MAINFRAME and ORBITAL ARRAY. Hardware and research from a year you have not reached shows as a dark shape with a thin rim of light, marked ??? with the year it needs.`,
     target: '[data-tab="research"]',
     manual: true,
     button: "DONE",

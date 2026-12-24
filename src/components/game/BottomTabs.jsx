@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "@tanstack/react-router";
-import { Building2, FlaskConical, Gamepad2, Settings, Zap } from "lucide-react";
-import { HUB_LABEL, HUB_ROUTE, hubOpen } from "@/lib/hub";
+import { Building2, Factory, Menu, Microscope, Zap } from "lucide-react";
+import { HUB_ROUTE, hubOpen } from "@/lib/hub";
+import { money } from "@/lib/gameConfig";
+import { offlinePerHour } from "@/lib/hudFigures";
+import { nextGoal, nextGoalLabel } from "@/lib/nextGoal";
 import { isHqHub, isViaHq, noteHqOpenFrom, setViaHq, subscribeHqNav, tabIsActive } from "@/lib/hqNav";
 import { useGameState } from "./GameState";
 import { RESEARCH_MS } from "@/lib/gameConfig";
@@ -10,15 +13,17 @@ import { researchSpeed } from "@/lib/research";
 import { readyDots, tabHasDot } from "@/lib/ready";
 import { ReadyDot } from "./ReadyDot";
 
-// Five buttons in one row (Dec 11, 2026): GAME, HQ, R&D, BOOST, MORE.
+// Five buttons in one row. UI redesign R1 (Andrew, Dec 22, 2026): FACTORY,
+// R&D LAB, HQ HUB, UPGRADES, MORE, in that order, the active one lit gold.
+// The ids (game, research, hq, boost, more) stay as they were.
 // PROGRESS (runs, badges, museum, stats) lives in MORE; /progress still works
 // and lights the MORE button.
 const TABS = [
-  { id: "game", label: "GAME", to: "/", icon: Gamepad2, isActive: (p) => p === "/" },
-  { id: "hq", label: HUB_LABEL, to: HUB_ROUTE, icon: Building2, open: hubOpen, isActive: (p) => p.startsWith(HUB_ROUTE) || p.startsWith("/facilities") || p.startsWith("/garage") },
-  { id: "research", label: "R&D", to: "/research", icon: FlaskConical, isActive: (p) => p.startsWith("/research") || p.startsWith("/tech") },
-  { id: "boost", label: "BOOST", to: "/boost", icon: Zap, isActive: (p) => p.startsWith("/boost") || p.startsWith("/board") },
-  { id: "more", label: "MORE", to: "/more", icon: Settings, isActive: (p) => p.startsWith("/more") || p.startsWith("/settings") || p.startsWith("/progress") || p.startsWith("/runs") || p.startsWith("/badges") || p.startsWith("/museum") },
+  { id: "game", label: "FACTORY", to: "/", icon: Factory, isActive: (p) => p === "/" },
+  { id: "research", label: "R&D LAB", to: "/research", icon: Microscope, isActive: (p) => p.startsWith("/research") || p.startsWith("/tech") },
+  { id: "hq", label: "HQ HUB", to: HUB_ROUTE, icon: Building2, open: hubOpen, isActive: (p) => p.startsWith(HUB_ROUTE) || p.startsWith("/facilities") || p.startsWith("/garage") },
+  { id: "boost", label: "UPGRADES", to: "/boost", icon: Zap, isActive: (p) => p.startsWith("/boost") || p.startsWith("/board") },
+  { id: "more", label: "MORE", to: "/more", icon: Menu, isActive: (p) => p.startsWith("/more") || p.startsWith("/settings") || p.startsWith("/progress") || p.startsWith("/runs") || p.startsWith("/badges") || p.startsWith("/museum") },
 ];
 
 const tabScroll = Object.fromEntries(TABS.map((tab) => [tab.id, 0]));
@@ -52,6 +57,19 @@ function useTabBarHeight(ref) {
       window.removeEventListener("orientationchange", update);
     };
   }, [ref]);
+}
+
+// The bottom status line (UI redesign R1): what the world on screen earns per
+// hour with the app closed, and the next goal. One fixed line.
+function StatusLine({ state }) {
+  const perHour = offlinePerHour(state, Date.now());
+  const goal = nextGoalLabel(nextGoal(state));
+  return (
+    <p data-status-footer className="tab-status mx-auto h-5 max-w-4xl truncate whitespace-nowrap px-2 text-center font-term text-sm leading-5 text-[var(--game-muted)] tabular-nums">
+      <span data-offline-rate>Offline earning: {money(perHour)}/hr</span>
+      {goal ? <span data-status-goal> · {goal}</span> : null}
+    </p>
+  );
 }
 
 export default function BottomTabs() {
@@ -147,7 +165,7 @@ export default function BottomTabs() {
               data-tab={tab.id}
               className={`relative flex min-h-11 min-w-0 flex-1 basis-0 select-none flex-col items-center justify-center gap-1 overflow-hidden px-0.5 py-1.5 ${
                 active
-                  ? "text-[var(--game-accent)]"
+                  ? "bg-[var(--game-panel)] text-[var(--game-accent)] shadow-[inset_0_0_0_2px_var(--game-accent)]"
                   : "text-[var(--game-muted)] hover:text-[var(--game-accent)]"
               }`}
             >
@@ -172,6 +190,7 @@ export default function BottomTabs() {
           );
         })}
       </div>
+      <StatusLine state={state} />
     </nav>
     </>
   );

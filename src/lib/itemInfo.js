@@ -701,7 +701,7 @@ function moonRocksInfo(state) {
   const m = moonOf(state);
   const rows = [
     { label: "EARNING", text: `Space's earnings this run pay them as they grow: the first at ${money(nextMoonRockAt(0))}, the second at ${money(nextMoonRockAt(1))}, and so on (the same curve as investors). Each is yours the moment it comes, through prestige and forks.` },
-    { label: "SPENDING", text: "BOOST > BONUSES: Earth income +2% a level (up to 50), Earth cycles 1% faster a level (up to 25), TECH research 2% cheaper a level (up to 20). Level n costs n rocks. Space itself gets none of these." },
+    { label: "SPENDING", text: "UPGRADES > BONUSES: Earth income +2% a level (up to 50), Earth cycles 1% faster a level (up to 25), TECH research 2% cheaper a level (up to 20). Level n costs n rocks. Space itself gets none of these." },
     { label: "YOURS", text: `${m.have.toLocaleString("en-US")} to spend, ${m.earned.toLocaleString("en-US")} earned so far.` },
   ];
   return { title: "MOON ROCKS", text: "Moon Rocks come only from Space; money can't buy them.", rows };

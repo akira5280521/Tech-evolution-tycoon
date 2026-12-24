@@ -135,7 +135,7 @@ export default function RigsHub() {
   const exp = (id) => exps.find((e) => e.id === id);
   const plant = (id) => HUB_ITEMS.find((item) => item.id === id);
   return (
-    <ScreenShell title={HUB_LABEL} subtitle={cleanCompanyName(state.companyName) ? `${companyName(state)}: your company, floor by floor.` : "Your company, floor by floor."}>
+    <ScreenShell title="HQ HUB" subtitle={cleanCompanyName(state.companyName) ? `${companyName(state)}: your company, floor by floor.` : "Your company, floor by floor."}>
       <div data-hq-floors data-picked={lobby.picked || undefined} onClickCapture={lobby.onClickCapture} className="space-y-3">
         <Floor id="boost" floor={floorInfo("boost").floor} title={floorInfo("boost").title} icon={Zap} to="/boost" dot={(dots.boost || []).length > 0}>
           <RoomTile id="boost-now" label="NOW" to="/boost" hash="now" />

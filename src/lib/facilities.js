@@ -66,7 +66,7 @@ export const FACILITIES = [
     short: "Makes R&D points for research.",
     name: "RESEARCH SERVERS",
     icon: "/icons/facilities/servers.png",
-    blurb: "Research machines make R&D points: a punch-card multiplier from the start, servers from Mainframes. Spend them on the R&D tab and the TECH timeline.",
+    blurb: "Research machines make R&D points: a punch-card multiplier from the start, servers from Mainframes. Spend them on the R&D LAB tab and the TECH timeline.",
   },
   {
     id: "bench",

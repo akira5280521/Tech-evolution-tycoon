@@ -60,9 +60,9 @@ test("names and the income rate fit at 360px without odd breaks or clipping", as
     expect(await fits(name)).toBe(true);
   }
 
-  // The rate itself is never cut off; "income" still reads in the bar's text.
+  // The rate itself is never cut off (UI redesign R1: "+$X/s" under cash).
   const rate = page.locator("[data-cash-rate]");
-  await expect(rate).toContainText("/s income");
+  await expect(rate).toContainText(/^\+\$.+\/s$/);
   expect(await fits(page.locator("[data-cash-rate-value]"))).toBe(true);
   expectClean(seen);
 });

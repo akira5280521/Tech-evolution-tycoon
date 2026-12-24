@@ -75,7 +75,7 @@ export default function BoostPage() {
     { id: "contracts", label: "CONTRACTS", short: "DEALS", dot: state.contract?.status === "offered" },
   ];
   return (
-    <ScreenShell title="BOOST" subtitle="" floor="boost">
+    <ScreenShell title="UPGRADES" subtitle="" floor="boost">
       <p data-boost-total className="font-term text-lg leading-6 text-[var(--game-accent)]">
         {inSpace ? "Space income" : "All boosts: income"} x{total < 100 ? total.toFixed(2) : Math.round(total).toLocaleString("en-US")}
         {timers.length ? ` · ${timers.length} running now` : ""}
@@ -258,7 +258,7 @@ function ForemanPerk() {
         <div className="min-w-0 flex-1">
           <h2 className="font-pixel text-[0.6rem] leading-5 text-[var(--game-violet)]">PERK · FOREMAN</h2>
           <p className="break-words font-term text-base leading-5 text-[var(--game-muted)]">
-            {hired ? "Hired. RUN ALL is on the GAME screen: it starts every business at once." : "Adds a RUN ALL button on the GAME screen that starts every business at once. Kept for good."}
+            {hired ? "Hired. RUN ALL is on the FACTORY screen: it starts every business at once." : "Adds a RUN ALL button on the FACTORY screen that starts every business at once. Kept for good."}
           </p>
         </div>
         <ItemHelp kind="foreman" state={state} name="the Foreman" className="my-0 self-start" />

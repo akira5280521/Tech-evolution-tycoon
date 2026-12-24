@@ -50,11 +50,13 @@ test("after the fork: the switch shows EARTH, and How to Play has the SPACE AGE 
   await expect(toggle).toHaveAttribute("data-world-toggle", "earth");
   await expect(toggle.locator("[data-world='earth']")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("[data-supply]")).toBeVisible();
-  // The switch sits under the cash box, above BUY AMOUNT.
-  const [hud, sw, buy] = await Promise.all([page.locator("[data-cash-panel]").boundingBox(), toggle.boundingBox(), page.locator("[data-buy-modes]").boundingBox()]);
-  expect(sw.y).toBeGreaterThanOrEqual(hud.y + hud.height - 1);
-  expect(sw.y + sw.height).toBeLessThanOrEqual(buy.y + 1);
-  // The switch adds nothing to the bottom bar (GAME, HQ, R&D, BOOST, MORE).
+  // UI redesign R1: the switch sits in the top bar, between the gear and the
+  // alert button, above the stats bar.
+  const [hud, sw, gear, alert] = await Promise.all([page.locator("[data-cash-panel]").boundingBox(), toggle.boundingBox(), page.locator("[data-hud-gear]").boundingBox(), page.locator("[data-hud-alert]").boundingBox()]);
+  expect(sw.y + sw.height).toBeLessThanOrEqual(hud.y + 1);
+  expect(sw.x).toBeGreaterThan(gear.x + gear.width - 1);
+  expect(sw.x + sw.width).toBeLessThanOrEqual(alert.x + 1);
+  // The switch adds nothing to the bottom bar (FACTORY, R&D LAB, HQ HUB, UPGRADES, MORE).
   await expect(page.locator("nav[aria-label='Main navigation'] a, nav[aria-label='Main navigation'] button")).toHaveCount(5);
   await page.goto("/more#howto");
   await expect(page.locator("[data-howto='howto-space']")).toBeVisible();

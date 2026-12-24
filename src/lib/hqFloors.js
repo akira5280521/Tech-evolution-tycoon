@@ -15,11 +15,11 @@ import { earthBiz } from "./world.js";
 // Top floor first, as the building reads. `id` is the HQ card's
 // data-hq-floor (existing ids kept so links and tests stay stable).
 export const HQ_DIRECTORY = [
-  { id: "boost", floor: "5F", title: "EXECUTIVE SUITE · BOOST" },
+  { id: "boost", floor: "5F", title: "EXECUTIVE SUITE · UPGRADES" },
   { id: "plants", floor: "4F", title: "MACHINE ROOM & DATA CENTER" },
   { id: "bench", floor: "3F", title: "WORKBENCH & ASSEMBLY" },
   { id: "rd", floor: "2F", title: "R&D LAB" },
-  { id: "game", floor: "1F", title: "MATERIALS & REFINING · GAME" },
+  { id: "game", floor: "1F", title: "MATERIALS & REFINING · FACTORY" },
   { id: "lobby", floor: "G", title: "LOBBY" },
   { id: "progress", floor: "B1", title: "ARCHIVES & MUSEUM" },
   { id: "storage", floor: "B2", title: "WAREHOUSE & SUPPLY VAULT" },

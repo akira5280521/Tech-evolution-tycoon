@@ -61,14 +61,17 @@ test("the status bar shows cash, income, R&D points, era and month on every scre
     const bar = page.locator("[data-status-bar]");
     await expect(bar).toHaveCount(1);
     await expect(bar.locator("[data-cash]")).toBeVisible();
-    await expect(bar.locator("[data-cash-rate]")).toContainText("/s income");
+    await expect(bar.locator("[data-cash-rate]")).toContainText(/^\+\$.+\/s$/);
     await expect(bar.locator("[data-rd-points]")).toHaveText(/^R&D 1\d\.\d$/);
     await expect(bar.locator("[data-calendar-month]")).toHaveText(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}$/);
-    // Era on the left, month on the right of the same line.
+    // UI redesign R1: the era column, with the month on its label line just
+    // above the era, and cash in the column to its left.
     const era = await bar.locator("[data-era-progress]").boundingBox();
     const month = await bar.locator("[data-calendar-month]").boundingBox();
-    expect(era.x).toBeLessThan(month.x);
-    expect(Math.abs(era.y - month.y)).toBeLessThan(4);
+    const cash = await bar.locator("[data-cash]").boundingBox();
+    expect(month.y + month.height).toBeLessThanOrEqual(era.y + 1);
+    expect(Math.abs(month.x + month.width / 2 - (era.x + era.width / 2))).toBeLessThan(era.width);
+    expect(cash.x).toBeLessThan(era.x);
     expect((await bar.boundingBox()).height).toBeLessThan(70);
   }
   expectClean(seen);
@@ -150,14 +153,15 @@ test("More holds settings, help and PROGRESS; Progress holds runs, badges, museu
   expectClean(seen);
 });
 
-test("bottom bar: GAME, HQ, R&D, BOOST, MORE (5 buttons)", async ({ page }) => {
+test("bottom bar: FACTORY, R&D LAB, HQ HUB, UPGRADES, MORE (5 buttons)", async ({ page }) => {
   const { save, opts } = midSave();
   const seen = await open(page, "/", save, opts);
   await tipsOff(page);
   const nav = page.locator("nav[aria-label='Main navigation'] [data-tab]");
   await expect(nav).toHaveCount(5);
   const ids = await nav.evaluateAll((els) => els.map((el) => el.getAttribute("data-tab")));
-  expect(ids).toEqual(["game", "hq", "research", "boost", "more"]);
+  expect(ids).toEqual(["game", "research", "hq", "boost", "more"]);
+  await expect(page.locator("nav[aria-label='Main navigation'] [data-tab-label]")).toHaveText(["FACTORY", "R&D LAB", "HQ HUB", "UPGRADES", "MORE"]);
   await page.goto("/board");
   await expect(page).toHaveURL(/\/boost#bonuses/);
   await page.goto("/runs");

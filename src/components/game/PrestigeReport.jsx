@@ -44,7 +44,7 @@ export default function PrestigeReport({ report, onDismiss }) {
         )}
         {report.nextUnlock && (
           <p className="mt-2 font-term text-base leading-5 text-[var(--game-violet)]">
-            Next investor milestone at {count(report.nextUnlock.at)} investors (BOOST &gt; BONUSES).
+            Next investor milestone at {count(report.nextUnlock.at)} investors (UPGRADES &gt; BONUSES).
           </p>
         )}
         <p className="mt-2 font-term text-base leading-5 text-[var(--game-muted)]">

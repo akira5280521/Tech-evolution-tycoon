@@ -165,7 +165,7 @@ const HOW_TO = [
     lines: [
       "Tap a business's picture to run it. The bar fills, then it pays you cash.",
       "Tap BUY to get another one. BUY spends cash, the big CASH number. What you earned this run is not cash.",
-      "The buy-amount button at the top, or the slim bar at the bottom of the GAME list (X1, X10, X100, MAX), sets how many one BUY tap gets. Both use the same setting, and the game remembers it.",
+      "The buy-amount button at the top, or the slim bar at the bottom of the FACTORY list (X1, X10, X100, MAX), sets how many one BUY tap gets. Both use the same setting, and the game remembers it.",
       "Own 10 of a business to open the next one. Each era also needs some earnings this run, and more with more investors and forks.",
       "The late eras need a TECH project first, and from Mainframes on, opening an era the first time uses some material when you tap OPEN ERA.",
     ],
@@ -174,10 +174,10 @@ const HOW_TO = [
     id: "navigation",
     title: "FINDING YOUR WAY",
     lines: [
-      "Chips at the top of the GAME list jump to an unlocked era. A grey ??? chip is the next era you have not opened yet.",
+      "Chips at the top of the FACTORY list jump to an unlocked era. A grey ??? chip is the next era you have not opened yet.",
       "A short Next line under the cash box points at the most useful next goal. Tap it to go there.",
       "A fully upgraded business with a manager on shrinks to one line (icon, name, count, income). Tap the line to expand it, or turn COLLAPSE MAXED off in Settings.",
-      "The R&D tab has Specialty and Lab Projects sub-tabs; each section can be collapsed, and a short summary stays visible. A green dot on BOOST, R&D, TECH or an HQ card means something there is ready. It clears when you open that page.",
+      "The R&D LAB tab has Specialty and Lab Projects sub-tabs; each section can be collapsed, and a short summary stays visible. A green dot on UPGRADES, R&D LAB, TECH or an HQ card means something there is ready. It clears when you open that page.",
       "MORE is grouped into Game, Help and Settings. On TECH and in the Hardware Museum, the search box filters by name and model as you type; later-era TECH projects and locked museum pieces stay hidden as ??? and will not match a name search.",
     ],
   },
@@ -211,7 +211,7 @@ const HOW_TO = [
     id: "buying",
     title: "BUYING FASTER",
     lines: [
-      "X1 buys one business per tap. X10, X25, X50, X75 and X100 buy that many. MAX buys as many as your cash allows. The bar at the bottom of the GAME list jumps to X1, X10, X100 or MAX; the top BUY AMOUNT button still cycles every amount, including the in-between ones.",
+      "X1 buys one business per tap. X10, X25, X50, X75 and X100 buy that many. MAX buys as many as your cash allows. The bar at the bottom of the FACTORY list jumps to X1, X10, X100 or MAX; the top BUY AMOUNT button still cycles every amount, including the in-between ones.",
       "Milestones come at 25, 50, 75, 100, 150 and 200 of one business. At 25, 50 and 100 it runs twice as fast; at 75 and 150 it pays twice as much, and at 200 three times as much.",
     ],
   },
@@ -219,7 +219,7 @@ const HOW_TO = [
     id: "upgrades",
     title: "UPGRADES",
     lines: [
-      "On the BOOST tab each business has two upgrades: one makes it pay 3 times as much (and on a material row, make 3 times the material), one makes it twice as fast. They take 12 seconds to install.",
+      "On the UPGRADES tab each business has two upgrades: one makes it pay 3 times as much (and on a material row, make 3 times the material), one makes it twice as fast. They take 12 seconds to install.",
       "Own enough of a business and buy both of its upgrades to master that era: +5% to all income for the rest of the run.",
     ],
   },
@@ -236,7 +236,7 @@ const HOW_TO = [
     title: "WHAT YOU KEEP FOREVER",
     lines: [
       "Investors, R&D points and your research picks, era tokens, badges, Museum cards, and the rewards from challenges and mega-projects all stay when you prestige.",
-      "Era tokens come from new eras, milestones, projects and the free Daily Crate. Spend them in the shop in BOOST > BONUSES.",
+      "Era tokens come from new eras, milestones, projects and the free Daily Crate. Spend them in the shop in UPGRADES > BONUSES.",
     ],
   },
   {
@@ -244,7 +244,7 @@ const HOW_TO = [
     title: "R&D POINTS",
     lines: [
       `R&D points are the one research currency, made only by research machines in ${HUB_LABEL} > RESEARCH SERVERS: a cheap punch-card multiplier from the start, then research servers from Mainframes. They earn at half rate while the game is closed; the servers only bank what their disks hold (1 hour of output, plus another hour per TB of disk), while the punch-card machine banks all day.`,
-      "Spend them on the R&D tab (specialties and lab projects; use the sub-tabs at the top, or collapse a section to see a short summary) and on the TECH timeline. They are never lost, even when you prestige.",
+      "Spend them on the R&D LAB tab (specialties and lab projects; use the sub-tabs at the top, or collapse a section to see a short summary) and on the TECH timeline. They are never lost, even when you prestige.",
     ],
   },
   {
@@ -276,7 +276,7 @@ const HOW_TO = [
     id: "fork",
     title: "THE BIGGER RESET (FORK)",
     lines: [
-      "Much later, with thousands of investors, you can fork the timeline in BOOST > BONUSES. It spends investors to start over like a prestige, with a multiplier you keep forever (up to ×4), a higher income limit, and another research slot.",
+      "Much later, with thousands of investors, you can fork the timeline in UPGRADES > BONUSES. It spends investors to start over like a prestige, with a multiplier you keep forever (up to ×4), a higher income limit, and another research slot.",
     ],
   },
   {

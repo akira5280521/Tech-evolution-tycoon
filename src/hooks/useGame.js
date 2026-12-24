@@ -527,12 +527,13 @@ function loadSave() {
     let full = [];
     let held = null;
     let dataGain = 0;
+    let rdCap = null;
     if (elapsed > 0) {
       // Managers, plants and R&D earn at OFFLINE_RATE while the app is closed.
       const rate = elapsed < AWAY_GRACE_MS ? 1 : OFFLINE_RATE;
       beginArrivalCatchup(state);
       // R&D comes from the research servers inside the replay (data).
-      ({ gain: offlineGain, rows, short, full, held, data: dataGain } = replayAway(state, elapsed, Date.now(), rate));
+      ({ gain: offlineGain, rows, short, full, held, data: dataGain, rdCap } = replayAway(state, elapsed, Date.now(), rate));
       endArrivalCatchup(state, elapsed);
     }
     // The parked Space world is paid from its own paidTo stamp (an older save
@@ -544,7 +545,7 @@ function loadSave() {
     // (Space Age E1); Earth's rows come from the replay above.
     const space = parked.space ? spaceAwayBlock(parked.space.paid, parked.space.ms, parked.space.rocks) : null;
     if ((offlineGain > 0 || space) && elapsed >= AWAY_MODAL_MS) {
-      state.offlineReport = { amount: offlineGain, awayMs: elapsed, rawAwayMs: rawAway, data: dataGain, rows, short, full, held, space };
+      state.offlineReport = { amount: offlineGain, awayMs: elapsed, rawAwayMs: rawAway, data: dataGain, rows, short, full, held, space, rdCap };
     }
     applyBriefing(state);
     finishTimedWork(state, Date.now());
@@ -831,8 +832,8 @@ export function useGame() {
       if (!space && parked.space) space = spaceAwayBlock(parked.space.paid, parked.space.ms, parked.space.rocks);
       const gain = earthOut?.gain || 0;
       if ((gain > 0 || space) && away >= AWAY_MODAL_MS) {
-        const { rows = [], short = [], full = [], held = null, data: dataGain = 0 } = earthOut || {};
-        s.offlineReport = { amount: gain, awayMs: away, rawAwayMs: rawAway, data: dataGain, rows, short, full, held, space };
+        const { rows = [], short = [], full = [], held = null, data: dataGain = 0, rdCap = null } = earthOut || {};
+        s.offlineReport = { amount: gain, awayMs: away, rawAwayMs: rawAway, data: dataGain, rows, short, full, held, space, rdCap };
       }
       lastWall = now;
       saveNow();

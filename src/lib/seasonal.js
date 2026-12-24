@@ -180,6 +180,8 @@ export function activeSeason(now = new Date(), pref = "auto", search = undefined
 
 export function seasonOverlaySrc(season, room, frame = 0) {
   const f = SEASON_FRAMES[((frame % 4) + 4) % 4];
+  // Q4: the December extras for 5F and 3F live in the seasonal folder as xmas-*.
+  if (season === "christmas") return SEASON_DIR + "/xmas-" + room + "-" + f + ".png";
   return SEASON_DIR + "/" + season + "-" + room + "-" + f + ".png";
 }
 
@@ -479,4 +481,87 @@ export function summerBenchCatPose(sprite) {
   if (sprite === "/rooms/bench/sprites/cat-start.png") return "lie";
   if (sprite === "/rooms/bench/sprites/cat.png") return "sit";
   return null;
+}
+
+// ---------------------------------------------------------------------------
+// Q4 seasonal overlays (Andrew, Dec 23, 2026): Halloween in October and
+// Thanksgiving / Autumn in November, on the HQ Lobby (G), B1 Archives, 5F
+// Executive Suite, 2F R&D Lab and 3F Workbench. They follow the same Holiday
+// decorations setting as December: Auto = the local calendar month, Off hides
+// every holiday, On keeps December's "always Christmas" behaviour.
+// December also reaches 5F and 3F now (string lights + Santa hats on the
+// shared 25 px cats), placed from src/lib/roomCast.js.
+//
+// Rebased onto Q1 + Q2 + Q3: the Q4 overlay never stacks on another holiday.
+// It shows Christmas (for the 5F / 3F extras) exactly when christmasOn() does,
+// and Halloween / Thanksgiving only when no other holiday overlay is forced
+// by ?season=newyear|valentine|patrick, ?spring=on or ?summer=on.
+// ?xmas=on always wins.
+
+export const Q4_ROOM_SIZE = SEASON_ROOM_SIZE;
+
+// Local calendar month: October (Halloween), November (Thanksgiving / Autumn).
+export function isHalloweenSeason(now = new Date()) {
+  const d = now instanceof Date ? now : new Date(now);
+  return !Number.isNaN(d.getTime()) && d.getMonth() === 9;
+}
+export function isThanksgivingSeason(now = new Date()) {
+  const d = now instanceof Date ? now : new Date(now);
+  return !Number.isNaN(d.getTime()) && d.getMonth() === 10;
+}
+
+// "christmas" | "halloween" | "thanksgiving" | null.
+// Christmas follows christmasOn() (so ?xmas=on, the setting On, and December
+// in Auto give "christmas"; ?summer=on hides it as on main). Holiday
+// decorations Off: none. ?xmas=off hides December only, so the date decides.
+// An explicit preview of another holiday steps Q4 aside (never two at once).
+export function activeHoliday(now = new Date(), pref = "auto", search = undefined) {
+  if (christmasOn(now, pref, search)) return "christmas";
+  if (normalizeChristmasPref(pref) === "off") return null;
+  const q1 = seasonUrlOverride(search);
+  if (q1 && q1 !== "off") return null;
+  if (springUrlOverride(search) === "on") return null;
+  if (summerUrlOverride(search) === "on") return null;
+  if (isHalloweenSeason(now)) return "halloween";
+  if (isThanksgivingSeason(now)) return "thanksgiving";
+  return null;
+}
+
+// Cat hats: 10 px wide like the Santa hat. Each hat's brim sits on the same
+// rows as the Santa hat's brim, so a taller hat (witch 9 px, pilgrim 7 px)
+// starts higher above the head.
+export const CAT_HATS = Object.freeze({
+  christmas: { src: XMAS_LOBBY_HAT_SRC, w: 10, h: 6 },
+  halloween: { src: SEASON_DIR + "/witch-hat.png", w: 10, h: 9 },
+  thanksgiving: { src: SEASON_DIR + "/pilgrim-hat.png", w: 10, h: 7 },
+});
+const SANTA_H = 6;
+
+// Hat top-left for a roomCast spot. Sitting cats use catHatAt (x + 2, 3 rows
+// above the head); the lying 3F cat wears it at x + 0, 3 rows above its head.
+export function catHatPos(spot, holiday) {
+  const hat = CAT_HATS[holiday];
+  if (!spot || !hat) return null;
+  const lift = hat.h - SANTA_H;
+  if (spot.pose === "lie") {
+    const box = catBox(spot);
+    return { x: box.x, y: box.y - 3 - lift, w: hat.w, h: hat.h };
+  }
+  const at = catHatAt(spot);
+  return { x: at.x, y: at.y - lift, w: hat.w, h: hat.h };
+}
+
+// The cat spots a room can show: the Lobby has one per decade, 3F has the
+// lying starter cat and the sitting later cat.
+export function roomCatSpots(room, decade, benchPose) {
+  if (room === "lobby") {
+    const spot = ROOM_CATS["lobby-" + decade + "s"] || ROOM_CATS["lobby-1970s"];
+    return [{ id: "lobby-" + decade, spot }];
+  }
+  if (room === "3f") {
+    if (benchPose === "lie") return [{ id: "3f-start", spot: ROOM_CATS["3f-start"] }];
+    if (benchPose === "sit") return [{ id: "3f", spot: ROOM_CATS["3f"] }];
+    return [];
+  }
+  return ROOM_CATS[room] ? [{ id: room, spot: ROOM_CATS[room] }] : [];
 }

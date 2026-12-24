@@ -1022,9 +1022,9 @@ html[data-contrast="high"][data-colorblind="on"] {
     padding-right: 2px;
   }
 }
-/* 320px-wide phones with EXTRA LARGE text: even the wider middle column is
-   (and up to 359px) about 10px too narrow for SCIENTIFIC, so the three labels step down to 8px
-   (whole pixels, still crisp) there only. */
+/* Phones under 360px wide with EXTRA LARGE text: even the wider middle column
+   is about 10px too narrow for SCIENTIFIC, so the three labels step down to
+   8px (whole pixels, still crisp) there only. */
 @media (max-width: 359px) {
   html[data-text="xl"] [data-format-row] button[data-format] {
     font-size: 8px;

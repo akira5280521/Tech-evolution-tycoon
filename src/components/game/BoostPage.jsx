@@ -154,7 +154,7 @@ function NowTab({ timers, now }) {
     return (
       <Panel>
         <p data-boost-now-empty className="font-term text-lg leading-6 text-[var(--game-muted)]">
-          No boosts on a timer right now. Overclock and the clean room are in R&D &gt; LAB; the Daily Crate can give a timed income boost.
+          No boosts on a timer right now. Overclock and the clean room are in R&D LAB &gt; LAB PROJECTS; the Daily Crate can give a timed income boost.
         </p>
       </Panel>
     );

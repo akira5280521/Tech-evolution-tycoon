@@ -76,7 +76,7 @@ import { FACILITIES, PARTS, REBUILD_SECONDS, buyFieldEngineers as takeFieldEngin
 import { OPENING, readStages } from "@/lib/stages";
 import { noteHubSeen } from "@/lib/hub";
 import { upgradeSaveResearch } from "@/lib/saveUpgrades";
-import { advanceResearch, researchSpeed, buyAwayShift, buyQueueSlot, noteCompanyYear, queueResearch, readResearchData, readTechDone, readTechJob, readTechQueue, refundMuseumSupplyResearch, startResearch, unqueueResearch } from "@/lib/research";
+import { advanceResearch, rdFull, researchSpeed, buyAwayShift, buyQueueSlot, noteCompanyYear, queueResearch, readResearchData, readTechDone, readTechJob, readTechQueue, refundMuseumSupplyResearch, startResearch, unqueueResearch } from "@/lib/research";
 import { readGoalsDone, settleGoals } from "@/lib/goals";
 import { applyOrientation } from "@/lib/orientation";
 import { notesUnseen } from "@/lib/releaseNotes";
@@ -545,7 +545,7 @@ function loadSave() {
     // (Space Age E1); Earth's rows come from the replay above.
     const space = parked.space ? spaceAwayBlock(parked.space.paid, parked.space.ms, parked.space.rocks) : null;
     if ((offlineGain > 0 || space) && elapsed >= AWAY_MODAL_MS) {
-      state.offlineReport = { amount: offlineGain, awayMs: elapsed, rawAwayMs: rawAway, data: dataGain, rows, short, full, held, space, rdCap };
+      state.offlineReport = { amount: offlineGain, awayMs: elapsed, rawAwayMs: rawAway, data: dataGain, rows, short, full, held, space, rdCap, rdFull: rdFull(state) };
     }
     applyBriefing(state);
     finishTimedWork(state, Date.now());
@@ -833,7 +833,7 @@ export function useGame() {
       const gain = earthOut?.gain || 0;
       if ((gain > 0 || space) && away >= AWAY_MODAL_MS) {
         const { rows = [], short = [], full = [], held = null, data: dataGain = 0, rdCap = null } = earthOut || {};
-        s.offlineReport = { amount: gain, awayMs: away, rawAwayMs: rawAway, data: dataGain, rows, short, full, held, space, rdCap };
+        s.offlineReport = { amount: gain, awayMs: away, rawAwayMs: rawAway, data: dataGain, rows, short, full, held, space, rdCap, rdFull: rdFull(s) };
       }
       lastWall = now;
       saveNow();

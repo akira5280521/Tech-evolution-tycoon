@@ -52,3 +52,17 @@ test("the cap line: one decimal, rounded down, and 'More disk raises it.' below 
   assert.equal(awayBankLine(12), "R&D banked up to 12h of full output (disk storage cap).");
   assert.equal(awayBankLine(NaN), "R&D banked up to 0h of full output (disk storage cap). More disk raises it.");
 });
+
+// "R&D points are full." whenever the sheet opens at the 1B limit (Andrew,
+// Dec 25, 2026), whether it filled while away or was full already.
+test("rdFull: true at or over the 1B R&D limit only", async () => {
+  const { rdFull, RD_FULL_LINE } = await import("../../src/lib/research.js");
+  assert.equal(RD_FULL_LINE, "R&D points are full.");
+  assert.equal(rdFull({ data: 1e9 }), true);
+  assert.equal(rdFull({ data: 2e9 }), true);
+  assert.equal(rdFull({ data: 1e9 - 1 }), false);
+  assert.equal(rdFull({ data: 0 }), false);
+  assert.equal(rdFull({}), false);
+  assert.equal(rdFull(null), false);
+  assert.equal(rdFull({ data: "junk" }), false);
+});

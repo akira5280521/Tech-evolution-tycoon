@@ -132,7 +132,7 @@ export const TUTORIAL_STEPS = [
   {
     id: "starter",
     title: "THE PUNCH-CARD MACHINE",
-    text: "Tap BUY on the Inland 601. It is cheap, and it starts making R&D points at once. You need those points to research hardware in R&D > TECH.",
+    text: "Tap BUY on the Inland 601. It is cheap, and it starts making R&D points at once. You need those points to research hardware in R&D LAB > TECH.",
     target: "[data-action='buy-tab601']",
     done: (s) => (s.facilities?.servers?.[STARTER_PART_ID] || 0) > 0,
   },
@@ -239,7 +239,7 @@ export const FACILITY_TOURS = [
     when: (s) => facilityUnlocked(s, "servers"),
     route: "/facilities/servers",
     steps: [
-      { id: "servers-room", title: "MACHINE ROOM", text: "Mainframes opened the rest of this room. Research a computer in R&D > TECH, then come back here to buy it. A new computer takes a few minutes to deliver and install before it comes online, even with the app closed.", target: "[data-facility='servers']", manual: true },
+      { id: "servers-room", title: "MACHINE ROOM", text: "Mainframes opened the rest of this room. Research a computer in R&D LAB > TECH, then come back here to buy it. A new computer takes a few minutes to deliver and install before it comes online, even with the app closed.", target: "[data-facility='servers']", manual: true },
       { id: "servers-kit", title: "POWER AND COOLING", text: "Each machine-room computer needs power and cooling: 1 to 5 units of each, as its card says. A motor-generator or room air conditioner gives 1 unit; later Chippewas need the cooling their maker used (Freon, Fluorinert, chilled water). Research those under POWER and COOLING, then a tape or disk once you have researched one.", target: "[data-facility='servers']", manual: true },
       { id: "servers-storage", title: "STORAGE ROOM", text: "Tap STORAGE ROOM above the picture to see the tapes and disks you own, drawn as the real drives and media in a room that changes with your era. Cabinets stand on the floor and small media and drives sit on the shelves. Each shows once with xN for how many you have; the newest 3 cabinets and 6 shelf items show, and a +N tag counts the other kinds.", target: "[data-sub-tabs='servers-room']", manual: true },
       { id: "servers-upgrades", title: "SERVER UPGRADES", text: "Later, the SERVER UPGRADES tab adds memory, CPUs and accelerators that make every room or rack machine a little faster. One of each kind; a newer one replaces the old.", target: "[data-facility='servers']", manual: true },
@@ -266,7 +266,7 @@ export const FACILITY_TOURS = [
       { id: "mine-intro", title: "BITBARK MINE", text: "Graphics cards here mint Bitbark, a game coin that stays in the game. It adds a little extra income. Milk crates came with the plant and hold 4 cards.", target: "[data-facility='mine']", manual: true },
       { id: "mine-buy", title: "BUY A CARD", text: "There is no starter card. You already researched the Artix 5870: buy one here, then enough power and cooling so it can run.", target: "[data-facility='mine']", manual: true },
       { id: "mine-run", title: "POWER AND COOLING", text: "ROOM STATUS under the room shows hash, power, heat and memory. The plant runs slower if power or cooling can't keep up: a bar that stops short of its marker turns red and says what to add; tap it to jump to that part.", target: "[data-room-status='mine']", manual: true },
-      { id: "mine-frames", title: "BIGGER FRAMES", text: "Crates hold 4 cards. Research bigger frames in R&D > TECH and buy them here: 6, then 8, then 12. Cards fill oldest type first, left to right. A second frame appears when the first is full. A +N chip counts the rest.", target: "[data-facility='mine']", manual: true },
+      { id: "mine-frames", title: "BIGGER FRAMES", text: "Crates hold 4 cards. Research bigger frames in R&D LAB > TECH and buy them here: 6, then 8, then 12. Cards fill oldest type first, left to right. A second frame appears when the first is full. A +N chip counts the rest.", target: "[data-facility='mine']", manual: true },
       { id: "mine-tap", title: "TAP A RACK", text: "Tap a rack to see its card: hash rate, power draw, efficiency, and the cards face-out with their fans spinning. Heat and power for the whole mine are underneath. CLOSE puts the card away.", target: "[data-mine-rack='A']", manual: true, button: "DONE" },
     ],
   },

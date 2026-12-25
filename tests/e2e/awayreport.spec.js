@@ -94,3 +94,32 @@ for (const [name, save] of [["after a short break", () => lateAway(1)], ["with n
     expectClean(seen);
   });
 }
+
+// "R&D points are full." whenever the sheet opens at the 1B limit (Andrew,
+// Dec 25, 2026): filled while away, or full already with no servers.
+for (const [name, save] of [["with servers running", () => ({ ...lateAway(20), data: 1e9 - 3 })], ["already full, no servers", () => ({ ...rdSave(10, {}), data: 1e9 })]]) {
+  test(`R&D full line when at the 1B limit, ${name}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    const seen = await open(page, "/", save());
+    const dialog = page.getByRole("dialog", { name: "Offline earnings" });
+    await expect(dialog).toBeVisible();
+    const line = dialog.locator("[data-offline-rd-full]");
+    await expect(line).toHaveText("R&D points are full.");
+    const [l, c] = await Promise.all([line.boundingBox(), dialog.locator("[data-offline-cap]").boundingBox()]);
+    expect(l.y + l.height).toBeLessThanOrEqual(c.y + 1);
+    expect(await line.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+    await page.screenshot({ path: test.info().outputPath(`rd-full-${name.split(",")[0].replace(/ /g, "-")}.png`) });
+    await dialog.locator("[data-offline-collect]").click();
+    expectClean(seen);
+  });
+}
+
+test("no R&D full line below the 1B limit", async ({ page }) => {
+  const seen = await open(page, "/", lateAway(20));
+  const dialog = page.getByRole("dialog", { name: "Offline earnings" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator("[data-offline-rd-cap]")).toBeVisible();
+  await expect(dialog.locator("[data-offline-rd-full]")).toHaveCount(0);
+  await dialog.locator("[data-offline-collect]").click();
+  expectClean(seen);
+});

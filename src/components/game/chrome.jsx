@@ -144,7 +144,9 @@ export function CashTicker({ state, cps: given }) {
   const when = inGameMonth(state);
   const oc = overclockOn(state, Date.now());
   const rocks = spaceOpen(state);
-  const label = "font-pixel text-[0.45rem] leading-3 text-[var(--game-muted)] whitespace-nowrap";
+  // Below 340 px the labels drop to 0.4rem so "R&D POINTS" keeps its last S
+  // (UI R2, Dec 25, 2026); 360 and 412 px are unchanged.
+  const label = "font-pixel text-[0.45rem] max-[339px]:text-[0.4rem] leading-3 text-[var(--game-muted)] whitespace-nowrap";
   return (
     <div data-cash-ticker className="space-y-1">
       <HudTopBar state={state} />

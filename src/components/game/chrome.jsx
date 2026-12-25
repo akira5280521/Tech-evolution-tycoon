@@ -170,8 +170,10 @@ export function CashTicker({ state, cps: given }) {
             <span data-cash-rate-value>+{money(cps)}/s</span>
           </p>
         </div>
-        <div data-hud-col="era" className="min-w-0 border-l-2 border-[var(--game-border)] px-1.5 py-1">
-          <p className="flex h-3 items-center gap-1 overflow-hidden">
+        {/* Below 340 px the ERA column trims its padding and gap so "Dec 2019" fits
+            (Dec 25, 2026); 360 and 412 px keep px-1.5 and gap-1. */}
+        <div data-hud-col="era" className="min-w-0 border-l-2 border-[var(--game-border)] px-1.5 max-[339px]:px-1 py-1">
+          <p data-era-row className="flex h-3 items-center gap-1 max-[339px]:gap-0.5 overflow-hidden">
             <span className={label}>ERA</span>
             <span data-calendar-month data-month={when.month} className={`${label} text-[var(--game-fg)]`}>{monthName(when.month)} {when.year}</span>
           </p>

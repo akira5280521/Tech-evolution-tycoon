@@ -13,6 +13,13 @@
 // reduced motion or Room animations off (then no marks are drawn at all).
 //
 // Colours are low-contrast tints of the icon's own ramps (Dec 17, 2026).
+//
+// 1970s rows (Dec 24, 2026): Home Computers (green CRT) and Game Consoles
+// (Pong TV) move whole pixels inside the glass, which flat marks cannot do,
+// so they use a vertical strip of full 128 x 128 frames instead
+// (public/icons/motion/<id>-strip.png, drawn by
+// scripts/art/era_1970s_icon_motion.py). IconTile blits frame `step` of the
+// strip over the still icon with the same timing and pause rules.
 
 export const ICON_GRID = 128;
 
@@ -122,6 +129,16 @@ export const ICON_MOTION = {
       return out;
     },
   },
+  homepc: {
+    steps: 8,
+    periodMs: 1600,
+    strip: "/icons/motion/homepc-strip.png",
+  },
+  consoles: {
+    steps: 20,
+    periodMs: 3000,
+    strip: "/icons/motion/consoles-strip.png",
+  },
 };
 
 export function hasIconMotion(id) {
@@ -159,6 +176,11 @@ export function motionStep(id, { cycleStart, cycleMs, now, loop }) {
 // an idle row or a row with no motion.
 export function motionMarks(id, step) {
   const spec = ICON_MOTION[id];
-  if (!spec || step < 0) return [];
+  if (!spec || step < 0 || spec.strip) return [];
   return spec.marks(step);
+}
+
+// The strip for a row, or null for mark rows and still rows.
+export function motionStrip(id) {
+  return ICON_MOTION[id]?.strip || null;
 }

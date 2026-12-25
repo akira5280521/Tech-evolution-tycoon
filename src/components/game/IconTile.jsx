@@ -1,7 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Image } from "@/components/ui/image";
 import { isManaged, money } from "@/lib/gameConfig";
-import { ICON_GRID, hasIconMotion, motionMarks, motionStep } from "@/lib/iconMotion";
+import { ICON_GRID, hasIconMotion, motionMarks, motionStep, motionStrip } from "@/lib/iconMotion";
 import { useRoomFrame } from "./roomFrame";
 
 // Start a run from pointerup (each finger has its own pointerId) rather than
@@ -21,6 +21,24 @@ const CLICK_GUARD_MS = 500;
 function IconMotion({ id, cycleStart, cycleMs, active, loop }) {
   const { frame, ref, reduce } = useRoomFrame(active);
   const shown = useRef(-2);
+  const stripSrc = motionStrip(id);
+  const strip = useRef(null);
+  const [stripTick, setStripLoaded] = useState(0);
+  useEffect(() => {
+    if (!stripSrc) return undefined;
+    let live = true;
+    const img = new window.Image();
+    img.onload = () => {
+      if (!live) return;
+      strip.current = img;
+      shown.current = -2; // repaint with the strip on the next clock tick
+      setStripLoaded((n) => n + 1);
+    };
+    img.src = stripSrc;
+    return () => {
+      live = false;
+    };
+  }, [stripSrc]);
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas?.getContext?.("2d");
@@ -30,11 +48,21 @@ function IconMotion({ id, cycleStart, cycleMs, active, loop }) {
     shown.current = step;
     canvas.dataset.step = String(step);
     ctx.clearRect(0, 0, ICON_GRID, ICON_GRID);
+    if (stripSrc) {
+      // Full-frame strip: frame `step` covers the still icon exactly.
+      const img = strip.current;
+      if (step >= 0 && img) {
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(img, 0, step * ICON_GRID, ICON_GRID, ICON_GRID, 0, 0, ICON_GRID, ICON_GRID);
+      }
+      return;
+    }
     for (const m of motionMarks(id, step)) {
       ctx.fillStyle = m.c;
       ctx.fillRect(m.x, m.y, m.w, m.h);
     }
-  }, [frame, id, cycleStart, cycleMs, active, loop, reduce, ref]);
+    // `frame` / `stripTick` re-run this on each clock tick / when the strip loads.
+  }, [frame, id, cycleStart, cycleMs, active, loop, reduce, ref, stripSrc, stripTick]);
   return (
     <canvas
       ref={ref}

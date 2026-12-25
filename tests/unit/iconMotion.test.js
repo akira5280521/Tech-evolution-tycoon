@@ -1,9 +1,13 @@
 import { test } from "node:test";
+import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
-import { ICON_GRID, ICON_MOTION, hasIconMotion, motionLaps, motionMarks, motionStep } from "../../src/lib/iconMotion.js";
+import { readFileSync } from "node:fs";
+import { ICON_GRID, ICON_MOTION, hasIconMotion, motionLaps, motionMarks, motionStep, motionStrip } from "../../src/lib/iconMotion.js";
+import { PNG } from "./pngSize.mjs";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
 
-const MOVING = ["loom", "punchcards", "radios", "relay", "tubes", "mainframes", "minis"];
+const MOVING = ["loom", "punchcards", "radios", "relay", "tubes", "mainframes", "minis", "homepc", "consoles"];
+const STRIPS = { homepc: 8, consoles: 20 };
 
 test("only rows with real moving parts have icon motion", () => {
   assert.deepEqual(Object.keys(ICON_MOTION).sort(), [...MOVING].sort());
@@ -18,6 +22,7 @@ test("only rows with real moving parts have icon motion", () => {
 
 test("every mark of every step stays on the 128 grid in whole pixels", () => {
   for (const [id, spec] of Object.entries(ICON_MOTION)) {
+    if (spec.strip) continue; // strip rows draw full frames, checked below
     for (let step = 0; step < spec.steps; step++) {
       const marks = motionMarks(id, step);
       assert.ok(marks.length > 0, `${id} step ${step} draws something`);
@@ -68,4 +73,26 @@ test("motionLaps is at least 1", () => {
   assert.equal(motionLaps(ICON_MOTION.loom, 10), 1);
   assert.equal(motionLaps(null, 1000), 1);
   assert.equal(motionLaps(ICON_MOTION.loom, ICON_MOTION.loom.periodMs * 10), 10);
+});
+
+test("1970s rows animate from vertical frame strips of the still icon's size", () => {
+  for (const [id, frames] of Object.entries(STRIPS)) {
+    const spec = ICON_MOTION[id];
+    assert.equal(spec.steps, frames, id + " steps match its frames");
+    assert.equal(motionStrip(id), "/icons/motion/" + id + "-strip.png");
+    assert.equal(spec.marks, undefined, id + " draws frames, not marks");
+    for (let step = 0; step < frames; step++) assert.deepEqual(motionMarks(id, step), []);
+    const file = new URL("../../public" + spec.strip, import.meta.url);
+    assert.deepEqual(PNG(file), [ICON_GRID, ICON_GRID * frames], id + " strip is stacked 128px frames");
+    // Opaque RGB, like the still era icons (no alpha channel).
+    assert.equal(readFileSync(file)[25], 2, id + " strip is RGB");
+  }
+  for (const id of MOVING.filter((m) => !STRIPS[m])) assert.equal(motionStrip(id), null, id + " uses marks");
+  assert.equal(motionStrip("cpu"), null);
+});
+
+test("1970s strips rebuild byte-identically and pass the pixel invariants", () => {
+  const r = spawnSync("python3", ["scripts/art/era_1970s_icon_motion.py", "--check"], { encoding: "utf8", cwd: new URL("../..", import.meta.url) });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /byte-identical/);
 });

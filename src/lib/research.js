@@ -526,6 +526,14 @@ export function awayBankHours(state) {
 // The Welcome Back line on the R&D disk cap (Andrew, Dec 24, 2026): the hours
 // of full output the disks held, to one decimal ("2.4", "8"), and whether
 // more disk would raise it (below AWAY_BANK.maxHours).
+// R&D points sit at the global RD_CAP (1B): the Welcome Back sheet says so
+// on its own line whenever it opens at the cap (Andrew, Dec 25, 2026).
+export function rdFull(state) {
+  return (Number(state?.data) || 0) >= RD_CAP;
+}
+
+export const RD_FULL_LINE = "R&D points are full.";
+
 export function awayBankLine(hours) {
   const h = Math.max(0, Math.floor((Number(hours) || 0) * 10) / 10);
   const shown = Number.isInteger(h) ? String(h) : h.toFixed(1);

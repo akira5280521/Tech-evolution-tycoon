@@ -102,7 +102,7 @@ export default function MorePage() {
           <NextMove state={state} />
           <Panel>
             <h2 className="font-pixel text-[0.6rem]">TUTORIAL</h2>
-            <p className="mt-2 font-term text-lg leading-6 text-[var(--game-muted)]">Walk through the basics again on the Game screen.</p>
+            <p className="mt-2 font-term text-lg leading-6 text-[var(--game-muted)]">Walk through the basics again on the FACTORY screen.</p>
             <div className="mt-3">
               <GoldButton
                 dataAttr="tutorial-replay"
@@ -251,7 +251,7 @@ const HOW_TO = [
     id: "tech",
     title: "THE TECH TIMELINE",
     lines: [
-      "R&D > TECH lists the chips, memory, storage, cooling, power and networking of the eras you have reached, in the order they came out. Later eras stay hidden as ??? and will not match a name search. Those rows, and later-year parts in the machine room, mine and cluster, show a dark shape with a thin rim of light. One project runs at a time and keeps going while the app is closed.",
+      "R&D LAB > TECH lists the chips, memory, storage, cooling, power and networking of the eras you have reached, in the order they came out. Later eras stay hidden as ??? and will not match a name search. Those rows, and later-year parts in the machine room, mine and cluster, show a dark shape with a thin rim of light. One project runs at a time and keeps going while the app is closed.",
       "Once you have a queue slot, ADD TO QUEUE puts a project behind the one that is running. A queued row counts down to when it will start, or says why it is waiting.",
       "\"Requires 1985\" means your company hasn't reached that year yet. \"Research X first\" means finish the project before it. Processor and graphics projects unlock each chip generation's extra pay. Finished research is kept when you prestige.",
     ],
@@ -268,7 +268,7 @@ const HOW_TO = [
     id: "extras",
     title: "CHALLENGES AND PROJECTS",
     lines: [
-      "PROGRESS > RUNS has optional challenges: one run with special rules, like no managers. Win one for +10% income forever.",
+      "MORE > PROGRESS > RUNS has optional challenges: one run with special rules, like no managers. Win one for +10% income forever.",
       "Mega-projects finish on their own once you reach their goal, and each gives a bonus you keep plus tokens. Three badges, TRANSCONTINENTAL CABLE, NATIONAL MAINFRAME and ORBITAL ARRAY, are earned by finishing the mega-project of the same name. If you already finished one, its badge is added the next time your save loads; a badge you earned before is never taken away.",
     ],
   },

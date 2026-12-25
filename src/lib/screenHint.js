@@ -69,7 +69,7 @@ function hintText(state, page) {
       if (upgradeReady(state)) return "You can afford an upgrade: the top cards are ready to buy.";
       return "Upgrades unlock as you own more of each business.";
     }
-    case "boost#now": return "Overclock and the clean room in R&D > LAB add boosts on a timer.";
+    case "boost#now": return "Overclock and the clean room in R&D LAB > LAB PROJECTS add boosts on a timer.";
     case "boost#bonuses": {
       const bill = forkCost(state.singularities || 0);
       if (!state.challenge && investors >= bill && singularityMult((state.singularities || 0) + 1) > singularityMult(state.singularities || 0)) return "You can fork the timeline: a bigger reset for a multiplier you keep.";

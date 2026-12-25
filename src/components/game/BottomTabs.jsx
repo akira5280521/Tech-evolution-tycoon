@@ -146,7 +146,7 @@ export default function BottomTabs() {
                 className="flex min-h-11 min-w-0 flex-1 basis-0 select-none flex-col items-center justify-center gap-1 overflow-hidden px-0.5 py-1.5 text-[var(--game-dim)] opacity-60"
               >
                 <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span data-tab-label className="w-full min-w-0 text-center font-pixel text-[0.5rem] leading-tight">???</span>
+                <span data-tab-label className="w-full min-w-0 text-center font-pixel text-[0.5rem] max-[339px]:text-[0.45rem] leading-tight">???</span>
               </span>
             );
           }
@@ -176,7 +176,7 @@ export default function BottomTabs() {
                   is clipped to the icon and the button name stays on aria-label. */}
               <span
                 data-tab-label
-                className="w-full min-w-0 text-center font-pixel text-[0.5rem] uppercase leading-tight tracking-normal"
+                className="w-full min-w-0 text-center font-pixel text-[0.5rem] max-[339px]:text-[0.45rem] uppercase leading-tight tracking-normal"
               >
                 {tab.label}
               </span>

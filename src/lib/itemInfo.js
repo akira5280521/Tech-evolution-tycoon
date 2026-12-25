@@ -202,7 +202,7 @@ function nextChip(cfg, state, owned) {
   // it" reads as doable while TECH says "Requires 1974" (audit Dec 4, 2026).
   const year = researchItem(next.id)?.year || 0;
   const later = !researched && playerYear(state) < year ? ` once your newest era reaches ${year}` : "";
-  const need = researched ? `own ${next.need}` : `own ${next.need} and research it in R&D > TECH${later}`;
+  const need = researched ? `own ${next.need}` : `own ${next.need} and research it in R&D LAB > TECH${later}`;
   return { label: "NEXT CHIP", text: `${next.name}: ${need}. Each chip adds +${Math.round(GENERATION_BONUS * 100)}% pay.` };
 }
 

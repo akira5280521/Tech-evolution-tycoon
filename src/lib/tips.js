@@ -150,7 +150,7 @@ export const TIPS = [
     id: "tech",
     page: "game",
     title: "THE TECH TIMELINE",
-    text: "R&D > TECH lists real inventions to research with R&D points. One runs at a time, on a timer that keeps going while the app is closed. \"Requires 1985\" means your company hasn't reached that year yet. \"Research X first\" means finish the one before it.",
+    text: "R&D LAB > TECH lists real inventions to research with R&D points. One runs at a time, on a timer that keeps going while the app is closed. \"Requires 1985\" means your company hasn't reached that year yet. \"Research X first\" means finish the one before it.",
     target: '[data-tab="research"]',
     when: (s) => (s.data || 0) >= 1,
   },

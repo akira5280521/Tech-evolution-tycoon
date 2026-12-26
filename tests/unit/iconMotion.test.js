@@ -6,8 +6,8 @@ import { ICON_GRID, ICON_MOTION, hasIconMotion, motionLaps, motionMarks, motionS
 import { PNG } from "./pngSize.mjs";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
 
-const MOVING = ["loom", "punchcards", "radios", "relay", "tubes", "mainframes", "minis", "homepc", "consoles"];
-const STRIPS = { homepc: 8, consoles: 20 };
+const MOVING = ["loom", "punchcards", "radios", "relay", "tubes", "mainframes", "minis", "homepc", "consoles", "supercomputers", "workstations", "laptops"];
+const STRIPS = { homepc: 8, consoles: 20, supercomputers: 16, workstations: 12, laptops: 8 };
 
 test("only rows with real moving parts have icon motion", () => {
   assert.deepEqual(Object.keys(ICON_MOTION).sort(), [...MOVING].sort());
@@ -93,6 +93,12 @@ test("1970s rows animate from vertical frame strips of the still icon's size", (
 
 test("1970s strips rebuild byte-identically and pass the pixel invariants", () => {
   const r = spawnSync("python3", ["scripts/art/era_1970s_icon_motion.py", "--check"], { encoding: "utf8", cwd: new URL("../..", import.meta.url) });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /byte-identical/);
+});
+
+test("1980s strips rebuild byte-identically and pass the pixel invariants", () => {
+  const r = spawnSync("python3", ["scripts/art/era_1980s_icon_motion.py", "--check"], { encoding: "utf8", cwd: new URL("../..", import.meta.url) });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /byte-identical/);
 });

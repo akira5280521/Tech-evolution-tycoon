@@ -20,6 +20,11 @@
 // (public/icons/motion/<id>-strip.png, drawn by
 // scripts/art/era_1970s_icon_motion.py). IconTile blits frame `step` of the
 // strip over the still icon with the same timing and pause rules.
+//
+// 1980s rows (Dec 25, 2026): Supercomputers (gleam down the column panels),
+// Workstations (GUI arrow pointer + tower LED) and Laptops (LCD block
+// cursor + base LED) use the same vertical frame strips, drawn by
+// scripts/art/era_1980s_icon_motion.py.
 
 export const ICON_GRID = 128;
 
@@ -138,6 +143,21 @@ export const ICON_MOTION = {
     steps: 20,
     periodMs: 3000,
     strip: "/icons/motion/consoles-strip.png",
+  },
+  supercomputers: {
+    steps: 16,
+    periodMs: 3200,
+    strip: "/icons/motion/supercomputers-strip.png",
+  },
+  workstations: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/workstations-strip.png",
+  },
+  laptops: {
+    steps: 8,
+    periodMs: 1600,
+    strip: "/icons/motion/laptops-strip.png",
   },
 };
 

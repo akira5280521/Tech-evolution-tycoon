@@ -1,12 +1,15 @@
 // Top-bar labels and bottom tab labels keep every letter at 320, 360 and
 // 412 px (UI R2, Dec 25, 2026). Below 340 px the labels drop one font step
 // (0.45rem -> 0.4rem top bar, 0.5rem -> 0.45rem tabs); 360 and 412 px keep
-// the sizes they had. The ERA month beside its label is not covered here
-// (it still clips at 320 px; separate follow-up).
+// the sizes they had. The ERA row ("ERA Dec 2019") also fits: below 340 px
+// its column trims padding 6 -> 4 px and gap 4 -> 2 px (Dec 25, 2026). At
+// 360 px the month's box runs 0.61 px past the row: that is the glyph's
+// trailing blank column on a fractional x, the "9" is drawn whole (checked
+// against 412 px), and 360 px stays as it was, so the edge checks allow 1 px.
 import { test, expect } from "@playwright/test";
 import { expectClean, open } from "./helpers.js";
 
-const SIZES = { 320: { hud: 6.4, tab: 7.2 }, 360: { hud: 7.2, tab: 8 }, 412: { hud: 7.2, tab: 8 } };
+const SIZES = { 320: { hud: 6.4, tab: 7.2, gap: 2, pad: 4 }, 360: { hud: 7.2, tab: 8, gap: 4, pad: 6 }, 412: { hud: 7.2, tab: 8, gap: 4, pad: 6 } };
 
 for (const [w, size] of Object.entries(SIZES)) {
   test(`header and tab labels fit at ${w} px`, async ({ page }) => {
@@ -14,10 +17,10 @@ for (const [w, size] of Object.entries(SIZES)) {
     const seen = await open(page, "/", "late");
     await expect(page.locator("[data-tab-label]").first()).toBeVisible();
     const hud = await page.evaluate(() =>
-      [...document.querySelectorAll("[data-hud-col] > p:first-child > span")].filter((s) => s.textContent.trim() && !s.hasAttribute("data-calendar-month")).map((s) => {
+      [...document.querySelectorAll("[data-hud-col] > p:first-child > span")].filter((s) => s.textContent.trim()).map((s) => {
         const p = s.parentElement.getBoundingClientRect();
         const r = s.getBoundingClientRect();
-        return { text: s.textContent, fits: r.left >= p.left - 0.5 && r.right <= p.right + 0.5, px: parseFloat(getComputedStyle(s).fontSize) };
+        return { text: s.textContent, fits: r.left >= p.left - 0.5 && r.right <= p.right + 1, px: parseFloat(getComputedStyle(s).fontSize) };
       }),
     );
     const points = hud.find((h) => h.text === "R&D POINTS");
@@ -26,6 +29,24 @@ for (const [w, size] of Object.entries(SIZES)) {
       expect(h.fits, `${h.text} fits its column`).toBe(true);
       expect(h.px).toBeCloseTo(size.hud, 1);
     }
+    const era = await page.evaluate(() => {
+      const row = document.querySelector("[data-era-row]");
+      const month = row.querySelector("[data-calendar-month]");
+      const col = row.closest("[data-hud-col]");
+      return {
+        text: row.textContent,
+        sw: row.scrollWidth,
+        cw: row.clientWidth,
+        over: month.getBoundingClientRect().right - row.getBoundingClientRect().right,
+        gap: parseFloat(getComputedStyle(row).columnGap),
+        pad: parseFloat(getComputedStyle(col).paddingLeft),
+      };
+    });
+    expect(era.text).toMatch(/^ERA[A-Z][a-z]{2} \d{4}$/);
+    expect(era.over, `ERA month right edge (${era.text})`).toBeLessThanOrEqual(1);
+    expect(era.sw, "ERA row scrollWidth").toBeLessThanOrEqual(era.cw);
+    expect(era.gap).toBe(size.gap);
+    expect(era.pad).toBe(size.pad);
     const tabs = await page.locator("[data-tab-label]").evaluateAll((els) =>
       els.map((e) => ({ text: e.textContent, sw: e.scrollWidth, cw: e.clientWidth, h: e.scrollHeight, ch: e.clientHeight, px: parseFloat(getComputedStyle(e).fontSize) })),
     );

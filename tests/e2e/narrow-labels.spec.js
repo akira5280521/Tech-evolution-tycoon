@@ -7,7 +7,7 @@
 // trailing blank column on a fractional x, the "9" is drawn whole (checked
 // against 412 px), and 360 px stays as it was, so the edge checks allow 1 px.
 import { test, expect } from "@playwright/test";
-import { expectClean, open } from "./helpers.js";
+import { expectClean, open, tipsOff } from "./helpers.js";
 
 const SIZES = { 320: { hud: 6.4, tab: 7.2, gap: 2, pad: 4 }, 360: { hud: 7.2, tab: 8, gap: 4, pad: 6 }, 412: { hud: 7.2, tab: 8, gap: 4, pad: 6 } };
 
@@ -59,4 +59,37 @@ for (const [w, size] of Object.entries(SIZES)) {
     await page.screenshot({ path: test.info().outputPath(`labels-${w}.png`) });
     expectClean(seen);
   });
+}
+
+// R&D LAB sub-tabs keep one font size (keepSize, Dec 26, 2026): at 320 and
+// 360 px SPECIALTY and LAB PROJECTS switch to SPEC and LAB at 8 px instead
+// of shrinking; 412 px keeps the full names. aria-label keeps the full names.
+const RD_TABS_SHOWN = {
+  320: ["QUEUE", "TECH", "SPEC", "LAB"],
+  360: ["QUEUE", "TECH", "SPEC", "LAB"],
+  412: ["QUEUE", "TECH", "SPECIALTY", "LAB PROJECTS"],
+};
+for (const [w, shown] of Object.entries(RD_TABS_SHOWN)) {
+  for (const hash of ["tech", "specialty", "lab"]) {
+    test(`R&D LAB sub-tabs at ${w} px on ${hash}: one size, nothing clipped`, async ({ page }) => {
+      await page.setViewportSize({ width: Number(w), height: Number(w) === 412 ? 915 : 640 });
+      const seen = await open(page, `/research#${hash}`, "late");
+      const labels = page.locator('[data-sub-tabs="rd"] [data-tab-label]');
+      await expect(labels).toHaveText(shown);
+      const aria = await page.locator('[data-sub-tabs="rd"] [data-sub-tab]').evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")));
+      expect(aria).toEqual(["QUEUE", "TECH", "SPECIALTY", "LAB PROJECTS"]);
+      await expect(page.locator(`[data-sub-tabs="rd"] [data-sub-tab="${hash}"]`)).toHaveAttribute("aria-selected", "true");
+      const got = await labels.evaluateAll((els) => els.map((e) => ({ text: e.textContent, sw: e.scrollWidth, cw: e.clientWidth, px: parseFloat(getComputedStyle(e).fontSize) })));
+      for (const t of got) {
+        expect(t.px, `${t.text} font size`).toBe(8);
+        expect(t.sw, `${t.text} width`).toBeLessThanOrEqual(t.cw);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      // Screenshot with the tip card and any toast out of the way.
+      await tipsOff(page);
+      await page.locator('[data-sub-tabs="rd"]').scrollIntoViewIfNeeded();
+      await page.screenshot({ path: test.info().outputPath(`rd-${hash}-${w}.png`), style: "[data-sonner-toaster] { display: none !important; }" });
+      expectClean(seen);
+    });
+  }
 }

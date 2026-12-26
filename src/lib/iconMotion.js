@@ -25,6 +25,12 @@
 // Workstations (GUI arrow pointer + tower LED) and Laptops (LCD block
 // cursor + base LED) use the same vertical frame strips, drawn by
 // scripts/art/era_1980s_icon_motion.py.
+//
+// 1990s-2020s rows (Dec 25, 2026): Dial-up Web, Multimedia PCs, 3D
+// Accelerators, Graphics Cards, Cloud Datacenters, Smartphones, Tablets,
+// RGB Battlestations, AI Accelerators, Quantum Servers, VR Headsets,
+// Chatbots, and AI Superclusters use the same vertical frame strips, drawn
+// by scripts/art/era_remaining_icon_motion.py.
 
 export const ICON_GRID = 128;
 
@@ -158,6 +164,71 @@ export const ICON_MOTION = {
     steps: 8,
     periodMs: 1600,
     strip: "/icons/motion/laptops-strip.png",
+  },
+  dialup: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/dialup-strip.png",
+  },
+  multimedia: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/multimedia-strip.png",
+  },
+  accel3d: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/accel3d-strip.png",
+  },
+  gpu: {
+    steps: 8,
+    periodMs: 1600,
+    strip: "/icons/motion/gpu-strip.png",
+  },
+  cloud: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/cloud-strip.png",
+  },
+  phones: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/phones-strip.png",
+  },
+  tablets: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/tablets-strip.png",
+  },
+  rgb: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/rgb-strip.png",
+  },
+  ai: {
+    steps: 16,
+    periodMs: 2400,
+    strip: "/icons/motion/ai-strip.png",
+  },
+  quantum: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/quantum-strip.png",
+  },
+  vr: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/vr-strip.png",
+  },
+  chatbots: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/chatbots-strip.png",
+  },
+  supercluster: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/supercluster-strip.png",
   },
 };
 

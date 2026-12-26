@@ -250,7 +250,7 @@ export default function RdPage() {
   }));
   return (
     <ScreenShell title="R&D LAB" subtitle="" floor="rd">
-      <SubTabs tabs={tabs} active={tab} onPick={pick} name="rd" />
+      <SubTabs tabs={tabs} active={tab} onPick={pick} name="rd" keepSize />
       {tab === "queue" && <QueueView state={state} onPick={pick} onUnqueue={unqueueTech} />}
       {tab === "tech" && <TechList focusId={focus} />}
       {tab === "specialty" && (

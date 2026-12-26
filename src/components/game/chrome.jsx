@@ -356,7 +356,7 @@ export default function ScreenShell({ title, subtitle, children, backTo, titleIc
 // form. The ready-dot on a tab is ignored when measuring.
 const TAB_FONT_MIN = 6;
 
-export function TabLabel({ text, short }) {
+export function TabLabel({ text, short, keepSize = false }) {
   const ref = useRef(null);
   useLayoutEffect(() => {
     const el = ref.current;
@@ -369,16 +369,27 @@ export function TabLabel({ text, short }) {
       // Height is allowed to wrap onto another line (the tab grows). Only a
       // line that is wider than the padded box counts as overflow.
       const overflows = () => el.scrollWidth - el.clientWidth > 0.5;
-      const shrink = (label) => {
+      const shrink = (label, floor = TAB_FONT_MIN) => {
         apply(label, "");
         let size = Math.round(parseFloat(getComputedStyle(el).fontSize) || 8);
         apply(label, size);
-        while (size > TAB_FONT_MIN && overflows()) {
+        while (size > floor && overflows()) {
           size -= 1;
           apply(label, size);
         }
         return !overflows();
       };
+      // keepSize: try the full label, then the short one, at the normal size.
+      if (keepSize) {
+        if (shrink(text, Infinity)) {
+          el.removeAttribute("data-tab-short");
+          return;
+        }
+        if (short && short !== text && shrink(short, Infinity)) {
+          el.setAttribute("data-tab-short", short);
+          return;
+        }
+      }
       if (shrink(text)) {
         el.removeAttribute("data-tab-short");
         return;
@@ -395,7 +406,7 @@ export function TabLabel({ text, short }) {
     ro.observe(el);
     document.fonts?.ready?.then(fit);
     return () => ro.disconnect();
-  }, [text, short]);
+  }, [text, short, keepSize]);
   return (
     <span ref={ref} data-tab-label className="block w-full overflow-hidden whitespace-normal text-center">
       {text}
@@ -405,7 +416,10 @@ export function TabLabel({ text, short }) {
 
 // Sub-tabs under a menu's title (T3 item 14: title + BACK, sub-tabs, content).
 // tabs: [{ id, label, short?, dot?, locked? }]. A locked tab is greyed with "Coming soon".
-export function SubTabs({ tabs, active, onPick, name = "menu" }) {
+// keepSize (opt-in, R&D LAB only, Dec 26, 2026): a label that does not fit
+// at the normal size switches to its short label at that size instead of
+// shrinking, so the row keeps one font size. Other menus are unchanged.
+export function SubTabs({ tabs, active, onPick, name = "menu", keepSize = false }) {
   return (
     // Five tabs (BOOST with CONTRACTS, Dec 7, 2026): one row of five when
     // the labels fit, else three columns over two rows (.subtabs-five in
@@ -432,7 +446,7 @@ export function SubTabs({ tabs, active, onPick, name = "menu" }) {
               : "border-[var(--game-border-strong)] bg-[var(--game-panel)] text-[var(--game-muted)]"
           }`}
         >
-          <TabLabel text={tab.label} short={tab.short} />
+          <TabLabel text={tab.label} short={tab.short} keepSize={keepSize} />
           {tab.locked && <span className="block font-term text-xs leading-4">Coming soon</span>}
           {tab.dot && <span data-sub-tab-dot aria-label="ready" className="absolute -right-1 -top-1 h-2.5 w-2.5 border border-black bg-[var(--game-danger)]" />}
         </button>

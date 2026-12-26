@@ -31,6 +31,13 @@
 // RGB Battlestations, AI Accelerators, Quantum Servers, VR Headsets,
 // Chatbots, and AI Superclusters use the same vertical frame strips, drawn
 // by scripts/art/era_remaining_icon_motion.py.
+//
+// Space world rows (Dec 26, 2026): Sounding Rockets, Satellites, Moon
+// Landers, Space Shuttles, Space Stations, Reusable Boosters, Orbital Data
+// Centers, Asteroid Miners, and Dyson Swarm use the same vertical frame
+// strips, drawn by scripts/art/space_world_icon_motion.py. Space rows render
+// through the same BusinessRow / IconTile, so the timing and fallback rules
+// are unchanged.
 
 export const ICON_GRID = 128;
 
@@ -229,6 +236,51 @@ export const ICON_MOTION = {
     steps: 12,
     periodMs: 2400,
     strip: "/icons/motion/supercluster-strip.png",
+  },
+  rockets: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/rockets-strip.png",
+  },
+  satellites: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/satellites-strip.png",
+  },
+  landers: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/landers-strip.png",
+  },
+  shuttles: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/shuttles-strip.png",
+  },
+  stations: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/stations-strip.png",
+  },
+  boosters: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/boosters-strip.png",
+  },
+  orbitaldc: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/orbitaldc-strip.png",
+  },
+  asteroids: {
+    steps: 12,
+    periodMs: 2400,
+    strip: "/icons/motion/asteroids-strip.png",
+  },
+  dyson: {
+    steps: 16,
+    periodMs: 3200,
+    strip: "/icons/motion/dyson-strip.png",
   },
 };
 

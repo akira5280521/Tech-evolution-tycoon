@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { ICON_GRID, ICON_MOTION, hasIconMotion, motionLaps, motionMarks, motionStep, motionStrip } from "../../src/lib/iconMotion.js";
 import { PNG } from "./pngSize.mjs";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
+import { SPACE_BUSINESSES } from "../../src/lib/worldSpace.js";
 
 const MOVING = [
   "loom", "punchcards", "radios", "relay", "tubes", "mainframes", "minis",
@@ -14,7 +15,10 @@ const MOVING = [
   "cloud", "phones",
   "tablets", "rgb", "ai", "quantum",
   "vr", "chatbots", "supercluster",
+  "rockets", "satellites", "landers", "shuttles", "stations",
+  "boosters", "orbitaldc", "asteroids", "dyson",
 ];
+const SPACE = ["rockets", "satellites", "landers", "shuttles", "stations", "boosters", "orbitaldc", "asteroids", "dyson"];
 const STRIPS = {
   homepc: 8, consoles: 20,
   supercomputers: 16, workstations: 12, laptops: 8,
@@ -22,11 +26,18 @@ const STRIPS = {
   cloud: 12, phones: 12,
   tablets: 12, rgb: 12, ai: 16, quantum: 12,
   vr: 12, chatbots: 12, supercluster: 12,
+  rockets: 12, satellites: 12, landers: 12, shuttles: 12, stations: 12,
+  boosters: 12, orbitaldc: 12, asteroids: 12, dyson: 16,
 };
 
 test("only rows with real moving parts have icon motion", () => {
   assert.deepEqual(Object.keys(ICON_MOTION).sort(), [...MOVING].sort());
-  for (const id of MOVING) assert.ok(BUSINESSES.some((cfg) => cfg.id === id), `${id} is a row id`);
+  for (const id of MOVING) {
+    const rows = SPACE.includes(id) ? SPACE_BUSINESSES : BUSINESSES;
+    assert.ok(rows.some((cfg) => cfg.id === id), `${id} is a row id`);
+  }
+  // Every Space world row has a strip.
+  assert.deepEqual(SPACE_BUSINESSES.map((cfg) => cfg.id).sort(), [...SPACE].sort());
   // Static chips and materials stay still (Chipwright 4004 is the cpu row).
   for (const id of ["cpu", "ics", "transistors", "sand", "silicon", "wafers", "timber", "paper"]) {
     assert.equal(hasIconMotion(id), false, id);
@@ -122,4 +133,20 @@ test("1990s-2020s strips rebuild byte-identically and pass the pixel invariants"
   const r = spawnSync("python3", ["scripts/art/era_remaining_icon_motion.py", "--check"], { encoding: "utf8", cwd: new URL("../..", import.meta.url) });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /byte-identical/);
+});
+
+test("Space world strips rebuild byte-identically and pass the pixel invariants", () => {
+  const r = spawnSync("python3", ["scripts/art/space_world_icon_motion.py", "--check"], { encoding: "utf8", cwd: new URL("../..", import.meta.url) });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /byte-identical/);
+});
+
+test("Space world rows animate from strips and idle Space rows draw nothing", () => {
+  for (const id of SPACE) {
+    assert.equal(motionStrip(id), "/icons/motion/" + id + "-strip.png");
+    assert.equal(motionStep(id, { cycleStart: 0, cycleMs: 3000, now: 5000, loop: true }), -1, id + " idle");
+    const cfg = SPACE_BUSINESSES.find((b) => b.id === id);
+    const step = motionStep(id, { cycleStart: 1000, cycleMs: cfg.cycleMs, now: 1000 + cfg.cycleMs / 2 + 7, loop: true });
+    assert.ok(step >= 0 && step < ICON_MOTION[id].steps, id + " working step " + step);
+  }
 });

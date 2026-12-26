@@ -6,14 +6,29 @@ import { ICON_GRID, ICON_MOTION, hasIconMotion, motionLaps, motionMarks, motionS
 import { PNG } from "./pngSize.mjs";
 import { BUSINESSES } from "../../src/lib/gameConfig.js";
 
-const MOVING = ["loom", "punchcards", "radios", "relay", "tubes", "mainframes", "minis", "homepc", "consoles", "supercomputers", "workstations", "laptops"];
-const STRIPS = { homepc: 8, consoles: 20, supercomputers: 16, workstations: 12, laptops: 8 };
+const MOVING = [
+  "loom", "punchcards", "radios", "relay", "tubes", "mainframes", "minis",
+  "homepc", "consoles",
+  "supercomputers", "workstations", "laptops",
+  "dialup", "multimedia", "accel3d", "gpu",
+  "cloud", "phones",
+  "tablets", "rgb", "ai", "quantum",
+  "vr", "chatbots", "supercluster",
+];
+const STRIPS = {
+  homepc: 8, consoles: 20,
+  supercomputers: 16, workstations: 12, laptops: 8,
+  dialup: 12, multimedia: 12, accel3d: 12, gpu: 8,
+  cloud: 12, phones: 12,
+  tablets: 12, rgb: 12, ai: 16, quantum: 12,
+  vr: 12, chatbots: 12, supercluster: 12,
+};
 
 test("only rows with real moving parts have icon motion", () => {
   assert.deepEqual(Object.keys(ICON_MOTION).sort(), [...MOVING].sort());
   for (const id of MOVING) assert.ok(BUSINESSES.some((cfg) => cfg.id === id), `${id} is a row id`);
   // Static chips and materials stay still (Chipwright 4004 is the cpu row).
-  for (const id of ["cpu", "gpu", "sand", "silicon", "wafers", "timber", "paper"]) {
+  for (const id of ["cpu", "ics", "transistors", "sand", "silicon", "wafers", "timber", "paper"]) {
     assert.equal(hasIconMotion(id), false, id);
     assert.deepEqual(motionMarks(id, 0), []);
     assert.equal(motionStep(id, { cycleStart: 1000, cycleMs: 5000, now: 3000, loop: true }), -1);
@@ -99,6 +114,12 @@ test("1970s strips rebuild byte-identically and pass the pixel invariants", () =
 
 test("1980s strips rebuild byte-identically and pass the pixel invariants", () => {
   const r = spawnSync("python3", ["scripts/art/era_1980s_icon_motion.py", "--check"], { encoding: "utf8", cwd: new URL("../..", import.meta.url) });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /byte-identical/);
+});
+
+test("1990s-2020s strips rebuild byte-identically and pass the pixel invariants", () => {
+  const r = spawnSync("python3", ["scripts/art/era_remaining_icon_motion.py", "--check"], { encoding: "utf8", cwd: new URL("../..", import.meta.url) });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /byte-identical/);
 });

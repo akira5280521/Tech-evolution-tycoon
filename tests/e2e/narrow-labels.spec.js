@@ -93,3 +93,36 @@ for (const [w, shown] of Object.entries(RD_TABS_SHOWN)) {
     });
   }
 }
+
+// NEXT ERA LOCKED lines wrap instead of clipping (fixed in #314, after the
+// 0.0.40 build; guarded here, Dec 26, 2026). A 2010s save with the Quantum
+// row not yet open shows the calendar, earn and research lines.
+import { SAVES } from "./helpers.js";
+for (const [w, h] of [[320, 640], [360, 640], [412, 915]]) {
+  test(`NEXT ERA LOCKED lines wrap with nothing clipped at ${w} px`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    const base = SAVES.late;
+    const seen = await open(page, "/", {
+      ...base, lastSeen: Date.now(), cash: 1e9, lifetime: 1e9, techDone: [],
+      tutorial: { ...(base.tutorial || {}), tipsOff: true, done: true, seen: [], tips: [] },
+      biz: base.biz.map((b, i) => (i === base.biz.length - 1 ? { ...b, owned: 0, manager: false } : b)),
+      erasOpened: (base.erasOpened || []).slice(0, -1),
+    });
+    const card = page.locator("[data-locked-era]").first();
+    await expect(card).toBeVisible();
+    await expect(card.locator("[data-calendar]")).toContainText("history got here in");
+    await expect(card.locator("[data-era-earned]")).toContainText("earned this run");
+    const lines = await card.locator("p").evaluateAll((els) => els.map((e) => {
+      const cs = getComputedStyle(e);
+      return { text: e.textContent, sw: e.scrollWidth, cw: e.clientWidth, ellipsis: cs.textOverflow === "ellipsis", nowrap: cs.whiteSpace === "nowrap", tall: e.getBoundingClientRect().height };
+    }));
+    for (const l of lines) {
+      expect(l.sw, l.text).toBeLessThanOrEqual(l.cw);
+      expect(l.ellipsis || l.nowrap, l.text).toBe(false);
+    }
+    if (w === 320) expect(lines.some((l) => l.tall > 21), "a long line wraps onto 2 lines").toBe(true);
+    await card.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: test.info().outputPath(`next-era-${w}.png`), style: "[data-sonner-toaster] { display: none !important; }" });
+    expectClean(seen);
+  });
+}

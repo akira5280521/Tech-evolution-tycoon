@@ -3,7 +3,7 @@ import { spaceRowOpen } from "@/lib/worldSpace";
 import { MOON_BOOSTS, MOON_ROCKS_ICON, moonEffectText, moonLevel, moonNext, moonOf } from "@/lib/moonRocks";
 import { BUSINESSES, FOREMAN_COST, UPGRADE_MS, eraOpen, investorsFor, money } from "@/lib/gameConfig";
 import { LAB_CLEAN, empireFactors, incomePerSecond, installSecondsLeft, hasPerk, isMastered, masteryNeed, overclockOn, upgradeOffer, upgradesOf } from "@/lib/empire";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { useGameState } from "./GameState";
 import ScreenShell, { Embedded, GoldButton, Panel, SubTabs } from "./chrome";
@@ -310,11 +310,26 @@ function UpgradesTab() {
   const { state, purchaseUpgrade, setAutoUpgrades } = useGameState();
   const open = ladderOf(state).map((cfg, index) => ({ cfg, index })).filter(({ index }) => rowOpen(state, index));
   const done = ({ cfg }) => { const up = upgradesOf(state, cfg.id); return up.rev && up.spd; };
-  const active = open.filter((row) => !done(row) && (state.biz[row.index]?.owned || 0) > 0);
-  const ready = active.filter(({ index }) => upgradeReady(state, index));
-  const waiting = active.filter(({ index }) => !upgradeReady(state, index));
-  const locked = open.filter((row) => (state.biz[row.index]?.owned || 0) <= 0);
-  const owned = open.filter((row) => done(row) && (state.biz[row.index]?.owned || 0) > 0);
+  // Each card keeps the group it had when the tab opened, so buying, or cash
+  // ticking up and down, never moves a card under the player's finger. A
+  // card that finishes both upgrades stays put until the tab is reopened,
+  // then sits in ALL BOUGHT. Rows seen later join the end of their group.
+  // (Playtest, Dec 26, 2026.)
+  const groups = useRef(new Map());
+  const groupOf = (row) => {
+    const seen = groups.current.get(row.cfg.id);
+    if (seen) return seen;
+    const has = (state.biz[row.index]?.owned || 0) > 0;
+    const group = !has ? "locked" : done(row) ? "owned" : upgradeReady(state, row.index) ? "ready" : "waiting";
+    groups.current.set(row.cfg.id, group);
+    return group;
+  };
+  const sorted = open.map((row) => ({ row, group: groupOf(row) }));
+  const inGroup = (name) => sorted.filter((entry) => entry.group === name).map((entry) => entry.row);
+  const ready = inGroup("ready");
+  const waiting = inGroup("waiting");
+  const locked = inGroup("locked");
+  const owned = inGroup("owned");
   const card = (row) => <BizUpgrades key={row.cfg.id} state={state} cfg={row.cfg} index={row.index} onBuy={purchaseUpgrade} />;
   return (
     <div data-boost-upgrades className="space-y-3">
@@ -382,7 +397,18 @@ function BizUpgrades({ state, cfg, index, onBuy }) {
       <UpgradeCard state={state} id={cfg.id} piece={offer.spd} owned={owned} bought={up.spd} cash={state.cash} job={state.upgradeJob} index={index} onBuy={() => onBuy(index, "spd")} />
       <p className="mt-3 flex items-start gap-2 break-words font-term text-base leading-5 text-[var(--game-muted)]">
         <span>
-          ERA MASTERY: {owned >= masteryNeed(index, state) ? "✓" : "X"} {Math.min(owned, masteryNeed(index, state))}/{masteryNeed(index, state)} owned · {up.rev && up.spd ? "✓" : "X"} both upgrades
+          {/* Checklist marks as elsewhere: a success-coloured ✓ when met, no
+              mark when not (Dec 26, 2026). */}
+          ERA MASTERY:{" "}
+          <span data-mastery-owned data-met={owned >= masteryNeed(index, state) ? "1" : "0"}>
+            {owned >= masteryNeed(index, state) ? <span className="text-[var(--game-success)]">✓ </span> : null}
+            {Math.min(owned, masteryNeed(index, state))}/{masteryNeed(index, state)} owned
+          </span>
+          {" · "}
+          <span data-mastery-upgrades data-met={up.rev && up.spd ? "1" : "0"}>
+            {up.rev && up.spd ? <span className="text-[var(--game-success)]">✓ </span> : null}
+            upgrades {(up.rev ? 1 : 0) + (up.spd ? 1 : 0)}/2
+          </span>
           {mastered ? " · +5% to all income this run" : " → +5% to all income this run"}
         </span>
         <HelpTip term="mastery" />
@@ -433,9 +459,15 @@ function UpgradeCard({ piece, owned, bought, cash, onBuy, job, index, state, id 
       ) : (
         <div className="mt-2">
           <GoldButton disabled={!afford || busy} onClick={onBuy} dataAttr={`upgrade-${piece.kind}`}>
-            <span className="block font-pixel text-[0.65rem]">BUY</span>
+            {/* The wait takes the BUY line's place, so the button (and every
+                card below it) keeps its height while another upgrade
+                installs (playtest, Dec 26, 2026). */}
+            {waitLeft > 0 ? (
+              <span data-upgrade-wait className="block font-term text-base leading-4">Installing, {waitLeft}s left</span>
+            ) : (
+              <span className="block font-pixel text-[0.65rem]">BUY</span>
+            )}
             <span className="font-term text-xl">{money(piece.cost)}</span>
-            {waitLeft > 0 && <span data-upgrade-wait className="block font-term text-base leading-5">Installing, {waitLeft}s left</span>}
           </GoldButton>
         </div>
       )}

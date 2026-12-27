@@ -572,7 +572,9 @@ function announce(notes) {
       toast("Speedrun missed", { description: `${minutes} minutes ran out before ${money(note.goal || (spec ? spec.goal : 3.2e9))}.` });
     }
     if (note.type === "research") toast("Specialty committed", { description: "The other branches wait until the timeline is forked." });
-    if (note.type === "upgrade") toast("Upgrade installed", { description: "The line is back up." });
+    // Short (2 s, default 4 s): at 320-360 px it sits over the bought card's
+    // ERA MASTERY line (playtest, Dec 26, 2026).
+    if (note.type === "upgrade") toast("Upgrade installed", { description: "The line is back up.", duration: 2000 });
     if (note.type === "projectstart") toast("Project started", { description: "Crews are on site. Give them a moment." });
     if (note.type === "project") toast("Project finished", { description: "The bonus is permanent." });
     if (note.type === "ladder") toast(`Milestone: ${note.title}`, { description: `+${note.tokens} era tokens. Next rung in MORE > PROGRESS > RUNS.` });

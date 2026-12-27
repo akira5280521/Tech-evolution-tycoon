@@ -739,6 +739,7 @@ def build_supercluster(still: Image.Image) -> tuple[list[Image.Image], set[tuple
     c_bar_hi = (0x78, 0xaa, 0xe6)
     c_bar_dim = (0x32, 0x36, 0x42)
     c_bus_hi = (0xb6, 0xb6, 0xbb)
+    c_bus_mid = (0x9a, 0x9b, 0xa3)
 
     frames: list[Image.Image] = []
     n_frames = 12
@@ -748,7 +749,9 @@ def build_supercluster(still: Image.Image) -> tuple[list[Image.Image], set[tuple
         # Telemetry wave ripples across the 6x8 GPU compute blades
         for ri, rj, pts in bars:
             phase = (f + ri * 2 + rj) % 12
-            if phase == 0:
+            # Contrast bump: the crest holds the telemetry blue for 2 phases
+            # (was 1) so the ripple reads at 320px tile scale.
+            if phase in (0, 1):
                 for x, y in pts:
                     px[x, y] = c_bar_hi
             elif phase in (5, 6):
@@ -758,8 +761,12 @@ def build_supercluster(still: Image.Image) -> tuple[list[Image.Image], set[tuple
         bus_x = 22.0 + (f / n_frames) * 86.0
         for x, y in bus_pixels:
             d = min(abs(x - bus_x), 86.0 - abs(x - bus_x))
+            # Contrast bump: bright core (#b6b6bb) with a #9a9ba3 shoulder on
+            # each side, so the traveling bus pulse spans ~4 gold drops.
             if d < 5.0:
                 px[x, y] = c_bus_hi
+            elif d < 10.5:
+                px[x, y] = c_bus_mid
         frames.append(im)
     return frames, mask
 

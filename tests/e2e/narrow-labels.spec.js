@@ -126,3 +126,33 @@ for (const [w, h] of [[320, 640], [360, 640], [412, 915]]) {
     expectClean(seen);
   });
 }
+
+// Factory cards: "next 2× speed at 50 (25 left)" stays on one line at 320,
+// 360 and 412 px (Dec 27, 2026), on a mid and a late save.
+for (const [w, h] of [[320, 640], [360, 640], [412, 915]]) {
+  test(`Factory milestone lines stay on one line at ${w} px`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    for (const save of ["mid", "late"]) {
+      const seen = await open(page, "/", save);
+      const hints = page.locator("[data-next-milestone]");
+      await expect(hints.first()).toBeVisible();
+      const got = await hints.evaluateAll((els) => els.map((e) => {
+        const r = document.createRange();
+        r.selectNodeContents(e);
+        return { text: e.textContent.replace(/\u00a0/g, " "), lines: new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size };
+      }));
+      expect(got.length).toBeGreaterThan(5);
+      for (const g of got) {
+        if (g.text === "all milestones earned") continue;
+        expect(g.text).toMatch(/^next \d+× (speed|pay) at \d+ \(\d+ left\)$/);
+        expect(g.lines, g.text).toBe(1);
+      }
+      if (save === "mid") {
+        await tipsOff(page);
+        await hints.nth(2).scrollIntoViewIfNeeded();
+        await page.screenshot({ path: test.info().outputPath(`factory-${w}.png`), style: "[data-sonner-toaster] { display: none !important; }" });
+      }
+      expectClean(seen);
+    }
+  });
+}

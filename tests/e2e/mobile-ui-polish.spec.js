@@ -62,7 +62,7 @@ for (const width of WIDTHS) {
   for (const size of SIZES) {
     const label = `${width}px, text ${size || "normal"}`;
 
-    test(`era card milestone hint never orphans "go" (${label})`, async ({ page }) => {
+    test(`era card milestone hint fits on one line, "(N left)" never split (${label})`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       const seen = await open(page, "/", "mid", prefsFor(size));
       await settle(page);
@@ -73,12 +73,13 @@ for (const width of WIDTHS) {
       for (const hint of await hints.all()) {
         const lines = await hint.evaluate(visualLines);
         const text = (await hint.textContent()).replace(/\u00a0/g, " ");
-        if (!/ to go$/.test(text)) continue;
-        for (const line of lines.slice(1)) {
-          expect(line, `"${text}" wrapped as ${JSON.stringify(lines)}`).not.toBe("go");
-        }
-        // When it wraps, "to go" stays together on the next line.
-        if (lines.length > 1) expect(lines[lines.length - 1]).toMatch(/\bto go$/);
+        // "next 2× speed at 50 (25 left)" stays on one line (Dec 27, 2026).
+        if (text === "all milestones earned") continue;
+        expect(text).toMatch(/^next \d+× (speed|pay) at \d+ \(\d+ left\)$/);
+        // Normal text: one line. Large text may wrap, but "(N left)" stays
+        // together on the last line.
+        if (!size) expect(lines, `"${text}" wrapped as ${JSON.stringify(lines)}`).toHaveLength(1);
+        else expect(lines[lines.length - 1], `"${text}" wrapped as ${JSON.stringify(lines)}`).toMatch(/\(\d+ left\)$/);
       }
       expectClean(seen);
     });

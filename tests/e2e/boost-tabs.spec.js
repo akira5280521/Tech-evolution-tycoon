@@ -66,3 +66,84 @@ test("the bench has a SAVED BUILDS tab with the saved PCs", async ({ page }) => 
   await expect(page.locator("[data-facility='bench']")).toBeVisible();
   expectClean(seen);
 });
+
+// Playtest, Dec 26, 2026: buying an upgrade (or cash changing) never moves
+// the cards. Each card keeps the group it had when the tab opened; one that
+// finishes both upgrades moves into ALL BOUGHT only when the tab reopens.
+// No managers, so cash only changes by buying. At $1.05M rows 10 and 12
+// ($1M each) are ready; after a $75k buy they no longer are, and before
+// this fix they jumped below the cards around them.
+import { SAVES } from "./helpers.js";
+const still = () => {
+  const far = Date.now() + 9e9;
+  return {
+    ...SAVES.mid, cash: 1.05e6, lastSeen: Date.now(), nextWindfallAt: far, nextDilemmaAt: far, nextBubbleAt: far, nextShortageAt: far,
+    tutorial: { ...(SAVES.mid.tutorial || {}), tipsOff: true, done: true, seen: [], tips: [] },
+    biz: SAVES.mid.biz.map((b) => ({ ...b, manager: false, running: false })),
+  };
+};
+const order = (page) => page.locator("[data-boost-upgrades] > [data-boost-biz], [data-boost-upgrades] [data-boost-biz]").evaluateAll((els) => els.map((e) => e.getAttribute("data-boost-biz")));
+
+for (const [w, h] of [[320, 640], [360, 640], [412, 915]]) {
+  test(`UPGRADES keeps its order and scroll place after a buy at ${w} px`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    const seen = await open(page, "/boost#upgrades", still());
+    await tipsOff(page);
+    const ids = await order(page);
+    expect(ids.length).toBeGreaterThan(5);
+    const card = page.locator("[data-boost-biz]").nth(4);
+    const id = await card.getAttribute("data-boost-biz");
+    const buy = page.locator(`xpath=//*[@data-boost-biz="${id}"]/parent::*`).locator("[data-action='upgrade-rev']");
+    await expect(buy).toBeEnabled();
+    // Scroll the button under the "finger" first, as a player would.
+    await buy.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(200);
+    const before = (await card.boundingBox()).y;
+    await buy.click();
+    await expect(page.locator(`[data-boost-biz="${id}"]`)).toBeVisible();
+    await page.waitForTimeout(400);
+    expect(await order(page)).toEqual(ids);
+    const after = (await page.locator(`[data-boost-biz="${id}"]`).boundingBox()).y;
+    expect(Math.abs(after - before), "bought card stays under the finger").toBeLessThanOrEqual(4);
+    // The install finishes (12 s): still the same order, and the toast.
+    await expect(page.getByText("Upgrade installed")).toBeVisible({ timeout: 20000 });
+    expect(await order(page)).toEqual(ids);
+    await page.screenshot({ path: test.info().outputPath(`upgrades-after-buy-${w}.png`) });
+    // The toast leaves after 2 s, uncovering ERA MASTERY.
+    await expect(page.getByText("Upgrade installed")).toHaveCount(0, { timeout: 4500 });
+    await page.screenshot({ path: test.info().outputPath(`upgrades-mastery-${w}.png`) });
+    // ERA MASTERY: success-coloured ✓ when met, no plain "X" anywhere.
+    const lines = page.locator("[data-mastery-upgrades]");
+    await expect(lines.first()).toHaveText(/^upgrades [012]\/2$|^✓ upgrades 2\/2$/);
+    expect(await page.locator("[data-boost-upgrades]").evaluate((el) => /ERA MASTERY: X|· X /.test(el.innerText))).toBe(false);
+    const ok = page.locator('[data-mastery-owned][data-met="1"] > span').first();
+    if (await ok.count()) await expect(ok).toHaveCSS("color", await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--game-success").trim()).then((c) => c.startsWith("#") ? `rgb(${parseInt(c.slice(1, 3), 16)}, ${parseInt(c.slice(3, 5), 16)}, ${parseInt(c.slice(5, 7), 16)})` : c));
+    expectClean(seen);
+  });
+}
+
+test("a card with both upgrades moves into ALL BOUGHT only when UPGRADES reopens", async ({ page }) => {
+  test.setTimeout(90000);
+  await page.setViewportSize({ width: 360, height: 640 });
+  const save = still();
+  save.cash = 1e12;
+  const seen = await open(page, "/boost#upgrades", save);
+  await tipsOff(page);
+  const ids = await order(page);
+  // The first card with both upgrades on offer.
+  const pick = await page.locator("[data-boost-upgrades] [data-boost-biz]").evaluateAll((els) => els.map((e) => e.parentElement).find((p) => p.querySelector("[data-action='upgrade-rev']:not([disabled])") && p.querySelector("[data-action='upgrade-spd']:not([disabled])"))?.querySelector("[data-boost-biz]").getAttribute("data-boost-biz"));
+  expect(pick, "a card with both upgrades on offer").toBeTruthy();
+  const panel = page.locator(`xpath=//*[@data-boost-biz="${pick}"]/parent::*`);
+  await panel.locator("[data-action='upgrade-rev']").first().click();
+  await expect(panel.locator("[data-mastery-upgrades]")).toHaveText(/upgrades 1\/2/, { timeout: 20000 });
+  await expect(panel.locator("[data-action='upgrade-spd']").first()).toBeEnabled({ timeout: 25000 });
+  await panel.locator("[data-action='upgrade-spd']").first().click();
+  await expect(panel.locator("[data-mastery-upgrades]")).toHaveText(/✓ upgrades 2\/2/, { timeout: 20000 });
+  expect(await order(page)).toEqual(ids);
+  await expect(page.locator("[data-boost-owned]")).toHaveCount(0);
+  // Leave and come back: now it sits in ALL BOUGHT.
+  await page.locator("[data-sub-tabs='boost'] [data-sub-tab='now']").click();
+  await page.locator("[data-sub-tabs='boost'] [data-sub-tab='upgrades']").click();
+  await expect(page.locator(`[data-boost-owned] [data-boost-biz="${pick}"]`)).toHaveCount(1);
+  expectClean(seen);
+});

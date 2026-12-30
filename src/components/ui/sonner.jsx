@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
 import { Toaster as Sonner } from "sonner"
 
@@ -17,7 +17,41 @@ const MODAL = ".fixed.inset-0[role='dialog'], .fixed.inset-0[role='alertdialog']
 const MODAL_ATTR = "data-toast-over-modal"
 const STACK = "--toast-stack-h"
 
-function useLiftToastsAboveSheets() {
+// While a tutorial card is open, toasts go where they cover neither the card
+// nor the thing it points at: top (under the money bar) or bottom (above the
+// tab bar), whichever has room. PATENT WINDFALL could land on the step's
+// target (OnePlus 15 playtest, Dec 30, 2026). With no room on either side
+// (a 320x640 phone), the toast goes on the far side from the target, over
+// the card's text rather than the button to tap. The pill counts as a card.
+const TOAST_ROOM = 84
+function coachPlace() {
+  const box = (selector) => {
+    let top = Infinity
+    let bottom = -Infinity
+    for (const el of document.querySelectorAll(selector)) {
+      const rect = el.getBoundingClientRect()
+      if (!rect.height) continue
+      top = Math.min(top, rect.top)
+      bottom = Math.max(bottom, rect.bottom)
+    }
+    return bottom > top ? { top, bottom } : null
+  }
+  const all = box("[data-coach], [data-coach-spot]")
+  if (!all) return "bottom"
+  const root = getComputedStyle(document.documentElement)
+  const hud = parseFloat(root.getPropertyValue("--hud-h")) || 0
+  const bar = parseFloat(root.getPropertyValue("--tabbar-h")) || 0
+  const above = all.top - hud
+  const below = window.innerHeight - bar - all.bottom
+  if (above >= TOAST_ROOM && above >= below) return "top"
+  if (below >= TOAST_ROOM) return "bottom"
+  if (above >= TOAST_ROOM) return "top"
+  const spot = box("[data-coach-spot]")
+  if (!spot) return all.top + all.bottom > window.innerHeight ? "top" : "bottom"
+  return spot.top + spot.bottom < window.innerHeight ? "bottom" : "top"
+}
+
+function useLiftToastsAboveSheets(setPlace) {
   useEffect(() => {
     if (typeof window === "undefined") return undefined
     const root = document.documentElement
@@ -32,6 +66,7 @@ function useLiftToastsAboveSheets() {
         if (!rect.height) continue
         lift = Math.max(lift, window.innerHeight - rect.top)
       }
+      setPlace(coachPlace())
       if (lift > 0) root.style.setProperty(LIFT, `${Math.ceil(lift)}px`)
       else root.style.removeProperty(LIFT)
       const modal = [...document.querySelectorAll(MODAL)].some((el) => {
@@ -70,14 +105,16 @@ function useLiftToastsAboveSheets() {
       root.removeAttribute(MODAL_ATTR)
       root.style.removeProperty(STACK)
     }
-  }, [])
+  }, [setPlace])
 }
 
 const Toaster = ({
   ...props
 }) => {
   const { theme = "system" } = useTheme()
-  useLiftToastsAboveSheets()
+  const [place, setPlace] = useState("bottom")
+  useLiftToastsAboveSheets(setPlace)
+  const top = place === "top"
 
   return (
     (<Sonner
@@ -86,10 +123,10 @@ const Toaster = ({
       // Bottom centre, just above the game's tab bar (--tabbar-h, measured in
       // BottomTabs.jsx, already holds the phone's navigation-bar space), and
       // never more than two at once (owner, Dec 19, 2026).
-      position="bottom-center"
+      position={top ? "top-center" : "bottom-center"}
       visibleToasts={2}
-      offset={{ bottom: "calc(var(--tabbar-h, 0px) + 0.5rem)" }}
-      mobileOffset={{ bottom: "calc(var(--tabbar-h, 0px) + 0.5rem)" }}
+      offset={top ? { top: "calc(max(var(--hud-h, 0px), env(safe-area-inset-top, 0px)) + 0.5rem)" } : { bottom: "calc(var(--tabbar-h, 0px) + 0.5rem)" }}
+      mobileOffset={top ? { top: "calc(max(var(--hud-h, 0px), env(safe-area-inset-top, 0px)) + 0.5rem)" } : { bottom: "calc(var(--tabbar-h, 0px) + 0.5rem)" }}
       toastOptions={{
         classNames: {
           toast:

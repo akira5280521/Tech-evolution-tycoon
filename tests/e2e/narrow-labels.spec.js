@@ -156,3 +156,45 @@ for (const [w, h] of [[320, 640], [360, 640], [412, 915]]) {
     }
   });
 }
+
+// The Android app follows the phone's font scale (WebView text zoom), so at
+// 115-130% the money bar read "EARTH CA / ERADec / R&D PO" and the tab bar
+// "UPGRAD" (OnePlus 15, Dec 30, 2026). Simulated here: every element's font
+// grows by the scale through a stylesheet rule (as the zoom does), which
+// the game's fit-to-box step may still override inline.
+const scaleFonts = (page, scale) => page.evaluate((z) => {
+  const els = [...document.querySelectorAll("body *")];
+  const sizes = els.map((e) => parseFloat(getComputedStyle(e).fontSize));
+  const rules = els.map((e, i) => {
+    e.setAttribute("data-sim-font", String(i));
+    return `[data-sim-font="${i}"]{font-size:${(sizes[i] * z).toFixed(2)}px}`;
+  });
+  const style = document.createElement("style");
+  style.textContent = rules.join("\n");
+  document.head.appendChild(style);
+  window.dispatchEvent(new Event("resize"));
+}, scale);
+
+for (const scale of [1, 1.15, 1.3]) {
+  for (const [w, h] of [[320, 640], [360, 640], [412, 915]]) {
+    test(`money bar and tab bar fit at ${w} px, font scale ${scale}`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      const seen = await open(page, "/", "mid");
+      if (scale !== 1) await scaleFonts(page, scale);
+      await page.waitForTimeout(400);
+      const rows = await page.evaluate(() => {
+        const out = [];
+        for (const p of document.querySelectorAll("[data-hud-col] > p")) {
+          if (p.matches("[data-era-name], [data-rd-points], [data-cash-rate]")) continue; // long names may ellipsize by design
+          out.push({ text: p.innerText.replace(/\s+/g, " "), sw: p.scrollWidth, cw: p.clientWidth });
+        }
+        for (const e of document.querySelectorAll("[data-tab-label]")) out.push({ text: e.textContent, sw: e.scrollWidth, cw: e.clientWidth });
+        return out;
+      });
+      expect(rows.map((r) => r.text)).toEqual(expect.arrayContaining(["UPGRADES", "FACTORY"]));
+      for (const r of rows) expect(r.sw, `"${r.text}" at ${w} px x${1 * 1}`).toBeLessThanOrEqual(r.cw + 1);
+      if (w === 360) await page.screenshot({ path: test.info().outputPath(`fontscale-${scale}-${w}.png`), clip: { x: 0, y: 0, width: w, height: 170 } });
+      expectClean(seen);
+    });
+  }
+}

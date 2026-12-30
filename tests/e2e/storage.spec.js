@@ -97,6 +97,11 @@ test("the materials panel keeps its size when bins fill up (one fixed slot per m
   const a = await measure(page);
   expect(new Set(a.sizes).size).toBe(1);
   expectClean(seen);
+  // Both pages share one localStorage. Close the first before seeding the
+  // second, or its autosave (interval, pagehide, visibilitychange) can land
+  // between the seed and the load and page2 opens the empty save. Seen under
+  // 4 workers on 2 cores (Dec 29, 2026).
+  await page.close();
   const page2 = await page.context().newPage();
   const keys = Object.keys(SAVES.mid.supply || { wood: 1, paper: 1, sand: 1 });
   seen = await open(page2, "/", { ...SAVES.mid, supply: Object.fromEntries(["wood", "paper", "sand", "copper", "glass", ...keys].map((k) => [k, 1e15])) });
@@ -116,6 +121,9 @@ test("the material sheet keeps one height when FULL comes and goes, and a price 
     await pg.locator("[data-material='sand']").click();
     const sheet = pg.locator("[data-storage-sheet='sand']");
     await expect(sheet).toBeVisible();
+    // The seeded save is the one that loaded: empty bins read "0 / ...".
+    if (sand > 0) await expect(sheet.locator("[data-storage-count]")).not.toHaveText(/^0 \//);
+    else await expect(sheet.locator("[data-storage-count]")).toHaveText(/^0 \//);
     const blurb = await sheet.locator("[data-storage-blurb]").boundingBox();
     const box = await sheet.boundingBox();
     const full = await sheet.locator("[data-full]").count();
@@ -124,6 +132,11 @@ test("the material sheet keeps one height when FULL comes and goes, and a price 
     return { blurb: Math.round(blurb.height), sheet: Math.round(box.height), full, price };
   };
   const low = await sheetAt(page, 0);
+  // Close the first page before seeding the second: they share localStorage,
+  // and its autosave could otherwise overwrite the sand 1e15 seed before
+  // page2 loads it, so FULL never showed (2 of 4 runs under 4 workers on 2
+  // cores, Dec 29, 2026).
+  await page.close();
   const page2 = await page.context().newPage();
   const high = await sheetAt(page2, 1e15);
   expect(low.full).toBe(0);

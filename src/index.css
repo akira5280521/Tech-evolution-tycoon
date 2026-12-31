@@ -278,6 +278,19 @@
   padding-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
 }
 
+/* Fit-to-box short labels (chrome.jsx fitText, Dec 30, 2026): the full text
+   stays in the DOM (and in aria-labels); at a very large phone font the
+   shorter data-short text is drawn instead. */
+[data-fit-use-short]::after {
+  content: attr(data-short);
+  font-size: var(--fit-short-size, 1em);
+}
+/* A bottom tab whose name had to shrink gives the name its side padding. */
+[data-tab][data-fit-cramped] {
+  padding-left: 0;
+  padding-right: 0;
+}
+
 /* Each headline is its own small layer, moved by el.animate in whole device
    pixels (NewsTicker.jsx, src/lib/tickerMotion.js). No wide track, no
    keyframes tied to the line's length. */

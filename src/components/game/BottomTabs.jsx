@@ -75,11 +75,20 @@ function StatusLine({ state }) {
 
 // A bottom-tab name that shrinks to fit its column when the phone's font
 // scale is up, so UPGRADES never clips to "UPGRAD" (Dec 30, 2026).
+// Last resort ("UPGRD") when even 45% clips; the button keeps the full name
+// on aria-label. A tab whose name had to shrink drops its side padding.
+const NAV_SHORT = { UPGRADES: "UPGRD" };
 function NavLabel({ label }) {
-  const ref = useFitText(label);
+  const ref = useFitText(label, undefined, (scale, box) => {
+    const button = box.closest("[data-tab]");
+    if (!button) return;
+    if (scale < 1) button.setAttribute("data-fit-cramped", "");
+    else button.removeAttribute("data-fit-cramped");
+  });
   return (
     <span
       ref={ref}
+      data-short={NAV_SHORT[label]}
       data-tab-label
       className="w-full min-w-0 overflow-hidden whitespace-nowrap text-center font-pixel text-[0.5rem] max-[339px]:text-[0.45rem] uppercase leading-tight tracking-normal"
     >

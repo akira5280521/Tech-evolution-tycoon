@@ -137,49 +137,125 @@ function HudTopBar({ state }) {
 // Fit text to its box at any font size. The Android app follows the phone's
 // font scale (MainActivity text zoom up to 200%), so a label that fits at 100%
 // can clip at 115-130% ("EARTH CA", "UPGRAD": OnePlus 15, Dec 30, 2026).
-// When the box overflows, step the font of the given parts down (never
-// below minRatio of their size); at 100% nothing overflows and nothing
-// changes. Line heights are fixed, so rows keep their height.
-export function fitText(box, parts, minRatio = 0.6) {
-  if (!box) return;
-  const targets = parts && parts.length ? parts : [box];
-  if (targets.some((el) => el.style.fontSize)) for (const el of targets) el.style.fontSize = "";
-  if (box.scrollWidth <= box.clientWidth + 0.5) return;
-  const base = targets.map((el) => parseFloat(getComputedStyle(el).fontSize) || 0);
-  for (let step = 1; step <= 12 && box.scrollWidth > box.clientWidth + 0.5; step++) {
-    const scale = Math.max(minRatio, 1 - step * 0.04);
-    targets.forEach((el, n) => {
-      if (base[n]) el.style.fontSize = `${(base[n] * scale).toFixed(2)}px`;
-    });
-    if (scale === minRatio) break;
-  }
+//
+// Second pass (Dec 30, 2026, after the eadda454 sideload still clipped):
+// - sizes are written in rem, so whatever scales the page's text (WebView
+//   text zoom, the in-game text size) scales them too, and each step comes
+//   from the measured widths (clientWidth / scrollWidth), not a fixed 4%;
+// - the floor is 45% of the label's own size;
+// - a part with data-short swaps to that shorter text (shown by CSS, so the
+//   DOM text and aria-labels stay whole) once the floor still clips;
+// - useFitText refits whenever the text really changes size (ResizeObserver
+//   on the parts), on load, on coming back to the app and a little after
+//   mount, not only on a window resize: text zoom can land after the first
+//   fit with no resize event at all.
+// At 100% nothing overflows and nothing changes. Line heights are fixed, so
+// rows keep their height. Returns the scale used (1 = untouched).
+export const FIT_FLOOR = 0.45;
+
+function rootPx() {
+  return parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
 }
 
-// The hook form: refit when the text changes, the window resizes or the
-// fonts finish loading. `selector` picks the parts to shrink inside the box.
-export function useFitText(key, selector) {
-  const ref = useRef(null);
-  useLayoutEffect(() => {
-    const box = ref.current;
-    if (box) fitText(box, selector ? [...box.querySelectorAll(selector)] : null);
-  }, [key, selector]);
+export function fitText(box, parts, minRatio = FIT_FLOOR) {
+  if (!box) return 1;
+  const targets = parts && parts.length ? parts : [box];
+  for (const el of targets) {
+    el.style.fontSize = "";
+    el.style.removeProperty("--fit-short-size");
+    el.removeAttribute("data-fit-use-short");
+  }
+  const over = () => box.scrollWidth - box.clientWidth > 0.5;
+  if (!over()) return 1;
+  const root = rootPx();
+  const base = targets.map((el) => (parseFloat(getComputedStyle(el).fontSize) || 0) / root);
+  const set = (scale) => targets.forEach((el, n) => {
+    if (!base[n]) return;
+    const size = `${(base[n] * scale).toFixed(4)}rem`;
+    if (el.hasAttribute("data-fit-use-short")) el.style.setProperty("--fit-short-size", size);
+    else el.style.fontSize = size;
+  });
+  const shrink = () => {
+    let scale = 1;
+    set(1);
+    for (let i = 0; i < 10 && over() && scale > minRatio; i++) {
+      scale = Math.max(minRatio, scale * (box.clientWidth / box.scrollWidth) * 0.98);
+      set(scale);
+    }
+    return scale;
+  };
+  let scale = shrink();
+  if (!over()) return scale;
+  // Still clipping at the floor: the short labels, again from full size.
+  const shorts = targets.filter((el) => el.hasAttribute("data-short"));
+  if (!shorts.length) return scale;
+  for (const el of shorts) {
+    el.setAttribute("data-fit-use-short", "");
+    el.style.fontSize = "0px";
+  }
+  scale = shrink();
+  return Math.min(scale, 0.999);
+}
+
+// Run `fit` again whenever the text may have changed size: the parts resize
+// (text zoom, fonts, a new value), the window resizes, the page finishes
+// loading, the app comes back to the front, and 1 s and 3 s after mount.
+// At most once a frame.
+function useRefit(ref, fit, selector) {
   useEffect(() => {
+    let frame = 0;
+    let alive = true;
     const run = () => {
-      const box = ref.current;
-      if (box) fitText(box, selector ? [...box.querySelectorAll(selector)] : null);
+      if (!alive || frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (alive && ref.current) fit(ref.current);
+      });
+    };
+    const box = ref.current;
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(run) : null;
+    if (ro && box) {
+      ro.observe(box);
+      for (const el of selector ? box.querySelectorAll(selector) : []) ro.observe(el);
+    }
+    const onVisible = () => {
+      if (document.visibilityState === "visible") run();
     };
     window.addEventListener("resize", run);
-    let alive = true;
+    window.addEventListener("load", run);
+    document.addEventListener("visibilitychange", onVisible);
+    const timers = [1000, 3000].map((ms) => setTimeout(run, ms));
     try {
-      document.fonts?.ready?.then(() => alive && run());
+      document.fonts?.ready?.then(run);
     } catch {
-      // no font loading API: the resize refit is enough
+      // no font loading API: the other triggers are enough
     }
     return () => {
       alive = false;
+      if (frame) cancelAnimationFrame(frame);
+      ro?.disconnect();
+      timers.forEach(clearTimeout);
       window.removeEventListener("resize", run);
+      window.removeEventListener("load", run);
+      document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [selector]);
+  }, [ref, fit, selector]);
+}
+
+// The hook form: refit when the text changes and on every trigger above.
+// `selector` picks the parts to shrink inside the box; onFit gets the scale.
+export function useFitText(key, selector, onFit) {
+  const ref = useRef(null);
+  const fitRef = useRef(null);
+  fitRef.current = (box) => {
+    const scale = fitText(box, selector ? [...box.querySelectorAll(selector)] : null);
+    onFit?.(scale, box);
+  };
+  const [fit] = useState(() => (box) => fitRef.current?.(box));
+  useLayoutEffect(() => {
+    if (ref.current) fit(ref.current);
+  }, [key, selector, fit]);
+  useRefit(ref, fit, selector);
   return ref;
 }
 
@@ -201,6 +277,7 @@ export function CashTicker({ state, cps: given }) {
   const eraRowFit = useFitText(`${when.month}:${when.year}`, "span");
   const rdLabelFit = useFitText(String(rocks), "span");
   const rdFit = useFitText(rocks ? money(moonOf(state).have) : rdPoints(state.data));
+  const decadeFit = useFitText(era.decade);
   return (
     <div data-cash-ticker className="space-y-1">
       <HudTopBar state={state} />
@@ -213,7 +290,8 @@ export function CashTicker({ state, cps: given }) {
               <span data-overclock aria-label={`Overclocked x1.5, ${Math.ceil((state.lab.overclockUntil - Date.now()) / 60000)} min left`} className={`${label} text-[var(--game-accent)]`}>OC x1.5 · {Math.ceil((state.lab.overclockUntil - Date.now()) / 60000)}m</span>
             ) : (
               <>
-                <span data-cash-label className={label}>{space ? "SPACE" : "EARTH"} CASH</span>
+                {/* Last resort at a very large phone font: "CASH" (Dec 30, 2026). */}
+                <span data-cash-label data-short="CASH" className={label}>{space ? "SPACE" : "EARTH"} CASH</span>
                 {space && <span data-cash-world="space" className="sr-only">SPACE</span>}
                 <span data-overclock className="hidden" />
               </>
@@ -228,15 +306,16 @@ export function CashTicker({ state, cps: given }) {
             (Dec 25, 2026); 360 and 412 px keep px-1.5 and gap-1. */}
         <div data-hud-col="era" className="min-w-0 border-l-2 border-[var(--game-border)] px-1.5 max-[339px]:px-1 py-1">
           <p ref={eraRowFit} data-era-row className="flex h-3 items-center gap-1 max-[339px]:gap-0.5 overflow-hidden">
-            <span className={label}>ERA</span>
+            {/* The word ERA goes first when the row still clips at the floor. */}
+            <span data-era-word data-short="" className={label}>ERA</span>
             <span data-calendar-month data-month={when.month} className={`${label} text-[var(--game-fg)]`}>{monthName(when.month)} {when.year}</span>
           </p>
-          <p data-era-progress aria-label={era.decade ? `Current era: ${era.decade}, ${era.name}` : "Current era"} className="truncate whitespace-nowrap font-term text-xl leading-6 text-[var(--game-fg)] tabular-nums">{era.decade}</p>
+          <p ref={decadeFit} data-era-progress aria-label={era.decade ? `Current era: ${era.decade}, ${era.name}` : "Current era"} className="truncate whitespace-nowrap font-term text-xl leading-6 text-[var(--game-fg)] tabular-nums">{era.decade}</p>
           <p data-era-name className="truncate whitespace-nowrap font-term text-base leading-4 text-[var(--game-muted)]">{era.name}</p>
         </div>
         <div data-hud-col={rocks ? "moon" : "rd"} className="min-w-0 border-l-2 border-[var(--game-border)] px-1.5 py-1">
           <p ref={rdLabelFit} className="flex h-3 items-center overflow-hidden">
-            <span className={label}>{rocks ? "MOON ROCKS" : "R&D POINTS"}</span>
+            <span data-short={rocks ? undefined : "R&D"} className={label}>{rocks ? "MOON ROCKS" : "R&D POINTS"}</span>
           </p>
           {rocks ? (
             <p ref={rdFit} data-hud-moon className="flex items-center gap-1 truncate whitespace-nowrap font-term text-xl leading-6 text-[var(--game-accent)] tabular-nums">
@@ -416,19 +495,28 @@ export function TabLabel({ text, short, keepSize = false }) {
     const el = ref.current;
     if (!el) return;
     const fit = () => {
+      // Sizes in rem, so the phone's text zoom scales them too (Dec 30,
+      // 2026: "MUSEU" on a OnePlus 15 with a larger font).
+      const root = rootPx();
       const apply = (label, size) => {
         if (el.textContent !== label) el.textContent = label;
-        el.style.fontSize = size ? `${size}px` : "";
+        el.style.fontSize = size ? `${(size / root).toFixed(4)}rem` : "";
       };
       // Height is allowed to wrap onto another line (the tab grows). Only a
       // line that is wider than the padded box counts as overflow.
       const overflows = () => el.scrollWidth - el.clientWidth > 0.5;
-      const shrink = (label, floor = TAB_FONT_MIN) => {
+      // The floor is 45% of the label's own size (it was a flat 6 px, which a
+      // zoomed 8 px label reached too soon).
+      let low = TAB_FONT_MIN;
+      const shrink = (label, floor) => {
         apply(label, "");
-        let size = Math.round(parseFloat(getComputedStyle(el).fontSize) || 8);
+        const start = parseFloat(getComputedStyle(el).fontSize) || 8;
+        low = start * FIT_FLOOR;
+        const min = floor ?? low;
+        let size = start;
         apply(label, size);
-        while (size > floor && overflows()) {
-          size -= 1;
+        for (let i = 0; i < 10 && size > min && overflows(); i++) {
+          size = Math.max(min, size * (el.clientWidth / el.scrollWidth) * 0.98);
           apply(label, size);
         }
         return !overflows();
@@ -452,14 +540,34 @@ export function TabLabel({ text, short, keepSize = false }) {
         el.setAttribute("data-tab-short", short);
         return;
       }
-      apply(short || text, TAB_FONT_MIN);
+      apply(short || text, low);
       if (short && short !== text) el.setAttribute("data-tab-short", short);
     };
     fit();
-    const ro = new ResizeObserver(fit);
+    // Refit when the text really changes size, not only on a resize: the
+    // text zoom can land after this first fit (Dec 30, 2026).
+    let frame = 0;
+    const run = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        fit();
+      });
+    };
+    const ro = new ResizeObserver(run);
     ro.observe(el);
-    document.fonts?.ready?.then(fit);
-    return () => ro.disconnect();
+    const onVisible = () => document.visibilityState === "visible" && run();
+    window.addEventListener("load", run);
+    document.addEventListener("visibilitychange", onVisible);
+    const timers = [1000, 3000].map((ms) => setTimeout(run, ms));
+    document.fonts?.ready?.then(run);
+    return () => {
+      ro.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+      timers.forEach(clearTimeout);
+      window.removeEventListener("load", run);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, [text, short, keepSize]);
   return (
     <span ref={ref} data-tab-label className="block w-full overflow-hidden whitespace-normal text-center">

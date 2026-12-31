@@ -8,6 +8,69 @@ const rimCache = new Map();
 const SIZE = 96;
 const TOL = 48;
 
+// The shape of a piece on a flat backdrop, as a solid mask (1 = shape),
+// from RGBA pixels. Pure, so it is unit-tested (tests/unit/silhouette.test.js).
+// 1. Flood-fill from the border over pixels close to the corner colour: that
+//    is the backdrop.
+// 2. The deep shadows the art standard asks for (#0d0b1e) sit within a few
+//    points of the #0D0E20 ground, so where they touch the edge of the shape
+//    the fill ran inside and left holes that showed the piece's inner lines
+//    (Museum PARTS / COMP. / PERIPH. in the 1800s, Dec 30, 2026). So the shape
+//    is closed (grown, then shrunk, by `close` pixels) to seal those gaps, and
+//    anything the backdrop no longer reaches from the border is filled in.
+// The result is one flat shape: no inner outline gives a future piece away.
+export function silhouetteMask(px, size, { tol = TOL, close = 2 } = {}) {
+  const n = size * size;
+  const at = (x, y) => (y * size + x) * 4;
+  const corners = [at(0, 0), at(size - 1, 0), at(0, size - 1), at(size - 1, size - 1)];
+  const bg = [0, 1, 2].map((k) => corners.reduce((sum, i) => sum + px[i + k], 0) / 4);
+  const near = (i) => px[i + 3] < 128 || Math.abs(px[i] - bg[0]) + Math.abs(px[i + 1] - bg[1]) + Math.abs(px[i + 2] - bg[2]) < tol;
+  const flood = (open) => {
+    const seen = new Uint8Array(n);
+    const stack = [];
+    for (let k = 0; k < size; k++) stack.push(k, 0, k, size - 1, 0, k, size - 1, k);
+    while (stack.length) {
+      const y = stack.pop();
+      const x = stack.pop();
+      if (x < 0 || y < 0 || x >= size || y >= size) continue;
+      const p = y * size + x;
+      if (seen[p] || !open(p)) continue;
+      seen[p] = 1;
+      stack.push(x + 1, y, x - 1, y, x, y + 1, x, y - 1);
+    }
+    return seen;
+  };
+  const backdrop = flood((p) => near(p * 4));
+  let shape = new Uint8Array(n);
+  for (let p = 0; p < n; p++) shape[p] = backdrop[p] ? 0 : 1;
+  // Grow by `close`, then shrink by `close` (a square neighbourhood).
+  const morph = (src, grow) => {
+    const out = new Uint8Array(n);
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        let hit = grow ? 0 : 1;
+        for (let dy = -close; dy <= close && hit === (grow ? 0 : 1); dy++) {
+          for (let dx = -close; dx <= close; dx++) {
+            const xx = x + dx;
+            const yy = y + dy;
+            const v = xx < 0 || yy < 0 || xx >= size || yy >= size ? 0 : src[yy * size + xx];
+            if (grow && v) { hit = 1; break; }
+            if (!grow && !v) { hit = 0; break; }
+          }
+        }
+        out[y * size + x] = hit;
+      }
+    }
+    return out;
+  };
+  if (close > 0) shape = morph(morph(shape, true), false);
+  // Fill every hole: what the outside can't reach from the border is shape.
+  const outside = flood((p) => !shape[p]);
+  const solid = new Uint8Array(n);
+  for (let p = 0; p < n; p++) solid[p] = outside[p] ? 0 : 1;
+  return solid;
+}
+
 function maskOf(img) {
   const c = document.createElement("canvas");
   c.width = SIZE;
@@ -17,24 +80,10 @@ function maskOf(img) {
   g.drawImage(img, 0, 0, SIZE, SIZE);
   const d = g.getImageData(0, 0, SIZE, SIZE);
   const px = d.data;
-  const at = (x, y) => (y * SIZE + x) * 4;
-  const corners = [at(0, 0), at(SIZE - 1, 0), at(0, SIZE - 1), at(SIZE - 1, SIZE - 1)];
-  const bg = [0, 1, 2].map((k) => corners.reduce((s, i) => s + px[i + k], 0) / 4);
-  const near = (i) => px[i + 3] < 128 || Math.abs(px[i] - bg[0]) + Math.abs(px[i + 1] - bg[1]) + Math.abs(px[i + 2] - bg[2]) < TOL;
-  const out = new Uint8Array(SIZE * SIZE);
-  const stack = [];
-  for (let k = 0; k < SIZE; k++) stack.push([k, 0], [k, SIZE - 1], [0, k], [SIZE - 1, k]);
-  while (stack.length) {
-    const [x, y] = stack.pop();
-    if (x < 0 || y < 0 || x >= SIZE || y >= SIZE) continue;
-    const p = y * SIZE + x;
-    if (out[p] || !near(p * 4)) continue;
-    out[p] = 1;
-    stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
-  }
+  const solid = silhouetteMask(px, SIZE);
   for (let p = 0; p < SIZE * SIZE; p++) {
     const i = p * 4;
-    if (out[p]) px[i + 3] = 0;
+    if (!solid[p]) px[i + 3] = 0;
     else {
       px[i] = px[i + 1] = px[i + 2] = 255;
       px[i + 3] = 255;

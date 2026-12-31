@@ -149,21 +149,23 @@ export function roomItems(roomId) {
 }
 
 // Exhibits for a room with their status, filtered by decade and maker.
-export function roomExhibits(state, roomId, { decade = null, maker = null } = {}) {
+// reached: only pieces from decades the player has reached (the counts on a
+// fresh 1800s save don't tell how much later eras hold; Dec 30, 2026).
+export function roomExhibits(state, roomId, { decade = null, maker = null, reached = false } = {}) {
   return roomItems(roomId)
     .map((item) => ({ item, status: exhibitStatus(state, item), decade: Math.floor(item.year / 10) * 10, maker: makerOf(item) }))
-    .filter((e) => (decade == null || e.decade === decade) && (maker == null || e.maker === maker));
+    .filter((e) => (decade == null || e.decade === decade) && (maker == null || e.maker === maker) && (!reached || decadeReached(state, e.decade)));
 }
 
-export function roomCounts(state, roomId, { decade = null } = {}) {
-  const all = roomExhibits(state, roomId, { decade });
+export function roomCounts(state, roomId, { decade = null, reached = false } = {}) {
+  const all = roomExhibits(state, roomId, { decade, reached });
   return { found: all.filter((e) => e.status !== "locked").length, total: all.length };
 }
 
-export function wingCounts(state, wing, { decade = null } = {}) {
+export function wingCounts(state, wing, { decade = null, reached = false } = {}) {
   return wing.rooms.reduce(
     (sum, room) => {
-      const c = roomCounts(state, room.id, { decade });
+      const c = roomCounts(state, room.id, { decade, reached });
       return { found: sum.found + c.found, total: sum.total + c.total };
     },
     { found: 0, total: 0 },
@@ -190,6 +192,12 @@ export function museumDecades() {
 
 export function decadeOf(year) {
   return Math.floor(year / 10) * 10;
+}
+
+// A decade the player's calendar has reached (playerYear). Later decades show
+// "LATER" with no count in the Museum, and their pieces stay silhouettes.
+export function decadeReached(state, decade) {
+  return decade <= decadeOf(playerYear(state));
 }
 
 export function exhibitsInDecade(decade) {

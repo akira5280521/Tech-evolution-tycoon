@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { FlaskConical, Lock } from "lucide-react";
-import { BUSINESSES, RESEARCH_MS, count, investorsFor, money } from "@/lib/gameConfig";
+import { BUSINESSES, RESEARCH_MS, count, eraOpen, investorsFor, money } from "@/lib/gameConfig";
 import { SPECIALTIES, specialtyBlock, specialtyCost, specialtySlots } from "@/lib/empire";
 import { serverOutput } from "@/lib/research";
 import { eraNameAt, eraReachedIndex, formatDuration, longestRun, runLengthMs } from "@/lib/records";
@@ -416,12 +416,23 @@ export function Stats({ state, data }) {
       <Panel>
         <h2 className="font-pixel text-[0.6rem]">BY BUSINESS</h2>
         <p className="mt-2 font-term text-base leading-5 text-[var(--game-muted)]">Active is how long each business has been running this run, time away included. Without a manager a business only runs while you tap it, so a low number means it sat idle.</p>
+        {/* A business from an era not opened yet shows no name (Dec 30, 2026:
+            Laptops ... AI Superclusters were listed in the 1800s). Each row
+            stays on one line: the name truncates, "· Nm active" never wraps. */}
         {BUSINESSES.map((cfg, index) => {
           const st = earthBiz(state)[index];
+          if (!eraOpen(state, index)) {
+            return (
+              <p key={cfg.id} data-stats-biz={cfg.id} data-stats-locked="" className="truncate whitespace-nowrap font-term text-lg leading-6 text-[var(--game-dim)]">
+                ??? · unlocks later
+              </p>
+            );
+          }
           const minutes = Math.floor((st?.activeMs || 0) / 60000);
           return (
-            <p key={cfg.id} className="font-term text-lg leading-6">
-              {cfg.name}: {count(st?.owned || 0)} owned · {st?.manager ? (st.managerOff ? "manager off" : "manager") : "manual"} · {minutes}m active
+            <p key={cfg.id} data-stats-biz={cfg.id} className="flex min-w-0 whitespace-nowrap font-term text-lg leading-6">
+              <span className="min-w-0 truncate">{cfg.name}: {count(st?.owned || 0)} owned · {st?.manager ? (st.managerOff ? "manager off" : "manager") : "manual"}</span>
+              <span data-stats-active className="shrink-0">{"\u00a0· "}{minutes}m active</span>
             </p>
           );
         })}

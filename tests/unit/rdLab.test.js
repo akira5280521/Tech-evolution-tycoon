@@ -37,9 +37,10 @@ test("running: a tech job (either slot) that hasn't finished; idle otherwise", (
 
 test("what shows: tier props step up; scopes, lit lamp and scientist only while running", () => {
   assert.deepEqual(names({ tier: 0, running: 0 }), [], "tier 0 idle: the picture alone");
-  assert.deepEqual(names({ tier: 0, running: 1 }), ["scope-1", "scope-2", "scientist"]);
+  // Dec 31, 2026: the terminal types while research runs
+  assert.deepEqual(names({ tier: 0, running: 1 }), ["scope-1", "scope-2", "crt", "scientist"]);
   assert.deepEqual(names({ tier: 1, running: 0 }), ["multimeter", "lamp-off"]);
-  assert.deepEqual(names({ tier: 1, running: 1 }), ["multimeter", "lamp-on", "scope-1", "scope-2", "scientist"]);
+  assert.deepEqual(names({ tier: 1, running: 1 }), ["multimeter", "lamp-on", "scope-1", "scope-2", "crt", "scientist"]);
   assert.deepEqual(names({ tier: 2, running: 0 }), ["cabinet", "breadboard", "multimeter", "lamp-off"]);
   assert.deepEqual(names({ tier: 3, running: 0 }), ["shelf", "crates", "cabinet", "breadboard", "multimeter", "lamp-off"]);
   for (const t of [0, 1, 2, 3]) assert.ok(!roomLayers("2f", { tier: t, running: 0 }).some((l) => l.frames > 1), "idle: nothing moves, no timer");
@@ -55,7 +56,13 @@ test("2F holds each look 2 s", () => {
 
 test("strips: frame 0 the still, sequences in range, one loop fits all", () => {
   const strips = HQ_ROOM_LAYERS["2f"].layers.filter((l) => l.frames);
-  assert.deepEqual(strips.map((l) => l.src.split("/").pop()), ["scope-1.png", "scope-2.png", "scientist.png"]);
+  assert.deepEqual(strips.map((l) => l.src.split("/").pop()), ["scope-1.png", "scope-2.png", "crt.png", "scientist.png"]);
+  const crt = strips.find((l) => l.src.endsWith("/crt.png"));
+  assert.deepEqual(crt.state, { running: 1 }, "the terminal types only while research runs");
+  const shell = readPng(HQ_ROOM_LAYERS["2f"].shell), im = readPng(crt.src);
+  for (let y = 0; y < crt.h; y++) for (let x = 0; x < crt.w; x++) {
+    assert.deepEqual(im.px(x, y).slice(0, 3), shell.px(crt.x + x, crt.y + y).slice(0, 3), `crt frame 0 is the picture at ${x},${y}`);
+  }
   const loop = roomLoop("2f");
   for (const l of strips) {
     assert.equal(l.seq[0], 0);
@@ -120,4 +127,25 @@ test("every layer: its size, inside the room, tops in the phone rows, only the l
       }
     }
   }
+});
+
+// Dec 31, 2026 (Andrew): the door comes down to the house scale (82 -> 65 px
+// next to the 49 px scientist). Only the door's columns change; the rest of
+// the shell, the cat and the floor are the approved picture pixel for pixel.
+test("the 2F shell is the approved picture with only the door reshaped", () => {
+  const shell = readPng(HQ_ROOM_LAYERS["2f"].shell);
+  const approved = readPng("/../scripts/art/approved/3f-rd-lab.png");
+  let changed = 0;
+  for (let y = 0; y < 200; y++) {
+    for (let x = 0; x < 360; x++) {
+      const same = shell.px(x, y).join() === approved.px(x, y).join();
+      if (x < 18 || x > 57 || y > 140) assert.ok(same, `${x},${y} should be the approved picture`);
+      else if (!same) changed++;
+    }
+  }
+  assert.ok(changed > 300, "the door was reshaped");
+  // The door's top edge (its darkest frame row) sits 17 rows lower: 65 px.
+  const doorTop = (pic) => { for (let y = 40; y < 140; y++) if (pic.px(22, y).join() === "163,121,81") return y; return -1; };
+  assert.equal(doorTop(approved), 59);
+  assert.equal(doorTop(shell), 76);
 });

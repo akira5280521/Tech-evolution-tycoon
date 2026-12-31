@@ -27,6 +27,7 @@ export const HQ_ROOM_LAYERS = {
       {"src": "/rooms/hq/v5/b2/overflow-small.png", "x": 305, "y": 150, "w": 23, "h": 17, "tiers": [2]},
       {"src": "/rooms/hq/v5/b2/overflow.png", "x": 305, "y": 139, "w": 37, "h": 28, "tiers": [3]},
       {"src": "/rooms/hq/v5/b2/cat-crate.png", "x": 335, "y": 137, "w": 25, "h": 30, "tiers": [0, 1, 2, 3], "frames": 3, "seq": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 1, 1, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
+      {"src": "/rooms/hq/v5/b2/wall-beacon.png", "x": 164, "y": 85, "w": 7, "h": 6, "tiers": [0, 1, 2, 3], "frames": 4, "seq": [0, 0, 1, 1, 2, 2, 3, 3]},
     ],
   },
   "1f": {
@@ -35,6 +36,7 @@ export const HQ_ROOM_LAYERS = {
       {"src": "/rooms/hq/v5/1f/firelight.png", "x": 0, "y": 98, "w": 132, "h": 70, "state": {"refining": true}, "frames": 3, "seq": [0, 0, 0, 1, 1, 0, 0, 2, 2, 2, 0, 0, 1, 1, 1, 0, 2, 2, 0, 0, 0, 1, 0, 2]},
       {"src": "/rooms/hq/v5/1f/firebox-cold.png", "x": 46, "y": 134, "w": 30, "h": 22, "state": {"refining": false}},
       {"src": "/rooms/hq/v5/1f/firebox-hot.png", "x": 46, "y": 134, "w": 30, "h": 22, "state": {"refining": true}, "frames": 6, "seq": [0, 0, 1, 1, 2, 2, 1, 1, 3, 3, 4, 4, 5, 5, 4, 4, 2, 2, 0, 0, 3, 3, 5, 5]},
+      {"src": "/rooms/hq/v5/1f/embers.png", "x": 46, "y": 134, "w": 30, "h": 22, "state": {"refining": true}, "frames": 4, "seq": [0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
       {"src": "/rooms/hq/v5/1f/moulds-glow.png", "x": 111, "y": 157, "w": 41, "h": 4, "state": {"refining": true}, "frames": 3, "seq": [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2]},
       {"src": "/rooms/hq/v5/1f/worker.png", "x": 69, "y": 117, "w": 40, "h": 50, "state": {"refining": false}},
       {"src": "/rooms/hq/v5/1f/worker-firelit.png", "x": 66, "y": 117, "w": 43, "h": 50, "state": {"refining": true}, "frames": 4, "seq": [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1]},

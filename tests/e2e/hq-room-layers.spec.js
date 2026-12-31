@@ -222,9 +222,11 @@ test("B1 with everything collected and seen: three box stacks, all ten lamps, no
   await expect(room).toHaveAttribute("data-room-state", /tier:3/);
   await expect(room).toHaveAttribute("data-archive-waiting", "0");
   for (const n of ["boxes-1", "boxes-2", "boxes-3"]) await expect(room.locator(`[data-room-layer='${n}']`)).toHaveCount(1);
-  await expect(room.locator("[data-room-layer^='lamp-']")).toHaveCount(10);
+  // Dec 31, 2026: each lit lamp has its flicker strip, and the cat moves
+  await expect(room.locator("[data-room-layer^='lamp-']:not([data-room-layer$='-flicker'])")).toHaveCount(10);
+  await expect(room.locator("[data-room-layer$='-flicker']")).toHaveCount(10);
   await expect(room.locator("[data-room-layer='reader'], [data-room-layer='archivist']")).toHaveCount(0);
-  await expect(room).toHaveAttribute("data-room-moving", "0");
+  await expect(room).toHaveAttribute("data-room-moving", "1");
   await expect.poll(() => loaded(room.locator("img"))).toBe(true);
   expectClean(seen);
 });
@@ -301,12 +303,14 @@ test("2F while a tech job runs: traces sweep, the lamp is lit, the scientist wor
   expectClean(seen);
 });
 
-test("2F early with a job: scopes and scientist, no tier props yet", async ({ page }) => {
+test("2F early with a job: scopes, the terminal typing and the scientist, no tier props yet", async ({ page }) => {
   const seen = await open(page, "/rigs", at("radios", { techDone: [], techJob }));
   await tipsOff(page);
   const room = lab(page);
   await expect(room).toHaveAttribute("data-room-state", /running:1,tier:0/);
-  await expect(room.locator("[data-room-layer]")).toHaveCount(3);
+  // Dec 31, 2026: the terminal (crt) types while research runs
+  await expect(room.locator("[data-room-layer]")).toHaveCount(4);
+  await expect(room.locator("[data-room-layer='crt']")).toHaveCount(1);
   expectClean(seen);
 });
 

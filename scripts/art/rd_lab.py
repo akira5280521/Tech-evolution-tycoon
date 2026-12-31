@@ -1,8 +1,12 @@
 """2F R&D Lab: layers over the approved lab picture (owner, Dec 18, 2026).
 
-The picture (public/rooms/hq/3f-rd-lab.png, 360 x 200) stays the room's
-shell, untouched: with little research done and nothing running, the room is
-that picture pixel for pixel. Every layer uses only colours already in the
+The approved picture is kept in scripts/art/approved/3f-rd-lab.png
+(360 x 200). The room's shell, public/rooms/hq/3f-rd-lab.png, is that
+picture with its door at the HQ house scale (Andrew, Dec 31, 2026: the door
+was 82 px next to the 49 px scientist; the 17 rows of its panels that
+repeat the row above are taken out, 82 -> 65 px, and the wall above
+carries on). Nothing else moves, and with little research done and
+nothing running, the room is that shell pixel for pixel. Every layer uses only colours already in the
 picture (its clean, light, flat style), hard edges, no blur or glow, no text:
 
   tier 1-3   the lab fills up with research done (25/50/75% of the tech
@@ -14,6 +18,11 @@ picture (its clean, light, flat style), hard edges, no blur or glow, no text:
              and a scientist works at the bench (looks down at the work and
              back up, 2 frames). Idle: the scopes are dark, the lamp is off,
              nobody is there.
+  crt        (Dec 31, 2026) while research runs, the terminal by the cat
+             types: lines of text fill the green screen, the cursor
+             blinks and the bezel's power LED ticks (10 frames over a
+             5.9 s loop; frame 0 is the picture, so with ROOM ANIMATIONS
+             off or reduced motion nothing changes).
 
 Usage:
   python3 scripts/art/rd_lab.py preview <outdir>
@@ -27,6 +36,9 @@ import sys
 from PIL import Image
 
 SRC = "public/rooms/hq/3f-rd-lab.png"
+APPROVED = "scripts/art/approved/3f-rd-lab.png"
+DOOR = (18, 57)                     # the door and its frame (columns)
+DOOR_TOP, DOOR_BOTTOM = 59, 140     # rows of the approved door
 FLOOR = 172                         # feet of a figure standing in front of the bench
 
 # picture colours by role (all from the picture)
@@ -43,6 +55,77 @@ AMBER = [(196, 86, 40), (245, 175, 75)]
 WHITE = (254, 254, 254)
 SKIN = [(163, 121, 81), (181, 137, 100), (190, 143, 103)]
 SCOPES = [(91, 115, 105, 129), (166, 115, 181, 129)]      # screen rects x0, y0, x1, y1
+
+
+def reshape(src=APPROVED):
+    """The approved picture with the door at house scale (see above)."""
+    im = Image.open(src).convert("RGB")
+    x0, x1 = DOOR
+    row = lambda y: [im.getpixel((x, y)) for x in range(x0, x1 + 1)]
+    cut = {y for y in range(DOOR_TOP + 6, DOOR_BOTTOM - 4) if row(y) == row(y - 1)}
+    out = im.copy()
+    for x in range(x0, x1 + 1):
+        keep = [im.getpixel((x, y)) for y in range(DOOR_BOTTOM + 1) if y not in cut]
+        new = keep[:DOOR_TOP] + [keep[DOOR_TOP - 1]] * len(cut) + keep[DOOR_TOP:]
+        for y in range(DOOR_BOTTOM + 1):
+            out.putpixel((x, y), new[y])
+    return out
+
+
+def save_if_changed(im, path):
+    """Write a PNG only when its pixels differ from the file there."""
+    if os.path.exists(path):
+        old = Image.open(path)
+        if old.mode == im.mode and old.size == im.size and old.tobytes() == im.tobytes():
+            return False
+    im.save(path)
+    return True
+
+
+def save_new(im, path):
+    """Layers already in the game are kept as they are (Dec 31, 2026): the
+    figures are recoloured from other rooms' sprites, which have changed
+    since, so redrawing them would no longer give the same pixels. Only
+    layers that don't exist yet are written; delete a file to redraw it."""
+    if os.path.exists(path):
+        return False
+    im.save(path)
+    return True
+
+CRT = (302, 107, 17, 14)            # the terminal's green screen: x, y, w, h
+CRT_INK, CRT_LED = (47, 207, 63), (69, 235, 97)
+
+
+def crt_frames(base):
+    """10 frames of the screen plus the bezel row below it (17 x 18)."""
+    sx, sy, sw, sh = CRT
+    rest = base.crop((sx, sy, sx + sw, sy + sh + 4)).convert("RGBA")
+    rows = []
+    seed = 1951
+    for _ in range(4):                  # fixed "text": dashes, no letters
+        row = []
+        for _ in range(11):
+            seed = (seed * 1103515245 + 12345) % 2 ** 31
+            row.append(seed % 10 < 7)
+        rows.append(row)
+
+    def frame(lines, cursor, led):
+        f = rest.copy()
+        for li in range(lines):
+            for i, on in enumerate(rows[li]):
+                if on:
+                    f.putpixel((3 + i, 3 + li * 2), CRT_INK + (255,))
+        cy = 3 + lines * 2
+        if cursor and cy < sh - 2:
+            f.putpixel((3, cy), CRT_INK + (255,))
+            f.putpixel((4, cy), CRT_INK + (255,))
+        if led:
+            f.putpixel((sw - 3, sh + 2), CRT_LED + (255,))
+        return f
+    return [rest] + [frame(k // 2, k % 2 == 0, k % 3 == 0) for k in range(9)]
+
+
+CRT_SEQ = [0, 0] + [k for k in range(1, 10) for _ in range(2)] + [9, 8] * 8 + [9] * 28 + [0] * 20
 
 
 def blank(w, h):
@@ -256,8 +339,11 @@ def palette_lock(im, pal):
 
 
 def layers():
-    base = Image.open(SRC).convert("RGB")
-    pal = set(base.get_flattened_data())
+    base = reshape()
+    # The approved picture's colours, gathered in its own order (figures
+    # recolour by nearest colour, so the order settles ties). The reshape
+    # only moves rows, so the shell has every one of them.
+    pal = set(Image.open(APPROVED).convert("RGB").get_flattened_data())
     L = []
 
     def add(name, im, x, y, note, frames=None, seq=None, **cond):
@@ -275,6 +361,8 @@ def layers():
     tr = [trace(k) for k in range(4)]
     for i, (x0, y0, x1, y1) in enumerate(SCOPES):
         add(f"scope-{i + 1}", tr[0], x0, y0, "oscilloscope trace while research runs", frames=tr, seq=[0] * 3 + [1] * 3 + [2] * 3 + [3] * 3, running=1)
+    cf = crt_frames(base)
+    add("crt", cf[0], CRT[0], CRT[1], "the terminal types while research runs", frames=cf, seq=CRT_SEQ, running=1)
     sc = [scientist(pal), scientist(pal, True)]
     add("scientist", sc[0], 222, FLOOR - sc[0].height, "scientist at the bench while research runs", frames=sc,
         seq=[0] * 30 + [1] * 24 + [0] * 18 + [1] * 12, running=1)
@@ -295,6 +383,7 @@ def compose(base, L, tier=0, running=False, frame=0):
 
 def install(repo="."):
     base, L = layers()
+    save_if_changed(base, os.path.join(repo, SRC))
     out = os.path.join(repo, "public/rooms/hq/2f")
     os.makedirs(out, exist_ok=True)
     recs = []
@@ -305,9 +394,9 @@ def install(repo="."):
             strip = blank(fw * len(l["frames"]), fh)
             for i, f in enumerate(l["frames"]):
                 strip.alpha_composite(f, (i * fw, 0))
-            strip.save(os.path.join(out, fn))
+            save_new(strip, os.path.join(out, fn))
         else:
-            l["im"].save(os.path.join(out, fn))
+            save_new(l["im"], os.path.join(out, fn))
         im = l["frames"][0] if l.get("frames") else l["im"]
         e = {"src": f"/rooms/hq/2f/{fn}", "x": l["x"], "y": l["y"], "w": im.width, "h": im.height}
         if "tier" in l:
@@ -320,7 +409,7 @@ def install(repo="."):
         recs.append(e)
     lines = ["// Generated by scripts/art/rd_lab.py (owner approved Dec 18, 2026).",
              "// Don't edit by hand: rerun the script. The 2F R&D Lab room: the",
-             "// approved picture as its shell plus layers in picture colours only.",
+             "// approved picture (door at house scale) as its shell plus layers in picture colours only.",
              "// tiers: the lab fills with research done (0-3); state running: a",
              "// tech research job is running (scopes, lamp lit, the scientist).",
              "export const RD_LAYERS = {",

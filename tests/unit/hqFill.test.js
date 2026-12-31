@@ -248,3 +248,24 @@ test("4F motion: green and amber lamps are strips, the dark machines and cables 
     assert.ok(roomLayers("4f", { family, tier: 4, led: "green" }).some((l) => l.frames > 1), `${family} green moves`);
   }
 });
+
+// Dec 31, 2026 (Andrew): 1F embers rise while refining and B2 has a turning
+// wall beacon, both added by scripts/art/room_motion.py (it only inserts
+// lines, so the Dec 23 cat edits stay).
+test("1F embers and the B2 wall beacon: strips that start on the still and hold it under reduced motion", () => {
+  const embers = HQ_ROOM_LAYERS["1f"].layers.find((l) => l.src.endsWith("/1f/embers.png"));
+  const beacon = HQ_ROOM_LAYERS.b2.layers.find((l) => l.src.endsWith("/b2/wall-beacon.png"));
+  assert.deepEqual(embers.state, { refining: true });
+  assert.deepEqual(beacon.tiers, [0, 1, 2, 3]);
+  const list = HQ_ROOM_LAYERS["1f"].layers.map((l) => l.src.split("/").pop());
+  assert.equal(list.indexOf("embers.png"), list.indexOf("firebox-hot.png") + 1, "over the flames, under the worker");
+  for (const [room, l] of [["1f", embers], ["b2", beacon]]) {
+    assert.equal(l.frames, 4);
+    assert.equal(l.seq[0], 0);
+    assert.equal(roomLoop(room) % l.seq.length, 0, `${l.src} divides the room loop`);
+    for (let f = 0; f < 100; f++) assert.equal(layerFrame(l, f, true), 0);
+  }
+  // the cats edited by hand on Dec 23 are still there
+  assert.ok(HQ_ROOM_LAYERS["4f"].layers.some((l) => l.src.endsWith("/cat/cat-sit-blink-strip.png")));
+  assert.ok(HQ_ROOM_LAYERS.b2.layers.some((l) => l.src.endsWith("/b2/cat-crate.png")));
+});

@@ -1,6 +1,6 @@
 // The HQ floor bar (Dec 9, 2026): one tap to any floor, the current floor
-// lit, 3F dimmed until the workbench is built, 48 px buttons that wrap onto
-// a second line on narrow phones, so every floor stays on screen.
+// lit, 3F dimmed until the workbench is built, 48 px buttons on one row that
+// scrolls sideways on narrow phones, so every floor stays reachable.
 import { test, expect } from "@playwright/test";
 import { SAVES, expectClean, open, tipsOff } from "./helpers.js";
 
@@ -32,21 +32,41 @@ test("3F is dimmed and not a link before the workbench is built", async ({ page 
 });
 
 for (const [w, h] of [[320, 640], [412, 915]]) {
-  // Since Dec 30, 2026 (#330) 5F to B2 share one row, as the owner asked, so
-  // on a 320 px phone each floor button is about 39 px wide; they stay 48 px
-  // tall and at least 36 px wide, and 48 px wide where the row has room.
-  test(`floor buttons are 48 px tall, in one row, all on screen, and the page never scrolls sideways at ${w}px`, async ({ page }) => {
+  test(`floor buttons are 48 px, all reachable, and the page never scrolls sideways at ${w}px`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });
     const seen = await open(page, "/warehouse", "late");
     await tipsOff(page);
-    const boxes = await page.locator("[data-floor-bar] [data-floor-link]").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((b) => [b.width, b.height, Math.round(b.top)]));
+    const boxes = await page.locator("[data-floor-bar] [data-floor-link]").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((b) => [b.width, b.height]));
     for (const [bw, bh] of boxes) {
-      expect(bw).toBeGreaterThanOrEqual(w >= 412 ? 48 : 36);
+      expect(bw).toBeGreaterThanOrEqual(48);
       expect(bh).toBeGreaterThanOrEqual(48);
     }
-    expect(new Set(boxes.map((b) => b[2])).size, "one row").toBe(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
-    for (const el of await page.locator("[data-floor-bar] [data-floor-link]").all()) await expect(el).toBeInViewport();
+    const tops = await page.locator("[data-floor-bar] [data-floor-link]").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+    expect(new Set(tops).size, "one row").toBe(1);
+    // The current floor is in view on open; every other floor can be reached
+    // by scrolling the floor bar itself, without moving the page.
+    const inside = (el) => el.evaluate((chip) => {
+      const bar = chip.closest("[data-floor-bar]");
+      const c = chip.getBoundingClientRect();
+      const b = bar.getBoundingClientRect();
+      return c.left >= b.left - 1 && c.right <= b.right + 1;
+    });
+    expect(await inside(page.locator("[data-floor-bar] [data-floor-current]")), "current floor in view").toBe(true);
+    const y = await page.evaluate(() => window.scrollY);
+    for (const el of await page.locator("[data-floor-bar] [data-floor-link]").all()) {
+      await el.evaluate((chip) => {
+        const bar = chip.closest("[data-floor-bar]");
+        const c = chip.getBoundingClientRect();
+        const b = bar.getBoundingClientRect();
+        if (c.left < b.left) bar.scrollLeft -= Math.ceil(b.left - c.left);
+        else if (c.right > b.right) bar.scrollLeft += Math.ceil(c.right - b.right);
+      });
+      expect(await inside(el), "floor reachable inside the floor bar").toBe(true);
+      await expect(el).toBeInViewport();
+    }
+    expect(await page.evaluate(() => window.scrollY)).toBe(y);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
     expectClean(seen);
   });
 }

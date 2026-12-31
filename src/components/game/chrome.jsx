@@ -412,8 +412,8 @@ export function Embedded({ children }) {
 // Where you are, from HQ (T3 item 32; floor bar Dec 9, 2026): one tap to any
 // HQ floor, 5F down to B2, with this screen's floor lit and
 // a floor that isn't built yet (3F before Home Computers) dimmed. Every
-// button is at least 48 x 48; on a narrow phone or with large text the row
-// wraps onto a second line, so no floor is ever off screen. HQ itself is
+// button is at least 48 x 48; on a narrow phone the one row scrolls sideways,
+// so every floor stays reachable. HQ itself is
 // reached by the HQ bottom tab only (Dec 10, 2026: one trigger per place).
 // The page title shrinks before it would run under BACK at a large phone
 // text size (Dec 30, 2026).
@@ -437,16 +437,41 @@ function Breadcrumb({ title }) {
   const here = floorForPath(location.pathname);
   const name = String(title || "").replace(/\s+/g, " ").trim();
   const benchBuilt = expansionStatus(state, HQ_EXPANSIONS[0]) === "built";
+  const barRef = useRef(null);
+  // Brings the current floor into view by moving the floor bar sideways only,
+  // never the page (scrollIntoView would move the page too when the bar is
+  // above or below the screen).
+  useLayoutEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return undefined;
+    const reveal = () => {
+      const chip = bar.querySelector("[data-floor-current]");
+      if (!chip || bar.scrollWidth <= bar.clientWidth) return;
+      const rect = bar.getBoundingClientRect();
+      const cs = getComputedStyle(bar);
+      const b = { left: rect.left + (parseFloat(cs.paddingLeft) || 0), right: rect.right - (parseFloat(cs.paddingRight) || 0) };
+      const c = chip.getBoundingClientRect();
+      if (c.left < b.left) bar.scrollLeft -= Math.ceil(b.left - c.left);
+      else if (c.right > b.right) bar.scrollLeft += Math.ceil(c.right - b.right);
+    };
+    reveal();
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(reveal);
+    ro.observe(bar);
+    return () => ro.disconnect();
+  }, [here]);
   return (
-    // One row of floors (5F to B2) at every width and text size: the chips
-    // share the row instead of wrapping onto a second one (Dec 30, 2026).
-    <nav data-breadcrumb data-floor-bar aria-label={`HQ floors. You are in ${name}`} className="mb-1 flex flex-nowrap gap-[4px]">
+    // One row of floors (5F to B2) at every width and text size. Each chip
+    // stays at least 48 x 48; when they don't fit, this row scrolls sideways
+    // and the cut-off chip at its edge shows that more floors follow (Dec 31,
+    // 2026).
+    <nav ref={barRef} data-breadcrumb data-floor-bar aria-label={`HQ floors. You are in ${name}`} className="floor-bar mb-1 flex flex-nowrap gap-[4px]">
       {floorLinks().map((f) => {
         const current = f.id === here;
         const locked = f.id === "bench" && !benchBuilt;
         // px, not rem: at a large phone text size the floor chips grew to fill
         // the screen (Dec 30, 2026). Same sizes at 100%.
-        const base = "flex min-h-[48px] min-w-0 max-w-[56px] flex-1 basis-0 items-center justify-center overflow-hidden whitespace-nowrap border-2 px-[2px] font-pixel text-[0.55rem]";
+        const base = "flex min-h-[48px] min-w-[48px] max-w-[56px] flex-1 basis-0 items-center justify-center overflow-hidden whitespace-nowrap border-2 px-[2px] font-pixel text-[0.55rem]";
         if (locked) {
           return (
             <span key={f.id} data-floor-link={f.id} data-floor-locked="" aria-disabled="true" title={`${f.label} ${f.title}: not built yet`} className={`${base} border-[var(--game-border)] text-[var(--game-dim)] opacity-50`}>

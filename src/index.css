@@ -1066,3 +1066,27 @@ html[data-contrast="high"][data-colorblind="on"] {
     font-size: 8px;
   }
 }
+
+/* HQ floor bar (chrome.jsx, Dec 31, 2026): 48 px chips on one row; when they
+   don't fit, swipe sideways. The global rule hides scroll bars on touch
+   screens, and this row hides them for mice too. */
+.floor-bar {
+  /* The scrolling area reaches 10 px into the header's side padding, while
+     its padding keeps the end chips aligned. A neighbouring chip then peeks
+     out even when the row would end exactly between two chips (360 px at
+     200%), so it is clear that more floors follow. No gradient. */
+  margin-left: -10px;
+  margin-right: -10px;
+  padding-left: 10px;
+  padding-right: 10px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.floor-bar::-webkit-scrollbar {
+  display: none;
+}

@@ -121,3 +121,24 @@ test("every layer: its size, inside the room, tops in the phone rows, only the l
     }
   }
 });
+
+// Dec 31, 2026 (Andrew): the door comes down to the house scale (82 -> 65 px
+// next to the 49 px scientist). Only the door's columns change; the rest of
+// the shell, the cat and the floor are the approved picture pixel for pixel.
+test("the 2F shell is the approved picture with only the door reshaped", () => {
+  const shell = readPng(HQ_ROOM_LAYERS["2f"].shell);
+  const approved = readPng("/../scripts/art/approved/3f-rd-lab.png");
+  let changed = 0;
+  for (let y = 0; y < 200; y++) {
+    for (let x = 0; x < 360; x++) {
+      const same = shell.px(x, y).join() === approved.px(x, y).join();
+      if (x < 18 || x > 57 || y > 140) assert.ok(same, `${x},${y} should be the approved picture`);
+      else if (!same) changed++;
+    }
+  }
+  assert.ok(changed > 300, "the door was reshaped");
+  // The door's top edge (its darkest frame row) sits 17 rows lower: 65 px.
+  const doorTop = (pic) => { for (let y = 40; y < 140; y++) if (pic.px(22, y).join() === "163,121,81") return y; return -1; };
+  assert.equal(doorTop(approved), 59);
+  assert.equal(doorTop(shell), 76);
+});

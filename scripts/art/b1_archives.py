@@ -1,8 +1,15 @@
 """B1 Archives & Museum: layers over the archive picture (owner, Dec 18, 2026).
 
-The approved picture (public/rooms/hq/1f-archives.png, 360 x 200) stays the
-room's shell, untouched: with nothing collected and nothing waiting, the room
-is that picture pixel for pixel. Every layer uses only colours already in the
+The approved picture is kept in scripts/art/approved/1f-archives.png
+(360 x 200). The room's shell, public/rooms/hq/1f-archives.png, is that
+picture reshaped to the HQ house scale (Andrew, Dec 31, 2026: the door,
+bookcase and filing cabinets about 2x the 51 px archivist, as the Lobby
+door): whole rows are taken out of the filing cabinets (one drawer row, a
+few plain rows in the others: 143 -> 100 px), the door's panels (138 ->
+101 px) and the bookcase (one shelf and a few repeated rows: 145 -> about
+104 px); the wall above each carries on. Nothing else moves, and with
+nothing collected and nothing waiting, the room is that shell pixel for
+pixel. Every layer uses only colours already in the
 picture (strict palette, the picture's own painted style), hard edges, no blur
 or glow, no text:
 
@@ -29,6 +36,12 @@ import sys
 from PIL import Image
 
 SRC = "public/rooms/hq/1f-archives.png"
+APPROVED = "scripts/art/approved/1f-archives.png"
+# What the reshape changes (columns), for the unit check.
+CABINETS = (204, 359)     # filing cabinets, the reels and binders on top
+DOOR = (17, 81)           # the door and its frame
+BOOKCASE = (84, 118)      # the bookcase by the door
+WALL_X = 200              # a clean wall column between the case and the cabinets
 FLOOR = 181                       # the cabinets and the cat stand on this row
 
 # picture colours by role (all taken from the picture)
@@ -42,6 +55,78 @@ SCREEN = [(55, 74, 79), (70, 94, 70), (68, 114, 80), (196, 189, 166), (212, 209,
 LAMP_OFF = [(32, 26, 20), (69, 52, 29)]
 LAMP_ON = [(195, 123, 55), (237, 181, 89), (250, 193, 96)]
 WOOD = [(40, 24, 13), (67, 38, 20), (92, 51, 26), (110, 64, 31)]
+
+
+def rows_out(im, x0, x1, cut, fill):
+    """Take the rows in `cut` out of columns x0..x1; everything above them
+    slides down by that many rows. `fill(x, keep, n)` gives the column's
+    new pixels from the kept ones (n rows short)."""
+    cut = set(cut)
+    bottom = max(cut)
+    out = im.copy()
+    for x in range(x0, x1 + 1):
+        keep = [im.getpixel((x, y)) for y in range(bottom + 1) if y not in cut]
+        new = fill(x, keep, len(cut))
+        for y in range(bottom + 1):
+            out.putpixel((x, y), new[y])
+    return out
+
+
+def above(top):
+    """Freed rows repeat the wall row just above the object's top, so the
+    wall's own shading carries on unbroken."""
+    return lambda x, keep, n: keep[:top] + [keep[top - 1]] * n + keep[top:]
+
+
+def flattest(im, x0, x1, y0, y1, n):
+    """The n rows in y0..y1 most like the row above them (the plain middle
+    of binder spines): taking them out barely changes the picture."""
+    row = lambda y: [im.getpixel((x, y)) for x in range(x0, x1 + 1)]
+    diff = lambda y: sum(abs(a - b) for p, q in zip(row(y), row(y - 1)) for a, b in zip(p, q))
+    return sorted(sorted(range(y0, y1 + 1), key=lambda y: (diff(y), y))[:n])
+
+
+def save_if_changed(im, path):
+    """Write a PNG only when its pixels differ from the file there."""
+    if os.path.exists(path):
+        old = Image.open(path)
+        if old.mode == im.mode and old.size == im.size and old.tobytes() == im.tobytes():
+            return False
+    im.save(path)
+    return True
+
+
+def save_new(im, path):
+    """Layers already in the game are kept as they are (Dec 31, 2026): the
+    figures are recoloured from other rooms' sprites, which have changed
+    since, so redrawing them would no longer give the same pixels. Only
+    layers that don't exist yet are written; delete a file to redraw it."""
+    if os.path.exists(path):
+        return False
+    im.save(path)
+    return True
+
+def reshape(src=APPROVED):
+    """The approved picture at house scale (see the docstring)."""
+    im = Image.open(src).convert("RGB")
+    # Filing cabinets: drawer rows are 32 px (seams at 73, 105 and 139).
+    # Drop the second one, and 4 plain rows under the handle of the three
+    # others: 143 -> 100 px. Their binders reach the ceiling trim, so the
+    # freed rows take the clean wall column, trim (rows 0-6) included.
+    cab = list(range(74, 106)) + [68, 69, 70, 71] + [133, 134, 135, 136] + [167, 168, 169, 170]
+    wall = [im.getpixel((WALL_X, y)) for y in range(len(cab) + 7)]
+    im = rows_out(im, *CABINETS, cab, lambda x, keep, n: wall + keep[7:])
+    # Door: 19 rows out of the middle of each panel: 138 -> 101 px.
+    im = rows_out(im, *DOOR, list(range(62, 81)) + list(range(126, 145)), above(30))
+    # Bookcase: shelves at rows 31-36, 59-65, 85-90, 113-118, 140-145 and
+    # 169-176. Drop the middle shelf of binders (rows 91-118), then the
+    # flattest rows of the other binder shelves (4, 4 and 5): 145 -> 104 px.
+    shelf = list(range(91, 119))
+    more = []
+    for y0, y1, n in ((38, 57, 4), (120, 139, 4), (147, 167, 5)):
+        more += flattest(im, 91, 112, y0, y1, n)
+    im = rows_out(im, *BOOKCASE, shelf + more, above(30))
+    return im
 
 
 def blank(w, h):
@@ -226,8 +311,11 @@ def archivist(pal):
 
 
 def layers():
-    base = Image.open(SRC).convert("RGB")
-    pal = set(base.get_flattened_data())
+    base = reshape()
+    # The approved picture's colours, gathered in its own order (figures
+    # recolour by nearest colour, so the order settles ties). The reshape
+    # only moves rows, so the shell has every one of them.
+    pal = set(Image.open(APPROVED).convert("RGB").get_flattened_data())
     L = []
 
     def add(name, im, x, y, note, frames=None, seq=None, **cond):
@@ -273,6 +361,7 @@ DECADES = list(range(1930, 2030, 10))
 def install(repo="."):
     """Write the layers to public/rooms/hq/b1/ and src/lib/b1Layers.js."""
     base, L = layers()
+    save_if_changed(base, os.path.join(repo, SRC))
     out = os.path.join(repo, "public/rooms/hq/b1")
     os.makedirs(out, exist_ok=True)
     recs = []
@@ -283,9 +372,9 @@ def install(repo="."):
             strip = blank(fw * len(l["frames"]), fh)
             for i, f in enumerate(l["frames"]):
                 strip.alpha_composite(f, (i * fw, 0))
-            strip.save(os.path.join(out, fn))
+            save_new(strip, os.path.join(out, fn))
         else:
-            l["im"].save(os.path.join(out, fn))
+            save_new(l["im"], os.path.join(out, fn))
         im = l["frames"][0] if l.get("frames") else l["im"]
         e = {"src": f"/rooms/hq/b1/{fn}", "x": l["x"], "y": l["y"], "w": im.width, "h": im.height}
         if "tier" in l:
@@ -300,7 +389,7 @@ def install(repo="."):
         recs.append(e)
     lines = ["// Generated by scripts/art/b1_archives.py (owner approved Dec 18, 2026).",
              "// Don't edit by hand: rerun the script. The B1 Archives & Museum room:",
-             "// the approved picture as its shell plus layers in picture colours only.",
+             "// the approved picture at house scale as its shell plus layers in picture colours only.",
              "// tiers: archive boxes by share collected (0-3); state d<decade>: that",
              "// decade's display-case lamp; state waiting: the archivist and reader.",
              "export const B1_LAYERS = {",

@@ -139,3 +139,24 @@ test("every layer: its size, inside the room, and only colours from the archive 
     }
   }
 });
+
+// Dec 31, 2026 (Andrew): the door, bookcase and filing cabinets come down to
+// the HQ house scale (about 2x the 51 px archivist, as the Lobby door). The
+// shell is the approved picture (scripts/art/approved/) with rows taken out
+// of those three only: every other column, the cat and the floor are the
+// approved picture pixel for pixel.
+test("the B1 shell is the approved picture, reshaped only at the door, bookcase and cabinets", () => {
+  const shell = readPng(HQ_ROOM_LAYERS.b1.shell);
+  const approved = readPng("/../scripts/art/approved/1f-archives.png");
+  const reshaped = [[17, 81], [84, 118], [204, 359]];
+  const inside = (x) => reshaped.some(([a, b]) => x >= a && x <= b);
+  let changed = 0;
+  for (let y = 0; y < 200; y++) {
+    for (let x = 0; x < 360; x++) {
+      const same = shell.px(x, y).join() === approved.px(x, y).join();
+      if (!inside(x) || y > 176) assert.ok(same, `${x},${y} should be the approved picture`);
+      else if (!same) changed++;
+    }
+  }
+  assert.ok(changed > 1000, "the three were reshaped");
+});

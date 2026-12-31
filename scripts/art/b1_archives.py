@@ -20,6 +20,12 @@ or glow, no text:
                 decade (1930s-2020s); a lamp is lit once that decade's
                 history cards and Museum exhibits are all found. Drawn as
                 layers lamp-<n> (n = 0..9), each a 2 x 2 lamp.
+  cat-motion    (Dec 31, 2026) the cat by the display table blinks and flicks
+                its tail tip: frame 0 is the picture itself, so with ROOM
+                ANIMATIONS off or reduced motion nothing changes. Always on.
+  lamp-<n>-flicker  (Dec 31, 2026) over each lit decade lamp: the bulb dips a
+                step for a tick now and then (2 frames, frame 0 the steady
+                lamp), each lamp at its own moment.
   reader        the archivist at a microfilm reader on a cart, in front of
                 the left cabinets. Shown only while something new is
                 waiting (a card or exhibit not yet looked at); its screen
@@ -179,6 +185,56 @@ def stack(n, w=22, h=14, offs=(0, 1, -1, 2)):
     return im
 
 
+CAT_X, CAT_Y = 124, 156          # the cat in the picture (20 x 25, roomCast b1)
+CAT_BLINK = "public/rooms/hq/cat/cat-sit-blink-strip.png"
+CAT_SIT = "public/rooms/hq/cat/cat-sit.png"
+MOTION_SEQ = 96                  # 96 room-clock ticks: 6.7 s
+
+
+def cat_motion(base):
+    """4 frames over the cat, 24 x 25 (4 px of floor to its right for the
+    flick): 0 the picture, 1 eyes shut (the shared blink frame), 2 and 3
+    the tail tip lifted 1 and 2 rows. Floor behind a moved tip is taken
+    from 4 px further right on the same row."""
+    rest = base.crop((CAT_X, CAT_Y, CAT_X + 24, CAT_Y + 25)).convert("RGBA")
+    sit = Image.open(CAT_SIT).convert("RGBA")
+    shut = rest.copy()
+    shut.alpha_composite(Image.open(CAT_BLINK).convert("RGBA").crop((20, 0, 40, 25)), (0, 0))
+    tip = [(x, y) for y in range(17, 24) for x in range(15, 20) if sit.getpixel((x, y))[3] and x + y >= 33]
+
+    def lifted(n):
+        f = rest.copy()
+        for x, y in tip:
+            f.putpixel((x, y), base.getpixel((CAT_X + min(x + 4, 23), CAT_Y + y)) + (255,))
+        for x, y in tip:
+            f.putpixel((x + (1 if n == 2 else 0), y - n), sit.getpixel((x, y)))
+        return f
+    return [rest, shut, lifted(1), lifted(2)]
+
+
+CAT_SEQ = [0] * 30 + [1, 1] + [0] * 34 + [2, 3, 3, 2, 0, 0, 2, 3, 2] + [0] * 21
+
+
+def lamp_flicker():
+    """A lit lamp, then the same lamp one ramp step down (the darkest step
+    drops to the unlit lamp's light colour)."""
+    on = lamp(True)
+    dim = blank(2, 2)
+    step = {LAMP_ON[2]: LAMP_ON[1], LAMP_ON[1]: LAMP_ON[0], LAMP_ON[0]: LAMP_OFF[1]}
+    for y in range(2):
+        for x in range(2):
+            put(dim, x, y, step[on.getpixel((x, y))[:3]])
+    return [on, dim]
+
+
+def lamp_seq(n):
+    """Mostly steady; each lamp dips at its own moment in the 96-tick loop."""
+    seq = [0] * MOTION_SEQ
+    at = (n * 37 + 11) % (MOTION_SEQ - 4)
+    seq[at] = seq[at + 2] = 1
+    return seq
+
+
 def lamp(on):
     im = blank(2, 2)
     if on:
@@ -332,8 +388,12 @@ def layers():
     add("boxes-2", b, 300, FLOOR - b.height + 1, "a stack of four", tier=[2, 3])
     c = stack(5)
     add("boxes-3", c, 274, FLOOR - c.height + 1, "the archive overflowing: five high", tier=[3])
+    cm = cat_motion(base)
+    add("cat-motion", cm[0], CAT_X, CAT_Y, "the cat blinks and flicks its tail", frames=cm, seq=CAT_SEQ)
     for n in range(10):
         add(f"lamp-{n}", lamp(True), 138 + n * 5, 128, f"display case lamp: the {1930 + n * 10}s all found", decade=1930 + n * 10)
+        lf = lamp_flicker()
+        add(f"lamp-{n}-flicker", lf[0], 138 + n * 5, 128, "the lit lamp's bulb dips now and then", frames=lf, seq=lamp_seq(n), decade=1930 + n * 10)
     rd = [reader(k) for k in range(3)]
     add("reader", rd[0], 214, FLOOR - rd[0].height + 1, "microfilm reader: something new is waiting", frames=rd, seq=[0] * 6 + [1] * 2 + [0] * 4 + [2] * 2 + [0] * 10, waiting=True)
     fig = archivist(pal)

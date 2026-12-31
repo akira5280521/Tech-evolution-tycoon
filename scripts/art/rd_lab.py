@@ -18,6 +18,11 @@ picture (its clean, light, flat style), hard edges, no blur or glow, no text:
              and a scientist works at the bench (looks down at the work and
              back up, 2 frames). Idle: the scopes are dark, the lamp is off,
              nobody is there.
+  crt        (Dec 31, 2026) while research runs, the terminal by the cat
+             types: lines of text fill the green screen, the cursor
+             blinks and the bezel's power LED ticks (10 frames over a
+             5.9 s loop; frame 0 is the picture, so with ROOM ANIMATIONS
+             off or reduced motion nothing changes).
 
 Usage:
   python3 scripts/art/rd_lab.py preview <outdir>
@@ -86,6 +91,42 @@ def save_new(im, path):
         return False
     im.save(path)
     return True
+
+CRT = (302, 107, 17, 14)            # the terminal's green screen: x, y, w, h
+CRT_INK, CRT_LED = (47, 207, 63), (69, 235, 97)
+
+
+def crt_frames(base):
+    """10 frames of the screen plus the bezel row below it (17 x 18)."""
+    sx, sy, sw, sh = CRT
+    rest = base.crop((sx, sy, sx + sw, sy + sh + 4)).convert("RGBA")
+    rows = []
+    seed = 1951
+    for _ in range(4):                  # fixed "text": dashes, no letters
+        row = []
+        for _ in range(11):
+            seed = (seed * 1103515245 + 12345) % 2 ** 31
+            row.append(seed % 10 < 7)
+        rows.append(row)
+
+    def frame(lines, cursor, led):
+        f = rest.copy()
+        for li in range(lines):
+            for i, on in enumerate(rows[li]):
+                if on:
+                    f.putpixel((3 + i, 3 + li * 2), CRT_INK + (255,))
+        cy = 3 + lines * 2
+        if cursor and cy < sh - 2:
+            f.putpixel((3, cy), CRT_INK + (255,))
+            f.putpixel((4, cy), CRT_INK + (255,))
+        if led:
+            f.putpixel((sw - 3, sh + 2), CRT_LED + (255,))
+        return f
+    return [rest] + [frame(k // 2, k % 2 == 0, k % 3 == 0) for k in range(9)]
+
+
+CRT_SEQ = [0, 0] + [k for k in range(1, 10) for _ in range(2)] + [9, 8] * 8 + [9] * 28 + [0] * 20
+
 
 def blank(w, h):
     return Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -320,6 +361,8 @@ def layers():
     tr = [trace(k) for k in range(4)]
     for i, (x0, y0, x1, y1) in enumerate(SCOPES):
         add(f"scope-{i + 1}", tr[0], x0, y0, "oscilloscope trace while research runs", frames=tr, seq=[0] * 3 + [1] * 3 + [2] * 3 + [3] * 3, running=1)
+    cf = crt_frames(base)
+    add("crt", cf[0], CRT[0], CRT[1], "the terminal types while research runs", frames=cf, seq=CRT_SEQ, running=1)
     sc = [scientist(pal), scientist(pal, True)]
     add("scientist", sc[0], 222, FLOOR - sc[0].height, "scientist at the bench while research runs", frames=sc,
         seq=[0] * 30 + [1] * 24 + [0] * 18 + [1] * 12, running=1)

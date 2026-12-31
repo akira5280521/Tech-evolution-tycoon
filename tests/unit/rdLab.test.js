@@ -37,9 +37,10 @@ test("running: a tech job (either slot) that hasn't finished; idle otherwise", (
 
 test("what shows: tier props step up; scopes, lit lamp and scientist only while running", () => {
   assert.deepEqual(names({ tier: 0, running: 0 }), [], "tier 0 idle: the picture alone");
-  assert.deepEqual(names({ tier: 0, running: 1 }), ["scope-1", "scope-2", "scientist"]);
+  // Dec 31, 2026: the terminal types while research runs
+  assert.deepEqual(names({ tier: 0, running: 1 }), ["scope-1", "scope-2", "crt", "scientist"]);
   assert.deepEqual(names({ tier: 1, running: 0 }), ["multimeter", "lamp-off"]);
-  assert.deepEqual(names({ tier: 1, running: 1 }), ["multimeter", "lamp-on", "scope-1", "scope-2", "scientist"]);
+  assert.deepEqual(names({ tier: 1, running: 1 }), ["multimeter", "lamp-on", "scope-1", "scope-2", "crt", "scientist"]);
   assert.deepEqual(names({ tier: 2, running: 0 }), ["cabinet", "breadboard", "multimeter", "lamp-off"]);
   assert.deepEqual(names({ tier: 3, running: 0 }), ["shelf", "crates", "cabinet", "breadboard", "multimeter", "lamp-off"]);
   for (const t of [0, 1, 2, 3]) assert.ok(!roomLayers("2f", { tier: t, running: 0 }).some((l) => l.frames > 1), "idle: nothing moves, no timer");
@@ -55,7 +56,13 @@ test("2F holds each look 2 s", () => {
 
 test("strips: frame 0 the still, sequences in range, one loop fits all", () => {
   const strips = HQ_ROOM_LAYERS["2f"].layers.filter((l) => l.frames);
-  assert.deepEqual(strips.map((l) => l.src.split("/").pop()), ["scope-1.png", "scope-2.png", "scientist.png"]);
+  assert.deepEqual(strips.map((l) => l.src.split("/").pop()), ["scope-1.png", "scope-2.png", "crt.png", "scientist.png"]);
+  const crt = strips.find((l) => l.src.endsWith("/crt.png"));
+  assert.deepEqual(crt.state, { running: 1 }, "the terminal types only while research runs");
+  const shell = readPng(HQ_ROOM_LAYERS["2f"].shell), im = readPng(crt.src);
+  for (let y = 0; y < crt.h; y++) for (let x = 0; x < crt.w; x++) {
+    assert.deepEqual(im.px(x, y).slice(0, 3), shell.px(crt.x + x, crt.y + y).slice(0, 3), `crt frame 0 is the picture at ${x},${y}`);
+  }
   const loop = roomLoop("2f");
   for (const l of strips) {
     assert.equal(l.seq[0], 0);

@@ -197,3 +197,30 @@ for (const [w, h] of SIZES) {
     expectClean(seen);
   });
 }
+
+// The highlight stops at the money bar's bottom edge (Dec 31, 2026: during
+// 2/13 a target half scrolled under the sticky bar had its frame drawn over
+// the cash figure).
+for (const [w, h] of SIZES) {
+  test(`the 2/13 highlight never covers the money bar at ${w} px`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    const seen = await open(page, "/", fresh());
+    await expect.poll(() => coachStep(page)).toBe("buy");
+    await page.waitForTimeout(2600);
+    // Scroll the BUY button half under the money bar (the player's own
+    // scroll); a new company's page is short, so give it room to scroll.
+    await page.evaluate(() => { document.body.style.paddingBottom = "1500px"; });
+    const hud = (await boxes(page)).hud;
+    const buy = await page.locator('[data-buy="timber"]').boundingBox();
+    await page.mouse.wheel(0, buy.y + buy.height / 2 - hud);
+    await page.waitForTimeout(400);
+    const b = await boxes(page);
+    const now = await page.locator('[data-buy="timber"]').boundingBox();
+    expect(now.y, "BUY is half under the money bar").toBeLessThan(b.hud);
+    expect(now.y + now.height).toBeGreaterThan(b.hud);
+    expect(b.spot, "still highlighted").toBeTruthy();
+    expect(b.spot.top, "highlight starts at the money bar's edge").toBeGreaterThanOrEqual(b.hud - 0.5);
+    await page.screenshot({ path: test.info().outputPath(`spot-cut-${w}.png`) });
+    expectClean(seen);
+  });
+}

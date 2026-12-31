@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { FlaskConical, Lock } from "lucide-react";
 import { BUSINESSES, RESEARCH_MS, count, eraOpen, investorsFor, money } from "@/lib/gameConfig";
@@ -351,6 +351,21 @@ function HowTo({ state, tipsOff, onTips }) {
   );
 }
 
+// STATS rows (Dec 31, 2026): each "a · b · c" piece and each value stays
+// whole, so a narrow phone breaks a row between pieces, never inside one, and
+// no word ends up alone on a line.
+function Whole({ children }) {
+  return <span className="whitespace-nowrap">{children}</span>;
+}
+function Pieces({ parts }) {
+  return parts.filter(Boolean).map((part, i) => (
+    <Fragment key={i}>
+      {i ? " · " : ""}
+      <Whole>{part}</Whole>
+    </Fragment>
+  ));
+}
+
 export function Stats({ state, data }) {
   const era = Math.max(0, eraReachedIndex(state));
   const runs = Array.isArray(state.runs) ? state.runs : [];
@@ -367,13 +382,13 @@ export function Stats({ state, data }) {
       <Panel>
         <h2 className="font-pixel text-[0.6rem]">LIFETIME</h2>
         <ul className="mt-2 space-y-1 font-term text-lg leading-6">
-          <li>Total earned: {money(state.careerEarnings || 0)}</li>
-          <li>Businesses bought: {count(state.businessesBought || 0)}</li>
-          <li>Managers hired: {count(state.managersHired || 0)}</li>
-          <li>Prestiges: {count(state.prestigeCount || 0)}</li>
-          <li>Investors: {count(state.investors || 0)} (most ever {count(state.investorPeak || state.investors || 0)})</li>
-          <li>Play time: {formatDuration(state.playMs || 0)}</li>
-          <li>Best era reached: {eraNameAt(era)}</li>
+          <li>Total earned: <Whole>{money(state.careerEarnings || 0)}</Whole></li>
+          <li>Businesses bought: <Whole>{count(state.businessesBought || 0)}</Whole></li>
+          <li>Managers hired: <Whole>{count(state.managersHired || 0)}</Whole></li>
+          <li>Prestiges: <Whole>{count(state.prestigeCount || 0)}</Whole></li>
+          <li>Investors: <Whole>{count(state.investors || 0)}</Whole> <Whole>(most ever {count(state.investorPeak || state.investors || 0)})</Whole></li>
+          <li>Play time: <Whole>{formatDuration(state.playMs || 0)}</Whole></li>
+          <li>Best era reached: <Whole>{eraNameAt(era)}</Whole></li>
         </ul>
       </Panel>
       <Panel>
@@ -382,25 +397,23 @@ export function Stats({ state, data }) {
           <p className="mt-2 font-term text-lg leading-6 text-[var(--game-muted)]">Finished runs show up here after a prestige, a fork, or starting a challenge. The run you're on is below.</p>
         ) : (
           <ul className="mt-2 space-y-1 font-term text-lg leading-6">
-            {bestEarn ? <li>Richest: {money(bestEarn.earnings)} · {bestEarn.eraName}</li> : null}
-            {bestTime ? <li>Longest: {formatDuration(bestTime.lengthMs)} · {bestTime.eraName}</li> : null}
-            {bestBackers ? <li>Most investors: {count(bestBackers.investorsGained)} · {money(bestBackers.earnings)}</li> : null}
+            {bestEarn ? <li>Richest: <Pieces parts={[money(bestEarn.earnings), bestEarn.eraName]} /></li> : null}
+            {bestTime ? <li>Longest: <Pieces parts={[formatDuration(bestTime.lengthMs), bestTime.eraName]} /></li> : null}
+            {bestBackers ? <li>Most investors: <Pieces parts={[count(bestBackers.investorsGained), money(bestBackers.earnings)]} /></li> : null}
           </ul>
         )}
       </Panel>
       <Panel>
         <h2 className="font-pixel text-[0.6rem]">RUNS</h2>
         <p className="mt-2 font-term text-lg leading-6">
-          This run: {money(state.lifetime || 0)} earned · {formatDuration(runLengthMs(state))} · {eraNameAt(era)}
-          {pending > 0 ? ` · ${count(pending)} investors waiting` : ""}
-          {challengeName ? ` · ${challengeName}` : ""}
+          This run:{" "}
+          <Pieces parts={[`${money(state.lifetime || 0)} earned`, formatDuration(runLengthMs(state)), eraNameAt(era), pending > 0 ? `${count(pending)} investors waiting` : null, challengeName]} />
         </p>
         <p className="mt-2 font-term text-base leading-5 text-[var(--game-muted)]">Runs from before this update aren't listed. If a run's start wasn't tracked, its length shows as unknown.</p>
         <ul className="mt-2 space-y-2">
           {[...runs].reverse().map((run) => (
             <li key={`${run.at}-${run.eraId}`} className="font-term text-lg leading-6">
-              {money(run.earnings)} · {formatDuration(run.lengthMs)} · {run.eraName} · {count(run.investorsGained)} investors
-              {run.challenge ? ` · ${run.challenge}` : ""}
+              <Pieces parts={[money(run.earnings), formatDuration(run.lengthMs), run.eraName, `${count(run.investorsGained)} investors`, run.challenge]} />
             </li>
           ))}
         </ul>
@@ -409,7 +422,7 @@ export function Stats({ state, data }) {
         <Panel>
           <h2 className="font-pixel text-[0.6rem]">MOON ROCKS</h2>
           <p data-stats-moon className="mt-2 font-term text-lg leading-6 tabular-nums">
-            {moonOf(state).earned.toLocaleString("en-US")} earned · {moonOf(state).spent.toLocaleString("en-US")} spent · {moonOf(state).have.toLocaleString("en-US")} to spend
+            <Pieces parts={[`${moonOf(state).earned.toLocaleString("en-US")} earned`, `${moonOf(state).spent.toLocaleString("en-US")} spent`, `${moonOf(state).have.toLocaleString("en-US")} to spend`]} />
           </p>
         </Panel>
       )}

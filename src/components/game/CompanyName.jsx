@@ -1,14 +1,20 @@
 import { useEffect, useState } from "react";
 import { COMPANY_MAX, DEFAULT_COMPANY, cleanCompanyName, companyName, companyPrompt, randomCompanyName } from "@/lib/company";
 import { notesUnseen } from "@/lib/releaseNotes";
+import { useFitText } from "./chrome";
 
 const button = "min-h-12 border-2 px-3 font-pixel text-[0.55rem] shadow-[3px_3px_0_0_#000]";
 
 // The name box with a dice button for a made-up name.
+// A long name (up to 24 characters) shrinks to fit the box, down to 60%,
+// instead of scrolling out of view ("Analog Computing In...", OnePlus 15,
+// Dec 31, 2026). The box keeps its 48 px height.
 function NameField({ value, onChange, onEnter }) {
+  const ref = useFitText(value || DEFAULT_COMPANY, undefined, undefined, 0.6);
   return (
     <div className="mt-3 flex gap-2">
       <input
+        ref={ref}
         data-company-input
         type="text"
         value={value}
@@ -20,7 +26,7 @@ function NameField({ value, onChange, onEnter }) {
         onKeyDown={(e) => {
           if (e.key === "Enter") onEnter?.();
         }}
-        className="min-h-12 min-w-0 flex-1 border-2 border-[var(--game-border-strong)] bg-[var(--game-bg)] px-2 font-term text-xl text-[var(--game-fg)]"
+        className="h-[48px] min-w-0 flex-1 border-2 border-[var(--game-border-strong)] bg-[var(--game-bg)] px-2 font-term text-xl text-[var(--game-fg)]"
       />
       <button
         type="button"

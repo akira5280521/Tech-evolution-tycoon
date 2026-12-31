@@ -31,6 +31,17 @@ function WorldName({ label }) {
   );
 }
 
+// The money waiting in the other world, under its name: shrinks to fit
+// instead of ending in "..." at a large phone text size (Dec 31, 2026).
+function WorldWaiting({ amount, text }) {
+  const ref = useFitText(text, undefined, undefined, TIGHT_FLOOR);
+  return (
+    <span ref={ref} data-world-waiting={amount} className="block h-[16px] w-full overflow-hidden whitespace-nowrap text-center font-term text-sm leading-4 tabular-nums text-[var(--game-success)]">
+      {text}
+    </span>
+  );
+}
+
 export default function WorldToggle({ state, onSwitch }) {
   const open = spaceOpen(state);
   const active = activeWorldOf(state);
@@ -72,9 +83,7 @@ export default function WorldToggle({ state, onSwitch }) {
           >
             <WorldName label={world.label} />
             {!on && (
-              <span data-world-waiting={waiting ? owed.amount : 0} className="h-4 max-w-full truncate font-term text-sm leading-4 tabular-nums text-[var(--game-success)]">
-                {waiting}
-              </span>
+              <WorldWaiting amount={waiting ? owed.amount : 0} text={waiting} />
             )}
           </button>
         );

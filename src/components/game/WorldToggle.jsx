@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { FIGURE_FLOOR, useFitText } from "./chrome";
 import { money } from "@/lib/gameConfig";
 import { activeWorldOf, parkedOwed, spaceOpen } from "@/lib/world";
 
@@ -17,6 +18,17 @@ const WORLDS = [
 function waitingText(owed) {
   if (!owed || !(owed.amount > 0)) return "";
   return `${owed.exact ? "" : "~"}+${money(owed.amount)} waiting`;
+}
+
+// A world's name shrinks to fit its half at a large phone text size, so the
+// switch never overlaps itself or the alert badge (OnePlus 15, Dec 30, 2026).
+function WorldName({ label }) {
+  const ref = useFitText(label, undefined, undefined, FIGURE_FLOOR);
+  return (
+    <span ref={ref} data-world-name className="block w-full overflow-hidden whitespace-nowrap text-center font-pixel text-[0.6rem] leading-4">
+      {label}
+    </span>
+  );
 }
 
 export default function WorldToggle({ state, onSwitch }) {
@@ -42,7 +54,7 @@ export default function WorldToggle({ state, onSwitch }) {
       data-world-toggle={active}
       role="group"
       aria-label="World"
-      className="grid grid-cols-2 border-2 border-[var(--game-border)] bg-[var(--game-panel)] shadow-[3px_3px_0_0_#000]"
+      className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] overflow-hidden border-2 border-[var(--game-border)] bg-[var(--game-panel)] shadow-[3px_3px_0_0_#000]"
     >
       {WORLDS.map((world) => {
         const on = world.id === active;
@@ -56,9 +68,9 @@ export default function WorldToggle({ state, onSwitch }) {
             onClick={() => {
               if (!on) onSwitch(world.id);
             }}
-            className={`flex min-h-12 flex-col items-center justify-center px-2 ${on ? "bg-[var(--game-accent)] text-[var(--game-accent-fg)]" : "text-[var(--game-muted)]"}`}
+            className={`flex min-h-[48px] min-w-0 flex-col items-center justify-center px-[8px] ${on ? "bg-[var(--game-accent)] text-[var(--game-accent-fg)]" : "text-[var(--game-muted)]"}`}
           >
-            <span className="font-pixel text-[0.6rem] leading-4">{world.label}</span>
+            <WorldName label={world.label} />
             {!on && (
               <span data-world-waiting={waiting ? owed.amount : 0} className="h-4 max-w-full truncate font-term text-sm leading-4 tabular-nums text-[var(--game-success)]">
                 {waiting}

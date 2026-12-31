@@ -285,10 +285,15 @@
   content: attr(data-short);
   font-size: var(--fit-short-size, 1em);
 }
+/* Bottom tab names stay on one line (they shrink instead), so the tab bar
+   never grows taller and crowds the row above or the status line. */
+nav[aria-label="Main navigation"] [data-tab-label] {
+  white-space: nowrap;
+}
 /* A bottom tab whose name had to shrink gives the name its side padding. */
 [data-tab][data-fit-cramped] {
-  padding-left: 0;
-  padding-right: 0;
+  padding-left: 2px;
+  padding-right: 2px;
 }
 
 /* Each headline is its own small layer, moved by el.animate in whole device

@@ -67,9 +67,9 @@ function HintBulb({ state }) {
         aria-label="Hint for this screen"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className={`hit48 flex h-6 w-6 items-center justify-center border-2 ${open ? "border-[var(--game-accent)] text-[var(--game-accent)]" : "border-[var(--game-border-strong)] text-[var(--game-muted)]"} ${hint.stuck && !open ? "hint-glow" : ""}`}
+        className={`hit48 flex h-[24px] w-[24px] items-center justify-center border-2 ${open ? "border-[var(--game-accent)] text-[var(--game-accent)]" : "border-[var(--game-border-strong)] text-[var(--game-muted)]"} ${hint.stuck && !open ? "hint-glow" : ""}`}
       >
-        <Lightbulb className="h-4 w-4" aria-hidden="true" />
+        <Lightbulb className="h-[16px] w-[16px]" aria-hidden="true" />
       </button>
       {open && hint.text && (
         <button
@@ -98,21 +98,24 @@ function HudTopBar({ state }) {
   const count = alertCountLabel(alerts.length);
   const first = alerts[0];
   return (
-    <div data-hud-top className="relative flex h-12 items-center gap-2">
+    // Icon buttons in px, not rem (Dec 30, 2026): the phone's text zoom grows
+    // every rem, and gear, bulb and badge then squeezed EARTH | SPACE into
+    // itself and the badge. Same sizes at 100%.
+    <div data-hud-top className="relative flex h-[48px] items-center gap-[8px]">
       <button
         type="button"
         data-hud-gear
         aria-label="Settings"
         title="Settings"
         onClick={() => navigate({ to: "/more", hash: "settings" })}
-        className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-[var(--game-border-strong)] bg-[var(--game-panel)] text-[var(--game-muted)] shadow-[2px_2px_0_0_#000] hover:text-[var(--game-accent)]"
+        className="flex h-[48px] w-[48px] shrink-0 items-center justify-center border-2 border-[var(--game-border-strong)] bg-[var(--game-panel)] text-[var(--game-muted)] shadow-[2px_2px_0_0_#000] hover:text-[var(--game-accent)]"
       >
-        <Settings className="h-5 w-5" aria-hidden="true" />
+        <Settings className="h-[20px] w-[20px]" aria-hidden="true" />
       </button>
       {/* The hint bulb sits beside the gear; its line opens under the bar. */}
       {/* 4 px each side plus the row's 8 px gap: the bulb's 48 px touch
           area stays clear of the gear and the switch. */}
-      <div className="flex shrink-0 items-center px-1">
+      <div className="flex shrink-0 items-center px-[4px]">
         <HintBulb state={state} />
       </div>
       <div className="min-w-0 flex-1">
@@ -125,9 +128,9 @@ function HudTopBar({ state }) {
         title={alerts.length ? "Ready" : "Nothing waiting"}
         disabled={!first}
         onClick={() => first && navigate({ to: first.to })}
-        className={`flex h-12 w-14 shrink-0 items-center justify-center gap-1 border-2 shadow-[2px_2px_0_0_#000] ${first ? "border-[var(--game-danger)] bg-[var(--game-danger)] text-white" : "border-[var(--game-border)] bg-[var(--game-panel)] text-[var(--game-dim)]"}`}
+        className={`flex h-[48px] w-[56px] shrink-0 items-center justify-center gap-1 border-2 shadow-[2px_2px_0_0_#000] ${first ? "border-[var(--game-danger)] bg-[var(--game-danger)] text-white" : "border-[var(--game-border)] bg-[var(--game-panel)] text-[var(--game-dim)]"}`}
       >
-        <TriangleAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <TriangleAlert className="h-[16px] w-[16px] shrink-0" aria-hidden="true" />
         <span data-hud-alert-count className="w-4 font-pixel text-[0.55rem] leading-4 tabular-nums">{count}</span>
       </button>
     </div>
@@ -152,6 +155,10 @@ function HudTopBar({ state }) {
 // At 100% nothing overflows and nothing changes. Line heights are fixed, so
 // rows keep their height. Returns the scale used (1 = untouched).
 export const FIT_FLOOR = 0.45;
+// Figures (cash, the decade, R&D), the ERA row, EARTH | SPACE and sub-tab
+// names may go further, to 35%, before they would clip at Android's largest
+// text size (200%) on a 320-360 px phone.
+export const FIGURE_FLOOR = 0.35;
 
 function rootPx() {
   return parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
@@ -244,11 +251,11 @@ function useRefit(ref, fit, selector) {
 
 // The hook form: refit when the text changes and on every trigger above.
 // `selector` picks the parts to shrink inside the box; onFit gets the scale.
-export function useFitText(key, selector, onFit) {
+export function useFitText(key, selector, onFit, min = FIT_FLOOR) {
   const ref = useRef(null);
   const fitRef = useRef(null);
   fitRef.current = (box) => {
-    const scale = fitText(box, selector ? [...box.querySelectorAll(selector)] : null);
+    const scale = fitText(box, selector ? [...box.querySelectorAll(selector)] : null, min);
     onFit?.(scale, box);
   };
   const [fit] = useState(() => (box) => fitRef.current?.(box));
@@ -273,15 +280,17 @@ export function CashTicker({ state, cps: given }) {
   // (UI R2, Dec 25, 2026); 360 and 412 px are unchanged.
   const label = "font-pixel text-[0.45rem] max-[339px]:text-[0.4rem] leading-3 text-[var(--game-muted)] whitespace-nowrap";
   const cashLabelFit = useFitText(`${oc}:${space}`, "span");
-  const cashFit = useFitText(money(state.cash));
-  const eraRowFit = useFitText(`${when.month}:${when.year}`, "span");
+  const cashFit = useFitText(money(state.cash), undefined, undefined, FIGURE_FLOOR);
+  const eraRowFit = useFitText(`${when.month}:${when.year}`, "span", undefined, FIGURE_FLOOR);
   const rdLabelFit = useFitText(String(rocks), "span");
-  const rdFit = useFitText(rocks ? money(moonOf(state).have) : rdPoints(state.data));
-  const decadeFit = useFitText(era.decade);
+  const rdFit = useFitText(rocks ? money(moonOf(state).have) : rdPoints(state.data), undefined, undefined, FIGURE_FLOOR);
+  const decadeFit = useFitText(era.decade, undefined, undefined, FIGURE_FLOOR);
+  const rateFit = useFitText(money(cps), undefined, undefined, FIGURE_FLOOR);
+  const rdSmallFit = useFitText(rdPoints(state.data), undefined, undefined, FIGURE_FLOOR);
   return (
     <div data-cash-ticker className="space-y-1">
       <HudTopBar state={state} />
-      <div data-cash-panel data-status-bar className="relative grid grid-cols-[1.2fr_1fr_0.95fr_1.75rem] border-2 border-[var(--game-border-strong)] bg-[var(--game-bg-deep)] shadow-[3px_3px_0_0_#000]">
+      <div data-cash-panel data-status-bar className="relative grid grid-cols-[1.2fr_1fr_0.95fr_28px] border-2 border-[var(--game-border-strong)] bg-[var(--game-bg-deep)] shadow-[3px_3px_0_0_#000]">
         <div data-hud-col="cash" className="min-w-0 px-1.5 py-1">
           {/* One fixed label slot: an Overclock takes it over, so the bar
               never changes height. */}
@@ -298,7 +307,7 @@ export function CashTicker({ state, cps: given }) {
             )}
           </p>
           <p ref={cashFit} data-cash data-exact={fullMoney(state.cash)} className="truncate whitespace-nowrap font-term text-xl leading-6 text-[var(--game-gold,var(--game-accent))] tabular-nums">{money(state.cash)}</p>
-          <p data-cash-rate data-exact={`${fullMoney(cps)}/s`} className="truncate whitespace-nowrap font-term text-base leading-4 text-[var(--game-success)] tabular-nums">
+          <p ref={rateFit} data-cash-rate data-exact={`${fullMoney(cps)}/s`} className="truncate whitespace-nowrap font-term text-base leading-4 text-[var(--game-success)] tabular-nums">
             <span data-cash-rate-value>+{money(cps)}/s</span>
           </p>
         </div>
@@ -315,17 +324,17 @@ export function CashTicker({ state, cps: given }) {
         </div>
         <div data-hud-col={rocks ? "moon" : "rd"} className="min-w-0 border-l-2 border-[var(--game-border)] px-1.5 py-1">
           <p ref={rdLabelFit} className="flex h-3 items-center overflow-hidden">
-            <span data-short={rocks ? undefined : "R&D"} className={label}>{rocks ? "MOON ROCKS" : "R&D POINTS"}</span>
+            <span data-short={rocks ? "ROCKS" : "R&D"} className={label}>{rocks ? "MOON ROCKS" : "R&D POINTS"}</span>
           </p>
           {rocks ? (
             <p ref={rdFit} data-hud-moon className="flex items-center gap-1 truncate whitespace-nowrap font-term text-xl leading-6 text-[var(--game-accent)] tabular-nums">
-              <img src={MOON_ROCKS_ICON} alt="" width={16} height={16} className="pixel-art h-4 w-4 shrink-0" />
+              <img src={MOON_ROCKS_ICON} alt="" width={16} height={16} className="pixel-art h-[16px] w-[16px] shrink-0" />
               {money(moonOf(state).have).replace(/^\$/, "")}
             </p>
           ) : (
             <p ref={rdFit} aria-hidden="true" className="truncate whitespace-nowrap font-term text-xl leading-6 text-[var(--game-accent)] tabular-nums">{rdPoints(state.data)}</p>
           )}
-          <p data-rd-points aria-label={`R&D points: ${rdPoints(state.data)}`} className="truncate whitespace-nowrap font-term text-base leading-4 text-[var(--game-muted)] tabular-nums">R&amp;D {rdPoints(state.data)}</p>
+          <p ref={rdSmallFit} data-rd-points aria-label={`R&D points: ${rdPoints(state.data)}`} className="truncate whitespace-nowrap font-term text-base leading-4 text-[var(--game-muted)] tabular-nums">R&amp;D {rdPoints(state.data)}</p>
         </div>
         {/* Its own narrow column, so the hint bulb and the help mark never
             cover a figure. */}
@@ -397,6 +406,13 @@ export function Embedded({ children }) {
 // button is at least 48 x 48; on a narrow phone or with large text the row
 // wraps onto a second line, so no floor is ever off screen. HQ itself is
 // reached by the HQ bottom tab only (Dec 10, 2026: one trigger per place).
+// The page title shrinks before it would run under BACK at a large phone
+// text size (Dec 30, 2026).
+function ScreenTitle({ title }) {
+  const ref = useFitText(String(title), undefined, undefined, FIGURE_FLOOR);
+  return <h1 ref={ref} className="title-glow overflow-hidden whitespace-pre-line font-pixel text-sm leading-6 text-[var(--game-accent)]">{title}</h1>;
+}
+
 function Breadcrumb({ title }) {
   const { state } = useGameState();
   const location = useLocation();
@@ -408,7 +424,9 @@ function Breadcrumb({ title }) {
       {floorLinks().map((f) => {
         const current = f.id === here;
         const locked = f.id === "bench" && !benchBuilt;
-        const base = "inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center border-2 px-1 font-pixel text-[0.55rem]";
+        // px, not rem: at a large phone text size the floor chips grew to fill
+        // the screen (Dec 30, 2026). Same sizes at 100%.
+        const base = "inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center border-2 px-[4px] font-pixel text-[0.55rem]";
         if (locked) {
           return (
             <span key={f.id} data-floor-link={f.id} data-floor-locked="" aria-disabled="true" title={`${f.label} ${f.title}: not built yet`} className={`${base} border-[var(--game-border)] text-[var(--game-dim)] opacity-50`}>
@@ -466,7 +484,7 @@ export default function ScreenShell({ title, subtitle, children, backTo, titleIc
                 />
               )}
               <div className="min-w-0">
-                <h1 className="title-glow whitespace-pre-line font-pixel text-sm leading-6 text-[var(--game-accent)]">{title}</h1>
+                <ScreenTitle title={title} />
                 {subtitle && <p className="mt-2 font-term text-lg leading-6 text-[var(--game-muted)]">{subtitle}</p>}
               </div>
             </div>
@@ -511,7 +529,8 @@ export function TabLabel({ text, short, keepSize = false }) {
       const shrink = (label, floor) => {
         apply(label, "");
         const start = parseFloat(getComputedStyle(el).fontSize) || 8;
-        low = start * FIT_FLOOR;
+        // 35% here: five PROGRESS names share one row at 200% text.
+        low = start * FIGURE_FLOOR;
         const min = floor ?? low;
         let size = start;
         apply(label, size);
@@ -600,7 +619,9 @@ export function SubTabs({ tabs, active, onPick, name = "menu", keepSize = false 
           aria-disabled={tab.locked ? "true" : undefined}
           data-sub-tab={tab.id}
           onClick={() => !tab.locked && onPick(tab.id)}
-          className={`relative min-h-12 min-w-0 border-2 ${tabs.length === 5 ? "px-1" : "px-1.5"} py-1 text-center font-pixel text-[0.5rem] leading-4 shadow-[3px_3px_0_0_#000] ${
+          // Padding and height in px so a large phone text size leaves the
+          // name its room (Dec 30, 2026). Same sizes at 100%.
+          className={`relative min-h-[48px] min-w-0 border-2 ${tabs.length === 5 ? "px-[4px]" : "px-[6px]"} py-[4px] text-center font-pixel text-[0.5rem] leading-4 shadow-[3px_3px_0_0_#000] ${
             tab.locked
               ? "cursor-not-allowed border-[var(--game-border)] text-[var(--game-dim)]"
               : active === tab.id

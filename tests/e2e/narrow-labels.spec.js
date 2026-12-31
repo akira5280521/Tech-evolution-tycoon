@@ -180,28 +180,37 @@ for (const scale of [1, 1.15, 1.3, 1.5, 2]) {
       await tipsOff(page);
       await page.waitForTimeout(300);
       if (scale !== 1) await zoomText(page, scale);
-      // The money bar's labels and figures (long era names may ellipsize by
-      // design), and the five tab names.
-      // Up to 150% everything fits. At 200% (Android's largest) the five tab
-      // names, PROGRESS and the cash label still fit; the big figures and the
-      // Space-only MOON ROCKS label can still clip at 320-360 px, and so can
-      // the five PROGRESS names (follow-up).
-      const hud = scale <= 1.5
-        ? "[data-hud-col] > p:not([data-era-name]):not([data-rd-points]):not([data-cash-rate])"
-        : "[data-hud-col='cash'] > p:first-child";
-      await expect.poll(() => clipped(page, `${hud}, nav [data-tab-label]`), { timeout: 5000 }).toEqual([]);
+      // The money bar's labels, figures and small lines (long era names may
+      // ellipsize by design), and the five tab names.
+      // The money bar's labels, figures and small lines (long era names may
+      // ellipsize by design), the EARTH | SPACE switch, the five tab names and the status
+      // line under them, at every size up to Android's largest (200%).
+      const hud = "[data-hud-col] > p:not([data-era-name])";
+      await expect.poll(() => clipped(page, `${hud}, [data-world-name], nav [data-tab-label], [data-status-footer]`), { timeout: 5000 }).toEqual([]);
+      // Tab names stay on one line, so the tab bar doesn't grow.
+      const lines = await page.locator("nav [data-tab-label]").evaluateAll((els) => els.map((e) => {
+        const r = document.createRange();
+        r.selectNodeContents(e);
+        return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size;
+      }));
+      expect(Math.max(...lines), "tab names on one line").toBeLessThanOrEqual(1);
+      // The switch stays clear of the alert badge.
+      const [sw, badge] = await Promise.all([page.locator("[data-world-toggle]").boundingBox(), page.locator("[data-hud-alert]").boundingBox()]);
+      if (sw && badge) expect(sw.x + sw.width, "switch clear of the badge").toBeLessThanOrEqual(badge.x + 1);
       const names = await page.locator("nav [data-tab]").evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")));
       expect(names).toEqual(["FACTORY", "R&D LAB", "HQ HUB", "UPGRADES", "MORE"]);
       const quiet = "[data-sonner-toaster], [data-tip] { display: none !important; }";
-      if (w === 360) await page.screenshot({ path: test.info().outputPath(`zoom-${scale}-${w}.png`), clip: { x: 0, y: 0, width: w, height: 220 }, style: quiet });
-      if (w === 360) await page.screenshot({ path: test.info().outputPath(`zoom-nav-${scale}-${w}.png`), clip: { x: 0, y: h - 110, width: w, height: 110 }, style: quiet });
+      if (w !== 412) await page.screenshot({ path: test.info().outputPath(`zoom-${scale}-${w}.png`), clip: { x: 0, y: 0, width: w, height: 220 }, style: quiet });
+      if (w !== 412) await page.screenshot({ path: test.info().outputPath(`zoom-nav-${scale}-${w}.png`), clip: { x: 0, y: h - 110, width: w, height: 110 }, style: quiet });
       // PROGRESS: RUNS / RECORDS / MUSEUM ...
       await page.goto("/progress#museum");
       await page.locator("[data-sub-tabs='progress']").waitFor();
-      // (Up to 150%; at 200% five PROGRESS names can still clip at 320-360 px.)
-      if (scale <= 1.5) await expect.poll(() => clipped(page, "[data-sub-tabs='progress'] [data-tab-label]"), { timeout: 5000 }).toEqual([]);
+      await expect.poll(() => clipped(page, "[data-sub-tabs='progress'] [data-tab-label], header h1"), { timeout: 5000 }).toEqual([]);
+      // The page title stays clear of BACK.
+      const [title, back] = await Promise.all([page.locator("header h1").boundingBox(), page.locator("header [data-back], header a:has-text('BACK'), header button:has-text('BACK')").first().boundingBox()]);
+      if (title && back) expect(title.x + title.width, "title clear of BACK").toBeLessThanOrEqual(back.x + 1);
       await expect(page.locator("[data-sub-tabs='progress'] [data-sub-tab='museum']")).toHaveAttribute("aria-label", "MUSEUM");
-      if (w === 360) await page.screenshot({ path: test.info().outputPath(`zoom-progress-${scale}-${w}.png`), clip: { x: 0, y: 150, width: w, height: 200 }, style: "[data-sonner-toaster], [data-tip] { display: none !important; }" });
+      if (w !== 412) await page.screenshot({ path: test.info().outputPath(`zoom-progress-${scale}-${w}.png`), clip: { x: 0, y: 150, width: w, height: 200 }, style: "[data-sonner-toaster], [data-tip] { display: none !important; }" });
       expectClean(seen);
     });
   }

@@ -205,8 +205,9 @@ export default function GameScreen() {
             buyMode={buyMode}
             setBuyMode={(mode) => {
               setBuyMode(mode);
-              // Tapping the amount button is the action, whichever amount it shows.
-              if (currentTutorialStep(state)?.id === "modes") tutorialNext("modes");
+              // The step finishes once the amount is back at X1, so the rest of
+              // the tutorial never runs on X10 (OnePlus 15 playtest, Dec 30, 2026).
+              if (currentTutorialStep(state)?.id === "modes" && mode === "x1") tutorialNext("modes");
             }}
             canRunAll={canRunAll}
             onRunAll={runAll}

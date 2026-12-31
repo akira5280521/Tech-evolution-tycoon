@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "@tanstack/react-router";
 import { currentCoach, stepTarget, stepText } from "@/lib/tutorial";
 
 const PAD = 6;
@@ -10,7 +11,29 @@ function readRect(selector) {
   if (!el) return null;
   const r = el.getBoundingClientRect();
   if (r.width === 0 && r.height === 0) return null;
-  return { top: r.top, left: r.left, width: r.width, height: r.height, el };
+  // A target inside the sticky money bar (the buy-amount button) is always
+  // on screen; anything else can slide under it.
+  const inHud = !!el.closest?.("[data-sticky-hud]");
+  return { top: r.top, left: r.left, width: r.width, height: r.height, el, inHud };
+}
+
+// The band of the screen a target can really be seen and tapped in: below the
+// sticky money bar and above the bottom tab bar.
+function screenBand() {
+  const root = getComputedStyle(document.documentElement);
+  const hud = parseFloat(root.getPropertyValue("--hud-h")) || 0;
+  const bar = parseFloat(root.getPropertyValue("--tabbar-h"));
+  return { top: hud, bottom: window.innerHeight - (Number.isFinite(bar) ? bar : 0) };
+}
+
+// Whether the player can see and tap the target right now (Dec 30, 2026:
+// on a phone, RUN IT stayed pinned over the list while the camp scrolled
+// away, and GO 8/13 sat behind the tab bar at 412x915).
+function targetShown(rect) {
+  if (!rect) return false;
+  const band = screenBand();
+  const top = rect.inHud ? 0 : band.top;
+  return rect.top + rect.height > top + 4 && rect.top < band.bottom - 4;
 }
 
 function prefersReducedMotion() {
@@ -23,14 +46,14 @@ function prefersReducedMotion() {
 
 // Keep the bubble on screen and off the thing the player has to tap. In
 // landscape the tab bar sits on the left, so the bubble starts to the right of it.
-function placeBubble({ rect, bubbleH, vw, vh, floor, width, minLeft }) {
+function placeBubble({ rect, bubbleH, vw, vh, floor, width, minLeft, ceiling = 8 }) {
   const gap = GAP;
   const maxLeft = Math.max(minLeft, vw - width - 12);
   const leftOf = (target) => {
     if (!target) return Math.max(minLeft, (vw - width) / 2);
     return Math.min(Math.max(minLeft, target.left + target.width / 2 - width / 2), maxLeft);
   };
-  if (!rect) return { top: Math.max(8, Math.min((floor - bubbleH) / 2, Math.max(8, floor - bubbleH))), left: leftOf(null) };
+  if (!rect) return { top: Math.max(ceiling, Math.min((floor - bubbleH) / 2, Math.max(ceiling, floor - bubbleH))), left: leftOf(null) };
   // A short landscape screen has no room to stack a tall bubble under a
   // control. Park it beside a narrow target (the picture, BUY, Hire) instead.
   if (vh < 500 && rect.width < 220 && rect.left + rect.width + gap + 200 < vw - 12) {
@@ -42,18 +65,18 @@ function placeBubble({ rect, bubbleH, vw, vh, floor, width, minLeft }) {
   const below = rect.top + rect.height + PAD + gap;
   const above = rect.top - PAD - gap - bubbleH;
   const overlaps = (top) => top < rect.top + rect.height + PAD && top + bubbleH > rect.top - PAD;
-  const fits = (top) => top >= 8 && top + bubbleH <= floor && !overlaps(top);
+  const fits = (top) => top >= ceiling && top + bubbleH <= floor && !overlaps(top);
   let top = rect.top + rect.height / 2 < vh / 2 ? below : above;
   if (!fits(top)) {
     const alt = top === below ? above : below;
     if (fits(alt)) top = alt;
   }
   if (!fits(top)) {
-    const spaceAbove = rect.top - PAD - gap - 8;
+    const spaceAbove = rect.top - PAD - gap - ceiling;
     const spaceBelow = floor - (rect.top + rect.height + PAD + gap);
     top = spaceBelow >= spaceAbove ? below : above;
   }
-  top = Math.max(8, Math.min(top, Math.max(8, floor - bubbleH)));
+  top = Math.max(ceiling, Math.min(top, Math.max(ceiling, floor - bubbleH)));
   return { top, left: leftOf(rect) };
 }
 
@@ -69,6 +92,22 @@ export default function CoachMark({ state, onNext, onSkip }) {
   const bubbleRef = useRef(null);
   const [bubbleH, setBubbleH] = useState(160);
   const scrolledFor = useRef(null);
+  const navigate = useNavigate();
+  const location = useLocation();
+  // Off its target (scrolled away, or another screen) the card shrinks to a
+  // pill. `settled` gives a new step a moment to find its target first, and
+  // `expanded` is the pill tapped on a screen with no way back.
+  const stepKey = step ? `${step.id}:${selector || ""}` : "";
+  const [settled, setSettled] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [pinTick, setPinTick] = useState(0);
+  useEffect(() => {
+    setSettled(false);
+    setExpanded(false);
+    if (!stepKey) return undefined;
+    const t = setTimeout(() => setSettled(true), 700);
+    return () => clearTimeout(t);
+  }, [stepKey]);
 
   // Follow the target as the page scrolls, rotates or reflows. The selector
   // changes mid-step when the thing to tap changes (picture, then a button).
@@ -112,29 +151,61 @@ export default function CoachMark({ state, onNext, onSkip }) {
   // Bring the target into view when a step starts. A second pass runs after the
   // tab bar restores scroll (it jumps back to the top a moment after navigation)
   // so a short landscape screen doesn't leave the target under the bubble.
+  // Since Dec 30, 2026 the target ends up fully inside the band between the
+  // sticky money bar and the tab bar (MATERIALS 6/13 slid under the money bar;
+  // GO 8/13 sat behind the tab bar at 412x915), checked a few times while
+  // images load and the tab bar restores scroll.
   useEffect(() => {
     if (!step) return undefined;
-    const key = `${step.id}:${selector || ""}`;
-    const pin = () => {
+    const key = `${step.id}:${selector || ""}:${location.pathname}:${pinTick}`;
+    const pin = (last) => {
       const found = readRect(selector);
       if (!found) return;
       const r = found.el.getBoundingClientRect();
-      const hud = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hud-h")) || 0;
+      const band = screenBand();
       if (window.innerHeight < 500) {
-        const desired = hud + 8;
+        const desired = band.top + 8;
         if (Math.abs(r.top - desired) > 12) window.scrollBy({ top: r.top - desired, behavior: "auto" });
         return;
       }
       if (scrolledFor.current === key) return;
-      scrolledFor.current = key;
-      if (r.top < 80 || r.bottom > window.innerHeight - 200) {
-        found.el.scrollIntoView({ block: "center", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      // A target in the money bar can't scroll; it is always shown.
+      if (found.inHud) {
+        scrolledFor.current = key;
+        return;
       }
+      const top = band.top + 8;
+      const bottom = band.bottom - 12;
+      // Done when the target is in the band and the card fits above or
+      // below it there. On a 320x640 phone a target in the middle of the band
+      // leaves no room either side, so the card covered it (BUY 2/13).
+      const bh = bubbleRef.current?.offsetHeight || 180;
+      const room = r.top - PAD - GAP - bh >= top || r.bottom + PAD + GAP + bh <= bottom;
+      if (r.top >= top && r.bottom <= bottom && room) {
+        // Checked again by the later passes: the tab bar may still restore
+        // scroll after this.
+        if (last) scrolledFor.current = key;
+        return;
+      }
+      // Bring the target up to just under the money bar, with the card
+      // below it (or as high as the page goes).
+      window.scrollBy({ top: r.top - (top + PAD), behavior: "auto" });
+      if (last) scrolledFor.current = key;
     };
-    pin();
-    const later = setTimeout(pin, 450);
-    return () => clearTimeout(later);
-  }, [step, selector]);
+    // The player's own scrolling wins: stop pinning once they touch the page.
+    let touched = false;
+    const mine = () => {
+      touched = true;
+    };
+    window.addEventListener("wheel", mine, { passive: true });
+    window.addEventListener("touchmove", mine, { passive: true });
+    const timers = [0, 450, 1000, 1600, 2400].map((ms, i, all) => setTimeout(() => !touched && pin(i === all.length - 1), ms));
+    return () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener("wheel", mine);
+      window.removeEventListener("touchmove", mine);
+    };
+  }, [step, selector, location.pathname, pinTick]);
 
   useLayoutEffect(() => {
     if (bubbleRef.current) setBubbleH(bubbleRef.current.offsetHeight);
@@ -159,11 +230,56 @@ export default function CoachMark({ state, onNext, onSkip }) {
   }
   const width = Math.min(vw - minLeft - 12, 380);
   const floor = vh - barH;
-  const placed = placeBubble({ rect, bubbleH, vw, vh, floor, width, minLeft });
+  const hudH = typeof document !== "undefined" ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hud-h")) || 0 : 0;
+  // Keep the card off the sticky money bar too, unless the target is in it.
+  const ceiling = rect?.inHud ? 8 : Math.max(8, hudH + 8);
+  let placed = placeBubble({ rect, bubbleH, vw, vh, floor, width, minLeft, ceiling });
+  // No room beside the target below the money bar (it is at the end of a
+  // short page): going over the money bar beats covering the target.
+  const covers = (p) => rect && p.top < rect.top + rect.height + PAD && p.top + bubbleH > rect.top - PAD;
+  if (covers(placed) && ceiling > 8) placed = placeBubble({ rect, bubbleH, vw, vh, floor, width, minLeft, ceiling: 8 });
   const { top, left } = placed;
 
   const n = coach.index;
   const total = coach.total;
+  const away = !!selector && (!rect || !targetShown(rect));
+  const pill = settled && away && !(expanded && !rect);
+  const backHome = () => {
+    setExpanded(false);
+    if (step.home && location.pathname !== step.home) {
+      navigate({ to: step.home });
+    } else if (!rect) {
+      setExpanded(true);
+      return;
+    }
+    scrolledFor.current = null;
+    setPinTick((t) => t + 1);
+  };
+  if (pill) {
+    // The pill takes the place of the status line under the tab bar
+    // ("Offline earning ... Next: ..."), which is only text, so it covers no
+    // control on any screen. Without that line (landscape), it floats above
+    // the bottom edge on the right.
+    const foot = typeof document !== "undefined" ? document.querySelector("[data-status-footer]")?.getBoundingClientRect() : null;
+    // From the top of that line to the bottom edge (the phone's gesture bar
+    // space below it included), so it never reaches the tab buttons.
+    const style = foot && foot.height
+      ? { top: foot.top, left: foot.left, width: foot.width, height: Math.max(foot.height, vh - foot.top) }
+      : { top: Math.max(8, vh - 56), right: 12, minHeight: 48 };
+    return (
+      <button
+        type="button"
+        data-coach={step.id}
+        data-coach-pill
+        aria-label={`Tutorial step ${n} of ${total}: ${step.title}. Show me.`}
+        onClick={backHome}
+        className="fixed z-40 flex items-center justify-center border-2 border-[var(--game-accent)] bg-[var(--game-card)] px-3 font-pixel text-[0.5rem] leading-4 text-[var(--game-accent)]"
+        style={style}
+      >
+        TUTORIAL {n}/{total} · SHOW ME
+      </button>
+    );
+  }
   return (
     <>
       {rect ? (
@@ -188,6 +304,7 @@ export default function CoachMark({ state, onNext, onSkip }) {
         aria-live="polite"
         aria-label={`Tutorial step ${n} of ${total}: ${step.title}`}
         data-coach={step.id}
+        data-coach-side={top + bubbleH / 2 < vh / 2 ? "top" : "bottom"}
         className="fixed z-40 border-4 border-[var(--game-accent)] bg-[var(--game-card)] p-3 shadow-[6px_6px_0_0_#000]"
         style={{ top, left, width }}
       >

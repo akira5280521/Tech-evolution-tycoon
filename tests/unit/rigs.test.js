@@ -6,7 +6,7 @@ import { money } from "../../src/lib/gameConfig.js";
 import { migrateSave, SAVE_VERSION } from "../../src/lib/gameSave.js";
 import { blankMeta, snapshotMeta } from "../../src/lib/empire.js";
 import { benchStock } from "../../src/lib/facilities.js";
-import { TUTORIAL_STEPS, currentTutorialStep, stepNumber } from "../../src/lib/tutorial.js";
+import { TUTORIAL_STEPS, currentTutorialStep, stepNumber, stepText } from "../../src/lib/tutorial.js";
 import {
   RIGS_CAP,
   autoRigName,
@@ -163,7 +163,8 @@ test("the hq-go tutorial step sits after hq, before servers, and is step 8 of 13
   assert.ok(ids.indexOf("hq-go") < ids.indexOf("servers"));
   const step = TUTORIAL_STEPS.find((s) => s.id === "hq-go");
   assert.equal(step.title, "GO");
-  assert.equal(step.text, "Each card is a floor, and the lobby grows as you head in. The HARDWARE floor holds your plants. Tap GO on RESEARCH SERVERS.");
+  // Names the floor card the GO button is on (Dec 30, 2026).
+  assert.equal(stepText(step, {}), "Each card is a floor, and the lobby grows as you head in. Scroll to 4F MACHINE ROOM & DATA CENTER and tap its GO > button. Your research machines are there.");
   assert.equal(step.target, "[data-action='go-servers']");
   assert.equal(stepNumber(step), 8);
   assert.equal(TUTORIAL_STEPS.length, 13);

@@ -134,6 +134,55 @@ function HudTopBar({ state }) {
   );
 }
 
+// Fit text to its box at any font size. The Android app follows the phone's
+// font scale (MainActivity text zoom up to 200%), so a label that fits at 100%
+// can clip at 115-130% ("EARTH CA", "UPGRAD": OnePlus 15, Dec 30, 2026).
+// When the box overflows, step the font of the given parts down (never
+// below minRatio of their size); at 100% nothing overflows and nothing
+// changes. Line heights are fixed, so rows keep their height.
+export function fitText(box, parts, minRatio = 0.6) {
+  if (!box) return;
+  const targets = parts && parts.length ? parts : [box];
+  if (targets.some((el) => el.style.fontSize)) for (const el of targets) el.style.fontSize = "";
+  if (box.scrollWidth <= box.clientWidth + 0.5) return;
+  const base = targets.map((el) => parseFloat(getComputedStyle(el).fontSize) || 0);
+  for (let step = 1; step <= 12 && box.scrollWidth > box.clientWidth + 0.5; step++) {
+    const scale = Math.max(minRatio, 1 - step * 0.04);
+    targets.forEach((el, n) => {
+      if (base[n]) el.style.fontSize = `${(base[n] * scale).toFixed(2)}px`;
+    });
+    if (scale === minRatio) break;
+  }
+}
+
+// The hook form: refit when the text changes, the window resizes or the
+// fonts finish loading. `selector` picks the parts to shrink inside the box.
+export function useFitText(key, selector) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const box = ref.current;
+    if (box) fitText(box, selector ? [...box.querySelectorAll(selector)] : null);
+  }, [key, selector]);
+  useEffect(() => {
+    const run = () => {
+      const box = ref.current;
+      if (box) fitText(box, selector ? [...box.querySelectorAll(selector)] : null);
+    };
+    window.addEventListener("resize", run);
+    let alive = true;
+    try {
+      document.fonts?.ready?.then(() => alive && run());
+    } catch {
+      // no font loading API: the resize refit is enough
+    }
+    return () => {
+      alive = false;
+      window.removeEventListener("resize", run);
+    };
+  }, [selector]);
+  return ref;
+}
+
 export function CashTicker({ state, cps: given }) {
   // Space on screen (Space Age C2): Space's cash and its businesses' income;
   // Earth's plants are paused, so their share isn't in it. The era and month
@@ -147,6 +196,11 @@ export function CashTicker({ state, cps: given }) {
   // Below 340 px the labels drop to 0.4rem so "R&D POINTS" keeps its last S
   // (UI R2, Dec 25, 2026); 360 and 412 px are unchanged.
   const label = "font-pixel text-[0.45rem] max-[339px]:text-[0.4rem] leading-3 text-[var(--game-muted)] whitespace-nowrap";
+  const cashLabelFit = useFitText(`${oc}:${space}`, "span");
+  const cashFit = useFitText(money(state.cash));
+  const eraRowFit = useFitText(`${when.month}:${when.year}`, "span");
+  const rdLabelFit = useFitText(String(rocks), "span");
+  const rdFit = useFitText(rocks ? money(moonOf(state).have) : rdPoints(state.data));
   return (
     <div data-cash-ticker className="space-y-1">
       <HudTopBar state={state} />
@@ -154,7 +208,7 @@ export function CashTicker({ state, cps: given }) {
         <div data-hud-col="cash" className="min-w-0 px-1.5 py-1">
           {/* One fixed label slot: an Overclock takes it over, so the bar
               never changes height. */}
-          <p className="flex h-3 items-center gap-1 overflow-hidden">
+          <p ref={cashLabelFit} className="flex h-3 items-center gap-1 overflow-hidden">
             {oc ? (
               <span data-overclock aria-label={`Overclocked x1.5, ${Math.ceil((state.lab.overclockUntil - Date.now()) / 60000)} min left`} className={`${label} text-[var(--game-accent)]`}>OC x1.5 · {Math.ceil((state.lab.overclockUntil - Date.now()) / 60000)}m</span>
             ) : (
@@ -165,7 +219,7 @@ export function CashTicker({ state, cps: given }) {
               </>
             )}
           </p>
-          <p data-cash data-exact={fullMoney(state.cash)} className="truncate whitespace-nowrap font-term text-xl leading-6 text-[var(--game-gold,var(--game-accent))] tabular-nums">{money(state.cash)}</p>
+          <p ref={cashFit} data-cash data-exact={fullMoney(state.cash)} className="truncate whitespace-nowrap font-term text-xl leading-6 text-[var(--game-gold,var(--game-accent))] tabular-nums">{money(state.cash)}</p>
           <p data-cash-rate data-exact={`${fullMoney(cps)}/s`} className="truncate whitespace-nowrap font-term text-base leading-4 text-[var(--game-success)] tabular-nums">
             <span data-cash-rate-value>+{money(cps)}/s</span>
           </p>
@@ -173,7 +227,7 @@ export function CashTicker({ state, cps: given }) {
         {/* Below 340 px the ERA column trims its padding and gap so "Dec 2019" fits
             (Dec 25, 2026); 360 and 412 px keep px-1.5 and gap-1. */}
         <div data-hud-col="era" className="min-w-0 border-l-2 border-[var(--game-border)] px-1.5 max-[339px]:px-1 py-1">
-          <p data-era-row className="flex h-3 items-center gap-1 max-[339px]:gap-0.5 overflow-hidden">
+          <p ref={eraRowFit} data-era-row className="flex h-3 items-center gap-1 max-[339px]:gap-0.5 overflow-hidden">
             <span className={label}>ERA</span>
             <span data-calendar-month data-month={when.month} className={`${label} text-[var(--game-fg)]`}>{monthName(when.month)} {when.year}</span>
           </p>
@@ -181,16 +235,16 @@ export function CashTicker({ state, cps: given }) {
           <p data-era-name className="truncate whitespace-nowrap font-term text-base leading-4 text-[var(--game-muted)]">{era.name}</p>
         </div>
         <div data-hud-col={rocks ? "moon" : "rd"} className="min-w-0 border-l-2 border-[var(--game-border)] px-1.5 py-1">
-          <p className="flex h-3 items-center overflow-hidden">
+          <p ref={rdLabelFit} className="flex h-3 items-center overflow-hidden">
             <span className={label}>{rocks ? "MOON ROCKS" : "R&D POINTS"}</span>
           </p>
           {rocks ? (
-            <p data-hud-moon className="flex items-center gap-1 truncate whitespace-nowrap font-term text-xl leading-6 text-[var(--game-accent)] tabular-nums">
+            <p ref={rdFit} data-hud-moon className="flex items-center gap-1 truncate whitespace-nowrap font-term text-xl leading-6 text-[var(--game-accent)] tabular-nums">
               <img src={MOON_ROCKS_ICON} alt="" width={16} height={16} className="pixel-art h-4 w-4 shrink-0" />
               {money(moonOf(state).have).replace(/^\$/, "")}
             </p>
           ) : (
-            <p aria-hidden="true" className="truncate whitespace-nowrap font-term text-xl leading-6 text-[var(--game-accent)] tabular-nums">{rdPoints(state.data)}</p>
+            <p ref={rdFit} aria-hidden="true" className="truncate whitespace-nowrap font-term text-xl leading-6 text-[var(--game-accent)] tabular-nums">{rdPoints(state.data)}</p>
           )}
           <p data-rd-points aria-label={`R&D points: ${rdPoints(state.data)}`} className="truncate whitespace-nowrap font-term text-base leading-4 text-[var(--game-muted)] tabular-nums">R&amp;D {rdPoints(state.data)}</p>
         </div>

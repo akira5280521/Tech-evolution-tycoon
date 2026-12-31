@@ -114,11 +114,13 @@ test("ROOM STATUS: helper contrast, red when 0 of a need, dimmed when 0 of nothi
   expectClean(errs);
 });
 
-test("news ticker: three-step edge fade on the moving track", async ({ page }) => {
+// Widened to four 4 px steps (16 px) on Dec 30, 2026, so half letters at the
+// edges fade out instead of looking clipped.
+test("news ticker: stepped 16 px edge fade on the moving track", async ({ page }) => {
   const errs = await go(page, "/", roomSave(1990, {}));
   const mask = await page.locator(".news-ticker-track").first().evaluate((el) => getComputedStyle(el).maskImage || getComputedStyle(el).webkitMaskImage);
-  expect(mask).toContain("0.33");
-  expect(mask).toContain("0.66");
+  for (const step of ["0.2", "0.4", "0.6", "0.8"]) expect(mask).toContain(step);
+  expect(mask).toContain("16px");
   expect(mask).not.toContain("transparent");
   expectClean(errs);
 });

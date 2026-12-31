@@ -26,9 +26,13 @@ test("a new player walks all 13 steps and the starter goals take over", async ({
   const mode = async () => (await page.locator("[data-buy-modes]").innerText()).replace(/\s+/g, " ");
   const first = await mode();
   await page.click("[data-buy-modes]");
-  await expect.poll(() => coachStep(page)).toBe("hire");
+  // Step 3 now finishes only back at X1, so onboarding never continues on
+  // X10 (OnePlus 15 playtest, Dec 30, 2026).
+  await expect(page.locator("[data-coach='modes']")).toContainText("Keep tapping it until it says X1 again");
+  expect(await coachStep(page)).toBe("modes");
   for (let i = 0; i < 12 && (await mode()) !== first; i++) await page.click("[data-buy-modes]");
   expect(await mode(), "the amount button cycles back to the start").toBe(first);
+  await expect.poll(() => coachStep(page)).toBe("hire");
 
   await buy("timber", 3);
   await page.click('[data-hire="timber"]');

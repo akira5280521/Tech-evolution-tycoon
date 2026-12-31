@@ -8,8 +8,9 @@
 //
 // The tutorial adds no money or speed; it only explains.
 
-import { BUSINESSES, costOf, eraOpen, managerNeed } from "./gameConfig.js";
-import { HUB_LABEL } from "./hub.js";
+import { BUSINESSES, costOf, eraOpen, managerNeed, money } from "./gameConfig.js";
+import { HUB_LABEL, HUB_ROUTE } from "./hub.js";
+import { HQ_DIRECTORY } from "./hqFloors.js";
 import { FIRST_RESEARCH_ID } from "./research.js";
 import { STARTER_PART_ID, facilityUnlocked } from "./facilities.js";
 import { earthBiz, earthLifetime } from "./world.js";
@@ -44,22 +45,33 @@ export const TUTORIAL_STEPS = [
     title: "RUN IT",
     text: "Tap the Timber Camp picture to run the business. The bar fills, then it pays you cash.",
     target: '[data-tile="timber"]',
+    // The screen the step lives on: away from it, the card shrinks to a pill
+    // that brings the player back (Dec 30, 2026).
+    home: "/",
     done: (s) => earthLifetime(s) > 0 || (s.careerEarnings || 0) > 0,
   },
   {
     id: "buy",
     title: "BUY",
+    // Copy tightened after the OnePlus 15 playtest (Dec 30, 2026): say which
+    // button, which business and which number.
     text: (s) => (canAfford(s, "timber")
-      ? "Tap BUY to get another one of this business. It spends cash, the big CASH number, not what you earned this run."
-      : "Tap the picture again until BUY lights up. BUY spends cash, the big CASH number, not what you earned this run."),
+      ? "Tap BUY to buy one more Timber Camp. BUY uses your CASH (top left)."
+      : "Tap the Timber Camp picture until BUY lights up. BUY uses your CASH (top left)."),
+    home: "/",
     target: (s) => (canAfford(s, "timber") ? '[data-buy="timber"]' : '[data-tile="timber"]'),
     done: (s) => ownedOf(s, "timber") >= 2,
   },
   {
     id: "modes",
     title: "HOW MANY",
-    text: "Tap the buy button to change how many you buy per tap: X1, X10, X25, X50, X75, X100, then MAX, which spends all your cash.",
+    // Finishes when the amount is back at X1 (GameScreen), so the rest of the
+    // tutorial never runs on X10: Paper Mill read "BUY ×10 $1.62K" (Dec 30).
+    text: (s) => (String(s?.buyMode || "x1") === "x1"
+      ? "The X1 button sets how many each BUY tap gets: X10, X25, X50, X75, X100, then MAX (all your cash). Tap it now."
+      : `Now ${String(s.buyMode).toUpperCase()}. Keep tapping it until it says X1 again, so BUY gets one at a time.`),
     target: "[data-buy-modes]",
+    home: "/",
   },
   {
     id: "hire",
@@ -67,14 +79,17 @@ export const TUTORIAL_STEPS = [
     text: (s) => {
       const index = indexOf("timber");
       const owned = ownedOf(s, "timber");
-      if (owned < managerNeed(index)) {
+      const need = managerNeed(index);
+      if (owned < need) {
         return canAfford(s, "timber")
-          ? "Tap BUY until you own 5. Then Hire spends cash, and a manager runs this business for you."
-          : "Tap the picture until BUY lights up. You need 5 of this business, then a manager runs it for you.";
+          ? `Tap BUY until you own ${need} Timber Camps (you have ${owned}). Then you can hire a manager.`
+          : `Tap the Timber Camp picture until BUY lights up. At ${need} Timber Camps (you have ${owned}) you can hire a manager.`;
       }
-      if ((s?.cash || 0) < managerCash(s, index)) return "Tap the picture to earn cash, then tap Hire. Hire spends the CASH number, not what you earned this run.";
-      return "Tap Hire. It spends cash, and a manager runs this business for you.";
+      const price = money(managerCash(s, index));
+      if ((s?.cash || 0) < managerCash(s, index)) return `Tap the Timber Camp picture to earn cash. When CASH reaches ${price}, tap Hire.`;
+      return `Tap Hire. It costs ${price} of your CASH, and the manager runs Timber Camp for you.`;
     },
+    home: "/",
     target: (s) => {
       const index = indexOf("timber");
       if (ownedOf(s, "timber") < managerNeed(index)) return canAfford(s, "timber") ? '[data-buy="timber"]' : '[data-tile="timber"]';
@@ -87,14 +102,20 @@ export const TUTORIAL_STEPS = [
     id: "next",
     title: "NEXT BUSINESS",
     text: (s) => {
+      const owned = ownedOf(s, "timber");
       if (!paperOpen(s)) {
         return canAfford(s, "timber")
-          ? "Tap BUY. At 10 of this business, the next one opens."
-          : "Tap the picture until BUY lights up. At 10 of this business, the next one opens.";
+          ? `Tap BUY until you own 10 Timber Camps (you have ${owned}). At 10, Paper Mill opens.`
+          : `Wait for CASH to grow, then tap BUY until you own 10 Timber Camps (you have ${owned}). At 10, Paper Mill opens.`;
       }
-      if (!canAfford(s, "paper")) return "Tap the Timber Camp picture to earn cash, then tap BUY on the new business. Its manager needs 10, and a different cash price than Timber's 5.";
-      return "Tap BUY on the new business. Its manager needs 10 owned, and a different cash price than Timber's 5.";
+      const paperNeed = managerNeed(indexOf("paper"));
+      const why = `Its manager unlocks at ${paperNeed} Paper Mills. Timber Camp's unlocked at ${managerNeed(indexOf("timber"))} because your first business starts easier.`;
+      const cfg = BUSINESSES[indexOf("paper")];
+      const price = cfg ? money(costOf(cfg, ownedOf(s, "paper"), 1, s)) : "";
+      if (!canAfford(s, "paper")) return `Paper Mill is open. Your manager is earning: when CASH reaches ${price}, tap BUY on Paper Mill. ${why}`;
+      return `Tap BUY on Paper Mill. ${why}`;
     },
+    home: "/",
     target: (s) => {
       if (!paperOpen(s)) return canAfford(s, "timber") ? '[data-buy="timber"]' : '[data-tile="timber"]';
       if (!canAfford(s, "paper")) return '[data-tile="timber"]';
@@ -105,20 +126,27 @@ export const TUTORIAL_STEPS = [
   {
     id: "materials",
     title: "MATERIALS",
-    text: "Tap the wood count up top. This business uses wood that Timber Camp makes, and stops paying if the wood runs out.",
+    text: "Tap the wood count in the MATERIALS panel. Paper Mill turns Timber Camp's wood into paper, and stops paying if the wood runs out.",
     target: "[data-supply]",
+    home: "/",
   },
   {
     id: "hq",
     title: "HEADQUARTERS",
-    text: `Tap ${HUB_LABEL} in the bar below. ${HUB_LABEL} is your company building: one card per department, floor by floor, with the lobby picture on the ground floor between 1F and B1 and the Archives in the basement (B1).`,
+    text: `Tap ${HUB_LABEL} HUB in the bar below. ${HUB_LABEL} is your company building: one card per department, floor by floor, with the lobby picture on the ground floor between 1F and B1 and the Archives in the basement (B1).`,
     target: '[data-tab="hq"]',
     done: (s) => !!(s.tutorial?.opened || []).includes("hq"),
   },
   {
     id: "hq-go",
     title: "GO",
-    text: "Each card is a floor, and the lobby grows as you head in. The HARDWARE floor holds your plants. Tap GO on RESEARCH SERVERS.",
+    // Names the floor card the GO button sits on (hqFloors.js), not the room
+    // behind it (Dec 30, 2026).
+    text: () => {
+      const floor = HQ_DIRECTORY.find((f) => f.id === "plants");
+      return `Each card is a floor, and the lobby grows as you head in. Scroll to ${floor ? `${floor.floor} ${floor.title}` : "the machine room floor"} and tap its GO > button. Your research machines are there.`;
+    },
+    home: HUB_ROUTE,
     target: "[data-action='go-servers']",
     done: (s) => !!(s.tutorial?.opened || []).includes("servers"),
   },
@@ -139,7 +167,7 @@ export const TUTORIAL_STEPS = [
   {
     id: "tech",
     title: "THE TECH TIMELINE",
-    text: "Tap R&D in the bar below, then the TECH tab. TECH lists real inventions to research with R&D points.",
+    text: "Tap R&D LAB in the bar below, then TECH. TECH lists real inventions to research with R&D points.",
     target: '[data-sub-tab="tech"], [data-tab="research"]',
     done: (s) => !!(s.tutorial?.opened || []).includes("tech"),
   },

@@ -12,6 +12,7 @@ import { barWidth, techProgress, timedProgress } from "@/lib/progress";
 import { researchSpeed } from "@/lib/research";
 import { readyDots, tabHasDot } from "@/lib/ready";
 import { ReadyDot } from "./ReadyDot";
+import { useFitText } from "./chrome";
 
 // Five buttons in one row. UI redesign R1 (Andrew, Dec 22, 2026): FACTORY,
 // R&D LAB, HQ HUB, UPGRADES, MORE, in that order, the active one lit gold.
@@ -69,6 +70,21 @@ function StatusLine({ state }) {
       <span data-offline-rate>Offline earning: {money(perHour)}/hr</span>
       {goal ? <span data-status-goal> · {goal}</span> : null}
     </p>
+  );
+}
+
+// A bottom-tab name that shrinks to fit its column when the phone's font
+// scale is up, so UPGRADES never clips to "UPGRAD" (Dec 30, 2026).
+function NavLabel({ label }) {
+  const ref = useFitText(label);
+  return (
+    <span
+      ref={ref}
+      data-tab-label
+      className="w-full min-w-0 overflow-hidden whitespace-nowrap text-center font-pixel text-[0.5rem] max-[339px]:text-[0.45rem] uppercase leading-tight tracking-normal"
+    >
+      {label}
+    </span>
   );
 }
 
@@ -174,12 +190,7 @@ export default function BottomTabs() {
                   size is bumped, the label ellipsizes inside its own column
                   instead of painting over the next tab. Under 360px the label
                   is clipped to the icon and the button name stays on aria-label. */}
-              <span
-                data-tab-label
-                className="w-full min-w-0 text-center font-pixel text-[0.5rem] max-[339px]:text-[0.45rem] uppercase leading-tight tracking-normal"
-              >
-                {tab.label}
-              </span>
+              <NavLabel label={tab.label} />
               <ReadyDot show={tabHasDot(dots, tab.id)} testId={tab.id} />
               {job && job.pct < 100 && (
                 <span data-tab-progress data-pct={job.pct} aria-hidden="true" className="absolute inset-x-2 bottom-0.5 h-1 bg-[var(--game-border)]">

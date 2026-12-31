@@ -32,15 +32,19 @@ test("3F is dimmed and not a link before the workbench is built", async ({ page 
 });
 
 for (const [w, h] of [[320, 640], [412, 915]]) {
-  test(`floor buttons are 48 px, all on screen, and the page never scrolls sideways at ${w}px`, async ({ page }) => {
+  // Since Dec 30, 2026 (#330) 5F to B2 share one row, as the owner asked, so
+  // on a 320 px phone each floor button is about 39 px wide; they stay 48 px
+  // tall and at least 36 px wide, and 48 px wide where the row has room.
+  test(`floor buttons are 48 px tall, in one row, all on screen, and the page never scrolls sideways at ${w}px`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });
     const seen = await open(page, "/warehouse", "late");
     await tipsOff(page);
-    const boxes = await page.locator("[data-floor-bar] [data-floor-link]").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((b) => [b.width, b.height]));
+    const boxes = await page.locator("[data-floor-bar] [data-floor-link]").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((b) => [b.width, b.height, Math.round(b.top)]));
     for (const [bw, bh] of boxes) {
-      expect(bw).toBeGreaterThanOrEqual(48);
+      expect(bw).toBeGreaterThanOrEqual(w >= 412 ? 48 : 36);
       expect(bh).toBeGreaterThanOrEqual(48);
     }
+    expect(new Set(boxes.map((b) => b[2])).size, "one row").toBe(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
     for (const el of await page.locator("[data-floor-bar] [data-floor-link]").all()) await expect(el).toBeInViewport();
     expectClean(seen);

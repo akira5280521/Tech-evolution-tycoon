@@ -184,7 +184,7 @@ for (const scale of [1, 1.15, 1.3, 1.5, 2]) {
       // The money bar's labels, figures and small lines (the era name too), the EARTH | SPACE switch, the five tab names and the status
       // line under them, at every size up to Android's largest (200%).
       const hud = "[data-hud-col] > p";
-      await expect.poll(() => clipped(page, `${hud}, [data-world-name], nav [data-tab-label], [data-status-footer]`), { timeout: 5000 }).toEqual([]);
+      await expect.poll(() => clipped(page, `${hud}, [data-world-name], [data-world-waiting], nav [data-tab-label], [data-status-footer]`), { timeout: 5000 }).toEqual([]);
       // Tab names stay on one line, so the tab bar doesn't grow.
       const lines = await page.locator("nav [data-tab-label]").evaluateAll((els) => els.map((e) => {
         const r = document.createRange();

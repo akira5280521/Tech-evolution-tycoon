@@ -98,13 +98,21 @@ export default function RunsPage() {
               <ItemHelp kind="challenge" id={challenge.id} state={state} name={challenge.name} className="-mr-2 -mt-2.5" />
             </div>
             <p className="mt-2 font-term text-lg leading-6 text-[var(--game-muted)]">{challenge.blurb}</p>
-            <p className="mt-2 font-term text-lg leading-6">
-              Goal: {money(active ? activeChallengeGoal(state) : scaledChallengeGoal(challenge, state))} this run · <span className="text-[var(--game-success)]">+10% all income, forever</span>
+            {/* Two lines, and each breaks only between word pairs, so no word
+                ends up alone on a line (NO BOSSES at 320 px, Dec 31, 2026). */}
+            <p data-challenge-goal className="mt-2 font-term text-lg leading-6">
+              <span className="block">
+                <span className="whitespace-nowrap">Goal: {money(active ? activeChallengeGoal(state) : scaledChallengeGoal(challenge, state))}</span>{" "}
+                <span className="whitespace-nowrap">this run</span>
+              </span>
+              <span className="block text-[var(--game-success)]">
+                <span className="whitespace-nowrap">+10% all</span> <span className="whitespace-nowrap">income, forever</span>
+              </span>
             </p>
             {active && (
-              <p className="mt-1 font-term text-base text-[var(--game-accent)] tabular-nums">
-                This run {money(state.challenge.earnings)} / {money(activeChallengeGoal(state))}
-                {challenge.limitMs ? ` · ${Math.ceil(left / 1000)}s left` : ""}
+              <p data-challenge-progress className="mt-1 font-term text-base text-[var(--game-accent)] tabular-nums">
+                <span className="whitespace-nowrap">This run {money(state.challenge.earnings)} / {money(activeChallengeGoal(state))}</span>
+                {challenge.limitMs ? <span className="whitespace-nowrap">{` · ${Math.ceil(left / 1000)}s left`}</span> : null}
               </p>
             )}
             {done ? (

@@ -280,18 +280,25 @@ export default function CoachMark({ state, onNext, onSkip }) {
       </button>
     );
   }
+  // The highlight stops at the money bar's bottom edge: drawn above the
+  // sticky bar, a target half scrolled under it framed the cash figure
+  // ($100.40 during 2/13 on a OnePlus 15, Dec 31, 2026). A target inside the
+  // bar (the X1 button) keeps its full frame.
+  const spotTop = rect ? (rect.inHud ? rect.top - PAD : Math.max(rect.top - PAD, hudH)) : 0;
+  const spotBottom = rect ? rect.top + rect.height + PAD : 0;
   return (
     <>
       {rect ? (
         <div
           aria-hidden="true"
           data-coach-spot
+          data-coach-spot-cut={spotTop > rect.top - PAD ? "" : undefined}
           className="coach-spot pointer-events-none fixed z-30 border-4 border-[var(--game-accent)]"
           style={{
-            top: rect.top - PAD,
+            top: spotTop,
             left: rect.left - PAD,
             width: rect.width + PAD * 2,
-            height: rect.height + PAD * 2,
+            height: Math.max(0, spotBottom - spotTop),
             boxShadow: "0 0 0 9999px rgba(0, 0, 0, 0.55)",
           }}
         />

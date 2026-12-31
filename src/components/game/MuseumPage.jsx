@@ -9,6 +9,7 @@ import {
   WINGS,
   WING_TAB,
   decadeCounts,
+  decadeReached,
   museumDecades,
   roomCounts,
   roomExhibits,
@@ -22,7 +23,7 @@ import {
 } from "@/lib/museum";
 import { readPrefs, writePrefs } from "@/lib/gamePrefs";
 import { useGameState } from "./GameState";
-import ScreenShell from "./chrome";
+import ScreenShell, { useFitText } from "./chrome";
 import { MUSEUM_TITLE_ICON } from "@/lib/hub";
 import MuseumSection from "./MuseumSection";
 import { SearchBox } from "./SearchBox";
@@ -52,6 +53,19 @@ const STATUS_COLOR = {
 function historyCounts(state) {
   const rows = museumRows(state);
   return rows.reduce((sum, row) => ({ found: sum.found + row.cards.filter((c) => c.found).length, total: sum.total + row.cards.length }), { found: 0, total: 0 });
+}
+
+// A wing chip's name and count shrink to fit (Dec 30, 2026: "PERIPH" and
+// "HISTOR" clipped at a larger phone text size). The count says what it
+// counts: history "cards", hardware "pieces".
+function WingChipText({ name, count }) {
+  const ref = useFitText(`${name}|${count}`, "span");
+  return (
+    <span ref={ref} data-wing-text className="block w-full overflow-hidden whitespace-nowrap">
+      <span className="block">{name}</span>
+      <span data-wing-count className="block text-[var(--game-dim)]">{count}</span>
+    </span>
+  );
 }
 
 function markViewed(id, viewed, setViewed) {
@@ -87,7 +101,11 @@ export default function MuseumPage({ top = null, backTo } = {}) {
     setMaker(null);
   };
 
-  const filter = { decade };
+  // Counts cover only decades reached so far, even with a later decade
+  // picked (its pieces show as silhouettes, but nothing says how many).
+  // A count with nothing reached yet reads LATER (Dec 30, 2026).
+  const filter = { decade, reached: true };
+  const everything = { decade };
   const hardwareWings = WINGS.filter((w) => w.rooms.length);
   const hardware = hardwareWings.reduce(
     (sum, w) => {
@@ -129,22 +147,26 @@ export default function MuseumPage({ top = null, backTo } = {}) {
         <div data-museum-decades className="museum-chip-row flex flex-nowrap gap-2 overflow-x-auto pb-1">
           <button type="button" data-decade="all" onClick={() => setDecade(null)} className={chipClass({ on: decade == null })}>
             ALL
-            <span className="block text-[var(--game-dim)]">{hardware.found}/{hardware.total}</span>
+            <span data-count-kind="pieces" className="block text-[var(--game-dim)]">{hardware.total ? `${hardware.found}/${hardware.total} pieces` : "LATER"}</span>
           </button>
           {decades.map((d) => {
             const c = decadeCounts(state, d);
             const empty = c.total === 0;
+            // Past the calendar: "LATER", no count; still tappable (its pieces
+            // are silhouettes). Dec 30, 2026.
+            const later = !empty && !decadeReached(state, d);
             return (
               <button
                 key={d}
                 type="button"
                 data-decade={d}
                 data-decade-empty={empty ? "1" : undefined}
+                data-decade-later={later ? "1" : undefined}
                 onClick={() => setDecade(d)}
                 className={chipClass({ on: decade === d, grey: empty })}
               >
                 {d}s
-                <span className={`block ${empty ? "text-[var(--game-dim)]" : "text-[var(--game-dim)]"}`}>{empty ? "COMING SOON" : `${c.found}/${c.total}`}</span>
+                <span className={`block ${empty ? "text-[var(--game-dim)]" : "text-[var(--game-dim)]"}`}>{empty ? "COMING SOON" : later ? "LATER" : `${c.found}/${c.total}`}</span>
               </button>
             );
           })}
@@ -152,13 +174,15 @@ export default function MuseumPage({ top = null, backTo } = {}) {
 
         <div data-museum-wings className="grid grid-cols-4 gap-1 min-[360px]:gap-2">
           {WINGS.map((w) => {
-            const c = w.rooms.length ? wingCounts(state, w, filter) : hist;
+            // RECORDS has no count of its own (it showed the history cards').
+            const c = w.rooms.length ? wingCounts(state, w, filter) : w.id === "history" ? hist : null;
+            const later = w.rooms.length && c.total === 0 && wingCounts(state, w, everything).total > 0;
+            const count = !c ? "" : later ? "LATER" : w.id === "history" ? `${c.found}/${c.total} cards` : `${c.found}/${c.total}`;
             const fresh = w.rooms.length ? wingHasNew(state, w, viewed, filter) : false;
             return (
-              <button key={w.id} type="button" data-wing={w.id} onClick={() => pickWing(w.id)} className={`${chipClass({ on: w.id === wing.id })} min-w-0 w-full overflow-visible whitespace-nowrap px-0.5 text-[8px] leading-4`}>
+              <button key={w.id} type="button" data-wing={w.id} onClick={() => pickWing(w.id)} className={`${chipClass({ on: w.id === wing.id })} min-w-0 w-full overflow-visible whitespace-nowrap px-0.5 text-[0.5rem] leading-4`}>
                 {fresh ? <span data-new-dot className="museum-new-dot" /> : null}
-                {WING_TAB[w.id] || w.name}
-                <span className="block text-[var(--game-dim)]">{c.found}/{c.total}</span>
+                <WingChipText name={WING_TAB[w.id] || w.name} count={count} />
               </button>
             );
           })}
@@ -196,7 +220,9 @@ export default function MuseumPage({ top = null, backTo } = {}) {
               {wing.rooms.map((room) => {
                 const c = roomCounts(state, room.id, filter);
                 const done = c.total > 0 && c.found === c.total;
-                const empty = c.total === 0;
+                // Pieces only from later decades: LATER, not COMING SOON.
+                const later = c.total === 0 && roomCounts(state, room.id, everything).total > 0;
+                const empty = c.total === 0 && !later;
                 const fresh = roomHasNew(state, room.id, viewed, filter);
                 return (
                   <button
@@ -205,6 +231,7 @@ export default function MuseumPage({ top = null, backTo } = {}) {
                     data-room={room.id}
                     data-room-complete={done ? "1" : undefined}
                     data-room-empty={empty ? "1" : undefined}
+                    data-room-later={later ? "1" : undefined}
                     data-room-new={fresh ? "1" : undefined}
                     onClick={() => pickRoom(room.id)}
                     className={chipClass({ on: room.id === roomId, gold: done, grey: empty })}
@@ -212,7 +239,7 @@ export default function MuseumPage({ top = null, backTo } = {}) {
                     {fresh ? <span data-new-dot className="museum-new-dot" /> : null}
                     {room.name}
                     <span className={`block ${done ? "text-[#e6c15a]" : "text-[var(--game-dim)]"}`}>
-                      {empty ? "COMING SOON" : done ? `★ ${c.total}/${c.total}` : `${c.found}/${c.total}`}
+                      {empty ? "COMING SOON" : later ? "LATER" : done ? `★ ${c.total}/${c.total}` : `${c.found}/${c.total}`}
                     </span>
                   </button>
                 );
@@ -226,7 +253,7 @@ export default function MuseumPage({ top = null, backTo } = {}) {
                 />
               </div>
               <p className="shrink-0 font-pixel text-[0.4rem] leading-3 text-[var(--game-muted)]">
-                {wingProgress.found}/{wingProgress.total}
+                {wingProgress.total ? `${wingProgress.found}/${wingProgress.total} ${wing.id === "history" ? "cards" : "pieces"}` : "LATER"}
               </p>
               <div data-museum-sort className="flex shrink-0 gap-1">
                 <button type="button" data-sort="year" onClick={() => setSort("year")} className={chipClass({ on: sort === "year" })}>

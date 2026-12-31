@@ -34,7 +34,6 @@ export function BackButton({ to = "/" }) {
       to={dest.to}
       hash={dest.hash || undefined}
       data-back=""
-      aria-label="Back"
       className="inline-flex min-h-[48px] max-w-[96px] shrink-0 items-center overflow-hidden whitespace-nowrap border-2 border-[var(--game-border-strong)] bg-[var(--game-panel)] px-[12px] font-pixel text-[0.55rem] text-[var(--game-fg)] shadow-[3px_3px_0_0_#000]"
     >
       <span data-back-label>&lt; BACK</span>

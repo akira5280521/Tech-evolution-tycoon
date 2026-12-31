@@ -180,12 +180,10 @@ for (const scale of [1, 1.15, 1.3, 1.5, 2]) {
       await tipsOff(page);
       await page.waitForTimeout(300);
       if (scale !== 1) await zoomText(page, scale);
-      // The money bar's labels, figures and small lines (long era names may
-      // ellipsize by design), and the five tab names.
-      // The money bar's labels, figures and small lines (long era names may
-      // ellipsize by design), the EARTH | SPACE switch, the five tab names and the status
+      // The money bar's labels, figures and small lines (the era name too), and the five tab names.
+      // The money bar's labels, figures and small lines (the era name too), the EARTH | SPACE switch, the five tab names and the status
       // line under them, at every size up to Android's largest (200%).
-      const hud = "[data-hud-col] > p:not([data-era-name])";
+      const hud = "[data-hud-col] > p";
       await expect.poll(() => clipped(page, `${hud}, [data-world-name], nav [data-tab-label], [data-status-footer]`), { timeout: 5000 }).toEqual([]);
       // Tab names stay on one line, so the tab bar doesn't grow.
       const lines = await page.locator("nav [data-tab-label]").evaluateAll((els) => els.map((e) => {
@@ -194,6 +192,8 @@ for (const scale of [1, 1.15, 1.3, 1.5, 2]) {
         return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size;
       }));
       expect(Math.max(...lines), "tab names on one line").toBeLessThanOrEqual(1);
+      // The news ticker keeps its 100% height and type.
+      expect(await page.locator(".news-ticker").first().evaluate((el) => [el.getBoundingClientRect().height, getComputedStyle(el.querySelector(".news-ticker-track, p")).fontSize])).toEqual([32, "8.8px"]);
       // The switch stays clear of the alert badge.
       const [sw, badge] = await Promise.all([page.locator("[data-world-toggle]").boundingBox(), page.locator("[data-hud-alert]").boundingBox()]);
       if (sw && badge) expect(sw.x + sw.width, "switch clear of the badge").toBeLessThanOrEqual(badge.x + 1);
@@ -205,7 +205,11 @@ for (const scale of [1, 1.15, 1.3, 1.5, 2]) {
       // PROGRESS: RUNS / RECORDS / MUSEUM ...
       await page.goto("/progress#museum");
       await page.locator("[data-sub-tabs='progress']").waitFor();
-      await expect.poll(() => clipped(page, "[data-sub-tabs='progress'] [data-tab-label], header h1"), { timeout: 5000 }).toEqual([]);
+      await expect.poll(() => clipped(page, "[data-sub-tabs='progress'] [data-tab-label], header h1, [data-back], [data-floor-label]"), { timeout: 5000 }).toEqual([]);
+      // 5F to B2 in one row.
+      const tops = await page.locator("[data-floor-bar] [data-floor-link]").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+      expect(tops.length).toBeGreaterThan(5);
+      expect(new Set(tops).size, "floor chips in one row").toBe(1);
       // The page title stays clear of BACK.
       const [title, back] = await Promise.all([page.locator("header h1").boundingBox(), page.locator("header [data-back], header a:has-text('BACK'), header button:has-text('BACK')").first().boundingBox()]);
       if (title && back) expect(title.x + title.width, "title clear of BACK").toBeLessThanOrEqual(back.x + 1);

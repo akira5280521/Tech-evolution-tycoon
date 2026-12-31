@@ -22,16 +22,22 @@ import { useGameState } from "./GameState";
 import FloorArt from "./FloorArt";
 import WorldToggle from "./WorldToggle";
 
+// px sizes and a capped width, with the label shrinking to fit, so a large
+// phone text size never makes BACK crowd or clip the page title (Dec 30,
+// 2026). Same size at 100%.
 export function BackButton({ to = "/" }) {
   const dest = parseDest(to);
+  const ref = useFitText("< BACK", "span", undefined, FIGURE_FLOOR);
   return (
     <Link
+      ref={ref}
       to={dest.to}
       hash={dest.hash || undefined}
       data-back=""
-      className="inline-flex min-h-12 shrink-0 items-center border-2 border-[var(--game-border-strong)] bg-[var(--game-panel)] px-3 font-pixel text-[0.55rem] text-[var(--game-fg)] shadow-[3px_3px_0_0_#000]"
+      aria-label="Back"
+      className="inline-flex min-h-[48px] max-w-[96px] shrink-0 items-center overflow-hidden whitespace-nowrap border-2 border-[var(--game-border-strong)] bg-[var(--game-panel)] px-[12px] font-pixel text-[0.55rem] text-[var(--game-fg)] shadow-[3px_3px_0_0_#000]"
     >
-      &lt; BACK
+      <span data-back-label>&lt; BACK</span>
     </Link>
   );
 }
@@ -159,6 +165,9 @@ export const FIT_FLOOR = 0.45;
 // names may go further, to 35%, before they would clip at Android's largest
 // text size (200%) on a 320-360 px phone.
 export const FIGURE_FLOOR = 0.35;
+// The era name ("Quantum Servers") and EARTH | SPACE have the least room:
+// 25%, so even at 200% on a 320 px phone they shrink instead of clipping.
+export const TIGHT_FLOOR = 0.25;
 
 function rootPx() {
   return parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
@@ -286,6 +295,7 @@ export function CashTicker({ state, cps: given }) {
   const rdFit = useFitText(rocks ? money(moonOf(state).have) : rdPoints(state.data), undefined, undefined, FIGURE_FLOOR);
   const decadeFit = useFitText(era.decade, undefined, undefined, FIGURE_FLOOR);
   const rateFit = useFitText(money(cps), undefined, undefined, FIGURE_FLOOR);
+  const eraNameFit = useFitText(era.name, undefined, undefined, TIGHT_FLOOR);
   const rdSmallFit = useFitText(rdPoints(state.data), undefined, undefined, FIGURE_FLOOR);
   return (
     <div data-cash-ticker className="space-y-1">
@@ -320,7 +330,7 @@ export function CashTicker({ state, cps: given }) {
             <span data-calendar-month data-month={when.month} className={`${label} text-[var(--game-fg)]`}>{monthName(when.month)} {when.year}</span>
           </p>
           <p ref={decadeFit} data-era-progress aria-label={era.decade ? `Current era: ${era.decade}, ${era.name}` : "Current era"} className="truncate whitespace-nowrap font-term text-xl leading-6 text-[var(--game-fg)] tabular-nums">{era.decade}</p>
-          <p data-era-name className="truncate whitespace-nowrap font-term text-base leading-4 text-[var(--game-muted)]">{era.name}</p>
+          <p ref={eraNameFit} data-era-name className="truncate whitespace-nowrap font-term text-base leading-4 text-[var(--game-muted)]">{era.name}</p>
         </div>
         <div data-hud-col={rocks ? "moon" : "rd"} className="min-w-0 border-l-2 border-[var(--game-border)] px-1.5 py-1">
           <p ref={rdLabelFit} className="flex h-3 items-center overflow-hidden">
@@ -413,6 +423,15 @@ function ScreenTitle({ title }) {
   return <h1 ref={ref} className="title-glow overflow-hidden whitespace-pre-line font-pixel text-sm leading-6 text-[var(--game-accent)]">{title}</h1>;
 }
 
+function FloorLabel({ label }) {
+  const ref = useFitText(label, undefined, undefined, FIGURE_FLOOR);
+  return (
+    <span ref={ref} data-floor-label className="block w-full overflow-hidden whitespace-nowrap text-center">
+      {label}
+    </span>
+  );
+}
+
 function Breadcrumb({ title }) {
   const { state } = useGameState();
   const location = useLocation();
@@ -420,17 +439,19 @@ function Breadcrumb({ title }) {
   const name = String(title || "").replace(/\s+/g, " ").trim();
   const benchBuilt = expansionStatus(state, HQ_EXPANSIONS[0]) === "built";
   return (
-    <nav data-breadcrumb data-floor-bar aria-label={`HQ floors. You are in ${name}`} className="mb-1 flex flex-wrap gap-1">
+    // One row of floors (5F to B2) at every width and text size: the chips
+    // share the row instead of wrapping onto a second one (Dec 30, 2026).
+    <nav data-breadcrumb data-floor-bar aria-label={`HQ floors. You are in ${name}`} className="mb-1 flex flex-nowrap gap-[4px]">
       {floorLinks().map((f) => {
         const current = f.id === here;
         const locked = f.id === "bench" && !benchBuilt;
         // px, not rem: at a large phone text size the floor chips grew to fill
         // the screen (Dec 30, 2026). Same sizes at 100%.
-        const base = "inline-flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center border-2 px-[4px] font-pixel text-[0.55rem]";
+        const base = "flex min-h-[48px] min-w-0 max-w-[56px] flex-1 basis-0 items-center justify-center overflow-hidden whitespace-nowrap border-2 px-[2px] font-pixel text-[0.55rem]";
         if (locked) {
           return (
             <span key={f.id} data-floor-link={f.id} data-floor-locked="" aria-disabled="true" title={`${f.label} ${f.title}: not built yet`} className={`${base} border-[var(--game-border)] text-[var(--game-dim)] opacity-50`}>
-              {f.label}
+              <FloorLabel label={f.label} />
             </span>
           );
         }
@@ -447,7 +468,7 @@ function Breadcrumb({ title }) {
             aria-label={`${f.label} ${f.title}`}
             className={`${base} ${look}`}
           >
-            {f.label}
+            <FloorLabel label={f.label} />
           </Link>
         );
       })}

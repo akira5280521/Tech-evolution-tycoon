@@ -299,6 +299,18 @@ nav[aria-label="Main navigation"] [data-tab-label] {
 /* Each headline is its own small layer, moved by el.animate in whole device
    pixels (NewsTicker.jsx, src/lib/tickerMotion.js). No wide track, no
    keyframes tied to the line's length. */
+/* The ticker's type and height in px (Dec 30, 2026): it is decoration, and
+   at a large phone text size the headlines grew past the 16 px edge fade
+   and the box. Same size at 100% (0.55rem, 2rem). */
+.news-ticker {
+  height: 32px;
+}
+.news-ticker .news-ticker-track,
+.news-ticker > p {
+  font-size: 8.8px;
+  line-height: 32px;
+}
+
 .news-ticker-track {
   position: absolute;
   inset: 0;

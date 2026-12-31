@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FIGURE_FLOOR, useFitText } from "./chrome";
+import { TIGHT_FLOOR, useFitText } from "./chrome";
 import { money } from "@/lib/gameConfig";
 import { activeWorldOf, parkedOwed, spaceOpen } from "@/lib/world";
 
@@ -23,9 +23,9 @@ function waitingText(owed) {
 // A world's name shrinks to fit its half at a large phone text size, so the
 // switch never overlaps itself or the alert badge (OnePlus 15, Dec 30, 2026).
 function WorldName({ label }) {
-  const ref = useFitText(label, undefined, undefined, FIGURE_FLOOR);
+  const ref = useFitText(label, undefined, undefined, TIGHT_FLOOR);
   return (
-    <span ref={ref} data-world-name className="block w-full overflow-hidden whitespace-nowrap text-center font-pixel text-[0.6rem] leading-4">
+    <span ref={ref} data-world-name className="block w-full overflow-hidden whitespace-nowrap px-[3px] text-center font-pixel text-[0.6rem] leading-4">
       {label}
     </span>
   );

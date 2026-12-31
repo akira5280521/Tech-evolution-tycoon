@@ -65,8 +65,11 @@ function useTabBarHeight(ref) {
 function StatusLine({ state }) {
   const perHour = offlinePerHour(state, Date.now());
   const goal = nextGoalLabel(nextGoal(state));
+  // Shrinks to fit at a large phone text size before it would ellipsize
+  // the "Next:" goal (Dec 30, 2026).
+  const ref = useFitText(`${money(perHour)}|${goal || ""}`, "span");
   return (
-    <p data-status-footer className="tab-status mx-auto h-5 max-w-4xl truncate whitespace-nowrap px-2 text-center font-term text-sm leading-5 text-[var(--game-muted)] tabular-nums">
+    <p ref={ref} data-status-footer className="tab-status mx-auto h-5 max-w-4xl truncate whitespace-nowrap px-2 text-center font-term text-sm leading-5 text-[var(--game-muted)] tabular-nums">
       <span data-offline-rate>Offline earning: {money(perHour)}/hr</span>
       {goal ? <span data-status-goal> · {goal}</span> : null}
     </p>
@@ -74,12 +77,23 @@ function StatusLine({ state }) {
 }
 
 // A bottom-tab name that shrinks to fit its column when the phone's font
-// scale is up, so UPGRADES never clips to "UPGRAD" (Dec 30, 2026).
+// scale is up, so UPGRADES never clips to "UPGRAD" (Dec 30, 2026). Button
+// heights and icons are in px, so the tab bar keeps its height at any text
+// size (same sizes at 100%).
+// Last resort ("UPGRD") when even 45% clips; the button keeps the full name
+// on aria-label. A tab whose name had to shrink drops its side padding.
+const NAV_SHORT = { UPGRADES: "UPGRD" };
 function NavLabel({ label }) {
-  const ref = useFitText(label);
+  const ref = useFitText(label, undefined, (scale, box) => {
+    const button = box.closest("[data-tab]");
+    if (!button) return;
+    if (scale < 1) button.setAttribute("data-fit-cramped", "");
+    else button.removeAttribute("data-fit-cramped");
+  });
   return (
     <span
       ref={ref}
+      data-short={NAV_SHORT[label]}
       data-tab-label
       className="w-full min-w-0 overflow-hidden whitespace-nowrap text-center font-pixel text-[0.5rem] max-[339px]:text-[0.45rem] uppercase leading-tight tracking-normal"
     >
@@ -159,9 +173,9 @@ export default function BottomTabs() {
                 aria-label="Locked"
                 data-tab={tab.id}
                 data-locked=""
-                className="flex min-h-11 min-w-0 flex-1 basis-0 select-none flex-col items-center justify-center gap-1 overflow-hidden px-0.5 py-1.5 text-[var(--game-dim)] opacity-60"
+                className="flex min-h-[44px] min-w-0 flex-1 basis-0 select-none flex-col items-center justify-center gap-1 overflow-hidden px-0.5 py-1.5 text-[var(--game-dim)] opacity-60"
               >
-                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <Icon className="h-[20px] w-[20px] shrink-0" aria-hidden="true" />
                 <span data-tab-label className="w-full min-w-0 text-center font-pixel text-[0.5rem] max-[339px]:text-[0.45rem] leading-tight">???</span>
               </span>
             );
@@ -179,13 +193,13 @@ export default function BottomTabs() {
               aria-label={tab.label}
               title={tab.label}
               data-tab={tab.id}
-              className={`relative flex min-h-11 min-w-0 flex-1 basis-0 select-none flex-col items-center justify-center gap-1 overflow-hidden px-0.5 py-1.5 ${
+              className={`relative flex min-h-[44px] min-w-0 flex-1 basis-0 select-none flex-col items-center justify-center gap-1 overflow-hidden px-0.5 py-1.5 ${
                 active
                   ? "bg-[var(--game-panel)] text-[var(--game-accent)] shadow-[inset_0_0_0_2px_var(--game-accent)]"
                   : "text-[var(--game-muted)] hover:text-[var(--game-accent)]"
               }`}
             >
-              <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <Icon className="h-[20px] w-[20px] shrink-0" aria-hidden="true" />
               {/* Pixel type is wide. On a narrow phone, or when the system text
                   size is bumped, the label ellipsizes inside its own column
                   instead of painting over the next tab. Under 360px the label

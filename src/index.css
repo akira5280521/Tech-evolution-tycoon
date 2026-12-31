@@ -278,9 +278,39 @@
   padding-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
 }
 
+/* Fit-to-box short labels (chrome.jsx fitText, Dec 30, 2026): the full text
+   stays in the DOM (and in aria-labels); at a very large phone font the
+   shorter data-short text is drawn instead. */
+[data-fit-use-short]::after {
+  content: attr(data-short);
+  font-size: var(--fit-short-size, 1em);
+}
+/* Bottom tab names stay on one line (they shrink instead), so the tab bar
+   never grows taller and crowds the row above or the status line. */
+nav[aria-label="Main navigation"] [data-tab-label] {
+  white-space: nowrap;
+}
+/* A bottom tab whose name had to shrink gives the name its side padding. */
+[data-tab][data-fit-cramped] {
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
 /* Each headline is its own small layer, moved by el.animate in whole device
    pixels (NewsTicker.jsx, src/lib/tickerMotion.js). No wide track, no
    keyframes tied to the line's length. */
+/* The ticker's type and height in px (Dec 30, 2026): it is decoration, and
+   at a large phone text size the headlines grew past the 16 px edge fade
+   and the box. Same size at 100% (0.55rem, 2rem). */
+.news-ticker {
+  height: 32px;
+}
+.news-ticker .news-ticker-track,
+.news-ticker > p {
+  font-size: 8.8px;
+  line-height: 32px;
+}
+
 .news-ticker-track {
   position: absolute;
   inset: 0;
@@ -1035,4 +1065,28 @@ html[data-contrast="high"][data-colorblind="on"] {
   html[data-text="xl"] [data-format-row] button[data-format] {
     font-size: 8px;
   }
+}
+
+/* HQ floor bar (chrome.jsx, Dec 31, 2026): 48 px chips on one row; when they
+   don't fit, swipe sideways. The global rule hides scroll bars on touch
+   screens, and this row hides them for mice too. */
+.floor-bar {
+  /* The scrolling area reaches 10 px into the header's side padding, while
+     its padding keeps the end chips aligned. A neighbouring chip then peeks
+     out even when the row would end exactly between two chips (360 px at
+     200%), so it is clear that more floors follow. No gradient. */
+  margin-left: -10px;
+  margin-right: -10px;
+  padding-left: 10px;
+  padding-right: 10px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.floor-bar::-webkit-scrollbar {
+  display: none;
 }

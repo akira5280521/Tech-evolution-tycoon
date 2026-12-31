@@ -27,7 +27,16 @@ for (const size of ["large", "xl"]) {
             const style = getComputedStyle(el);
             if (style.visibility === "hidden" || style.display === "none") continue;
             const clipped = el.scrollWidth > el.clientWidth + 2 && style.overflowX !== "visible";
-            const off = r.right > innerWidth + 1 || r.left < -1;
+            // The floor bar keeps 48 px chips on one row and scrolls sideways
+            // when they don't fit (Dec 31, 2026). A chip past the screen edge
+            // is fine only if scrolling that bar brings all of it into view.
+            const floorBar = el.closest("[data-floor-bar]");
+            let scrollableFloor = false;
+            if (floorBar && ["auto", "scroll"].includes(getComputedStyle(floorBar).overflowX)) {
+              const left = r.left - floorBar.getBoundingClientRect().left + floorBar.scrollLeft;
+              scrollableFloor = r.width >= 48 && r.height >= 48 && left >= -1 && left + r.width <= floorBar.scrollWidth + 1 && r.width <= floorBar.clientWidth + 1;
+            }
+            const off = !scrollableFloor && (r.right > innerWidth + 1 || r.left < -1);
             if (clipped || off) out.push(`${el.tagName.toLowerCase()} "${(el.innerText || el.getAttribute("aria-label") || "").trim().slice(0, 30)}"${off ? " off screen" : " text cut off"}`);
           }
           return out;

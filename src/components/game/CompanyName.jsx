@@ -26,14 +26,20 @@ function NameField({ value, onChange, onEnter }) {
         onKeyDown={(e) => {
           if (e.key === "Enter") onEnter?.();
         }}
-        className="h-[48px] min-w-0 flex-1 border-2 border-[var(--game-border-strong)] bg-[var(--game-bg)] px-2 font-term text-xl text-[var(--game-fg)]"
+        // One line exactly as tall as the box (Jan 1, 2027: at a large
+        // phone text size the name was cut at the bottom in Settings): no
+        // extra line height, and the type is capped at the 44 px inside the
+        // borders. The width fit (down to 60%) is unchanged.
+        className="h-[48px] min-w-0 flex-1 border-2 border-[var(--game-border-strong)] bg-[var(--game-bg)] px-2 py-0 font-term text-[min(1.25rem,44px)] leading-none text-[var(--game-fg)]"
       />
       <button
         type="button"
         data-company-dice
         aria-label="Make up a name"
         onClick={() => onChange(randomCompanyName())}
-        className={`${button} min-w-12 border-[var(--game-accent)] text-2xl leading-none text-[var(--game-accent)]`}
+        // A 48 px square in px (Jan 1, 2027): in rem it grew with the phone's
+        // text size and took the name's width and the row's height.
+        className="h-[48px] w-[48px] shrink-0 border-2 border-[var(--game-accent)] p-0 text-[24px] leading-none text-[var(--game-accent)] shadow-[3px_3px_0_0_#000]"
       >
         🎲
       </button>

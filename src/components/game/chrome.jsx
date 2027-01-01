@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { fullMoney } from "@/lib/fullNumber";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
-import { Lightbulb, Settings, TriangleAlert } from "lucide-react";
+import { Lightbulb, TriangleAlert } from "lucide-react";
 import { hintPage, screenHint } from "@/lib/screenHint";
 import { businessIncomePerSecond, incomePerSecond, overclockOn } from "@/lib/empire";
 import { spaceOnScreen, spaceOpen } from "@/lib/world";
@@ -91,8 +91,9 @@ function HintBulb({ state }) {
 }
 
 // The shared top of every screen (UI redesign R1, Andrew Dec 22, 2026):
-// a top bar (gear to SETTINGS, EARTH | SPACE with its "+$X waiting" cue, the
-// alert badge), then a 3-column stats bar: cash and income, the era (with the
+// a top bar (the hint bulb, EARTH | SPACE with its "+$X waiting" cue, the
+// alert badge; the gear to SETTINGS went on Jan 1, 2027: MORE > SETTINGS in
+// the bottom bar already goes there, and the gear squeezed the bar), then a 3-column stats bar: cash and income, the era (with the
 // month), and Moon Rocks once Space is open (R&D points under them; R&D
 // points take the column before that). Figures come from src/lib
 // (hudFigures.js, empire.js): nothing is summed here.
@@ -107,19 +108,9 @@ function HudTopBar({ state }) {
     // every rem, and gear, bulb and badge then squeezed EARTH | SPACE into
     // itself and the badge. Same sizes at 100%.
     <div data-hud-top className="relative flex h-[48px] items-center gap-[8px]">
-      <button
-        type="button"
-        data-hud-gear
-        aria-label="Settings"
-        title="Settings"
-        onClick={() => navigate({ to: "/more", hash: "settings" })}
-        className="flex h-[48px] w-[48px] shrink-0 items-center justify-center border-2 border-[var(--game-border-strong)] bg-[var(--game-panel)] text-[var(--game-muted)] shadow-[2px_2px_0_0_#000] hover:text-[var(--game-accent)]"
-      >
-        <Settings className="h-[20px] w-[20px]" aria-hidden="true" />
-      </button>
-      {/* The hint bulb sits beside the gear; its line opens under the bar. */}
+      {/* The hint bulb opens the top bar; its line opens under the bar. */}
       {/* 4 px each side plus the row's 8 px gap: the bulb's 48 px touch
-          area stays clear of the gear and the switch. */}
+          area stays clear of the switch. */}
       <div className="flex shrink-0 items-center px-[4px]">
         <HintBulb state={state} />
       </div>
@@ -172,6 +163,22 @@ function rootPx() {
   return parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
 }
 
+// True when the drawn text runs past the box's content edge by a fraction of
+// a pixel. scrollWidth is a whole number, so text up to 1 px too wide passed
+// as fitting and lost its last letter's edge (Jan 1, 2027: "UPGRAD" and the
+// SETTINGS / PROGRESS tabs on a OnePlus 15).
+export function inkOver(box) {
+  const range = document.createRange();
+  range.selectNodeContents(box);
+  const text = range.getBoundingClientRect();
+  if (text.width < 0.5) return false;
+  const b = box.getBoundingClientRect();
+  const cs = getComputedStyle(box);
+  const left = b.left + (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.paddingLeft) || 0);
+  const right = b.right - (parseFloat(cs.borderRightWidth) || 0) - (parseFloat(cs.paddingRight) || 0);
+  return text.left < left - 0.25 || text.right > right + 0.25;
+}
+
 export function fitText(box, parts, minRatio = FIT_FLOOR) {
   if (!box) return 1;
   const targets = parts && parts.length ? parts : [box];
@@ -180,7 +187,7 @@ export function fitText(box, parts, minRatio = FIT_FLOOR) {
     el.style.removeProperty("--fit-short-size");
     el.removeAttribute("data-fit-use-short");
   }
-  const over = () => box.scrollWidth - box.clientWidth > 0.5;
+  const over = () => box.scrollWidth - box.clientWidth > 0.5 || inkOver(box);
   if (!over()) return 1;
   const root = rootPx();
   const base = targets.map((el) => (parseFloat(getComputedStyle(el).fontSize) || 0) / root);
@@ -201,7 +208,10 @@ export function fitText(box, parts, minRatio = FIT_FLOOR) {
   };
   let scale = shrink();
   if (!over()) return scale;
-  // Still clipping at the floor: the short labels, again from full size.
+  // Still clipping at the floor: the short labels, again from full size,
+  // down to the usual floor even where the full name stopped higher (the
+  // bottom bar's names switch at 70%, Jan 1, 2027).
+  minRatio = Math.min(minRatio, FIT_FLOOR);
   const shorts = targets.filter((el) => el.hasAttribute("data-short"));
   if (!shorts.length) return scale;
   for (const el of shorts) {
@@ -542,7 +552,7 @@ export function TabLabel({ text, short, keepSize = false }) {
       };
       // Height is allowed to wrap onto another line (the tab grows). Only a
       // line that is wider than the padded box counts as overflow.
-      const overflows = () => el.scrollWidth - el.clientWidth > 0.5;
+      const overflows = () => el.scrollWidth - el.clientWidth > 0.5 || inkOver(el);
       // The floor is 45% of the label's own size (it was a flat 6 px, which a
       // zoomed 8 px label reached too soon).
       let low = TAB_FONT_MIN;

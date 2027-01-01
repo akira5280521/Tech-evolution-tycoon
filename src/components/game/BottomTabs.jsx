@@ -80,16 +80,20 @@ function StatusLine({ state }) {
 // scale is up, so UPGRADES never clips to "UPGRAD" (Dec 30, 2026). Button
 // heights and icons are in px, so the tab bar keeps its height at any text
 // size (same sizes at 100%).
-// Last resort ("UPGRD") when even 45% clips; the button keeps the full name
-// on aria-label. A tab whose name had to shrink drops its side padding.
-const NAV_SHORT = { UPGRADES: "UPGRD" };
+// Short names (Jan 1, 2027, OnePlus 15: "UPGRAD" clipped, R&D LAB and HQ HUB
+// crowded) when the full one would go under 70% of its size; the button
+// keeps the full name on aria-label. A tab whose name had to shrink drops
+// its side padding. FACTORY and MORE have no short name, so they shrink to
+// the usual 45% floor.
+const NAV_SHORT = { "R&D LAB": "R&D", "HQ HUB": "HQ", UPGRADES: "UPGRD" };
+const NAV_FLOOR = 0.7;
 function NavLabel({ label }) {
   const ref = useFitText(label, undefined, (scale, box) => {
     const button = box.closest("[data-tab]");
     if (!button) return;
     if (scale < 1) button.setAttribute("data-fit-cramped", "");
     else button.removeAttribute("data-fit-cramped");
-  });
+  }, NAV_SHORT[label] ? NAV_FLOOR : undefined);
   return (
     <span
       ref={ref}

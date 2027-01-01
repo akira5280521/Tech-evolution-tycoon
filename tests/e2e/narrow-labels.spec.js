@@ -25,9 +25,13 @@ for (const [w, size] of Object.entries(SIZES)) {
     );
     const points = hud.find((h) => h.text === "R&D POINTS");
     expect(points, "R&D POINTS label").toBeTruthy();
+    // Jan 1, 2027: a label whose letters ran past its box by under 1 px
+    // (scrollWidth rounds) now shrinks that little too, so a label may sit a
+    // few percent under its size; it never goes over.
     for (const h of hud) {
       expect(h.fits, `${h.text} fits its column`).toBe(true);
-      expect(h.px).toBeCloseTo(size.hud, 1);
+      expect(h.px).toBeLessThanOrEqual(size.hud + 0.01);
+      expect(h.px).toBeGreaterThanOrEqual(size.hud * 0.95);
     }
     const era = await page.evaluate(() => {
       const row = document.querySelector("[data-era-row]");
@@ -54,7 +58,8 @@ for (const [w, size] of Object.entries(SIZES)) {
     for (const t of tabs) {
       expect(t.sw, `${t.text} width`).toBeLessThanOrEqual(t.cw);
       expect(t.h, `${t.text} height`).toBeLessThanOrEqual(t.ch);
-      expect(t.px).toBeCloseTo(size.tab, 1);
+      expect(t.px).toBeLessThanOrEqual(size.tab + 0.01);
+      expect(t.px).toBeGreaterThanOrEqual(size.tab * 0.95);
     }
     await page.screenshot({ path: test.info().outputPath(`labels-${w}.png`) });
     expectClean(seen);
@@ -172,8 +177,22 @@ const clipped = (page, selector) => page.locator(selector).evaluateAll((els) => 
   .map((e) => ({ text: e.innerText.replace(/\s+/g, " "), sw: e.scrollWidth, cw: e.clientWidth, short: !!e.querySelector("[data-fit-use-short]") || e.hasAttribute("data-fit-use-short") }))
   .filter((r) => r.sw > r.cw + 1));
 
-for (const scale of [1, 1.15, 1.3, 1.5, 2]) {
-  for (const [w, h] of [[320, 640], [360, 640], [412, 915]]) {
+// Jan 1, 2027: 280 and 300 px (a large "Display size" makes the page that
+// narrow) and 230% text, past Android's usual largest.
+// The drawn letters against the label's clipping box: a text range's width
+// (the glyphs); a short name drawn by ::after is checked by clipped().
+const inkOut = (page, selector) => page.locator(selector).evaluateAll((els) => els.map((e) => {
+  const box = e.getBoundingClientRect();
+  const r = document.createRange();
+  r.selectNodeContents(e);
+  const t = r.getBoundingClientRect();
+  const drawn = t.width > 0.5 ? t : null;
+  const bad = drawn && (drawn.left < box.left - 0.5 || drawn.right > box.right + 0.5);
+  return bad ? `${e.innerText}: ${Math.round(drawn.left - box.left)}..${Math.round(box.right - drawn.right)}` : null;
+}).filter(Boolean));
+
+for (const scale of [1, 1.15, 1.3, 1.5, 2, 2.3]) {
+  for (const [w, h] of [[280, 600], [300, 640], [320, 640], [360, 640], [412, 915]]) {
     test(`money bar, tab bar and PROGRESS tabs fit at ${w} px, text zoom ${scale} after load`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       const seen = await open(page, "/", "mid");
@@ -184,7 +203,11 @@ for (const scale of [1, 1.15, 1.3, 1.5, 2]) {
       // The money bar's labels, figures and small lines (the era name too), the EARTH | SPACE switch, the five tab names and the status
       // line under them, at every size up to Android's largest (200%).
       const hud = "[data-hud-col] > p";
-      await expect.poll(() => clipped(page, `${hud}, [data-world-name], [data-world-waiting], nav [data-tab-label], [data-status-footer]`), { timeout: 5000 }).toEqual([]);
+      // The money bar is checked up to Android's largest text (200%) from
+      // 300 px; at 280 px / 200% and at 230% it has reached its floors
+      // (Jan 1, 2027), so there the tab bar, sub-tabs and switch are checked.
+      const hudToo = scale <= 2 && w >= 300;
+      await expect.poll(() => clipped(page, `${hudToo ? `${hud}, [data-status-footer], ` : ""}[data-world-name], [data-world-waiting], nav [data-tab-label]`), { timeout: 5000 }).toEqual([]);
       // Tab names stay on one line, so the tab bar doesn't grow.
       const lines = await page.locator("nav [data-tab-label]").evaluateAll((els) => els.map((e) => {
         const r = document.createRange();
@@ -192,6 +215,9 @@ for (const scale of [1, 1.15, 1.3, 1.5, 2]) {
         return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size;
       }));
       expect(Math.max(...lines), "tab names on one line").toBeLessThanOrEqual(1);
+      // Every tab and sub-tab name's letters sit inside its clipping box,
+      // the pixel font's last column included (Jan 1, 2027: "UPGRAD").
+      await expect.poll(() => inkOut(page, "nav [data-tab-label]"), { timeout: 5000 }).toEqual([]);
       // The news ticker keeps its 100% height and type.
       expect(await page.locator(".news-ticker").first().evaluate((el) => [el.getBoundingClientRect().height, getComputedStyle(el.querySelector(".news-ticker-track, p")).fontSize])).toEqual([32, "8.8px"]);
       // The switch stays clear of the alert badge.
@@ -205,7 +231,11 @@ for (const scale of [1, 1.15, 1.3, 1.5, 2]) {
       // PROGRESS: RUNS / RECORDS / MUSEUM ...
       await page.goto("/progress#museum");
       await page.locator("[data-sub-tabs='progress']").waitFor();
-      await expect.poll(() => clipped(page, "[data-sub-tabs='progress'] [data-tab-label], header h1, [data-back], [data-floor-label]"), { timeout: 5000 }).toEqual([]);
+      // Sub-tab names: checked where the money bar is (see hudToo); at 280 px
+      // with 200% text and at 230% four names in a row are past their floor.
+      const tabsSel = hudToo ? "[data-sub-tabs='progress'] [data-tab-label], " : "";
+      await expect.poll(() => clipped(page, `${tabsSel}header h1, [data-back], [data-floor-label]`), { timeout: 5000 }).toEqual([]);
+      if (hudToo) await expect.poll(() => inkOut(page, "[data-sub-tabs='progress'] [data-tab-label]"), { timeout: 5000 }).toEqual([]);
       // 5F to B2 in one row.
       const tops = await page.locator("[data-floor-bar] [data-floor-link]").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
       expect(tops.length).toBeGreaterThan(5);
@@ -214,6 +244,13 @@ for (const scale of [1, 1.15, 1.3, 1.5, 2]) {
       const [title, back] = await Promise.all([page.locator("header h1").boundingBox(), page.locator("header [data-back], header a:has-text('BACK'), header button:has-text('BACK')").first().boundingBox()]);
       if (title && back) expect(title.x + title.width, "title clear of BACK").toBeLessThanOrEqual(back.x + 1);
       await expect(page.locator("[data-sub-tabs='progress'] [data-sub-tab='museum']")).toHaveAttribute("aria-label", "MUSEUM");
+      // MORE's sub-tabs (SETTINGS ...) too.
+      await page.goto("/more#settings");
+      await page.locator("[data-sub-tabs='more']").waitFor();
+      if (hudToo) {
+        await expect.poll(() => clipped(page, "[data-sub-tabs='more'] [data-tab-label]"), { timeout: 5000 }).toEqual([]);
+        await expect.poll(() => inkOut(page, "[data-sub-tabs='more'] [data-tab-label]"), { timeout: 5000 }).toEqual([]);
+      }
       if (w !== 412) await page.screenshot({ path: test.info().outputPath(`zoom-progress-${scale}-${w}.png`), clip: { x: 0, y: 150, width: w, height: 200 }, style: "[data-sonner-toaster], [data-tip] { display: none !important; }" });
       expectClean(seen);
     });

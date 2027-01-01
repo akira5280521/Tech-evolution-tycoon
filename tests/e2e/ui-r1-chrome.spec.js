@@ -1,5 +1,6 @@
 // UI redesign R1 (Andrew, Dec 22, 2026): the shared chrome on every screen.
-// Top bar (gear, EARTH | SPACE, alert badge), the 3-column stats bar, the
+// Top bar (hint bulb, EARTH | SPACE, alert badge; the gear went on Jan 1,
+// 2027, as MORE > SETTINGS covers it), the 3-column stats bar, the
 // renamed bottom bar with its gold active tab, and the status line.
 import { test, expect } from "@playwright/test";
 import { expectClean, open, tipsOff } from "./helpers.js";
@@ -11,7 +12,8 @@ test("top bar, stats bar and status line show on every main screen", async ({ pa
   await tipsOff(page);
   for (const path of ["/", "/research", "/rigs", "/boost", "/more"]) {
     if (path !== "/") await page.goto(path);
-    await expect(page.locator("[data-hud-gear]")).toBeVisible();
+    await expect(page.locator("[data-hud-gear]")).toHaveCount(0);
+    await expect(page.locator("[data-hud-top] [data-hint-bulb]")).toBeVisible();
     await expect(page.locator("[data-hud-alert]")).toBeVisible();
     const bar = page.locator("[data-cash-panel]");
     await expect(bar.locator("[data-cash-label]")).toHaveText("EARTH CASH");
@@ -24,10 +26,16 @@ test("top bar, stats bar and status line show on every main screen", async ({ pa
   expectClean(seen);
 });
 
-test("the gear opens MORE > SETTINGS; MORE stays in the bottom bar", async ({ page }) => {
+// Jan 1, 2027 (Andrew): no gear in the top bar; SETTINGS is reached from
+// MORE in the bottom bar, and the top bar gives the room to EARTH | SPACE.
+test("no gear: MORE > SETTINGS from the bottom bar; the switch starts right after the bulb", async ({ page }) => {
   const seen = await open(page, "/", "mid");
   await tipsOff(page);
-  await page.locator("[data-hud-gear]").click();
+  const [bulb, sw] = await Promise.all([page.locator("[data-hud-top] [data-hint-bulb]").boundingBox(), page.locator("[data-world-toggle]").boundingBox()]);
+  expect(bulb.x, "the bulb opens the bar").toBeLessThan(20);
+  expect(sw.x - (bulb.x + bulb.width), "the switch right after the bulb").toBeLessThanOrEqual(24);
+  await page.locator(`${NAV} [data-tab='more']`).click();
+  await page.locator("[data-sub-tabs='more'] [data-sub-tab='settings']").click();
   await expect(page).toHaveURL(/\/more#settings$/);
   await expect(page.locator(`${NAV} [data-tab='more']`)).toHaveAttribute("aria-current", "page");
   expectClean(seen);

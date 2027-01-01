@@ -50,11 +50,11 @@ test("after the fork: the switch shows EARTH, and How to Play has the SPACE AGE 
   await expect(toggle).toHaveAttribute("data-world-toggle", "earth");
   await expect(toggle.locator("[data-world='earth']")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("[data-supply]")).toBeVisible();
-  // UI redesign R1: the switch sits in the top bar, between the gear and the
-  // alert button, above the stats bar.
-  const [hud, sw, gear, alert] = await Promise.all([page.locator("[data-cash-panel]").boundingBox(), toggle.boundingBox(), page.locator("[data-hud-gear]").boundingBox(), page.locator("[data-hud-alert]").boundingBox()]);
+  // UI redesign R1: the switch sits in the top bar, between the hint bulb
+  // (the gear went on Jan 1, 2027) and the alert button, above the stats bar.
+  const [hud, sw, bulb, alert] = await Promise.all([page.locator("[data-cash-panel]").boundingBox(), toggle.boundingBox(), page.locator("[data-hud-top] [data-hint-bulb]").boundingBox(), page.locator("[data-hud-alert]").boundingBox()]);
   expect(sw.y + sw.height).toBeLessThanOrEqual(hud.y + 1);
-  expect(sw.x).toBeGreaterThan(gear.x + gear.width - 1);
+  expect(sw.x).toBeGreaterThan(bulb.x + bulb.width - 1);
   expect(sw.x + sw.width).toBeLessThanOrEqual(alert.x + 1);
   // The switch adds nothing to the bottom bar (FACTORY, R&D LAB, HQ HUB, UPGRADES, MORE).
   await expect(page.locator("nav[aria-label='Main navigation'] a, nav[aria-label='Main navigation'] button")).toHaveCount(5);

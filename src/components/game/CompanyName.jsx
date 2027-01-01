@@ -26,7 +26,11 @@ function NameField({ value, onChange, onEnter }) {
         onKeyDown={(e) => {
           if (e.key === "Enter") onEnter?.();
         }}
-        className="h-[48px] min-w-0 flex-1 border-2 border-[var(--game-border-strong)] bg-[var(--game-bg)] px-2 font-term text-xl text-[var(--game-fg)]"
+        // One line exactly as tall as the box (Jan 1, 2027: at a large
+        // phone text size the name was cut at the bottom in Settings): no
+        // extra line height, and the type is capped at the 44 px inside the
+        // borders. The width fit (down to 60%) is unchanged.
+        className="h-[48px] min-w-0 flex-1 border-2 border-[var(--game-border-strong)] bg-[var(--game-bg)] px-2 py-0 font-term text-[min(1.25rem,44px)] leading-none text-[var(--game-fg)]"
       />
       <button
         type="button"

@@ -73,6 +73,9 @@ for (const scale of [1, 2, 2.3]) test(`the Settings name box fits a 24-character
   if (scale === 1) expect((await fits(input)).sw).toBeLessThanOrEqual((await fits(input)).cw + 1);
   expect((await fits(input)).h).toBe(48);
   await expectTallEnough(input);
+  // the dice stays a 48 px square, level with the box
+  const [dice, box] = await Promise.all([page.locator("[data-company-dice]").boundingBox(), input.boundingBox()]);
+  expect([Math.round(dice.width), Math.round(dice.height), Math.round(dice.y)]).toEqual([48, 48, Math.round(box.y)]);
   await input.screenshot({ path: test.info().outputPath(`settings-name-${scale}.png`) });
   expectClean(seen);
 });

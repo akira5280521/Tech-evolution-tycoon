@@ -37,7 +37,9 @@ function NameField({ value, onChange, onEnter }) {
         data-company-dice
         aria-label="Make up a name"
         onClick={() => onChange(randomCompanyName())}
-        className={`${button} min-w-12 border-[var(--game-accent)] text-2xl leading-none text-[var(--game-accent)]`}
+        // A 48 px square in px (Jan 1, 2027): in rem it grew with the phone's
+        // text size and took the name's width and the row's height.
+        className="h-[48px] w-[48px] shrink-0 border-2 border-[var(--game-accent)] p-0 text-[24px] leading-none text-[var(--game-accent)] shadow-[3px_3px_0_0_#000]"
       >
         🎲
       </button>
